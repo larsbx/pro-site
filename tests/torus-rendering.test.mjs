@@ -141,3 +141,29 @@ test("dense Canvas raster uses every chronological sample and clips offscreen ma
   assert.deepEqual(pixel(0,0),[0,0,0,0]);
   assert.equal(image.data.filter((x,i)=>i%4===3&&x===255).length,8);
 });
+
+test("only one torus surface is presented, removing the SSR SVG on both live paths and restoring it only on fallback",async()=>{
+  const {createSurfacePresenter}=await import("../src/lib/torus-surface.mjs");
+  const stage={dataset:{},children:[],querySelectorAll(){return this.children.filter(x=>x.isPoster);},
+    prepend(node){node.remove();node.parentNode=this;this.children.unshift(node);}};
+  const poster={isPoster:true,parentNode:null,hiddenAttr:true,removeAttribute(k){if(k==="hidden")this.hiddenAttr=false;},
+    remove(){if(this.parentNode){this.parentNode.children=this.parentNode.children.filter(x=>x!==this);this.parentNode=null;}}};
+  const trailing={...poster,parentNode:null};
+  const fallback={hidden:true},webgl={hidden:true};
+  stage.prepend(poster);stage.prepend(trailing);
+  const view=createSurfacePresenter(stage,poster,fallback,webgl);
+  const check=mode=>{
+    assert.equal(view.mode,mode);assert.equal(stage.dataset.surface,mode);
+    assert.equal(stage.querySelectorAll(".psc-ssr").length,mode==="poster"?1:0);
+    assert.equal(fallback.hidden,mode!=="canvas");assert.equal(webgl.hidden,mode!=="webgl");
+    assert.equal(Number(!fallback.hidden)+Number(!webgl.hidden)+stage.children.length,1);
+  };
+  check("poster");assert.equal(poster.hiddenAttr,false);assert.equal(trailing.parentNode,null);
+  view.show("canvas");check("canvas");assert.equal(poster.parentNode,null);
+  for(let i=0;i<120;i++)view.show("canvas");check("canvas");
+  view.show("webgl");check("webgl");
+  view.show("poster");check("poster");assert.equal(poster.parentNode,stage);
+  view.show("webgl");check("webgl");
+  view.show("canvas");check("canvas");
+  view.show("poster");check("poster");
+});

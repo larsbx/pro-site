@@ -86,7 +86,6 @@ export function createCanvasView(root){
       const a=project.p(f.head);c.fillStyle="#F6C84B";c.strokeStyle="#634C12";c.lineWidth=1;
       c.beginPath();c.arc(a[0],a[1],4.2,0,TAU);c.fill();c.stroke();lastOverlayKey=ok;
     }
-    container.hidden=false;
   }
   return {draw,dispose(){container.hidden=true;for(const l of layers){l.canvas.width=1;l.canvas.height=1;}}};
 }

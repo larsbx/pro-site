@@ -60,3 +60,15 @@ test("Astro routes lead the requested records with three independent islands",()
  const layout=read("../src/layouts/PortfolioPage.astro").toString();
  assert.equal([...layout.matchAll(/client:visible/g)].length,3);
 });
+
+test("Astro homepage has one live torus and no duplicate static lab thumbnail",()=>{
+ const live=read("../src/generated/pages/index.html").toString();
+ const lab=live.match(/<details [^>]*id="demo-upstream-orbit">([\s\S]*?)<\/details>/);
+ assert.ok(lab,"numbered torus lab is retained");
+ assert.ok(lab[1].includes("Open torus"));
+ assert.ok(!lab[1].includes("lab-thumb")&&!lab[1].includes("<svg"));
+ assert.equal((live.match(/ASTRO_ISLAND:torus/g)||[]).length,1);
+ const fallback=read("../index.html").toString();
+ const staticLab=fallback.match(/<details [^>]*id="demo-upstream-orbit">([\s\S]*?)<\/details>/);
+ assert.ok(staticLab?.[1].includes("lab-thumb"),"no-JS static catalogue retains the thumbnail");
+});
