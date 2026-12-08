@@ -302,7 +302,7 @@ def field_orbit(p,c,x):
 def metric(value, label, id):
     return f'<div class="metric"><strong id="{esc(id)}">{esc(value)}</strong><span>{esc(label)}</span></div>'
 
-def lab_section(projects, *, standalone=False):
+def lab_section(projects, *, standalone=False, astro=False):
     index=idx.load_index()
     lab_id=lambda d: esc(idx.lookup(index,"demo",d)[2]["id"])
     psc = next(p for p in projects if p["id"]=="pisot")
@@ -402,7 +402,7 @@ def lab_section(projects, *, standalone=False):
           <details class="lab-disclosure has-visual" id="demo-fold-lab"><summary>{lab_thumb('fold-lab')}<code id="{lab_id('fold-lab')}">{lab_id('fold-lab')}</code><span>Fujimoto fold laboratory</span></summary><div class="note-content"><div class="lab-links"><a href="{esc(fold_target)}" target="_blank" rel="noopener noreferrer">Open lab</a>{outside(url(fujimoto,"fold-lab"),"Original source")}</div><p class="small">Mathematical fold programs, not physical measurements.</p></div></details>
           <details class="lab-disclosure has-visual" id="demo-paper-motifs"><summary>{lab_thumb('paper-motifs')}<code id="{lab_id('paper-motifs')}">{lab_id('paper-motifs')}</code><span>Paper-motif parameter lab</span></summary><div class="note-content"><div class="lab-links"><a href="{esc(paper_target)}" target="_blank" rel="noopener noreferrer">Open lab</a>{outside(url(fujimoto,"paper-lab"),"Original source")}</div><p class="small">7-, 9-, 12- and 30-sided local gluing. No structural or continuous-folding claim.</p></div></details>
           <div class="lab-category" id="category-44"><code>44</code> Diagnostic views</div>
-          <details class="lab-disclosure has-visual" id="demo-upstream-orbit"><summary>{lab_thumb('upstream-orbit')}<code id="{lab_id('upstream-orbit')}">{lab_id('upstream-orbit')}</code><span>Pisot torus-leaf viewer</span></summary><div class="note-content"><div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','pisot')[2],standalone=standalone)}">Open torus</a>{outside(url(psc,"viewer"),"Source")}</div><p class="small">Diagnostic only.</p></div></details>
+          <details class="lab-disclosure{'' if astro else ' has-visual'}" id="demo-upstream-orbit"><summary>{'' if astro else lab_thumb('upstream-orbit')}<code id="{lab_id('upstream-orbit')}">{lab_id('upstream-orbit')}</code><span>Pisot torus-leaf viewer</span></summary><div class="note-content"><div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','pisot')[2],standalone=standalone)}">Open torus</a>{outside(url(psc,"viewer"),"Source")}</div><p class="small">Diagnostic only.</p></div></details>
           <details class="lab-disclosure has-visual" id="demo-mandelbrot-wake"><summary>{lab_thumb('mandelbrot-wake')}<code id="{lab_id('mandelbrot-wake')}">{lab_id('mandelbrot-wake')}</code><span>Mandelbrot wake viewer</span></summary><div class="note-content"><div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','math-vizops')[2],standalone=standalone)}">Open wake</a>{outside(url(next(p for p in projects if p["id"]=="math-vizops"),"wake-view"),"Source")}</div><p class="small">Exact fractions; numerical backdrop.</p></div></details>
           <p class="lab-foot"><a href="{esc(data_uri(PROVENANCE) if standalone else 'data/demo-provenance.json')}">Lab provenance</a></p>
         </div>
@@ -563,7 +563,7 @@ def render(data, *, standalone=False, astro=False):
       <div class="no-results" id="no-projects" hidden>No matches.</div>
       {"".join(groups)}
     </section>
-    {lab_section(projects,standalone=standalone)}
+    {lab_section(projects,standalone=standalone,astro=astro)}
     {evidence_and_approach(data,index,standalone=standalone)}
     """
     return document(data,index,body,standalone=standalone)

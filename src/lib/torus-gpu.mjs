@@ -87,7 +87,6 @@ export function createThreeView(H,container,onLost,{makeRenderer=defaultRenderer
       model.points.material.size=model.n>1000?2.1:4.4;
     }
     renderer.render(scene,camera);
-    container.hidden=false;
   }
   function dispose(){
     if(disposed)return;disposed=true;

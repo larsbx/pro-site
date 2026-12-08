@@ -7,18 +7,20 @@ import {createThreeView} from "./torus-gpu.mjs";
 import {createFlatView} from "./torus-flat.mjs";
 import {createCanvasView} from "./torus-fallback.mjs";
 import {createRafQueue} from "./raf-queue.mjs";
+import {createSurfacePresenter} from "./torus-surface.mjs";
 
 export function mountTorus(host){
   const root=host?.querySelector("#psc-leaf-viewer");
   if(!root||root.dataset.ready)return ()=>{};
   root.dataset.ready="1";
   const $=id=>root.querySelector("#psc-"+id),models=namedModels(evidence),cache=new Map();
-  const stage=$("stage"),webgl=$("webgl"),fallbackContainer=$("fallback"),poster=root.querySelector(".psc-ssr");
+  const stage=$("stage"),webgl=$("webgl"),fallbackContainer=$("fallback"),poster=stage.querySelector(".psc-ssr");
+  const surface=createSurfacePresenter(stage,poster,fallbackContainer,webgl);
   const flat=createFlatView(root),rig=createCameraRig(),motion=window.matchMedia?.("(prefers-reduced-motion: reduce)");
   const abort=new AbortController(),on=(el,event,fn,opts={})=>el.addEventListener(event,fn,{...opts,signal:abort.signal});
   const tail=new Float32Array(6);
   let key="tri",form="torus",time=20,opacity=.29,cloud=false,playing=false,last=null;
-  let disposed=false,inViewport=true,gpu=null,canvas=null,drag=null,threeState="loading",d3State="loading";
+  let disposed=false,inViewport=true,gpu=null,canvas=null,canvasFailed=false,drag=null,threeState="loading",d3State="loading";
   let viewport={w:0,h:0,dpr:1},frameDirty=true,viewDirty=true,plan=null,frame=null;
   let cadence=null,perfStart=0,perfFrames=0,perfCPU=0;
   const isCube=()=>form==="cube"&&key!=="fib";
@@ -33,12 +35,12 @@ export function mountTorus(host){
       " · "+(d3State==="ready"?"D3.js 7.9":d3State==="loading"?"Loading axes":"Native SVG");
   }
   function activateFallback(){
-    try{gpu?.dispose();}catch{}gpu=null;webgl.hidden=true;
-    if(!canvas)try{canvas=createCanvasView(root);}catch{}
+    try{gpu?.dispose();}catch{}gpu=null;
+    if(!ensureCanvas()||surface.mode==="webgl")surface.show("poster");
     threeState=canvas?"fallback":"static";engine();viewDirty=true;schedule();
   }
   function ensureCanvas(){
-    if(!canvas)try{canvas=createCanvasView(root);}catch{}
+    if(!canvas&&!canvasFailed)try{canvas=createCanvasView(root);}catch{canvasFailed=true;}
     return canvas;
   }
   function schedule(){if(!disposed&&inViewport&&!document.hidden)queue.schedule();}
@@ -70,12 +72,17 @@ export function mountTorus(host){
     if(viewDirty){
       viewDirty=false;
       if(gpu){
-        try{gpu.draw(plan,frame,viewport,rig.current,opacity);fallbackContainer.hidden=true;poster?.setAttribute("hidden","");}
+        try{gpu.draw(plan,frame,viewport,rig.current,opacity);surface.show("webgl");}
         catch{activateFallback();}
       }
-      if(!gpu&&ensureCanvas()){
-        canvas.draw(plan,frame,viewport,rig.current,opacity);
-        poster?.setAttribute("hidden","");
+      if(!gpu){
+        if(ensureCanvas()){
+          try{canvas.draw(plan,frame,viewport,rig.current,opacity);surface.show("canvas");}
+          catch{
+            try{canvas.dispose();}catch{}
+            canvas=null;canvasFailed=true;threeState="static";engine();surface.show("poster");
+          }
+        }else surface.show("poster");
       }
       if(playing||rig.moving())recordPerf(now,start);
     }
@@ -170,7 +177,7 @@ export function mountTorus(host){
   on(document,"visibilitychange",()=>{if(document.hidden){stop();queue.clear();}else{measure();schedule();}});
   function dispose(){
     if(disposed)return;disposed=true;stop();queue.dispose();abort.abort();observer?.disconnect();visible?.disconnect();
-    gpu?.dispose();canvas?.dispose();cache.clear();delete root.dataset.ready;
+    gpu?.dispose();canvas?.dispose();surface.show("poster");cache.clear();delete root.dataset.ready;
   }
   on(window,"pagehide",e=>{if(e.persisted){stop();queue.clear();}else dispose();});
   on(window,"pageshow",()=>{measure();schedule();});

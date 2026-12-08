@@ -31,3 +31,21 @@ Camera batch is about 5.4–8.5× faster than the previous portfolio. Previous p
 - Browser verified actual built record and standalone preview: D3 loaded, poster hidden, no desktop overflow, play/pause/restart, model/geometry switch, Fibonacci controls refused appropriately, Smith cube at t=0.1 has continuous cube cursor while flat marker remains at (0,0), all 8,192 paths counted and prefix layer hidden in cloud mode, keyboard angle/zoom and exact reset.
 - Independently packaged Astro project built successfully and replayed its six torus tests using the installed versions; generated markup and evidence matched the existing portfolio byte-for-byte.
 - Source-only patch applied cleanly in check mode to archived baseline. No other demos, evidence kernels or claim statuses changed. At the December 7 review, no source sync, PR, website publication or deployment occurred. The subsequent GitHub import preserves the reviewed source and does not deploy the site.
+
+## December 8 single-surface follow-up
+
+A running Site still used its pre-fix source at the time of the user report.
+The live renderer now has one presentation owner: it detaches the SSR SVG
+after the first successful Canvas or WebGL draw, hides the other live
+container, and restores the original poster only for a genuine static
+fallback or teardown. The interactive homepage keeps the numbered torus lab
+link but does not duplicate the live viewer with a static thumbnail.
+
+Browser QA on the rebuilt Astro homepage and record 11.11 observed zero SSR
+poster nodes, zero duplicate lab thumbnails, and exactly one visible
+3D presentation surface after camera rotation and switching to the quotient
+cube. The browser provided Canvas/D3, not hardware WebGL. The surface
+transition unit test covers both live paths, repeated updates, and static
+restoration; the homepage regression test preserves the no-JS thumbnail.
+33 Node tests, 11 Python tests, and the 15-page Astro build passed.
+No upstream evidence, coordinate conventions or mathematical claim changed.
