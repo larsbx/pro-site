@@ -59,7 +59,11 @@ def check_catalogue(page):
     expect(page.locator("#project-pisot")).to_be_visible()
     page.locator("#project-search").fill("41.11")
     expect(page.locator("#other-record-results")).to_be_visible()
-    expect(page.locator("#other-record-results a").first).to_contain_text("41.11")
+    # The register keeps hidden auxiliary links mounted. Query the visible
+    # exact-ID result, not the first hidden entry in document order.
+    expect(page.locator("#other-record-results a:visible")).to_have_text("41.11 Literal substitution explorer")
+    page.locator("#project-search").fill("44.13")
+    expect(page.locator("#other-record-results a:visible")).to_have_text("44.13 Ray address atlas")
     expect(page.locator("#no-projects")).not_to_be_visible()
     page.locator("#clear-filters").click()
 
@@ -149,7 +153,7 @@ def main():
             expect(page.locator("#project-pisot .entry-visual")).to_be_visible()
             page.locator("#project-pisot .entry-visual").click()
             expect(page.get_by_role("heading",level=1)).to_have_text("Pisot substitution conjecture")
-            expect(page.locator(".record-visuals .preview-art")).to_be_visible()
+            expect(page.locator('.record-visuals [data-visual-id="upstream-orbit"] .preview-art')).to_be_visible()
             expect(page.locator(".record-document .claims")).not_to_be_visible()
             page.locator(".evidence-details > summary").click()
             expect(page.locator(".record-document .claims")).to_be_visible()

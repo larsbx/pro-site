@@ -13,6 +13,7 @@ import subprocess
 import sys
 import tomllib
 import zlib
+from prepare_atlas import prepare_atlas
 
 ROOT=Path(__file__).resolve().parent.parent
 GEN=ROOT/"src/generated"
@@ -142,6 +143,6 @@ export function wakeBackground(canvas){
     (GEN/"wake-background.png").write_bytes(b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",W,H,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(pixels,9))+chunk(b"IEND",b""))
 
 if __name__=="__main__":
-    verify_sources();torus();wake()
+    verify_sources();torus();wake();prepare_atlas()
     (GEN/"bml-poster.svg").write_text(subprocess.check_output(["node",str(ROOT/"src/lib/bml-poster.mjs")],text=True,cwd=ROOT))
     print("Verified public island sources and generated exact wake table / torus diagnostic.")

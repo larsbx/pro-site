@@ -281,6 +281,13 @@
               "target": "mandelbrot-wake",
               "title": "Mandelbrot wake viewer",
               "description": "Exact wake fractions from Math-vizops with a numerical display."
+            },
+            {
+              "id": "44.13",
+              "kind": "demo",
+              "target": "mandelbrot-atlas",
+              "title": "Ray address atlas",
+              "description": "Linked parameter plane, emitted separator graphs and finite incidence rows; numerical placement only."
             }
           ]
         }

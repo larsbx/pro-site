@@ -2,13 +2,14 @@
 import TorusIsland from "../components/islands/TorusIsland.jsx";
 import BmlIsland from "../components/islands/BmlIsland.jsx";
 import WakeIsland from "../components/islands/WakeIsland.jsx";
+import AtlasIsland from "../components/islands/AtlasIsland.jsx";
 const { html } = Astro.props;
 // The reviewed Python catalogue generator supplies static, evidence-bound
 // document fragments. Astro composes the shell and hydrates only live displays.
 const head = html.match(/<head>([\s\S]*?)<\/head>/)?.[1];
 const body = html.match(/<body id="top">([\s\S]*?)<\/body>/)?.[1];
 if(!head || !body) throw Error("Missing generated document shell");
-const marker = /<!--ASTRO_ISLAND:(torus|bml|wake)-->/g;
+const marker = /<!--ASTRO_ISLAND:(torus|bml|wake|atlas)-->/g;
 const parts=[];
 let pos=0;
 for(const m of body.matchAll(marker)){
@@ -25,6 +26,7 @@ parts.push({html:body.slice(pos)});
     {parts.map(part => "html" in part ? <Fragment set:html={part.html}/> :
       part.island==="torus" ? <div class="island-lead" data-live-demo="torus"><TorusIsland client:visible={{rootMargin:"150px"}}/></div> :
       part.island==="bml" ? <div class="island-lead" data-live-demo="bml"><BmlIsland client:visible={{rootMargin:"150px"}}/></div> :
+      part.island==="atlas" ? <div class="island-lead" data-live-demo="atlas"><AtlasIsland client:visible={{rootMargin:"150px"}}/></div> :
       <div class="island-lead" data-live-demo="wake"><WakeIsland client:visible={{rootMargin:"150px"}}/></div>
     )}
   </body>

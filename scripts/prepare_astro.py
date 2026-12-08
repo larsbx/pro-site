@@ -26,4 +26,6 @@ for dir in ("assets","data","demos"):
         if f.is_file() and f.suffix in {".js",".css",".svg",".json",".csv",".html"} and f.name!="package.json":
             shutil.copyfile(f,public/dir/f.name)
 shutil.copyfile(ROOT/"src/generated/wake-background.png",public/"assets/wake-background.png")
+for filename in ("atlas-exact.json","atlas-data.json"):
+    shutil.copyfile(ROOT/"src/generated"/filename,public/"data"/filename)
 print("Astro content and public assets staged.")
