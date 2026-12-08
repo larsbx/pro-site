@@ -1,0 +1,11 @@
+---
+import {readFileSync} from "node:fs";
+import PortfolioPage from "../../layouts/PortfolioPage.astro";
+import directory from "../../../data/decimal-index.json";
+export function getStaticPaths(){
+  return directory.areas.flatMap(a=>a.categories.flatMap(c=>c.entries.filter(e=>e.kind==="project").map(e=>({params:{id:e.id}}))));
+}
+const {id}=Astro.params;
+const html=readFileSync(process.cwd()+`/src/generated/pages/records/${id}.html`,"utf8");
+---
+<PortfolioPage html={html}/>

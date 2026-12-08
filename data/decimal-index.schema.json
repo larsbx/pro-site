@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portfolio numbered register",
+  "type": "object",
+  "required": ["schema_version", "inspiration", "areas"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "inspiration": {
+      "type": "object",
+      "required": ["label", "url"],
+      "additionalProperties": false,
+      "properties": {"label": {"type": "string"}, "url": {"const": "https://johnnydecimal.com/documentation"}}
+    },
+    "areas": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/area"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "minLength": 1},
+    "target": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "recordId": {"type": "string", "pattern": "^[0-9]{2}\\.(1[1-9]|[2-9][0-9])$"},
+    "entry": {
+      "oneOf": [
+        {"type": "object", "required": ["id", "kind", "target"], "additionalProperties": false, "properties": {"id": {"$ref": "#/$defs/recordId"}, "kind": {"const": "project"}, "target": {"$ref": "#/$defs/target"}}},
+        {"type": "object", "required": ["id", "kind", "target", "title", "description"], "additionalProperties": false, "properties": {"id": {"$ref": "#/$defs/recordId"}, "kind": {"enum": ["section", "demo"]}, "target": {"$ref": "#/$defs/target"}, "title": {"$ref": "#/$defs/text"}, "description": {"$ref": "#/$defs/text"}}}
+      ]
+    },
+    "category": {
+      "type": "object", "required": ["id", "title", "entries"], "additionalProperties": false,
+      "properties": {"id": {"type": "string", "pattern": "^[0-9][1-9]$"}, "title": {"$ref": "#/$defs/text"}, "entries": {"type": "array", "minItems": 1, "maxItems": 89, "items": {"$ref": "#/$defs/entry"}}}
+    },
+    "area": {
+      "type": "object", "required": ["id", "title", "description", "categories"], "additionalProperties": false,
+      "properties": {"id": {"enum": ["00", "10", "20", "30", "40"]}, "title": {"$ref": "#/$defs/text"}, "description": {"$ref": "#/$defs/text"}, "categories": {"type": "array", "minItems": 1, "maxItems": 9, "items": {"$ref": "#/$defs/category"}}}
+    }
+  }
+}

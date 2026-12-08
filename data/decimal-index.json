@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "inspiration": {
+    "label": "Johnny.Decimal numbering concepts",
+    "url": "https://johnnydecimal.com/documentation"
+  },
+  "areas": [
+    {
+      "id": "00",
+      "title": "Portfolio & evidence",
+      "description": "Orientation, approach and how to interpret the evidence.",
+      "categories": [
+        {
+          "id": "01",
+          "title": "Portfolio guide",
+          "entries": [
+            {
+              "id": "01.11",
+              "kind": "section",
+              "target": "welcome",
+              "title": "Welcome",
+              "description": "Who I am and how to navigate the research register."
+            },
+            {
+              "id": "01.12",
+              "kind": "section",
+              "target": "projects",
+              "title": "Master index",
+              "description": "Browse and search the numbered public project records."
+            },
+            {
+              "id": "01.13",
+              "kind": "section",
+              "target": "approach",
+              "title": "Approach",
+              "description": "Explicit definitions, reproducibility and independent authority."
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "title": "Evidence policy",
+          "entries": [
+            {
+              "id": "02.11",
+              "kind": "section",
+              "target": "evidence",
+              "title": "Research maturity",
+              "description": "Interpret formal results, finite certificates, tests, prototypes and drafts."
+            },
+            {
+              "id": "02.12",
+              "kind": "section",
+              "target": "metadata",
+              "title": "Download the register",
+              "description": "Machine-readable data, permanent IDs, pinned source identities and schemas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "title": "Mathematical research",
+      "description": "Exact mathematics, discrete dynamics and formal theoretical work.",
+      "categories": [
+        {
+          "id": "11",
+          "title": "Discrete dynamics",
+          "entries": [
+            {
+              "id": "11.11",
+              "kind": "project",
+              "target": "pisot"
+            },
+            {
+              "id": "11.12",
+              "kind": "project",
+              "target": "traffic"
+            },
+            {
+              "id": "11.13",
+              "kind": "project",
+              "target": "mandelbrot"
+            }
+          ]
+        },
+        {
+          "id": "12",
+          "title": "Geometry & constructions",
+          "entries": [
+            {
+              "id": "12.11",
+              "kind": "project",
+              "target": "fujimoto"
+            }
+          ]
+        },
+        {
+          "id": "13",
+          "title": "Formal reasoning",
+          "entries": [
+            {
+              "id": "13.11",
+              "kind": "project",
+              "target": "ida"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "title": "Practical software",
+      "description": "Verified foundations, reusable infrastructure and learning tools.",
+      "categories": [
+        {
+          "id": "21",
+          "title": "Executable foundations",
+          "entries": [
+            {
+              "id": "21.11",
+              "kind": "project",
+              "target": "lean-goose"
+            },
+            {
+              "id": "21.12",
+              "kind": "project",
+              "target": "finite-kernels"
+            },
+            {
+              "id": "21.13",
+              "kind": "project",
+              "target": "spruce-goose"
+            },
+            {
+              "id": "21.14",
+              "kind": "project",
+              "target": "math-vizops"
+            }
+          ]
+        },
+        {
+          "id": "22",
+          "title": "Learning operations",
+          "entries": [
+            {
+              "id": "22.11",
+              "kind": "project",
+              "target": "school-ops"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "title": "Cooperative infrastructure",
+      "description": "Business platforms, independently held authority and evidence boundaries.",
+      "categories": [
+        {
+          "id": "31",
+          "title": "Business coordination",
+          "entries": [
+            {
+              "id": "31.11",
+              "kind": "project",
+              "target": "biz-kit"
+            },
+            {
+              "id": "31.12",
+              "kind": "project",
+              "target": "workflo"
+            }
+          ]
+        },
+        {
+          "id": "32",
+          "title": "Governance & obligations",
+          "entries": [
+            {
+              "id": "32.11",
+              "kind": "project",
+              "target": "estate"
+            },
+            {
+              "id": "32.12",
+              "kind": "project",
+              "target": "hawala"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "title": "Interactive laboratory",
+      "description": "Local demonstrations of finite calculations, evidence rules and paper motifs.",
+      "categories": [
+        {
+          "id": "41",
+          "title": "Exact dynamics",
+          "entries": [
+            {
+              "id": "41.11",
+              "kind": "demo",
+              "target": "substitution",
+              "title": "Literal substitution explorer",
+              "description": "Exact finite words, letter counts and incidence matrices."
+            },
+            {
+              "id": "41.12",
+              "kind": "demo",
+              "target": "field-orbit",
+              "title": "Prime-field orbit notebook",
+              "description": "Exact preperiods and cycles over selectable small prime fields."
+            },
+            {
+              "id": "41.13",
+              "kind": "demo",
+              "target": "bml",
+              "title": "BML traffic torus",
+              "description": "Classic and train rules on a finite periodic traffic grid."
+            }
+          ]
+        },
+        {
+          "id": "42",
+          "title": "Evidence rules",
+          "entries": [
+            {
+              "id": "42.11",
+              "kind": "demo",
+              "target": "evidence-gate",
+              "title": "Evidence lifecycle",
+              "description": "Synthetic source and policy identities; verification and invalidation."
+            }
+          ]
+        },
+        {
+          "id": "43",
+          "title": "Paper geometry",
+          "entries": [
+            {
+              "id": "43.11",
+              "kind": "demo",
+              "target": "fold-lab",
+              "title": "Fujimoto fold laboratory",
+              "description": "Reused local folding constructions and convergence experiments."
+            },
+            {
+              "id": "43.12",
+              "kind": "demo",
+              "target": "paper-motifs",
+              "title": "Paper-motif parameter lab",
+              "description": "Reused nonstructural paper-motif explorer and printable specimens."
+            }
+          ]
+        },
+        {
+          "id": "44",
+          "title": "Diagnostic views",
+          "entries": [
+            {
+              "id": "44.11",
+              "kind": "demo",
+              "target": "upstream-orbit",
+              "title": "Pisot torus-leaf viewer",
+              "description": "Linked original diagnostic viewer; not a spectral certificate."
+            },
+            {
+              "id": "44.12",
+              "kind": "demo",
+              "target": "mandelbrot-wake",
+              "title": "Mandelbrot wake viewer",
+              "description": "Exact wake fractions from Math-vizops with a numerical display."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

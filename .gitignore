@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.browser-check/
+node_modules/
+.astro/
+.astro-public/
+.astro-cache/
+src/generated/pages/
+node_modules
+.sites-runtime/
+# Local builds, hosting identity and review-only assets
+dist/
+.openai/
+.torus-review/
+.torus-bundle-*/
+review/

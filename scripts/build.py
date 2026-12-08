@@ -1,0 +1,646 @@
+#!/usr/bin/env python3
+"""Build the dependency-free public portfolio from the reviewed project catalogue.
+
+The output is deterministic. No network access, deployment, or upstream execution.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import csv
+from datetime import date
+from hashlib import sha256
+import html
+import io
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import urlparse
+from functools import lru_cache
+import xml.etree.ElementTree as ET
+import portfolio_index as idx
+
+ROOT = Path(__file__).resolve().parent.parent
+CATALOG = ROOT / "data/projects.json"
+PROVENANCE = ROOT / "data/demo-provenance.json"
+VISUAL_PREVIEWS = ROOT / "data/visual-previews.json"
+HEX40 = re.compile(r"^[0-9a-f]{40}$")
+HEX64 = re.compile(r"^[0-9a-f]{64}$")
+SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+REPO = re.compile(r"^larsbx/[A-Za-z0-9._-]+$")
+DEMO_IDS = {"substitution", "field-orbit", "evidence-gate", "fold-lab", "paper-motifs", "upstream-orbit", "bml", "mandelbrot-wake"}
+
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+def load_catalog():
+    return json.loads(CATALOG.read_text(encoding="utf-8"))
+
+def validate(data, *, check_files=True):
+    """Strict, offline catalogue checks. Does not infer upstream status."""
+    require(data.get("schema_version") == 1, "catalogue version")
+    profile = data["profile"]
+    require(profile["github"] == "https://github.com/larsbx", "public profile URL")
+    require(bool(HEX40.fullmatch(profile["portfolio_base"])), "portfolio base commit")
+    require(bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", profile["snapshot"])), "snapshot date")
+    date.fromisoformat(profile["snapshot"])
+    cats = {x["id"]: x for x in data["categories"]}
+    mats = {x["id"]: x for x in data["maturities"]}
+    kinds = {x["id"]: x for x in data["claim_kinds"]}
+    require(set(cats) == {"research", "software", "cooperative"}, "category set")
+    require(set(mats) == {"formal", "finite", "tested", "prototype", "draft"}, "maturity set")
+    require(len(cats) == len(data["categories"]) and len(mats) == len(data["maturities"]), "duplicate classes")
+    projects = data["projects"]
+    require(isinstance(projects, list) and len(projects) >= 3, "project inventory")
+    seen, repos, featured = set(), set(), []
+    for p in projects:
+        pid = p["id"]
+        require(bool(SLUG.fullmatch(pid)) and pid not in seen, f"bad/duplicate project: {pid}")
+        seen.add(pid)
+        require(p["category"] in cats and p["maturity"] in mats, f"classification: {pid}")
+        require(p["visibility"] == "public" and bool(REPO.fullmatch(p["repo"])), f"public source only: {pid}")
+        require(p["repo"] not in repos, f"duplicate repo: {pid}")
+        repos.add(p["repo"])
+        require(bool(HEX40.fullmatch(p["revision"])), f"revision: {pid}")
+        require(isinstance(p["featured"], bool), f"featured flag: {pid}")
+        if p["featured"]:
+            featured.append(p["category"])
+        for field in ("title","deck","highlight","scope_note","boundary","next"):
+            require(isinstance(p[field], str) and p[field].strip(), f"missing {field}: {pid}")
+        require(len(p["overview"]) >= 2 and all(isinstance(v,str) and v.strip() for v in p["overview"]), f"substantive overview: {pid}")
+        require(p["stack"] and len(set(p["stack"])) == len(p["stack"]), f"empty/duplicate tags: {pid}")
+        require(set(p["demos"]) <= DEMO_IDS, f"unknown demo: {pid}")
+        sources = {}
+        for src in p["sources"]:
+            sid = src["id"]
+            require(bool(SLUG.fullmatch(sid)) and sid not in sources, f"source id: {pid}/{sid}")
+            require(src["label"].strip() and src["note"].strip(), f"source description: {pid}/{sid}")
+            require(bool(HEX40.fullmatch(src["revision"])), f"source revision: {pid}/{sid}")
+            parsed = urlparse(src["url"])
+            prefix = "/" + p["repo"] + "/"
+            require(parsed.scheme == "https" and parsed.netloc == "github.com" and not parsed.query and not parsed.fragment and parsed.path.startswith(prefix), f"non-canonical source URL: {pid}/{sid}")
+            suffix = parsed.path[len(prefix):]
+            if src["kind"] in {"source", "proof", "receipt", "demo"}:
+                require(suffix.startswith("blob/" + src["revision"] + "/") and "state" not in src and bool(HEX40.fullmatch(src.get("blob_sha",""))), f"mutable/invalid source: {pid}/{sid}")
+            elif src["kind"] == "workflow":
+                require(bool(re.fullmatch(r"actions/runs/\d+", suffix)) and "blob_sha" not in src and src.get("state") in {"success","failure","queued","in_progress","cancelled","skipped"}, f"workflow identity/outcome: {pid}/{sid}")
+            elif src["kind"] == "pull-request":
+                require(bool(re.fullmatch(r"pull/\d+", suffix)) and "blob_sha" not in src and src.get("state") in {"merged","draft","open","closed"}, f"PR identity/status: {pid}/{sid}")
+            else:
+                raise ValueError(f"unknown source type: {pid}/{sid}")
+            sources[sid] = src
+        require(len(sources) >= 1, f"missing sources: {pid}")
+        require(p["highlight_sources"] and len(set(p["highlight_sources"]))==len(p["highlight_sources"]) and set(p["highlight_sources"]) <= sources.keys(), f"unbound selected result: {pid}")
+        require(len(p["claims"]) >= 2, f"missing claims: {pid}")
+        used = set()
+        for claim in p["claims"]:
+            require(claim["kind"] in kinds and claim["title"].strip() and claim["text"].strip(), f"claim shape: {pid}")
+            require(bool(claim["sources"]) and set(claim["sources"]) <= sources.keys(), f"unbound claim: {pid}/{claim['title']}")
+            require(len(set(claim["sources"])) == len(claim["sources"]), f"duplicate claim source: {pid}")
+            used.update(claim["sources"])
+            if claim["kind"] == "check":
+                require(any(sources[v]["kind"] == "workflow" for v in claim["sources"]), f"hosted claim lacks workflow: {pid}")
+        require(used, f"no supported claims: {pid}")
+    require(sorted(featured) == sorted(cats), "one featured project per discipline")
+    if check_files:
+        provenance = json.loads(PROVENANCE.read_text(encoding="utf-8"))
+        require(provenance["schema_version"] == 1 and len(provenance["demos"]) == 2, "demo provenance")
+        for d in provenance["demos"]:
+            path = ROOT / d["path"]
+            require(path.parent == ROOT / "demos" and path.is_file(), f"missing demo: {path}")
+            require(HEX40.fullmatch(d["source_commit"]) and HEX40.fullmatch(d["source_git_blob"]), f"invalid upstream blob: {path}")
+            require(HEX64.fullmatch(d["source_sha256"]) and HEX64.fullmatch(d["vendored_sha256"]), f"invalid digest: {path}")
+            require(d["source_url"].startswith("https://github.com/larsbx/fujimoto-oragami-theory-research/blob/" + d["source_commit"] + "/lab/"), f"invalid reuse source: {path}")
+            require(sha256(path.read_bytes()).hexdigest() == d["vendored_sha256"], f"vendored lab drift: {path}")
+    if check_files:
+        visuals()
+    return data
+
+def outside(url, label, cls=""):
+    return f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer" class="{esc(cls)}">{esc(label)}</a>'
+
+def badge(id, maturities):
+    return f'<span class="badge badge--{esc(id)}">{esc(maturities[id]["label"])}</span>'
+
+# Presentation-only summaries. Detailed public evidence stays in projects.json
+# and in the named record. These are subjects, not new research claims.
+INDEX_SUMMARIES = {
+    "pisot": "Spectral theory of substitutions.",
+    "traffic": "Discrete traffic and queue models.",
+    "mandelbrot": "Exact algebraic orbit certificates.",
+    "fujimoto": "Fold geometry and calibration.",
+    "ida": "Context, obligation and provenance.",
+    "lean-goose": "Bounded expression checking.",
+    "finite-kernels": "Exact arithmetic and finite certificates.",
+    "spruce-goose": "Worker pools and trace validation.",
+    "school-ops": "Curriculum and assessment tooling.",
+    "biz-kit": "Composable business infrastructure.",
+    "workflo": "Host-backed cooperative task boards.",
+    "estate": "Source-bound verification and authority.",
+    "hawala": "Bilateral obligations and settlement models.",
+    "math-vizops": "Source-bound mathematical visualization.",
+}
+AREA_LABELS = {"00":"Notes", "10":"Research", "20":"Software",
+               "30":"Cooperative infrastructure", "40":"Labs"}
+
+def search_text(p):
+    # Hidden text retains full-catalogue keyword lookup on the compact index.
+    return " ".join([p["id"],p["title"],p["deck"],p["highlight"],p["scope_note"],
+        p["boundary"],p["next"],*p["stack"],*p["overview"],
+        *(c["title"]+" "+c["text"] for c in p["claims"]),
+        *(r["label"]+" "+r["note"] for r in p["sources"])])
+
+@lru_cache(maxsize=1)
+def visuals():
+    data=json.loads(VISUAL_PREVIEWS.read_text(encoding="utf-8"))
+    require(data["schema_version"]==1,"visual preview schema")
+    v={x["id"]:x for x in data["previews"]}
+    require(len(v)==len(data["previews"])==5 and set(v)=={"substitution","field-orbit","evidence-gate","paper-motifs","fold-lab"},"visual coverage")
+    ns="{http://www.w3.org/2000/svg}"
+    for d,r in v.items():
+        expected={"paper-motifs":"demos/mechanical-metamaterials.html","fold-lab":"demos/fold-lab.html"}.get(d,"assets/models.js")
+        require(r["source"]==expected and sha256((ROOT/expected).read_bytes()).hexdigest()==r["sha256"],f"visual source drift: {d}")
+        require(r["scope"] and r["alt"] and r["params"],f"visual scope: {d}")
+        svg=ET.fromstring(r["svg"])
+        require(svg.tag==ns+"svg" and svg.attrib.get("role")=="img" and svg.attrib.get("aria-label")==r["alt"],f"visual accessibility: {d}")
+        for e in svg.iter():
+            require(e.tag in {ns+t for t in ("svg","rect","circle","line","polygon","text","path")},f"unexpected preview markup: {d}")
+            require(all("href" not in k.lower() and not k.lower().startswith("on") and "url(" not in val.lower() and k!="id" for k,val in e.attrib.items()),f"nonlocal/duplicate preview state: {d}")
+    return v
+
+LIVE_PRIMARY={"pisot":"upstream-orbit","traffic":"bml","mandelbrot":"mandelbrot-wake","math-vizops":"mandelbrot-wake"}
+LIVE_MARKERS={"upstream-orbit":"torus","bml":"bml","mandelbrot-wake":"wake"}
+
+def project_visual_ids(p):
+    ds=[d for d in p["demos"] if d in visuals() or d in LIVE_MARKERS]
+    primary=LIVE_PRIMARY.get(p["id"])
+    if primary in ds:
+        ds.remove(primary); ds.insert(0,primary)
+    elif "paper-motifs" in ds:
+        ds.remove("paper-motifs");ds.insert(0,"paper-motifs")
+    return ds
+
+@lru_cache(maxsize=1)
+def live_preview(d):
+    if d=="upstream-orbit":
+        svg=(ROOT/"src/generated/torus-poster.svg").read_text()
+        return {"title":"Torus diagnostic","alt":"Default PSC torus diagnostic using the embedded named evidence.","svg":svg.replace('class="psc-ssr"','class="preview-art"')}
+    if d=="bml":
+        return {"title":"BML traffic","alt":"Source-seeded BML state on a 48 by 32 periodic grid.","svg":(ROOT/"src/generated/bml-poster.svg").read_text().strip()}
+    if d=="mandelbrot-wake":
+        return {"title":"Mandelbrot wake","alt":"Numerical Mandelbrot backdrop from the math-vizops wake display.","svg":'<svg viewBox="0 0 350 235" class="preview-art" role="img" aria-label="Numerical Mandelbrot backdrop, not a certificate"><image href="'+data_uri(ROOT/"src/generated/wake-background.png","image/png")+'" width="350" height="235"/></svg>'}
+    raise ValueError(d)
+
+def get_visual(d):
+    return visuals()[d] if d in visuals() else live_preview(d)
+
+def lead_visual(d,href,*,project=None,caption=False):
+    v=get_visual(d)
+    label=f"Open {project}" if project else f"Open {v['title']}"
+    text=f'<span class="visual-caption">{esc(v["title"])}</span>' if caption else ""
+    return f'<a class="entry-visual" data-visual-id="{esc(d)}" href="{esc(href)}" aria-label="{esc(label+": "+v["alt"])}">{v["svg"]}{text}</a>'
+
+def island_marker(d):
+    return '<!--ASTRO_ISLAND:'+LIVE_MARKERS[d]+'-->'
+
+def record_visuals(p,*,astro=False):
+    links=[];live=""
+    for d in project_visual_ids(p):
+        if astro and d==LIVE_PRIMARY.get(p["id"]):
+            live=island_marker(d);continue
+        href={"paper-motifs":"../demos/mechanical-metamaterials.html","fold-lab":"../demos/fold-lab.html"}.get(d,"../index.html#demo-"+d)
+        links.append(lead_visual(d,href,caption=True))
+    return live+('<div class="record-visuals" aria-label="Demonstrations">'+"".join(links)+'</div>' if links else "")
+
+def lab_thumb(d):
+    return f'<span class="lab-thumb" data-visual-id="{esc(d)}">{get_visual(d)["svg"]}</span>'
+
+def sigma_word(k, steps, seed):
+    rules = {"0":"1", "1":"0"+"1"*k+"2", "2":"001"}
+    word = seed
+    for _ in range(steps):
+        word = "".join(rules[ch] for ch in word)
+    return word
+
+def case_body(p, data, *, prefix="", full=False):
+    """One source of truth for the inline disclosure and numbered record page."""
+    kinds = {x["id"]:x for x in data["claim_kinds"]}
+    src = {x["id"]:x for x in p["sources"]}
+    h = "h2" if full else "h4"
+    ch = "h3" if full else "h4"
+    claims=[]
+    for c in p["claims"]:
+        links="".join(outside(src[s]["url"],src[s]["label"]) for s in c["sources"])
+        claims.append(f"""<li><span class="claim-kind">{esc(kinds[c['kind']]['label'])}</span>
+            <{ch}>{esc(c['title'])}</{ch}><p>{esc(c['text'])}</p><div class="evidence-links" aria-label="Supporting sources">{links}</div></li>""")
+    source_entries=[]
+    kind_display={"source":"Source","proof":"Proof / research note","receipt":"Historical receipt","demo":"Demo source","pull-request":"PR head","workflow":"Run revision"}
+    for source in p["sources"]:
+        state=f'<span class="state-{esc(source["state"])}">{esc(source["state"].replace("_"," "))}</span>' if "state" in source else ""
+        blob=f'<span title="Git blob {esc(source["blob_sha"])}">blob <code>{esc(source["blob_sha"][:8])}</code></span>' if "blob_sha" in source else ""
+        source_entries.append(f"""<li>{outside(source['url'],source['label'])}
+        <div class="source-meta"><span>{esc(kind_display[source["kind"]])}</span><code title="{esc(source["revision"])}">{esc(source["revision"][:12])}</code>{blob}{state}</div>
+        <p class="source-note">{esc(source["note"])}</p></li>""")
+    index=idx.load_index()
+    demos=[]
+    for d in p["demos"]:
+        if full and d in project_visual_ids(p): continue  # Already linked by the lead visual.
+        a,c,e=idx.lookup(index,"demo",d)
+        href=(prefix+"index.html" if prefix else "")+"#demo-"+d
+        demos.append(f'<a href="{esc(href)}"><code>{esc(e["id"])}</code> {esc(e["title"])}</a>')
+    demo_block=f'<div class="lab-links" aria-label="Related demonstrations">{"".join(demos)}</div>' if demos else ""
+    result_sources="".join(outside(src[s]["url"],"Source" if len(p["highlight_sources"])==1 else f"Source {i+1}") for i,s in enumerate(p["highlight_sources"]))
+    details=f"""<{h}>Overview</{h}><div class="case-copy">{''.join('<p>'+esc(x)+'</p>' for x in p["overview"])}</div>
+      <{h}>Evidence</{h}><ol class="claims">{''.join(claims)}</ol>
+      <aside class="boundary"><{h}>Limits</{h}><p>{esc(p["boundary"])}</p></aside>
+      <aside class="next"><{h}>Next</{h}><p>{esc(p["next"])}</p></aside>
+      <ul class="tags" aria-label="Methods">{''.join('<li>'+esc(t)+'</li>' for t in p["stack"])}</ul>"""
+    return f"""<div class="case-content">
+      <div class="project-result"><strong>{esc(p["highlight"])}</strong><div class="evidence-links">{result_sources}</div></div>
+      <p class="project-limit"><strong>Scope:</strong> {esc(p["scope_note"])}</p>
+      {demo_block}
+      <div class="card-source-foot">{outside('https://github.com/'+p['repo'],'Repository')}<code title="Inspected public main: {esc(p['revision'])}">{esc(p['revision'][:8])}</code></div>
+      <details class="sources-details evidence-details"><summary>Evidence ({len(p["claims"])})</summary><div class="case-content evidence-content">{details}</div></details>
+      <details class="sources-details"><summary>Sources ({len(p["sources"])})</summary><ul class="source-list">{''.join(source_entries)}</ul></details>
+    </div>"""
+
+
+def card(p, entry, data, *, standalone=False, astro=False):
+    mat={x["id"]:x for x in data["maturities"]}
+    href=idx.href_for(entry,standalone=standalone)
+    inline=f'<details class="case-study"><summary>Evidence</summary>{case_body(p,data)}</details>' if standalone else ""
+    ds=project_visual_ids(p)
+    live=astro and p["id"] in {"pisot","traffic","mandelbrot"}
+    visual=island_marker(LIVE_PRIMARY[p["id"]]) if live else (lead_visual(ds[0],href,project=p["title"]) if ds else "")
+    return f"""<article class="project-card directory-record{" island-entry" if live else " has-visual" if ds else ""}" id="project-{esc(p['id'])}" data-category="{esc(p['category'])}" data-maturity="{esc(p['maturity'])}" data-decimal-id="{esc(entry['id'])}" data-search-text="{esc(search_text(p))}">
+      {visual}
+      <div class="record-entry">
+        <a class="record-number" id="{esc(entry['id'])}" href="{esc(href)}" aria-label="Record {esc(entry['id'])}: {esc(p['title'])}">{esc(entry['id'])}</a>
+        <div class="record-summary"><h3><a href="{esc(href)}">{esc(p["title"])}</a></h3>
+          <p class="project-deck">{esc(INDEX_SUMMARIES[p["id"]])}</p>
+        </div>
+        <div class="entry-scope">{badge(p["maturity"],mat)}</div>
+      </div>
+      {inline}
+    </article>"""
+
+
+def field_orbit(p,c,x):
+    seen = {}
+    states = []
+    while x not in seen:
+        seen[x] = len(states)
+        states.append(x)
+        x = (x*x+c)%p
+    return states,seen[x],len(states)-seen[x],x
+
+def metric(value, label, id):
+    return f'<div class="metric"><strong id="{esc(id)}">{esc(value)}</strong><span>{esc(label)}</span></div>'
+
+def lab_section(projects, *, standalone=False):
+    index=idx.load_index()
+    lab_id=lambda d: esc(idx.lookup(index,"demo",d)[2]["id"])
+    psc = next(p for p in projects if p["id"]=="pisot")
+    finite = next(p for p in projects if p["id"]=="finite-kernels")
+    estate = next(p for p in projects if p["id"]=="estate")
+    fujimoto = next(p for p in projects if p["id"]=="fujimoto")
+    def url(p,s):
+        return next(v["url"] for v in p["sources"] if v["id"]==s)
+    word = sigma_word(3,3,"1")
+    prefix = word[:144]
+    tiles = "".join(f'<span class="tile tile-{ch}">{ch}</span>' for ch in prefix)
+    states,tail,period,repeat = field_orbit(17,2,0)
+    residue_grid = "".join(f'<span class="residue {"unvisited" if i not in states else "tail" if states.index(i)<tail else "cycle"}">{i}</span>' for i in range(17))
+    seq = '<span class="orbit-arrow">→</span>'.join(f'<span class="orbit-node {"tail" if i<tail else "cycle"}">{x}</span>' for i,x in enumerate(states)) + f'<span class="orbit-arrow">→</span><span class="orbit-node repeat">{repeat} ↻</span>'
+    fold_target = url(fujimoto,"fold-lab") if standalone else "demos/fold-lab.html"
+    paper_target = url(fujimoto,"paper-lab") if standalone else "demos/mechanical-metamaterials.html"
+    orbit_opts = "".join(f'<option value="{p}" {"selected" if p==17 else ""}>{p}</option>' for p in (5,7,11,17,29,37,61,97))
+    receipt_rows = "".join(f"""<div class="receipt-row">
+        <div><strong>{lane.title()}</strong><span class="gate-chip" id="gate-{lane}" data-state="missing">Missing</span><div class="id-line" id="gate-{lane}-identity">No receipt</div></div>
+        <div class="gate-actions" data-enhance hidden><button type="button" data-gate-event="record" data-lane="{lane}" data-result="passed" aria-label="Record simulated {lane.title()} pass">Pass</button><button type="button" data-gate-event="record" data-lane="{lane}" data-result="failed" aria-label="Record simulated {lane.title()} failure">Fail</button></div>
+        </div>""" for lane in ("lean","quint"))
+    return f"""
+    <section class="section lab-section" id="lab" aria-labelledby="lab-title">
+      <div class="container">
+        <div class="area-heading"><span class="area-code" id="area-40">40–49</span><h2 id="lab-title">Labs</h2></div>
+        <noscript><p class="noscript">Enable JavaScript to adjust parameters.</p></noscript>
+        <div class="lab-grid">
+          <div class="lab-category" id="category-41"><code>41</code> Exact dynamics</div>
+          <details class="lab-disclosure has-visual live-visual" id="demo-substitution"><summary>{lab_thumb('substitution')}<code id="{lab_id('substitution')}">{lab_id('substitution')}</code><span id="sigma-title">Literal substitution explorer</span></summary>
+          <article class="lab-card" aria-labelledby="sigma-title">
+            <div class="preview-box"><span class="preview-label" id="sigma-preview-label">{esc("Complete word ("+str(len(word))+" symbols)" if len(word)<=144 else "First 144 symbols")}</span><div class="tile-grid" id="sigma-word" aria-hidden="true">{tiles}</div><code class="word-readable" id="sigma-word-readout" aria-label="Word preview">{esc(prefix)}</code></div>
+            <span class="demo-tag">Finite illustration</span>
+            <div class="lab-controls" data-enhance hidden>
+              <div class="lab-control"><label for="sigma-k">Parameter k <output id="sigma-k-value" for="sigma-k">3</output></label><input id="sigma-k" type="range" min="2" max="7" value="3" step="1"></div>
+              <div class="lab-control"><label for="sigma-steps">Iterations <output id="sigma-steps-value" for="sigma-steps">3</output></label><input id="sigma-steps" type="range" min="0" max="5" value="3" step="1"></div>
+              <div class="lab-control select-control"><label for="sigma-seed">Seed letter</label><select id="sigma-seed"><option>0</option><option selected>1</option><option>2</option></select></div>
+            </div>
+            <p class="formula" id="sigma-rule">0 ↦ 1 · 1 ↦ 01112 · 2 ↦ 001</p>
+            <div class="demo-metrics four" aria-live="polite">
+              {metric(len(word),"Word length","sigma-length")}{metric(word.count("0"),"Letter 0","sigma-count-0")}{metric(word.count("1"),"Letter 1","sigma-count-1")}{metric(word.count("2"),"Letter 2","sigma-count-2")}
+            </div>
+
+            <div class="matrix-wrap">
+              <table class="matrix"><caption class="small">Incidence matrix M</caption><thead><tr><th scope="col">i / j</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th></tr></thead><tbody><tr><th scope="row">0</th><td>0</td><td>1</td><td>2</td></tr><tr><th scope="row">1</th><td>1</td><td id="sigma-matrix-k">3</td><td>1</td></tr><tr><th scope="row">2</th><td>0</td><td>1</td><td>0</td></tr></tbody></table>
+              <p>Column j counts letters in σₖ(j). det M = 2.</p>
+            </div>
+            <p class="lab-boundary"><strong>Limit:</strong> finite counts, not a coincidence, uniqueness or spectral proof.</p>
+            <div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','pisot')[2],standalone=standalone)}">Research</a>{outside(url(psc,"family"),"Family proof")}</div>
+          </article></details>
+          <details class="lab-disclosure has-visual live-visual" id="demo-field-orbit"><summary>{lab_thumb('field-orbit')}<code id="{lab_id('field-orbit')}">{lab_id('field-orbit')}</code><span id="orbit-title">Prime-field orbit notebook</span></summary>
+          <article class="lab-card" aria-labelledby="orbit-title">
+            <div class="preview-box">
+              <span class="preview-label">Field residues</span><div id="orbit-grid" class="orbit-grid" aria-hidden="true">{residue_grid}</div>
+              <div class="orbit-legend"><span><i class="tiny-dot tail"></i> Tail</span><span><i class="tiny-dot cycle"></i> Cycle</span><span><i class="tiny-dot"></i> Not visited</span></div>
+              <span class="preview-label">Ordered orbit → first repeat</span><div id="orbit-sequence" class="orbit-sequence" aria-hidden="true">{seq}</div>
+              <code id="orbit-readable" class="word-readable" aria-label="Ordered orbit">{esc(" → ".join(str(v) for v in states) + " → " + str(repeat) + " (first repeated value)")}</code>
+            </div>
+            <span class="demo-tag">Exact bounded computation</span>
+            <div class="lab-controls" data-enhance hidden>
+              <div class="lab-control select-control"><label for="orbit-p">Prime p</label><select id="orbit-p">{orbit_opts}</select></div>
+              <div class="lab-control"><label for="orbit-c">Parameter c <output id="orbit-c-value" for="orbit-c">2</output></label><input id="orbit-c" type="range" min="0" max="16" value="2" step="1"></div>
+              <div class="lab-control"><label for="orbit-seed">Start x <output id="orbit-seed-value" for="orbit-seed">0</output></label><input id="orbit-seed" type="range" min="0" max="16" value="0" step="1"></div>
+            </div>
+            <p class="formula" id="orbit-rule">x ↦ x² + 2 (mod 17)</p>
+            <div class="demo-metrics" aria-live="polite">{metric(tail,"Tail μ","orbit-tail")}{metric(period,"Period λ","orbit-period")}{metric(str(len(states))+"/17","Visited residues","orbit-visited")}</div>
+            <p class="lab-boundary"><strong>Limit:</strong> exact finite orbit, not an analytic Mandelbrot result or Mojo receipt.</p>
+            <div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','finite-kernels')[2],standalone=standalone)}">Research</a>{outside(url(finite,"orbit"),"Orbit contract")}</div>
+          </article></details>
+          <details class="lab-disclosure has-visual" id="demo-bml"><summary>{lab_thumb('bml')}<code id="{lab_id('bml')}">{lab_id('bml')}</code><span>BML traffic torus</span></summary><div class="note-content"><div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','traffic')[2],standalone=standalone)}">Open BML</a>{outside(url(next(p for p in projects if p["id"]=="traffic"),"bml-sim"),"Source")}</div></div></details>
+          <div class="lab-category" id="category-42"><code>42</code> Evidence rules</div>
+          <details class="lab-disclosure has-visual live-visual" id="demo-evidence-gate"><summary>{lab_thumb('evidence-gate')}<code id="{lab_id('evidence-gate')}">{lab_id('evidence-gate')}</code><span id="gate-title">Evidence lifecycle</span></summary>
+          <article class="lab-card gate-card" aria-labelledby="gate-title">
+            <span class="demo-tag">Simulation</span>
+            <p class="small">Both receipts must match the current source and policy.</p>
+            <div class="gate-layout">
+              <div class="gate-block">
+                <div class="gate-revisions"><div><span>Source identity</span><strong id="gate-source">S1</strong></div><div><span>Policy identity</span><strong id="gate-policy">P1</strong></div></div>
+                <div class="gate-actions" data-enhance hidden><button type="button" data-gate-event="revise-source">Revise source</button><button type="button" data-gate-event="revise-policy">Revise policy</button><button type="button" data-gate-event="reset">Reset</button></div>
+                <p class="small muted">Pass both lanes, verify, then revise the source.</p>
+                <div class="gate-actions" data-enhance hidden><button class="verify-button" type="button" data-gate-event="verify">Try verification</button></div>
+              </div>
+              <div class="gate-block">
+                <div class="receipt-table" aria-label="Simulated verification observations">{receipt_rows}</div>
+                <div class="gate-status" aria-live="polite" aria-atomic="true">
+                  <div><small>Verification flag</small><span id="gate-verified" class="gate-chip" data-state="missing">Not verified</span><small id="gate-eligible">Not eligible</small></div>
+                  <div><small>Domain authority</small><strong id="gate-authority">Unchanged · none</strong></div>
+                  <div class="message" id="gate-message">No verification receipts recorded.</div>
+                </div>
+              </div>
+            </div>
+            <p class="lab-boundary"><strong>Limit:</strong> simulated receipts only. No proofs, signatures or authority.</p>
+            <div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','estate')[2],standalone=standalone)}">Estate</a><a href="{idx.href_for(idx.lookup(index,'project','biz-kit')[2],standalone=standalone)}">Biz-kit</a>{outside(url(estate,"formal"),"Formal model")}</div>
+          </article></details>
+        </div>
+        <div class="existing-labs">
+          <div class="lab-category" id="category-43"><code>43</code> Paper geometry</div>
+          <details class="lab-disclosure has-visual" id="demo-fold-lab"><summary>{lab_thumb('fold-lab')}<code id="{lab_id('fold-lab')}">{lab_id('fold-lab')}</code><span>Fujimoto fold laboratory</span></summary><div class="note-content"><div class="lab-links"><a href="{esc(fold_target)}" target="_blank" rel="noopener noreferrer">Open lab</a>{outside(url(fujimoto,"fold-lab"),"Original source")}</div><p class="small">Mathematical fold programs, not physical measurements.</p></div></details>
+          <details class="lab-disclosure has-visual" id="demo-paper-motifs"><summary>{lab_thumb('paper-motifs')}<code id="{lab_id('paper-motifs')}">{lab_id('paper-motifs')}</code><span>Paper-motif parameter lab</span></summary><div class="note-content"><div class="lab-links"><a href="{esc(paper_target)}" target="_blank" rel="noopener noreferrer">Open lab</a>{outside(url(fujimoto,"paper-lab"),"Original source")}</div><p class="small">7-, 9-, 12- and 30-sided local gluing. No structural or continuous-folding claim.</p></div></details>
+          <div class="lab-category" id="category-44"><code>44</code> Diagnostic views</div>
+          <details class="lab-disclosure has-visual" id="demo-upstream-orbit"><summary>{lab_thumb('upstream-orbit')}<code id="{lab_id('upstream-orbit')}">{lab_id('upstream-orbit')}</code><span>Pisot torus-leaf viewer</span></summary><div class="note-content"><div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','pisot')[2],standalone=standalone)}">Open torus</a>{outside(url(psc,"viewer"),"Source")}</div><p class="small">Diagnostic only.</p></div></details>
+          <details class="lab-disclosure has-visual" id="demo-mandelbrot-wake"><summary>{lab_thumb('mandelbrot-wake')}<code id="{lab_id('mandelbrot-wake')}">{lab_id('mandelbrot-wake')}</code><span>Mandelbrot wake viewer</span></summary><div class="note-content"><div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','math-vizops')[2],standalone=standalone)}">Open wake</a>{outside(url(next(p for p in projects if p["id"]=="math-vizops"),"wake-view"),"Source")}</div><p class="small">Exact fractions; numerical backdrop.</p></div></details>
+          <p class="lab-foot"><a href="{esc(data_uri(PROVENANCE) if standalone else 'data/demo-provenance.json')}">Lab provenance</a></p>
+        </div>
+      </div>
+    </section>"""
+
+def data_uri(path, mime="application/json"):
+    return "data:"+mime+";base64,"+base64.b64encode(path.read_bytes()).decode("ascii")
+
+def nav_tree(index,data,*,prefix="",current=None,standalone=False):
+    home=current is None
+    mount="" if home else prefix+"index.html"
+    groups=[]
+    for area in index["areas"]:
+        active=not home and current["id"][0]==area["id"][0]
+        cats=[]
+        for cat in area["categories"]:
+            links=[]
+            for e in cat["entries"]:
+                href=idx.href_for(e,prefix=prefix,standalone=standalone,home=home)
+                aria=' aria-current="page"' if current and e["id"]==current["id"] else ""
+                links.append(f'<li><a href="{esc(href)}"{aria}><code>{esc(e["id"])}</code><span>{esc(idx.title_for(e,data))}</span></a></li>')
+            cats.append(f'<li class="tree-category"><a class="tree-category-link" href="{esc(mount)}#category-{esc(cat["id"])}"><code>{esc(cat["id"])}</code><span>{esc(cat["title"])}</span></a><ul>{"".join(links)}</ul></li>')
+        groups.append(f'<li class="tree-area"><details {"open" if active else ""}><summary><code>{esc(idx.span(area))}</code><span>{esc(AREA_LABELS[area["id"]])}</span></summary><ul>{"".join(cats)}</ul></details></li>')
+    return f'<nav class="tree-nav" aria-label="Numbered register"><a class="tree-home" href="{esc(mount)}#projects">Index</a><ul>{"".join(groups)}</ul></nav>'
+
+def document(data,index,body,*,current=None,standalone=False):
+    profile=data["profile"]
+    snap=date.fromisoformat(profile["snapshot"]).strftime("%d %b %Y")
+    prefix="" if current is None else "../"
+    home="#top" if current is None else "../index.html"
+    index_href="#projects" if current is None else "../index.html#projects"
+    lab_href="#lab" if current is None else "../index.html#lab"
+    search_id="project-search" if current is None else "record-search"
+    action="#projects" if standalone else prefix+"index.html#projects"
+    title=profile["name"]+" — Research register" if current is None else current["id"]+" "+idx.title_for(current,data)+" | "+profile["name"]
+    if standalone:
+        style="<style>\n"+(ROOT/"assets/styles.css").read_text()+"\n</style>"
+        script="<script>\n"+(ROOT/"assets/models.js").read_text()+"\n</script>\n<script>\n"+(ROOT/"assets/site.js").read_text()+"\n</script>"
+        metadata=data_uri(CATALOG)
+    else:
+        style=f'<link rel="stylesheet" href="{prefix}assets/styles.css"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">'
+        script=f'<script defer src="{prefix}assets/models.js"></script><script defer src="{prefix}assets/site.js"></script>'
+        metadata=prefix+"data/projects.json"
+    tree=nav_tree(index,data,prefix=prefix,current=current,standalone=standalone)
+    return "\n".join(line.rstrip() for line in f"""<!doctype html>
+<!-- Generated by scripts/build.py. Public evidence snapshot {esc(profile['snapshot'])}. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{esc(profile['description'])}">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f5f7f3">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(profile['description'])}">
+<meta property="og:type" content="website">
+<title>{esc(title)}</title>
+{style}
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{esc(home)}"><span class="brand-mark" aria-hidden="true">LB</span><span><strong>{esc(profile["name"])}</strong></span></a>
+    <nav class="header-links" aria-label="Primary links"><a href="{esc(index_href)}">Index</a><a href="{esc(lab_href)}">Labs</a>{outside(profile["github"],"GitHub")}</nav>
+    <form class="site-search" id="site-search-form" role="search" action="{esc(action)}" method="get" data-enhance hidden>
+      <label class="visually-hidden" for="{search_id}">Search work by ID or keyword</label>
+      <input type="search" id="{search_id}" name="q" placeholder="Search" autocomplete="off">
+      <button type="submit">Find</button><kbd title="Press slash to focus search">/</kbd>
+    </form>
+  </div>
+</header>
+<div class="doc-shell">
+  <aside class="desktop-index">
+    {tree}
+  </aside>
+  <details class="mobile-index"><summary>Contents</summary>{tree}</details>
+  <main class="document" id="main">{body}</main>
+</div>
+<footer class="site-footer"><div class="footer-inner"><span>Sources checked {esc(snap)} · Private preview</span><nav aria-label="Footer"><a href="{esc(home)}">Top</a><a href="{esc(metadata)}" download="projects.json">Data</a></nav></div></footer>
+{script}
+</body>
+</html>
+""".splitlines())+"\n"
+
+def evidence_and_approach(data,index,*,standalone=False):
+    projects=data["projects"];profile=data["profile"]
+    mats={x["id"]:x for x in data["maturities"]}
+    source_count=sum(len(p["sources"]) for p in projects)
+    snap=date.fromisoformat(profile["snapshot"])
+    date_long=str(snap.day)+snap.strftime(" %B %Y")
+    maturity_list="".join(f'<li>{badge(m["id"],mats)}<p>{esc(m["description"])}</p></li>' for m in data["maturities"])
+    link=lambda path: data_uri(ROOT/path) if standalone else path
+    return f"""
+    <section class="reading-section notes-section" aria-labelledby="notes-title">
+      <div class="area-heading"><span class="area-code">00–09</span><h2 id="notes-title">Notes</h2></div>
+      <details id="approach" class="note-record"><summary><code id="01.13">01.13</code><span>Approach</span></summary>
+        <div class="note-content"><ul class="principle-list">
+          <li>State assumptions and scope.</li>
+          <li>Separate proofs, tests and observations.</li>
+          <li>Preserve independent business authority and reviewable evidence. {outside(next(p for p in projects if p['id']=='biz-kit')['sources'][0]['url'],'Biz-kit principles')}</li>
+        </ul><p class="small">Numbering inspired by {outside(index["inspiration"]["url"],"Johnny.Decimal")}.</p></div>
+      </details>
+      <span id="category-02" class="anchor-alias"></span>
+      <details id="evidence" class="note-record"><summary><code id="02.11">02.11</code><span>Maturity</span></summary>
+        <div class="note-content"><p>Public source snapshot: {esc(date_long)}. Upstream suites were not fully rerun. Labels describe scope, not rank.</p>
+          <ul class="maturity-list" aria-label="Evidence maturity definitions">{maturity_list}</ul></div>
+      </details>
+      <details id="metadata" class="note-record"><summary><code id="02.12">02.12</code><span>Data</span></summary>
+        <div class="note-content">
+          <p>{len(projects)} projects · {sum(len(p["claims"]) for p in projects)} claims · {source_count} sources</p>
+          <ul class="metadata-links">
+            <li><a href="{esc(link('data/projects.json'))}" download="projects.json">Projects (JSON)</a></li>
+            <li><a href="{esc(link('data/projects.schema.json'))}" download="projects.schema.json">Project schema (JSON)</a></li>
+            <li><a href="{esc(link('data/decimal-index.json'))}" download="decimal-index.json">Index (JSON)</a></li>
+            <li><a href="{esc(link('data/decimal-index.schema.json'))}" download="decimal-index.schema.json">Index schema (JSON)</a></li>
+            <li><a href="{esc(link('data/visual-previews.json'))}" download="visual-previews.json">Visuals (JSON)</a></li><li><a href="{esc(link('data/island-provenance.json'))}" download="island-provenance.json">Island provenance (JSON)</a></li>
+            {'' if standalone else '<li><a href="data/record-index.csv" download="record-index.csv">Index (CSV)</a></li><li><a href="data/project-index.csv" download="project-index.csv">Projects (CSV)</a></li>'}
+          </ul>
+        </div>
+      </details>
+    </section>"""
+
+
+def render(data, *, standalone=False, astro=False):
+    index=idx.validate_index(idx.load_index(),data)
+    p=data["profile"]; projects=data["projects"]; by_id={q["id"]:q for q in projects}
+    category_buttons='<button type="button" data-category-filter="all" aria-pressed="true">All</button>'+"".join(f'<button type="button" data-category-filter="{esc(cat["id"])}" aria-pressed="false">{esc(cat["short"])}</button>' for cat in data["categories"])
+    maturity_options="".join(f'<option value="{esc(m["id"])}">{esc(m["label"])}</option>' for m in data["maturities"])
+    groups=[]
+    for a in index["areas"]:
+        if a["id"] not in idx.AREA_DISCIPLINE: continue
+        cats=[]
+        for cat in a["categories"]:
+            rows="".join(card(by_id[e["target"]],e,data,standalone=standalone,astro=astro) for e in cat["entries"])
+            cats.append(f'<div class="directory-category" id="category-{esc(cat["id"])}" data-index-category="{esc(cat["id"])}"><h3 class="category-heading"><code>{esc(cat["id"])}</code>{esc(cat["title"])}</h3><div class="project-grid">{rows}</div></div>')
+        groups.append(f'<section class="directory-area" id="area-{esc(a["id"])}" data-index-area="{esc(a["id"])}"><header class="area-heading"><span class="area-code">{esc(idx.span(a))}</span><h2>{esc(AREA_LABELS[a["id"]])}</h2></header>{"".join(cats)}</section>')
+    other=[]
+    for a,c,e in idx.entries(index):
+        if e["kind"]=="project": continue
+        title=idx.title_for(e,data);desc=idx.description_for(e,data)
+        search_text=" ".join([e["id"],a["title"],c["title"],title,desc])
+        other.append(f'<li data-index-lookup data-decimal-id="{esc(e["id"])}" data-search-text="{esc(search_text)}" hidden><a href="{esc(idx.href_for(e,standalone=standalone))}"><code>{esc(e["id"])}</code> {esc(title)}</a></li>')
+    body=f"""
+    <section class="welcome" id="welcome" aria-labelledby="hero-title">
+      <span id="area-00" class="anchor-alias"></span><span id="category-01" class="anchor-alias"></span><span id="01.11" class="anchor-alias"></span>
+      <h1 id="hero-title">{esc(p["name"])}</h1>
+      <p class="subtitle">Mathematics · Software · Cooperative systems</p>
+    </section>
+    <section class="directory" id="projects" aria-labelledby="projects-title">
+      <span id="work" class="anchor-alias"></span><span id="01.12" class="anchor-alias"></span><h2 id="projects-title" class="visually-hidden">Index</h2>
+      <div class="filters" data-enhance hidden><div class="category-buttons" role="group" aria-label="Project discipline">{category_buttons}</div>
+        <div class="filter-fields"><label class="field-label" for="maturity-filter"><span class="visually-hidden">Maturity</span><select id="maturity-filter"><option value="all">All maturities</option>{maturity_options}</select></label><button class="clear-button" id="clear-filters" type="button">Reset</button></div></div>
+      <div class="results-bar"><strong id="result-count" aria-live="polite">{len(projects)} of {len(projects)} projects</strong><a href="#evidence">Maturity</a></div>
+      <div id="other-record-results" class="other-results" hidden><h3>Matches</h3><ul>{"".join(other)}</ul></div>
+      <div class="no-results" id="no-projects" hidden>No matches.</div>
+      {"".join(groups)}
+    </section>
+    {lab_section(projects,standalone=standalone)}
+    {evidence_and_approach(data,index,standalone=standalone)}
+    """
+    return document(data,index,body,standalone=standalone)
+
+def render_record(data,index,entry,*,astro=False):
+    p=next(p for p in data["projects"] if p["id"]==entry["target"])
+    a,c,e=idx.lookup(index,"project",p["id"])
+    mats={x["id"]:x for x in data["maturities"]}
+    ordered=[e for _,_,e in idx.entries(index) if e["kind"]=="project"]
+    pos=next(i for i,r in enumerate(ordered) if r["id"]==e["id"])
+    siblings=[]
+    if pos>0:
+        prev=ordered[pos-1];siblings.append(f'<a href="{esc(prev["id"])}.html"><small>Previous</small><code>{esc(prev["id"])}</code> {esc(idx.title_for(prev,data))}</a>')
+    if pos+1<len(ordered):
+        nxt=ordered[pos+1];siblings.append(f'<a href="{esc(nxt["id"])}.html"><small>Next</small><code>{esc(nxt["id"])}</code> {esc(idx.title_for(nxt,data))}</a>')
+    body=f"""
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html#projects">Index</a><span>/</span><a href="../index.html#area-{esc(a['id'])}">{esc(idx.span(a))}</a><span>/</span><a href="../index.html#category-{esc(c['id'])}">{esc(c['id'])} {esc(c['title'])}</a><span>/</span><span aria-current="page" id="{esc(e['id'])}">{esc(e["id"])}</span></nav>
+    <article class="record-document" id="project-{esc(p['id'])}">
+      {record_visuals(p,astro=astro)}
+      <header class="record-document-header">
+        <h1>{esc(p["title"])}</h1>
+        <div class="record-status">{badge(p["maturity"],mats)}</div>
+      </header>
+      {case_body(p,data,prefix="../",full=True)}
+    </article>
+    <nav class="record-neighbors" aria-label="Adjacent records">{"".join(siblings)}</nav>"""
+    return document(data,index,body,current=entry)
+
+def render_csv(data):
+    index=idx.load_index()
+    by_id={p["id"]:p for p in data["projects"]}
+    buf=io.StringIO(newline="")
+    w=csv.writer(buf,lineterminator="\n")
+    w.writerow(["decimal_id","id","title","category","maturity","public_repository","inspected_main","highlight","scope_boundary","next_step","source_records","snapshot"])
+    for a,c,e in idx.entries(index):
+        if e["kind"]!="project": continue
+        p=by_id[e["target"]]
+        w.writerow([e["id"],p["id"],p["title"],p["category"],p["maturity"],"https://github.com/"+p["repo"],p["revision"],p["highlight"],p["boundary"],p["next"],len(p["sources"]),data["profile"]["snapshot"]])
+    return buf.getvalue()
+
+def render_register_csv(data,index):
+    buf=io.StringIO(newline="")
+    w=csv.writer(buf,lineterminator="\n")
+    w.writerow(["id","area","category","kind","title","target","relative_url","description"])
+    for a,c,e in idx.entries(index):
+        w.writerow([e["id"],idx.span(a)+" "+a["title"],c["id"]+" "+c["title"],e["kind"],idx.title_for(e,data),e["target"],idx.href_for(e),idx.description_for(e,data)])
+    return buf.getvalue()
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="refuse stale generated files instead of writing")
+    parser.add_argument("--preview", type=Path, help="write a single-file HTML review copy with inline case studies")
+    args=parser.parse_args()
+    data=validate(load_catalog())
+    index=idx.validate_index(idx.load_index(),data)
+    products={ROOT/"index.html":render(data),ROOT/"data/project-index.csv":render_csv(data),ROOT/"data/record-index.csv":render_register_csv(data,index)}
+    records=ROOT/"records"
+    for _,_,entry in idx.entries(index):
+        if entry["kind"]=="project": products[records/(entry["id"]+".html")]=render_record(data,index,entry)
+    unexpected=set(records.glob("*.html"))-products.keys()
+    require(not unexpected,"unexpected generated record pages; review IDs before removing or renaming")
+    for path,content in products.items():
+        if args.check:
+            require(path.is_file() and path.read_text(encoding="utf-8")==content,f"generated file differs: {path.relative_to(ROOT)}")
+        else:
+            path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_text(content,encoding="utf-8",newline="\n")
+    if args.preview:
+        path=args.preview.resolve()
+        require(path != ROOT/"index.html","preview must not replace generated index")
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_text(render(data,standalone=True),encoding="utf-8",newline="\n")
+    print(f"{'Checked' if args.check else 'Built'} {len(data['projects'])} project pages, {len(list(idx.entries(index)))} permanent IDs, {sum(len(p['sources']) for p in data['projects'])} source records.")
+
+if __name__=="__main__":
+    try:
+        main()
+    except (ValueError,KeyError,TypeError,OSError) as e:
+        print("portfolio build refused:",e,file=sys.stderr)
+        sys.exit(1)

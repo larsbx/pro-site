@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "inputs": [
+    {
+      "demo": "torus",
+      "repo": "larsbx/pisot-substitution-conjecture-research",
+      "commit": "01e167fb70a80704219f450e373cdc0f72bc5ec7",
+      "path": "docs/rauzy-torus-leaf.html",
+      "source_url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/01e167fb70a80704219f450e373cdc0f72bc5ec7/docs/rauzy-torus-leaf.html",
+      "local": "vendor/psc/rauzy-torus-leaf.html",
+      "git_blob": "dd9be53791389182cae850f4f248db32d56df72a",
+      "sha256": "4c72f661fcf003600cbca2b563b3e22ff58ec6506250cb7f23ec23445560d0a8"
+    },
+    {
+      "demo": "bml",
+      "repo": "larsbx/traffic-theory-research",
+      "commit": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+      "path": "app/src/sim.js",
+      "source_url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/app/src/sim.js",
+      "local": "vendor/traffic/src/sim.js",
+      "git_blob": "d3c58195441f670b37d161ef517fa1a0e1f1b9d6",
+      "sha256": "30c739b3a949f2610dc20d3222cc78e2107b978b9d177cf02b7b1c6fe4c56b18"
+    },
+    {
+      "demo": "bml",
+      "repo": "larsbx/traffic-theory-research",
+      "commit": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+      "path": "app/src/rng.js",
+      "source_url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/app/src/rng.js",
+      "local": "vendor/traffic/src/rng.js",
+      "git_blob": "b71c6ba22c586c5bda6bc85358abd284775e7a06",
+      "sha256": "d6b6a84ef0353fb0c8ba7cf33acb8c31f14676c2dc0357f6c58cc25d24262da3"
+    },
+    {
+      "demo": "bml",
+      "repo": "larsbx/traffic-theory-research",
+      "commit": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+      "path": "app/src/raster.js",
+      "source_url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/app/src/raster.js",
+      "local": "vendor/traffic/src/raster.js",
+      "git_blob": "793b3c19d77a97ea0d1b8ebcd203e8703dc16533",
+      "sha256": "d3af28455a4a22e22c992967acb39e88421ed488dfb85fd2cc23432834367ac1"
+    },
+    {
+      "demo": "bml",
+      "repo": "larsbx/traffic-theory-research",
+      "commit": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+      "path": "app/test/sim.test.js",
+      "source_url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/app/test/sim.test.js",
+      "local": "vendor/traffic/test/sim.test.js",
+      "git_blob": "26a4f51b29bf47bfaef574178199fa6bf9c9a554",
+      "sha256": "32992147d5af47f5a3429ca5689172fda002740747ce75e69ad851aebbb46f73"
+    },
+    {
+      "demo": "bml",
+      "repo": "larsbx/traffic-theory-research",
+      "commit": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+      "path": "app/test/fixtures/bml-python.json",
+      "source_url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/app/test/fixtures/bml-python.json",
+      "local": "vendor/traffic/test/fixtures/bml-python.json",
+      "git_blob": "d48a6fa94d7bd0fb3aa7b7fd3dc6c426080ce564",
+      "sha256": "8c833cf5e4e64c45fbe2762b0fe57a282c8ab000db0f8925766adcc0ecb02822"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vizops/wake/build.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/wake/build.py",
+      "local": "vendor/math-vizops/vizops/wake/build.py",
+      "git_blob": "d33eea68846a7b1a2d6c97b322d1b8828b06c201",
+      "sha256": "4bae1d93da85b31b23892ef60e97106f741a4bbca4153d3b73bcaa7198194052"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vizops/wake/templates/page.html",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/wake/templates/page.html",
+      "local": "vendor/math-vizops/vizops/wake/templates/page.html",
+      "git_blob": "68cb98ce415023e35a021bf84368da46fb0ce99f",
+      "sha256": "1832c0a79eebaddd289dbe0ddd24f53ad87824b9ce81d6f38de5d0ea270c70d1"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vizops/sources.toml",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/sources.toml",
+      "local": "vendor/math-vizops/vizops/sources.toml",
+      "git_blob": "344a74429b8320b1f4ee4543ef5e9b03ebc1091f",
+      "sha256": "82b10184238418030b7a7b28b54f7488e0e3e2e5b1e2c25ca3230c6050d57a60"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vendored.toml",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vendored.toml",
+      "local": "vendor/math-vizops/vendored.toml",
+      "git_blob": "5fb4b7ee71986b7b068ffbcb288f7f112b36a387",
+      "sha256": "da6fbc1e65d8f2ec9ee33aa6c614e173f8d8009a9413e42839d816d167224ecd"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vendor/python/rational_dynamics_py/__init__.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vendor/python/rational_dynamics_py/__init__.py",
+      "local": "vendor/math-vizops/vendor/python/rational_dynamics_py/__init__.py",
+      "git_blob": "e9c5e7e7c33586a148e32c20166200b431e9e50c",
+      "sha256": "27c6fce96e6589b0c0dc96cbcf095092864075c57aa3faea833d75e296864e74"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vendor/python/rational_dynamics_py/addresses.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vendor/python/rational_dynamics_py/addresses.py",
+      "local": "vendor/math-vizops/vendor/python/rational_dynamics_py/addresses.py",
+      "git_blob": "1fff1b0ae9dc0307de902ea16623475845ca762a",
+      "sha256": "896a78b56866e464ab49ef1ac071215032b5c5569df104725fbff60591106fea"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vendor/python/rational_dynamics_py/arithmetic.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vendor/python/rational_dynamics_py/arithmetic.py",
+      "local": "vendor/math-vizops/vendor/python/rational_dynamics_py/arithmetic.py",
+      "git_blob": "63d547b6a1454c99b38b0e5c267c004ca69254d4",
+      "sha256": "683ba76325fc32d31f787ac13ba445a5ba44b441c564924d453ef26bc32fd6a3"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vendor/python/rational_dynamics_py/carmichael.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vendor/python/rational_dynamics_py/carmichael.py",
+      "local": "vendor/math-vizops/vendor/python/rational_dynamics_py/carmichael.py",
+      "git_blob": "7456668d539c12b56c5f542172159fdd716ebaaf",
+      "sha256": "b6c5fb70165f8ab843ffb1d1b9dc0285cdb5bcd85a07bbaa5dd16f03ea15de10"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vendor/python/rational_dynamics_py/continued_fractions.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vendor/python/rational_dynamics_py/continued_fractions.py",
+      "local": "vendor/math-vizops/vendor/python/rational_dynamics_py/continued_fractions.py",
+      "git_blob": "2c611b909a7669b2e681a4b14e185f7f5f730209",
+      "sha256": "fc65a3743c5b687ba99cb66bbebd3374a42ac5992da79c5f0a22828156fce9e2"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vendor/python/rational_dynamics_py/dedekind_sums.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vendor/python/rational_dynamics_py/dedekind_sums.py",
+      "local": "vendor/math-vizops/vendor/python/rational_dynamics_py/dedekind_sums.py",
+      "git_blob": "fd91265c7bc9a4984a107c4867ec253ea5b14bfd",
+      "sha256": "6b4c97239320163b735f190d3f548accfe440b4ce6595555516a673e6ce20ba9"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vendor/python/rational_dynamics_py/doubling.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vendor/python/rational_dynamics_py/doubling.py",
+      "local": "vendor/math-vizops/vendor/python/rational_dynamics_py/doubling.py",
+      "git_blob": "c86fe7ff9adf8ff67b3eaae4a8e9d432d9ef4348",
+      "sha256": "b71c4014ff743aa4bfb332b9c67c11866aec1c738fb81b0204efbfec8c6b455f"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vendor/python/rational_dynamics_py/farey.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vendor/python/rational_dynamics_py/farey.py",
+      "local": "vendor/math-vizops/vendor/python/rational_dynamics_py/farey.py",
+      "git_blob": "8db7bba0c7641be8a40febd730f0bc755b743957",
+      "sha256": "cdad1472452b514369a08303d82cac251e1930cbb1b8f99aa51ef514a1c75922"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vendor/python/rational_dynamics_py/mechanical_words.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vendor/python/rational_dynamics_py/mechanical_words.py",
+      "local": "vendor/math-vizops/vendor/python/rational_dynamics_py/mechanical_words.py",
+      "git_blob": "b74db4bb4ed66bbc0f81ec60bf9568f616272592",
+      "sha256": "236d2ca75615e1575476c7e563a91592e3d7d33e1f92ad12b7d5e32cb4976a0a"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vendor/python/rational_dynamics_py/moebius_function.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vendor/python/rational_dynamics_py/moebius_function.py",
+      "local": "vendor/math-vizops/vendor/python/rational_dynamics_py/moebius_function.py",
+      "git_blob": "f13c46921d3b60ce74decd06bdbd9d4c7a4d28fd",
+      "sha256": "e375f11d1293561810b615a5fe34303dc58b5318622e62381fce7b371683de16"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vendor/python/rational_dynamics_py/multiplicative_order.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vendor/python/rational_dynamics_py/multiplicative_order.py",
+      "local": "vendor/math-vizops/vendor/python/rational_dynamics_py/multiplicative_order.py",
+      "git_blob": "e2d1edcd962205339329cf380fc61b0d931e21f2",
+      "sha256": "752a463c85bf1304a7a7297753d94e036de9335f1480451fe4267ef7006cd8a9"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vendor/python/rational_dynamics_py/ramanujan_sums.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vendor/python/rational_dynamics_py/ramanujan_sums.py",
+      "local": "vendor/math-vizops/vendor/python/rational_dynamics_py/ramanujan_sums.py",
+      "git_blob": "1af77feb56e87a47fa0d5c7590d4663760261627",
+      "sha256": "6efe14a9152fc44482496816a22eaafe97806b9b1dbb8b334fa9a9cdf04057e9"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vendor/python/rational_dynamics_py/rotation_sets.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vendor/python/rational_dynamics_py/rotation_sets.py",
+      "local": "vendor/math-vizops/vendor/python/rational_dynamics_py/rotation_sets.py",
+      "git_blob": "518a9b9d4eedd2d5061c3132b1a54547d6f188d2",
+      "sha256": "dad9f0e9035c362200a9deda3bb1786efe0c0abf55e50676621eb745582173dd"
+    },
+    {
+      "demo": "mandelbrot-wake",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vendor/python/rational_dynamics_py/wakes.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vendor/python/rational_dynamics_py/wakes.py",
+      "local": "vendor/math-vizops/vendor/python/rational_dynamics_py/wakes.py",
+      "git_blob": "73297575f41e86e2d10e51ff0443e81c4a1785ec",
+      "sha256": "bef5cc10db94916f4fbffdbf8dd308021a7bef364b82ca46ed019ff329aa9e0c"
+    }
+  ],
+  "scope": {
+    "torus": "Source diagnostic; no covering-degree verdict.",
+    "bml": "Finite seeded configurations; no real-road or general jamming claim.",
+    "mandelbrot-wake": "Exact rational data, imported landing relation; numerical raster/root and schematic curves."
+  }
+}
