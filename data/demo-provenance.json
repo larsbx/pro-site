@@ -18,6 +18,15 @@
       "source_sha256": "09deba95c965c3820d96e24ab01714a0348358a1046e13094c73420ff0ebcb2a",
       "vendored_sha256": "09deba95c965c3820d96e24ab01714a0348358a1046e13094c73420ff0ebcb2a",
       "adaptation": "Verbatim upstream Git blob; no modification."
+    },
+    {
+      "path": "demos/gridlock-city.html",
+      "source_url": "https://github.com/larsbx/traffic-theory-research/tree/24f35bba5851bfc83b75b0ae7df80d60eceab966/app",
+      "source_commit": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+      "build": "cd app && npm ci && npm run build; dist/index.html (esbuild bundle of app/src with the six baked OpenStreetMap presets)",
+      "source_sha256": "125148510988108450b79722beef4f8c8c0bd5875fe02580f8b6daa6c8c337f4",
+      "vendored_sha256": "3b97941328ae194f459ff52f88e019aadf9e63e96e3afa075e1de42f63f4acd8",
+      "adaptation": "Removed the two Google Fonts preconnect links and the font stylesheet link (the page falls back to local monospace fonts); added draft noindex metadata. Simulator, presets, controls, CSS and JS otherwise unchanged. Map data © OpenStreetMap contributors, ODbL 1.0."
     }
   ]
 }

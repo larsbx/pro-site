@@ -397,6 +397,15 @@
             "bml-sim",
             "bml-test"
           ]
+        },
+        {
+          "kind": "implementation",
+          "title": "Gridlock City on real streets",
+          "text": "The same transition model runs on lane graphs rasterized from six OpenStreetMap street windows, with signals, a keep-the-box-clear rule, turn bans, dawdling, breakdowns and optional re-routing. Frozen cars are certified by blocker cycles (a trap set when drivers re-route), and the shortest jam loop is drawn on the map. It is a finite simulation on 7.5 m cells; it does not predict real road performance.",
+          "sources": [
+            "city-app",
+            "bml-sim"
+          ]
         }
       ],
       "boundary": "The general mixed-species frontier upper bound was still a written argument at the cited roundabout integration. Finite torus extremal results and bounded replay do not resolve a fixed-positive-density jamming threshold or real road performance.",
@@ -461,6 +470,15 @@
           "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
           "note": "Fixture test compares full-step grids and movement counts to the Python reference.",
           "blob_sha": "26a4f51b29bf47bfaef574178199fa6bf9c9a554"
+        },
+        {
+          "id": "city-app",
+          "label": "Gridlock City simulator",
+          "kind": "demo",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/app/README.md",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "note": "Lane graphs from OpenStreetMap, BML half-steps with signals, box rule, turn bans, dawdling, breakdowns and re-routing; jam certificates and the R1–R5 readouts.",
+          "blob_sha": "ce3b8ad0664c38ca9b1eb6caef49626ef2af332f"
         }
       ],
       "demos": [

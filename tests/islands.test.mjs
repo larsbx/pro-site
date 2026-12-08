@@ -72,3 +72,12 @@ test("Astro homepage has one live torus and no duplicate static lab thumbnail",(
  const staticLab=fallback.match(/<details [^>]*id="demo-upstream-orbit">([\s\S]*?)<\/details>/);
  assert.ok(staticLab?.[1].includes("lab-thumb"),"no-JS static catalogue retains the thumbnail");
 });
+
+test("the BML island hosts Gridlock City on request only, from the digest-pinned local lab",()=>{
+ const island=read("../src/components/islands/BmlIsland.jsx").toString();
+ assert.ok(island.includes("demos/gridlock-city.html"));
+ // The iframe exists only in the city view, so the page makes no request for it until asked.
+ assert.ok(/view==="city"\s*\?\s*<iframe/.test(island));
+ const prov=json("../data/demo-provenance.json").demos.find(d=>d.path==="demos/gridlock-city.html");
+ assert.ok(prov);assert.equal(createHash("sha256").update(read("../"+prov.path)).digest("hex"),prov.vendored_sha256);
+});

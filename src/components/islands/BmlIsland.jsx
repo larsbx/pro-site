@@ -3,10 +3,14 @@ import {bmlStart,bmlPaths,settings,CLASSIC,TRAIN} from "../../lib/bml.mjs";
 import {createBmlStepper,createBmlCanvas} from "../../lib/bml-player.mjs";
 import "../../styles/islands.css";
 const report=s=>({t:s.sim.t,moved:s.sim.moved,cars:s.sim.pos.length});
+// Gridlock City: the same transition model on real OpenStreetMap streets (register 41.14),
+// a digest-pinned local lab (data/demo-provenance.json). Loaded only when the city view is chosen.
+const CITY=(import.meta.env?.BASE_URL??"/")+"demos/gridlock-city.html";
 
 export default function BmlIsland(){
   const initial=useMemo(()=>bmlStart(settings),[]);
   const [cfg,setCfg]=useState(()=>({...settings})),[posterState,setPosterState]=useState(initial);
+  const [view,setView]=useState("torus");
   const [stats,setStats]=useState(()=>report(initial)),[running,setRunning]=useState(false),[rate,setRate]=useState(10),[ready,setReady]=useState(false);
   const board=useRef(null),canvas=useRef(null),player=useRef(null),readyRef=useRef(false);
   const paths=useMemo(()=>bmlPaths(posterState.net,posterState.sim),[posterState]);
@@ -33,7 +37,15 @@ export default function BmlIsland(){
   const reset=next=>{setCfg(next);const s=bmlStart(next);if(player.current){player.current.reset(s,next.rule);if(!readyRef.current)setPosterState(s);}else{setPosterState(s);setStats(report(s));}};
   const change=(key,value)=>reset({...cfg,[key]:value});
   const phase=stats.t%2===0?"East":"North";
-  return <div class="live-island bml-island" aria-label="BML traffic torus">
+  const show=next=>{if(next==="city"&&player.current?.playing)player.current.pause();setView(next);};
+  return <div class="live-island bml-island" aria-label="BML traffic: torus and real streets">
+    <div class="island-controls bml-views" role="group" aria-label="View">
+      <button type="button" aria-pressed={view==="torus"} onClick={()=>show("torus")}>Torus</button>
+      <button type="button" aria-pressed={view==="city"} onClick={()=>show("city")}>Real streets: Gridlock City</button>
+    </div>
+    {view==="city" ? <iframe class="bml-city" src={CITY} title="Gridlock City: BML traffic on real OpenStreetMap streets" loading="lazy"/> : null}
+    {view==="city" ? <p class="island-scope">Six real street windows, 7.5 m cells, traffic laws and re-routing; a finite simulation, not a road prediction. <a href={CITY} target="_blank" rel="noopener">Open full page</a>. Map data © OpenStreetMap contributors.</p> : null}
+    <div class="bml-torus" hidden={view!=="torus"}>
     <div ref={board} class="bml-board" style={{aspectRatio:cfg.W+" / "+cfg.H}} role="img" aria-label={`BML grid ${cfg.W} by ${cfg.H}, ${stats.cars} cars. Next phase ${phase}.`}>
       <svg class="bml-poster" hidden={ready} aria-hidden="true" viewBox={`0 0 ${posterState.net.W} ${posterState.net.H}`} preserveAspectRatio="xMidYMid meet">
         <rect width={posterState.net.W} height={posterState.net.H} fill="#eff4ed"/>
@@ -53,5 +65,6 @@ export default function BmlIsland(){
       <button type="button" onClick={()=>change("seed",(cfg.seed+1)>>>0)}>Seed {cfg.seed}</button>
     </div>
     <p class="island-scope">Finite periodic grid; animation interpolates exact half-steps.</p>
+    </div>
   </div>;
 }

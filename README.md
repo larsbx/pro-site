@@ -59,6 +59,11 @@ source; the full directory includes the offline editions.
   remote font links removed and document/viewport metadata supplied.
 - **Fujimoto paper-motif lab**: byte-identical offline integration of the
   public parameter lab.
+- **Gridlock City** (41.14): the traffic repository's simulator, built at the
+  pinned commit (`npm ci && npm run build` in `app/`) with only its remote font
+  links removed and noindex metadata added. It runs BML rules and traffic laws on
+  six baked OpenStreetMap street windows, entirely from the local file. The BML
+  island loads it on request through its **Real streets** view.
 - **Pisot torus-leaf viewer**: the Astro build embeds the pinned public
   diagnostic with local Three.js and D3.js; the static catalogue provides the source link.
 
@@ -156,7 +161,9 @@ The three live scientific displays hydrate only when visible; Three.js and
 D3.js are local, separately loaded bundles.
 
 - PSC: original torus leaf viewer, named diagnostic evidence and all controls.
-- Traffic: original seeded BML torus initialization and transition functions.
+- Traffic: original seeded BML torus initialization and transition functions,
+  with a **Real streets** view that opens the vendored Gridlock City lab
+  (`demos/gridlock-city.html`) in a frame only when requested.
 - Math-vizops (21.14): exact wake data from its digest-pinned rational kernels,
   numerical Mandelbrot display and exact doubling cycle. The full ray-address
   atlas is linked, not rebuilt without its emitter dataset.
