@@ -50,15 +50,21 @@ test("all public island source identities and digest pins hold",()=>{
   assert.equal(createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex"),r.git_blob);
  }
 });
-test("Astro routes lead the requested records with three independent islands",()=>{
+test("Astro routes retain the three prior islands and add the separate ray atlas",()=>{
  const h=read("../src/generated/pages/index.html").toString();
  assert.equal([...h.matchAll(/ASTRO_ISLAND:/g)].length,3);
  for(const [id,name] of [["11.11","torus"],["11.12","bml"],["11.13","wake"],["21.14","wake"]]){
    const r=read("../src/generated/pages/records/"+id+".html").toString();
    assert.ok(r.indexOf("ASTRO_ISLAND:"+name)>0&&r.indexOf("ASTRO_ISLAND:"+name)<r.indexOf("<h1>"));
  }
+ for(const id of ["11.13","21.14"]){
+  const r=read("../src/generated/pages/records/"+id+".html").toString();
+  assert.equal((r.match(/ASTRO_ISLAND:atlas/g)||[]).length,1);
+  assert.ok(r.indexOf("ASTRO_ISLAND:atlas")<r.indexOf("<h1>"));
+ }
+ assert.ok(h.includes('id="demo-mandelbrot-atlas"') && h.includes('data-visual-id="mandelbrot-atlas"'));
  const layout=read("../src/layouts/PortfolioPage.astro").toString();
- assert.equal([...layout.matchAll(/client:visible/g)].length,3);
+ assert.equal([...layout.matchAll(/client:visible/g)].length,4);
 });
 
 test("Astro homepage has one live torus and no duplicate static lab thumbnail",()=>{

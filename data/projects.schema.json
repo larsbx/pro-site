@@ -457,7 +457,7 @@
               "evidence-gate",
               "fold-lab",
               "paper-motifs",
-              "upstream-orbit", "bml", "mandelbrot-wake"
+              "upstream-orbit", "bml", "mandelbrot-wake", "mandelbrot-atlas"
             ]
           }
         }

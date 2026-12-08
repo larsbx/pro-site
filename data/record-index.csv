@@ -27,3 +27,4 @@ id,area,category,kind,title,target,relative_url,description
 43.12,40–49 Interactive laboratory,43 Paper geometry,demo,Paper-motif parameter lab,paper-motifs,#demo-paper-motifs,Reused nonstructural paper-motif explorer and printable specimens.
 44.11,40–49 Interactive laboratory,44 Diagnostic views,demo,Pisot torus-leaf viewer,upstream-orbit,#demo-upstream-orbit,Linked original diagnostic viewer; not a spectral certificate.
 44.12,40–49 Interactive laboratory,44 Diagnostic views,demo,Mandelbrot wake viewer,mandelbrot-wake,#demo-mandelbrot-wake,Exact wake fractions from Math-vizops with a numerical display.
+44.13,40–49 Interactive laboratory,44 Diagnostic views,demo,Ray address atlas,mandelbrot-atlas,#demo-mandelbrot-atlas,"Linked parameter plane, emitted separator graphs and finite incidence rows; numerical placement only."

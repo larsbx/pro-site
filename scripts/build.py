@@ -29,7 +29,7 @@ HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REPO = re.compile(r"^larsbx/[A-Za-z0-9._-]+$")
-DEMO_IDS = {"substitution", "field-orbit", "evidence-gate", "fold-lab", "paper-motifs", "upstream-orbit", "bml", "gridlock-city", "mandelbrot-wake"}
+DEMO_IDS = {"substitution", "field-orbit", "evidence-gate", "fold-lab", "paper-motifs", "upstream-orbit", "bml", "gridlock-city", "mandelbrot-wake", "mandelbrot-atlas"}
 # Reused upstream pages: a Git blob (verbatim or adapted) or, for a built page, a pinned tree and build command.
 REUSED_SOURCES = {"demos/fold-lab.html": "fujimoto-oragami-theory-research/blob/{c}/lab/", "demos/mechanical-metamaterials.html": "fujimoto-oragami-theory-research/blob/{c}/lab/", "demos/gridlock-city.html": "traffic-theory-research/tree/{c}/app"}
 
@@ -176,8 +176,8 @@ def visuals():
             require(all("href" not in k.lower() and not k.lower().startswith("on") and "url(" not in val.lower() and k!="id" for k,val in e.attrib.items()),f"nonlocal/duplicate preview state: {d}")
     return v
 
-LIVE_PRIMARY={"pisot":"upstream-orbit","traffic":"bml","mandelbrot":"mandelbrot-wake","math-vizops":"mandelbrot-wake"}
-LIVE_MARKERS={"upstream-orbit":"torus","bml":"bml","mandelbrot-wake":"wake"}
+LIVE_PRIMARY={"pisot":"upstream-orbit","traffic":"bml","mandelbrot":"mandelbrot-wake","math-vizops":"mandelbrot-atlas"}
+LIVE_MARKERS={"upstream-orbit":"torus","bml":"bml","mandelbrot-wake":"wake","mandelbrot-atlas":"atlas"}
 
 def project_visual_ids(p):
     ds=[d for d in p["demos"] if d in visuals() or d in LIVE_MARKERS]
@@ -195,6 +195,9 @@ def live_preview(d):
         return {"title":"Torus diagnostic","alt":"Default PSC torus diagnostic using the embedded named evidence.","svg":svg.replace('class="psc-ssr"','class="preview-art"')}
     if d=="bml":
         return {"title":"BML traffic","alt":"Source-seeded BML state on a 48 by 32 periodic grid.","svg":(ROOT/"src/generated/bml-poster.svg").read_text().strip()}
+    if d=="mandelbrot-atlas":
+        return {"title":"Ray address atlas","alt":"Archived atlas: numerical parameter placement and emitted separator graph.",
+                "svg":(ROOT/"src/generated/atlas-poster.svg").read_text()}
     if d=="mandelbrot-wake":
         return {"title":"Mandelbrot wake","alt":"Numerical Mandelbrot backdrop from the math-vizops wake display.","svg":'<svg viewBox="0 0 350 235" class="preview-art" role="img" aria-label="Numerical Mandelbrot backdrop, not a certificate"><image href="'+data_uri(ROOT/"src/generated/wake-background.png","image/png")+'" width="350" height="235"/></svg>'}
     raise ValueError(d)
@@ -212,13 +215,17 @@ def island_marker(d):
     return '<!--ASTRO_ISLAND:'+LIVE_MARKERS[d]+'-->'
 
 def record_visuals(p,*,astro=False):
-    links=[];live=""
+    links=[];live=[]
     for d in project_visual_ids(p):
-        if astro and d==LIVE_PRIMARY.get(p["id"]):
-            live=island_marker(d);continue
+        # Both Mandelbrot records retain the wake island and can inspect the
+        # distinct atlas. The home index retains its existing live-island set.
+        if astro and (d==LIVE_PRIMARY.get(p["id"]) or
+                      (d in {"mandelbrot-wake","mandelbrot-atlas"} and
+                       p["id"] in {"mandelbrot","math-vizops"})):
+            live.append(island_marker(d));continue
         href={"paper-motifs":"../demos/mechanical-metamaterials.html","fold-lab":"../demos/fold-lab.html"}.get(d,"../index.html#demo-"+d)
         links.append(lead_visual(d,href,caption=True))
-    return live+('<div class="record-visuals" aria-label="Demonstrations">'+"".join(links)+'</div>' if links else "")
+    return "".join(live)+('<div class="record-visuals" aria-label="Demonstrations">'+"".join(links)+'</div>' if links else "")
 
 def lab_thumb(d):
     return f'<span class="lab-thumb" data-visual-id="{esc(d)}">{get_visual(d)["svg"]}</span>'
@@ -410,6 +417,7 @@ def lab_section(projects, *, standalone=False, astro=False):
           <div class="lab-category" id="category-44"><code>44</code> Diagnostic views</div>
           <details class="lab-disclosure{'' if astro else ' has-visual'}" id="demo-upstream-orbit"><summary>{'' if astro else lab_thumb('upstream-orbit')}<code id="{lab_id('upstream-orbit')}">{lab_id('upstream-orbit')}</code><span>Pisot torus-leaf viewer</span></summary><div class="note-content"><div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','pisot')[2],standalone=standalone)}">Open torus</a>{outside(url(psc,"viewer"),"Source")}</div><p class="small">Diagnostic only.</p></div></details>
           <details class="lab-disclosure has-visual" id="demo-mandelbrot-wake"><summary>{lab_thumb('mandelbrot-wake')}<code id="{lab_id('mandelbrot-wake')}">{lab_id('mandelbrot-wake')}</code><span>Mandelbrot wake viewer</span></summary><div class="note-content"><div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','math-vizops')[2],standalone=standalone)}">Open wake</a>{outside(url(next(p for p in projects if p["id"]=="math-vizops"),"wake-view"),"Source")}</div><p class="small">Exact fractions; numerical backdrop.</p></div></details>
+          <details class="lab-disclosure has-visual" id="demo-mandelbrot-atlas"><summary>{lab_thumb('mandelbrot-atlas')}<code id="{lab_id('mandelbrot-atlas')}">{lab_id('mandelbrot-atlas')}</code><span>Ray address atlas</span></summary><div class="note-content"><div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','math-vizops')[2],standalone=standalone)}">Open atlas</a>{outside(url(next(p for p in projects if p["id"]=="math-vizops"),"atlas-build"),"Archived build")}</div><p class="small">Exact rows; numerical placement.</p></div></details>
           <p class="lab-foot"><a href="{esc(data_uri(PROVENANCE) if standalone else 'data/demo-provenance.json')}">Lab provenance</a></p>
         </div>
       </div>

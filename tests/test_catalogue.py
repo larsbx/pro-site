@@ -193,7 +193,7 @@ class CatalogueTests(unittest.TestCase):
             summary=home[a:home.index("</summary>",a)]
             self.assertIn(v["svg"],summary)
             self.assertLess(summary.index('class="lab-thumb"'),summary.index("<code"))
-        # The three new lead graphics are derived from the actual lab inputs.
+        # The source-derived lead graphics are derived from the actual lab inputs.
         for d in build.LIVE_MARKERS:
             pos=home.index('id="demo-'+d+'"')
             summary=home[pos:home.index("</summary>",pos)]
@@ -201,7 +201,8 @@ class CatalogueTests(unittest.TestCase):
 
     def test_index_complete_and_stable(self):
         records=list(idx.entries(self.index))
-        self.assertEqual(len(records),28)
+        self.assertEqual(len(records),29)
+        self.assertEqual(idx.lookup(self.index,"demo","mandelbrot-atlas")[2]["id"],"44.13")
         self.assertEqual(idx.lookup(self.index,"demo","gridlock-city")[2]["id"],"41.14")
         ids={e["id"] for _,_,e in records}
         self.assertEqual(len(ids),len(records))

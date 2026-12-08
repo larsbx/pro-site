@@ -240,11 +240,90 @@
       "local": "vendor/math-vizops/vendor/python/rational_dynamics_py/wakes.py",
       "git_blob": "73297575f41e86e2d10e51ff0443e81c4a1785ec",
       "sha256": "bef5cc10db94916f4fbffdbf8dd308021a7bef364b82ca46ed019ff329aa9e0c"
+    },
+    {
+      "demo": "mandelbrot-atlas",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vizops/atlas/build.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/atlas/build.py",
+      "local": "vendor/math-vizops/vizops/atlas/build.py",
+      "git_blob": "653825e9794bb89ffb4a666b6dac982c073d6422",
+      "sha256": "5120f14ff72983a6a7e46b527ea1782b2da95393540c57a90d27a3769c322e5c"
+    },
+    {
+      "demo": "mandelbrot-atlas",
+      "repo": "larsbx/math-vizops",
+      "commit": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "path": "vizops/atlas/trace.py",
+      "source_url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/atlas/trace.py",
+      "local": "vendor/math-vizops/vizops/atlas/trace.py",
+      "git_blob": "cb5ec15db51fbb2fe3e74d642329407b45be9870",
+      "sha256": "265c0b0b5538a9167a3e5e9985a277daa711e68e80fbb184d97629a312bea979"
+    },
+    {
+      "demo": "mandelbrot-atlas",
+      "repo": "larsbx/finite-mandelbrot-research",
+      "commit": "d73a577f1c0de1f954f74b4dfa9d1b9a97dfdb85",
+      "path": "kernel/mojo/entrypoints/atlas_dataset.mojo",
+      "source_url": "https://github.com/larsbx/finite-mandelbrot-research/blob/d73a577f1c0de1f954f74b4dfa9d1b9a97dfdb85/kernel/mojo/entrypoints/atlas_dataset.mojo",
+      "local": "vendor/finite-mandelbrot-research/kernel/mojo/entrypoints/atlas_dataset.mojo",
+      "git_blob": "5616ed404083dffbd70a0b3a93b1dd103d806df4",
+      "sha256": "9b639c8a70910122269772bf621c74d465b053e215e55273e036e041e01b778e"
+    },
+    {
+      "demo": "mandelbrot-atlas",
+      "repo": "larsbx/finite-mandelbrot-research",
+      "commit": "d73a577f1c0de1f954f74b4dfa9d1b9a97dfdb85",
+      "path": "docs/structure_crosswalk.json",
+      "source_url": "https://github.com/larsbx/finite-mandelbrot-research/blob/d73a577f1c0de1f954f74b4dfa9d1b9a97dfdb85/docs/structure_crosswalk.json",
+      "local": "vendor/finite-mandelbrot-research/docs/structure_crosswalk.json",
+      "git_blob": "022c9e4ba4e37ec8832aecc35616f07fc1cf8108",
+      "sha256": "494144f41ed260670fa413dd81f5e0d2e4cd973a1c952393b671d7d8e1e5d655"
+    },
+    {
+      "demo": "mandelbrot-atlas",
+      "repo": "larsbx/finite-mandelbrot-research",
+      "commit": "d73a577f1c0de1f954f74b4dfa9d1b9a97dfdb85",
+      "path": "reference/python/interval/interval_exclusion_reference.py",
+      "source_url": "https://github.com/larsbx/finite-mandelbrot-research/blob/d73a577f1c0de1f954f74b4dfa9d1b9a97dfdb85/reference/python/interval/interval_exclusion_reference.py",
+      "local": "vendor/finite-mandelbrot-research/reference/python/interval/interval_exclusion_reference.py",
+      "git_blob": "e4ae740486c12e1dde6c27c577cab80255bde82c",
+      "sha256": "19a99459bd8b09066d15135d3ee16e23371cc3756ee82b97a6f86061394071f6"
+    },
+    {
+      "demo": "mandelbrot-atlas",
+      "repo": "larsbx/finite-mandelbrot-research",
+      "commit": "d73a577f1c0de1f954f74b4dfa9d1b9a97dfdb85",
+      "path": "tests/test_atlas_dataset.py",
+      "source_url": "https://github.com/larsbx/finite-mandelbrot-research/blob/d73a577f1c0de1f954f74b4dfa9d1b9a97dfdb85/tests/test_atlas_dataset.py",
+      "local": "vendor/finite-mandelbrot-research/tests/test_atlas_dataset.py",
+      "git_blob": "4ac660377419e48fdfeab648f561e73bd9571600",
+      "sha256": "53be20a8c7dd37dc69c2507597911995b3d8058044fce1d3fa13a97f7f5c91b4"
     }
   ],
   "scope": {
     "torus": "Source diagnostic; no covering-degree verdict.",
     "bml": "Finite seeded configurations; no real-road or general jamming claim.",
-    "mandelbrot-wake": "Exact rational data, imported landing relation; numerical raster/root and schematic curves."
+    "mandelbrot-wake": "Exact rational data, imported landing relation; numerical raster/root and schematic curves.",
+    "mandelbrot-atlas": "Archived emitter sections and exact crosswalk names; numerical traces, centre-grouping, circle and raster placement only. Exclusion is not existence. Incidence rows do not emit a certificate or prove C1."
+  },
+  "atlas_artifact": {
+    "repo": "larsbx/math-vizops",
+    "run_id": 39678854719,
+    "artifact_id": 12383043153,
+    "artifact_name": "site-build-evidence-1",
+    "run_url": "https://github.com/larsbx/math-vizops/actions/runs/39678854719",
+    "conclusion": "success",
+    "revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+    "finite_revision": "d73a577f1c0de1f954f74b4dfa9d1b9a97dfdb85",
+    "archive_sha256": "9af6003fffb62131dd170d09081a7cece27dc905c1274152a2fbfdf04081e769",
+    "manifest_sha256": "4a70b818bf3a0604ae99cbad847af774dcfea19adbafc36167268b73368250aa",
+    "html_sha256": "88b3a2881360e382ac4db1e20f494d0cc405b208af227ea000e99ea4c2f1ebc4",
+    "emitter_stamp_prefix": "c5834767d3fb",
+    "recovered_exact_sha256": "c5834767d3fb84d07fcddd8f7e7f6f26aee93482113972fe425cf17734444c4b",
+    "local_manifest": "vendor/math-vizops/atlas-artifact/manifest.json",
+    "local_html": "vendor/math-vizops/atlas-artifact/mandelbrot-atlas.html",
+    "note": "Archived successful upstream site build (not a fresh Mojo run). Compact exact-section serialization recovered from embedded DATA by removing only placement extensions; SHA-256 matches the upstream emitter stamp prefix. Full exact serialization digest is computed here."
   }
 }

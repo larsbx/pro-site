@@ -1,0 +1,159 @@
+{
+  "build": {
+    "quality": "low",
+    "renderer": "manimgl",
+    "renderer_version": "1.7.2"
+  },
+  "caveat": "derived surface — depicts the source at this digest; authorizes nothing",
+  "exit_code": 0,
+  "files": {
+    "bulbs-and-ford-circles.html": "409adcf58fef9a71be5041361c8a31043b4c542e20fec68e0d881429176b1490",
+    "c1-claim-graph-poster.png": "1e1cdb7451000a90e41980a0fff944dd585da9e01fc1aba57915dd4f809d6cb8",
+    "c1-claim-graph-still.png": "81301c4554dccdd312c8430aa9f11697017ea49d14bf7497b8f1e3113caec1e8",
+    "c1-claim-graph-video.mp4": "a7be5f4bc41c5b10bec3429494aca62f568cc2872fbbedc78e5665bc29fd0e3c",
+    "index.html": "41a8f6ef339fdbd8cfe0c62e754ab6611fc61cd5a7baff77bc2b4ce93f7f0ddf",
+    "mandelbrot-atlas.html": "88b3a2881360e382ac4db1e20f494d0cc405b208af227ea000e99ea4c2f1ebc4",
+    "psc-object-catalogue-poster.png": "f574f77d7098509543d6b9d35159a836adef85ebca1c84378115b772bd9b164c",
+    "psc-object-catalogue-still.png": "7ef3f385315f2215ca29c21fdf53896ff95a1a0cb4579398faa17f4b4aabf0be",
+    "psc-object-catalogue-video.mp4": "5e662f1ef0f4774a79806189f8b3f3de797799c192d0b438b21f4f9314845f92",
+    "psc-rauzy-representability.html": "0cb9bf184013e33ad119df829840bb05cef9b624507a44770dff2f08f48020c1",
+    "psc-rauzy-torus.html": "f9e9f7ec37a27758277e0d08b1252184b8f7680a4c55dcc965bac65306fbed4f",
+    "wake-cycle-3-7-poster.png": "a88f855a67dc8c782f477dfd68f5bc2d1140b722cb9b49d4b0c00e7c218c962a",
+    "wake-cycle-3-7-still.png": "95133e05dc6614c2cabb64267241bd0d823238b75751b63d923f393adeacd9f7",
+    "wake-cycle-3-7-video.mp4": "f5d5bddbeeaff4a69128baabe83f8fd6e3616816290a58eac8408b89f02d6dde",
+    "wake-to-mandelbrot.html": "3e4a32959acf7019661d2159a5e158e8f88cdac0cc73ef461d2e1a91b2d934d4"
+  },
+  "format": "vizops site 1",
+  "inputs": {
+    "larsbx/finite-mandelbrot-research": {
+      "revision": "d73a577f1c0de1f954f74b4dfa9d1b9a97dfdb85",
+      "tree_sha256": "f2f917538844d85f22eb35dd883cc071144fabd6c680b28c9ee9ecafa76557e3"
+    },
+    "larsbx/finite-math-kernels": {
+      "revision": "d4445ff59e7b5036081f56f066525ad7b60003fe",
+      "tree_sha256": "faf5603386ae23bcea954e4a424bc46fc74970f09d1847ee294ff20bddc46e7d"
+    },
+    "larsbx/mandelbrot-bulbs-and-ford-circles-research": {
+      "revision": "70e9920a00b553a3e32649b7054cf45ff5fa51d1",
+      "tree_sha256": "08b35b70c713f7318aa6ff0f36d079adb58fd20fc2263de5c1112c8c312b5afe"
+    },
+    "larsbx/pisot-substitution-conjecture-research": {
+      "revision": "f988d043008ca9d4433c9fe19fb35f10986c6451",
+      "tree_sha256": "95b6d278efea69a1098d617ef65dbdeb8312ac8dc831f0d82787924831216d7c"
+    },
+    "math-vizops": {
+      "revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "tree_sha256": "3e43212eecff537ce3c3a0078b3cd6a34a31cba8bb5239657b1b6144415e4d17"
+    }
+  },
+  "outcomes": [
+    {
+      "id": "mandelbrot-atlas",
+      "mode": "page",
+      "output": "mandelbrot-atlas.html",
+      "sha256": "88b3a2881360e382ac4db1e20f494d0cc405b208af227ea000e99ea4c2f1ebc4",
+      "verdict": "rendered"
+    },
+    {
+      "id": "wake-to-mandelbrot",
+      "mode": "page",
+      "output": "wake-to-mandelbrot.html",
+      "sha256": "3e4a32959acf7019661d2159a5e158e8f88cdac0cc73ef461d2e1a91b2d934d4",
+      "verdict": "rendered"
+    },
+    {
+      "id": "bulbs-and-ford-circles",
+      "mode": "page",
+      "output": "bulbs-and-ford-circles.html",
+      "sha256": "409adcf58fef9a71be5041361c8a31043b4c542e20fec68e0d881429176b1490",
+      "verdict": "rendered"
+    },
+    {
+      "id": "psc-rauzy-representability",
+      "mode": "page",
+      "output": "psc-rauzy-representability.html",
+      "sha256": "0cb9bf184013e33ad119df829840bb05cef9b624507a44770dff2f08f48020c1",
+      "verdict": "rendered"
+    },
+    {
+      "id": "psc-rauzy-torus",
+      "mode": "page",
+      "output": "psc-rauzy-torus.html",
+      "sha256": "f9e9f7ec37a27758277e0d08b1252184b8f7680a4c55dcc965bac65306fbed4f",
+      "verdict": "rendered"
+    },
+    {
+      "id": "c1-claim-graph",
+      "mode": "still",
+      "output": "c1-claim-graph-still.png",
+      "sha256": "81301c4554dccdd312c8430aa9f11697017ea49d14bf7497b8f1e3113caec1e8",
+      "verdict": "rendered"
+    },
+    {
+      "id": "c1-claim-graph",
+      "media": {
+        "codec": "h264",
+        "duration_seconds": 8.2,
+        "height": 480,
+        "pixel_format": "yuv420p",
+        "width": 854
+      },
+      "mode": "video",
+      "output": "c1-claim-graph-video.mp4",
+      "poster": "c1-claim-graph-poster.png",
+      "poster_sha256": "1e1cdb7451000a90e41980a0fff944dd585da9e01fc1aba57915dd4f809d6cb8",
+      "render_sha256": "30561b4fe67997a500a4221ac5c249f7038a1be41ca4f23e32a962390fd32c41",
+      "sha256": "a7be5f4bc41c5b10bec3429494aca62f568cc2872fbbedc78e5665bc29fd0e3c",
+      "verdict": "rendered"
+    },
+    {
+      "id": "psc-object-catalogue",
+      "mode": "still",
+      "output": "psc-object-catalogue-still.png",
+      "sha256": "7ef3f385315f2215ca29c21fdf53896ff95a1a0cb4579398faa17f4b4aabf0be",
+      "verdict": "rendered"
+    },
+    {
+      "id": "psc-object-catalogue",
+      "media": {
+        "codec": "h264",
+        "duration_seconds": 9.2,
+        "height": 480,
+        "pixel_format": "yuv420p",
+        "width": 854
+      },
+      "mode": "video",
+      "output": "psc-object-catalogue-video.mp4",
+      "poster": "psc-object-catalogue-poster.png",
+      "poster_sha256": "f574f77d7098509543d6b9d35159a836adef85ebca1c84378115b772bd9b164c",
+      "render_sha256": "55d20fb3831d5519b2765bc61f8c6eab544625c30654f0ba23324afe0edfdaa3",
+      "sha256": "5e662f1ef0f4774a79806189f8b3f3de797799c192d0b438b21f4f9314845f92",
+      "verdict": "rendered"
+    },
+    {
+      "id": "wake-cycle-3-7",
+      "mode": "still",
+      "output": "wake-cycle-3-7-still.png",
+      "sha256": "95133e05dc6614c2cabb64267241bd0d823238b75751b63d923f393adeacd9f7",
+      "verdict": "rendered"
+    },
+    {
+      "id": "wake-cycle-3-7",
+      "media": {
+        "codec": "h264",
+        "duration_seconds": 9.9,
+        "height": 480,
+        "pixel_format": "yuv420p",
+        "width": 854
+      },
+      "mode": "video",
+      "output": "wake-cycle-3-7-video.mp4",
+      "poster": "wake-cycle-3-7-poster.png",
+      "poster_sha256": "a88f855a67dc8c782f477dfd68f5bc2d1140b722cb9b49d4b0c00e7c218c962a",
+      "render_sha256": "a960f61cdfaefbb024d5a94bb1b06881f26111c64c9fe21974f9bd02ef1a898d",
+      "sha256": "f5d5bddbeeaff4a69128baabe83f8fd6e3616816290a58eac8408b89f02d6dde",
+      "verdict": "rendered"
+    }
+  ],
+  "registry_sha256": "82b10184238418030b7a7b28b54f7488e0e3e2e5b1e2c25ca3230c6050d57a60"
+}

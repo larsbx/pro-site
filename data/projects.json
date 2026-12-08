@@ -563,6 +563,7 @@
       ],
       "demos": [
         "mandelbrot-wake",
+        "mandelbrot-atlas",
         "field-orbit"
       ]
     },
@@ -1446,18 +1447,18 @@
       "maturity": "prototype",
       "featured": false,
       "deck": "Source-bound mathematical visualization: Mandelbrot wake cycles, ray-address atlases and Rauzy torus evidence.",
-      "highlight": "Exact wake-cycle tables for reduced p/q through denominator 12, rendered alongside a numerical Mandelbrot view.",
+      "highlight": "Ray address atlas: 357 traced catalogue addresses, 26 displayed components, six exact separator graphs.",
       "highlight_sources": [
-        "wake",
-        "wake-view"
+        "atlas",
+        "atlas-build"
       ],
-      "scope_note": "Exact finite wake data; numerical placement and schematic rays are display aids.",
+      "scope_note": "Archived exact emitter rows and crosswalk names; numerical placement, not a certificate.",
       "overview": [
-        "Math-vizops deliberately draws the originating research repositories’ machine-readable artifacts instead of re-deriving claim status or closure. Its registered pages include a ray-address atlas, wake-cycle viewer, bulb/Ford-circle studies and PSC diagnostic torus surfaces.",
-        "The wake page uses a digest-pinned vendored rational-dynamics package from finite-math-kernels. The finite cycle and characteristic pair are computed there; the browser reads a table. The original template uses a bounded numerical Mandelbrot raster and schematic curves."
+        "The ray atlas reads the archived Mojo emitter output and exact structure crosswalk through math-vizops. Names use complete rational root-ray sets; unknown pairs remain unnamed unless the emitter supplies an alias.",
+        "The separate wake viewer retains the vendored rational-dynamics table. Both surfaces use numerical Mandelbrot backdrops; the atlas also displays traced positions and graph layouts."
       ],
-      "boundary": "No new landing theorem, analytic set-membership proof, localization certificate or covering degree is established by the visualizations. The wake landing interpretation is imported. The full atlas needs its emitter dataset; this portfolio integrates the wake view and links the atlas source.",
-      "next": "Keep exact dataset and viewer provenance separate. Rebuild the full atlas when the pinned emitter dataset is available.",
+      "boundary": "No new landing theorem, analytic set-membership proof, localization result or covering degree is established by rendering. The recorded incidence package does not emit a certificate or prove C1.",
+      "next": "Refresh the atlas only from a verified upstream emitter/site snapshot. Keep exact evidence separate from numerical placement.",
       "stack": [
         "Python",
         "JavaScript",
@@ -1465,6 +1466,7 @@
         "Astro islands"
       ],
       "demos": [
+        "mandelbrot-atlas",
         "mandelbrot-wake"
       ],
       "sources": [
@@ -1510,8 +1512,17 @@
           "kind": "source",
           "url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/atlas/build.py",
           "revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
-          "note": "Exact source emitter and names; numerical placement. The full atlas needs its dataset.",
+          "note": "Registered exact emitter and crosswalk contract; numerical trace, assembly and name matching.",
           "blob_sha": "653825e9794bb89ffb4a666b6dac982c073d6422"
+        },
+        {
+          "id": "atlas-build",
+          "label": "Archived atlas build",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/math-vizops/actions/runs/39678854719",
+          "revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+          "state": "success",
+          "note": "Successful archived site build; the atlas HTML and manifest are digest-pinned in island provenance."
         },
         {
           "id": "torus",
@@ -1536,11 +1547,20 @@
         {
           "kind": "design",
           "title": "Evidence-preserving rendering",
-          "text": "The registered page contracts separate the source-owned exact artifacts from numerical placement and display. The ray atlas requires its dataset and exact structure crosswalk; the torus bundle is explicitly diagnostic.",
+          "text": "The atlas reads the emitted counts, catalogues, kneading, tunings, graphs, density and incidence; the names are crosswalk-bound and the traced placements are numerical. The torus bundle remains diagnostic.",
           "sources": [
             "sources",
             "atlas",
             "torus"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Archived ray atlas evidence",
+          "text": "The successful site build recorded a rendered atlas. Its HTML and manifest are pinned; the recovered compact exact-section serialization matches the archived emitter digest prefix. No fresh emitter run or new theorem is claimed.",
+          "sources": [
+            "atlas",
+            "atlas-build"
           ]
         }
       ]

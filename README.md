@@ -157,16 +157,24 @@ verify with `node scripts/visual_previews.js --check`. All graphics are local.
 
 The maintained Site builds with Astro 7.4.14 and Preact islands. The index and
 numbered evidence records retain the reviewed catalogue and stable IDs.
-The three live scientific displays hydrate only when visible; Three.js and
+The four live scientific display types hydrate only when visible; Three.js and
 D3.js are local, separately loaded bundles.
 
 - PSC: original torus leaf viewer, named diagnostic evidence and all controls.
 - Traffic: original seeded BML torus initialization and transition functions,
   with a **Real streets** view that opens the vendored Gridlock City lab
   (`demos/gridlock-city.html`) in a frame only when requested.
-- Math-vizops (21.14): exact wake data from its digest-pinned rational kernels,
-  numerical Mandelbrot display and exact doubling cycle. The full ray-address
-  atlas is linked, not rebuilt without its emitter dataset.
+- Math-vizops (21.14) and finite-regime Mandelbrot (11.13): the separate
+  wake-cycle and ray-address atlas islands. Atlas lab **44.13** reads the
+  archived successful math-vizops [site build](https://github.com/larsbx/math-vizops/actions/runs/39678854719), not a new emitter run.
+  The original HTML and manifest are pinned; the seven exact sections,
+  complete root-ray-set names, numerical traces and source gate flags are
+  kept distinct. Select an address, a graph vertex or the recorded tip package
+  to link the views. Neither an escape-time raster nor an incidence package
+  constitutes a landing, existence or C1 proof.
+
+See [atlas verification](docs/atlas-verification.md) for the source receipt,
+exact/placement boundaries, offline checks and local single-file preview.
 
 ```sh
 npm ci

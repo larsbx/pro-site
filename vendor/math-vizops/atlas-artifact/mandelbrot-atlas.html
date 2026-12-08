@@ -1,0 +1,783 @@
+<title>Ray Address Atlas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ground:#eaeef2; --surface:#f8fafb; --raised:#ffffff;
+  --ink:#10151b; --muted:#5a6675; --faint:#8b97a5; --rule:#ccd5de;
+  --periodic:#0e6f6a; --periodic-soft:#4fa5a0;
+  --preperiodic:#a8480d; --preperiodic-soft:#d08a4e;
+  --plot-lo:#dfe6ec; --plot-mid:#7d95ab; --plot-hi:#2b3a49; --plot-in:#0b0f14;
+  --certificate:#3d4f9c; --certificate-soft:#7f8ed0;
+  --focus:#1668c2;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0c1014; --surface:#141a21; --raised:#1a222b;
+  --ink:#e3eaf1; --muted:#9aa7b4; --faint:#6b7885; --rule:#2a343f;
+  --periodic:#43c2b8; --periodic-soft:#2a8b84;
+  --preperiodic:#e89a55; --preperiodic-soft:#a86a32;
+  --plot-lo:#10161c; --plot-mid:#3f5568; --plot-hi:#9db3c6; --plot-in:#05080b;
+  --certificate:#8c9bdf; --certificate-soft:#4d5a9c;
+  --focus:#5aa9f0;
+}}
+:root[data-theme="dark"]{
+  --ground:#0c1014; --surface:#141a21; --raised:#1a222b;
+  --ink:#e3eaf1; --muted:#9aa7b4; --faint:#6b7885; --rule:#2a343f;
+  --periodic:#43c2b8; --periodic-soft:#2a8b84;
+  --preperiodic:#e89a55; --preperiodic-soft:#a86a32;
+  --plot-lo:#10161c; --plot-mid:#3f5568; --plot-hi:#9db3c6; --plot-in:#05080b;
+  --certificate:#8c9bdf; --certificate-soft:#4d5a9c;
+  --focus:#5aa9f0;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.5;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:28px 56px}
+h1{font-size:1.5rem;font-weight:600;letter-spacing:-0.01em;margin:0;text-wrap:balance}
+h2{font-size:.95rem;font-weight:600;margin:0 0 10px;letter-spacing:-0.005em}
+.eyebrow{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.68rem;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:0 0 6px}
+.lede{color:var(--muted);max-width:66ch;margin:10px 0 0;font-size:.92rem}
+.num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+header{border-bottom:1px solid var(--rule);padding-bottom:20px;margin-bottom:22px}
+
+.caveat{margin-top:16px;padding:12px 14px;border-left:3px solid var(--preperiodic);
+  background:var(--surface);font-size:.84rem;color:var(--muted);max-width:74ch}
+.caveat b{color:var(--ink);font-weight:600}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+
+.plotwrap{position:relative;background:var(--plot-in);border:1px solid var(--rule);
+  border-radius:3px;overflow:hidden;aspect-ratio:6/5;max-width:100%}
+canvas{display:block;width:100%;height:100%}
+svg.marks{position:absolute;inset:0;width:100%;height:100%}
+svg.marks circle,svg.marks rect{cursor:pointer}
+h3{font-size:.8rem;font-weight:600;margin:28px 0 10px;letter-spacing:-0.005em}
+section{margin-top:38px}
+section>h2{font-size:1.05rem;margin-bottom:4px}
+section>p.note{color:var(--muted);font-size:.88rem;margin:0 0 16px;max-width:70ch}
+.circlewrap{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:10px}
+svg.circle{display:block;width:100%;height:auto;max-width:460px;margin:0 auto}
+svg.circle .ring{fill:none;stroke:var(--rule);stroke-width:1}
+svg.circle .sep{stroke:var(--certificate);stroke-width:1.6}
+svg.circle .bad{stroke:var(--preperiodic);stroke-width:.8;opacity:.42}
+svg.circle .cyc{stroke:var(--preperiodic);stroke-width:2;opacity:.95}
+svg.circle .vtx{cursor:pointer}
+svg.incidence{display:block;width:100%;height:auto;margin:0 auto}
+svg.incidence rect{rx:3}
+svg.incidence text{font-family:"IBM Plex Mono",ui-monospace,monospace;fill:var(--ink)}
+svg.incidence line{stroke:var(--rule);stroke-width:1.4}
+svg.circle text{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:8px;fill:var(--faint)}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:14px}
+.controls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+button{font:inherit;font-size:.78rem;color:var(--ink);background:var(--raised);
+  border:1px solid var(--rule);border-radius:3px;padding:5px 9px;cursor:pointer}
+button:hover{border-color:var(--focus)}
+button[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+dl.rec{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:.82rem}
+dl.rec dt{color:var(--faint);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;
+  align-self:baseline}
+dl.rec dd{margin:0;font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-variant-numeric:tabular-nums;word-break:break-word}
+.swatch{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;
+  vertical-align:baseline}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;margin:12px 0 0;font-size:.78rem;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px;margin-top:34px}
+.tablebox{border:1px solid var(--rule);border-radius:3px;background:var(--surface);overflow:hidden}
+.tablehead{padding:12px 14px;border-bottom:1px solid var(--rule)}
+.scroll{max-height:340px;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.79rem}
+th,td{text-align:left;padding:5px 10px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface);color:var(--faint);font-weight:500;
+  font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;z-index:1}
+td.n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--raised)}
+tbody tr[aria-selected="true"]{background:var(--raised);box-shadow:inset 3px 0 0 var(--focus)}
+.ok{color:var(--periodic);font-weight:500}
+.formula{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.78rem;
+  background:var(--raised);border:1px solid var(--rule);border-radius:3px;
+  padding:9px 11px;margin:0 0 12px;overflow-x:auto;color:var(--ink)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--rule);
+  font-size:.8rem;color:var(--muted);max-width:74ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<div class="wrap">
+<header>
+  <p class="eyebrow">finite-regime Mandelbrot research</p>
+  <h1>Ray Address Atlas</h1>
+  <p class="lede">Every number here is exact: ray addresses <span class="num">p/q</span> and their types
+  <span class="num">(l, k)</span> under doubling, the catalogue counts the Möbius identity predicts,
+  kneading sequences and internal addresses, the separator prefixes and the pairs they leave undecided,
+  and dyadic boxes with the collisions they exclude. Three views show them: the parameter plane, the
+  circle the addresses actually live on, and the finite incidence package that stands in for a point.</p>
+  <div class="caveat"><b>What is exact and what is not.</b> Every exact number here is printed by
+  <span class="num">pixi run atlas-dataset</span>, the canonical implementation, and checked
+  object by object against independent Python oracles. The <i>positions</i> are not: each one is a
+  conventional numeric computation, a traced parameter ray finished by Newton on the equation the point
+  satisfies, and they are computed by vizops, not by the research repository. Associating an address
+  with a parameter is the imported landing theorem. finite-mandelbrot-research
+  computes no parameter locations and claims none — no module under <span class="num">kernel/</span> may
+  produce a floating-point number at all, which is why the positions are computed outside it. What that
+  repository does locate is a <i>box</i>: an exclusion certificate is an exact dyadic rectangle, and what
+  it proves is stated in its own row.</div>
+</header>
+
+<div class="stage">
+  <div>
+    <div class="controls" role="group" aria-label="View">
+      <button id="v-all" aria-pressed="true">Whole set</button>
+      <button id="v-rabbit">Rabbit</button>
+      <button id="v-tip">Antenna tip</button>
+      <button id="v-p4">Period-4 region</button>
+      <button id="t-comp" aria-pressed="true">Components</button>
+      <button id="t-mis" aria-pressed="true">Misiurewicz</button>
+      <button id="t-cert" aria-pressed="true">Certificates</button>
+    </div>
+    <div class="plotwrap">
+      <canvas id="plot"></canvas>
+      <svg class="marks" id="marks" aria-label="Catalogued addresses on the Mandelbrot set"></svg>
+    </div>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--periodic)"></i>periodic angle &rarr; hyperbolic component root</span>
+      <span><i class="swatch" style="background:var(--preperiodic)"></i>preperiodic angle &rarr; Misiurewicz point</span>
+      <span><i class="swatch" style="background:var(--certificate)"></i>exclusion certificate, an exact dyadic box</span>
+      <span id="viewnote" class="num"></span>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <p class="eyebrow">Inspector</p>
+    <div id="inspector"></div>
+  </aside>
+</div>
+
+
+<section>
+  <h2>The circle of addresses</h2>
+  <p class="note">The other plane. Every address is a point of <span class="num">Z/den</span> on the circle
+  of external angles, and doubling is the dynamics on it. A <b>separator</b> is a pair of rays declared to
+  land together; it cuts the circle, and two addresses are separated when some separator puts them on
+  opposite open sides. The extractor asks which pairs no iterate of doubling ever separates — those are
+  the obstruction, and the cyclic ones are drawn heavy.</p>
+
+  <div class="stage">
+    <div>
+      <div class="controls" id="graphpick" role="group" aria-label="Catalogue"></div>
+      <div class="circlewrap"><svg class="circle" id="circle" viewBox="0 0 320 320"
+        aria-label="Catalogue addresses on the circle of external angles"></svg></div>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--preperiodic)"></i>catalogue address</span>
+        <span><i class="swatch" style="background:var(--surface);border:1px solid var(--muted)"></i>reached by doubling</span>
+        <span><i class="swatch" style="background:var(--certificate)"></i>separator</span>
+        <span>thin arc: nonproductive pair &nbsp; heavy arc: sink cycle</span>
+      </div>
+    </div>
+    <aside class="panel">
+      <p class="eyebrow">Extraction</p>
+      <div id="graphinfo"></div>
+    </aside>
+  </div>
+</section>
+
+
+<section>
+  <h2>A point that is not a point</h2>
+  <p class="note">The third object, and the one the repository is really about. Nothing here may be an
+  analytic singleton, so what a certificate emits is a <b>PointVertex</b>: a finite vertex whose carrier
+  is exactly three other finite vertices — the root handle of the polynomial over a box, the set of ray
+  addresses, and the dyadic box itself. Below it is the chain that has to pass before anything is
+  emitted, and the two steps at the end that do not pass.</p>
+
+  <div class="stage">
+    <div>
+      <div class="controls" id="incpick" role="group" aria-label="Box half-width"></div>
+      <div class="circlewrap"><svg class="incidence" id="incidence" viewBox="0 0 640 330"
+        aria-label="The finite incidence package a certificate would emit"></svg></div>
+      <div class="legend">
+        <span><i class="swatch" style="background:var(--periodic)"></i>replayed and accepted</span>
+        <span><i class="swatch" style="background:var(--preperiodic)"></i>refused, and the refusal is the result</span>
+        <span class="num" id="incnote"></span>
+      </div>
+    </div>
+    <aside class="panel">
+      <p class="eyebrow">Package</p>
+      <div id="incinfo"></div>
+    </aside>
+  </div>
+</section>
+
+<section>
+  <h2>The numbers</h2>
+  <p class="note">Nine tables, every entry an integer or a rational, all of them printed by
+  <span class="num">pixi run atlas-dataset</span>. Rows that name a plotted object select it.</p>
+<div class="grid2">
+
+  <div class="tablebox">
+    <div class="tablehead">
+      <h2>Catalogue counts</h2>
+      <p class="formula">count(l,k) = 2^(l-1) &middot; &Sigma;<sub>d|k</sub> &mu;(k/d)(2^d &minus; 1)</p>
+      <p style="margin:0;font-size:.8rem;color:var(--muted)">Every row: the identity against the
+      enumeration over the common denominator <span class="num">2^l(2^k&minus;1)</span>.</p>
+    </div>
+    <div class="scroll"><table id="counts"><thead><tr>
+      <th>l</th><th>k</th><th>denominator</th><th>identity</th><th>enumerated</th><th></th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="tablebox">
+    <div class="tablehead">
+      <h2>Addresses on the plot</h2>
+      <p style="margin:0;font-size:.8rem;color:var(--muted)">Select a row to inspect it. Several rays can
+      land at one point, so addresses outnumber positions.</p>
+    </div>
+    <div class="scroll"><table id="addresses"><thead><tr>
+      <th>address</th><th>type</th><th>kind</th><th>Re c</th><th>Im c</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="tablebox">
+    <div class="tablehead">
+      <h2>Tuning</h2>
+      <p style="margin:0;font-size:.8rem;color:var(--muted)">Douady's tuning substitutes the two root-ray
+      blocks of a component into the digits of an angle. These are the repository's own instances.</p>
+    </div>
+    <div class="scroll"><table id="tunings"><thead><tr>
+      <th>component</th><th>root rays</th><th>&theta;</th><th>tuned</th><th>period</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="tablebox">
+    <div class="tablehead">
+      <h2>Components</h2>
+      <p style="margin:0;font-size:.8rem;color:var(--muted)">Each hyperbolic component carries the two
+      angles whose rays land at its root, found by tracing both and meeting at one centre.</p>
+    </div>
+    <div class="scroll"><table id="components"><thead><tr>
+      <th>period</th><th>root rays</th><th>centre</th><th>name</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="tablebox">
+    <div class="tablehead">
+      <h2>Kneading and internal address</h2>
+      <p style="margin:0;font-size:.8rem;color:var(--muted)">For a periodic angle: the kneading sequence
+      <span class="num">&nu;</span> up to its star, the internal address it determines, and the twist of
+      the tuning pattern. The binary block is the angle's own digits.</p>
+    </div>
+    <div class="scroll"><table id="kneading"><thead><tr>
+      <th>&theta;</th><th>period</th><th>&nu;</th><th>internal address</th><th>twist</th><th>digits</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="tablebox">
+    <div class="tablehead">
+      <h2>Exclusion certificates</h2>
+      <p style="margin:0;font-size:.8rem;color:var(--muted)">An exact dyadic box and the forbidden
+      collisions <span class="num">Q_j &minus; Q_i</span> it excludes over a horizon. Exclusion is not
+      existence: a root in the box is a separate witness, and none is claimed here.</p>
+    </div>
+    <div class="scroll"><table id="certificates"><thead><tr>
+      <th>object</th><th>type</th><th>horizon</th><th>excluded</th><th>Re box</th><th>Im box</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+
+  <div class="tablebox">
+    <div class="tablehead">
+      <h2>Obstruction extraction</h2>
+      <p style="margin:0;font-size:.8rem;color:var(--muted)">Each catalogue under a declared separator
+      prefix of periodic rays. The landing tag is the caller's hypothesis, never computed here, and no row
+      is a sweep over all types.</p>
+    </div>
+    <div class="scroll"><table id="graphs"><thead><tr>
+      <th>type</th><th>den</th><th>vertices</th><th>undecided</th><th>nonproductive</th><th>merging</th>
+      <th>boundary</th><th>interior</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+
+
+  <div class="tablebox">
+    <div class="tablehead">
+      <h2>Incidence packages</h2>
+      <p style="margin:0;font-size:.8rem;color:var(--muted)">One row per box half-width. A valid package
+      is not an accepted certificate, and the last column says so at every width.</p>
+    </div>
+    <div class="scroll"><table id="incidence-rows"><thead><tr>
+      <th>half-width</th><th>Krawczyk</th><th>excluded</th><th>carrier</th><th>packaged</th><th>certificate</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="tablebox">
+    <div class="tablehead">
+      <h2>Decided measure</h2>
+      <p style="margin:0;font-size:.8rem;color:var(--muted)">A separator prefix decides a fraction of
+      angle pairs: <span class="num">1 &minus; &Sigma;|C|&sup2;</span> over the undecided classes. The
+      undecided column is what is left: the two are exact rationals summing to one.</p>
+    </div>
+    <div class="scroll"><table id="density"><thead><tr>
+      <th>separators</th><th>atoms</th><th>classes</th><th>density</th><th>undecided</th>
+    </tr></thead><tbody></tbody></table></div>
+  </div>
+</div>
+</section>
+
+<footer>Every exact number on this page is printed by <span class="num">pixi run atlas-dataset</span>,
+the canonical implementation, and checked object by object against independent Python oracles. The
+positions are the one thing Mojo may not compute: they are traced at double precision and polished onto
+the defining equation, accurate to plotting precision and no further.
+<p class="stamp">larsbx/finite-mandelbrot-research/kernel/mojo/entrypoints/atlas_dataset.mojo @ sha256:9b639c8a7091 · larsbx/finite-mandelbrot-research/reference/python/interval/interval_exclusion_reference.py @ sha256:19a99459bd8b · dataset/atlas-dataset @ sha256:c5834767d3fb · larsbx/finite-math-kernels/rational_dynamics_py (vendored at 9d27bc450884) @ sha256:c16a8000be2b · larsbx/finite-mandelbrot-research/docs/structure_crosswalk.json @ sha256:494144f41ed2 · derived surface — depicts the source at this digest; authorizes nothing</p></footer>
+</div>
+<script>
+const DATA = {"counts":[{"l":1,"k":1,"den":2,"count":1,"enumerated":1},{"l":1,"k":2,"den":6,"count":2,"enumerated":2},{"l":1,"k":3,"den":14,"count":6,"enumerated":6},{"l":1,"k":4,"den":30,"count":12,"enumerated":12},{"l":1,"k":5,"den":62,"count":30,"enumerated":30},{"l":1,"k":6,"den":126,"count":54,"enumerated":54},{"l":1,"k":7,"den":254,"count":126,"enumerated":126},{"l":2,"k":1,"den":4,"count":2,"enumerated":2},{"l":2,"k":2,"den":12,"count":4,"enumerated":4},{"l":2,"k":3,"den":28,"count":12,"enumerated":12},{"l":2,"k":4,"den":60,"count":24,"enumerated":24},{"l":2,"k":5,"den":124,"count":60,"enumerated":60},{"l":2,"k":6,"den":252,"count":108,"enumerated":108},{"l":2,"k":7,"den":508,"count":252,"enumerated":252},{"l":3,"k":1,"den":8,"count":4,"enumerated":4},{"l":3,"k":2,"den":24,"count":8,"enumerated":8},{"l":3,"k":3,"den":56,"count":24,"enumerated":24},{"l":3,"k":4,"den":120,"count":48,"enumerated":48},{"l":3,"k":5,"den":248,"count":120,"enumerated":120},{"l":3,"k":6,"den":504,"count":216,"enumerated":216},{"l":3,"k":7,"den":1016,"count":504,"enumerated":504},{"l":4,"k":1,"den":16,"count":8,"enumerated":8},{"l":4,"k":2,"den":48,"count":16,"enumerated":16},{"l":4,"k":3,"den":112,"count":48,"enumerated":48},{"l":4,"k":4,"den":240,"count":96,"enumerated":96},{"l":4,"k":5,"den":496,"count":240,"enumerated":240},{"l":4,"k":6,"den":1008,"count":432,"enumerated":432},{"l":4,"k":7,"den":2032,"count":1008,"enumerated":1008},{"l":5,"k":1,"den":32,"count":16,"enumerated":16},{"l":5,"k":2,"den":96,"count":32,"enumerated":32},{"l":5,"k":3,"den":224,"count":96,"enumerated":96},{"l":5,"k":4,"den":480,"count":192,"enumerated":192},{"l":5,"k":5,"den":992,"count":480,"enumerated":480},{"l":5,"k":6,"den":2016,"count":864,"enumerated":864},{"l":5,"k":7,"den":4064,"count":2016,"enumerated":2016},{"l":6,"k":1,"den":64,"count":32,"enumerated":32},{"l":6,"k":2,"den":192,"count":64,"enumerated":64},{"l":6,"k":3,"den":448,"count":192,"enumerated":192},{"l":6,"k":4,"den":960,"count":384,"enumerated":384},{"l":6,"k":5,"den":1984,"count":960,"enumerated":960},{"l":6,"k":6,"den":4032,"count":1728,"enumerated":1728},{"l":6,"k":7,"den":8128,"count":4032,"enumerated":4032},{"l":7,"k":1,"den":128,"count":64,"enumerated":64},{"l":7,"k":2,"den":384,"count":128,"enumerated":128},{"l":7,"k":3,"den":896,"count":384,"enumerated":384},{"l":7,"k":4,"den":1920,"count":768,"enumerated":768},{"l":7,"k":5,"den":3968,"count":1920,"enumerated":1920},{"l":7,"k":6,"den":8064,"count":3456,"enumerated":3456},{"l":7,"k":7,"den":16256,"count":8064,"enumerated":8064}],"catalogues":[{"l":1,"k":1,"den":2,"addresses":[1]},{"l":1,"k":2,"den":6,"addresses":[1,5]},{"l":1,"k":3,"den":14,"addresses":[1,3,5,9,11,13]},{"l":1,"k":4,"den":30,"addresses":[1,3,7,9,11,13,17,19,21,23,27,29]},{"l":1,"k":5,"den":62,"addresses":[1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61]},{"l":2,"k":1,"den":4,"addresses":[1,3]},{"l":2,"k":2,"den":12,"addresses":[1,5,7,11]},{"l":2,"k":3,"den":28,"addresses":[1,3,5,9,11,13,15,17,19,23,25,27]},{"l":2,"k":4,"den":60,"addresses":[1,3,7,9,11,13,17,19,21,23,27,29,31,33,37,39,41,43,47,49,51,53,57,59]},{"l":2,"k":5,"den":124,"addresses":[1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,91,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123]},{"l":3,"k":1,"den":8,"addresses":[1,3,5,7]},{"l":3,"k":2,"den":24,"addresses":[1,5,7,11,13,17,19,23]},{"l":3,"k":3,"den":56,"addresses":[1,3,5,9,11,13,15,17,19,23,25,27,29,31,33,37,39,41,43,45,47,51,53,55]},{"l":3,"k":4,"den":120,"addresses":[1,3,7,9,11,13,17,19,21,23,27,29,31,33,37,39,41,43,47,49,51,53,57,59,61,63,67,69,71,73,77,79,81,83,87,89,91,93,97,99,101,103,107,109,111,113,117,119]},{"l":3,"k":5,"den":248,"addresses":[1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,33,35,37,39,41,43,45,47,49,51,53,55,57,59,61,63,65,67,69,71,73,75,77,79,81,83,85,87,89,91,95,97,99,101,103,105,107,109,111,113,115,117,119,121,123,125,127,129,131,133,135,137,139,141,143,145,147,149,151,153,157,159,161,163,165,167,169,171,173,175,177,179,181,183,185,187,189,191,193,195,197,199,201,203,205,207,209,211,213,215,219,221,223,225,227,229,231,233,235,237,239,241,243,245,247]}],"kneading":[{"theta":[1,3],"period":2,"nu":"1*","address":[1,2],"twist":true,"block":"0101"},{"theta":[2,3],"period":2,"nu":"1*","address":[1,2],"twist":true,"block":"1010"},{"theta":[1,7],"period":3,"nu":"11*","address":[1,3],"twist":true,"block":"001001"},{"theta":[2,7],"period":3,"nu":"11*","address":[1,3],"twist":true,"block":"010010"},{"theta":[3,7],"period":3,"nu":"10*","address":[1,2,3],"twist":true,"block":"011011"},{"theta":[4,7],"period":3,"nu":"10*","address":[1,2,3],"twist":true,"block":"100100"},{"theta":[5,7],"period":3,"nu":"11*","address":[1,3],"twist":true,"block":"101101"},{"theta":[6,7],"period":3,"nu":"11*","address":[1,3],"twist":true,"block":"110110"},{"theta":[1,15],"period":4,"nu":"111*","address":[1,4],"twist":true,"block":"00010001"},{"theta":[2,15],"period":4,"nu":"111*","address":[1,4],"twist":true,"block":"00100010"},{"theta":[3,15],"period":4,"nu":"110*","address":[1,3,4],"twist":true,"block":"00110011"},{"theta":[4,15],"period":4,"nu":"110*","address":[1,3,4],"twist":true,"block":"01000100"},{"theta":[6,15],"period":4,"nu":"101*","address":[1,2,4],"twist":false,"block":"01100110"},{"theta":[7,15],"period":4,"nu":"100*","address":[1,2,3,4],"twist":true,"block":"01110111"},{"theta":[8,15],"period":4,"nu":"100*","address":[1,2,3,4],"twist":true,"block":"10001000"},{"theta":[9,15],"period":4,"nu":"101*","address":[1,2,4],"twist":false,"block":"10011001"},{"theta":[11,15],"period":4,"nu":"110*","address":[1,3,4],"twist":true,"block":"10111011"},{"theta":[12,15],"period":4,"nu":"110*","address":[1,3,4],"twist":true,"block":"11001100"},{"theta":[13,15],"period":4,"nu":"111*","address":[1,4],"twist":true,"block":"11011101"},{"theta":[14,15],"period":4,"nu":"111*","address":[1,4],"twist":true,"block":"11101110"},{"theta":[1,31],"period":5,"nu":"1111*","address":[1,5],"twist":true,"block":"0000100001"},{"theta":[2,31],"period":5,"nu":"1111*","address":[1,5],"twist":true,"block":"0001000010"},{"theta":[3,31],"period":5,"nu":"1110*","address":[1,4,5],"twist":true,"block":"0001100011"},{"theta":[4,31],"period":5,"nu":"1110*","address":[1,4,5],"twist":true,"block":"0010000100"},{"theta":[5,31],"period":5,"nu":"1101*","address":[1,3,5],"twist":true,"block":"0010100101"},{"theta":[6,31],"period":5,"nu":"1101*","address":[1,3,5],"twist":true,"block":"0011000110"},{"theta":[7,31],"period":5,"nu":"1100*","address":[1,3,4,5],"twist":true,"block":"0011100111"},{"theta":[8,31],"period":5,"nu":"1100*","address":[1,3,4,5],"twist":true,"block":"0100001000"},{"theta":[9,31],"period":5,"nu":"1111*","address":[1,5],"twist":true,"block":"0100101001"},{"theta":[10,31],"period":5,"nu":"1111*","address":[1,5],"twist":true,"block":"0101001010"},{"theta":[11,31],"period":5,"nu":"1010*","address":[1,2,5],"twist":true,"block":"0101101011"},{"theta":[12,31],"period":5,"nu":"1010*","address":[1,2,5],"twist":true,"block":"0110001100"},{"theta":[13,31],"period":5,"nu":"1011*","address":[1,2,4,5],"twist":true,"block":"0110101101"},{"theta":[14,31],"period":5,"nu":"1001*","address":[1,2,3,5],"twist":false,"block":"0111001110"},{"theta":[15,31],"period":5,"nu":"1000*","address":[1,2,3,4,5],"twist":true,"block":"0111101111"},{"theta":[16,31],"period":5,"nu":"1000*","address":[1,2,3,4,5],"twist":true,"block":"1000010000"},{"theta":[17,31],"period":5,"nu":"1001*","address":[1,2,3,5],"twist":false,"block":"1000110001"},{"theta":[18,31],"period":5,"nu":"1011*","address":[1,2,4,5],"twist":true,"block":"1001010010"},{"theta":[19,31],"period":5,"nu":"1010*","address":[1,2,5],"twist":true,"block":"1001110011"},{"theta":[20,31],"period":5,"nu":"1010*","address":[1,2,5],"twist":true,"block":"1010010100"},{"theta":[21,31],"period":5,"nu":"1111*","address":[1,5],"twist":true,"block":"1010110101"},{"theta":[22,31],"period":5,"nu":"1111*","address":[1,5],"twist":true,"block":"1011010110"},{"theta":[23,31],"period":5,"nu":"1100*","address":[1,3,4,5],"twist":true,"block":"1011110111"},{"theta":[24,31],"period":5,"nu":"1100*","address":[1,3,4,5],"twist":true,"block":"1100011000"},{"theta":[25,31],"period":5,"nu":"1101*","address":[1,3,5],"twist":true,"block":"1100111001"},{"theta":[26,31],"period":5,"nu":"1101*","address":[1,3,5],"twist":true,"block":"1101011010"},{"theta":[27,31],"period":5,"nu":"1110*","address":[1,4,5],"twist":true,"block":"1101111011"},{"theta":[28,31],"period":5,"nu":"1110*","address":[1,4,5],"twist":true,"block":"1110011100"},{"theta":[29,31],"period":5,"nu":"1111*","address":[1,5],"twist":true,"block":"1110111101"},{"theta":[30,31],"period":5,"nu":"1111*","address":[1,5],"twist":true,"block":"1111011110"}],"tunings":[{"component":"doubling","lo":[1,3],"hi":[2,3],"theta":[1,3],"tuned":[2,5],"period":4,"re":-1.310702641337,"im":0.0},{"component":"doubling","lo":[1,3],"hi":[2,3],"theta":[3,7],"tuned":[26,63],"period":6,"re":-1.476014642728,"im":-0.0},{"component":"doubling","lo":[1,3],"hi":[2,3],"theta":[2,5],"tuned":[7,17],"period":8,"re":-1.381547484432,"im":-0.0},{"component":"rabbit","lo":[1,7],"hi":[2,7],"theta":[1,3],"tuned":[10,63],"period":6,"re":-0.113418655949,"im":0.860569472502},{"component":"rabbit","lo":[1,7],"hi":[2,7],"theta":[3,7],"tuned":[82,511],"period":9,"re":-0.105469938167,"im":0.923999523775},{"component":"rabbit","lo":[1,7],"hi":[2,7],"theta":[2,5],"tuned":[73,455],"period":12,"re":-0.110268267393,"im":0.887461814882},{"component":"airplane","lo":[3,7],"hi":[4,7],"theta":[1,3],"tuned":[4,9],"period":6,"re":-1.772892903382,"im":-0.0},{"component":"airplane","lo":[3,7],"hi":[4,7],"theta":[3,7],"tuned":[228,511],"period":9,"re":-1.785865646411,"im":0.0},{"component":"airplane","lo":[3,7],"hi":[4,7],"theta":[2,5],"tuned":[29,65],"period":12,"re":-1.778266821111,"im":-0.0},{"component":"primitive period 4","lo":[7,15],"hi":[8,15],"theta":[1,3],"tuned":[8,17],"period":8,"re":-1.941782090318,"im":-0.0},{"component":"primitive period 4","lo":[7,15],"hi":[8,15],"theta":[3,7],"tuned":[1928,4095],"period":12,"re":-1.942519046352,"im":-0.0},{"component":"primitive period 4","lo":[7,15],"hi":[8,15],"theta":[2,5],"tuned":[121,257],"period":16,"re":-1.942085540332,"im":-0.0},{"component":"satellite period 4","lo":[2,5],"hi":[3,5],"theta":[1,3],"tuned":[7,17],"period":8,"re":-1.381547484432,"im":-0.0},{"component":"satellite period 4","lo":[2,5],"hi":[3,5],"theta":[3,7],"tuned":[563,1365],"period":12,"re":-1.41697773125,"im":0.0},{"component":"satellite period 4","lo":[2,5],"hi":[3,5],"theta":[2,5],"tuned":[106,257],"period":16,"re":-1.396945359705,"im":-0.0}],"graphs":[{"l":1,"k":2,"den":6,"prefix_period":2,"separators":[[2,4],[4,2]],"catalogue":[1,5],"vertices":[1,2,4,5],"n_vertices":4,"undecided":6,"nonproductive":6,"merging":2,"boundary":1,"interior":0,"obstruction_free":false,"nonproductive_pairs":[[1,2],[1,4],[1,5],[2,4],[2,5],[4,5]],"cycle_pairs":[[2,4]]},{"l":1,"k":3,"den":14,"prefix_period":3,"separators":[[2,4],[4,8],[8,2]],"catalogue":[1,3,5,9,11,13],"vertices":[1,2,3,4,5,6,8,9,10,11,12,13],"n_vertices":12,"undecided":37,"nonproductive":20,"merging":2,"boundary":2,"interior":0,"obstruction_free":false,"nonproductive_pairs":[[1,2],[1,8],[1,9],[1,11],[1,12],[2,3],[2,4],[2,8],[2,9],[2,10],[2,11],[4,6],[4,8],[5,8],[8,9],[8,11],[8,12],[9,10],[9,11],[11,13]],"cycle_pairs":[[2,4],[4,8],[2,8],[2,10],[4,6],[8,12]]},{"l":2,"k":3,"den":28,"prefix_period":3,"separators":[[4,8],[8,16],[16,4]],"catalogue":[1,3,5,9,11,13,15,17,19,23,25,27],"vertices":[1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27],"n_vertices":24,"undecided":139,"nonproductive":54,"merging":3,"boundary":2,"interior":0,"obstruction_free":false,"nonproductive_pairs":[[1,2],[1,16],[1,22],[1,23],[1,25],[1,26],[2,3],[2,4],[2,16],[2,17],[2,18],[2,22],[2,23],[2,24],[2,25],[3,16],[3,17],[4,6],[4,8],[4,16],[4,18],[4,20],[4,22],[5,8],[8,9],[8,11],[8,12],[8,15],[8,16],[9,10],[9,11],[9,15],[9,16],[10,16],[11,13],[11,15],[11,16],[12,15],[15,16],[16,17],[16,18],[16,22],[16,23],[16,24],[16,25],[18,20],[18,22],[19,22],[22,23],[22,25],[22,26],[23,24],[23,25],[25,27]],"cycle_pairs":[[4,8],[8,16],[4,16],[4,20],[8,12],[16,24]]},{"l":1,"k":4,"den":30,"prefix_period":4,"separators":[[2,4],[4,8],[8,16],[16,2]],"catalogue":[1,3,7,9,11,13,17,19,21,23,27,29],"vertices":[1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19,21,22,23,24,26,27,28,29],"n_vertices":24,"undecided":123,"nonproductive":30,"merging":2,"boundary":3,"interior":0,"obstruction_free":false,"nonproductive_pairs":[[1,2],[1,16],[1,17],[1,19],[1,23],[1,24],[2,3],[2,4],[2,8],[2,16],[2,17],[2,18],[2,19],[2,23],[4,6],[4,8],[4,16],[8,12],[8,16],[9,16],[16,17],[16,19],[16,23],[16,24],[17,18],[17,19],[17,23],[19,21],[19,23],[23,27]],"cycle_pairs":[[2,4],[4,8],[8,16],[2,16],[2,8],[4,16],[2,18],[4,6],[8,12],[16,24]]},{"l":2,"k":2,"den":12,"prefix_period":2,"separators":[[4,8],[8,4]],"catalogue":[1,5,7,11],"vertices":[1,2,4,5,7,8,10,11],"n_vertices":8,"undecided":20,"nonproductive":20,"merging":2,"boundary":1,"interior":0,"obstruction_free":false,"nonproductive_pairs":[[1,2],[1,4],[1,8],[1,10],[1,11],[2,4],[2,8],[2,10],[2,11],[4,5],[4,7],[4,8],[4,10],[4,11],[5,7],[5,8],[7,8],[8,10],[8,11],[10,11]],"cycle_pairs":[[4,8]]},{"l":3,"k":3,"den":56,"prefix_period":3,"separators":[[8,16],[16,32],[32,8]],"catalogue":[1,3,5,9,11,13,15,17,19,23,25,27,29,31,33,37,39,41,43,45,47,51,53,55],"vertices":[1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,22,23,24,25,26,27,29,30,31,32,33,34,36,37,38,39,40,41,43,44,45,46,47,48,50,51,52,53,54,55],"n_vertices":48,"undecided":511,"nonproductive":128,"merging":4,"boundary":2,"interior":0,"obstruction_free":false,"nonproductive_pairs":[[1,2],[1,44],[1,50],[1,51],[1,53],[1,54],[2,3],[2,4],[2,32],[2,44],[2,45],[2,46],[2,50],[2,51],[2,52],[2,53],[3,44],[3,45],[4,6],[4,8],[4,32],[4,34],[4,36],[4,44],[4,46],[4,48],[4,50],[5,8],[5,33],[5,36],[6,32],[6,34],[8,9],[8,11],[8,12],[8,15],[8,16],[8,32],[8,33],[8,36],[8,37],[8,39],[8,40],[8,43],[8,44],[9,10],[9,11],[9,15],[9,16],[10,16],[11,13],[11,15],[11,16],[12,15],[15,16],[16,17],[16,18],[16,22],[16,23],[16,24],[16,25],[16,29],[16,30],[16,31],[16,32],[17,30],[17,31],[18,20],[18,22],[18,30],[18,32],[19,22],[20,32],[22,23],[22,25],[22,26],[22,29],[22,30],[22,32],[23,24],[23,25],[23,29],[23,30],[24,30],[25,27],[25,29],[25,30],[26,29],[29,30],[30,31],[30,32],[32,34],[32,36],[32,44],[32,46],[32,48],[32,50],[33,36],[36,37],[36,39],[36,40],[36,43],[36,44],[37,38],[37,39],[37,43],[37,44],[38,44],[39,41],[39,43],[39,44],[40,43],[43,44],[44,45],[44,46],[44,50],[44,51],[44,52],[44,53],[46,48],[46,50],[47,50],[50,51],[50,53],[50,54],[51,52],[51,53],[53,55]],"cycle_pairs":[[8,16],[16,32],[8,32],[8,40],[16,24],[32,48]]}],"density":[{"separators":[[[1,3],[2,3]]],"density":"4/9","residue":"5/9","classes":2,"atoms":2},{"separators":[[[0,1],[1,4]],[[1,2],[3,4]]],"density":"5/8","residue":"3/8","classes":3,"atoms":4},{"separators":[[[1,7],[2,7]],[[2,7],[4,7]]],"density":"4/7","residue":"3/7","classes":3,"atoms":3},{"separators":[[[1,3],[2,3]],[[0,1],[1,3]]],"density":"2/3","residue":"1/3","classes":3,"atoms":3},{"separators":[[[1,3],[2,3]],[[1,3],[2,3]]],"density":"4/9","residue":"5/9","classes":2,"atoms":2}],"incidence":[{"half_width_den_power":8,"box_name":"beta_c_minus_2","ell":2,"period":1,"ray_preperiod":1,"ray_period":1,"citation":"SchleicherRationalParameterRays","preperiod_offset":1,"krawczyk":true,"excluded":5,"required":5,"ambiguous":false,"finite_replay":true,"theorem_import":false,"vertex":"MisiurewiczPointVertex:P_2_1@beta_c_minus_2","carrier":[{"role":"RootHandle","id":"P_2_1@beta_c_minus_2"},{"role":"RayAddressSet","id":"address_1_over_2"},{"role":"RationalBox","id":"beta_c_minus_2"}],"carrier_size":3,"incidence_only":true,"vertex_valid":true,"packaged":true,"certificate_emitted":false,"proves_c1":false},{"half_width_den_power":25,"box_name":"beta_c_minus_2","ell":2,"period":1,"ray_preperiod":1,"ray_period":1,"citation":"SchleicherRationalParameterRays","preperiod_offset":1,"krawczyk":true,"excluded":5,"required":5,"ambiguous":false,"finite_replay":true,"theorem_import":false,"vertex":"MisiurewiczPointVertex:P_2_1@beta_c_minus_2","carrier":[{"role":"RootHandle","id":"P_2_1@beta_c_minus_2"},{"role":"RayAddressSet","id":"address_1_over_2"},{"role":"RationalBox","id":"beta_c_minus_2"}],"carrier_size":3,"incidence_only":true,"vertex_valid":true,"packaged":true,"certificate_emitted":false,"proves_c1":false},{"half_width_den_power":80,"box_name":"beta_c_minus_2","ell":2,"period":1,"ray_preperiod":1,"ray_period":1,"citation":"SchleicherRationalParameterRays","preperiod_offset":1,"krawczyk":true,"excluded":5,"required":5,"ambiguous":false,"finite_replay":true,"theorem_import":false,"vertex":"MisiurewiczPointVertex:P_2_1@beta_c_minus_2","carrier":[{"role":"RootHandle","id":"P_2_1@beta_c_minus_2"},{"role":"RayAddressSet","id":"address_1_over_2"},{"role":"RationalBox","id":"beta_c_minus_2"}],"carrier_size":3,"incidence_only":true,"vertex_valid":true,"packaged":true,"certificate_emitted":false,"proves_c1":false},{"half_width_den_power":0,"box_name":"beta_c_minus_2","ell":2,"period":1,"ray_preperiod":1,"ray_period":1,"citation":"SchleicherRationalParameterRays","preperiod_offset":1,"krawczyk":false,"excluded":1,"required":5,"ambiguous":true,"finite_replay":false,"theorem_import":false,"vertex":"MisiurewiczPointVertex:P_2_1@beta_c_minus_2","carrier":[{"role":"RootHandle","id":"P_2_1@beta_c_minus_2"},{"role":"RayAddressSet","id":"address_1_over_2"},{"role":"RationalBox","id":"beta_c_minus_2"}],"carrier_size":3,"incidence_only":true,"vertex_valid":true,"packaged":false,"certificate_emitted":false,"proves_c1":false}],"misiurewicz":[{"num":1,"den":2,"l":1,"k":1,"re":-2.0,"im":0.0,"agrees":true,"moved":1e-12},{"num":1,"den":6,"l":1,"k":2,"re":-0.0,"im":1.0,"agrees":true,"moved":5.1339e-08},{"num":5,"den":6,"l":1,"k":2,"re":0.0,"im":-1.0,"agrees":true,"moved":5.1339e-08},{"num":1,"den":14,"l":1,"k":3,"re":0.395014052077,"im":0.555624571006,"agrees":true,"moved":4.497481e-06},{"num":3,"den":14,"l":1,"k":3,"re":-0.155788496687,"im":1.112217114596,"agrees":true,"moved":2.267e-09},{"num":5,"den":14,"l":1,"k":3,"re":-1.23922555539,"im":0.412602181602,"agrees":true,"moved":3.3034e-07},{"num":9,"den":14,"l":1,"k":3,"re":-1.23922555539,"im":-0.412602181602,"agrees":true,"moved":3.3034e-07},{"num":11,"den":14,"l":1,"k":3,"re":-0.155788496687,"im":-1.112217114596,"agrees":true,"moved":2.267e-09},{"num":13,"den":14,"l":1,"k":3,"re":0.395014052077,"im":-0.555624571006,"agrees":true,"moved":4.497481e-06},{"num":1,"den":30,"l":1,"k":4,"re":0.435134661051,"im":0.31781023147,"agrees":true,"moved":4.2431651e-05},{"num":3,"den":30,"l":1,"k":4,"re":0.384063956715,"im":0.666805123405,"agrees":true,"moved":1.45529e-07},{"num":7,"den":30,"l":1,"k":4,"re":-0.207104488028,"im":1.122756808163,"agrees":true,"moved":1.026e-09},{"num":9,"den":30,"l":1,"k":4,"re":-0.564097854851,"im":0.679273348293,"agrees":true,"moved":7.765875e-06},{"num":11,"den":30,"l":1,"k":4,"re":-1.280871309221,"im":0.436272477601,"agrees":true,"moved":1.4043e-08},{"num":13,"den":30,"l":1,"k":4,"re":-1.767124965667,"im":0.057850561421,"agrees":true,"moved":1.69509e-07},{"num":17,"den":30,"l":1,"k":4,"re":-1.767124965667,"im":-0.057850561421,"agrees":true,"moved":1.69509e-07},{"num":19,"den":30,"l":1,"k":4,"re":-1.280871309221,"im":-0.436272477601,"agrees":true,"moved":1.4043e-08},{"num":21,"den":30,"l":1,"k":4,"re":-0.564097854851,"im":-0.679273348293,"agrees":true,"moved":7.765875e-06},{"num":23,"den":30,"l":1,"k":4,"re":-0.207104488028,"im":-1.122756808163,"agrees":true,"moved":1.026e-09},{"num":27,"den":30,"l":1,"k":4,"re":0.384063956715,"im":-0.666805123405,"agrees":true,"moved":1.45529e-07},{"num":29,"den":30,"l":1,"k":4,"re":0.435134661051,"im":-0.31781023147,"agrees":true,"moved":4.2431651e-05},{"num":1,"den":62,"l":1,"k":5,"re":0.41572259119,"im":0.195948176026,"agrees":true,"moved":0.00015547239},{"num":3,"den":62,"l":1,"k":5,"re":0.460461402798,"im":0.378282833393,"agrees":true,"moved":1.730813e-06},{"num":5,"den":62,"l":1,"k":5,"re":0.413432772217,"im":0.600417764218,"agrees":true,"moved":3.33852e-07},{"num":7,"den":62,"l":1,"k":5,"re":0.363525928948,"im":0.696779152946,"agrees":true,"moved":5.9644e-08},{"num":9,"den":62,"l":1,"k":5,"re":0.02522417388,"im":0.805036739622,"agrees":true,"moved":4.7205349e-05},{"num":11,"den":62,"l":1,"k":5,"re":-0.007586814894,"im":1.029640656215,"agrees":true,"moved":7.609e-09},{"num":13,"den":62,"l":1,"k":5,"re":-0.151687823629,"im":1.104844178698,"agrees":true,"moved":7.969e-09},{"num":15,"den":62,"l":1,"k":5,"re":-0.22285830588,"im":1.119948782395,"agrees":true,"moved":7.44e-10},{"num":17,"den":62,"l":1,"k":5,"re":-0.248912164558,"im":0.874873783069,"agrees":true,"moved":1.293766e-05},{"num":19,"den":62,"l":1,"k":5,"re":-0.615805132906,"im":0.687211340203,"agrees":true,"moved":5.28403e-07},{"num":21,"den":62,"l":1,"k":5,"re":-1.014889071405,"im":0.36245186494,"agrees":true,"moved":2.5526203e-05},{"num":23,"den":62,"l":1,"k":5,"re":-1.291952369976,"im":0.440768740936,"agrees":true,"moved":3.31e-09},{"num":25,"den":62,"l":1,"k":5,"re":-1.41311181893,"im":0.1510771958,"agrees":true,"moved":2.584144e-06},{"num":27,"den":62,"l":1,"k":5,"re":-1.770173729855,"im":0.06416759127,"agrees":true,"moved":1.4873e-08},{"num":29,"den":62,"l":1,"k":5,"re":-1.941389637001,"im":0.006654947769,"agrees":true,"moved":1.03825e-07},{"num":33,"den":62,"l":1,"k":5,"re":-1.941389637001,"im":-0.006654947769,"agrees":true,"moved":1.03825e-07},{"num":35,"den":62,"l":1,"k":5,"re":-1.770173729855,"im":-0.06416759127,"agrees":true,"moved":1.4873e-08},{"num":37,"den":62,"l":1,"k":5,"re":-1.41311181893,"im":-0.1510771958,"agrees":true,"moved":2.584144e-06},{"num":39,"den":62,"l":1,"k":5,"re":-1.291952369976,"im":-0.440768740936,"agrees":true,"moved":3.31e-09},{"num":41,"den":62,"l":1,"k":5,"re":-1.014889071405,"im":-0.36245186494,"agrees":true,"moved":2.5526203e-05},{"num":43,"den":62,"l":1,"k":5,"re":-0.615805132906,"im":-0.687211340203,"agrees":true,"moved":5.28403e-07},{"num":45,"den":62,"l":1,"k":5,"re":-0.248912164558,"im":-0.874873783069,"agrees":true,"moved":1.293766e-05},{"num":47,"den":62,"l":1,"k":5,"re":-0.22285830588,"im":-1.119948782395,"agrees":true,"moved":7.44e-10},{"num":49,"den":62,"l":1,"k":5,"re":-0.151687823629,"im":-1.104844178698,"agrees":true,"moved":7.969e-09},{"num":51,"den":62,"l":1,"k":5,"re":-0.007586814894,"im":-1.029640656215,"agrees":true,"moved":7.609e-09},{"num":53,"den":62,"l":1,"k":5,"re":0.02522417388,"im":-0.805036739622,"agrees":true,"moved":4.7205349e-05},{"num":55,"den":62,"l":1,"k":5,"re":0.363525928948,"im":-0.696779152946,"agrees":true,"moved":5.9644e-08},{"num":57,"den":62,"l":1,"k":5,"re":0.413432772217,"im":-0.600417764218,"agrees":true,"moved":3.33852e-07},{"num":59,"den":62,"l":1,"k":5,"re":0.460461402798,"im":-0.378282833393,"agrees":true,"moved":1.730813e-06},{"num":61,"den":62,"l":1,"k":5,"re":0.41572259119,"im":-0.195948176026,"agrees":true,"moved":0.00015547239},{"num":1,"den":4,"l":2,"k":1,"re":-0.228155493654,"im":1.11514250804,"agrees":true,"moved":3.46e-10},{"num":3,"den":4,"l":2,"k":1,"re":-0.228155493654,"im":-1.11514250804,"agrees":true,"moved":3.46e-10},{"num":1,"den":12,"l":2,"k":2,"re":0.419643377607,"im":0.606290729207,"agrees":true,"moved":2.1071e-08},{"num":5,"den":12,"l":2,"k":2,"re":-1.543689012692,"im":-0.0,"agrees":true,"moved":4.841533e-05},{"num":7,"den":12,"l":2,"k":2,"re":-1.543689012692,"im":0.0,"agrees":true,"moved":4.841533e-05},{"num":11,"den":12,"l":2,"k":2,"re":0.419643377607,"im":-0.606290729207,"agrees":true,"moved":2.1071e-08},{"num":1,"den":28,"l":2,"k":3,"re":0.454815781896,"im":0.324957323751,"agrees":true,"moved":8.64707e-07},{"num":3,"den":28,"l":2,"k":3,"re":0.381837595671,"im":0.686136037702,"agrees":true,"moved":6.495e-09},{"num":5,"den":28,"l":2,"k":3,"re":-0.00756741551,"im":1.03098469976,"agrees":true,"moved":3.156e-09},{"num":9,"den":28,"l":2,"k":3,"re":-0.607031022616,"im":0.605251381279,"agrees":true,"moved":6.0914216e-05},{"num":11,"den":28,"l":2,"k":3,"re":-1.283657575168,"im":0.347724691421,"agrees":true,"moved":2.475408e-06},{"num":13,"den":28,"l":2,"k":3,"re":-1.924661063186,"im":0.0,"agrees":true,"moved":1.716237e-06},{"num":15,"den":28,"l":2,"k":3,"re":-1.924661063186,"im":-0.0,"agrees":true,"moved":1.716237e-06},{"num":17,"den":28,"l":2,"k":3,"re":-1.283657575168,"im":-0.347724691421,"agrees":true,"moved":2.475408e-06},{"num":19,"den":28,"l":2,"k":3,"re":-0.607031022616,"im":-0.605251381279,"agrees":true,"moved":6.0914216e-05},{"num":23,"den":28,"l":2,"k":3,"re":-0.00756741551,"im":-1.03098469976,"agrees":true,"moved":3.156e-09},{"num":25,"den":28,"l":2,"k":3,"re":0.381837595671,"im":-0.686136037702,"agrees":true,"moved":6.495e-09},{"num":27,"den":28,"l":2,"k":3,"re":0.454815781896,"im":-0.324957323751,"agrees":true,"moved":8.64707e-07},{"num":1,"den":60,"l":2,"k":4,"re":0.425708642306,"im":0.194644788882,"agrees":true,"moved":8.311054e-06},{"num":3,"den":60,"l":2,"k":4,"re":0.465211692908,"im":0.384107929748,"agrees":true,"moved":1.1317e-07},{"num":7,"den":60,"l":2,"k":4,"re":0.359228247711,"im":0.702720319252,"agrees":true,"moved":7.298e-09},{"num":9,"den":60,"l":2,"k":4,"re":0.027016564508,"im":0.846915826863,"agrees":true,"moved":4.196806e-06},{"num":11,"den":60,"l":2,"k":4,"re":-0.013469734498,"im":1.037051966989,"agrees":true,"moved":1.824e-09},{"num":13,"den":60,"l":2,"k":4,"re":-0.157732628692,"im":1.113725156029,"agrees":true,"moved":1.198e-09},{"num":17,"den":60,"l":2,"k":4,"re":-0.281435180981,"im":0.82989632943,"agrees":true,"moved":3.9913534e-05},{"num":19,"den":60,"l":2,"k":4,"re":-0.623993500322,"im":0.664465830913,"agrees":true,"moved":1.41483e-06},{"num":21,"den":60,"l":2,"k":4,"re":-1.144365877399,"im":0.314719470372,"agrees":true,"moved":0.000222498566},{"num":23,"den":60,"l":2,"k":4,"re":-1.290653168398,"im":0.418007491159,"agrees":true,"moved":7.1709e-08},{"num":27,"den":60,"l":2,"k":4,"re":-1.839286755214,"im":-0.0,"agrees":true,"moved":4.995264e-06},{"num":29,"den":60,"l":2,"k":4,"re":-1.983681352775,"im":0.0,"agrees":true,"moved":5.38656e-07},{"num":31,"den":60,"l":2,"k":4,"re":-1.983681352775,"im":-0.0,"agrees":true,"moved":5.38656e-07},{"num":33,"den":60,"l":2,"k":4,"re":-1.839286755214,"im":0.0,"agrees":true,"moved":4.995264e-06},{"num":37,"den":60,"l":2,"k":4,"re":-1.290653168398,"im":-0.418007491159,"agrees":true,"moved":7.1709e-08},{"num":39,"den":60,"l":2,"k":4,"re":-1.144365877399,"im":-0.314719470372,"agrees":true,"moved":0.000222498566},{"num":41,"den":60,"l":2,"k":4,"re":-0.623993500322,"im":-0.664465830913,"agrees":true,"moved":1.41483e-06},{"num":43,"den":60,"l":2,"k":4,"re":-0.281435180981,"im":-0.82989632943,"agrees":true,"moved":3.9913534e-05},{"num":47,"den":60,"l":2,"k":4,"re":-0.157732628692,"im":-1.113725156029,"agrees":true,"moved":1.198e-09},{"num":49,"den":60,"l":2,"k":4,"re":-0.013469734498,"im":-1.037051966989,"agrees":true,"moved":1.824e-09},{"num":51,"den":60,"l":2,"k":4,"re":0.027016564508,"im":-0.846915826863,"agrees":true,"moved":4.196806e-06},{"num":53,"den":60,"l":2,"k":4,"re":0.359228247711,"im":-0.702720319252,"agrees":true,"moved":7.298e-09},{"num":57,"den":60,"l":2,"k":4,"re":0.465211692908,"im":-0.384107929748,"agrees":true,"moved":1.1317e-07},{"num":59,"den":60,"l":2,"k":4,"re":0.425708642306,"im":-0.194644788882,"agrees":true,"moved":8.311054e-06},{"num":1,"den":124,"l":2,"k":5,"re":0.394293317191,"im":0.126215825123,"agrees":true,"moved":3.6175044e-05},{"num":3,"den":124,"l":2,"k":5,"re":0.446093080523,"im":0.227940714132,"agrees":true,"moved":9.08896e-07},{"num":5,"den":124,"l":2,"k":5,"re":0.467456333916,"im":0.343810352202,"agrees":true,"moved":1.66581e-07},{"num":7,"den":124,"l":2,"k":5,"re":0.458268029803,"im":0.404669361398,"agrees":true,"moved":9.7319e-08},{"num":9,"den":124,"l":2,"k":5,"re":0.402132837367,"im":0.556285486569,"agrees":true,"moved":4.9211e-07},{"num":11,"den":124,"l":2,"k":5,"re":0.418540019758,"im":0.61968176429,"agrees":true,"moved":1.0532e-08},{"num":13,"den":124,"l":2,"k":5,"re":0.383773612275,"im":0.682471686091,"agrees":true,"moved":9.369e-09},{"num":15,"den":124,"l":2,"k":5,"re":0.348838961312,"im":0.704349209231,"agrees":true,"moved":9.482e-09},{"num":17,"den":124,"l":2,"k":5,"re":0.148986442256,"im":0.668322934459,"agrees":true,"moved":3.2443008e-05},{"num":19,"den":124,"l":2,"k":5,"re":0.02945703621,"im":0.86595116838,"agrees":true,"moved":4.51846e-07},{"num":21,"den":124,"l":2,"k":5,"re":0.002616977082,"im":1.004765374641,"agrees":true,"moved":9.975e-09},{"num":23,"den":124,"l":2,"k":5,"re":-0.015972484035,"im":1.038000522559,"agrees":true,"moved":1.562e-09},{"num":25,"den":124,"l":2,"k":5,"re":-0.142322490784,"im":1.051500439034,"agrees":true,"moved":3.359401e-06},{"num":27,"den":124,"l":2,"k":5,"re":-0.158462681979,"im":1.11389959084,"agrees":true,"moved":9.55e-10},{"num":29,"den":124,"l":2,"k":5,"re":-0.207337166011,"im":1.122743654791,"agrees":true,"moved":8.25e-10},{"num":33,"den":124,"l":2,"k":5,"re":-0.180560820415,"im":1.018145669807,"agrees":true,"moved":1.4213923e-05},{"num":35,"den":124,"l":2,"k":5,"re":-0.298056363611,"im":0.840594420399,"agrees":true,"moved":3.017931e-06},{"num":37,"den":124,"l":2,"k":5,"re":-0.535143594728,"im":0.692131651109,"agrees":true,"moved":3.964755e-06},{"num":39,"den":124,"l":2,"k":5,"re":-0.631505470631,"im":0.679586368542,"agrees":true,"moved":2.23314e-07},{"num":41,"den":124,"l":2,"k":5,"re":-0.675778309439,"im":0.427827042162,"agrees":true,"moved":0.001014047717},{"num":43,"den":124,"l":2,"k":5,"re":-1.041195521091,"im":0.364042217707,"agrees":true,"moved":1.2958843e-05},{"num":45,"den":124,"l":2,"k":5,"re":-1.263351308387,"im":0.419012532111,"agrees":true,"moved":5.34206e-07},{"num":47,"den":124,"l":2,"k":5,"re":-1.294120476292,"im":0.435448038501,"agrees":true,"moved":1.2289e-08},{"num":49,"den":124,"l":2,"k":5,"re":-1.256728025411,"im":0.320426587049,"agrees":true,"moved":3.4815503e-05},{"num":51,"den":124,"l":2,"k":5,"re":-1.404345747755,"im":0.112214226472,"agrees":true,"moved":6.9694264e-05},{"num":53,"den":124,"l":2,"k":5,"re":-1.707364499005,"im":0.0,"agrees":true,"moved":4.5392125e-05},{"num":55,"den":124,"l":2,"k":5,"re":-1.768463524532,"im":0.040914125651,"agrees":true,"moved":5.576982e-06},{"num":57,"den":124,"l":2,"k":5,"re":-1.901244200649,"im":-0.0,"agrees":true,"moved":1.873833e-06},{"num":59,"den":124,"l":2,"k":5,"re":-1.964783396663,"im":0.0,"agrees":true,"moved":8.21242e-07},{"num":61,"den":124,"l":2,"k":5,"re":-1.996170801087,"im":-0.0,"agrees":true,"moved":2.20227e-07},{"num":63,"den":124,"l":2,"k":5,"re":-1.996170801087,"im":0.0,"agrees":true,"moved":2.20227e-07},{"num":65,"den":124,"l":2,"k":5,"re":-1.964783396663,"im":-0.0,"agrees":true,"moved":8.21242e-07},{"num":67,"den":124,"l":2,"k":5,"re":-1.901244200649,"im":0.0,"agrees":true,"moved":1.873833e-06},{"num":69,"den":124,"l":2,"k":5,"re":-1.768463524532,"im":-0.040914125651,"agrees":true,"moved":5.576982e-06},{"num":71,"den":124,"l":2,"k":5,"re":-1.707364499005,"im":-0.0,"agrees":true,"moved":4.5392125e-05},{"num":73,"den":124,"l":2,"k":5,"re":-1.404345747755,"im":-0.112214226472,"agrees":true,"moved":6.9694264e-05},{"num":75,"den":124,"l":2,"k":5,"re":-1.256728025411,"im":-0.320426587049,"agrees":true,"moved":3.4815503e-05},{"num":77,"den":124,"l":2,"k":5,"re":-1.294120476292,"im":-0.435448038501,"agrees":true,"moved":1.2289e-08},{"num":79,"den":124,"l":2,"k":5,"re":-1.263351308387,"im":-0.419012532111,"agrees":true,"moved":5.34206e-07},{"num":81,"den":124,"l":2,"k":5,"re":-1.041195521091,"im":-0.364042217707,"agrees":true,"moved":1.2958843e-05},{"num":83,"den":124,"l":2,"k":5,"re":-0.675778309439,"im":-0.427827042162,"agrees":true,"moved":0.001014047717},{"num":85,"den":124,"l":2,"k":5,"re":-0.631505470631,"im":-0.679586368542,"agrees":true,"moved":2.23314e-07},{"num":87,"den":124,"l":2,"k":5,"re":-0.535143594728,"im":-0.692131651109,"agrees":true,"moved":3.964755e-06},{"num":89,"den":124,"l":2,"k":5,"re":-0.298056363611,"im":-0.840594420399,"agrees":true,"moved":3.017931e-06},{"num":91,"den":124,"l":2,"k":5,"re":-0.180560820415,"im":-1.018145669807,"agrees":true,"moved":1.4213923e-05},{"num":95,"den":124,"l":2,"k":5,"re":-0.207337166011,"im":-1.122743654791,"agrees":true,"moved":8.25e-10},{"num":97,"den":124,"l":2,"k":5,"re":-0.158462681979,"im":-1.11389959084,"agrees":true,"moved":9.55e-10},{"num":99,"den":124,"l":2,"k":5,"re":-0.142322490784,"im":-1.051500439034,"agrees":true,"moved":3.359401e-06},{"num":101,"den":124,"l":2,"k":5,"re":-0.015972484035,"im":-1.038000522559,"agrees":true,"moved":1.562e-09},{"num":103,"den":124,"l":2,"k":5,"re":0.002616977082,"im":-1.004765374641,"agrees":true,"moved":9.975e-09},{"num":105,"den":124,"l":2,"k":5,"re":0.02945703621,"im":-0.86595116838,"agrees":true,"moved":4.51846e-07},{"num":107,"den":124,"l":2,"k":5,"re":0.148986442256,"im":-0.668322934459,"agrees":true,"moved":3.2443008e-05},{"num":109,"den":124,"l":2,"k":5,"re":0.348838961312,"im":-0.704349209231,"agrees":true,"moved":9.482e-09},{"num":111,"den":124,"l":2,"k":5,"re":0.383773612275,"im":-0.682471686091,"agrees":true,"moved":9.369e-09},{"num":113,"den":124,"l":2,"k":5,"re":0.418540019758,"im":-0.61968176429,"agrees":true,"moved":1.0532e-08},{"num":115,"den":124,"l":2,"k":5,"re":0.402132837367,"im":-0.556285486569,"agrees":true,"moved":4.9211e-07},{"num":117,"den":124,"l":2,"k":5,"re":0.458268029803,"im":-0.404669361398,"agrees":true,"moved":9.7319e-08},{"num":119,"den":124,"l":2,"k":5,"re":0.467456333916,"im":-0.343810352202,"agrees":true,"moved":1.66581e-07},{"num":121,"den":124,"l":2,"k":5,"re":0.446093080523,"im":-0.227940714132,"agrees":true,"moved":9.08896e-07},{"num":123,"den":124,"l":2,"k":5,"re":0.394293317191,"im":-0.126215825123,"agrees":true,"moved":3.6175044e-05},{"num":1,"den":8,"l":3,"k":1,"re":0.343906995973,"im":0.700620020235,"agrees":true,"moved":3.4446e-08},{"num":3,"den":8,"l":3,"k":1,"re":-1.296355138173,"im":0.441851605735,"agrees":true,"moved":5.7e-11},{"num":5,"den":8,"l":3,"k":1,"re":-1.296355138173,"im":-0.441851605735,"agrees":true,"moved":5.7e-11},{"num":7,"den":8,"l":3,"k":1,"re":0.343906995973,"im":-0.700620020235,"agrees":true,"moved":3.4446e-08},{"num":1,"den":24,"l":3,"k":2,"re":0.470426028345,"im":0.34658833134,"agrees":true,"moved":3.1029e-08},{"num":5,"den":24,"l":3,"k":2,"re":-0.15248775721,"im":1.103446239367,"agrees":true,"moved":4.3993e-08},{"num":7,"den":24,"l":3,"k":2,"re":-0.506294458196,"im":0.683991968089,"agrees":true,"moved":1.1235779e-05},{"num":11,"den":24,"l":3,"k":2,"re":-1.892910987908,"im":0.0,"agrees":true,"moved":1.614605e-06},{"num":13,"den":24,"l":3,"k":2,"re":-1.892910987908,"im":-0.0,"agrees":true,"moved":1.614605e-06},{"num":17,"den":24,"l":3,"k":2,"re":-0.506294458196,"im":-0.683991968089,"agrees":true,"moved":1.1235779e-05},{"num":19,"den":24,"l":3,"k":2,"re":-0.15248775721,"im":-1.103446239367,"agrees":true,"moved":4.3993e-08},{"num":23,"den":24,"l":3,"k":2,"re":0.470426028345,"im":-0.34658833134,"agrees":true,"moved":3.1029e-08},{"num":1,"den":56,"l":3,"k":3,"re":0.435250700455,"im":0.197473551936,"agrees":true,"moved":6.15812e-07},{"num":3,"den":56,"l":3,"k":3,"re":0.465618387175,"im":0.394453723321,"agrees":true,"moved":2.3259e-08},{"num":5,"den":56,"l":3,"k":3,"re":0.418388213468,"im":0.620336039332,"agrees":true,"moved":8.33e-09},{"num":9,"den":56,"l":3,"k":3,"re":-0.101096363846,"im":0.956286510809,"agrees":true,"moved":0.001950502349},{"num":11,"den":56,"l":3,"k":3,"re":-0.101096363846,"im":0.956286510809,"agrees":true,"moved":0.001877661397},{"num":13,"den":56,"l":3,"k":3,"re":-0.206384671763,"im":1.122483745619,"agrees":true,"moved":2.026e-09},{"num":15,"den":56,"l":3,"k":3,"re":-0.101096363846,"im":0.956286510809,"agrees":true,"moved":0.001956893271},{"num":17,"den":56,"l":3,"k":3,"re":-0.603292634921,"im":0.693375499875,"agrees":true,"moved":6.2692e-08},{"num":19,"den":56,"l":3,"k":3,"re":-1.010330521378,"im":0.372447327664,"agrees":true,"moved":7.08177e-07},{"num":23,"den":56,"l":3,"k":3,"re":-1.419116186458,"im":0.125695435849,"agrees":true,"moved":6.01883e-06},{"num":25,"den":56,"l":3,"k":3,"re":-1.790327491999,"im":0.0,"agrees":true,"moved":0.000109279987},{"num":27,"den":56,"l":3,"k":3,"re":-1.981056903127,"im":0.0,"agrees":true,"moved":4.12705e-07},{"num":29,"den":56,"l":3,"k":3,"re":-1.981056903127,"im":-0.0,"agrees":true,"moved":4.12705e-07},{"num":31,"den":56,"l":3,"k":3,"re":-1.790327491999,"im":-0.0,"agrees":true,"moved":0.000109279987},{"num":33,"den":56,"l":3,"k":3,"re":-1.419116186458,"im":-0.125695435849,"agrees":true,"moved":6.01883e-06},{"num":37,"den":56,"l":3,"k":3,"re":-1.010330521378,"im":-0.372447327664,"agrees":true,"moved":7.08177e-07},{"num":39,"den":56,"l":3,"k":3,"re":-0.603292634921,"im":-0.693375499875,"agrees":true,"moved":6.2692e-08},{"num":41,"den":56,"l":3,"k":3,"re":-0.101096363846,"im":-0.956286510809,"agrees":true,"moved":0.001956893271},{"num":43,"den":56,"l":3,"k":3,"re":-0.206384671763,"im":-1.122483745619,"agrees":true,"moved":2.026e-09},{"num":45,"den":56,"l":3,"k":3,"re":-0.101096363846,"im":-0.956286510809,"agrees":true,"moved":0.001877661397},{"num":47,"den":56,"l":3,"k":3,"re":-0.101096363846,"im":-0.956286510809,"agrees":true,"moved":0.001950502349},{"num":51,"den":56,"l":3,"k":3,"re":0.418388213468,"im":-0.620336039332,"agrees":true,"moved":8.33e-09},{"num":53,"den":56,"l":3,"k":3,"re":0.465618387175,"im":-0.394453723321,"agrees":true,"moved":2.3259e-08},{"num":55,"den":56,"l":3,"k":3,"re":0.435250700455,"im":-0.197473551936,"agrees":true,"moved":6.15812e-07},{"num":1,"den":120,"l":3,"k":4,"re":0.39903770342,"im":0.125550029233,"agrees":true,"moved":5.020373e-06},{"num":3,"den":120,"l":3,"k":4,"re":0.448752001928,"im":0.230759285234,"agrees":true,"moved":1.62572e-07},{"num":7,"den":120,"l":3,"k":4,"re":0.456113778384,"im":0.408658179836,"agrees":true,"moved":4.3145e-08},{"num":9,"den":120,"l":3,"k":4,"re":0.407645022472,"im":0.564355058571,"agrees":true,"moved":1.81664e-07},{"num":11,"den":120,"l":3,"k":4,"re":0.41560834892,"im":0.623940707345,"agrees":true,"moved":1.0833e-08},{"num":13,"den":120,"l":3,"k":4,"re":0.380560218244,"im":0.686977902876,"agrees":true,"moved":7.484e-09},{"num":17,"den":120,"l":3,"k":4,"re":0.113310380167,"im":0.657434912767,"agrees":true,"moved":0.000801503679},{"num":19,"den":120,"l":3,"k":4,"re":-0.001267263102,"im":0.852538348529,"agrees":true,"moved":0.00013781912},{"num":21,"den":120,"l":3,"k":4,"re":-0.011448297242,"im":1.023108208093,"agrees":true,"moved":3.94214e-06},{"num":23,"den":120,"l":3,"k":4,"re":-0.02027610497,"im":1.01629080577,"agrees":true,"moved":3.623403e-05},{"num":27,"den":120,"l":3,"k":4,"re":-0.189820547268,"im":1.097262240746,"agrees":true,"moved":2.4646668e-05},{"num":29,"den":120,"l":3,"k":4,"re":-0.222789519136,"im":1.119978982944,"agrees":true,"moved":9.31e-10},{"num":31,"den":120,"l":3,"k":4,"re":-0.189820547268,"im":1.097262240746,"agrees":true,"moved":4.1827463e-05},{"num":33,"den":120,"l":3,"k":4,"re":-0.266891685287,"im":0.856840881605,"agrees":true,"moved":1.486426e-05},{"num":37,"den":120,"l":3,"k":4,"re":-0.627286013424,"im":0.689703158356,"agrees":true,"moved":1.4595e-08},{"num":39,"den":120,"l":3,"k":4,"re":-0.670524811969,"im":0.482038738408,"agrees":true,"moved":2.067423e-05},{"num":41,"den":120,"l":3,"k":4,"re":-1.024803595441,"im":0.390009614578,"agrees":true,"moved":5.9869e-08},{"num":43,"den":120,"l":3,"k":4,"re":-1.238418011467,"im":0.417134870454,"agrees":true,"moved":2.549e-08},{"num":47,"den":120,"l":3,"k":4,"re":-1.292164316635,"im":0.35131626224,"agrees":true,"moved":1.2652e-07},{"num":49,"den":120,"l":3,"k":4,"re":-1.426106129384,"im":0.1538589861,"agrees":true,"moved":1.55083e-07},{"num":51,"den":120,"l":3,"k":4,"re":-1.661239227236,"im":0.0,"agrees":true,"moved":5.367168e-05},{"num":53,"den":120,"l":3,"k":4,"re":-1.771510216096,"im":0.056153201299,"agrees":true,"moved":1.92874e-07},{"num":57,"den":120,"l":3,"k":4,"re":-1.962048398642,"im":0.0,"agrees":true,"moved":6.73697e-07},{"num":59,"den":120,"l":3,"k":4,"re":-1.995891984916,"im":0.0,"agrees":true,"moved":1.74849e-07},{"num":61,"den":120,"l":3,"k":4,"re":-1.995891984916,"im":-0.0,"agrees":true,"moved":1.74849e-07},{"num":63,"den":120,"l":3,"k":4,"re":-1.962048398642,"im":-0.0,"agrees":true,"moved":6.73697e-07},{"num":67,"den":120,"l":3,"k":4,"re":-1.771510216096,"im":-0.056153201299,"agrees":true,"moved":1.92874e-07},{"num":69,"den":120,"l":3,"k":4,"re":-1.661239227236,"im":-0.0,"agrees":true,"moved":5.367168e-05},{"num":71,"den":120,"l":3,"k":4,"re":-1.426106129384,"im":-0.1538589861,"agrees":true,"moved":1.55083e-07},{"num":73,"den":120,"l":3,"k":4,"re":-1.292164316635,"im":-0.35131626224,"agrees":true,"moved":1.2652e-07},{"num":77,"den":120,"l":3,"k":4,"re":-1.238418011467,"im":-0.417134870454,"agrees":true,"moved":2.549e-08},{"num":79,"den":120,"l":3,"k":4,"re":-1.024803595441,"im":-0.390009614578,"agrees":true,"moved":5.9869e-08},{"num":81,"den":120,"l":3,"k":4,"re":-0.670524811969,"im":-0.482038738408,"agrees":true,"moved":2.067423e-05},{"num":83,"den":120,"l":3,"k":4,"re":-0.627286013424,"im":-0.689703158356,"agrees":true,"moved":1.4595e-08},{"num":87,"den":120,"l":3,"k":4,"re":-0.266891685287,"im":-0.856840881605,"agrees":true,"moved":1.486426e-05},{"num":89,"den":120,"l":3,"k":4,"re":-0.189820547268,"im":-1.097262240746,"agrees":true,"moved":4.1827463e-05},{"num":91,"den":120,"l":3,"k":4,"re":-0.222789519136,"im":-1.119978982944,"agrees":true,"moved":9.31e-10},{"num":93,"den":120,"l":3,"k":4,"re":-0.189820547268,"im":-1.097262240746,"agrees":true,"moved":2.4646668e-05},{"num":97,"den":120,"l":3,"k":4,"re":-0.02027610497,"im":-1.01629080577,"agrees":true,"moved":3.623403e-05},{"num":99,"den":120,"l":3,"k":4,"re":-0.011448297242,"im":-1.023108208093,"agrees":true,"moved":3.94214e-06},{"num":101,"den":120,"l":3,"k":4,"re":-0.001267263102,"im":-0.852538348529,"agrees":true,"moved":0.00013781912},{"num":103,"den":120,"l":3,"k":4,"re":0.113310380167,"im":-0.657434912767,"agrees":true,"moved":0.000801503679},{"num":107,"den":120,"l":3,"k":4,"re":0.380560218244,"im":-0.686977902876,"agrees":true,"moved":7.484e-09},{"num":109,"den":120,"l":3,"k":4,"re":0.41560834892,"im":-0.623940707345,"agrees":true,"moved":1.0833e-08},{"num":111,"den":120,"l":3,"k":4,"re":0.407645022472,"im":-0.564355058571,"agrees":true,"moved":1.81664e-07},{"num":113,"den":120,"l":3,"k":4,"re":0.456113778384,"im":-0.408658179836,"agrees":true,"moved":4.3145e-08},{"num":117,"den":120,"l":3,"k":4,"re":0.448752001928,"im":-0.230759285234,"agrees":true,"moved":1.62572e-07},{"num":119,"den":120,"l":3,"k":4,"re":0.39903770342,"im":-0.125550029233,"agrees":true,"moved":5.020373e-06},{"num":1,"den":248,"l":3,"k":5,"re":0.37087969408,"im":0.085499083271,"agrees":true,"moved":2.1497753e-05},{"num":3,"den":248,"l":3,"k":5,"re":0.414898692494,"im":0.144966494532,"agrees":true,"moved":9.40447e-07},{"num":5,"den":248,"l":3,"k":5,"re":0.443961816816,"im":0.206871638653,"agrees":true,"moved":1.87188e-07},{"num":7,"den":248,"l":3,"k":5,"re":0.44758856037,"im":0.244601413103,"agrees":true,"moved":2.00704e-07},{"num":9,"den":248,"l":3,"k":5,"re":0.457413250445,"im":0.325393082341,"agrees":true,"moved":2.22691e-07},{"num":11,"den":248,"l":3,"k":5,"re":0.4711853349,"im":0.354149831423,"agrees":true,"moved":2.6371e-08},{"num":13,"den":248,"l":3,"k":5,"re":0.466442970271,"im":0.392014787186,"agrees":true,"moved":2.3213e-08},{"num":15,"den":248,"l":3,"k":5,"re":0.449565300629,"im":0.412217088425,"agrees":true,"moved":8.1025e-08},{"num":17,"den":248,"l":3,"k":5,"re":0.365484070754,"im":0.516387265058,"agrees":true,"moved":2.5498185e-05},{"num":19,"den":248,"l":3,"k":5,"re":0.409173249686,"im":0.568710746921,"agrees":true,"moved":1.00267e-07},{"num":21,"den":248,"l":3,"k":5,"re":0.420301736307,"im":0.608369107992,"agrees":true,"moved":1.1782e-08},{"num":23,"den":248,"l":3,"k":5,"re":0.413973491909,"im":0.6246232555,"agrees":true,"moved":1.5742e-08},{"num":25,"den":248,"l":3,"k":5,"re":0.384288038601,"im":0.668271053077,"agrees":true,"moved":7.0571e-08},{"num":27,"den":248,"l":3,"k":5,"re":0.37998190293,"im":0.687014812349,"agrees":true,"moved":9.773e-09},{"num":29,"den":248,"l":3,"k":5,"re":0.359021415467,"im":0.702642737046,"agrees":true,"moved":8.874e-09},{"num":33,"den":248,"l":3,"k":5,"re":0.255139920315,"im":0.609454533444,"agrees":true,"moved":0.000412910984},{"num":35,"den":248,"l":3,"k":5,"re":0.127056443249,"im":0.679516821292,"agrees":true,"moved":4.9552938e-05},{"num":37,"den":248,"l":3,"k":5,"re":0.023987778762,"im":0.823476420167,"agrees":true,"moved":3.4176813e-05},{"num":39,"den":248,"l":3,"k":5,"re":0.020608140096,"im":0.863862419866,"agrees":true,"moved":8.996253e-06},{"num":41,"den":248,"l":3,"k":5,"re":-0.008718854447,"im":1.00517182257,"agrees":true,"moved":9.4295844e-05},{"num":43,"den":248,"l":3,"k":5,"re":-0.008718854447,"im":1.00517182257,"agrees":true,"moved":5.9027906e-05},{"num":45,"den":248,"l":3,"k":5,"re":-0.013261882497,"im":1.034395809916,"agrees":true,"moved":2.02122e-07},{"num":47,"den":248,"l":3,"k":5,"re":-0.015513370552,"im":1.031042971309,"agrees":true,"moved":2.041037e-06},{"num":49,"den":248,"l":3,"k":5,"re":-0.130604563578,"im":1.017422018877,"agrees":true,"moved":0.000113306165},{"num":51,"den":248,"l":3,"k":5,"re":-0.166284659948,"im":1.09120885054,"agrees":true,"moved":2.5632789e-05},{"num":53,"den":248,"l":3,"k":5,"re":-0.155782572446,"im":1.111819294557,"agrees":true,"moved":5.953e-09},{"num":55,"den":248,"l":3,"k":5,"re":-0.161764693663,"im":1.102921472377,"agrees":true,"moved":3.599156e-06},{"num":57,"den":248,"l":3,"k":5,"re":-0.204468217324,"im":1.12065064032,"agrees":true,"moved":6.686e-09},{"num":59,"den":248,"l":3,"k":5,"re":-0.21619527895,"im":1.114724746974,"agrees":true,"moved":7.033383e-06},{"num":61,"den":248,"l":3,"k":5,"re":-0.227173478066,"im":1.117243070084,"agrees":true,"moved":6.85e-10},{"num":63,"den":248,"l":3,"k":5,"re":-0.21619527895,"im":1.114724746974,"agrees":true,"moved":1.1596904e-05},{"num":65,"den":248,"l":3,"k":5,"re":-0.183936005092,"im":1.052260915017,"agrees":true,"moved":1.0654669e-05},{"num":67,"den":248,"l":3,"k":5,"re":-0.227984796049,"im":0.867602420686,"agrees":true,"moved":0.000216882521},{"num":69,"den":248,"l":3,"k":5,"re":-0.296281781011,"im":0.84969201297,"agrees":true,"moved":1.201793e-06},{"num":71,"den":248,"l":3,"k":5,"re":-0.348155275143,"im":0.656083213391,"agrees":true,"moved":0.001676731714},{"num":73,"den":248,"l":3,"k":5,"re":-0.522422342238,"im":0.702478478942,"agrees":true,"moved":4.03646e-07},{"num":75,"den":248,"l":3,"k":5,"re":-0.598891521366,"im":0.689027642035,"agrees":true,"moved":4.27247e-07},{"num":77,"den":248,"l":3,"k":5,"re":-0.634124540001,"im":0.687131756907,"agrees":true,"moved":7.345e-09},{"num":79,"den":248,"l":3,"k":5,"re":-0.615478778434,"im":0.625934357431,"agrees":true,"moved":4.890518e-06},{"num":81,"den":248,"l":3,"k":5,"re":-0.701661921211,"im":0.477028490097,"agrees":true,"moved":1.697076e-06},{"num":83,"den":248,"l":3,"k":5,"re":-0.912774911844,"im":0.308191686339,"agrees":true,"moved":3.3919046e-05},{"num":85,"den":248,"l":3,"k":5,"re":-1.029071109358,"im":0.393994137723,"agrees":true,"moved":1.9712e-08},{"num":87,"den":248,"l":3,"k":5,"re":-1.147413752331,"im":0.341018265627,"agrees":true,"moved":2.155813e-06},{"num":89,"den":248,"l":3,"k":5,"re":-1.238446138651,"im":0.418310511918,"agrees":true,"moved":8.584e-09},{"num":91,"den":248,"l":3,"k":5,"re":-1.2808700505,"im":0.436550617566,"agrees":true,"moved":4.912e-09},{"num":95,"den":248,"l":3,"k":5,"re":-1.291236307357,"im":0.41804721046,"agrees":true,"moved":1.9327e-08},{"num":97,"den":248,"l":3,"k":5,"re":-1.294268514232,"im":0.352142587553,"agrees":true,"moved":3.0626e-08},{"num":99,"den":248,"l":3,"k":5,"re":-1.281339175362,"im":0.188731669383,"agrees":true,"moved":2.4720246e-05},{"num":101,"den":248,"l":3,"k":5,"re":-1.427914278574,"im":0.160207415247,"agrees":true,"moved":2.9754e-08},{"num":103,"den":248,"l":3,"k":5,"re":-1.485751550004,"im":0.027295539198,"agrees":true,"moved":0.000131240449},{"num":105,"den":248,"l":3,"k":5,"re":-1.629527064131,"im":0.029385343768,"agrees":true,"moved":4.244359e-06},{"num":107,"den":248,"l":3,"k":5,"re":-1.764560366759,"im":0.042541646249,"agrees":true,"moved":5.474812e-06},{"num":109,"den":248,"l":3,"k":5,"re":-1.771294688586,"im":0.063706936401,"agrees":true,"moved":1.6974e-08},{"num":111,"den":248,"l":3,"k":5,"re":-1.813384361552,"im":0.0,"agrees":true,"moved":8.792654e-06},{"num":113,"den":248,"l":3,"k":5,"re":-1.874926621916,"im":-0.0,"agrees":true,"moved":2.940204e-06},{"num":115,"den":248,"l":3,"k":5,"re":-1.921510772284,"im":-0.0,"agrees":true,"moved":1.374388e-06},{"num":117,"den":248,"l":3,"k":5,"re":-1.949954265681,"im":0.0,"agrees":true,"moved":1.417582e-06},{"num":119,"den":248,"l":3,"k":5,"re":-1.975675555917,"im":0.0,"agrees":true,"moved":4.65282e-07},{"num":121,"den":248,"l":3,"k":5,"re":-1.991286857403,"im":-0.0,"agrees":true,"moved":2.58551e-07},{"num":123,"den":248,"l":3,"k":5,"re":-1.999038293733,"im":-0.0,"agrees":true,"moved":8.1346e-08},{"num":125,"den":248,"l":3,"k":5,"re":-1.999038293733,"im":0.0,"agrees":true,"moved":8.1346e-08},{"num":127,"den":248,"l":3,"k":5,"re":-1.991286857403,"im":0.0,"agrees":true,"moved":2.58551e-07},{"num":129,"den":248,"l":3,"k":5,"re":-1.975675555917,"im":-0.0,"agrees":true,"moved":4.65282e-07},{"num":131,"den":248,"l":3,"k":5,"re":-1.949954265681,"im":-0.0,"agrees":true,"moved":1.417582e-06},{"num":133,"den":248,"l":3,"k":5,"re":-1.921510772284,"im":0.0,"agrees":true,"moved":1.374388e-06},{"num":135,"den":248,"l":3,"k":5,"re":-1.874926621916,"im":0.0,"agrees":true,"moved":2.940204e-06},{"num":137,"den":248,"l":3,"k":5,"re":-1.813384361552,"im":-0.0,"agrees":true,"moved":8.792654e-06},{"num":139,"den":248,"l":3,"k":5,"re":-1.771294688586,"im":-0.063706936401,"agrees":true,"moved":1.6974e-08},{"num":141,"den":248,"l":3,"k":5,"re":-1.764560366759,"im":-0.042541646249,"agrees":true,"moved":5.474812e-06},{"num":143,"den":248,"l":3,"k":5,"re":-1.629527064131,"im":-0.029385343768,"agrees":true,"moved":4.244359e-06},{"num":145,"den":248,"l":3,"k":5,"re":-1.485751550004,"im":-0.027295539198,"agrees":true,"moved":0.000131240449},{"num":147,"den":248,"l":3,"k":5,"re":-1.427914278574,"im":-0.160207415247,"agrees":true,"moved":2.9754e-08},{"num":149,"den":248,"l":3,"k":5,"re":-1.281339175362,"im":-0.188731669383,"agrees":true,"moved":2.4720246e-05},{"num":151,"den":248,"l":3,"k":5,"re":-1.294268514232,"im":-0.352142587553,"agrees":true,"moved":3.0626e-08},{"num":153,"den":248,"l":3,"k":5,"re":-1.291236307357,"im":-0.41804721046,"agrees":true,"moved":1.9327e-08},{"num":157,"den":248,"l":3,"k":5,"re":-1.2808700505,"im":-0.436550617566,"agrees":true,"moved":4.912e-09},{"num":159,"den":248,"l":3,"k":5,"re":-1.238446138651,"im":-0.418310511918,"agrees":true,"moved":8.584e-09},{"num":161,"den":248,"l":3,"k":5,"re":-1.147413752331,"im":-0.341018265627,"agrees":true,"moved":2.155813e-06},{"num":163,"den":248,"l":3,"k":5,"re":-1.029071109358,"im":-0.393994137723,"agrees":true,"moved":1.9712e-08},{"num":165,"den":248,"l":3,"k":5,"re":-0.912774911844,"im":-0.308191686339,"agrees":true,"moved":3.3919046e-05},{"num":167,"den":248,"l":3,"k":5,"re":-0.701661921211,"im":-0.477028490097,"agrees":true,"moved":1.697076e-06},{"num":169,"den":248,"l":3,"k":5,"re":-0.615478778434,"im":-0.625934357431,"agrees":true,"moved":4.890518e-06},{"num":171,"den":248,"l":3,"k":5,"re":-0.634124540001,"im":-0.687131756907,"agrees":true,"moved":7.345e-09},{"num":173,"den":248,"l":3,"k":5,"re":-0.598891521366,"im":-0.689027642035,"agrees":true,"moved":4.27247e-07},{"num":175,"den":248,"l":3,"k":5,"re":-0.522422342238,"im":-0.702478478942,"agrees":true,"moved":4.03646e-07},{"num":177,"den":248,"l":3,"k":5,"re":-0.348155275143,"im":-0.656083213391,"agrees":true,"moved":0.001676731714},{"num":179,"den":248,"l":3,"k":5,"re":-0.296281781011,"im":-0.84969201297,"agrees":true,"moved":1.201793e-06},{"num":181,"den":248,"l":3,"k":5,"re":-0.227984796049,"im":-0.867602420686,"agrees":true,"moved":0.000216882521},{"num":183,"den":248,"l":3,"k":5,"re":-0.183936005092,"im":-1.052260915017,"agrees":true,"moved":1.0654669e-05},{"num":185,"den":248,"l":3,"k":5,"re":-0.21619527895,"im":-1.114724746974,"agrees":true,"moved":1.1596904e-05},{"num":187,"den":248,"l":3,"k":5,"re":-0.227173478066,"im":-1.117243070084,"agrees":true,"moved":6.85e-10},{"num":189,"den":248,"l":3,"k":5,"re":-0.21619527895,"im":-1.114724746974,"agrees":true,"moved":7.033383e-06},{"num":191,"den":248,"l":3,"k":5,"re":-0.204468217324,"im":-1.12065064032,"agrees":true,"moved":6.686e-09},{"num":193,"den":248,"l":3,"k":5,"re":-0.161764693663,"im":-1.102921472377,"agrees":true,"moved":3.599156e-06},{"num":195,"den":248,"l":3,"k":5,"re":-0.155782572446,"im":-1.111819294557,"agrees":true,"moved":5.953e-09},{"num":197,"den":248,"l":3,"k":5,"re":-0.166284659948,"im":-1.09120885054,"agrees":true,"moved":2.5632789e-05},{"num":199,"den":248,"l":3,"k":5,"re":-0.130604563578,"im":-1.017422018877,"agrees":true,"moved":0.000113306165},{"num":201,"den":248,"l":3,"k":5,"re":-0.015513370552,"im":-1.031042971309,"agrees":true,"moved":2.041037e-06},{"num":203,"den":248,"l":3,"k":5,"re":-0.013261882497,"im":-1.034395809916,"agrees":true,"moved":2.02122e-07},{"num":205,"den":248,"l":3,"k":5,"re":-0.008718854447,"im":-1.00517182257,"agrees":true,"moved":5.9027906e-05},{"num":207,"den":248,"l":3,"k":5,"re":-0.008718854447,"im":-1.00517182257,"agrees":true,"moved":9.4295844e-05},{"num":209,"den":248,"l":3,"k":5,"re":0.020608140096,"im":-0.863862419866,"agrees":true,"moved":8.996253e-06},{"num":211,"den":248,"l":3,"k":5,"re":0.023987778762,"im":-0.823476420167,"agrees":true,"moved":3.4176813e-05},{"num":213,"den":248,"l":3,"k":5,"re":0.127056443249,"im":-0.679516821292,"agrees":true,"moved":4.9552938e-05},{"num":215,"den":248,"l":3,"k":5,"re":0.255139920315,"im":-0.609454533444,"agrees":true,"moved":0.000412910984},{"num":219,"den":248,"l":3,"k":5,"re":0.359021415467,"im":-0.702642737046,"agrees":true,"moved":8.874e-09},{"num":221,"den":248,"l":3,"k":5,"re":0.37998190293,"im":-0.687014812349,"agrees":true,"moved":9.773e-09},{"num":223,"den":248,"l":3,"k":5,"re":0.384288038601,"im":-0.668271053077,"agrees":true,"moved":7.0571e-08},{"num":225,"den":248,"l":3,"k":5,"re":0.413973491909,"im":-0.6246232555,"agrees":true,"moved":1.5742e-08},{"num":227,"den":248,"l":3,"k":5,"re":0.420301736307,"im":-0.608369107992,"agrees":true,"moved":1.1782e-08},{"num":229,"den":248,"l":3,"k":5,"re":0.409173249686,"im":-0.568710746921,"agrees":true,"moved":1.00267e-07},{"num":231,"den":248,"l":3,"k":5,"re":0.365484070754,"im":-0.516387265058,"agrees":true,"moved":2.5498185e-05},{"num":233,"den":248,"l":3,"k":5,"re":0.449565300629,"im":-0.412217088425,"agrees":true,"moved":8.1025e-08},{"num":235,"den":248,"l":3,"k":5,"re":0.466442970271,"im":-0.392014787186,"agrees":true,"moved":2.3213e-08},{"num":237,"den":248,"l":3,"k":5,"re":0.4711853349,"im":-0.354149831423,"agrees":true,"moved":2.6371e-08},{"num":239,"den":248,"l":3,"k":5,"re":0.457413250445,"im":-0.325393082341,"agrees":true,"moved":2.22691e-07},{"num":241,"den":248,"l":3,"k":5,"re":0.44758856037,"im":-0.244601413103,"agrees":true,"moved":2.00704e-07},{"num":243,"den":248,"l":3,"k":5,"re":0.443961816816,"im":-0.206871638653,"agrees":true,"moved":1.87188e-07},{"num":245,"den":248,"l":3,"k":5,"re":0.414898692494,"im":-0.144966494532,"agrees":true,"moved":9.40447e-07},{"num":247,"den":248,"l":3,"k":5,"re":0.37087969408,"im":-0.085499083271,"agrees":true,"moved":2.1497753e-05}],"components":[{"period":1,"re":0.0,"im":0.0,"rays":[[0,1]],"name":"main cardioid","atlas_id":"main-cardioid","names":["main cardioid","period-1 component"]},{"period":2,"re":-1.0,"im":0.0,"rays":[[1,3],[2,3]],"name":"period-2 bulb","atlas_id":"bulb-1/2","names":["period-2 bulb","1/2-bulb","doubling"]},{"period":3,"re":-1.754877666247,"im":0.0,"rays":[[3,7],[4,7]],"name":"period-3 window","atlas_id":"airplane-component","names":["period-3 window","airplane component","largest real island","airplane"]},{"period":3,"re":-0.122561166877,"im":-0.74486176662,"rays":[[5,7],[6,7]],"name":"2/3-bulb","atlas_id":"bulb-2/3","names":["2/3-bulb","co-rabbit bulb"]},{"period":3,"re":-0.122561166877,"im":0.74486176662,"rays":[[1,7],[2,7]],"name":"1/3-bulb","atlas_id":"bulb-1/3","names":["1/3-bulb","rabbit bulb","rabbit"]},{"period":4,"re":-1.940799806529,"im":-0.0,"rays":[[7,15],[8,15]],"name":"primitive period 4","atlas_id":null,"names":["primitive period 4"]},{"period":4,"re":-1.310702641337,"im":0.0,"rays":[[6,15],[9,15]],"name":"period-4 bulb of the period-2 bulb","atlas_id":"bulb-1/2.1/2","names":["period-4 bulb of the period-2 bulb","1/2-bulb of the 1/2-bulb","satellite period 4"]},{"period":4,"re":-0.156520166834,"im":-1.032247108923,"rays":[[11,15],[12,15]],"name":null,"atlas_id":null,"names":[]},{"period":4,"re":-0.156520166834,"im":1.032247108923,"rays":[[3,15],[4,15]],"name":"Kokopelli component","atlas_id":"kokopelli-component","names":["Kokopelli component"]},{"period":4,"re":0.282271390767,"im":-0.530060617579,"rays":[[13,15],[14,15]],"name":null,"atlas_id":null,"names":[]},{"period":4,"re":0.282271390767,"im":0.530060617579,"rays":[[1,15],[2,15]],"name":"1/4-bulb","atlas_id":"bulb-1/4","names":["1/4-bulb"]},{"period":5,"re":-1.985424253054,"im":-0.0,"rays":[[15,31],[16,31]],"name":null,"atlas_id":null,"names":[]},{"period":5,"re":-1.860782522205,"im":0.0,"rays":[[14,31],[17,31]],"name":null,"atlas_id":null,"names":[]},{"period":5,"re":-1.625413725123,"im":-0.0,"rays":[[13,31],[18,31]],"name":null,"atlas_id":null,"names":[]},{"period":5,"re":-1.256367930068,"im":-0.380320963473,"rays":[[19,31],[20,31]],"name":null,"atlas_id":null,"names":[]},{"period":5,"re":-1.256367930068,"im":0.380320963473,"rays":[[11,31],[12,31]],"name":null,"atlas_id":null,"names":[]},{"period":5,"re":-0.504340175446,"im":-0.562765761453,"rays":[[21,31],[22,31]],"name":null,"atlas_id":null,"names":[]},{"period":5,"re":-0.504340175446,"im":0.562765761453,"rays":[[9,31],[10,31]],"name":null,"atlas_id":null,"names":[]},{"period":5,"re":-0.198042099364,"im":-1.100269537293,"rays":[[23,31],[24,31]],"name":null,"atlas_id":null,"names":[]},{"period":5,"re":-0.198042099364,"im":1.100269537293,"rays":[[7,31],[8,31]],"name":null,"atlas_id":null,"names":[]},{"period":5,"re":-0.044212357704,"im":-0.986580976281,"rays":[[25,31],[26,31]],"name":null,"atlas_id":null,"names":[]},{"period":5,"re":-0.044212357704,"im":0.986580976281,"rays":[[5,31],[6,31]],"name":null,"atlas_id":null,"names":[]},{"period":5,"re":0.359259224758,"im":-0.642513737139,"rays":[[27,31],[28,31]],"name":null,"atlas_id":null,"names":[]},{"period":5,"re":0.359259224758,"im":0.642513737139,"rays":[[3,31],[4,31]],"name":null,"atlas_id":null,"names":[]},{"period":5,"re":0.379513588016,"im":-0.334932305597,"rays":[[29,31],[30,31]],"name":null,"atlas_id":null,"names":[]},{"period":5,"re":0.379513588016,"im":0.334932305597,"rays":[[1,31],[2,31]],"name":null,"atlas_id":null,"names":[]}],"certificates":[{"name":"c = -2","l":2,"k":1,"horizon":3,"re":["-33/16","-31/16"],"im":["-1/16","1/16"],"re_f":[-2.0625,-1.9375],"im_f":[-0.0625,0.0625],"excluded":5,"forbidden":5,"failures":[],"theta":[[1,2]],"note":"finite-mandelbrot-research's minimal smoke test: half-width 1/16 about -2"},{"name":"c = -2, one step further","l":2,"k":1,"horizon":4,"re":["-33/16","-31/16"],"im":["-1/16","1/16"],"re_f":[-2.0625,-1.9375],"im_f":[-0.0625,0.0625],"excluded":5,"forbidden":7,"failures":[[0,4],[1,4]],"theta":[[1,2]],"note":"computed here: the same box at horizon 4. Exclusion is relative to a horizon, and this box is too wide to decide the two collisions the extra step introduces"},{"name":"M(4,1)","l":4,"k":1,"horizon":6,"re":["-56912210095173/562949953421312","-56912176540741/562949953421312"],"im":["538341429940219/562949953421312","538341463494651/562949953421312"],"re_f":[-0.10109639364794454,-0.10109633404329976],"im_f":[0.9562864810068188,0.9562865406114636],"excluded":18,"forbidden":18,"failures":[],"theta":[[9,56],[11,56],[15,56]],"note":"finite-mandelbrot-research's stress test: half-width 2^-25, three rays landing together"},{"name":"(1,1) at 1/2","l":2,"k":1,"horizon":4,"re":["-129/64","-127/64"],"im":["-1/64","1/64"],"re_f":[-2.015625,-1.984375],"im_f":[-0.015625,0.015625],"excluded":7,"forbidden":7,"failures":[],"theta":[[1,2]],"note":"computed here: the widest dyadic box about the traced position that excludes every forbidden collision"},{"name":"(1,2) at 1/6","l":2,"k":2,"horizon":5,"re":["-1/128","1/128"],"im":["127/128","129/128"],"re_f":[-0.0078125,0.0078125],"im_f":[0.9921875,1.0078125],"excluded":13,"forbidden":13,"failures":[],"theta":[[1,6]],"note":"computed here: the widest dyadic box about the traced position that excludes every forbidden collision"},{"name":"(1,3) at 1/14","l":2,"k":3,"horizon":6,"re":["801/2048","817/2048"],"im":["565/1024","573/1024"],"re_f":[0.39111328125,0.39892578125],"im_f":[0.5517578125,0.5595703125],"excluded":19,"forbidden":19,"failures":[],"theta":[[1,14]],"note":"computed here: the widest dyadic box about the traced position that excludes every forbidden collision"},{"name":"(1,4) at 1/30","l":2,"k":4,"horizon":7,"re":["7113/16384","7145/16384"],"im":["5191/16384","5223/16384"],"re_f":[0.43414306640625,0.43609619140625],"im_f":[0.31683349609375,0.31878662109375],"excluded":26,"forbidden":26,"failures":[],"theta":[[1,30]],"note":"computed here: the widest dyadic box about the traced position that excludes every forbidden collision"},{"name":"(2,1) at 1/4","l":3,"k":1,"horizon":5,"re":["-951/4096","-919/4096"],"im":["569/512","573/512"],"re_f":[-0.232177734375,-0.224365234375],"im_f":[1.111328125,1.119140625],"excluded":12,"forbidden":12,"failures":[],"theta":[[1,4]],"note":"computed here: the widest dyadic box about the traced position that excludes every forbidden collision"},{"name":"(2,2) at 1/12","l":3,"k":2,"horizon":6,"re":["1703/4096","1735/4096"],"im":["2467/4096","2499/4096"],"re_f":[0.415771484375,0.423583984375],"im_f":[0.602294921875,0.610107421875],"excluded":19,"forbidden":19,"failures":[],"theta":[[1,12]],"note":"computed here: the widest dyadic box about the traced position that excludes every forbidden collision"},{"name":"(2,3) at 1/28","l":3,"k":3,"horizon":7,"re":["1859/4096","1867/4096"],"im":["1327/4096","1335/4096"],"re_f":[0.453857421875,0.455810546875],"im_f":[0.323974609375,0.325927734375],"excluded":26,"forbidden":26,"failures":[],"theta":[[1,28]],"note":"computed here: the widest dyadic box about the traced position that excludes every forbidden collision"},{"name":"(3,1) at 1/8","l":4,"k":1,"horizon":6,"re":["2801/8192","2833/8192"],"im":["5723/8192","5755/8192"],"re_f":[0.3419189453125,0.3458251953125],"im_f":[0.6986083984375,0.7025146484375],"excluded":18,"forbidden":18,"failures":[],"theta":[[1,8]],"note":"computed here: the widest dyadic box about the traced position that excludes every forbidden collision"},{"name":"(3,2) at 1/24","l":4,"k":2,"horizon":7,"re":["7691/16384","7723/16384"],"im":["5663/16384","5695/16384"],"re_f":[0.46942138671875,0.47137451171875],"im_f":[0.34564208984375,0.34759521484375],"excluded":26,"forbidden":26,"failures":[],"theta":[[1,24]],"note":"computed here: the widest dyadic box about the traced position that excludes every forbidden collision"}]};
+
+const fmt = (v, n = 6) => (v < 0 ? "" : "+") + v.toFixed(n);
+const frac = (p, q) => p + "/" + q;
+const escapeHTML = (value) => String(value).replace(/[&<>"']/g,
+  ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+
+/* group addresses that land at one parameter: several rays may share a point */
+const points = new Map();
+for (const m of DATA.misiurewicz) {
+  const key = m.re.toFixed(7) + "," + m.im.toFixed(7);
+  if (!points.has(key)) points.set(key, { re: m.re, im: m.im, l: m.l, k: m.k, addresses: [] });
+  points.get(key).addresses.push(m);
+}
+const misPoints = [...points.values()];
+
+const VIEWS = {
+  "v-all":    { cx: -0.65,      cy: 0,          w: 3.2,  note: "re -2.25 to 0.95" },
+  "v-rabbit": { cx: -0.1225612, cy: 0.7448618,  w: 0.55, note: "rabbit, period 3" },
+  "v-tip":    { cx: -1.98,      cy: 0,          w: 0.34, note: "antenna tip, 1/2 lands at -2" },
+  "v-p4":     { cx: -1.94,      cy: 0,          w: 0.34, note: "primitive period 4" }
+};
+let view = { ...VIEWS["v-all"] };
+let show = { comp: true, mis: true, cert: true };
+let selected = null;
+
+const canvas = document.getElementById("plot");
+const ctx = canvas.getContext("2d", { willReadFrequently: false });
+const marks = document.getElementById("marks");
+let W = 0, H = 0;
+
+const rgb = (name) => {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const h = v.replace("#", "");
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+};
+const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+
+function bounds() {
+  const h = view.w * (H / W || 5 / 6);
+  return { x0: view.cx - view.w / 2, x1: view.cx + view.w / 2, y0: view.cy - h / 2, y1: view.cy + h / 2 };
+}
+const toPx = (re, im) => {
+  const b = bounds();
+  return [((re - b.x0) / (b.x1 - b.x0)) * W, (1 - (im - b.y0) / (b.y1 - b.y0)) * H];
+};
+
+let pending = null;
+function draw() {
+  if (!W || !H) return;
+  const lo = rgb("--plot-lo"), mid = rgb("--plot-mid"), hi = rgb("--plot-hi"), ins = rgb("--plot-in");
+  const b = bounds();
+  const maxIter = Math.min(700, Math.round(180 * (1 + Math.log2(3.2 / view.w))));
+  const img = ctx.createImageData(W, H);
+  const px = img.data;
+
+  const pass = (step) => {
+    for (let py = 0; py < H; py += step) {
+      const ci = b.y1 - ((py + 0.5) / H) * (b.y1 - b.y0);
+      for (let pxl = 0; pxl < W; pxl += step) {
+        const cr = b.x0 + ((pxl + 0.5) / W) * (b.x1 - b.x0);
+        let zr = 0, zi = 0, n = 0, zr2 = 0, zi2 = 0;
+        while (zr2 + zi2 <= 64 && n < maxIter) { zi = 2 * zr * zi + ci; zr = zr2 - zi2 + cr; zr2 = zr * zr; zi2 = zi * zi; n++; }
+        let col;
+        if (n >= maxIter) col = ins;
+        else {
+          const t = Math.pow(Math.min(1, (n + 1 - Math.log2(Math.log2(Math.sqrt(zr2 + zi2)))) / maxIter), 0.34);
+          col = t < 0.5 ? mix(lo, mid, t * 2) : mix(mid, hi, (t - 0.5) * 2);
+        }
+        for (let dy = 0; dy < step && py + dy < H; dy++)
+          for (let dx = 0; dx < step && pxl + dx < W; dx++) {
+            const o = ((py + dy) * W + (pxl + dx)) * 4;
+            px[o] = col[0]; px[o + 1] = col[1]; px[o + 2] = col[2]; px[o + 3] = 255;
+          }
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  };
+
+  pass(5);                                   /* immediate, so the page is never blank */
+  if (pending) cancelAnimationFrame(pending);
+  pending = requestAnimationFrame(() => { pass(1); pending = null; });
+  document.getElementById("viewnote").textContent = view.note + "  ·  " + maxIter + " iterations";
+}
+
+function plotMarks() {
+  const b = bounds();
+  const inside = (re, im) => re >= b.x0 && re <= b.x1 && im >= b.y0 && im <= b.y1;
+  const parts = [];
+  const mark = (re, im, r, cls, id, label) => {
+    const [x, y] = toPx(re, im);
+    parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="var(--${cls})"` +
+      ` stroke="var(--plot-in)" stroke-width="1" data-id="${id}" tabindex="0" role="button"><title>${escapeHTML(label)}</title></circle>`);
+  };
+  if (show.comp) DATA.components.forEach((c, i) => {
+    if (inside(c.re, c.im)) mark(c.re, c.im, 5, "periodic", "c" + i,
+      `period ${c.period}${c.name ? ", " + c.name : ""} — rays ${c.rays.map(r => frac(r[0], r[1])).join(" and ")}`);
+  });
+  if (show.cert) DATA.certificates.forEach((c, i) => {
+    const [x0, y0] = toPx(c.re_f[0], c.im_f[1]), [x1, y1] = toPx(c.re_f[1], c.im_f[0]);
+    const w = Math.max(x1 - x0, 7), h = Math.max(y1 - y0, 7);   /* a box below a pixel still has a place */
+    if (x1 < 0 || y1 < 0 || x0 > W || y0 > H) return;
+    parts.push(`<rect x="${(x0 - (w - (x1 - x0)) / 2).toFixed(1)}" y="${(y0 - (h - (y1 - y0)) / 2).toFixed(1)}"` +
+      ` width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="none" stroke="var(--certificate)"` +
+      ` stroke-width="1.6" data-id="x${i}" tabindex="0" role="button"><title>${c.name} — ${c.excluded}/${c.forbidden} excluded</title></rect>`);
+  });
+  if (show.mis) misPoints.forEach((p, i) => {
+    if (inside(p.re, p.im)) mark(p.re, p.im, 3.6, "preperiodic", "m" + i,
+      `type (${p.l},${p.k}) — ${p.addresses.map(a => frac(a.num, a.den)).join(", ")}`);
+  });
+  marks.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  marks.innerHTML = parts.join("");
+}
+
+/* the orbit of p/q under doubling: the numerators are 2^i p mod q */
+function orbit(num, den, cap = 16) {
+  const out = [];
+  let a = num % den;
+  for (let i = 0; i < cap; i++) { out.push(a); a = (2 * a) % den; if (out.length > 1 && a === out[0]) break; }
+  return out;
+}
+function orbitLine(num, den, l, k) {
+  const seq = orbit(num, den, l + k + 2).slice(0, l + k).map(a => a + "/" + den);
+  return seq.slice(0, l).join(" → ") + " → [" + seq.slice(l).join(" → ") + "]↺";
+}
+
+function inspect(kind, index, reveal = true) {
+  selected = { kind, index };
+  const box = document.getElementById("inspector");
+  const rows = [];
+  if (kind === "x") {
+    const c = DATA.certificates[index];
+    rows.push(["kind", "exclusion certificate"]);
+    rows.push(["object", c.name]);
+    rows.push(["critical-orbit type", "(" + c.l + ", " + c.k + ")"]);
+    rows.push(["horizon", "H = " + c.horizon]);
+    rows.push(["Re c", "[" + c.re[0] + ",<br>&nbsp;" + c.re[1] + "]"]);
+    rows.push(["Im c", "[" + c.im[0] + ",<br>&nbsp;" + c.im[1] + "]"]);
+    rows.push(["as decimals", fmt(c.re_f[0], 9) + " … " + fmt(c.re_f[1], 9) + "<br>" +
+      fmt(c.im_f[0], 9) + " … " + fmt(c.im_f[1], 9) + "i"]);
+    rows.push(["angles", c.theta.map(a => frac(a[0], a[1])).join("  ·  ")]);
+    rows.push(["excluded", c.excluded + " of " + c.forbidden + " forbidden collisions" +
+      (c.failures.length ? " — undecided: " + c.failures.map(f => "(" + f[0] + "," + f[1] + ")").join(" ") : "")]);
+    rows.push(["proves", "no forbidden Q_j − Q_i vanishes on this box"]);
+    rows.push(["does not prove", "that a parameter of this type lies in it"]);
+    rows.push(["note", c.note]);
+  } else if (kind === "c") {
+    const c = DATA.components[index];
+    rows.push(["kind", "hyperbolic component"]);
+    if (c.name) rows.push(["name", escapeHTML(c.name)]);
+    if (c.atlas_id) rows.push(["atlas id", escapeHTML(c.atlas_id)]);
+    const aliases = c.names.filter(n => n !== c.name);
+    if (aliases.length) rows.push(["also named", aliases.map(escapeHTML).join(" · ")]);
+    rows.push(["period", c.period]);
+    rows.push(["root rays", c.rays.map(r => frac(r[0], r[1])).join("  ·  ")]);
+    rows.push(["centre", fmt(c.re, 10) + "  " + fmt(c.im, 10) + "i"]);
+    rows.push(["solves", "f_c^" + c.period + "(0) = 0"]);
+    const kn = DATA.kneading.find(r => c.rays.some(y => y[0] === r.theta[0] && y[1] === r.theta[1]));
+    if (kn) {
+      rows.push(["kneading ν", kn.nu]);
+      rows.push(["internal address", kn.address.join(" → ")]);
+      rows.push(["digits of θ", kn.block]);
+    }
+    rows.push(["orbit of " + frac(c.rays[0][0], c.rays[0][1]),
+      orbit(c.rays[0][0], c.rays[0][1], c.period + 1).slice(0, c.period)
+        .map(a => a + "/" + c.rays[0][1]).join(" → ") + " ↺"]);
+  } else {
+    const p = misPoints[index];
+    rows.push(["kind", "Misiurewicz point"]);
+    rows.push(["exact type", "(" + p.l + ", " + p.k + ")"]);
+    rows.push(["preperiod", p.l]);
+    rows.push(["period", p.k]);
+    rows.push(["addresses", p.addresses.map(a => frac(a.num, a.den)).join("  ·  ")]);
+    rows.push(["denominator", p.addresses[0].den + " = 2^" + p.l + "(2^" + p.k + "−1)"]);
+    rows.push(["parameter", fmt(p.re, 10) + "  " + fmt(p.im, 10) + "i"]);
+    rows.push(["satisfies", "f^" + (p.l + p.k) + "(c) = f^" + p.l + "(c)"]);
+    rows.push(["critical-orbit type", "(" + (p.l + 1) + ", " + p.k + ")"]);
+    rows.push(["orbit of " + frac(p.addresses[0].num, p.addresses[0].den),
+      orbitLine(p.addresses[0].num, p.addresses[0].den, p.l, p.k)]);
+  }
+  box.innerHTML = "<dl class='rec'>" + rows.map(([a, b]) =>
+    `<dt>${a}</dt><dd>${b}</dd>`).join("") + "</dl>";
+  document.querySelectorAll("tbody tr[aria-selected]").forEach(tr => tr.removeAttribute("aria-selected"));
+  const row = document.querySelector(`tbody tr[data-id="${kind}${index}"]`);
+  if (row) { row.setAttribute("aria-selected", "true"); if (reveal) row.scrollIntoView({ block: "nearest" }); }
+}
+
+/* ---- tables ---------------------------------------------------------------- */
+document.querySelector("#counts tbody").innerHTML = DATA.counts.map(r =>
+  `<tr><td class="n">${r.l}</td><td class="n">${r.k}</td><td class="n">${r.den}</td>` +
+  `<td class="n">${r.count}</td><td class="n">${r.enumerated}</td>` +
+  `<td class="ok">${r.count === r.enumerated ? "agree" : "differ"}</td></tr>`).join("");
+
+const addrRows = [];
+DATA.components.forEach((c, i) => c.rays.forEach(r => addrRows.push(
+  { id: "c" + i, addr: frac(r[0], r[1]), type: "period " + c.period, kind: "component",
+    re: c.re, im: c.im, sort: [0, c.period, r[0] / r[1]] })));
+misPoints.forEach((p, i) => p.addresses.forEach(a => addrRows.push(
+  { id: "m" + i, addr: frac(a.num, a.den), type: "(" + p.l + ", " + p.k + ")", kind: "Misiurewicz",
+    re: p.re, im: p.im, sort: [1, p.l * 10 + p.k, a.num / a.den] })));
+addrRows.sort((a, b) => a.sort[0] - b.sort[0] || a.sort[1] - b.sort[1] || a.sort[2] - b.sort[2]);
+document.querySelector("#addresses tbody").innerHTML = addrRows.map(r =>
+  `<tr data-id="${r.id}"><td class="n">${r.addr}</td><td class="n">${r.type}</td><td>${r.kind}</td>` +
+  `<td class="n">${fmt(r.re, 5)}</td><td class="n">${fmt(r.im, 5)}</td></tr>`).join("");
+
+document.querySelector("#tunings tbody").innerHTML = DATA.tunings.map(t =>
+  `<tr><td>${t.component}</td><td class="n">${frac(t.lo[0], t.lo[1])}, ${frac(t.hi[0], t.hi[1])}</td>` +
+  `<td class="n">${frac(t.theta[0], t.theta[1])}</td><td class="n">${t.tuned === null ? "—" : frac(t.tuned[0], t.tuned[1])}</td>` +
+  `<td class="n">${t.period ?? "—"}</td></tr>`).join("");
+
+document.querySelector("#components tbody").innerHTML = DATA.components.map((c, i) =>
+  `<tr data-id="c${i}"><td class="n">${c.period}</td>` +
+  `<td class="n">${c.rays.map(r => frac(r[0], r[1])).join(", ")}</td>` +
+  `<td class="n">${fmt(c.re, 6)} ${fmt(c.im, 6)}i</td><td>${escapeHTML(c.name ?? "")}</td></tr>`).join("");
+
+/* ---- interaction ----------------------------------------------------------- */
+const pick = (id) => inspect(id[0], +id.slice(1));
+marks.addEventListener("click", e => { const t = e.target.closest("[data-id]"); if (t) pick(t.dataset.id); });
+marks.addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const t = e.target.closest("[data-id]"); if (t) { e.preventDefault(); pick(t.dataset.id); }
+});
+document.querySelectorAll("tbody").forEach(tb => tb.addEventListener("click", e => {
+  const tr = e.target.closest("tr[data-id]"); if (tr) pick(tr.dataset.id);
+}));
+for (const id of Object.keys(VIEWS)) document.getElementById(id).addEventListener("click", () => {
+  view = { ...VIEWS[id] };
+  Object.keys(VIEWS).forEach(k => document.getElementById(k).setAttribute("aria-pressed", String(k === id)));
+  draw(); plotMarks();
+});
+const toggle = (btn, key) => document.getElementById(btn).addEventListener("click", e => {
+  show[key] = !show[key]; e.currentTarget.setAttribute("aria-pressed", String(show[key])); plotMarks();
+});
+toggle("t-comp", "comp"); toggle("t-mis", "mis"); toggle("t-cert", "cert");
+
+function resize() {
+  const r = canvas.parentElement.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = Math.max(1, Math.round(r.width * dpr)); H = Math.max(1, Math.round(r.height * dpr));
+  canvas.width = W; canvas.height = H;
+  draw(); plotMarks();
+}
+new ResizeObserver(resize).observe(canvas.parentElement);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { draw(); });
+new MutationObserver(() => draw()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+resize();
+
+/* ---- the circle of addresses ------------------------------------------------ */
+const CR = 130, CC = 160;                       /* radius and centre in viewBox units */
+const at = (num, den) => {
+  const a = 2 * Math.PI * (num / den);
+  return [CC + CR * Math.cos(a), CC - CR * Math.sin(a)];
+};
+let graphIndex = DATA.graphs.findIndex(g => g.l === 1 && g.k === 3);
+if (graphIndex < 0) graphIndex = 0;
+let vertexPick = null;
+
+function drawCircle() {
+  const g = DATA.graphs[graphIndex];
+  const cat = new Set(g.catalogue);
+  const onCycle = new Set(g.cycle_pairs.map(p => p.join(",")));
+  const chord = (a, b, cls) => {
+    const [x0, y0] = at(a, g.den), [x1, y1] = at(b, g.den);
+    return `<line class="${cls}" x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}"/>`;
+  };
+  const parts = [`<circle class="ring" cx="${CC}" cy="${CC}" r="${CR}"/>`];
+  for (const [a, b] of g.nonproductive_pairs) if (!onCycle.has(a + "," + b)) parts.push(chord(a, b, "bad"));
+  for (const [a, b] of g.nonproductive_pairs) if (onCycle.has(a + "," + b)) parts.push(chord(a, b, "cyc"));
+  for (const [a, b] of g.separators) parts.push(chord(a, b, "sep"));
+  for (const s of new Set(g.separators.flat())) {
+    const [x, y] = at(s, g.den);
+    parts.push(`<rect x="${(x - 3).toFixed(1)}" y="${(y - 3).toFixed(1)}" width="6" height="6" fill="var(--certificate)"/>`);
+  }
+  for (const v of g.vertices) {
+    const [x, y] = at(v, g.den);
+    const known = cat.has(v);
+    parts.push(`<circle class="vtx" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${known ? 4.2 : 3}"` +
+      ` fill="${known ? "var(--preperiodic)" : "var(--surface)"}" stroke="${known ? "var(--surface)" : "var(--muted)"}"` +
+      ` stroke-width="1.2" data-v="${v}" tabindex="0" role="button"><title>${v}/${g.den}</title></circle>`);
+    const [lx, ly] = [CC + (CR + 13) * Math.cos(2 * Math.PI * v / g.den), CC - (CR + 13) * Math.sin(2 * Math.PI * v / g.den)];
+    if (g.vertices.length <= 26)
+      parts.push(`<text x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="middle">${v}</text>`);
+  }
+  document.getElementById("circle").innerHTML = parts.join("");
+  describeGraph();
+}
+
+function describeGraph() {
+  const g = DATA.graphs[graphIndex];
+  const rows = [
+    ["catalogue", "(" + g.l + ", " + g.k + ")  ·  " + g.catalogue.length + " addresses"],
+    ["denominator", g.den + " = 2^" + g.l + "(2^" + g.k + "−1)"],
+    ["vertices", g.n_vertices + " (the forward closure under doubling)"],
+    ["separators", g.separators.map(s => s[0] + "/" + g.den + "–" + s[1] + "/" + g.den).join("  ·  ")],
+    ["prefix", "one period-" + g.prefix_period + " orbit, tagged as co-landing"],
+    ["undecided now", g.undecided + " pairs"],
+    ["nonproductive", g.nonproductive + " pairs — no iterate of doubling separates them"],
+    ["merging", g.merging + " terminal pairs, which share an image"],
+    ["sink cycles", g.boundary + " boundary, " + g.interior + " interior"],
+    ["pairs on a cycle", g.cycle_pairs.length],
+    ["obstruction free", g.obstruction_free ? "yes" : "no"],
+  ];
+  if (vertexPick !== null) {
+    const seq = orbit(vertexPick, g.den, 20);
+    rows.push(["picked", vertexPick + "/" + g.den]);
+    rows.push(["its orbit", seq.map(a => a + "/" + g.den).join(" → ") + " ↺"]);
+    const partners = g.nonproductive_pairs.filter(q => q[0] === vertexPick || q[1] === vertexPick)
+      .map(q => (q[0] === vertexPick ? q[1] : q[0]) + "/" + g.den);
+    rows.push(["never separated from", partners.length ? partners.join("  ·  ") : "nothing — every pair is decided"]);
+  }
+  document.getElementById("graphinfo").innerHTML = "<dl class='rec'>" +
+    rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("") + "</dl>";
+}
+
+document.getElementById("graphpick").innerHTML = DATA.graphs.map((g, i) =>
+  `<button data-g="${i}" aria-pressed="${i === graphIndex}">(${g.l}, ${g.k})</button>`).join("");
+document.getElementById("graphpick").addEventListener("click", e => {
+  const b = e.target.closest("button[data-g]"); if (!b) return;
+  graphIndex = +b.dataset.g; vertexPick = null;
+  document.querySelectorAll("#graphpick button").forEach(x =>
+    x.setAttribute("aria-pressed", String(+x.dataset.g === graphIndex)));
+  drawCircle();
+});
+const pickVertex = (el) => { vertexPick = +el.dataset.v; drawCircle(); };
+document.getElementById("circle").addEventListener("click", e => {
+  const c = e.target.closest("[data-v]"); if (c) pickVertex(c);
+});
+document.getElementById("circle").addEventListener("keydown", e => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  const c = e.target.closest("[data-v]"); if (c) { e.preventDefault(); pickVertex(c); }
+});
+drawCircle();
+
+/* ---- the four further tables ------------------------------------------------ */
+document.querySelector("#kneading tbody").innerHTML = DATA.kneading.map(r =>
+  `<tr><td class="n">${frac(r.theta[0], r.theta[1])}</td><td class="n">${r.period}</td>` +
+  `<td class="n">${r.nu}</td><td class="n">${r.address.join(" → ")}</td>` +
+  `<td class="n">${r.twist === null ? "—" : (r.twist ? "yes" : "no")}</td><td class="n">${r.block}</td></tr>`).join("");
+
+document.querySelector("#certificates tbody").innerHTML = DATA.certificates.map((c, i) =>
+  `<tr data-id="x${i}"><td>${c.name}</td><td class="n">(${c.l}, ${c.k})</td><td class="n">${c.horizon}</td>` +
+  `<td class="${c.excluded === c.forbidden ? "ok" : ""}">${c.excluded}/${c.forbidden}</td>` +
+  `<td class="n">${fmt(c.re_f[0], 6)} … ${fmt(c.re_f[1], 6)}</td>` +
+  `<td class="n">${fmt(c.im_f[0], 6)} … ${fmt(c.im_f[1], 6)}</td></tr>`).join("");
+
+document.querySelector("#graphs tbody").innerHTML = DATA.graphs.map(g =>
+  `<tr><td class="n">(${g.l}, ${g.k})</td><td class="n">${g.den}</td><td class="n">${g.n_vertices}</td>` +
+  `<td class="n">${g.undecided}</td><td class="n">${g.nonproductive}</td><td class="n">${g.merging}</td>` +
+  `<td class="n">${g.boundary}</td><td class="n">${g.interior}</td></tr>`).join("");
+
+document.querySelector("#density tbody").innerHTML = DATA.density.map(r =>
+  `<tr><td class="n">${r.separators.map(s => frac(s[0][0], s[0][1]) + "–" + frac(s[1][0], s[1][1])).join("  ")}</td>` +
+  `<td class="n">${r.atoms}</td><td class="n">${r.classes}</td><td class="n ok">${r.density}</td>` +
+  `<td class="n">${r.residue}</td></tr>`).join("");
+
+
+/* ---- the incidence package --------------------------------------------------- */
+let incIndex = DATA.incidence.findIndex(r => r.half_width_den_power === 8);
+if (incIndex < 0) incIndex = 0;
+
+function drawIncidence() {
+  const r = DATA.incidence[incIndex];
+  const ok = (b) => b ? "var(--periodic)" : "var(--preperiodic)";
+  const parts = [];
+  const box = (x, y, w, h, stroke, dash = "") =>
+    parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--raised)" stroke="${stroke}"` +
+      ` stroke-width="1.4" ${dash ? `stroke-dasharray="${dash}"` : ""}/>`);
+  const label = (x, y, s, size = 10, fill = "var(--ink)", anchor = "start") =>
+    parts.push(`<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}">${s}</text>`);
+  const line = (x1, y1, x2, y2) => parts.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`);
+
+  /* the three carrier vertices */
+  r.carrier.forEach((m, i) => {
+    const y = 20 + i * 62;
+    box(10, y, 250, 46, "var(--rule)");
+    label(22, y + 19, m.role, 10, "var(--faint)");
+    label(22, y + 35, m.id, 10.5);
+    line(260, y + 23, 330, 125);
+  });
+  label(10, 212, "three finite vertices — the carrier", 9.5, "var(--faint)");
+
+  /* the vertex they are the carrier of */
+  box(330, 84, 292, 82, ok(r.vertex_valid));
+  label(344, 104, "PointVertex", 10, "var(--faint)");
+  label(344, 121, r.vertex, 10);
+  label(344, 139, "carrier size " + r.carrier_size + " · incidence only " + (r.incidence_only ? "yes" : "no"), 10, "var(--muted)");
+  label(344, 156, r.vertex_valid ? "valid" : "not valid", 10, ok(r.vertex_valid));
+
+  /* the chain that has to pass first */
+  const steps = [
+    ["Krawczyk", r.krawczyk ? "contracts" : "no contraction", r.krawczyk],
+    ["exclusions", r.excluded + "/" + r.required + (r.ambiguous ? " ambiguous" : ""), r.excluded === r.required],
+    ["rays", "l=" + r.ray_preperiod + " k=" + r.ray_period + " (+" + r.preperiod_offset + ")", r.ray_period > 0],
+    ["finite replay", r.finite_replay ? "associated" : "not associated", r.finite_replay],
+    ["theorem import", r.theorem_import ? "accepted" : "not accepted", r.theorem_import],
+    ["certificate", r.certificate_emitted ? "emitted" : "not emitted", r.certificate_emitted],
+  ];
+  steps.forEach(([name, value, pass], i) => {
+    const x = 10 + i * 104, y = 240;
+    box(x, y, 94, 52, ok(pass), pass ? "" : "3 2");
+    label(x + 10, y + 19, name, 9.5, "var(--faint)");
+    label(x + 10, y + 36, value, 9.5, ok(pass));
+    if (i < steps.length - 1) line(x + 94, y + 26, x + 104, y + 26);
+  });
+  document.getElementById("incidence").innerHTML = parts.join("");
+
+  document.getElementById("incnote").textContent =
+    "box " + r.box_name + " · half-width 2^-" + r.half_width_den_power;
+  const rows = [
+    ["box", r.box_name],
+    ["half-width", r.half_width_den_power === 0 ? "1" : "2^−" + r.half_width_den_power],
+    ["critical-orbit type", "(" + r.ell + ", " + r.period + ")"],
+    ["ray orbit", "preperiod " + r.ray_preperiod + ", period " + r.ray_period +
+      "  ·  +" + r.preperiod_offset + " → l = " + r.ell],
+    ["citation", r.citation],
+    ["localization", r.krawczyk ? "Krawczyk image strictly inside" : "no contraction"],
+    ["exclusions", r.excluded + "/" + r.required + (r.ambiguous ? " — ambiguous" : " forbidden collisions")],
+    ["carrier", r.carrier.map(m => m.role).join("  ·  ")],
+    ["packaged", r.packaged ? "yes, a vertex of vertices" : "no"],
+    ["certificate", r.certificate_emitted ? "emitted" : "not emitted: the theorem tags are not accepted"],
+    ["proves C1", r.proves_c1 ? "yes" : "no, by construction"],
+  ];
+  document.getElementById("incinfo").innerHTML = "<dl class='rec'>" +
+    rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("") + "</dl>";
+}
+
+document.getElementById("incpick").innerHTML = DATA.incidence.map((r, i) =>
+  `<button data-i="${i}" aria-pressed="${i === incIndex}">${r.half_width_den_power === 0 ? "half-width 1" : "2^−" + r.half_width_den_power}</button>`).join("");
+document.getElementById("incpick").addEventListener("click", e => {
+  const b = e.target.closest("button[data-i]"); if (!b) return;
+  incIndex = +b.dataset.i;
+  document.querySelectorAll("#incpick button").forEach(x =>
+    x.setAttribute("aria-pressed", String(+x.dataset.i === incIndex)));
+  drawIncidence();
+});
+drawIncidence();
+
+document.querySelector("#incidence-rows tbody").innerHTML = DATA.incidence.map(r =>
+  `<tr><td class="n">${r.half_width_den_power === 0 ? "1" : "2^−" + r.half_width_den_power}</td>` +
+  `<td class="${r.krawczyk ? "ok" : ""}">${r.krawczyk ? "contracts" : "no"}</td>` +
+  `<td class="n ${r.excluded === r.required ? "ok" : ""}">${r.excluded}/${r.required}</td>` +
+  `<td class="n">${r.carrier_size}</td><td class="${r.packaged ? "ok" : ""}">${r.packaged ? "yes" : "no"}</td>` +
+  `<td>${r.certificate_emitted ? "emitted" : "not emitted"}</td></tr>`).join("");
+
+/* ---- open state -------------------------------------------------------------- */
+/* open on the cleanest instance: the ray at 1/2 lands at -2 */
+const tip = misPoints.findIndex(p => p.addresses.some(a => a.num === 1 && a.den === 2));
+inspect("m", tip >= 0 ? tip : 0, false);
+</script>
