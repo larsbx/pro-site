@@ -2,10 +2,9 @@
 
 **Lars Bendixen — research, software and cooperative systems**
 
-Unpublished, dependency-free static portfolio prototype based on the initial
+Source-only Astro portfolio, with a dependency-free static fallback, based on the initial
 `main` commit `d6288f52aa1033f2b19a388872a7d2dae7a1e892`.
-The reviewed public-source snapshot is **7 December 2026**. No deployment,
-publication, external service, analytics, signing, or live data is required.
+The reviewed public-source snapshot is **7 December 2026**. No website deployment, external service, analytics, signing, or live data is required.
 
 ## Open the portfolio
 
@@ -60,8 +59,8 @@ source; the full directory includes the offline editions.
   remote font links removed and document/viewport metadata supplied.
 - **Fujimoto paper-motif lab**: byte-identical offline integration of the
   public parameter lab.
-- **Pisot torus-leaf viewer**: pinned source link to the previous public
-  diagnostic (not embedded, since it may load external libraries).
+- **Pisot torus-leaf viewer**: the Astro build embeds the pinned public
+  diagnostic with local Three.js and D3.js; the static catalogue provides the source link.
 
 See `data/demo-provenance.json` for the source commits, Git blob IDs, exact
 original/vendored SHA-256 digests, and adaptation notes. The public Workflo
@@ -96,7 +95,7 @@ for this website. No private repository contents, personal contact details,
 student records, account data, confidential operations or answer keys are
 included. Default `noindex, nofollow` metadata on the generated portfolio is a
 draft safeguard; reconsider it only after an explicit review and publication
-decision. No GitHub Pages, Actions deployment, or remote changes are included.
+decision. No GitHub Pages or Actions deployment is configured.
 
 ## Site project preparation
 
@@ -110,7 +109,7 @@ python3 scripts/build_dist.py
 python3 scripts/build_dist.py --check
 ```
 
-The `dist/` tree contains the numbered register, 13 generated record pages, local laboratories, metadata and their required assets. Source synchronization alone does not publish the website. The
+The `dist/` tree is generated locally and contains the numbered register, record pages, local laboratories, metadata and required assets. Source synchronization alone does not publish the website. The
 project remains subject to explicit deployment authorization.
 
 
@@ -144,7 +143,7 @@ Reference: https://johnnydecimal.com/documentation
 
 Entries with local demonstrations use source-derived SVG snapshots before the
 summary. Each numbered record links its relevant visuals directly to the lab.
-The linked-only torus diagnostic remains a source link, not a fabricated image.
+The Astro torus island uses the pinned upstream diagnostic and its literal evidence; the static catalogue remains a fallback.
 The preview metadata records source digests, parameters, values and scope.
 Rebuild with `node scripts/visual_previews.js` before the normal builder;
 verify with `node scripts/visual_previews.js --check`. All graphics are local.
@@ -172,5 +171,22 @@ npm test
 
 The standalone HTML files remain a visual/static review fallback; the hosted
 interactive build is `dist/`. Public upstream source files and all digests
-are recorded in `data/island-provenance.json`. The original GitHub pro-site
-repository was not changed.
+are recorded in `data/island-provenance.json`. The public repository contains the source-only portfolio; private hosting identity and build outputs are excluded. No deployment workflow is configured.
+
+## Rauzy torus animation
+
+PSC [#697](https://github.com/larsbx/pisot-substitution-conjecture-research/pull/697)
+is the pinned upstream reference. The island keeps one animation clock, fixed
+GPU buffers and draw ranges, cached SVG seam/return geometry, and an incremental
+Canvas fallback. It distinguishes the continuous Fibonacci leaf, ternary T²
+display interpolation, and the reverse-oriented T³ line with discrete return
+section. The literal named evidence and nonunit refusal are unchanged.
+
+```sh
+# Generate one offline HTML preview from the same island
+node scripts/torus_review.mjs ./review
+```
+
+Performance and validation receipts: [rendering review](docs/torus-renderer-verification.md)
+and [raw benchmark results](docs/torus-benchmark-results.json).
+CPU/Canvas measurements are not a hardware WebGL FPS assertion.

@@ -74,31 +74,23 @@ def torus():
         p=[max(0,min(1,v*a-f)) for v,f in zip(d,floor)]
         q=[max(0,min(1,v*b-f)) for v,f in zip(d,floor)]
         flat.append(f"M{38+268*p[0]:.2f},{282-268*p[1]:.2f}L{38+268*q[0]:.2f},{282-268*q[1]:.2f}")
-    markup=re.search(r'<section id="psc-leaf-viewer">.*?</section>',html,re.S).group(0)
-    controls=re.search(r'  <div class="psc-controls">.*?\n  </div>\n',markup,re.S).group(0)
-    markup=markup.replace(controls,"",1)
-    markup=markup.replace('  <div class="psc-time">',controls+'  <div class="psc-time">',1)
-    markup=markup.replace('<canvas id="psc-preview"',poster+'<canvas hidden id="psc-preview"',1)
-    markup=markup.replace('id="psc-flat-trace" class=',f'id="psc-flat-trace" d="{" ".join(flat)}" class=',1)
-    markup=markup.replace('Loading Three.js and D3.js; local preview is available.','Interactive view loads when visible.',1)
+    # Presentation is maintained locally; evidence and default plot are derived
+    # exclusively from the digest-pinned PSC viewer, never from a browser search.
+    template=(ROOT/"src/components/islands/torus-view.html").read_text()
+    default_dots=[]
+    for i in range(21):
+        x,y=38+268*((d[0]*i)%1),282-268*((d[1]*i)%1)
+        default_dots.append(f'<circle cx="{x:.3f}" cy="{y:.3f}" r="1.8" fill="{colors[int(row["letter"][i])]}"/>')
+    q=[(v*20)%1 for v in d]
+    f=[-v for v in d]; f.append(1-sum(f))
+    markup=(template.replace("<!--TORUS_POSTER-->",poster)
+            .replace("__TRACE__"," ".join(flat))
+            .replace("__DOTS__","".join(default_dots))
+            .replace("__TIP_X__",f"{38+268*q[0]:.3f}")
+            .replace("__TIP_Y__",f"{282-268*q[1]:.3f}")
+            .replace("__FREQUENCIES__","f ≈ ("+", ".join(f"{v:.8f}" for v in f)+")"))
     write_json("torus-markup.json",markup)
-    styles=re.search(r'</section>\s*<style>(.*?)</style>',html,re.S).group(1)
-    (ROOT/"src/styles/torus.css").write_text(styles+'''
-.torus-island{--viz-text:#233a32;--viz-muted:#51695d;--viz-panel:#f2f6f1;--viz-card:#fff;--viz-border:#c6d6c9;--viz-accent:#126359;min-width:0}
-#psc-leaf-viewer .psc-ssr{position:absolute;inset:0;width:100%;height:100%;display:block}
-#psc-leaf-viewer label,#psc-leaf-viewer select,#psc-leaf-viewer button{font-size:.9rem}
-#psc-leaf-viewer small,#psc-leaf-viewer .psc-small{font-size:.83rem}
-#psc-leaf-viewer .psc-panel,#psc-leaf-viewer .psc-time,#psc-leaf-viewer .psc-readout{border-radius:5px}
-#psc-leaf-viewer #psc-stage{overflow:hidden;contain:layout paint}
-#psc-leaf-viewer .psc-panels{align-items:start}
-#psc-leaf-viewer #psc-stage:active{cursor:grabbing}
-#psc-leaf-viewer #psc-coord{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-height:2.7em}
-#psc-leaf-viewer #psc-time-value{min-width:4.5ch;text-align:right}
-@media(max-width:650px){#psc-leaf-viewer .psc-panels{grid-template-columns:1fr}#psc-leaf-viewer .psc-controls{grid-template-columns:1fr}}
-''')
-    # The maintained renderer in src/lib/torus.mjs uses the same source
-    # arithmetic and evidence but persistent geometry and frame scheduling.
-    # Rebuilding the source assets must not overwrite that adapter.
+    # Do not overwrite the locally maintained CSS or rendering adapter.
     (GEN/"torus-poster.svg").write_text(poster)
 
 def wake():

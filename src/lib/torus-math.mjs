@@ -62,8 +62,8 @@ export function makeTracePlan(d,cubeMode,max=MAX_TIME){
   for(let i=0;i<=n;i++)vertices.set(torus(d.map(v=>v*i/TRACE_RATE),.018),3*i);
   return {cubeMode:false,d,max,vertices};
 }
-export function traceFrame(plan,time,tail=new Float32Array(6)){
-  time=clamp(time,0,plan.max);
+export function traceFrame(plan,time,tail=new Float32Array(6),headQ){
+  time=clamp(time,0,plan.max);headQ??=position(time,plan.d);
   let count,visible=false;
   if(plan.cubeMode){
     const n=completedPieces(plan.pieces,time),s=plan.pieces[n];count=n*2;
@@ -76,19 +76,37 @@ export function traceFrame(plan,time,tail=new Float32Array(6)){
       tail.set(torus(plan.d.map(v=>v*time),.018),3);visible=true;
     }
   }
-  return {count,tail,visible,head:plan.cubeMode?cube(position(time,plan.d)):torus(position(time,plan.d),.032)};
+  return {count,tail,visible,head:plan.cubeMode?cube(headQ):torus(headQ,.032)};
 }
 export const sampleCount=(model,time,cloud)=>model.word?(cloud?model.word.length:Math.min(model.word.length,Math.floor(clamp(time,0,MAX_TIME))+1)):0;
 // Group full return points by letter once. Prefix counts reveal exactly the
 // requested initial n integer samples without reallocating GPU geometry.
 export function makeSamplePlan(model,cubeMode){
-  const n=model.word?.length??0,groups=[[],[],[]],prefix=new Uint16Array((n+1)*3),xy=new Float64Array(n*2);
+  const n=model.word?.length??0,groups=[[],[],[]],prefix=new Uint16Array((n+1)*3),xy=new Float64Array(n*2),positions=new Float32Array(n*3);
   const count=[0,0,0];
   for(let i=0;i<n;i++){
-    const p=position(i,model.d),l=model.word[i];xy.set(p.slice(0,2),2*i);
-    groups[l].push(...(cubeMode?cube(p):torus(p,.026)));count[l]++;
+    const p=position(i,model.d),l=model.word[i],xyz=cubeMode?cube(p):torus(p,.026);
+    xy.set(p.slice(0,2),2*i);positions.set(xyz,3*i);
+    groups[l].push(...xyz);count[l]++;
     prefix.set(count,(i+1)*3);
   }
-  return {n,word:model.word,groups:groups.map(a=>Float32Array.from(a)),prefix,xy};
+  return {n,word:model.word,groups:groups.map(a=>Float32Array.from(a)),prefix,xy,positions};
 }
 export function letterCount(plan,n,l){return plan.prefix[clamp(n,0,plan.n)*3+l]??0;}
+
+// A bounded cache owns one immutable plan per substitution/form. Neither
+// display is allowed to advance its own clock or infer a separate prefix.
+export function makeModelPlan(model,cubeMode){
+  return {trace:makeTracePlan(model.d,cubeMode),samples:makeSamplePlan(model,cubeMode),
+    flatPieces:cubeMode?[]:splitPieces(model.d.slice(0,2))};
+}
+export function frameAt(plan,time,cloud,tail){
+  const trace=plan.trace,d=trace.d,t=clamp(time,0,trace.max),n=Math.floor(t),q=position(t,d);
+  const sampleCount=plan.samples.n?(cloud?plan.samples.n:Math.min(n+1,plan.samples.n)):0;
+  const completed=completedPieces(plan.flatPieces,t),piece=plan.flatPieces[completed];
+  // The cube's right-hand panel is the discrete return section, not the
+  // projection of a purported continuous T² Rauzy flow.
+  return {time:t,coordinate:q,returnIndex:n,sampleCount,cloud:!!cloud&&plan.samples.n>0,
+    trace:traceFrame(trace,t,tail,q),flatCursor:trace.cubeMode?position(n,d.slice(0,2)):q.slice(0,2),
+    flatCompleted:completed,flatTail:piece&&t>piece.a?[piece.p,partialPiece(piece,t)]:null};
+}

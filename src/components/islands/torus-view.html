@@ -1,0 +1,87 @@
+<section id="psc-leaf-viewer" aria-label="Rauzy torus leaf">
+  <div class="psc-panels">
+    <div class="psc-panel">
+      <div class="psc-heading"><strong id="psc-geometry-title">Embedded two-torus</strong><button type="button" id="psc-reset-view">Reset view</button></div>
+      <div id="psc-stage" tabindex="0" role="group" aria-label="Orbit view. Drag or use arrow keys to rotate; plus or minus to zoom; Home resets.">
+        <!--TORUS_POSTER-->
+        <div id="psc-fallback" hidden role="img" aria-label="Canvas projection of the three-dimensional orbit">
+          <canvas id="psc-base" aria-hidden="true"></canvas><canvas id="psc-curve" aria-hidden="true"></canvas><canvas id="psc-points" aria-hidden="true"></canvas><canvas id="psc-preview" aria-hidden="true"></canvas>
+        </div>
+        <div id="psc-webgl" hidden role="img" aria-label="Three-dimensional orbit"></div>
+      </div>
+      <div class="psc-camera">
+        <label>Angle <input id="psc-angle" aria-label="Camera angle" type="range" min="-180" max="180" step="1" value="42"></label>
+        <label>Tilt <input id="psc-tilt" aria-label="Camera tilt" type="range" min="-70" max="70" step="1" value="31"></label>
+        <label>Zoom <input id="psc-zoom" aria-label="Camera zoom" type="range" min="75" max="160" step="1" value="100"></label>
+        <label>Surface <input id="psc-opacity" aria-label="Surface opacity" type="range" min="0" max="85" value="29"></label>
+      </div>
+      <p class="psc-small psc-camera-hint">Drag to rotate · sliders for precise control.</p>
+    </div>
+    <div class="psc-panel">
+      <div class="psc-heading"><strong id="psc-flat-title">Identified unit square</strong><small id="psc-flat-mode">T²</small></div>
+      <svg id="psc-flat" viewBox="0 0 320 320" role="img" aria-label="Fundamental square; opposite edges identified">
+        <rect x="38" y="14" width="268" height="268" rx="1" fill="none" class="psc-frame"/>
+        <g id="psc-grid"></g><g id="psc-axes"></g>
+        <g fill="none" stroke-linecap="round">
+          <path id="psc-flat-trace" d="__TRACE__" class="psc-orbit" stroke-width="1.35" opacity=".86"/>
+          <g id="psc-segments" class="psc-orbit" stroke-width="1.35" opacity=".86"></g>
+          <line id="psc-flat-tail" class="psc-orbit" stroke-width="1.35" opacity=".86" visibility="hidden"/>
+          <g id="psc-ssr-dots">__DOTS__</g>
+          <g id="psc-prefix-dots"></g>
+          <g id="psc-cloud-dots" visibility="hidden">
+            <path id="psc-dot0" stroke="#0D9488" stroke-width="1.75"/>
+            <path id="psc-dot1" stroke="#DB8130" stroke-width="1.75"/>
+            <path id="psc-dot2" stroke="#8B68D8" stroke-width="1.75"/>
+          </g>
+        </g>
+        <circle id="psc-tip" cx="__TIP_X__" cy="__TIP_Y__" r="4.6" fill="#F6C84B" stroke="#634C12" stroke-width="1.2"/>
+        <text x="302" y="311" text-anchor="end" class="psc-axis-label">u</text>
+        <text x="12" y="19" class="psc-axis-label">v</text>
+      </svg>
+      <div class="psc-legend psc-small">
+        <span id="psc-legend"><i style="background:#0D9488"></i>0 <i style="background:#DB8130"></i>1 <i style="background:#8B68D8"></i>2</span>
+        <span><i style="background:#F6C84B"></i><span id="psc-tip-label">Current position</span></span>
+      </div>
+      <p class="psc-small">Opposite edges identified.</p>
+    </div>
+  </div>
+  <div class="psc-controls">
+    <label>Substitution
+      <select id="psc-model">
+        <option value="fib">Fibonacci · 01 / 0</option>
+        <option value="tri" selected>Tribonacci · 01 / 02 / 0</option>
+        <option value="flip">Flipped Tribonacci · 10 / 20 / 0</option>
+        <option value="smith">Smith · 1 / 02 / 0201</option>
+      </select>
+    </label>
+    <label>Geometry
+      <select id="psc-form">
+        <option value="torus">Embedded 2-torus</option>
+        <option value="cube">3-torus · quotient cube</option>
+      </select>
+    </label>
+  </div>
+  <div class="psc-time">
+    <div class="psc-heading"><label for="psc-time"><strong>Trace length</strong></label><output class="psc-number" id="psc-time-value" aria-live="off" for="psc-time">20.0</output></div>
+    <input aria-label="Trace length" type="range" id="psc-time" min="0" max="192" step=".1" value="20">
+    <div class="psc-row">
+      <button type="button" id="psc-play" aria-pressed="false">Play</button>
+      <button type="button" id="psc-zero">Restart</button>
+      <label class="psc-check" id="psc-cloud-label"><input id="psc-cloud" type="checkbox"> All 8,192 returns</label>
+    </div>
+  </div>
+  <div class="psc-summary">
+    <div id="psc-coord" class="psc-number">t = 20.0 | (0.12622, 0.08805)</div>
+    <p id="psc-detail" class="psc-small">T² curve: display interpolation. Colored integer samples: Rauzy return map.</p>
+    <details class="psc-source">
+      <summary>Math &amp; source</summary>
+      <div id="psc-equation" class="psc-number">q(s) = −s(f₀,f₁) mod ℤ²</div>
+      <div id="psc-frequencies" class="psc-number psc-small">__FREQUENCIES__</div>
+      <p id="psc-source-note" class="psc-small">Ternary coordinates are floating-point displays of certified floors at scale 2⁴⁰; the third frequency is the residual.</p>
+      <p class="psc-small">The nonunit control is refused: full solenoid history is not this torus.</p>
+      <p class="psc-small"><a href="https://github.com/larsbx/pisot-substitution-conjecture-research/pull/697">PSC #697</a> · <a href="https://github.com/larsbx/pisot-substitution-conjecture-research/blob/d438bae41a64dab97dcdf0978f15c43c3d44df35/docs/rauzy-torus-leaf.html">Pinned viewer</a> · <a href="https://github.com/larsbx/pisot-substitution-conjecture-research/blob/72cbed68132b63b668082706d266f9f350aa9ec7/evidence/rauzy-torus-2026-10-21/named.jsonl">Named evidence</a></p>
+      <p class="psc-small">Ternary evidence SHA-256: <code>ccc25feafbe34333aed11c9e0fbaf83ff95cbe51cf489606d5b845a1b21edc89</code></p>
+    </details>
+    <div class="psc-engine-row"><span id="psc-engine" class="psc-small" role="status">Interactive view loads when visible.</span><span id="psc-perf" class="psc-small" title="Last active one-second sample; CPU submission time, not GPU completion" aria-live="off"></span></div>
+  </div>
+</section>

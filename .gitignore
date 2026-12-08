@@ -13,3 +13,4 @@ dist/
 .openai/
 .torus-review/
 .torus-bundle-*/
+review/

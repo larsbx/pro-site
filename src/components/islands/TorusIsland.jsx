@@ -9,6 +9,6 @@ export default function TorusIsland() {
   useEffect(()=>mountTorus(host.current),[]);
   return <div class="live-island torus-island" aria-label="PSC torus diagnostic">
     <div ref={host} dangerouslySetInnerHTML={{__html:markup}} />
-    <p class="island-scope">Diagnostic — not a covering-degree certificate.</p>
+    <p class="island-scope">Diagnostic only · not a covering-degree or PSC proof.</p>
   </div>;
 }
