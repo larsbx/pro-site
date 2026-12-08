@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Rebuild reviewed content and stage static public assets for Astro."""
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import build,portfolio_index as idx
+
+ROOT=Path(__file__).resolve().parent.parent
+subprocess.run([sys.executable,str(ROOT/"scripts/prepare_islands.py")],cwd=ROOT,check=True)
+# The compact standalone version remains a separately usable static fallback.
+subprocess.run([sys.executable,str(ROOT/"scripts/build.py")],cwd=ROOT,check=True)
+data=build.validate(build.load_catalog())
+index=idx.validate_index(idx.load_index(),data)
+pages=ROOT/"src/generated/pages"
+(pages/"records").mkdir(parents=True,exist_ok=True)
+(pages/"index.html").write_text(build.render(data,astro=True),encoding="utf-8")
+for _,_,e in idx.entries(index):
+    if e["kind"]=="project":
+        (pages/"records"/(e["id"]+".html")).write_text(build.render_record(data,index,e,astro=True),encoding="utf-8")
+public=ROOT/".astro-public"
+# Only the known public-facing assets, no vendor, workspace or private data.
+for dir in ("assets","data","demos"):
+    (public/dir).mkdir(parents=True,exist_ok=True)
+    for f in (ROOT/dir).iterdir():
+        if f.is_file() and f.suffix in {".js",".css",".svg",".json",".csv",".html"} and f.name!="package.json":
+            shutil.copyfile(f,public/dir/f.name)
+shutil.copyfile(ROOT/"src/generated/wake-background.png",public/"assets/wake-background.png")
+print("Astro content and public assets staged.")

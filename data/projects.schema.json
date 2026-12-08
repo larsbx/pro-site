@@ -1,0 +1,467 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Professional portfolio evidence catalogue",
+  "description": "Public projects, evidence-linked claims, inspected revisions, and explicit scope boundaries.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "profile",
+    "categories",
+    "maturities",
+    "claim_kinds",
+    "projects"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "name",
+        "github",
+        "snapshot",
+        "portfolio_base",
+        "headline",
+        "description"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "github": {
+          "const": "https://github.com/larsbx"
+        },
+        "snapshot": {
+          "type": "string",
+          "format": "date"
+        },
+        "portfolio_base": {
+          "$ref": "#/$defs/commit"
+        },
+        "headline": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "short",
+          "description"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/categoryId"
+          },
+          "label": {
+            "$ref": "#/$defs/text"
+          },
+          "short": {
+            "$ref": "#/$defs/text"
+          },
+          "description": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "maturities": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "description"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/maturityId"
+          },
+          "label": {
+            "$ref": "#/$defs/text"
+          },
+          "description": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "claim_kinds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/claimKind"
+          },
+          "label": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "projects": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "$ref": "#/$defs/project"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "categoryId": {
+      "enum": [
+        "research",
+        "software",
+        "cooperative"
+      ]
+    },
+    "maturityId": {
+      "enum": [
+        "formal",
+        "finite",
+        "tested",
+        "prototype",
+        "draft"
+      ]
+    },
+    "claimKind": {
+      "enum": [
+        "theorem",
+        "certificate",
+        "receipt",
+        "check",
+        "implementation",
+        "design",
+        "draft",
+        "open"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "url",
+        "revision",
+        "note"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "kind": {
+          "enum": [
+            "source",
+            "proof",
+            "receipt",
+            "demo",
+            "workflow",
+            "pull-request"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://github\\.com/larsbx/[^/]+/(blob/[0-9a-f]{40}/.+|actions/runs/[0-9]+|pull/[0-9]+)$"
+        },
+        "revision": {
+          "$ref": "#/$defs/commit"
+        },
+        "note": {
+          "$ref": "#/$defs/text"
+        },
+        "state": {
+          "enum": [
+            "success",
+            "failure",
+            "queued",
+            "in_progress",
+            "cancelled",
+            "skipped",
+            "merged",
+            "draft",
+            "open",
+            "closed"
+          ]
+        },
+        "blob_sha": {
+          "$ref": "#/$defs/commit"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "workflow"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "success",
+                  "failure",
+                  "queued",
+                  "in_progress",
+                  "cancelled",
+                  "skipped"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "blob_sha"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "pull-request"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "merged",
+                  "draft",
+                  "open",
+                  "closed"
+                ]
+              }
+            },
+            "not": {
+              "required": [
+                "blob_sha"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "source",
+                  "proof",
+                  "receipt",
+                  "demo"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "state"
+              ]
+            },
+            "required": [
+              "blob_sha"
+            ]
+          }
+        }
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "kind",
+        "title",
+        "text",
+        "sources"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/claimKind"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/slug"
+          }
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "category",
+        "maturity",
+        "repo",
+        "visibility",
+        "revision",
+        "featured",
+        "deck",
+        "overview",
+        "highlight",
+        "scope_note",
+        "highlight_sources",
+        "claims",
+        "boundary",
+        "next",
+        "stack",
+        "sources",
+        "demos"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/slug"
+        },
+        "title": {
+          "$ref": "#/$defs/text"
+        },
+        "category": {
+          "$ref": "#/$defs/categoryId"
+        },
+        "maturity": {
+          "$ref": "#/$defs/maturityId"
+        },
+        "repo": {
+          "type": "string",
+          "pattern": "^larsbx/[A-Za-z0-9._-]+$"
+        },
+        "visibility": {
+          "const": "public"
+        },
+        "revision": {
+          "$ref": "#/$defs/commit"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "deck": {
+          "$ref": "#/$defs/text"
+        },
+        "overview": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "highlight": {
+          "$ref": "#/$defs/text"
+        },
+        "scope_note": {
+          "$ref": "#/$defs/text"
+        },
+        "highlight_sources": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/slug"
+          }
+        },
+        "claims": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "boundary": {
+          "$ref": "#/$defs/text"
+        },
+        "next": {
+          "$ref": "#/$defs/text"
+        },
+        "stack": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "demos": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "substitution",
+              "field-orbit",
+              "evidence-gate",
+              "fold-lab",
+              "paper-motifs",
+              "upstream-orbit", "bml", "mandelbrot-wake"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

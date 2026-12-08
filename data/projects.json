@@ -1,0 +1,1531 @@
+{
+  "schema_version": 1,
+  "profile": {
+    "name": "Lars Bendixen",
+    "github": "https://github.com/larsbx",
+    "snapshot": "2026-12-07",
+    "portfolio_base": "d6288f52aa1033f2b19a388872a7d2dae7a1e892",
+    "headline": "Exact ideas. Working systems.",
+    "description": "Mathematical research, proof-conscious software, and cooperative infrastructure — with a visible boundary between what is established, what has been tested, and what remains open."
+  },
+  "categories": [
+    {
+      "id": "research",
+      "label": "Mathematical research",
+      "short": "Research",
+      "description": "Exact mathematics, geometry and the limits of formal proof."
+    },
+    {
+      "id": "software",
+      "label": "Practical software",
+      "short": "Software",
+      "description": "Reusable kernels, executable models and tested tooling."
+    },
+    {
+      "id": "cooperative",
+      "label": "Cooperative infrastructure",
+      "short": "Cooperative",
+      "description": "Evidence, delegated authority and interoperable systems for businesses."
+    }
+  ],
+  "maturities": [
+    {
+      "id": "formal",
+      "label": "Scoped theorem",
+      "description": "A source-bound theorem or model result under stated hypotheses. It is not a claim of peer review, a whole-system proof or a solved general conjecture."
+    },
+    {
+      "id": "finite",
+      "label": "Finite certificate",
+      "description": "An exact result on a stated finite object, instance or search domain; no inference beyond its certified scope."
+    },
+    {
+      "id": "tested",
+      "label": "Tested software",
+      "description": "A named executable behavior exercised by recorded tests or conformance gates, not blanket correctness or release approval."
+    },
+    {
+      "id": "prototype",
+      "label": "Prototype / design",
+      "description": "Implemented or specified research infrastructure with at most scoped checks; operational readiness is not established."
+    },
+    {
+      "id": "draft",
+      "label": "Draft / review",
+      "description": "Authoring or proposal status. Passing technical checks do not themselves approve teaching, publication or adoption."
+    }
+  ],
+  "claim_kinds": [
+    {
+      "id": "theorem",
+      "label": "Formal result"
+    },
+    {
+      "id": "certificate",
+      "label": "Finite evidence"
+    },
+    {
+      "id": "receipt",
+      "label": "Recorded replay"
+    },
+    {
+      "id": "check",
+      "label": "Observed hosted check"
+    },
+    {
+      "id": "implementation",
+      "label": "Implementation"
+    },
+    {
+      "id": "design",
+      "label": "Design contract"
+    },
+    {
+      "id": "draft",
+      "label": "Draft material"
+    },
+    {
+      "id": "open",
+      "label": "Open obligation"
+    }
+  ],
+  "projects": [
+    {
+      "id": "pisot",
+      "title": "Pisot substitution conjecture",
+      "category": "research",
+      "maturity": "formal",
+      "repo": "larsbx/pisot-substitution-conjecture-research",
+      "visibility": "public",
+      "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+      "featured": true,
+      "deck": "Exact symbolic and geometric methods for the spectral behavior of substitution systems, with particular attention to non-unimodular families.",
+      "overview": [
+        "A substitution replaces each letter by a finite word. The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling.",
+        "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
+      ],
+      "highlight": "Repository-proved pure discrete complex L² spectrum for the literal family, k ≥ 2, for every shift-invariant Borel probability.",
+      "scope_note": "Family-specific theorem; the general conjecture remains open.",
+      "highlight_sources": [
+        "family",
+        "family-receipt"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "A family-specific spectral theorem",
+          "text": "The canonical-measure proof identifies every invariant Borel probability on the actual two-sided legal shift with wordMeasure, then transports the eigenvector-span result. This is the stated family, not the general conjecture.",
+          "sources": [
+            "family",
+            "family-receipt"
+          ]
+        },
+        {
+          "kind": "receipt",
+          "title": "Source-bound formal evidence",
+          "text": "The recorded isolated canonical-measure gate built 87 project modules and passed 12 audit fixtures. Independent human mathematical review remains pending; the historical receipt is not a fresh replay of today's entire tree.",
+          "sources": [
+            "family-receipt",
+            "integration"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "H4 topology continuation",
+          "text": "The current source describes a locally kernel-checked path-sum comparison and inflation-equivariant identification, retaining placed primitivity, expansion and bijective inflation. The preceding H4 hosted replay passed; the continuation remains outside governed promotion.",
+          "sources": [
+            "h4",
+            "h4-run"
+          ]
+        }
+      ],
+      "boundary": "The general Pisot substitution conjecture, universal balanced-overlap completion, general C4 and coincidence-rank consequences remain open. The family result is source-bound and not a claim of peer-reviewed publication. The inspected main revision had queued research checks.",
+      "next": "Extend the original-occurrence completion and spectral-transfer arguments while retaining nonunit and actual-hull hypotheses.",
+      "stack": [
+        "Lean 4",
+        "Mathlib",
+        "Mojo",
+        "Substitution dynamics"
+      ],
+      "sources": [
+        {
+          "id": "family",
+          "label": "Canonical invariant probability",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/docs/c4-family-canonical-measure-2026-11-23.md",
+          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+          "note": "Theorem scope and construction.",
+          "blob_sha": "d2bad8b5f1265c731967255b52521752c0e6c636"
+        },
+        {
+          "id": "family-receipt",
+          "label": "Canonical-measure review packet",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/evidence/c4-canonical-measure-2026-11-23/README.md",
+          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+          "note": "Historical local proof reception, audits and trust inputs.",
+          "blob_sha": "9d84e8a0153cdb21cc294601795c7ae0eeb08e3b"
+        },
+        {
+          "id": "integration",
+          "label": "Integration boundary",
+          "kind": "source",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/docs/c4-canonical-measure-integration-2026-11-23.md",
+          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+          "note": "Separates the historical receipt from integration verification.",
+          "blob_sha": "bedff177cd19ff79e920316eee15936def96d757"
+        },
+        {
+          "id": "h4",
+          "label": "H4 exact path-aligned comparison",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/archive/2026-12-05/h4-edge-sums/README.md",
+          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+          "note": "Current continuation and remaining promotion boundary.",
+          "blob_sha": "4c27563fd666e4a16cf24e7baaa39e48f4c48bff"
+        },
+        {
+          "id": "h4-run",
+          "label": "H4 candidate replay",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/47577714733",
+          "revision": "0d3769c8a8cd64ebd5a9e2387ecbcf42023a6df7",
+          "state": "success",
+          "note": "Fresh Lean candidate and Mojo-first finite calibration succeeded on this predecessor."
+        },
+        {
+          "id": "viewer",
+          "label": "Original torus-leaf viewer",
+          "kind": "demo",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/docs/rauzy-torus-leaf.html",
+          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+          "note": "Diagnostic display; the upstream viewer may load external libraries.",
+          "blob_sha": "dd9be53791389182cae850f4f248db32d56df72a"
+        }
+      ],
+      "demos": [
+        "substitution",
+        "upstream-orbit"
+      ]
+    },
+    {
+      "id": "fujimoto",
+      "title": "Fujimoto origami theory",
+      "category": "research",
+      "maturity": "formal",
+      "repo": "larsbx/fujimoto-oragami-theory-research",
+      "visibility": "public",
+      "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+      "featured": false,
+      "deck": "Formal folding geometry, exact fold-program arithmetic, and calibration of reference marks, alongside interactive paper-motif studies.",
+      "overview": [
+        "The research formalizes constructions from Shuzo Fujimoto's folding work in Lean and Mathlib: division, contraction methods, exact rational reachability, polygon geometry and local twist-fold conditions. The arithmetic and geometry have distinct hypotheses.",
+        "A manufacturing calibration model tracks additive mark residuals through finite fold sequences. The paper-motif lab compares nonstructural 7-, 9-, 12- and 30-sided specimens; its source-bound local witness is not a motion simulation or proof of global folding."
+      ],
+      "highlight": "Conditional mark-error envelope and matched fifths comparisons; 96-case local paper-motif sweep.",
+      "scope_note": "Modeled and local results only; not a physical or continuous-folding proof.",
+      "highlight_sources": [
+        "calibration",
+        "sweep",
+        "sweep-run"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Exact modeled calibration",
+          "text": "For a binary sequence of N half-folds, the proved error envelope is 2⁻ᴺ E₀ + 2ε(1 − 2⁻ᴺ) under exact endpoints and the stated residual model. Matched 12-fold blocks distinguish the ideal gain comparison from bounded error.",
+          "sources": [
+            "calibration"
+          ]
+        },
+        {
+          "kind": "certificate",
+          "title": "Finite sweep and interactive replay",
+          "text": "The laboratory's 96 reference cases span four polygon counts, three radius ratios, four angle presets and two handednesses. Its dedicated replay and browser jobs passed at the lab integration revision.",
+          "sources": [
+            "sweep",
+            "sweep-run"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Lean build at inspected main",
+          "text": "The named Lean workflow completed successfully at the inspected main revision.",
+          "sources": [
+            "lean-run"
+          ]
+        },
+        {
+          "kind": "open",
+          "title": "Global layer-order frontier",
+          "text": "The merged global twist SAT exploration is explicitly numerical and exploratory. A positive local gluing result or an explored layer ordering does not establish whole-sheet continuous rigid folding.",
+          "sources": [
+            "global-pr"
+          ]
+        }
+      ],
+      "boundary": "No physical accuracy data, structural safety, continuous foldability or global nonintersection claim. The coupon experiment is proposed; the calibration conclusions are conditional mathematical bounds.",
+      "next": "Connect exact overlap constraints to global layering certificates, then validate modeled tolerances against matched paper coupons.",
+      "stack": [
+        "Lean 4",
+        "Mathlib",
+        "Exact rational geometry",
+        "Browser labs"
+      ],
+      "sources": [
+        {
+          "id": "calibration",
+          "label": "Manufacturing calibration",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/research/manufacturing-calibration.md",
+          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+          "note": "Perturbation hypotheses, matched budgets and replay.",
+          "blob_sha": "3309e225ecfa3ac8da25ebccb6f9ec832dedbce3"
+        },
+        {
+          "id": "sweep",
+          "label": "Paper-motif sweep 01",
+          "kind": "source",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/research/mechanical-metamaterials/README.md",
+          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+          "note": "96-case scope, local witness, and experiment protocol.",
+          "blob_sha": "470db2dbebb495bb3bb759fb05ee7cf6afa22753"
+        },
+        {
+          "id": "sweep-run",
+          "label": "Paper sweep: replay + browser",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/actions/runs/47800040339",
+          "revision": "c9316a4bb7dc2941b71413ac5d5b50207bf2491b",
+          "state": "success",
+          "note": "Both named jobs passed at the recorded lab integration revision."
+        },
+        {
+          "id": "lean-run",
+          "label": "Lean build",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/actions/runs/47803054953",
+          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+          "state": "success",
+          "note": "Run conclusion observed at the inspected main revision."
+        },
+        {
+          "id": "global-pr",
+          "label": "Global twist flat-order exploration",
+          "kind": "pull-request",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/pull/11",
+          "revision": "53228b53904b516cac20839e759b78db568eee9f",
+          "state": "merged",
+          "note": "Merged numerical exploration explicitly leaves exact/global verification open."
+        },
+        {
+          "id": "fold-lab",
+          "label": "Original fold lab",
+          "kind": "demo",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/lab/fold-lab.html",
+          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+          "note": "Source of the offline-adapted fold laboratory.",
+          "blob_sha": "bdf2e0a4cda28bfcf384bc59e021dcc2dd93b98c"
+        },
+        {
+          "id": "paper-lab",
+          "label": "Original paper-motif lab",
+          "kind": "demo",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/lab/mechanical-metamaterials.html",
+          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+          "note": "Source of the byte-identical offline lab.",
+          "blob_sha": "4af2a262f571a0b7e6641852393d3e2e36512861"
+        }
+      ],
+      "demos": [
+        "fold-lab",
+        "paper-motifs"
+      ]
+    },
+    {
+      "id": "traffic",
+      "title": "Traffic cellular automata",
+      "category": "research",
+      "maturity": "formal",
+      "repo": "larsbx/traffic-theory-research",
+      "visibility": "public",
+      "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+      "featured": false,
+      "deck": "A shared discrete traffic-net semantics for signalized grids, roundabouts, blocking, free flow and protected queues.",
+      "overview": [
+        "Traffic cellular automata give a finite setting for distinguishing existence of jams, universal movement properties and probability of eventual gridlock. A general net abstraction represents routes, gates and merge order across several models.",
+        "The work combines Lean theorems about conservation, blocker cycles and finite recurrence certificates with exact Python-to-Lean trace comparisons. More difficult asymptotic probability and density questions remain separate."
+      ],
+      "highlight": "A reusable formal traffic-net model; 26,650 ticks reported in cross-language replay in the roundabout integration.",
+      "scope_note": "Finite model and scoped proofs; no general density or real-road conclusion.",
+      "highlight_sources": [
+        "net",
+        "roundabout"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Shared net invariants",
+          "text": "The net model proves the gridlock criterion, a blocker cycle in every gridlock, per-class conservation and a finite free-flow recurrence criterion. The roundabout integration proves capacity WH, gridlock population results and the coprime frontier case.",
+          "sources": [
+            "net",
+            "roundabout"
+          ]
+        },
+        {
+          "kind": "receipt",
+          "title": "Finite implementation correspondence",
+          "text": "The merged integration records 26,650 Python-to-Lean ticks, 2,213 Python tests and an axiom audit. These are the reported checks for that integration, not a general traffic prediction.",
+          "sources": [
+            "roundabout"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Formal and finite acceptance",
+          "text": "The named Formal acceptance and Finite BML acceptance workflows passed for inspected main.",
+          "sources": [
+            "formal-run",
+            "finite-run"
+          ]
+        },
+        {
+          "kind": "implementation",
+          "title": "Interactive BML torus",
+          "text": "The application has an east/north torus mode with the classic and train transition rules. Its fixture tests compare two half-steps, resulting configurations and movement counts to Python BML orbits. The portfolio reuses this transition model; the finite display does not establish a general jamming theorem.",
+          "sources": [
+            "bml-sim",
+            "bml-test"
+          ]
+        }
+      ],
+      "boundary": "The general mixed-species frontier upper bound was still a written argument at the cited roundabout integration. Finite torus extremal results and bounded replay do not resolve a fixed-positive-density jamming threshold or real road performance.",
+      "next": "Close remaining general-species bounds and connect protected cyclic queues to verified delay and service contracts.",
+      "stack": [
+        "Lean 4",
+        "Quint",
+        "Python",
+        "Cellular automata"
+      ],
+      "sources": [
+        {
+          "id": "net",
+          "label": "Traffic nets: common model",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/docs/research/2026-11-24-traffic-nets.md",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "note": "Definitions, theorems and scope of the general net.",
+          "blob_sha": "32fe1a3a046e08dfd7a4ad938e6fd99da61f4389"
+        },
+        {
+          "id": "roundabout",
+          "label": "Roundabout and mixed-grid integration",
+          "kind": "pull-request",
+          "url": "https://github.com/larsbx/traffic-theory-research/pull/65",
+          "revision": "0af7b58ebfec21d351cdaf7574e6affa5e0bbe03",
+          "state": "merged",
+          "note": "Merged proof inventory and recorded replay/tests."
+        },
+        {
+          "id": "formal-run",
+          "label": "Formal acceptance",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/traffic-theory-research/actions/runs/46655979421",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "state": "success",
+          "note": "Named push workflow at inspected main."
+        },
+        {
+          "id": "finite-run",
+          "label": "Finite BML acceptance",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/traffic-theory-research/actions/runs/46655979440",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "state": "success",
+          "note": "Named push workflow at inspected main."
+        },
+        {
+          "id": "bml-sim",
+          "label": "BML transition model",
+          "kind": "source",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/app/src/sim.js",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "note": "Pure alternating horizontal and vertical half-steps; classic and train rules.",
+          "blob_sha": "d3c58195441f670b37d161ef517fa1a0e1f1b9d6"
+        },
+        {
+          "id": "bml-test",
+          "label": "BML fixture correspondence",
+          "kind": "source",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/app/test/sim.test.js",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "note": "Fixture test compares full-step grids and movement counts to the Python reference.",
+          "blob_sha": "26a4f51b29bf47bfaef574178199fa6bf9c9a554"
+        }
+      ],
+      "demos": [
+        "bml"
+      ]
+    },
+    {
+      "id": "mandelbrot",
+      "title": "Finite-regime Mandelbrot research",
+      "category": "research",
+      "maturity": "finite",
+      "repo": "larsbx/finite-mandelbrot-research",
+      "visibility": "public",
+      "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
+      "featured": false,
+      "deck": "Certificate-carrying algebraic computations for marked quadratic orbits, with explicit limits on transfer to the classical analytic locus.",
+      "overview": [
+        "The project starts from the quadratic family z ↦ z² + c with marked critical point zero. Finite algebra, rational enclosures, divisor multisets and symbolic addresses serve as exact typed observations of that family rather than alternative definitions of the Mandelbrot set.",
+        "A worked example separates points of exact critical-orbit type (4,1) from earlier collisions by factorwise integer polynomial checks. Finite facts, analytic imports and the remaining generic fiber frontier are explicitly distinguished."
+      ],
+      "highlight": "An exact degree-seven residual divisor certificate for critical-orbit type (4,1).",
+      "scope_note": "Finite algebraic certificate; the analytic fiber frontier is open.",
+      "highlight_sources": [
+        "bridge",
+        "audit"
+      ],
+      "claims": [
+        {
+          "kind": "certificate",
+          "title": "Exact algebraic type refinement",
+          "text": "For A₄,₁(C) = Q₅(C) − Q₄(C), the residual factor F₇ supplies seven distinct algebraic roots of exact type (4,1). Integer division establishes membership; mod-5 witnesses certify squarefreeness and collision exclusions within the stated horizon.",
+          "sources": [
+            "bridge",
+            "readme"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Core audit",
+          "text": "The finite-regime core-audit workflow completed successfully for the inspected main revision.",
+          "sources": [
+            "audit"
+          ]
+        }
+      ],
+      "boundary": "An algebraic divisor does not select a complex embedding or provide a localization handle. It does not prove density, equidistribution, MLC or the open C1 fiber-triviality objective.",
+      "next": "Strengthen localization and separator-catalogue adequacy with named analytic adapters; retain the residual closure gap.",
+      "stack": [
+        "Mojo",
+        "Exact polynomials",
+        "Finite fields",
+        "Certificates"
+      ],
+      "sources": [
+        {
+          "id": "bridge",
+          "label": "Multiset bridge programme",
+          "kind": "source",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/multiset-bridge-program.md",
+          "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
+          "note": "Factorwise exact type and characteristic-zero boundary.",
+          "blob_sha": "643f5eeb62d77483fc32dde4c2d901b15ecbba8f"
+        },
+        {
+          "id": "readme",
+          "label": "Research overview",
+          "kind": "source",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/README.md",
+          "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
+          "note": "Current milestone and explicit open frontier.",
+          "blob_sha": "719f7f898709a0b17c02693fda1b939612368558"
+        },
+        {
+          "id": "audit",
+          "label": "Finite-regime core audit",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/actions/runs/39968956649",
+          "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
+          "state": "success",
+          "note": "Named push workflow at inspected main."
+        }
+      ],
+      "demos": [
+        "mandelbrot-wake",
+        "field-orbit"
+      ]
+    },
+    {
+      "id": "ida",
+      "title": "Islamic Deontic Algebra",
+      "category": "research",
+      "maturity": "formal",
+      "repo": "larsbx/usul-al-fiqh-deontic-circuits",
+      "visibility": "public",
+      "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+      "featured": false,
+      "deck": "Typed contextual and deontic reasoning with explicit provenance, scope preservation and conditional semantic claims.",
+      "overview": [
+        "This formal research programme develops typed acts, omissions and affective targets, premise contexts, evidence-bearing transport and distinctions between conditional model semantics and authority.",
+        "The context-abstraction work studies exactly when an answer and its application scope survive information loss. It separates type correctness, answer equality, conditional truth and current admission instead of treating them as the same relation."
+      ],
+      "highlight": "A projection preserves every exact scope test iff the scope key is constant on its fibers; conditional omission semantics.",
+      "scope_note": "Conditional formal results; some broader gates did not pass.",
+      "highlight_sources": [
+        "scope",
+        "pipeline-run"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Scope and information loss",
+          "text": "The source manuscript and its Lean appendix establish the exact scope-key factorization criterion and a native omission counterexample. Its semantic adequacy theorem assumes independent history completeness, report soundness and observation guards.",
+          "sources": [
+            "scope"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Selected formal gates",
+          "text": "The contextual-admission and algebra/judgment workflows passed at inspected main. The broader formalization pipeline did not pass, so the passing lanes are not represented as whole-estate acceptance.",
+          "sources": [
+            "admission-run",
+            "algebra-run",
+            "pipeline-run"
+          ]
+        },
+        {
+          "kind": "open",
+          "title": "Constrained interpretation counting",
+          "text": "A public draft develops finite-poset model counts and determining-set criteria. The PR reports bounded Python controls but specifies unresolved general proof and exact-head verification obligations.",
+          "sources": [
+            "draft-pr"
+          ]
+        }
+      ],
+      "boundary": "No juristic authority, religious ruling, full verified event-ledger semantics or general model-identifiability theorem is conferred. The cited context results are conditional, and some current gates fail.",
+      "next": "Complete independent history-to-observation premises and the finite-preorder/dual interpretation counting obligations.",
+      "stack": [
+        "Lean 4",
+        "Quint",
+        "Typed semantics",
+        "Category theory"
+      ],
+      "sources": [
+        {
+          "id": "scope",
+          "label": "Context abstraction and exact scope",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/research/ida-guarded-context-preservation.md",
+          "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+          "note": "Manuscript, Lean declarations, countermodels and limitations.",
+          "blob_sha": "6f2ee857473f7c3e55813fc90a1ff0741b4d8a05"
+        },
+        {
+          "id": "admission-run",
+          "label": "Contextual admission and reconstruction",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/actions/runs/47008562135",
+          "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+          "state": "success",
+          "note": "Named push workflow at inspected main."
+        },
+        {
+          "id": "algebra-run",
+          "label": "Algebra, judgments and derivations",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/actions/runs/47008562141",
+          "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+          "state": "success",
+          "note": "Named push workflow at inspected main."
+        },
+        {
+          "id": "pipeline-run",
+          "label": "Formalization pipeline",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/actions/runs/47008562117",
+          "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+          "state": "failure",
+          "note": "Broader gate did not pass at inspected main."
+        },
+        {
+          "id": "draft-pr",
+          "label": "IDA-01 constrained-counting draft",
+          "kind": "pull-request",
+          "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/pull/181",
+          "revision": "4144d6a3c816bd367100803e76b4fb018f2d55a8",
+          "state": "draft",
+          "note": "Draft PR; no general verified-claim promotion."
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "lean-goose",
+      "title": "Lean-Goose",
+      "category": "software",
+      "maturity": "tested",
+      "repo": "larsbx/Lean-Goose",
+      "visibility": "public",
+      "revision": "5e49c7ebb209e9f33e15f818eaeeb161a0743c01",
+      "featured": true,
+      "deck": "A bounded expression-checking reference in Goose, compared with pinned Lean and OCaml engines and accompanied by Lean and Quint models.",
+      "overview": [
+        "The reference implements a stated fragment of expression checking: numeric sorts, de Bruijn variables, dependent products and functions, typed lets and transparent monomorphic definitions. The comparison aims at exact observed outcomes and stored-binding preservation, not a replacement for Lean's kernel.",
+        "The recent context-weakening proof transports exact inference and sort judgments through dependent binder insertions. Finite runtime/model replays complement the formal results; they do not turn the whole checker into a proven refinement."
+      ],
+      "highlight": "232 required Lean theorems in the reported acceptance checkpoint; current hosted conformance run passed.",
+      "scope_note": "Bounded checker fragment, not Lean kernel equivalence or authority.",
+      "highlight_sources": [
+        "pr9",
+        "ci"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Typed binder weakening",
+          "text": "Under a certified environment and valid context insertion, inference_lift, sort_lift and preserves_valid transport the lifted expression and type, the sort level, and context validity.",
+          "sources": [
+            "weakening"
+          ]
+        },
+        {
+          "kind": "receipt",
+          "title": "Layered acceptance",
+          "text": "The merged weakening PR reports 232 required Lean theorems, 136 deterministic Quint tests and 126 Python controls at its local acceptance checkpoint. The 24 new theorem obligations had empty transitive axiom closures; finite native/model comparisons have a separate scope.",
+          "sources": [
+            "pr9"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Hosted conformance",
+          "text": "The Goose reference conformance workflow completed successfully for inspected main.",
+          "sources": [
+            "ci"
+          ]
+        }
+      ],
+      "boundary": "The checker supports a bounded fragment. General universes, inductives, recursors, quotients, proof irrelevance and other Lean kernel behavior are out of scope; general substitution and β-subject reduction still require typing up to conversion. No theorem or declaration admission authority.",
+      "next": "Extend the typed substitution and reduction correspondence without equating finite conformance with a full Lean kernel migration.",
+      "stack": [
+        "Goose",
+        "Lean 4",
+        "OCaml",
+        "Quint"
+      ],
+      "sources": [
+        {
+          "id": "weakening",
+          "label": "Typed binder-context weakening",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/Lean-Goose/blob/5e49c7ebb209e9f33e15f818eaeeb161a0743c01/docs/context-weakening.md",
+          "revision": "5e49c7ebb209e9f33e15f818eaeeb161a0743c01",
+          "note": "Exact endpoints, controls and unresolved subject-reduction issues.",
+          "blob_sha": "6608888eeb51db59c0087c745df63fbe6d6a3af1"
+        },
+        {
+          "id": "pr9",
+          "label": "Typed weakening integration",
+          "kind": "pull-request",
+          "url": "https://github.com/larsbx/Lean-Goose/pull/9",
+          "revision": "05f18ca72ae2031625f77779b83389f6ef8bc295",
+          "state": "merged",
+          "note": "Merged proof and local verification record."
+        },
+        {
+          "id": "ci",
+          "label": "Goose reference conformance",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/Lean-Goose/actions/runs/45297098246",
+          "revision": "5e49c7ebb209e9f33e15f818eaeeb161a0743c01",
+          "state": "success",
+          "note": "Named push workflow at inspected main."
+        },
+        {
+          "id": "readme",
+          "label": "Implementation and replay scope",
+          "kind": "source",
+          "url": "https://github.com/larsbx/Lean-Goose/blob/5e49c7ebb209e9f33e15f818eaeeb161a0743c01/README.md",
+          "revision": "5e49c7ebb209e9f33e15f818eaeeb161a0743c01",
+          "note": "Reference fragment, excluded features and reproduction commands.",
+          "blob_sha": "a0704880eabfee087419a19b2e098ca572acb1ea"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "finite-kernels",
+      "title": "Finite math kernels",
+      "category": "software",
+      "maturity": "tested",
+      "repo": "larsbx/finite-math-kernels",
+      "visibility": "public",
+      "revision": "1848ecc80c7095451b8e7d2a789818df3807be3a",
+      "featured": false,
+      "deck": "Reusable exact-arithmetic and finite-certificate libraries, separating canonical Mojo computations from reference oracles and theorem consumers.",
+      "overview": [
+        "The library supplies exact integers, rationals, matrices, polynomial and finite-field operations, automata, graphs and substitution primitives. Its consumers include exact dynamics and substitution research.",
+        "A finite computation may verify its own record, refuse an invalid input or stay inconclusive when capped. It must not silently become an analytic or unbounded theorem."
+      ],
+      "highlight": "Exact finite-field orbit census and certificate contracts; current CI and polyglot gates passed.",
+      "scope_note": "Exact finite computations, not automatic theorem proofs.",
+      "highlight_sources": [
+        "orbit",
+        "ci",
+        "polyglot"
+      ],
+      "claims": [
+        {
+          "kind": "implementation",
+          "title": "Canonical exact kernels",
+          "text": "The documented packages provide finite arithmetic, exact matrix operations, polynomials, finite graph/automata tools and orbit replay. Python reference implementations are explicitly subordinate where they overlap Mojo.",
+          "sources": [
+            "readme"
+          ]
+        },
+        {
+          "kind": "certificate",
+          "title": "Prime-field orbit contract",
+          "text": "The orbit-census contract computes exact tail and period records for x ↦ x² + c over prime fields, with a capped observation boundary and a canonical Mojo replay predicate.",
+          "sources": [
+            "orbit"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Hosted checks",
+          "text": "The CI and Frontier polyglot workflows completed successfully at inspected main.",
+          "sources": [
+            "ci",
+            "polyglot"
+          ]
+        }
+      ],
+      "boundary": "A finite computed fact is not a proof of the consumer's theorem. A search cap is not a negative result; consumers must identify and justify their theorem adapters.",
+      "next": "Improve reusable, source-bound certificate interfaces and formal correspondence before widening their accepted scope.",
+      "stack": [
+        "Mojo",
+        "Python",
+        "Lean",
+        "Exact arithmetic"
+      ],
+      "sources": [
+        {
+          "id": "readme",
+          "label": "Kernel package catalogue",
+          "kind": "source",
+          "url": "https://github.com/larsbx/finite-math-kernels/blob/1848ecc80c7095451b8e7d2a789818df3807be3a/README.md",
+          "revision": "1848ecc80c7095451b8e7d2a789818df3807be3a",
+          "note": "Canonical implementation and exactness policy.",
+          "blob_sha": "13261457320d6b741843c1a563bc73005d8862d3"
+        },
+        {
+          "id": "orbit",
+          "label": "Finite orbit census contract",
+          "kind": "source",
+          "url": "https://github.com/larsbx/finite-math-kernels/blob/1848ecc80c7095451b8e7d2a789818df3807be3a/docs/polyglot-orbit-census-design.md",
+          "revision": "1848ecc80c7095451b8e7d2a789818df3807be3a",
+          "note": "Finite task, roles, exact μ/λ computation and limits.",
+          "blob_sha": "332e78231c364a9a0463355ca33a09fe3577ad92"
+        },
+        {
+          "id": "ci",
+          "label": "CI",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/finite-math-kernels/actions/runs/46126782753",
+          "revision": "1848ecc80c7095451b8e7d2a789818df3807be3a",
+          "state": "success",
+          "note": "Named push workflow at inspected main."
+        },
+        {
+          "id": "polyglot",
+          "label": "Frontier polyglot",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/finite-math-kernels/actions/runs/46126782747",
+          "revision": "1848ecc80c7095451b8e7d2a789818df3807be3a",
+          "state": "success",
+          "note": "Named push workflow at inspected main."
+        }
+      ],
+      "demos": [
+        "field-orbit"
+      ]
+    },
+    {
+      "id": "spruce-goose",
+      "title": "Spruce-goose",
+      "category": "software",
+      "maturity": "tested",
+      "repo": "larsbx/spruce-goose",
+      "visibility": "public",
+      "revision": "ae727d4a1c3108946987871982a95411c753b1bd",
+      "featured": false,
+      "deck": "A supervised worker-pool experiment whose actual actor traces are checked against a separate Quint transition model in both directions.",
+      "overview": [
+        "The supervisor serializes events and keeps a functional state core separate from its worker/monitor shell. Model-generated paths drive the real implementation, and real contained-worker traces replay in Quint. Refusal probes and mutants check that the validation can fail.",
+        "The work is a practical example of model-based testing and structured failure recovery, with limits stated rather than hidden."
+      ],
+      "highlight": "Bidirectional generated-trace and live-trace checks, with explicit mutation controls.",
+      "scope_note": "Tested traces, not a proof of all-interleaving recovery.",
+      "highlight_sources": [
+        "design",
+        "ci"
+      ],
+      "claims": [
+        {
+          "kind": "implementation",
+          "title": "Model-based testing and trace validation",
+          "text": "The implementation compares accepted/refused steps and complete state observations on generated paths, then checks live runs against the separate model. The partition and accounting conditions are asserted at steps.",
+          "sources": [
+            "design",
+            "readme"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Hosted acceptance",
+          "text": "The check workflow passed at inspected main. This named gate is not an unbounded solver or refinement proof.",
+          "sources": [
+            "ci"
+          ]
+        }
+      ],
+      "boundary": "This repository expressly has no proof layer. The tested fault point follows the TAKE report; a crash before acknowledgement is detected but not recovered by this model. Bounded checks do not establish all-interleaving correctness.",
+      "next": "Model reservation, acknowledgement and retry identity before extending claims about crash recovery.",
+      "stack": [
+        "Goose",
+        "Quint",
+        "Actor supervision",
+        "Model-based testing"
+      ],
+      "sources": [
+        {
+          "id": "design",
+          "label": "Supervisor design and assumptions",
+          "kind": "source",
+          "url": "https://github.com/larsbx/spruce-goose/blob/ae727d4a1c3108946987871982a95411c753b1bd/docs/design.md",
+          "revision": "ae727d4a1c3108946987871982a95411c753b1bd",
+          "note": "Model/implementation mapping, refusal probes and uncovered fault point.",
+          "blob_sha": "b9a6f84c52b182b4cc9f188d36073a819f707232"
+        },
+        {
+          "id": "readme",
+          "label": "Executable checking directions",
+          "kind": "source",
+          "url": "https://github.com/larsbx/spruce-goose/blob/ae727d4a1c3108946987871982a95411c753b1bd/README.md",
+          "revision": "ae727d4a1c3108946987871982a95411c753b1bd",
+          "note": "Tests, mutant controls and no-proof disclaimer.",
+          "blob_sha": "b756f1199a8386fba846eb81fe4b2f5c130f3bb8"
+        },
+        {
+          "id": "ci",
+          "label": "Worker-pool check",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/spruce-goose/actions/runs/47500125784",
+          "revision": "ae727d4a1c3108946987871982a95411c753b1bd",
+          "state": "success",
+          "note": "Named push workflow at inspected main."
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "school-ops",
+      "title": "SchoolOps",
+      "category": "software",
+      "maturity": "draft",
+      "repo": "larsbx/school-ops",
+      "visibility": "public",
+      "revision": "8568f308ce9317aa4e4df692bcb35332fa117512",
+      "featured": false,
+      "deck": "A source-controlled curriculum and assessment authoring system, with reproducible practice forms, explicit prerequisites and reviewable readiness criteria.",
+      "overview": [
+        "SchoolOps organizes learning from outcomes through units, lessons and assessments, with stable IDs and readiness rules. It separates draft material from reviewed material and keeps individual learner records outside the public repository.",
+        "Seeded exercise-bank tooling and fictional worked examples support repeatable authoring and assessment review. The Grade 5 reasoning pilot explores evidence lineage, diagnostic trees and conflicting observations; no student performance is inferred."
+      ],
+      "highlight": "Current exercise-bank and source-archiver workflows passed; teaching material retains its own draft status.",
+      "scope_note": "Verified authoring tooling does not approve teaching material.",
+      "highlight_sources": [
+        "exercise-ci",
+        "archive-ci",
+        "model"
+      ],
+      "claims": [
+        {
+          "kind": "implementation",
+          "title": "Curriculum evidence model",
+          "text": "The structured curriculum model requires outcomes, assessment evidence, prerequisites and scope-specific readiness. Authoring tests and reproducible forms support reviewers, rather than attesting teaching outcomes.",
+          "sources": [
+            "model",
+            "readme"
+          ]
+        },
+        {
+          "kind": "draft",
+          "title": "Reviewed-source reasoning pilot",
+          "text": "The merged Grade 5 reasoning increment includes original fictional investigations and source-linked authoring checks. It remains draft teaching material.",
+          "sources": [
+            "reasoning"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Hosted tooling verification",
+          "text": "The Exercise bank and Source archiver workflows passed at inspected main.",
+          "sources": [
+            "exercise-ci",
+            "archive-ci"
+          ]
+        },
+        {
+          "kind": "open",
+          "title": "Continuing work remains draft",
+          "text": "The public Grade 5 astronomy PR records an earlier successful exercise-bank run but a reconciled head still needing fresh CI and approval. It is not a teaching-ready record.",
+          "sources": [
+            "astronomy"
+          ]
+        }
+      ],
+      "boundary": "No learner names, scores, accommodations, answer keys or actual assignment records are included in this portfolio. Test success does not approve a course, validate pedagogical efficacy or establish learner attainment.",
+      "next": "Keep draft pilots distinct from reviewed instruction; validate assessment equivalence and readiness before teaching.",
+      "stack": [
+        "Python",
+        "Curriculum tooling",
+        "Seeded forms",
+        "CI"
+      ],
+      "sources": [
+        {
+          "id": "model",
+          "label": "Curriculum model and readiness",
+          "kind": "source",
+          "url": "https://github.com/larsbx/school-ops/blob/8568f308ce9317aa4e4df692bcb35332fa117512/docs/curriculum-model.md",
+          "revision": "8568f308ce9317aa4e4df692bcb35332fa117512",
+          "note": "Record structure, status and review rules.",
+          "blob_sha": "2d73daa370b89958435cce1fd2e97a2ec58dc9dd"
+        },
+        {
+          "id": "readme",
+          "label": "Project overview",
+          "kind": "source",
+          "url": "https://github.com/larsbx/school-ops/blob/8568f308ce9317aa4e4df692bcb35332fa117512/README.md",
+          "revision": "8568f308ce9317aa4e4df692bcb35332fa117512",
+          "note": "Source-of-truth boundary and draft status.",
+          "blob_sha": "8f893291ff1b3f9dec56b131146d9054424d2518"
+        },
+        {
+          "id": "reasoning",
+          "label": "Grade 5 reasoning pilot",
+          "kind": "pull-request",
+          "url": "https://github.com/larsbx/school-ops/pull/76",
+          "revision": "c3548b233b6283e81869410aa5074af9ba586b2c",
+          "state": "merged",
+          "note": "Merged authoring increment; teaching approval remains blocked."
+        },
+        {
+          "id": "exercise-ci",
+          "label": "Exercise bank",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/school-ops/actions/runs/47725128813",
+          "revision": "8568f308ce9317aa4e4df692bcb35332fa117512",
+          "state": "success",
+          "note": "Named push workflow at inspected main."
+        },
+        {
+          "id": "archive-ci",
+          "label": "Source archiver",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/school-ops/actions/runs/47725128811",
+          "revision": "8568f308ce9317aa4e4df692bcb35332fa117512",
+          "state": "success",
+          "note": "Named push workflow at inspected main."
+        },
+        {
+          "id": "astronomy",
+          "label": "Grade 5 astronomy draft",
+          "kind": "pull-request",
+          "url": "https://github.com/larsbx/school-ops/pull/77",
+          "revision": "e93ba4c008aea1e45cf5ba9f5eeca6da0f7942cf",
+          "state": "draft",
+          "note": "Open draft; older successful run does not establish its new head."
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "biz-kit",
+      "title": "Biz-kit",
+      "category": "cooperative",
+      "maturity": "prototype",
+      "repo": "larsbx/biz-kit",
+      "visibility": "public",
+      "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+      "featured": true,
+      "deck": "Composable business infrastructure organized around independently held authority, autonomous decision-making and evidence-bearing cooperative workflows.",
+      "overview": [
+        "The public Elixir umbrella brings together reusable business-domain cores and host applications. Its stated ethos is Authority, Autonomy and Access for each business; Truth, Transparency and Trust across relationships. The portfolio describes the public architecture, not private operations or customer information.",
+        "Formal module induction connects a contract with a model, real-code replay, negative controls, CI and a Lean twin. The current restricted action-body certificate binds a particular AssistantEffects model to checked syntax and typed denotations, while retaining independent runtime and model-checking gates."
+      ],
+      "highlight": "Restricted Quint action-body correspondence: all 11 state fields, 7 blocks and 77 explicit assignments; named formal-link job passed.",
+      "scope_note": "Restricted model certificate; other platform gates remain open.",
+      "highlight_sources": [
+        "bodies",
+        "formal-ci",
+        "dispatch-ci"
+      ],
+      "claims": [
+        {
+          "kind": "design",
+          "title": "Cooperative operating principles",
+          "text": "Businesses retain decision authority and choose partners; records carry evidence and explain commitments. The public module-induction standard distinguishes a decision, implementation contract, bounded model, linked replay and the scoped Lean theorem.",
+          "sources": [
+            "ethos",
+            "induction"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Source-bound restricted semantics",
+          "text": "The pinned AssistantEffects action-body certificate checks the restricted helper/action language, explicit assignments, enablement and complete labelled post-state equality in the specified carrier/model. The earlier selection-boundary certificate is retained as a separate layer.",
+          "sources": [
+            "boundary",
+            "bodies"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Exact-head formal-link workflow",
+          "text": "All four jobs in the inspected formal-links run passed, including the Quint body certificate and the TLA+ parser certificate. Other platform checks were not all successful; formal-link success is not release acceptance.",
+          "sources": [
+            "formal-ci",
+            "dispatch-ci"
+          ]
+        }
+      ],
+      "boundary": "The certificate is for a closed two-person, two-workspace, two-task model with nonnegative unbounded counters. No general Quint semantics, full runtime refinement, operational approval, real financial settlement or production deployment is claimed. Other inspected platform gates were failing or pending. Authority is not created by a proof or an assistant.",
+      "next": "Extend verified correspondence within declared language/model boundaries; review platform acceptance independently of formal-link progress.",
+      "stack": [
+        "Elixir/OTP",
+        "Lean",
+        "Quint",
+        "TLA+",
+        "Evidence protocols"
+      ],
+      "sources": [
+        {
+          "id": "ethos",
+          "label": "AAA / TTT ethos",
+          "kind": "source",
+          "url": "https://github.com/larsbx/biz-kit/blob/0cd44cfde4157e70a83823679b666056bb3b3d6d/docs/ethos.md",
+          "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+          "note": "Public cooperative principles.",
+          "blob_sha": "cb3b8cd88ae8aa23106d26589de5d616ec9fbce0"
+        },
+        {
+          "id": "induction",
+          "label": "Module induction",
+          "kind": "source",
+          "url": "https://github.com/larsbx/biz-kit/blob/0cd44cfde4157e70a83823679b666056bb3b3d6d/formal/link/README.md",
+          "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+          "note": "Staged model/runtime/Lean correspondence and scope gates.",
+          "blob_sha": "26662127270e5651aedfac728f2f6608c99c2ae3"
+        },
+        {
+          "id": "boundary",
+          "label": "Selection and obligation certificate",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/biz-kit/blob/0cd44cfde4157e70a83823679b666056bb3b3d6d/formal/link/semantic/QUINT-BOUNDARY.md",
+          "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+          "note": "Historical restricted boundary and its retained negative control.",
+          "blob_sha": "102787d792caba902be76009afa66bac85de0665"
+        },
+        {
+          "id": "bodies",
+          "label": "Restricted action-body certificate",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/biz-kit/blob/0cd44cfde4157e70a83823679b666056bb3b3d6d/formal/link/semantic/QUINT-BODIES.md",
+          "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+          "note": "Current syntax, typed extraction, labelled correspondence and limits.",
+          "blob_sha": "dad13e987daad4aa28a1b2f978cbe1a8513433c3"
+        },
+        {
+          "id": "formal-ci",
+          "label": "Formal links (module induction)",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/biz-kit/actions/runs/47811526919",
+          "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+          "state": "success",
+          "note": "Four jobs successful, including quint-body-certificate, quint-source-boundary and tla-parser-certificate."
+        },
+        {
+          "id": "dispatch-ci",
+          "label": "Dispatch grant boundary acceptance",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/biz-kit/actions/runs/47811527172",
+          "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+          "state": "failure",
+          "note": "A separate named platform gate did not pass at inspected main."
+        }
+      ],
+      "demos": [
+        "evidence-gate"
+      ]
+    },
+    {
+      "id": "estate",
+      "title": "Estate governance",
+      "category": "cooperative",
+      "maturity": "formal",
+      "repo": "larsbx/estate-governance",
+      "visibility": "public",
+      "revision": "db13c39df3ebea808ac6378f7326e40bb4e9d94b",
+      "featured": false,
+      "deck": "An explicit repository evidence standard: immutable provenance, independent verification lanes, scope documentation and preserved domain authority.",
+      "overview": [
+        "The v3 contract requires source-bound Lean and Quint formalization for declared obligations while leaving implementation language choices open. Static audits, executed proof/model checks and reviewed adoption are distinct states.",
+        "Its evidence lifecycle formalizes how replacing a verification observation or revising source/policy invalidates a prior verification flag. The model deliberately never grants domain authority."
+      ],
+      "highlight": "17 named Lean obligations, 9 deterministic Quint tests and a 1,000-trace bounded simulation contract.",
+      "scope_note": "Evidence freshness is formalized; domain authority is not granted.",
+      "highlight_sources": [
+        "formal",
+        "formal-ci"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Evidence freshness and authority",
+          "text": "The model's unbounded reachable-state theorems require both current passed observations for verification and preserve initial domain authority. Source and policy revisions invalidate prior verification.",
+          "sources": [
+            "formal"
+          ]
+        },
+        {
+          "kind": "certificate",
+          "title": "Bounded model checks",
+          "text": "The formal scope declares nine deterministic tests plus 1,000 seeded traces of at most 40 transitions; a designated incorrect transition must violate the invariant. A bounded simulation is not an unbounded proof.",
+          "sources": [
+            "formal"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Hosted formal evidence",
+          "text": "The separate Formal evidence and CI workflows passed at inspected main.",
+          "sources": [
+            "formal-ci",
+            "ci"
+          ]
+        }
+      ],
+      "boundary": "The model abstracts source and policy identities; it does not prove the cryptographic or operating-system binding to actual bytes, the entire Python auditor, or every consumer's conformance. Verification is not domain authority.",
+      "next": "Continue reviewed adoption and maintain separate evidence, policy, and domain decision boundaries.",
+      "stack": [
+        "Lean 4",
+        "Quint",
+        "Python",
+        "Provenance"
+      ],
+      "sources": [
+        {
+          "id": "formal",
+          "label": "Formal evidence lifecycle",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/estate-governance/blob/db13c39df3ebea808ac6378f7326e40bb4e9d94b/docs/formalization.md",
+          "revision": "db13c39df3ebea808ac6378f7326e40bb4e9d94b",
+          "note": "Exact theorem inventory, bounded simulation scope and controls.",
+          "blob_sha": "6c3e86fef76aecaf8851d11d8b65c796c28418c2"
+        },
+        {
+          "id": "readme",
+          "label": "Repository standard v3",
+          "kind": "source",
+          "url": "https://github.com/larsbx/estate-governance/blob/db13c39df3ebea808ac6378f7326e40bb4e9d94b/README.md",
+          "revision": "db13c39df3ebea808ac6378f7326e40bb4e9d94b",
+          "note": "Contract and adoption limits.",
+          "blob_sha": "e65881d4410143d184ee9da622a6e3fc960c97d7"
+        },
+        {
+          "id": "formal-ci",
+          "label": "Formal evidence",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/estate-governance/actions/runs/46054945681",
+          "revision": "db13c39df3ebea808ac6378f7326e40bb4e9d94b",
+          "state": "success",
+          "note": "Named push workflow at inspected main."
+        },
+        {
+          "id": "ci",
+          "label": "CI",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/estate-governance/actions/runs/46054945674",
+          "revision": "db13c39df3ebea808ac6378f7326e40bb4e9d94b",
+          "state": "success",
+          "note": "Named push workflow at inspected main."
+        }
+      ],
+      "demos": [
+        "evidence-gate"
+      ]
+    },
+    {
+      "id": "workflo",
+      "title": "Workflo co-op",
+      "category": "cooperative",
+      "maturity": "prototype",
+      "repo": "larsbx/workflo-co-op",
+      "visibility": "public",
+      "revision": "45f0ed85303213fc40bcac4c057a1dcd60670d4a",
+      "featured": false,
+      "deck": "A public Astro site and member-business task-board prototype, using a shared task host rather than duplicating the source of record.",
+      "overview": [
+        "The public website explains the producer-cooperative concept for businesses; the associated board projects host tasks into table and kanban views. The browser code is designed to defer lifecycle choices and admission to the host, not treat a status field as independent authority.",
+        "The project is useful as a practical frontend example of provenance: it vendors shared browser modules with commit and digest metadata, and its described tests include drift checks and a mock-host browser path."
+      ],
+      "highlight": "Static public-page source, host-backed board design and mock-host test harness.",
+      "scope_note": "Public source prototype; no exact-head hosted run was returned.",
+      "highlight_sources": [
+        "readme"
+      ],
+      "claims": [
+        {
+          "kind": "implementation",
+          "title": "Frontend separated from the host",
+          "text": "The public page builds as an Astro static site, while the board depends on the same-origin task host. Its README identifies the data sources and the host-owned lifecycle.",
+          "sources": [
+            "readme"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Reproducible frontend dependencies",
+          "text": "The repository describes unchanged shared module copies, a source/digest manifest, drift checks, model tests and mock-host Playwright tests. It also records public-page honesty rules for amounts and launch status.",
+          "sources": [
+            "readme"
+          ]
+        }
+      ],
+      "boundary": "No exact-head hosted run was returned for the inspected revision. This portfolio links the public source only; no board session, device enrollment, signing, commercial offer or operational launch is implied.",
+      "next": "Keep public communication separate from authenticated member operations; obtain fresh mock-host and integration evidence for the reviewed revision.",
+      "stack": [
+        "Astro",
+        "TypeScript",
+        "Static site",
+        "Playwright"
+      ],
+      "sources": [
+        {
+          "id": "readme",
+          "label": "Public site and board architecture",
+          "kind": "source",
+          "url": "https://github.com/larsbx/workflo-co-op/blob/45f0ed85303213fc40bcac4c057a1dcd60670d4a/README.md",
+          "revision": "45f0ed85303213fc40bcac4c057a1dcd60670d4a",
+          "note": "Public-page scope, board host requirement, test commands and vendoring.",
+          "blob_sha": "b2e8139ba8f0f417e6a112c47350f072148107b3"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "hawala",
+      "title": "Hawala-core",
+      "category": "cooperative",
+      "maturity": "prototype",
+      "repo": "larsbx/hawala-core",
+      "visibility": "public",
+      "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
+      "featured": false,
+      "deck": "An experimental protocol and reference-model investigation of peer identity, bilateral obligation evidence and separate settlement attestations.",
+      "overview": [
+        "The public project explores how independent peers can record accepted obligations and replay evidence without treating a signature as proof of physical fulfillment. Its reference accounting component checks exact integer double-entry invariants, independently for each currency.",
+        "The project intentionally separates protocol evidence, custody claims, legal authority and external execution. It is included as research infrastructure, not as an available financial service."
+      ],
+      "highlight": "In-memory reference accounting and scoped specification checks; broader safety gate not passing.",
+      "scope_note": "Experimental, non-operational reference model; formal gate did not pass.",
+      "highlight_sources": [
+        "ledger",
+        "vectors",
+        "formal-failed"
+      ],
+      "claims": [
+        {
+          "kind": "implementation",
+          "title": "Exact reference accounting",
+          "text": "The in-memory reference checks per-currency debit/credit balance, nonnegative bounded balances and idempotent replay. Its own specification says a balanced record cannot establish real assets or financial authority.",
+          "sources": [
+            "ledger"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Partial hosted evidence",
+          "text": "Safety specification vectors and Rust workspace tests passed at inspected main; the distinct Lean and Quint safety-proofs workflow failed. These outcomes are recorded separately.",
+          "sources": [
+            "vectors",
+            "rust",
+            "formal-failed"
+          ]
+        }
+      ],
+      "boundary": "No real funds, regulated wallet, custody, licensed network, hardware integration or final settlement capability is claimed. Not an instruction or recommendation to use the protocol for transactions; the proof gate is not accepted.",
+      "next": "Resolve the outstanding proof/integration gates and separately review any real-world authority, custody and legal obligations before operational use.",
+      "stack": [
+        "Rust",
+        "Protocol models",
+        "Exact accounting",
+        "Lean / Quint"
+      ],
+      "sources": [
+        {
+          "id": "ledger",
+          "label": "Reference accounting boundary",
+          "kind": "source",
+          "url": "https://github.com/larsbx/hawala-core/blob/cb252830d9f93e84d55fde7abd26650ab73bad63/docs/REFERENCE_LEDGER.md",
+          "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
+          "note": "Exact in-memory invariants and explicit non-money-ledger scope.",
+          "blob_sha": "09d8d1d379d938299c49bb4830c81809d269c4d6"
+        },
+        {
+          "id": "readme",
+          "label": "Experimental protocol overview",
+          "kind": "source",
+          "url": "https://github.com/larsbx/hawala-core/blob/cb252830d9f93e84d55fde7abd26650ab73bad63/README.md",
+          "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
+          "note": "Public prototype and non-deployment disclaimer.",
+          "blob_sha": "784c85f83f9ad1d73d68d889622540d74a2dadf3"
+        },
+        {
+          "id": "vectors",
+          "label": "Safety specification vectors",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/hawala-core/actions/runs/47811559840",
+          "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
+          "state": "success",
+          "note": "Named push workflow at inspected main."
+        },
+        {
+          "id": "rust",
+          "label": "Rust workspace tests",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/hawala-core/actions/runs/47811559836",
+          "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
+          "state": "success",
+          "note": "Named push workflow at inspected main."
+        },
+        {
+          "id": "formal-failed",
+          "label": "Lean and Quint safety proofs",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/hawala-core/actions/runs/47811559884",
+          "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
+          "state": "failure",
+          "note": "Separate proof workflow did not pass at inspected main."
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "math-vizops",
+      "title": "Math-vizops",
+      "repo": "larsbx/math-vizops",
+      "revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "visibility": "public",
+      "category": "software",
+      "maturity": "prototype",
+      "featured": false,
+      "deck": "Source-bound mathematical visualization: Mandelbrot wake cycles, ray-address atlases and Rauzy torus evidence.",
+      "highlight": "Exact wake-cycle tables for reduced p/q through denominator 12, rendered alongside a numerical Mandelbrot view.",
+      "highlight_sources": [
+        "wake",
+        "wake-view"
+      ],
+      "scope_note": "Exact finite wake data; numerical placement and schematic rays are display aids.",
+      "overview": [
+        "Math-vizops deliberately draws the originating research repositories’ machine-readable artifacts instead of re-deriving claim status or closure. Its registered pages include a ray-address atlas, wake-cycle viewer, bulb/Ford-circle studies and PSC diagnostic torus surfaces.",
+        "The wake page uses a digest-pinned vendored rational-dynamics package from finite-math-kernels. The finite cycle and characteristic pair are computed there; the browser reads a table. The original template uses a bounded numerical Mandelbrot raster and schematic curves."
+      ],
+      "boundary": "No new landing theorem, analytic set-membership proof, localization certificate or covering degree is established by the visualizations. The wake landing interpretation is imported. The full atlas needs its emitter dataset; this portfolio integrates the wake view and links the atlas source.",
+      "next": "Keep exact dataset and viewer provenance separate. Rebuild the full atlas when the pinned emitter dataset is available.",
+      "stack": [
+        "Python",
+        "JavaScript",
+        "Finite dynamics",
+        "Astro islands"
+      ],
+      "demos": [
+        "mandelbrot-wake"
+      ],
+      "sources": [
+        {
+          "id": "readme",
+          "label": "Visualization project",
+          "kind": "source",
+          "url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/README.md",
+          "revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+          "note": "Public visualization and evidence architecture.",
+          "blob_sha": "dfc93cb28cf1807b1ad6b5ebcebd54a79be26bb9"
+        },
+        {
+          "id": "sources",
+          "label": "Source contracts",
+          "kind": "source",
+          "url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/sources.toml",
+          "revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+          "note": "Separates exact source artifacts from display aids.",
+          "blob_sha": "344a74429b8320b1f4ee4543ef5e9b03ebc1091f"
+        },
+        {
+          "id": "wake",
+          "label": "Wake page builder",
+          "kind": "source",
+          "url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/wake/build.py",
+          "revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+          "note": "Table of reduced p/q up to q=12 from the vendored rational dynamics package.",
+          "blob_sha": "d33eea68846a7b1a2d6c97b322d1b8828b06c201"
+        },
+        {
+          "id": "wake-view",
+          "label": "Wake viewer",
+          "kind": "demo",
+          "url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/wake/templates/page.html",
+          "revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+          "note": "Interactive numerical Mandelbrot backdrop, schematic characteristic rays and exact fractions.",
+          "blob_sha": "68cb98ce415023e35a021bf84368da46fb0ce99f"
+        },
+        {
+          "id": "atlas",
+          "label": "Ray address atlas builder",
+          "kind": "source",
+          "url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/atlas/build.py",
+          "revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+          "note": "Exact source emitter and names; numerical placement. The full atlas needs its dataset.",
+          "blob_sha": "653825e9794bb89ffb4a666b6dac982c073d6422"
+        },
+        {
+          "id": "torus",
+          "label": "Rauzy torus builder",
+          "kind": "source",
+          "url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/torus/build.py",
+          "revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+          "note": "Presentation of the PSC diagnostic evidence bundle.",
+          "blob_sha": "b3b80d350005a8a1092b085184a1550b60b294ac"
+        }
+      ],
+      "claims": [
+        {
+          "kind": "implementation",
+          "title": "Exact wake dataset",
+          "text": "The builder enumerates reduced fractions with denominators at most 12 and calls the vendored mechanical word, rotation cycle and wake functions, embedding integer numerators over 2^q−1.",
+          "sources": [
+            "wake",
+            "sources"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Evidence-preserving rendering",
+          "text": "The registered page contracts separate the source-owned exact artifacts from numerical placement and display. The ray atlas requires its dataset and exact structure crosswalk; the torus bundle is explicitly diagnostic.",
+          "sources": [
+            "sources",
+            "atlas",
+            "torus"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "demos": [
+    {
+      "path": "demos/fold-lab.html",
+      "source_url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/lab/fold-lab.html",
+      "source_commit": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+      "source_git_blob": "bdf2e0a4cda28bfcf384bc59e021dcc2dd93b98c",
+      "source_sha256": "0e9675fdd87b435ef349562498b5f79096bdf788df6318e7567357125e1e1748",
+      "vendored_sha256": "88b53e4cda9c0655efdb3b3588f10a369f1b1047a7fccd834bb84073243cd93d",
+      "adaptation": "Removed two Google Fonts links and an environment-specific viewport meta tag; added document, UTF-8, standard viewport and draft indexing metadata. Original mathematical controls, CSS and JS retained."
+    },
+    {
+      "path": "demos/mechanical-metamaterials.html",
+      "source_url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/lab/mechanical-metamaterials.html",
+      "source_commit": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+      "source_git_blob": "4af2a262f571a0b7e6641852393d3e2e36512861",
+      "source_sha256": "09deba95c965c3820d96e24ab01714a0348358a1046e13094c73420ff0ebcb2a",
+      "vendored_sha256": "09deba95c965c3820d96e24ab01714a0348358a1046e13094c73420ff0ebcb2a",
+      "adaptation": "Verbatim upstream Git blob; no modification."
+    }
+  ]
+}
