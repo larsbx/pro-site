@@ -21,6 +21,7 @@ id,area,category,kind,title,target,relative_url,description
 41.11,40–49 Interactive laboratory,41 Exact dynamics,demo,Literal substitution explorer,substitution,#demo-substitution,"Exact finite words, letter counts and incidence matrices."
 41.12,40–49 Interactive laboratory,41 Exact dynamics,demo,Prime-field orbit notebook,field-orbit,#demo-field-orbit,Exact preperiods and cycles over selectable small prime fields.
 41.13,40–49 Interactive laboratory,41 Exact dynamics,demo,BML traffic torus,bml,#demo-bml,Classic and train rules on a finite periodic traffic grid.
+41.14,40–49 Interactive laboratory,41 Exact dynamics,demo,Gridlock City,gridlock-city,#demo-gridlock-city,BML traffic rules and traffic laws on six real OpenStreetMap street windows.
 42.11,40–49 Interactive laboratory,42 Evidence rules,demo,Evidence lifecycle,evidence-gate,#demo-evidence-gate,Synthetic source and policy identities; verification and invalidation.
 43.11,40–49 Interactive laboratory,43 Paper geometry,demo,Fujimoto fold laboratory,fold-lab,#demo-fold-lab,Reused local folding constructions and convergence experiments.
 43.12,40–49 Interactive laboratory,43 Paper geometry,demo,Paper-motif parameter lab,paper-motifs,#demo-paper-motifs,Reused nonstructural paper-motif explorer and printable specimens.

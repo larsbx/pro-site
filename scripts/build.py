@@ -29,7 +29,9 @@ HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REPO = re.compile(r"^larsbx/[A-Za-z0-9._-]+$")
-DEMO_IDS = {"substitution", "field-orbit", "evidence-gate", "fold-lab", "paper-motifs", "upstream-orbit", "bml", "mandelbrot-wake"}
+DEMO_IDS = {"substitution", "field-orbit", "evidence-gate", "fold-lab", "paper-motifs", "upstream-orbit", "bml", "gridlock-city", "mandelbrot-wake"}
+# Reused upstream pages: a Git blob (verbatim or adapted) or, for a built page, a pinned tree and build command.
+REUSED_SOURCES = {"demos/fold-lab.html": "fujimoto-oragami-theory-research/blob/{c}/lab/", "demos/mechanical-metamaterials.html": "fujimoto-oragami-theory-research/blob/{c}/lab/", "demos/gridlock-city.html": "traffic-theory-research/tree/{c}/app"}
 
 def esc(value):
     return html.escape(str(value), quote=True)
@@ -109,13 +111,14 @@ def validate(data, *, check_files=True):
     require(sorted(featured) == sorted(cats), "one featured project per discipline")
     if check_files:
         provenance = json.loads(PROVENANCE.read_text(encoding="utf-8"))
-        require(provenance["schema_version"] == 1 and len(provenance["demos"]) == 2, "demo provenance")
+        require(provenance["schema_version"] == 1 and sorted(d["path"] for d in provenance["demos"]) == sorted(REUSED_SOURCES), "demo provenance")
         for d in provenance["demos"]:
             path = ROOT / d["path"]
             require(path.parent == ROOT / "demos" and path.is_file(), f"missing demo: {path}")
-            require(HEX40.fullmatch(d["source_commit"]) and HEX40.fullmatch(d["source_git_blob"]), f"invalid upstream blob: {path}")
-            require(HEX64.fullmatch(d["source_sha256"]) and HEX64.fullmatch(d["vendored_sha256"]), f"invalid digest: {path}")
-            require(d["source_url"].startswith("https://github.com/larsbx/fujimoto-oragami-theory-research/blob/" + d["source_commit"] + "/lab/"), f"invalid reuse source: {path}")
+            built = "build" in d
+            require(HEX40.fullmatch(d["source_commit"]) and (bool(d["build"].strip()) and "source_git_blob" not in d if built else bool(HEX40.fullmatch(d["source_git_blob"]))), f"invalid upstream identity: {path}")
+            require(HEX64.fullmatch(d["source_sha256"]) and HEX64.fullmatch(d["vendored_sha256"]) and d["adaptation"].strip(), f"invalid digest: {path}")
+            require(d["source_url"].startswith("https://github.com/larsbx/" + REUSED_SOURCES[d["path"]].format(c=d["source_commit"])), f"invalid reuse source: {path}")
             require(sha256(path.read_bytes()).hexdigest() == d["vendored_sha256"], f"vendored lab drift: {path}")
     if check_files:
         visuals()
@@ -318,6 +321,8 @@ def lab_section(projects, *, standalone=False, astro=False):
     residue_grid = "".join(f'<span class="residue {"unvisited" if i not in states else "tail" if states.index(i)<tail else "cycle"}">{i}</span>' for i in range(17))
     seq = '<span class="orbit-arrow">→</span>'.join(f'<span class="orbit-node {"tail" if i<tail else "cycle"}">{x}</span>' for i,x in enumerate(states)) + f'<span class="orbit-arrow">→</span><span class="orbit-node repeat">{repeat} ↻</span>'
     fold_target = url(fujimoto,"fold-lab") if standalone else "demos/fold-lab.html"
+    city_source = url(next(p for p in projects if p["id"]=="traffic"),"city-app")
+    city_target = city_source if standalone else "demos/gridlock-city.html"
     paper_target = url(fujimoto,"paper-lab") if standalone else "demos/mechanical-metamaterials.html"
     orbit_opts = "".join(f'<option value="{p}" {"selected" if p==17 else ""}>{p}</option>' for p in (5,7,11,17,29,37,61,97))
     receipt_rows = "".join(f"""<div class="receipt-row">
@@ -371,6 +376,7 @@ def lab_section(projects, *, standalone=False, astro=False):
             <p class="lab-boundary"><strong>Limit:</strong> exact finite orbit, not an analytic Mandelbrot result or Mojo receipt.</p>
             <div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','finite-kernels')[2],standalone=standalone)}">Research</a>{outside(url(finite,"orbit"),"Orbit contract")}</div>
           </article></details>
+          <details class="lab-disclosure" id="demo-gridlock-city"><summary><code id="{lab_id('gridlock-city')}">{lab_id('gridlock-city')}</code><span>Gridlock City</span></summary><div class="note-content"><div class="lab-links"><a href="{esc(city_target)}" target="_blank" rel="noopener noreferrer">Open lab</a>{outside(city_source,"Source")}</div><p class="small">BML rules and traffic laws on six real OpenStreetMap street windows. A finite simulation, not a road prediction.</p></div></details>
           <details class="lab-disclosure has-visual" id="demo-bml"><summary>{lab_thumb('bml')}<code id="{lab_id('bml')}">{lab_id('bml')}</code><span>BML traffic torus</span></summary><div class="note-content"><div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','traffic')[2],standalone=standalone)}">Open BML</a>{outside(url(next(p for p in projects if p["id"]=="traffic"),"bml-sim"),"Source")}</div></div></details>
           <div class="lab-category" id="category-42"><code>42</code> Evidence rules</div>
           <details class="lab-disclosure has-visual live-visual" id="demo-evidence-gate"><summary>{lab_thumb('evidence-gate')}<code id="{lab_id('evidence-gate')}">{lab_id('evidence-gate')}</code><span id="gate-title">Evidence lifecycle</span></summary>

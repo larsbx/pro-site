@@ -221,6 +221,13 @@
               "target": "bml",
               "title": "BML traffic torus",
               "description": "Classic and train rules on a finite periodic traffic grid."
+            },
+            {
+              "id": "41.14",
+              "kind": "demo",
+              "target": "gridlock-city",
+              "title": "Gridlock City",
+              "description": "BML traffic rules and traffic laws on six real OpenStreetMap street windows."
             }
           ]
         },

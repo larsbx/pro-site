@@ -201,7 +201,8 @@ class CatalogueTests(unittest.TestCase):
 
     def test_index_complete_and_stable(self):
         records=list(idx.entries(self.index))
-        self.assertEqual(len(records),27)
+        self.assertEqual(len(records),28)
+        self.assertEqual(idx.lookup(self.index,"demo","gridlock-city")[2]["id"],"41.14")
         ids={e["id"] for _,_,e in records}
         self.assertEqual(len(ids),len(records))
         self.assertEqual(idx.lookup(self.index,"project","pisot")[2]["id"],"11.11")
@@ -269,9 +270,15 @@ class CatalogueTests(unittest.TestCase):
 
     def test_reused_labs(self):
         records=json.loads((ROOT/"data/demo-provenance.json").read_text())["demos"]
-        self.assertEqual(len(records),2)
+        self.assertEqual(len(records),3)
         paper=next(d for d in records if "mechanical" in d["path"])
         fold=next(d for d in records if "fold-lab" in d["path"])
+        city=next(d for d in records if "gridlock-city" in d["path"])
+        # Built (not verbatim) upstream page: pinned tree, build command, and a recorded adaptation.
+        self.assertIn("build",city);self.assertNotIn("source_git_blob",city)
+        self.assertNotEqual(city["source_sha256"],city["vendored_sha256"])
+        text=(ROOT/city["path"]).read_text()
+        self.assertNotIn("fonts.googleapis",text);self.assertIn('name="robots" content="noindex, nofollow"',text)
         self.assertEqual(paper["source_sha256"],paper["vendored_sha256"])
         self.assertNotEqual(fold["source_sha256"],fold["vendored_sha256"])
         for d in records:

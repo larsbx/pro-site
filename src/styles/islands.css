@@ -27,3 +27,9 @@
 @media(max-width:600px){.wake-plots{grid-template-columns:1fr}.cycle-panel{grid-template-columns:minmax(0,1fr) minmax(85px,.55fr);align-items:center}.wake-exact{display:grid;justify-content:start}.bml-board{max-height:240px}}
 
 astro-island{display:block;min-width:0}
+
+/* BML island: torus / real-streets switch and the Gridlock City frame. */
+.bml-views{align-items:center}
+.bml-torus{display:grid;gap:10px;min-width:0}
+.bml-torus[hidden]{display:none}
+.bml-city{display:block;width:100%;height:min(88vh,920px);border:0;border-radius:4px;background:#050510}
