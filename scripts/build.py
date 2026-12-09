@@ -26,6 +26,7 @@ import glossary as gl
 import normalization as norm
 import audit_terminology as terminology
 import atlas_gallery
+import workspace_register as workspace
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "data/projects.json"
@@ -514,7 +515,7 @@ def document(data,index,body,*,current=None,standalone=False):
     glossary_href="#glossary" if standalone else prefix+"glossary.html"
     search_id="project-search" if current is None else "record-search"
     action="#projects" if standalone else prefix+"index.html#projects"
-    title=profile["name"]+" — Research register" if current is None else current["id"]+" "+idx.title_for(current,data)+" | "+profile["name"]
+    title=profile["name"]+" — open workspace" if current is None else current["id"]+" "+idx.title_for(current,data)+" | "+profile["name"]
     has_glossary='id="glossary-filters"' in body
     if standalone:
         style="<style>\n"+(ROOT/"assets/styles.css").read_text()+"\n</style>"+ped.inline_css()+"<style>\n"+(ROOT/"assets/glossary.css").read_text()+"\n</style>"
@@ -533,12 +534,12 @@ def document(data,index,body,*,current=None,standalone=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="{esc(profile['description'])}">
+<meta name="description" content="{esc(profile['bio'] if current is None else profile['description'])}">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f5f7f3">
 <meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(profile['description'])}">
+<meta property="og:description" content="{esc(profile['bio'] if current is None else profile['description'])}">
 <meta property="og:type" content="website">
 <title>{esc(title)}</title>
 {style}
@@ -657,10 +658,13 @@ def render(data, *, standalone=False, astro=False, live_review=False):
     <section class="welcome" id="welcome" aria-labelledby="hero-title">
       <span id="area-00" class="anchor-alias"></span><span id="category-01" class="anchor-alias"></span><span id="01.11" class="anchor-alias"></span>
       <h1 id="hero-title">{esc(p["name"])}</h1>
-      <p class="subtitle">Mathematics · Software · Cooperative systems</p>
+      <p class="subtitle">{esc(p["headline"])}</p>
+      <p><em>{esc(p["bio"])}</em></p>
+      <p><a href="#contribution-register">Contributions</a> · <a href="#obligation-register">Proof obligations</a></p>
       <a class="normalization-home-link" href="{'#normalization' if standalone else 'normalization.html'}" aria-label="Research method · Certified finite normalization">Normalization methodology</a>
     </section>
     {contribution_section(data,index,standalone=standalone)}
+    {workspace.render(data,workspace.build(data))}
     <section class="directory" id="projects" aria-labelledby="projects-title">
       <span id="work" class="anchor-alias"></span><span id="01.12" class="anchor-alias"></span><h2 id="projects-title" class="visually-hidden">Index</h2>
       <div class="filters" data-enhance hidden><div class="category-buttons" role="group" aria-label="Project discipline">{category_buttons}{ped.trigger("register-discipline")}</div>
@@ -742,6 +746,7 @@ def main():
     products={ROOT/"index.html":render(data),ROOT/"data/project-index.csv":render_csv(data),ROOT/"data/record-index.csv":render_register_csv(data,index)}
     products[ROOT/"glossary.html"]=render_glossary(data,index)
     products[ROOT/"normalization.html"]=render_normalization(data,index)
+    products[ROOT/"data/workspace-register.json"]=workspace.canonical(workspace.build(data))
     products.update(terminology.products())
     records=ROOT/"records"
     for _,_,entry in idx.entries(index):

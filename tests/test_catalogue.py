@@ -154,6 +154,7 @@ class CatalogueTests(unittest.TestCase):
         self.assertTrue(site.robot)
         self.assertTrue(set(site.labels)<=set(site.ids))
         allowed={"https://github.com/larsbx",self.index["inspiration"]["url"]}
+        allowed.update(src["url"] for row in build.workspace.build(self.data)["records"] for src in row["sources"])
         for p in self.data["projects"]:
             allowed.add("https://github.com/"+p["repo"])
             allowed.update(s["url"] for s in p["sources"])
@@ -198,7 +199,8 @@ class CatalogueTests(unittest.TestCase):
         # Bound the first reading surface, not the available research detail.
         # Six short spotlight links plus nine collapsed subject groups;
         # all evidence prose and the 35 new records remain disclosed on demand.
-        self.assertLessEqual(VisibleCopy().count((ROOT/"index.html").read_text()),450)
+        # Permit ten additional words for the new profile and register navigation.
+        self.assertLessEqual(VisibleCopy().count((ROOT/"index.html").read_text()),460)
         for p in self.data["projects"]:
             entry=idx.lookup(self.index,"project",p["id"])[2]
             text=(ROOT/"records"/(entry["id"]+".html")).read_text()
@@ -284,6 +286,7 @@ class CatalogueTests(unittest.TestCase):
         home=ROOT/"index.html"
         all_pages={home:Markup().parse(home.read_text())}
         allowed={"https://github.com/larsbx",self.index["inspiration"]["url"]}
+        allowed.update(src["url"] for row in build.workspace.build(self.data)["records"] for src in row["sources"])
         for p in self.data["projects"]:
             allowed.add("https://github.com/"+p["repo"])
             allowed.update(s["url"] for s in p["sources"])

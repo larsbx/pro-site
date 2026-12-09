@@ -1,0 +1,121 @@
+"""Offline research register; upstream assertions remain source-attributed."""
+from pathlib import Path
+import hashlib, html, json, re, tomllib
+
+ROOT = Path(__file__).resolve().parent.parent
+SNAPSHOT = ROOT / "data/upstream/register-snapshot.json"
+SHA = re.compile(r"^[0-9a-f]{40}$")
+ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{0,119}$")
+
+def require(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+def canonical(obj):
+    return json.dumps(obj, ensure_ascii=False, indent=2, sort_keys=True)+"\n"
+
+def blob_sha(raw):
+    return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+
+def source(repo, rev, path, sha):
+    require(SHA.fullmatch(rev) and SHA.fullmatch(sha), "invalid source pin")
+    require(re.fullmatch(r"larsbx/[A-Za-z0-9._-]+",repo) and re.fullmatch(r"[A-Za-z0-9_./-]+",path) and all(x not in ("", ".", "..") for x in path.split("/")), "invalid source path")
+    return {"url":f"https://github.com/{repo}/blob/{rev}/{path}","revision":rev,"blob_sha":sha,"label":path}
+
+def build(data, snapshot=None):
+    if snapshot is None:
+        snapshot=json.loads(SNAPSHOT.read_text())
+    require(snapshot["version"]==1,"snapshot version")
+    projects={p["id"]:p for p in data["projects"]}
+    require(set(snapshot["repositories"])==set(projects),"snapshot coverage")
+    records={}
+    edges=[]
+    def add(r):
+        require(r["id"] not in records,"duplicate record "+r["id"])
+        require(r["sources"],"missing evidence "+r["id"])
+        records[r["id"]]=r
+    for pid,p in projects.items():
+        c=p["contribution"]; s={x["id"]:x for x in p["sources"]}
+        observed=snapshot["repositories"][pid]
+        require(observed["repo"]==p["repo"] and observed["branch"]==p["source_branch"],"repository identity")
+        head=observed.get("head")
+        require(head is None or SHA.fullmatch(head),"invalid head")
+        freshness="not checked" if not head else "reviewed revision" if head==p["revision"] else "upstream changed; review needed"
+        base={"project":pid,"repository":p["repo"],"freshness":freshness}
+        add(dict(base,id="C-"+pid+"-selected",kind="contribution",title=c["title"],statement=p["highlight"],scope=p["scope_note"],status=c["kind"],novelty="Priority not established",sources=[s[x] for x in c["sources"]]))
+        add(dict(base,id="O-"+pid+"-next",kind="obligation",title="Reviewed next step",statement=p["next"],scope=p["boundary"],status="reviewed next step — closure not established",sources=[x for x in p["sources"] if "blob_sha" in x]))
+    for pid,observed in snapshot["repositories"].items():
+        for bundle in observed.get("bundles",[]):
+            rev=bundle["revision"]; path=bundle["path"]; sha=bundle["blob_sha"]; raw=bundle["raw"].encode()
+            require(blob_sha(raw)==sha,"upstream bytes mismatch")
+            require(rev==observed.get("head") or (observed.get("head") is None and rev==projects[pid]["revision"]),"bundle revision mismatch")
+            src=source(observed["repo"],rev,path,sha)
+            payload=tomllib.loads(raw.decode()) if path=="vizops/sources.toml" else json.loads(raw)
+            if path=="docs/C1_claim_relationship_graph.json" and pid=="mandelbrot":
+                require(payload["format"]=="finite typed relationship graph 1","native graph format")
+                ids={}
+                for n in payload["nodes"]:
+                    require(ID.fullmatch(n["id"]) and n["id"] not in ids,"invalid graph node")
+                    kind="context" if n["kind"]=="assumption_set" else "obligation" if n["provenance"]=="open" else "contribution"
+                    rid="G-"+pid+"-c1-"+n["id"]
+                    ids[n["id"]]=rid
+                    add({"id":rid,"project":pid,"repository":observed["repo"],"kind":kind,"title":n["id"],"statement":n.get("statement",n["label"]),"scope":n.get("scope","Upstream declared assumption set"),"status":"Upstream: "+n["label"]+" ("+n["provenance"]+")","sources":[src],"freshness":"source reported; not independently replayed","novelty":"Priority not established"})
+                for e in payload["edges"]:
+                    edges.append({"from":ids[e["source"]],"to":ids[e["target"]],"type":e["type"],"note":e["use_site"]+"; "+e["provenance"],"source":src})
+            elif path=="vizops/sources.toml" and pid=="math-vizops":
+                require(payload["format"]=="vizops sources 1","vizops format")
+                project_by_repo={p["repo"].lower():i for i,p in projects.items()}
+                for category in ("scene","page"):
+                    for n in payload.get(category,[]):
+                        require(ID.fullmatch(n["id"]),"invalid visualization ID")
+                        rid="V-"+category+"-"+n["id"]
+                        add({"id":rid,"project":pid,"repository":observed["repo"],"kind":"contribution","title":n["title"],"statement":n["note"],"scope":"Visualization source contract; no new mathematical claim","status":"Upstream source contract","sources":[src],"freshness":"source reported; not independently replayed"})
+                        inputs=[(n["repo"],n["path"])]+[tuple(x.split(":",1)) for x in n.get("also",[])]
+                        for i,(repo,path_name) in enumerate(inputs):
+                            require(repo.lower() in project_by_repo,"unregistered input repo")
+                            origin=project_by_repo[repo.lower()]
+                            # One stable ID per path, not per list position.
+                            key=hashlib.sha256((repo+":"+path_name).encode()).hexdigest()[:20]
+                            input_id="I-"+key
+                            if input_id not in records:
+                                add({"id":input_id,"project":origin,"repository":repo,"kind":"context","title":path_name,"statement":"Declared upstream input to math-vizops","scope":"Dependency declaration, not a verified upstream file or proof","status":"Declared source input","sources":[src],"freshness":"declared by consumer"})
+                            edges.append({"from":input_id,"to":rid,"type":"artifact input","note":n["note"],"source":src})
+            elif path=="docs/workspace-register.json":
+                require(payload["version"]==1,"upstream register version")
+                for n in payload["records"]:
+                    require(ID.fullmatch(n["id"]) and n["kind"] in ("contribution","obligation"),"invalid manifest record")
+                    rid="U-"+pid+"-"+n["id"]
+                    add({"id":rid,"project":pid,"repository":observed["repo"],"kind":n["kind"],"title":n["title"],"statement":n["statement"],"scope":n["scope"],"status":"Upstream reported: "+n["status"],"sources":[src],"freshness":"source reported; not independently replayed","novelty":"Priority not established"})
+                for e in payload.get("dependencies",[]):
+                    edges.append({"from":e["from"],"to":e["to"],"type":"declared prerequisite","note":e["reason"],"source":src})
+            else:
+                raise ValueError("unsupported upstream bundle")
+    seen=set()
+    for e in edges:
+        require(e["from"] in records and e["to"] in records and e["from"]!=e["to"],"dangling/self dependency")
+        key=(e["from"],e["to"],e["type"])
+        require(key not in seen,"duplicate dependency")
+        seen.add(key)
+    return {"version":1,"records":list(records.values()),"dependencies":edges}
+
+def render(data, reg):
+    esc=lambda s:html.escape(str(s),quote=True)
+    byid={r["id"]:r for r in reg["records"]}
+    def link(rid):
+        return f'<a href="#{esc(rid)}">{esc(byid[rid]["title"])} ({esc(rid)})</a>'
+    def sources(rows):
+        return " · ".join(f'<a href="{esc(s["url"])}">{esc(s["label"])}</a>' for s in rows)
+    def item(r):
+        incoming=[e for e in reg["dependencies"] if e["to"]==r["id"]]
+        outgoing=[e for e in reg["dependencies"] if e["from"]==r["id"]]
+        def edge(e,endpoint):
+            return f'<li>{link(e[endpoint])} — {esc(e["type"])}: {esc(e["note"])} · {sources([e["source"]])}</li>'
+        deps=("<p>Incoming relationships</p><ul>"+"".join(edge(e,"from") for e in incoming)+"</ul>") if incoming else ""
+        deps+=("<p>Outgoing relationships</p><ul>"+"".join(edge(e,"to") for e in outgoing)+"</ul>") if outgoing else ""
+        if not deps: deps="<p>No explicit dependency edge recorded.</p>"
+        return f'<details id="{esc(r["id"])}"><summary><strong>{esc(r["title"])}</strong> · {esc(r["project"])} · {esc(r["status"])}</summary><p><code>{esc(r["id"])}</code> · {esc(r["freshness"])}</p><p>{esc(r["statement"])}</p><p>Scope: {esc(r["scope"])}</p><p>{esc(r.get("novelty","No priority claim"))}</p>{deps}<p>Evidence: {sources(r["sources"])}</p></details>'
+    sections=[]
+    for kind,title in [("contribution","Contribution register"),("obligation","Proof obligation & next-step register"),("context","Source inputs and assumption sets")]:
+        rows=[r for r in reg["records"] if r["kind"]==kind]
+        sections.append(f'<section id="{kind}-register"><h2>{title} ({len(rows)})</h2>'+'<details><summary>Browse records</summary>'+"".join(item(r) for r in rows)+"</details></section>")
+    return '<section id="workspace-register"><details><summary><strong>Workspace registers</strong></summary><p>Reviewed catalogue entries and upstream-reported records. A next step is not necessarily a mathematical proof obligation. Incoming edges retain upstream relationship types; only declared prerequisites or implicative edges indicate dependencies, not established proofs. Novelty and closure require independent review.</p><p><a href="#contribution-register">Contributions</a> · <a href="#obligation-register">Obligations</a></p>'+"".join(sections)+"</details></section>"

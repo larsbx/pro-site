@@ -1,6 +1,8 @@
 # pro-site
 
-**Lars Bendixen — Open Research Workspace**
+**Lars Bendixen — open workspace**
+
+*I am a mostly unqualified amateur.*
 
 Pro-site is a public learning and research workspace: a place to cultivate understanding, organize repositories, catalogue discoveries and candidate novel contributions, follow proof obligations, and connect ideas across research programmes. Its primary purpose is to advance the work, not to demonstrate competence to others.
 
@@ -351,3 +353,15 @@ The expanded 49-project register, 12 selected contributions, atlas gallery
 and normalization guide were reconciled from the verified hosted portfolio
 version 13 in December 2026. Hosting configuration, local runtime state and
 deployment archives are intentionally outside this public source repository.
+
+## Workspace contribution and proof-obligation registers
+
+The home page includes independent stable contribution and obligation IDs,
+source-backed relationships and a downloadable machine-readable
+`data/workspace-register.json`. The initial reviewed catalogue supplies one
+selected contribution and one next-step record per project. A next step is
+not necessarily a mathematical proof obligation. Source-reported Mandelbrot
+C1 graph claims and math-vizops artifact-input declarations are imported
+without changing their epistemic status. Read
+[register contract and synchronization](docs/workspace-register.md) for
+scope, source adapters, upstream opt-in schema and review workflow.

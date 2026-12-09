@@ -1,4 +1,4 @@
-# Project charter — Open Research Workspace
+# Project charter — open workspace
 
 **Decision:** 2026-12-09  
 **Status:** Accepted project direction; implementation incremental.  
