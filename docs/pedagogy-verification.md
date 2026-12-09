@@ -1,5 +1,10 @@
 # Pedagogical pop-outs — local implementation and verification
 
+**Follow-up:** [9 December 2026 native browser regression](pedagogy-browser-regression-2026-12-09.md)
+records the subsequent real-browser checks and presentation refinements on
+merged PR #5. The evidence and limitations below are the historical receipt
+for the initial implementation.
+
 **Review date:** 8 December 2026 (user's local date).
 **Inspected base:** [pro-site main cb42e95b92d0db9d7205aed09f4f436098b87639](https://github.com/larsbx/pro-site/commit/cb42e95b92d0db9d7205aed09f4f436098b87639), the merge of [PR #4](https://github.com/larsbx/pro-site/pull/4). Exact recovered Git tree: `4f8996c07799697a05534956d02a20d1fb49868e`. All 139 files were retrieved and individually Git-blob-verified; the reconstructed tree matched exactly. This is a local proposal, not a pushed branch, PR, publication or deployment.
 

@@ -215,7 +215,10 @@ local explanation with “What it is” and “Why it matters”; related contro
 has its own associated accessible description. The native modal is named,
 focuses its close button, closes with Escape/Close or an outside tap, returns
 focus, and clamps to the viewport. Hit regions are 32 px on desktop and 44 px
-on narrow/coarse-pointer screens. Hidden descriptions are available to assistive
+on narrow/coarse-pointer screens. At wide widths it fits beside the subject
+or its linked-view group when possible. Related glossary terms are collapsed
+by default; the close button stays in view if the definition list is expanded
+and scrolled. Hidden descriptions are available to assistive
 technology; when JavaScript or native dialogs are unavailable the original
 static content remains and inert help buttons are hidden.
 
@@ -254,8 +257,11 @@ without a deployment, run `python3 -m http.server 8000 --bind 127.0.0.1 --direct
 The review embeds local data and software; optional source links are not
 needed to run it.
 
-See [pedagogy verification](docs/pedagogy-verification.md) for the actual
-local evidence and browser-test limitation.
+See [pedagogy verification](docs/pedagogy-verification.md) for the initial
+implementation's evidence and
+[native browser regression follow-up](docs/pedagogy-browser-regression-2026-12-09.md)
+for the current local verification. Chromium checks are not a manual
+screen-reader or cross-browser certification.
 
 ## Glossary and terminology audit
 

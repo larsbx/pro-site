@@ -296,8 +296,8 @@
   },
   "atlas-circle": {
     "title": "Exact address circle",
-    "what": "Filled catalogue residues and hollow forward-closure residues under doubling. Blue chords are tagged separator pairs; orange pairs never separate under iteration; heavy orange marks cyclic sinks.",
-    "why": "The finite counts distinguish undecided-now pairs, merging sinks and boundary/interior cycles. Obstruction-free is relative to the declared prefix; landing tags are imported, and chord placement is display only."
+    "what": "Selection shows a row’s exact fractions. Graph scope shows filled catalogue and hollow doubling-closure residues. Blue chords are separators; orange pairs never separate; heavy orange marks cyclic sinks.",
+    "why": "Graph counts and obstruction status concern only the declared finite prefix. Landing tags are imported; chord positions are display only."
   },
   "atlas-scope": {
     "title": "Circle scope",
@@ -497,7 +497,7 @@
   "city-options": {
     "title": "Traffic law switches",
     "what": "Box requires a clear path through the junction; cross-traffic turns allows those moves; reroute changes available choices; shortest jam loop toggles a diagnostic.",
-    "why": "These choices alter assumptions behind the model's jam and trap certificates."
+    "why": "The first three change model assumptions; the shortest jam loop switch only changes the diagnostic display."
   },
   "city-actions": {
     "title": "Traffic experiments",

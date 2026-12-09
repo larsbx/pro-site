@@ -55,7 +55,9 @@ def shell(keys=None):
             '<div class="ped-help-head"><h2 id="ped-help-title"></h2>'
             '<button class="ped-help-close" type="button" aria-label="Close explanation" autofocus>×</button></div>'
             '<div class="ped-help-copy"><p><strong>What it is</strong><span id="ped-help-what"></span></p>'
-            '<p><strong>Why it matters</strong><span id="ped-help-why"></span></p></div><section id="ped-help-terms" class="ped-help-terms" aria-labelledby="ped-terms-heading" hidden><h3 id="ped-terms-heading">Terms in this explanation</h3><div id="ped-help-term-list"></div></section></dialog>')
+            '<p><strong>Why it matters</strong><span id="ped-help-why"></span></p></div>'
+            '<details id="ped-help-terms" class="ped-help-terms" hidden><summary id="ped-terms-heading">Related terms</summary>'
+            '<div id="ped-help-term-list"></div></details></dialog>')
 
 def inline_css():
     return "<style>\n"+(ROOT/"assets/pedagogy.css").read_text()+"\n</style>"

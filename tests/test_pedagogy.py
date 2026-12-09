@@ -30,6 +30,7 @@ class Pedagogy(unittest.TestCase):
             h.replace(ped.trigger("sigma-k"),"<label>"+ped.trigger("sigma-k")+"</label>"),
             h.replace(ped.describe("sigma-k"),''),
             h.replace(ped.esc(ped.topics()["sigma-k"]["why"]),"A new proof of PSC."),
+            h.replace('<details id="ped-help-terms"', '<details open id="ped-help-terms"'),
         ]
         for i,html in enumerate(cases):
             with self.subTest(mutation=i):

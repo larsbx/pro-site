@@ -10,7 +10,7 @@ const topics=JSON.parse(read("../assets/pedagogy.json"));
 
 // Test the actual controller against a deliberately small DOM contract.
 // This is NOT a browser's native dialog, keyboard or layout implementation.
-function harness({w=1280,h=800,x=1050,y=30,support=true}={}){
+function harness({w=1280,h=800,x=1050,y=30,support=true,visual=null}={}){
   const elements=new Map(),listeners={},windows={},classes=new Set();
   let document,observer;
   const event=(target,extra={})=>({target,prevented:false,stopped:false,preventDefault(){this.prevented=true;},stopPropagation(){this.stopped=true;},stopImmediatePropagation(){this.stopped=true;},...extra});
@@ -56,7 +56,7 @@ function harness({w=1280,h=800,x=1050,y=30,support=true}={}){
     getElementById:key=>elements.get(key)??null,
     addEventListener:(n,fn,capture)=>{listeners[n]={fn,capture};},
     createElement:tag=>new E(tag),
-    querySelectorAll:sel=>sel==="#anchor"?[anchor]:sel===".dynamic"?matches:[],
+    querySelectorAll:sel=>sel==="#anchor"?[anchor]:sel===".dynamic"?matches:visual&&sel.includes('[data-ped-topic="atlas-plane"]')?[{getBoundingClientRect:()=>visual,closest:()=>null}]:[],
     querySelector:sel=>sel==="#anchor"?anchor:null,
     activeElement:null
   };
@@ -104,6 +104,16 @@ test("button and backdrop dismissal, switching and noninterference",()=>{
   assert.equal(h.dispatch("keydown",other,{key:" "}).stopped,false);
   const key=h.dispatch("keydown",h.first,{key:" "});
   assert.equal(key.stopped,true);assert.equal(key.prevented,false);
+  assert.equal(h.dispatch("keyup",h.first,{key:" "}).stopped,true);
+  assert.equal(h.dispatch("keyup",other,{key:" "}).stopped,false);
+});
+test("when space permits, the explanation leaves its diagram visible",()=>{
+  const left=harness({w:1440,x:1090,y:220,visual:{left:450,right:1130,top:265,bottom:650,width:680,height:385}});
+  left.dispatch("click",left.first);
+  assert.ok(left.dialog.getBoundingClientRect().right<=442);
+  const right=harness({w:1440,x:480,y:220,visual:{left:48,right:500,top:265,bottom:650,width:452,height:385}});
+  right.dispatch("click",right.first);
+  assert.ok(right.dialog.getBoundingClientRect().left>=508);
 });
 test("help anchoring stays inside 320/390/desktop viewport at four corners",()=>{
   for(const [w,h] of [[320,480],[390,844],[1440,900]])for(const x of [0,w-44])for(const y of [0,h-44]){
@@ -159,9 +169,13 @@ test("related terminology is cloned for the active explanation, never stale or m
   const h=harness();
   h.dispatch("click",h.first);
   assert.equal(h.termsPanel.hidden,false);
+  assert.equal(h.termsPanel.open,false);
   assert.equal(h.termsList.children.length,1);
   assert.equal(h.termsList.children[0].textContent,"Parameter plane");
   assert.notEqual(h.termsList.children[0],h.atlasPlaneTerms.children[0]);
+  h.termsPanel.open=true;
+  h.dispatch("click",h.first);
+  assert.equal(h.termsPanel.open,false);
   h.dispatch("click",h.second);
   assert.equal(h.termsPanel.hidden,true);
   assert.equal(h.termsList.children.length,0);

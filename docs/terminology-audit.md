@@ -8,13 +8,13 @@ Portfolio records (including evidence/source prose), index/demo descriptions, ma
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-1277 source units across 14 projects, 10 demonstrations and 106 original help topics. 280 glossary entries: 263 uniquely matched, 17 supporting/background.
+1277 source units across 14 projects, 10 demonstrations and 106 original help topics. 280 glossary entries: 261 uniquely matched, 19 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
-| Established field term | 156 | 144 |
+| Established field term | 156 | 143 |
 | Project-specialized use | 54 | 51 |
-| Project-defined label | 50 | 49 |
+| Project-defined label | 50 | 48 |
 | External tool / standard | 20 | 19 |
 | Needs review | 0 | 0 |
 
@@ -27,7 +27,7 @@ Counts are distinct matched entries per project context; a shared entry can occu
 | pisot | 33 | 9 | 7 | 4 | 0 | 53 |
 | fujimoto | 29 | 13 | 7 | 6 | 0 | 55 |
 | traffic | 22 | 17 | 3 | 5 | 0 | 47 |
-| mandelbrot | 43 | 11 | 17 | 3 | 0 | 74 |
+| mandelbrot | 42 | 11 | 16 | 3 | 0 | 72 |
 | ida | 12 | 4 | 5 | 3 | 0 | 24 |
 | lean-goose | 20 | 5 | 0 | 5 | 0 | 30 |
 | finite-kernels | 20 | 11 | 2 | 3 | 0 | 36 |
@@ -37,7 +37,7 @@ Counts are distinct matched entries per project context; a shared entry can occu
 | estate | 10 | 8 | 2 | 3 | 0 | 23 |
 | workflo | 5 | 3 | 3 | 4 | 0 | 15 |
 | hawala | 9 | 5 | 2 | 3 | 0 | 19 |
-| math-vizops | 34 | 12 | 12 | 6 | 0 | 64 |
+| math-vizops | 33 | 12 | 11 | 6 | 0 | 62 |
 
 ## Project-specific labels actually matched
 
@@ -46,7 +46,7 @@ These are local label/notation/contract entries, not a claim that the underlying
 - **pisot**: Exact-head evidence; Literal σₖ family; Mojo-first policy; Named return evidence; C4 — PSC coincidence-rank frontier; H4 — PSC hull cohomology comparison; wordMeasure
 - **fujimoto**: Division-map iteration theorem labels; Convergence theorem labels; Sheet-division theorem labels; Polygon side-division theorem labels; Layer tuples A, B, C/C′, D/D′; Evidence maturity (portfolio labels); Twist-fold source theorem labels
 - **traffic**: Gridlock City; R1–R5 / G0–G1 (traffic theorem labels); Traffic net (shared semantics)
-- **mandelbrot**: A₄,₁ and Qₙ (marked-orbit notation); Exact emitter (atlas); F₇ (residual polynomial); Finite-regime research; Finite incidence package; C1 — Mandelbrot fiber-separation objective; Merging sink (atlas); Multiset bridge programme; Nonproductive pair (atlas); PointVertex / finite incidence point; RationalBox; Ray address atlas; RayAddressSet; RootHandle; Separated-pair density; Separator catalogue adequacy; Finite separator graph
+- **mandelbrot**: A₄,₁ and Qₙ (marked-orbit notation); Exact emitter (atlas); F₇ (residual polynomial); Finite-regime research; Finite incidence package; C1 — Mandelbrot fiber-separation objective; Merging sink (atlas); Multiset bridge programme; PointVertex / finite incidence point; RationalBox; Ray address atlas; RayAddressSet; RootHandle; Separated-pair density; Separator catalogue adequacy; Finite separator graph
 - **ida**: Exact-head evidence; Independent history and observation guards; Islamic Deontic Algebra (IDA); Scope key / guarded descent; Typed acts, omissions and affects
 - **lean-goose**: No uniquely matched project-defined entry in this corpus.
 - **finite-kernels**: Frontier polyglot workflow; Mojo-first policy
@@ -56,7 +56,7 @@ These are local label/notation/contract entries, not a claim that the underlying
 - **estate**: Evidence lifecycle (estate model); S1 / P1 (evidence simulation)
 - **workflo**: Exact-head evidence; Evidence maturity (portfolio labels); Task host / source of record (Workflo)
 - **hawala**: Hawala-core reference protocol; Evidence maturity (portfolio labels)
-- **math-vizops**: Exact emitter (atlas); Finite incidence package; C1 — Mandelbrot fiber-separation objective; Merging sink (atlas); Nonproductive pair (atlas); PointVertex / finite incidence point; RationalBox; Ray address atlas; RayAddressSet; RootHandle; Separated-pair density; Finite separator graph
+- **math-vizops**: Exact emitter (atlas); Finite incidence package; C1 — Mandelbrot fiber-separation objective; Merging sink (atlas); PointVertex / finite incidence point; RationalBox; Ray address atlas; RayAddressSet; RootHandle; Separated-pair density; Finite separator graph
 
 ## Important ambiguity and boundary findings
 
@@ -152,5 +152,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `91c7d894479be0d38c36d26ab7c1d888e0154f6a47cf2ce6585b788b7863ff12`
+Corpus digest: `014e780e59abb1dce817e67fb73f09122f0e54f95141de7ba96c0f415a6d3278`
 Glossary digest: `f89ea2b31689297f54ba3aa7dd1473a0db23e31e60223d7f1a82f23f1fa3f949`

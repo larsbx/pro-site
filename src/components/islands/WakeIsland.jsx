@@ -31,7 +31,7 @@ export default function WakeIsland(){
   },[row,showRaster]);
   const setQ=q=>{const a=choices(q);setRow(a.find(v=>v.p===row.p)||a[Math.floor((a.length-1)/2)]);};
   return <div class="live-island wake-island" aria-label="Math-vizops Mandelbrot wake">
-    <div class="wake-plots">
+    <div class="wake-plots" data-ped-visual-group>
       {showRaster&&<div class="ped-visual"><canvas {...describe("wake-raster")} ref={canvas} width="700" height="470" class="wake-raster" style={{backgroundImage:"url("+wakePoster+")"}} role="img" aria-label="Math-vizops numerical Mandelbrot raster and schematic wake rays"/><Help topic="wake-raster"/></div>}
       <div class="cycle-panel ped-visual"><Cycle row={row}/><div class="wake-exact" {...describe("wake-cycle")}><strong>{row.p}/{row.q}</strong><span>θ− {row.lo}/{row.den}</span><span>θ+ {row.hi}/{row.den}</span><code>{row.word.toString(2).padStart(row.q,"0")}</code></div><Help topic="wake-cycle"/></div>
     </div>
