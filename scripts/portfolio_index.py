@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 INDEX=ROOT/"data/decimal-index.json"
 DEMO_TARGETS={"substitution","field-orbit","evidence-gate","fold-lab","paper-motifs","upstream-orbit","bml","gridlock-city","mandelbrot-wake","mandelbrot-atlas"}
-SECTION_TARGETS={"welcome","projects","approach","evidence","metadata"}
+SECTION_TARGETS={"welcome","projects","approach","evidence","metadata","glossary"}
 AREA_DISCIPLINE={"10":"research","20":"software","30":"cooperative"}
 
 def load_index():
@@ -75,6 +75,8 @@ def anchor_for(entry):
     return ("project-" if kind=="project" else "demo-" if kind=="demo" else "")+target
 
 def href_for(entry,*,prefix="",standalone=False,home=True):
+    if entry["target"]=="glossary":
+        return "#glossary" if standalone else prefix+"glossary.html"
     if entry["kind"]=="project" and not standalone:
         return prefix+"records/"+entry["id"]+".html"
     return ("" if home or standalone else prefix+"index.html")+"#"+anchor_for(entry)

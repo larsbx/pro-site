@@ -7,6 +7,7 @@ import json
 import math
 from math import gcd
 from pathlib import Path
+import pedagogy as ped
 import re
 import struct
 import subprocess
@@ -78,6 +79,8 @@ def torus():
     # Presentation is maintained locally; evidence and default plot are derived
     # exclusively from the digest-pinned PSC viewer, never from a browser search.
     template=(ROOT/"src/components/islands/torus-view.html").read_text()
+    template=re.sub(r"__PED_DESC_([a-z0-9-]+)__",lambda m:ped.describe(m.group(1)),template)
+    template=re.sub(r"<!--PED_HELP:([a-z0-9-]+)-->",lambda m:ped.trigger(m.group(1)),template)
     default_dots=[]
     for i in range(21):
         x,y=38+268*((d[0]*i)%1),282-268*((d[1]*i)%1)

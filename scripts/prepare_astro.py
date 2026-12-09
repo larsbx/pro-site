@@ -15,6 +15,7 @@ index=idx.validate_index(idx.load_index(),data)
 pages=ROOT/"src/generated/pages"
 (pages/"records").mkdir(parents=True,exist_ok=True)
 (pages/"index.html").write_text(build.render(data,astro=True),encoding="utf-8")
+(pages/"glossary.html").write_text(build.render_glossary(data,index),encoding="utf-8")
 for _,_,e in idx.entries(index):
     if e["kind"]=="project":
         (pages/"records"/(e["id"]+".html")).write_text(build.render_record(data,index,e,astro=True),encoding="utf-8")
@@ -25,6 +26,10 @@ for dir in ("assets","data","demos"):
     for f in (ROOT/dir).iterdir():
         if f.is_file() and f.suffix in {".js",".css",".svg",".json",".csv",".html"} and f.name!="package.json":
             shutil.copyfile(f,public/dir/f.name)
+# Stage only the explicitly generated local guided lab pages.
+(public/"demos/guided").mkdir(parents=True,exist_ok=True)
+for f in (ROOT/"demos/guided").glob("*.html"):
+    shutil.copyfile(f,public/"demos/guided"/f.name)
 shutil.copyfile(ROOT/"src/generated/wake-background.png",public/"assets/wake-background.png")
 for filename in ("atlas-exact.json","atlas-data.json"):
     shutil.copyfile(ROOT/"src/generated"/filename,public/"data"/filename)
