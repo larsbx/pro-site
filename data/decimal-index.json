@@ -54,6 +54,13 @@
               "target": "metadata",
               "title": "Download the register",
               "description": "Machine-readable data, permanent IDs, pinned source identities and schemas."
+            },
+            {
+              "id": "02.13",
+              "kind": "section",
+              "target": "glossary",
+              "title": "Glossary & terminology",
+              "description": "Definitions, local meanings, origin classification and terminology audit."
             }
           ]
         }

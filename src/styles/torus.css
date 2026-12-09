@@ -50,3 +50,9 @@
   #psc-leaf-viewer #psc-stage { aspect-ratio:1.25 }
   #psc-leaf-viewer .psc-camera { grid-template-columns:repeat(2,minmax(0,1fr)) }
 }
+
+#psc-leaf-viewer .psc-controls .ped-field{min-width:0}
+#psc-leaf-viewer .psc-controls .ped-field>label{flex:1 1 0}
+#psc-leaf-viewer .psc-heading>.ped-inline{flex-wrap:wrap}
+#psc-leaf-viewer .psc-source summary{padding-inline-end:0}
+#psc-leaf-viewer .ped-disclosure>.psc-source{min-height:var(--ped-target)}

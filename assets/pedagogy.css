@@ -1,0 +1,78 @@
+/* Local, shared help: all content is hidden until requested. The 18px glyph
+   has its own generous hit target. Never rely on hover or a browser title. */
+:root{--ped-help-ink:#315e4f;--ped-help-focus:#126359;--ped-help-surface:#fff;--ped-help-line:#b7cbbb;--ped-help-copy:#263d34;--ped-help-muted:#506b5d;--ped-target:32px}
+button.ped-help-trigger{display:none!important}
+html.ped-help-ready button.ped-help-trigger{
+  display:inline-grid!important;place-items:center;flex:none;position:relative;
+  width:var(--ped-target);height:var(--ped-target);min-width:var(--ped-target);
+  min-height:var(--ped-target)!important;max-width:var(--ped-target);
+  margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;color:var(--ped-help-ink)!important;
+  line-height:1!important;font:650 13px/1 system-ui,sans-serif!important;
+  text-decoration:none;cursor:pointer;vertical-align:middle;box-shadow:none!important
+}
+.ped-help-glyph{
+  display:grid;place-items:center;width:20px;height:20px;
+  border:1px solid var(--ped-help-line);border-radius:50%;
+  background:var(--ped-help-surface);color:var(--ped-help-ink);font:650 13px/1 system-ui,sans-serif
+}
+button.ped-help-trigger:focus-visible,.ped-help-close:focus-visible{
+  outline:2px solid var(--ped-help-focus)!important;outline-offset:2px!important
+}
+@media(hover:hover) and (pointer:fine){
+  button.ped-help-trigger:hover .ped-help-glyph{border-color:var(--ped-help-focus);background:#e8f0e9}
+}
+.ped-inline,.ped-action,.ped-field,.ped-label-row{display:flex;align-items:center;gap:3px;min-width:0;max-width:100%}
+.ped-action{display:inline-flex;flex-wrap:nowrap}
+.ped-action>button:not(.ped-help-trigger){min-width:0}
+.ped-field{flex:1 1 145px;align-items:center}
+.ped-field>label,.ped-field>select,.ped-label-row>label{flex:1 1 0;min-width:0}
+.ped-label-row>label{font-size:.875rem;color:var(--muted,#435f54);font-weight:650}
+.ped-inline> :first-child:not(.ped-help-trigger){min-width:0}
+.ped-visual{position:relative;min-width:0;max-width:100%}
+.ped-visual>button.ped-help-trigger,.ped-disclosure>button.ped-help-trigger,.ped-corner>button.ped-help-trigger{
+  position:absolute!important;z-index:2;inset-block-start:2px;inset-inline-end:2px
+}
+.ped-visual>button.ped-help-trigger .ped-help-glyph{background:#fff}
+.ped-disclosure,.ped-corner{position:relative;min-width:0}
+html.ped-help-ready .ped-disclosure>details>summary{padding-inline-end:calc(var(--ped-target) + 6px)}
+html.ped-help-ready .ped-corner{padding-inline-end:calc(var(--ped-target) + 4px)}
+/* A small right-aligned trigger above a drawing/table when it has no heading.
+   Used in the guided copies; does not wrap/reparent upstream interactive nodes. */
+.ped-help-line{display:flex;justify-content:flex-end;min-width:0;align-items:center}
+.ped-help-line:empty{display:none}
+.ped-help-dialog:not([open]){display:none!important}
+.ped-help-dialog{
+  position:fixed;inset:auto;margin:0;box-sizing:border-box;
+  width:min(340px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
+  overflow:auto;overscroll-behavior:contain;padding:14px;border:1px solid var(--ped-help-line);
+  border-radius:9px;background:var(--ped-help-surface);color:var(--ped-help-copy);
+  box-shadow:0 10px 28px #143b3029;line-height:1.5;text-align:start;
+  font:400 15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color-scheme:light
+}
+.ped-help-dialog::backdrop{background:#172b221b}
+.ped-help-dialog .ped-help-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin-bottom:10px}
+.ped-help-dialog #ped-help-title{margin:0;min-width:0;overflow-wrap:anywhere;font:700 17px/1.3 system-ui,sans-serif;color:var(--ped-help-copy)}
+.ped-help-dialog .ped-help-close{
+  display:grid;place-items:center;flex:none;width:var(--ped-target);height:var(--ped-target);
+  min-height:var(--ped-target);margin:0;padding:0;border:1px solid var(--ped-help-line);
+  border-radius:50%;background:var(--ped-help-surface);color:var(--ped-help-ink);font:400 25px/1 system-ui,sans-serif;cursor:pointer
+}
+.ped-help-dialog .ped-help-copy{display:grid;gap:11px}
+.ped-help-dialog .ped-help-copy p{margin:0;max-width:none;min-width:0;overflow-wrap:anywhere;color:var(--ped-help-copy)}
+.ped-help-dialog .ped-help-copy strong{display:block;font:680 13px/1.5 system-ui,sans-serif;color:var(--ped-help-muted);margin-bottom:3px}
+.ped-help-dialog .ped-help-copy span{display:block}
+@media(max-width:600px),(pointer:coarse){:root{--ped-target:44px}.ped-help-dialog{width:min(340px,calc(100% - 24px))}}
+@media print{.ped-help-trigger,.ped-help-line,.ped-help-dialog{display:none!important}.ped-disclosure>details>summary,.ped-corner{padding-inline-end:0!important}}
+
+/* Local definitions are progressively disclosed; the What/Why accessible
+   descriptions remain unchanged. Friendly to both touch and keyboard. */
+.ped-help-dialog .ped-help-terms{border-top:1px solid var(--ped-help-line);margin-top:14px;padding-top:12px}
+.ped-help-dialog .ped-help-terms h3{margin:0 0 5px;font:680 13px/1.5 system-ui,sans-serif;color:var(--ped-help-muted)}
+.ped-help-dialog .ped-term{border-bottom:1px solid #dde5df;min-width:0}
+.ped-help-dialog .ped-term summary{color:var(--ped-help-ink);font:650 14px/1.4 system-ui,sans-serif;padding:9px 0;min-height:44px;overflow-wrap:anywhere;cursor:pointer}
+.ped-help-dialog .ped-term summary span{display:block;padding-inline-start:13px;font:400 12px/1.5 system-ui,sans-serif;color:var(--ped-help-muted)}
+.ped-help-dialog .ped-term>div{padding:2px 5px 12px 13px}
+.ped-help-dialog .ped-term p{margin:0 0 7px;color:var(--ped-help-copy);font:400 14px/1.55 system-ui,sans-serif;max-width:none;overflow-wrap:anywhere}
+.ped-help-dialog .ped-term summary:focus-visible{outline:2px solid var(--ped-help-focus);outline-offset:2px}

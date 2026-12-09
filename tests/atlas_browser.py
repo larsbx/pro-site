@@ -194,7 +194,7 @@ def main():
             bml.get_by_role("button",name="Step",exact=True).click()
             expect(bml.locator(".bml-ticks")).to_have_text("1 half-steps")
             bml.get_by_role("button",name="Real streets: Gridlock City",exact=True).click()
-            expect(bml.locator("iframe")).to_have_attribute("src","/demos/gridlock-city.html")
+            expect(bml.locator("iframe")).to_have_attribute("src","/demos/guided/gridlock-city.html")
             bml.get_by_role("button",name="Torus",exact=True).click()
             expect(bml.locator("iframe")).to_have_count(0)
             expect(bml.locator(".bml-ticks")).to_have_text("1 half-steps")

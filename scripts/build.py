@@ -20,6 +20,10 @@ from urllib.parse import urlparse
 from functools import lru_cache
 import xml.etree.ElementTree as ET
 import portfolio_index as idx
+import pedagogy as ped
+import pedagogy_labs
+import glossary as gl
+import audit_terminology as terminology
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "data/projects.json"
@@ -209,7 +213,9 @@ def lead_visual(d,href,*,project=None,caption=False):
     v=get_visual(d)
     label=f"Open {project}" if project else f"Open {v['title']}"
     text=f'<span class="visual-caption">{esc(v["title"])}</span>' if caption else ""
-    return f'<a class="entry-visual" data-visual-id="{esc(d)}" href="{esc(href)}" aria-label="{esc(label+": "+v["alt"])}">{v["svg"]}{text}</a>'
+    key="poster-"+d
+    link=f'<a class="entry-visual" data-visual-id="{esc(d)}" href="{esc(href)}" {ped.describe(key)} aria-label="{esc(label+": "+v["alt"])}">{v["svg"]}{text}</a>'
+    return f'<div class="ped-visual">{link}{ped.trigger(key)}</div>'
 
 def island_marker(d):
     return '<!--ASTRO_ISLAND:'+LIVE_MARKERS[d]+'-->'
@@ -223,12 +229,12 @@ def record_visuals(p,*,astro=False):
                       (d in {"mandelbrot-wake","mandelbrot-atlas"} and
                        p["id"] in {"mandelbrot","math-vizops"})):
             live.append(island_marker(d));continue
-        href={"paper-motifs":"../demos/mechanical-metamaterials.html","fold-lab":"../demos/fold-lab.html"}.get(d,"../index.html#demo-"+d)
+        href={"paper-motifs":"../demos/guided/mechanical-metamaterials.html","fold-lab":"../demos/guided/fold-lab.html"}.get(d,"../index.html#demo-"+d)
         links.append(lead_visual(d,href,caption=True))
     return "".join(live)+('<div class="record-visuals" aria-label="Demonstrations">'+"".join(links)+'</div>' if links else "")
 
 def lab_thumb(d):
-    return f'<span class="lab-thumb" data-visual-id="{esc(d)}">{get_visual(d)["svg"]}</span>'
+    return f'<span class="lab-thumb" data-visual-id="{esc(d)}" {ped.describe("poster-"+d)}>{get_visual(d)["svg"]}</span>'
 
 def sigma_word(k, steps, seed):
     rules = {"0":"1", "1":"0"+"1"*k+"2", "2":"001"}
@@ -237,17 +243,23 @@ def sigma_word(k, steps, seed):
         word = "".join(rules[ch] for ch in word)
     return word
 
-def case_body(p, data, *, prefix="", full=False):
+def case_body(p, data, *, prefix="", full=False, standalone=False):
     """One source of truth for the inline disclosure and numbered record page."""
     kinds = {x["id"]:x for x in data["claim_kinds"]}
     src = {x["id"]:x for x in p["sources"]}
     h = "h2" if full else "h4"
     ch = "h3" if full else "h4"
+    seen=set()
+    linked=lambda value: gl.text_links(value,p["id"],seen,prefix=prefix,standalone=standalone)
+    highlight=linked(p["highlight"]);scope_note=linked(p["scope_note"])
+    overview="".join("<p>"+linked(value)+"</p>" for value in p["overview"])
     claims=[]
     for c in p["claims"]:
         links="".join(outside(src[s]["url"],src[s]["label"]) for s in c["sources"])
         claims.append(f"""<li><span class="claim-kind">{esc(kinds[c['kind']]['label'])}</span>
-            <{ch}>{esc(c['title'])}</{ch}><p>{esc(c['text'])}</p><div class="evidence-links" aria-label="Supporting sources">{links}</div></li>""")
+            <{ch}>{linked(c['title'])}</{ch}><p>{linked(c['text'])}</p><div class="evidence-links" aria-label="Supporting sources">{links}</div></li>""")
+    boundary=linked(p["boundary"]);next_step=linked(p["next"])
+    tags="".join("<li>"+linked(t)+"</li>" for t in p["stack"])
     source_entries=[]
     kind_display={"source":"Source","proof":"Proof / research note","receipt":"Historical receipt","demo":"Demo source","pull-request":"PR head","workflow":"Run revision"}
     for source in p["sources"]:
@@ -255,7 +267,7 @@ def case_body(p, data, *, prefix="", full=False):
         blob=f'<span title="Git blob {esc(source["blob_sha"])}">blob <code>{esc(source["blob_sha"][:8])}</code></span>' if "blob_sha" in source else ""
         source_entries.append(f"""<li>{outside(source['url'],source['label'])}
         <div class="source-meta"><span>{esc(kind_display[source["kind"]])}</span><code title="{esc(source["revision"])}">{esc(source["revision"][:12])}</code>{blob}{state}</div>
-        <p class="source-note">{esc(source["note"])}</p></li>""")
+        <p class="source-note">{linked(source["note"])}</p></li>""")
     index=idx.load_index()
     demos=[]
     for d in p["demos"]:
@@ -265,14 +277,17 @@ def case_body(p, data, *, prefix="", full=False):
         demos.append(f'<a href="{esc(href)}"><code>{esc(e["id"])}</code> {esc(e["title"])}</a>')
     demo_block=f'<div class="lab-links" aria-label="Related demonstrations">{"".join(demos)}</div>' if demos else ""
     result_sources="".join(outside(src[s]["url"],"Source" if len(p["highlight_sources"])==1 else f"Source {i+1}") for i,s in enumerate(p["highlight_sources"]))
-    details=f"""<{h}>Overview</{h}><div class="case-copy">{''.join('<p>'+esc(x)+'</p>' for x in p["overview"])}</div>
+    details=f"""<{h}>Overview</{h}><div class="case-copy">{overview}</div>
       <{h}>Evidence</{h}><ol class="claims">{''.join(claims)}</ol>
-      <aside class="boundary"><{h}>Limits</{h}><p>{esc(p["boundary"])}</p></aside>
-      <aside class="next"><{h}>Next</{h}><p>{esc(p["next"])}</p></aside>
-      <ul class="tags" aria-label="Methods">{''.join('<li>'+esc(t)+'</li>' for t in p["stack"])}</ul>"""
+      <aside class="boundary"><{h}>Limits</{h}><p>{boundary}</p></aside>
+      <aside class="next"><{h}>Next</{h}><p>{next_step}</p></aside>
+      <ul class="tags" aria-label="Methods">{tags}</ul>"""
+    glossary_href="#glossary" if standalone else prefix+"glossary.html?project="+p["id"]
+    context=f' data-glossary-context="{esc(p["id"])}"' if standalone else ""
     return f"""<div class="case-content">
-      <div class="project-result"><strong>{esc(p["highlight"])}</strong><div class="evidence-links">{result_sources}</div></div>
-      <p class="project-limit"><strong>Scope:</strong> {esc(p["scope_note"])}</p>
+      <div class="project-result"><strong>{highlight}</strong><div class="evidence-links">{result_sources}</div></div>
+      <p class="project-limit"><strong>Scope:</strong> {scope_note}</p>
+      <p class="glossary-record-link"><a href="{esc(glossary_href)}"{context}>Project terminology</a></p>
       {demo_block}
       <div class="card-source-foot">{outside('https://github.com/'+p['repo'],'Repository')}<code title="Inspected public main: {esc(p['revision'])}">{esc(p['revision'][:8])}</code></div>
       <details class="sources-details evidence-details"><summary>Evidence ({len(p["claims"])})</summary><div class="case-content evidence-content">{details}</div></details>
@@ -280,12 +295,12 @@ def case_body(p, data, *, prefix="", full=False):
     </div>"""
 
 
-def card(p, entry, data, *, standalone=False, astro=False):
+def card(p, entry, data, *, standalone=False, astro=False, live_review=False):
     mat={x["id"]:x for x in data["maturities"]}
     href=idx.href_for(entry,standalone=standalone)
-    inline=f'<details class="case-study"><summary>Evidence</summary>{case_body(p,data)}</details>' if standalone else ""
+    inline=f'<details class="case-study"><summary>Evidence</summary>{case_body(p,data,standalone=True)}</details>' if standalone else ""
     ds=project_visual_ids(p)
-    live=astro and p["id"] in {"pisot","traffic","mandelbrot"}
+    live=astro and (p["id"] in {"pisot","traffic","mandelbrot"} or (live_review and p["id"]=="math-vizops"))
     visual=island_marker(LIVE_PRIMARY[p["id"]]) if live else (lead_visual(ds[0],href,project=p["title"]) if ds else "")
     return f"""<article class="project-card directory-record{" island-entry" if live else " has-visual" if ds else ""}" id="project-{esc(p['id'])}" data-category="{esc(p['category'])}" data-maturity="{esc(p['maturity'])}" data-decimal-id="{esc(entry['id'])}" data-search-text="{esc(search_text(p))}">
       {visual}
@@ -312,7 +327,7 @@ def field_orbit(p,c,x):
 def metric(value, label, id):
     return f'<div class="metric"><strong id="{esc(id)}">{esc(value)}</strong><span>{esc(label)}</span></div>'
 
-def lab_section(projects, *, standalone=False, astro=False):
+def lab_section(projects, *, standalone=False, astro=False, live_review=False):
     index=idx.load_index()
     lab_id=lambda d: esc(idx.lookup(index,"demo",d)[2]["id"])
     psc = next(p for p in projects if p["id"]=="pisot")
@@ -327,16 +342,16 @@ def lab_section(projects, *, standalone=False, astro=False):
     states,tail,period,repeat = field_orbit(17,2,0)
     residue_grid = "".join(f'<span class="residue {"unvisited" if i not in states else "tail" if states.index(i)<tail else "cycle"}">{i}</span>' for i in range(17))
     seq = '<span class="orbit-arrow">→</span>'.join(f'<span class="orbit-node {"tail" if i<tail else "cycle"}">{x}</span>' for i,x in enumerate(states)) + f'<span class="orbit-arrow">→</span><span class="orbit-node repeat">{repeat} ↻</span>'
-    fold_target = url(fujimoto,"fold-lab") if standalone else "demos/fold-lab.html"
+    fold_target = url(fujimoto,"fold-lab") if standalone and not live_review else "demos/guided/fold-lab.html"
     city_source = url(next(p for p in projects if p["id"]=="traffic"),"city-app")
-    city_target = city_source if standalone else "demos/gridlock-city.html"
-    paper_target = url(fujimoto,"paper-lab") if standalone else "demos/mechanical-metamaterials.html"
+    city_target = city_source if standalone and not live_review else "demos/guided/gridlock-city.html"
+    paper_target = url(fujimoto,"paper-lab") if standalone and not live_review else "demos/guided/mechanical-metamaterials.html"
     orbit_opts = "".join(f'<option value="{p}" {"selected" if p==17 else ""}>{p}</option>' for p in (5,7,11,17,29,37,61,97))
     receipt_rows = "".join(f"""<div class="receipt-row">
         <div><strong>{lane.title()}</strong><span class="gate-chip" id="gate-{lane}" data-state="missing">Missing</span><div class="id-line" id="gate-{lane}-identity">No receipt</div></div>
-        <div class="gate-actions" data-enhance hidden><button type="button" data-gate-event="record" data-lane="{lane}" data-result="passed" aria-label="Record simulated {lane.title()} pass">Pass</button><button type="button" data-gate-event="record" data-lane="{lane}" data-result="failed" aria-label="Record simulated {lane.title()} failure">Fail</button></div>
+        <div class="gate-actions" data-enhance hidden><button {ped.describe("gate-receipt")} type="button" data-gate-event="record" data-lane="{lane}" data-result="passed" aria-label="Record simulated {lane.title()} pass">Pass</button><button {ped.describe("gate-receipt")} type="button" data-gate-event="record" data-lane="{lane}" data-result="failed" aria-label="Record simulated {lane.title()} failure">Fail</button>{ped.trigger("gate-receipt")}</div>
         </div>""" for lane in ("lean","quint"))
-    return f"""
+    output = f"""
     <section class="section lab-section" id="lab" aria-labelledby="lab-title">
       <div class="container">
         <div class="area-heading"><span class="area-code" id="area-40">40–49</span><h2 id="lab-title">Labs</h2></div>
@@ -345,20 +360,20 @@ def lab_section(projects, *, standalone=False, astro=False):
           <div class="lab-category" id="category-41"><code>41</code> Exact dynamics</div>
           <details class="lab-disclosure has-visual live-visual" id="demo-substitution"><summary>{lab_thumb('substitution')}<code id="{lab_id('substitution')}">{lab_id('substitution')}</code><span id="sigma-title">Literal substitution explorer</span></summary>
           <article class="lab-card" aria-labelledby="sigma-title">
-            <div class="preview-box"><span class="preview-label" id="sigma-preview-label">{esc("Complete word ("+str(len(word))+" symbols)" if len(word)<=144 else "First 144 symbols")}</span><div class="tile-grid" id="sigma-word" aria-hidden="true">{tiles}</div><code class="word-readable" id="sigma-word-readout" aria-label="Word preview">{esc(prefix)}</code></div>
+            <div class="preview-box"><div class="ped-inline"><span class="preview-label" id="sigma-preview-label">{esc("Complete word ("+str(len(word))+" symbols)" if len(word)<=144 else "First 144 symbols")}</span>{ped.trigger("sigma-word")}</div><div class="tile-grid" {ped.describe("sigma-word")} id="sigma-word" aria-hidden="true">{tiles}</div><code class="word-readable" id="sigma-word-readout" {ped.describe("sigma-word")} aria-label="Word preview">{esc(prefix)}</code></div>
             <span class="demo-tag">Finite illustration</span>
             <div class="lab-controls" data-enhance hidden>
-              <div class="lab-control"><label for="sigma-k">Parameter k <output id="sigma-k-value" for="sigma-k">3</output></label><input id="sigma-k" type="range" min="2" max="7" value="3" step="1"></div>
-              <div class="lab-control"><label for="sigma-steps">Iterations <output id="sigma-steps-value" for="sigma-steps">3</output></label><input id="sigma-steps" type="range" min="0" max="5" value="3" step="1"></div>
-              <div class="lab-control select-control"><label for="sigma-seed">Seed letter</label><select id="sigma-seed"><option>0</option><option selected>1</option><option>2</option></select></div>
+              <div class="lab-control">{ped.inline("sigma-k", '<label for="sigma-k">Parameter k <output id="sigma-k-value" for="sigma-k">3</output></label>', cls="ped-label-row")}<input id="sigma-k" {ped.describe("sigma-k")} type="range" min="2" max="7" value="3" step="1"></div>
+              <div class="lab-control">{ped.inline("sigma-steps", '<label for="sigma-steps">Iterations <output id="sigma-steps-value" for="sigma-steps">3</output></label>', cls="ped-label-row")}<input id="sigma-steps" {ped.describe("sigma-steps")} type="range" min="0" max="5" value="3" step="1"></div>
+              <div class="lab-control select-control">{ped.inline("sigma-seed", '<label for="sigma-seed">Seed letter</label>', cls="ped-label-row")}<select id="sigma-seed" {ped.describe("sigma-seed")}><option>0</option><option selected>1</option><option>2</option></select></div>
             </div>
             <p class="formula" id="sigma-rule">0 ↦ 1 · 1 ↦ 01112 · 2 ↦ 001</p>
-            <div class="demo-metrics four" aria-live="polite">
+            <div class="ped-corner"><div class="demo-metrics four" {ped.describe("sigma-counts")} aria-live="polite">
               {metric(len(word),"Word length","sigma-length")}{metric(word.count("0"),"Letter 0","sigma-count-0")}{metric(word.count("1"),"Letter 1","sigma-count-1")}{metric(word.count("2"),"Letter 2","sigma-count-2")}
-            </div>
+            </div>{ped.trigger("sigma-counts")}</div>
 
             <div class="matrix-wrap">
-              <table class="matrix"><caption class="small">Incidence matrix M</caption><thead><tr><th scope="col">i / j</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th></tr></thead><tbody><tr><th scope="row">0</th><td>0</td><td>1</td><td>2</td></tr><tr><th scope="row">1</th><td>1</td><td id="sigma-matrix-k">3</td><td>1</td></tr><tr><th scope="row">2</th><td>0</td><td>1</td><td>0</td></tr></tbody></table>
+              <table class="matrix" {ped.describe("sigma-matrix")}><caption class="small">Incidence matrix M {ped.trigger("sigma-matrix")}</caption><thead><tr><th scope="col">i / j</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th></tr></thead><tbody><tr><th scope="row">0</th><td>0</td><td>1</td><td>2</td></tr><tr><th scope="row">1</th><td>1</td><td id="sigma-matrix-k">3</td><td>1</td></tr><tr><th scope="row">2</th><td>0</td><td>1</td><td>0</td></tr></tbody></table>
               <p>Column j counts letters in σₖ(j). det M = 2.</p>
             </div>
             <p class="lab-boundary"><strong>Limit:</strong> finite counts, not a coincidence, uniqueness or spectral proof.</p>
@@ -367,19 +382,19 @@ def lab_section(projects, *, standalone=False, astro=False):
           <details class="lab-disclosure has-visual live-visual" id="demo-field-orbit"><summary>{lab_thumb('field-orbit')}<code id="{lab_id('field-orbit')}">{lab_id('field-orbit')}</code><span id="orbit-title">Prime-field orbit notebook</span></summary>
           <article class="lab-card" aria-labelledby="orbit-title">
             <div class="preview-box">
-              <span class="preview-label">Field residues</span><div id="orbit-grid" class="orbit-grid" aria-hidden="true">{residue_grid}</div>
+              <div class="ped-inline"><span class="preview-label">Field residues</span>{ped.trigger("orbit-grid")}</div><div {ped.describe("orbit-grid")} id="orbit-grid" class="orbit-grid" aria-hidden="true">{residue_grid}</div>
               <div class="orbit-legend"><span><i class="tiny-dot tail"></i> Tail</span><span><i class="tiny-dot cycle"></i> Cycle</span><span><i class="tiny-dot"></i> Not visited</span></div>
-              <span class="preview-label">Ordered orbit → first repeat</span><div id="orbit-sequence" class="orbit-sequence" aria-hidden="true">{seq}</div>
-              <code id="orbit-readable" class="word-readable" aria-label="Ordered orbit">{esc(" → ".join(str(v) for v in states) + " → " + str(repeat) + " (first repeated value)")}</code>
+              <div class="ped-inline"><span class="preview-label">Ordered orbit → first repeat</span>{ped.trigger("orbit-sequence")}</div><div {ped.describe("orbit-sequence")} id="orbit-sequence" class="orbit-sequence" aria-hidden="true">{seq}</div>
+              <code id="orbit-readable" class="word-readable" {ped.describe("orbit-sequence")} aria-label="Ordered orbit">{esc(" → ".join(str(v) for v in states) + " → " + str(repeat) + " (first repeated value)")}</code>
             </div>
             <span class="demo-tag">Exact bounded computation</span>
             <div class="lab-controls" data-enhance hidden>
-              <div class="lab-control select-control"><label for="orbit-p">Prime p</label><select id="orbit-p">{orbit_opts}</select></div>
-              <div class="lab-control"><label for="orbit-c">Parameter c <output id="orbit-c-value" for="orbit-c">2</output></label><input id="orbit-c" type="range" min="0" max="16" value="2" step="1"></div>
-              <div class="lab-control"><label for="orbit-seed">Start x <output id="orbit-seed-value" for="orbit-seed">0</output></label><input id="orbit-seed" type="range" min="0" max="16" value="0" step="1"></div>
+              <div class="lab-control select-control">{ped.inline("orbit-prime", '<label for="orbit-p">Prime p</label>', cls="ped-label-row")}<select id="orbit-p" {ped.describe("orbit-prime")}>{orbit_opts}</select></div>
+              <div class="lab-control">{ped.inline("orbit-c", '<label for="orbit-c">Parameter c <output id="orbit-c-value" for="orbit-c">2</output></label>', cls="ped-label-row")}<input id="orbit-c" {ped.describe("orbit-c")} type="range" min="0" max="16" value="2" step="1"></div>
+              <div class="lab-control">{ped.inline("orbit-seed", '<label for="orbit-seed">Start x <output id="orbit-seed-value" for="orbit-seed">0</output></label>', cls="ped-label-row")}<input id="orbit-seed" {ped.describe("orbit-seed")} type="range" min="0" max="16" value="0" step="1"></div>
             </div>
             <p class="formula" id="orbit-rule">x ↦ x² + 2 (mod 17)</p>
-            <div class="demo-metrics" aria-live="polite">{metric(tail,"Tail μ","orbit-tail")}{metric(period,"Period λ","orbit-period")}{metric(str(len(states))+"/17","Visited residues","orbit-visited")}</div>
+            <div class="ped-corner"><div class="demo-metrics" {ped.describe("orbit-metrics")} aria-live="polite">{metric(tail,"Tail μ","orbit-tail")}{metric(period,"Period λ","orbit-period")}{metric(str(len(states))+"/17","Visited residues","orbit-visited")}</div>{ped.trigger("orbit-metrics")}</div>
             <p class="lab-boundary"><strong>Limit:</strong> exact finite orbit, not an analytic Mandelbrot result or Mojo receipt.</p>
             <div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','finite-kernels')[2],standalone=standalone)}">Research</a>{outside(url(finite,"orbit"),"Orbit contract")}</div>
           </article></details>
@@ -392,18 +407,18 @@ def lab_section(projects, *, standalone=False, astro=False):
             <p class="small">Both receipts must match the current source and policy.</p>
             <div class="gate-layout">
               <div class="gate-block">
-                <div class="gate-revisions"><div><span>Source identity</span><strong id="gate-source">S1</strong></div><div><span>Policy identity</span><strong id="gate-policy">P1</strong></div></div>
-                <div class="gate-actions" data-enhance hidden><button type="button" data-gate-event="revise-source">Revise source</button><button type="button" data-gate-event="revise-policy">Revise policy</button><button type="button" data-gate-event="reset">Reset</button></div>
+                <div class="gate-revisions" {ped.describe("gate-revision")}><div><span>Source identity</span><strong id="gate-source">S1</strong></div><div><span>Policy identity</span><strong id="gate-policy">P1</strong></div></div>
+                <div class="gate-actions" data-enhance hidden><button type="button" data-gate-event="revise-source" {ped.describe("gate-revision")}>Revise source</button><button type="button" data-gate-event="revise-policy" {ped.describe("gate-revision")}>Revise policy</button><button type="button" data-gate-event="reset" {ped.describe("gate-revision")}>Reset</button>{ped.trigger("gate-revision")}</div>
                 <p class="small muted">Pass both lanes, verify, then revise the source.</p>
-                <div class="gate-actions" data-enhance hidden><button class="verify-button" type="button" data-gate-event="verify">Try verification</button></div>
+                <div class="gate-actions" data-enhance hidden><button class="verify-button" type="button" data-gate-event="verify" {ped.describe("gate-verify")}>Try verification</button>{ped.trigger("gate-verify")}</div>
               </div>
               <div class="gate-block">
                 <div class="receipt-table" aria-label="Simulated verification observations">{receipt_rows}</div>
-                <div class="gate-status" aria-live="polite" aria-atomic="true">
+                <div class="ped-corner"><div class="gate-status" {ped.describe("gate-status")} aria-live="polite" aria-atomic="true">
                   <div><small>Verification flag</small><span id="gate-verified" class="gate-chip" data-state="missing">Not verified</span><small id="gate-eligible">Not eligible</small></div>
                   <div><small>Domain authority</small><strong id="gate-authority">Unchanged · none</strong></div>
                   <div class="message" id="gate-message">No verification receipts recorded.</div>
-                </div>
+                </div>{ped.trigger("gate-status")}</div>
               </div>
             </div>
             <p class="lab-boundary"><strong>Limit:</strong> simulated receipts only. No proofs, signatures or authority.</p>
@@ -422,6 +437,13 @@ def lab_section(projects, *, standalone=False, astro=False):
         </div>
       </div>
     </section>"""
+    # The lab generator has a flat list of native lab disclosures. The
+    # wrapper reserves the summary's help target without nesting buttons.
+    def with_help(match):
+        before,d,summary,content=match.groups()
+        key="poster-"+d
+        return f'<div class="ped-disclosure">{before}<summary {ped.describe(key)}>{summary}</summary>{content}</details>{ped.trigger(key)}</div>'
+    return re.sub(r'(<details class="lab-disclosure[^"]*" id="demo-([a-z-]+)">)<summary>(.*?)</summary>(.*?)</details>',with_help,output,flags=re.S)
 
 def data_uri(path, mime="application/json"):
     return "data:"+mime+";base64,"+base64.b64encode(path.read_bytes()).decode("ascii")
@@ -446,20 +468,24 @@ def nav_tree(index,data,*,prefix="",current=None,standalone=False):
 def document(data,index,body,*,current=None,standalone=False):
     profile=data["profile"]
     snap=date.fromisoformat(profile["snapshot"]).strftime("%d %b %Y")
-    prefix="" if current is None else "../"
-    home="#top" if current is None else "../index.html"
-    index_href="#projects" if current is None else "../index.html#projects"
-    lab_href="#lab" if current is None else "../index.html#lab"
+    prefix="../" if current and current["kind"]=="project" else ""
+    home="#top" if current is None else prefix+"index.html"
+    index_href="#projects" if current is None else prefix+"index.html#projects"
+    lab_href="#lab" if current is None else prefix+"index.html#lab"
+    glossary_href="#glossary" if standalone else prefix+"glossary.html"
     search_id="project-search" if current is None else "record-search"
     action="#projects" if standalone else prefix+"index.html#projects"
     title=profile["name"]+" — Research register" if current is None else current["id"]+" "+idx.title_for(current,data)+" | "+profile["name"]
+    has_glossary='id="glossary-filters"' in body
     if standalone:
-        style="<style>\n"+(ROOT/"assets/styles.css").read_text()+"\n</style>"
-        script="<script>\n"+(ROOT/"assets/models.js").read_text()+"\n</script>\n<script>\n"+(ROOT/"assets/site.js").read_text()+"\n</script>"
+        style="<style>\n"+(ROOT/"assets/styles.css").read_text()+"\n</style>"+ped.inline_css()+"<style>\n"+(ROOT/"assets/glossary.css").read_text()+"\n</style>"
+        script="<script>\n"+(ROOT/"assets/models.js").read_text()+"\n</script>\n<script>\n"+(ROOT/"assets/site.js").read_text()+"\n</script>"+ped.inline_script()
+        if has_glossary: script+="<script>\n"+(ROOT/"assets/glossary.js").read_text()+"\n</script>"
         metadata=data_uri(CATALOG)
     else:
-        style=f'<link rel="stylesheet" href="{prefix}assets/styles.css"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">'
-        script=f'<script defer src="{prefix}assets/models.js"></script><script defer src="{prefix}assets/site.js"></script>'
+        style=f'<link rel="stylesheet" href="{prefix}assets/styles.css"><link rel="stylesheet" href="{prefix}assets/pedagogy.css"><link rel="stylesheet" href="{prefix}assets/glossary.css"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">'
+        script=f'<script defer src="{prefix}assets/models.js"></script><script defer src="{prefix}assets/site.js"></script><script defer src="{prefix}assets/pedagogy.js"></script>'
+        if has_glossary: script+=f'<script defer src="{prefix}assets/glossary.js"></script>'
         metadata=prefix+"data/projects.json"
     tree=nav_tree(index,data,prefix=prefix,current=current,standalone=standalone)
     return "\n".join(line.rstrip() for line in f"""<!doctype html>
@@ -483,11 +509,11 @@ def document(data,index,body,*,current=None,standalone=False):
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="{esc(home)}"><span class="brand-mark" aria-hidden="true">LB</span><span><strong>{esc(profile["name"])}</strong></span></a>
-    <nav class="header-links" aria-label="Primary links"><a href="{esc(index_href)}">Index</a><a href="{esc(lab_href)}">Labs</a>{outside(profile["github"],"GitHub")}</nav>
+    <nav class="header-links" aria-label="Primary links"><a href="{esc(index_href)}">Index</a><a href="{esc(lab_href)}">Labs</a><a href="{esc(glossary_href)}">Glossary</a>{outside(profile["github"],"GitHub")}</nav>
     <form class="site-search" id="site-search-form" role="search" action="{esc(action)}" method="get" data-enhance hidden>
       <label class="visually-hidden" for="{search_id}">Search work by ID or keyword</label>
-      <input type="search" id="{search_id}" name="q" placeholder="Search" autocomplete="off">
-      <button type="submit">Find</button><kbd title="Press slash to focus search">/</kbd>
+      <input {ped.describe("register-search")} type="search" id="{search_id}" name="q" placeholder="Search" autocomplete="off">
+      <button {ped.describe("register-search")} type="submit">Find</button><kbd title="Press slash to focus search">/</kbd>{ped.trigger("register-search")}
     </form>
   </div>
 </header>
@@ -498,7 +524,8 @@ def document(data,index,body,*,current=None,standalone=False):
   <details class="mobile-index"><summary>Contents</summary>{tree}</details>
   <main class="document" id="main">{body}</main>
 </div>
-<footer class="site-footer"><div class="footer-inner"><span>Sources checked {esc(snap)} · Private preview</span><nav aria-label="Footer"><a href="{esc(home)}">Top</a><a href="{esc(metadata)}" download="projects.json">Data</a></nav></div></footer>
+<footer class="site-footer"><div class="footer-inner"><span>Sources checked {esc(snap)} · Private preview</span><nav aria-label="Footer"><a href="{esc(home)}">Top</a><span class="ped-inline"><a {ped.describe("register-data")} href="{esc(metadata)}" download="projects.json">Data</a>{ped.trigger("register-data")}</span></nav></div></footer>
+{ped.shell(ped.page_keys(body, extra=("register-search","register-data")))}
 {script}
 </body>
 </html>
@@ -529,31 +556,32 @@ def evidence_and_approach(data,index,*,standalone=False):
       </details>
       <details id="metadata" class="note-record"><summary><code id="02.12">02.12</code><span>Data</span></summary>
         <div class="note-content">
-          <p>{len(projects)} projects · {sum(len(p["claims"]) for p in projects)} claims · {source_count} sources</p>
-          <ul class="metadata-links">
+          <div class="ped-inline"><p>{len(projects)} projects · {sum(len(p["claims"]) for p in projects)} claims · {source_count} sources</p>{ped.trigger("register-data")}</div>
+          <ul class="metadata-links" {ped.describe("register-data")}>
             <li><a href="{esc(link('data/projects.json'))}" download="projects.json">Projects (JSON)</a></li>
             <li><a href="{esc(link('data/projects.schema.json'))}" download="projects.schema.json">Project schema (JSON)</a></li>
             <li><a href="{esc(link('data/decimal-index.json'))}" download="decimal-index.json">Index (JSON)</a></li>
             <li><a href="{esc(link('data/decimal-index.schema.json'))}" download="decimal-index.schema.json">Index schema (JSON)</a></li>
-            <li><a href="{esc(link('data/visual-previews.json'))}" download="visual-previews.json">Visuals (JSON)</a></li><li><a href="{esc(link('data/island-provenance.json'))}" download="island-provenance.json">Island provenance (JSON)</a></li>
+            <li><a href="{esc(link('data/visual-previews.json'))}" download="visual-previews.json">Visuals (JSON)</a></li><li><a href="{esc(link('data/island-provenance.json'))}" download="island-provenance.json">Island provenance (JSON)</a></li><li><a href="{esc(link('data/pedagogy-lab-provenance.json'))}" download="pedagogy-lab-provenance.json">Guided lab provenance (JSON)</a></li>
             {'' if standalone else '<li><a href="data/record-index.csv" download="record-index.csv">Index (CSV)</a></li><li><a href="data/project-index.csv" download="project-index.csv">Projects (CSV)</a></li>'}
           </ul>
         </div>
       </details>
+      <a class="glossary-entry-link" href="{'#glossary' if standalone else 'glossary.html'}"><code id="02.13">02.13</code> Glossary &amp; terminology</a>
     </section>"""
 
 
-def render(data, *, standalone=False, astro=False):
+def render(data, *, standalone=False, astro=False, live_review=False):
     index=idx.validate_index(idx.load_index(),data)
     p=data["profile"]; projects=data["projects"]; by_id={q["id"]:q for q in projects}
-    category_buttons='<button type="button" data-category-filter="all" aria-pressed="true">All</button>'+"".join(f'<button type="button" data-category-filter="{esc(cat["id"])}" aria-pressed="false">{esc(cat["short"])}</button>' for cat in data["categories"])
+    category_buttons=f'<button {ped.describe("register-discipline")} type="button" data-category-filter="all" aria-pressed="true">All</button>'+"".join(f'<button {ped.describe("register-discipline")} type="button" data-category-filter="{esc(cat["id"])}" aria-pressed="false">{esc(cat["short"])}</button>' for cat in data["categories"])
     maturity_options="".join(f'<option value="{esc(m["id"])}">{esc(m["label"])}</option>' for m in data["maturities"])
     groups=[]
     for a in index["areas"]:
         if a["id"] not in idx.AREA_DISCIPLINE: continue
         cats=[]
         for cat in a["categories"]:
-            rows="".join(card(by_id[e["target"]],e,data,standalone=standalone,astro=astro) for e in cat["entries"])
+            rows="".join(card(by_id[e["target"]],e,data,standalone=standalone,astro=astro,live_review=live_review) for e in cat["entries"])
             cats.append(f'<div class="directory-category" id="category-{esc(cat["id"])}" data-index-category="{esc(cat["id"])}"><h3 class="category-heading"><code>{esc(cat["id"])}</code>{esc(cat["title"])}</h3><div class="project-grid">{rows}</div></div>')
         groups.append(f'<section class="directory-area" id="area-{esc(a["id"])}" data-index-area="{esc(a["id"])}"><header class="area-heading"><span class="area-code">{esc(idx.span(a))}</span><h2>{esc(AREA_LABELS[a["id"]])}</h2></header>{"".join(cats)}</section>')
     other=[]
@@ -570,17 +598,24 @@ def render(data, *, standalone=False, astro=False):
     </section>
     <section class="directory" id="projects" aria-labelledby="projects-title">
       <span id="work" class="anchor-alias"></span><span id="01.12" class="anchor-alias"></span><h2 id="projects-title" class="visually-hidden">Index</h2>
-      <div class="filters" data-enhance hidden><div class="category-buttons" role="group" aria-label="Project discipline">{category_buttons}</div>
-        <div class="filter-fields"><label class="field-label" for="maturity-filter"><span class="visually-hidden">Maturity</span><select id="maturity-filter"><option value="all">All maturities</option>{maturity_options}</select></label><button class="clear-button" id="clear-filters" type="button">Reset</button></div></div>
+      <div class="filters" data-enhance hidden><div class="category-buttons" role="group" aria-label="Project discipline">{category_buttons}{ped.trigger("register-discipline")}</div>
+        <div class="filter-fields"><span class="ped-inline"><label class="field-label" for="maturity-filter"><span class="visually-hidden">Maturity</span><select id="maturity-filter" {ped.describe("register-maturity")}><option value="all">All maturities</option>{maturity_options}</select></label>{ped.trigger("register-maturity")}</span><span class="ped-action"><button {ped.describe("register-reset")} class="clear-button" id="clear-filters" type="button">Reset</button>{ped.trigger("register-reset")}</span></div></div>
       <div class="results-bar"><strong id="result-count" aria-live="polite">{len(projects)} of {len(projects)} projects</strong><a href="#evidence">Maturity</a></div>
       <div id="other-record-results" class="other-results" hidden><h3>Matches</h3><ul>{"".join(other)}</ul></div>
       <div class="no-results" id="no-projects" hidden>No matches.</div>
       {"".join(groups)}
     </section>
-    {lab_section(projects,standalone=standalone,astro=astro)}
+    {lab_section(projects,standalone=standalone,astro=astro,live_review=live_review)}
     {evidence_and_approach(data,index,standalone=standalone)}
     """
+    body=re.sub(r'<a (?=[^>]*\bdownload=")',lambda _:f'<a {ped.describe("register-data")} ',body)
+    if standalone: body+=gl.render_section(data,terminology.audit(),ped,standalone=True,embedded=True)
     return document(data,index,body,standalone=standalone)
+
+def render_glossary(data,index):
+    entry=idx.lookup(index,"section","glossary")[2]
+    body=gl.render_section(data,terminology.audit(),ped)
+    return document(data,index,body,current=entry)
 
 def render_record(data,index,entry,*,astro=False):
     p=next(p for p in data["projects"] if p["id"]==entry["target"])
@@ -634,17 +669,21 @@ def main():
     data=validate(load_catalog())
     index=idx.validate_index(idx.load_index(),data)
     products={ROOT/"index.html":render(data),ROOT/"data/project-index.csv":render_csv(data),ROOT/"data/record-index.csv":render_register_csv(data,index)}
+    products[ROOT/"glossary.html"]=render_glossary(data,index)
+    products.update(terminology.products())
     records=ROOT/"records"
     for _,_,entry in idx.entries(index):
         if entry["kind"]=="project": products[records/(entry["id"]+".html")]=render_record(data,index,entry)
     unexpected=set(records.glob("*.html"))-products.keys()
     require(not unexpected,"unexpected generated record pages; review IDs before removing or renaming")
+    products.update(pedagogy_labs.products())
     for path,content in products.items():
+        content=content if isinstance(content,bytes) else content.encode("utf-8")
         if args.check:
-            require(path.is_file() and path.read_text(encoding="utf-8")==content,f"generated file differs: {path.relative_to(ROOT)}")
+            require(path.is_file() and path.read_bytes()==content,f"generated file differs: {path.relative_to(ROOT)}")
         else:
             path.parent.mkdir(parents=True,exist_ok=True)
-            path.write_text(content,encoding="utf-8",newline="\n")
+            path.write_bytes(content)
     if args.preview:
         path=args.preview.resolve()
         require(path != ROOT/"index.html","preview must not replace generated index")

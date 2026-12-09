@@ -1,0 +1,557 @@
+{
+  "register-search": {
+    "title": "Find by ID or keyword",
+    "what": "Search the numbered register by an exact ID (such as 44.13) or words; Find shows the results, and / focuses search.",
+    "why": "Permanent IDs let you revisit work without changing its address."
+  },
+  "register-discipline": {
+    "title": "Discipline filter",
+    "what": "Choose All, Research, Software or Cooperative infrastructure.",
+    "why": "Compare projects of the same kind; filtering never renumbers a record."
+  },
+  "register-maturity": {
+    "title": "Evidence maturity",
+    "what": "Choose the kind of evidence: formal, finite, tested, prototype or draft.",
+    "why": "These labels distinguish scope, not quality or a single ranking."
+  },
+  "register-reset": {
+    "title": "Reset filters",
+    "what": "Clear the search and return both filters to All.",
+    "why": "Restore the complete catalogue without changing any record."
+  },
+  "register-data": {
+    "title": "Catalogue data",
+    "what": "Download the local catalogue, its register, schemas and source metadata.",
+    "why": "Check the stable IDs, evidence boundaries and provenance independently."
+  },
+  "poster-substitution": {
+    "title": "Literal substitution",
+    "what": "Each colored tile is a letter in a finite iterate of the substitution; only a bounded prefix is shown.",
+    "why": "Exact rewriting and counts can be checked separately from the unresolved spectral and coincidence questions."
+  },
+  "poster-field-orbit": {
+    "title": "Prime-field orbit",
+    "what": "The diagram shows residues visited by x ↦ x² + c modulo a prime, distinguishing the tail and eventual cycle.",
+    "why": "The finite state space makes the first repeat and period exact; this is not a complex Mandelbrot theorem."
+  },
+  "poster-evidence-gate": {
+    "title": "Evidence lifecycle",
+    "what": "Source and policy revisions, two simulated receipts and a verification gate.",
+    "why": "Current passing evidence is necessary for this toy gate; it does not grant signatures, authority or execute verification."
+  },
+  "poster-fold-lab": {
+    "title": "Fujimoto fold construction",
+    "what": "Construction creases and intersections realize mathematical division programs.",
+    "why": "Compare exact rational division and modeled convergence, not measured accuracy of physical folds."
+  },
+  "poster-paper-motifs": {
+    "title": "Paper motifs",
+    "what": "Matched polygonal twist crease patterns and local witnesses for 7, 9, 12 and 30 sides.",
+    "why": "Compare local geometry and gluing without assuming global layer order, continuous motion, thickness or structural safety."
+  },
+  "poster-upstream-orbit": {
+    "title": "Rauzy torus diagnostic",
+    "what": "A projected torus and wrapped orbit with colored sample points from the pinned PSC viewer.",
+    "why": "Compare translation and discrete return geometry; this is not a covering-degree or Pisot substitution proof."
+  },
+  "poster-bml": {
+    "title": "BML traffic torus",
+    "what": "East- and north-going cars on a periodic grid from a fixed seed.",
+    "why": "The alternating exact half-steps reveal congestion and jamming under the stated rules, not a forecast of road traffic."
+  },
+  "poster-mandelbrot-wake": {
+    "title": "Mandelbrot wake",
+    "what": "A bounded escape-time backdrop for a rational wake and its exact doubling residues.",
+    "why": "Exact fractions describe the finite combinatorics; the raster, root location and ray strokes are numerical or schematic."
+  },
+  "poster-mandelbrot-atlas": {
+    "title": "Ray address atlas",
+    "what": "The archived catalogue's numerical parameter placements beside exact residue and separator data.",
+    "why": "Link finite identities to display locations without claiming landing, localization, existence or C1."
+  },
+  "poster-gridlock-city": {
+    "title": "Gridlock City",
+    "what": "Six baked OpenStreetMap street windows and a cell-based traffic simulator.",
+    "why": "Compare finite rule and signal effects on street graphs; these are not measured travel conditions."
+  },
+  "sigma-k": {
+    "title": "Parameter k",
+    "what": "Choose how many 1s occur in σₖ(1) = 0 1ᵏ 2; the other two rules stay fixed.",
+    "why": "Changes one entry of the incidence matrix and the exact word growth."
+  },
+  "sigma-steps": {
+    "title": "Iterations",
+    "what": "Apply the substitution simultaneously to every letter this many times.",
+    "why": "Inspect growth from the same seed; the displayed prefix may be shorter than the whole word."
+  },
+  "sigma-seed": {
+    "title": "Seed letter",
+    "what": "Choose the initial one-letter word 0, 1 or 2.",
+    "why": "Compare finite iterates of the same rules from different starts."
+  },
+  "sigma-word": {
+    "title": "Word preview",
+    "what": "Read the first at most 144 symbols in order, by color and letter.",
+    "why": "Rewriting is exact; a truncated prefix cannot establish a global property."
+  },
+  "sigma-counts": {
+    "title": "Letter counts",
+    "what": "Length and counts of 0, 1 and 2 include the entire finite word, not just visible tiles.",
+    "why": "They separate exact finite growth from the visual sampling limit."
+  },
+  "sigma-matrix": {
+    "title": "Incidence matrix",
+    "what": "Column j counts each letter i in the image σₖ(j).",
+    "why": "Multiplying a count vector by M gives the next counts; det M = 2 is not a spectral proof."
+  },
+  "orbit-prime": {
+    "title": "Prime p",
+    "what": "Choose the modulus, so the state space is the p residues of a prime field.",
+    "why": "Every deterministic orbit repeats within a finite set; changing p changes that set."
+  },
+  "orbit-c": {
+    "title": "Parameter c",
+    "what": "Change the additive constant in x ↦ x² + c (mod p).",
+    "why": "Compare how the same finite state space yields different tails and cycles."
+  },
+  "orbit-seed": {
+    "title": "Start x",
+    "what": "Choose the initial residue before the first iteration.",
+    "why": "Even at fixed p and c, the start can select a different tail or cycle."
+  },
+  "orbit-grid": {
+    "title": "Residue grid",
+    "what": "Each integer is a field residue; tail, cycle and unvisited cells are colored separately.",
+    "why": "Shows which finite states the orbit visits, not positions in a continuous parameter plane."
+  },
+  "orbit-sequence": {
+    "title": "Ordered orbit",
+    "what": "Arrows show successive iterates until the first repeated value.",
+    "why": "The repeat identifies exactly where the tail ends and the periodic cycle begins."
+  },
+  "orbit-metrics": {
+    "title": "Orbit invariants",
+    "what": "μ counts the steps before the cycle; λ is the cycle length; visited counts distinct residues.",
+    "why": "These are exact bounded computations, not analytic Mandelbrot or Mojo receipts."
+  },
+  "gate-revision": {
+    "title": "Source, policy and reset",
+    "what": "Revise source or policy increments that identity and makes old receipts stale; Reset clears the simulation.",
+    "why": "An earlier pass cannot certify a changed source or policy."
+  },
+  "gate-receipt": {
+    "title": "Simulated receipt",
+    "what": "Pass or Fail records an observation for this lane (Lean or Quint) at the current identities.",
+    "why": "Both current passing lanes are required; no actual checker or signature runs."
+  },
+  "gate-verify": {
+    "title": "Try verification",
+    "what": "Ask the simulated gate to accept only if both current receipts passed.",
+    "why": "Verification eligibility is separate from domain authority; this cannot authorize a real action."
+  },
+  "gate-status": {
+    "title": "Gate result",
+    "what": "The lane chips, verification flag and authority field show current, stale, failed or missing evidence.",
+    "why": "Make refusal and invalidation visible instead of treating an old pass as authority."
+  },
+  "torus-view": {
+    "title": "Embedded orbit view",
+    "what": "The left view shows the selected torus or quotient cube. Drag or use arrow keys to rotate; +/− zoom and Home resets.",
+    "why": "The wrap geometry is visualized using certified-floor approximations for ternary frequencies, not a covering proof."
+  },
+  "torus-flat": {
+    "title": "Identified square / return section",
+    "what": "Opposite edges of the square are identified. In T² the line is a translation display (ternary interpolation); in T³ this panel is the discrete return section.",
+    "why": "Both panels use one trace clock. Colored integer samples are named return evidence; the yellow marker follows the current position or return."
+  },
+  "torus-camera": {
+    "title": "Camera and surface",
+    "what": "Angle turns the view, Tilt changes elevation, Zoom changes size, Surface changes opacity, and Reset view restores the camera.",
+    "why": "These are display choices only; they do not change the underlying orbit."
+  },
+  "torus-model": {
+    "title": "Substitution",
+    "what": "Select Fibonacci, Tribonacci, Flipped Tribonacci or Smith, with the displayed literal rules.",
+    "why": "Compare associated translation directions and named samples; the nonunit solenoid case is not represented by this torus."
+  },
+  "torus-geometry": {
+    "title": "Geometry",
+    "what": "Choose the 2-torus embedding or the 3-torus quotient cube where supported; the right panel changes with it.",
+    "why": "Separate the continuous Fibonacci leaf, ternary T² interpolation and reverse-oriented T³ line with its discrete return section."
+  },
+  "torus-time": {
+    "title": "Trace length",
+    "what": "Choose the displayed trace time, shared by both views; the displayed coordinates and markers update.",
+    "why": "Inspect wrap crossings and finite prefixes without changing the model."
+  },
+  "torus-play": {
+    "title": "Playback",
+    "what": "Play/Pause advances or holds trace time; Restart returns it to the beginning.",
+    "why": "Playback only scrubs the same diagnostic, not new theorem evidence."
+  },
+  "torus-returns": {
+    "title": "All returns",
+    "what": "Show all 8,192 named integer return samples when available instead of the prefix at the current time.",
+    "why": "Compare discrete evidence with the interpolated line; samples alone do not certify density or covering degree."
+  },
+  "torus-source": {
+    "title": "Math, source and engine",
+    "what": "The disclosure gives the equation, frequency floors and source hashes; engine/performance labels describe the renderer and CPU submission sample.",
+    "why": "The same evidence is used with WebGL or canvas; a rendering rate is not a GPU completion or mathematical result."
+  },
+  "bml-views": {
+    "title": "Torus or real streets",
+    "what": "Torus shows a periodic grid; Real streets opens the local Gridlock City lab with baked street graphs.",
+    "why": "Compare the ideal lattice rule with a finite street model, not a road prediction."
+  },
+  "bml-board": {
+    "title": "Traffic grid and readouts",
+    "what": "Orange moves east, blue north, in alternating half-steps; opposite sides wrap. Readouts count half-steps, moves and next phase.",
+    "why": "The finite engine commits exact states; animation only interpolates between them."
+  },
+  "bml-run": {
+    "title": "Traffic playback",
+    "what": "Play/Pause runs or holds the update loop; Step commits one half-step; Reset restores the chosen seeded initial grid.",
+    "why": "Observe adjacent states, distinguish stable jams from a paused display, and repeat an experiment."
+  },
+  "bml-rule": {
+    "title": "Classic or Train",
+    "what": "Classic moves a car into a cell empty before its half-step; Train also permits queues or a full straight ring to move together.",
+    "why": "The change isolates the rule's effect on congestion."
+  },
+  "bml-density": {
+    "title": "Density",
+    "what": "Choose the probability of an occupied starting cell, split equally between east and north.",
+    "why": "Compare loading levels under the same seeded initialization; the realized count is finite."
+  },
+  "bml-rate": {
+    "title": "Rate",
+    "what": "Set the animation's half-steps per second.",
+    "why": "Change viewing speed without changing the transition rule."
+  },
+  "bml-grid": {
+    "title": "Grid size",
+    "what": "Choose the dimensions of the periodic lattice.",
+    "why": "Changing dimensions changes the finite state space and wrap lengths."
+  },
+  "bml-seed": {
+    "title": "Seed",
+    "what": "Advance the seeded random initialization number and reset the state.",
+    "why": "Repeat a configuration or compare another arrangement without changing the density law."
+  },
+  "wake-raster": {
+    "title": "Numerical wake backdrop",
+    "what": "The raster colors bounded escape-time computations; rays and the shown root location are schematic/numerical.",
+    "why": "Use the exact fractions and cycle beside it for combinatorics; the image is not a membership or landing proof."
+  },
+  "wake-cycle": {
+    "title": "Doubling cycle and exact fractions",
+    "what": "The residues follow x ↦ 2x modulo 2^q−1; highlighted endpoints, the p/q label and binary word are the source's exact data.",
+    "why": "The circular drawing depicts the finite sequence, not spatial ray geometry; the landing relation is imported."
+  },
+  "wake-q": {
+    "title": "Denominator q",
+    "what": "Choose the denominator of a reduced p/q wake label. This determines the period and residue modulus 2^q−1.",
+    "why": "Compare exact cycles of different lengths."
+  },
+  "wake-p": {
+    "title": "Numerator p",
+    "what": "Choose a numerator coprime to the current q.",
+    "why": "Changes the rotation label, exact characteristic pair and binary word."
+  },
+  "wake-backdrop": {
+    "title": "Numerical backdrop",
+    "what": "Toggle only the escape-time image and schematic ray drawing.",
+    "why": "The exact cycle persists, so finite combinatorial facts can be read without numerical placement."
+  },
+  "atlas-header": {
+    "title": "Atlas scope",
+    "what": "Counts show the archived traced address rows, displayed component groups and emitted separator graphs.",
+    "why": "Rows are not necessarily distinct parameters or newly certified components."
+  },
+  "atlas-source-row": {
+    "title": "Inspect source row",
+    "what": "Choose a catalogue address (preperiod, period under doubling), component, tuning or exclusion row; the plane, circle and inspector link by source identity.",
+    "why": "Keyboard and touch can select any row, even when its numerical point is crowded or unavailable; no nearest-centre guessing."
+  },
+  "atlas-tip": {
+    "title": "Tip 1/2",
+    "what": "Select the declared 1/2 ray linked by the crosswalk to the recorded tip package.",
+    "why": "Only that declared link binds the incidence evidence; it does not generalize to other points."
+  },
+  "atlas-plane": {
+    "title": "Parameter plane",
+    "what": "The escape-time raster is bounded to the archived 180-iteration computation. Dots and boxes indicate archived numerical placements; click a marker or use Inspect source row.",
+    "why": "A picture locates data approximately; tiny diamonds are not scaled enclosures, and no new landing or existence claim follows."
+  },
+  "atlas-layers": {
+    "title": "Visible layers",
+    "what": "Catalogue rays show traced address rows; Components show centre groups; Tunings show tuned placements; Exclusion boxes show rational box records. Toggle layers independently.",
+    "why": "Separates types of evidence; selected marks remain visible and hidden layers do not delete rows."
+  },
+  "atlas-focus": {
+    "title": "Focus / full view",
+    "what": "Crop the same raster around the selected numerical placement, or return to the full extent.",
+    "why": "Zoom changes the display only; no additional resolution or certificate is computed."
+  },
+  "atlas-circle": {
+    "title": "Exact address circle",
+    "what": "Filled catalogue residues and hollow forward-closure residues under doubling. Blue chords are tagged separator pairs; orange pairs never separate under iteration; heavy orange marks cyclic sinks.",
+    "why": "The finite counts distinguish undecided-now pairs, merging sinks and boundary/interior cycles. Obstruction-free is relative to the declared prefix; landing tags are imported, and chord placement is display only."
+  },
+  "atlas-scope": {
+    "title": "Circle scope",
+    "what": "Show only the selected fractions or one emitted graph for a specified (preperiod, period), modulus and separator prefix.",
+    "why": "A graph exists only where emitted; a different scope need not have the same address set or obstruction status."
+  },
+  "atlas-vertex": {
+    "title": "Select a graph vertex",
+    "what": "Choose a residue from the native selector or a point on the circle. The inspector finds matching exact source rows, if any.",
+    "why": "An unmatched or multiply matched vertex stays unavailable or requires a choice rather than inferring a placement."
+  },
+  "atlas-inspector": {
+    "title": "Selected source row",
+    "what": "Read the row's fraction/type, component name or tuning inputs, rational exclusion bounds, trace flag, and available kneading/internal address. Choose among related rows if shown.",
+    "why": "Exact identities and rational bounds are separate from approximate coordinates and the archived numerical agreement flag; exclusion is not existence."
+  },
+  "atlas-incidence": {
+    "title": "Finite incidence package",
+    "what": "The recorded RootHandle, RayAddressSet and RationalBox connect to one PointVertex. The package records these three incidence roles, validity and source IDs.",
+    "why": "This finite association uses the declared tip link, not proximity on the plane or a geometric-point proof. Packaging is not theorem acceptance."
+  },
+  "atlas-width": {
+    "title": "Incidence half-width",
+    "what": "Choose one of four recorded dyadic half-widths, including width 1. This selects the tip; these are not the plane's exclusion boxes.",
+    "why": "The wide control refuses contraction/package with ambiguous exclusions; a narrow packaged row still does not establish C1."
+  },
+  "atlas-gates": {
+    "title": "Recorded gates",
+    "what": "Krawczyk tests contraction; exclusions count forbidden collisions; ray → critical type records the offset. Replay, theorem import, certificate emission and C1 are separate flags.",
+    "why": "All four rows lack accepted theorem import, emitted certificate and C1 proof; do not promote a finite package."
+  },
+  "atlas-tables": {
+    "title": "Exact tables",
+    "what": "Choose counts (formula vs enumeration), catalogue lists, kneading (binary itinerary), tuning (address substitution) or separated density (rational share and residue for a prefix).",
+    "why": "Read exact finite combinatorics without trusting numerical placement; the exact export also includes separator graphs and incidence."
+  },
+  "atlas-download": {
+    "title": "Atlas JSON exports",
+    "what": "Exact JSON downloads all seven recovered emitter sections; Full snapshot includes numerical placements, exclusions, raster metadata and provenance.",
+    "why": "Keep exact and display data distinguishable; export works locally, with no new emitter run."
+  },
+  "atlas-provenance": {
+    "title": "Source provenance",
+    "what": "The archived run, revisions, hashes and component crosswalk matching are disclosed here.",
+    "why": "The full recovered hash matches the recorded stamp prefix; no new Mojo run or theorem proof is claimed."
+  },
+  "fold-method": {
+    "title": "Division method",
+    "what": "Inner point, 45° line and Increasing draw different crease constructions for φ(a) = 1/(1+a).",
+    "why": "Compare their common exact division rather than treating the drawings as independent measured results."
+  },
+  "fold-division-input": {
+    "title": "Starting division",
+    "what": "n is the number of existing equal divisions; k selects the existing crease at k/n.",
+    "why": "The new modeled mark n/(n+k) can be predicted exactly from the input fraction."
+  },
+  "fold-division": {
+    "title": "Division diagram and readout",
+    "what": "The red intersection and new division crease are drawn from the selected construction; the readout includes the input, complement and decimal.",
+    "why": "The identity is mathematical; line locations and decimals are display approximations, not paper measurements."
+  },
+  "fold-convergence-input": {
+    "title": "Target, guess and rounds",
+    "what": "Choose thirds or fifths, vary the initial normalized mark B₁, and set how many rounds to model.",
+    "why": "Compare error contraction (1/4 versus 3/8 per modeled round) under different starting guesses."
+  },
+  "fold-strip": {
+    "title": "Converging strip",
+    "what": "Marks show the successive normalized fold positions relative to the target.",
+    "why": "Repeated construction contracts the modeled error; it does not establish a physical tolerance."
+  },
+  "fold-error": {
+    "title": "Error graph and table",
+    "what": "The log-scale graph and round table show error, ratio to previous error and the modeled bound.",
+    "why": "Compare modeled contraction; the plotted logarithms and decimals are numerical illustrations, not measured noise."
+  },
+  "fold-chain-input": {
+    "title": "Division-chain settings",
+    "what": "Choose the initial a₀ and how many times to apply φ(a)=1/(1+a).",
+    "why": "Starting at zero gives consecutive Fibonacci ratios; changing the start tests the modeled convergence."
+  },
+  "fold-chain": {
+    "title": "Division chain and table",
+    "what": "The diagram and rows show iterates, exact fractions, decimals and deviations from the golden section.",
+    "why": "Separate the exact rational recurrence from numerical values of irrational limits."
+  },
+  "fold-polygon": {
+    "title": "Side-division rays",
+    "what": "Select a row by tap, click or keyboard focus to highlight its ray. The table shows f, tan=f/(1−f), fold angle, ideal angle and error.",
+    "why": "Exact fractions give numerical arctangent approximations; this is not physical angular accuracy."
+  },
+  "motif-radius": {
+    "title": "Outer circumradius",
+    "what": "Choose the outer polygon radius in millimetres, not its diameter.",
+    "why": "Hold scale fixed for matched desk-size comparisons; this is not a structural scale model."
+  },
+  "motif-ratio": {
+    "title": "Twist ratio",
+    "what": "Choose r=OB/OA as a preset or use the custom exact percent slider. 0 and 1 are degenerate controls.",
+    "why": "Changes the pleat width and layout; degenerate cases cannot be printed as valid templates."
+  },
+  "motif-direction": {
+    "title": "Pleat direction",
+    "what": "Choose a radial, normal, exact sector boundary or custom β preset; custom β uses tenths of degrees.",
+    "why": "Sector tests have exact rational bounds; changing β changes the local order/gluing classification."
+  },
+  "motif-hand": {
+    "title": "Handedness",
+    "what": "Choose reference or mirrored indexing of the planar pattern.",
+    "why": "Separates coordinate reflection from reversal of mountain and valley assignments."
+  },
+  "motif-policy": {
+    "title": "Local witness and reversal",
+    "what": "Automatic selects a source witness; A/B or alternating C/D test a specific order. Reverse flips the layer order and M/V assignment.",
+    "why": "A refused chosen witness need not rule out another; all checks are local and zero-thickness."
+  },
+  "motif-reset": {
+    "title": "Reset settings",
+    "what": "Restore the source default shared values and the seven-sided selection.",
+    "why": "Provides a reproducible starting configuration for matched comparisons."
+  },
+  "motif-compare": {
+    "title": "Four matched motifs",
+    "what": "Tap or choose a 7-, 9-, 12- or 30-sided card to inspect it. Crease line styles, width and local/layout flags are computed at matched settings.",
+    "why": "Compare geometry separately from local gluing; none is a certificate of global folding or structural performance."
+  },
+  "motif-view": {
+    "title": "Specimen view",
+    "what": "Flat layout shows crease/cut lines; Candidate reflection shows a numerical face projection; Isolated vertex shows a local sector.",
+    "why": "These are distinct mathematical screens. Projection overlap isn't a collision or global order proof."
+  },
+  "motif-focus": {
+    "title": "Selected specimen",
+    "what": "The selected drawing, metrics and local result show the pleat width, geometry and local order/shared-edge checks.",
+    "why": "Exact sector and local witness checks remain distinct from numerical projection and physical tests."
+  },
+  "motif-orders": {
+    "title": "Local orders",
+    "what": "The table lists admissible local rank tuples (1 is bottom) and mountain/valley assignments for the four rays.",
+    "why": "These are local witnesses, not a global ranking of faces."
+  },
+  "motif-comparison": {
+    "title": "Geometry and certificate comparison",
+    "what": "The rows compare widths, selected gluing, layout screen, numerical projection bounds and nonincident overlap counts. Negative/equality controls test refusal and boundary cases.",
+    "why": "Global order, motion and thickness remain unresolved; numerical overlap is not itself an obstruction."
+  },
+  "motif-print": {
+    "title": "Print worksheets",
+    "what": "Choose paper size; print the selected motif, all four motifs or matched isolated vertex pairs. Check the 50 mm rulers at actual size.",
+    "why": "Prints exploratory desk-scale worksheets or local coupons, not a safe load-bearing structure or guaranteed folding program."
+  },
+  "motif-export": {
+    "title": "Export experiment records",
+    "what": "Save selected SVG, JSON cases, the 96-case CSV grid or a blank experiment log.",
+    "why": "Keep exact settings, numerical screens and future measured specimens distinguishable for repeatable review."
+  },
+  "motif-protocol": {
+    "title": "Matched coupon protocol and sources",
+    "what": "Read the matched-pair measurement protocol, stop conditions and pinned theorem/geometry boundaries.",
+    "why": "Local feasibility is an experiment; the browser does not run Lean or certify global motion, thickness or loads."
+  },
+  "city-mode": {
+    "title": "City / BML lab",
+    "what": "City uses a baked street-lane graph; BML Lab switches to the ideal periodic east/north lattice.",
+    "why": "Compare street-model behavior with the source torus transition rules."
+  },
+  "city-screen": {
+    "title": "Traffic simulation display",
+    "what": "Watch cellular moves drawn at street positions, or east/north cars on a torus. Drag to tilt/turn, shift-drag to pan, scroll to zoom; camera sliders are an alternative.",
+    "why": "The rendering aids inspection. Frozen and jam marks refer to model certificates and stated assumptions, not real traffic forecasts."
+  },
+  "city-camera": {
+    "title": "Camera settings",
+    "what": "Tilt adjusts elevation; Turn changes azimuth; Zoom changes scale.",
+    "why": "Inspect the same cellular state from another view without changing its movement rules."
+  },
+  "city-time": {
+    "title": "Playback controls",
+    "what": "Speed changes the update rate; Pause holds or resumes the simulation.",
+    "why": "Compare finite model states at a readable pace; the display does not measure real traffic."
+  },
+  "city-place": {
+    "title": "Place",
+    "what": "Choose among the six baked OpenStreetMap windows using the local selector.",
+    "why": "Each has a different finite lane graph; compare like-for-like rule settings."
+  },
+  "city-law": {
+    "title": "Signals and rule",
+    "what": "Choose a traffic-law preset, Classic or Train update, and green duration (1 is the BML alternation).",
+    "why": "Separates policy and signal timing from the geometry of the street graph."
+  },
+  "city-density": {
+    "title": "Starting traffic and dawdle",
+    "what": "Change cars per lane cell (resets the state) or dawdle probability (a modeled delayed move).",
+    "why": "Changes loading and random delay; this is a finite simulation, not observed driving behavior."
+  },
+  "city-options": {
+    "title": "Traffic law switches",
+    "what": "Box requires a clear path through the junction; cross-traffic turns allows those moves; reroute changes available choices; shortest jam loop toggles a diagnostic.",
+    "why": "These choices alter assumptions behind the model's jam and trap certificates."
+  },
+  "city-actions": {
+    "title": "Traffic experiments",
+    "what": "New Cars reseeds the model; Break Down a Car introduces a simulated incident; Measure J(ρ) samples flow against density.",
+    "why": "Compare loading and interruption inside the model; the measured curve is a finite simulation."
+  },
+  "city-find": {
+    "title": "Other place / Load",
+    "what": "The place input and Load are the original optional network-backed lookup; this offline portfolio uses the six baked maps.",
+    "why": "Loading a new place needs external map data or the upstream API; it is not needed for offline experiments."
+  },
+  "city-lab-input": {
+    "title": "Torus dimensions, density and rule",
+    "what": "Choose width W, height H, starting density and Classic or Train; New Seed changes the initial arrangement.",
+    "why": "The opposite edges wrap exactly; compare finite arrangements and rules reproducibly."
+  },
+  "city-live": {
+    "title": "Displayed model readouts",
+    "what": "Density counts occupied cells; mean speed and flow describe simulated hops; Frozen, loops and girth are model diagnostics; Queue and Green show waiting and signal phase.",
+    "why": "These are samples of the finite model, not measured roads. The pinned dashboard can retain a previous sample while paused after configuration edits; resume to refresh. Help does not repair the upstream cache."
+  },
+  "city-flow": {
+    "title": "Fundamental diagram",
+    "what": "Yellow samples finite flow J against density after the source's bounded run; red is the current state.",
+    "why": "Compare simulated throughput and saturation, not calibrated road capacity."
+  },
+  "city-evidence": {
+    "title": "Proof and legend viewers",
+    "what": "Open the provided descriptions for color meanings, certificates, traffic assumptions, source and SUMO comparisons.",
+    "why": "They explain source theorem scopes and empirical failures separately from this finite viewer."
+  },
+  "glossary-search": {
+    "title": "Find or reset definitions",
+    "what": "Search terms, aliases, definitions and local meanings; Reset restores all filters.",
+    "why": "The same spelling can mean different things in different disciplines. Search by its qualified name to find the right definition."
+  },
+  "glossary-origin": {
+    "title": "Origin classification",
+    "what": "Filter established field terms, project-specialized meanings, local labels, external tools or entries needing review.",
+    "why": "A local use or a project label is not evidence that the project invented a concept."
+  },
+  "glossary-project": {
+    "title": "Project context",
+    "what": "Show terms relevant to the selected project, including shared terminology and supporting background.",
+    "why": "Context disambiguates labels such as C1 without redefining an established field term."
+  },
+  "glossary-attested": {
+    "title": "Matched versus background terms",
+    "what": "Show terms matched by the audit or supporting definitions without a unique lexical match.",
+    "why": "The corpus is bounded. A missing match does not prove a term is absent from the underlying research."
+  },
+  "glossary-data": {
+    "title": "Glossary and audit data",
+    "what": "Download the authored definitions and source registry, a tabular catalogue, or the reproducible audit with examples.",
+    "why": "You can inspect classifications and evidence independently instead of treating the glossary as proof or a claim of historical origin."
+  }
+}

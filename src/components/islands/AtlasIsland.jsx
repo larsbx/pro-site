@@ -7,6 +7,7 @@ import {
   planePoint, planeView, circlePoint
 } from "../../lib/atlas-model.mjs";
 import "../../styles/atlas.css";
+import {Help, HelpField, HelpAction, describe} from "../Help.jsx";
 
 const model = atlasModel(data);
 const initialGraph = model.firstGraph;
@@ -48,7 +49,7 @@ function PlaneMark({entry, active, muted, scale, onPick}) {
     shape = <circle cx={x} cy={y} r={(entry.kind === "component" ? 5.2 : muted ? 2.45 : 3.5)*s}
                     class={entry.kind === "component" ? "atlas-component-dot" : "atlas-ray-dot"}/>;
   }
-  return <g data-entry={entry.id} data-kind={entry.kind} data-selected={active ? "true" : "false"}
+  return <g {...describe("atlas-source-row")} data-entry={entry.id} data-kind={entry.kind} data-selected={active ? "true" : "false"}
             class={"atlas-plane-mark " + (muted && !active ? "muted-mark" : "")} onClick={() => onPick(entry.id)}>
     <title>{entry.label}</title>
     <circle cx={x} cy={y} r={8*s} fill="transparent"/>
@@ -65,10 +66,10 @@ function ParameterPlane({entry, graph, layers, focus, setFocus, onPick, setLayer
   const active = marks.find(e => e.id === entry?.id);
   return <section class="atlas-panel atlas-parameter" aria-label="Parameter plane">
     <div class="atlas-panel-head">
-      <h3>Parameter plane</h3><span class="atlas-kicker">Numerical · {data.plane.iterations} iters</span>
+      <h3>Parameter plane</h3><span class="ped-inline"><span class="atlas-kicker">Numerical · {data.plane.iterations} iters</span><Help topic="atlas-plane"/></span>
     </div>
     <div class="atlas-plot">
-      <svg viewBox={[v.x,v.y,v.w,v.h].join(" ")} role="img"
+      <svg viewBox={[v.x,v.y,v.w,v.h].join(" ")} role="img" {...describe("atlas-plane")}
            aria-label="Numerical Mandelbrot backdrop with traced catalogue addresses, component centres, tuning centres and exclusion box markers. Use the address selector for exact inspection.">
         <image href={numericRaster} x="0" y="0" width={data.plane.width} height={data.plane.height}/>
         {!focus && <g class="atlas-plane-axes" aria-hidden="true">
@@ -84,13 +85,13 @@ function ParameterPlane({entry, graph, layers, focus, setFocus, onPick, setLayer
       </svg>
       <span class="atlas-plot-note">{focus ? "Raster crop · no new resolution" : "Re −2.25 to 0.95 · Im ±1.24"}</span>
     </div>
-    <div class="atlas-layer-row" aria-label="Visible layers">
+    <div class="atlas-layer-row" role="group" aria-label="Visible layers" {...describe("atlas-layers")}>
       {groups.map(([kind, label]) => <button type="button" key={kind}
-          class="atlas-layer" aria-pressed={!!layers[kind]} onClick={() => setLayers(old => ({...old,[kind]: !old[kind]}))}>
+          class="atlas-layer" {...describe("atlas-layers")} aria-pressed={!!layers[kind]} onClick={() => setLayers(old => ({...old,[kind]: !old[kind]}))}>
         <i class={"atlas-swatch " + colorClass[kind]}/>{label}
       </button>)}
-      <button type="button" class="atlas-control atlas-focus" disabled={!entry?.position} aria-pressed={focus}
-              onClick={() => setFocus(x => !x)}>{focus ? "Full view" : "Focus"}</button>
+      <Help topic="atlas-layers"/><HelpAction topic="atlas-focus"><button type="button" {...describe("atlas-focus")} class="atlas-control atlas-focus" disabled={!entry?.position} aria-pressed={focus}
+              onClick={() => setFocus(x => !x)}>{focus ? "Full view" : "Focus"}</button></HelpAction>
     </div>
     <p class="atlas-micro">Tiny box diamonds are markers, not scaled enclosures.</p>
   </section>;
@@ -110,10 +111,10 @@ function AddressCircle({graph, entry, picked, chooseGraph, pickVertex, mode}) {
       .map(([a,b]) => f([a === picked ? b : a, graph.den])) : [];
   return <section class="atlas-panel atlas-circle-panel" aria-label="Address circle">
     <div class="atlas-panel-head">
-      <h3>Address circle</h3><span class="atlas-kicker">{graph ? "Z/" + graph.den : "Selected fractions"}</span>
+      <h3>Address circle</h3><span class="ped-inline"><span class="atlas-kicker">{graph ? "Z/" + graph.den : "Selected fractions"}</span><Help topic="atlas-circle"/></span>
     </div>
-    <label class="atlas-label">Circle scope
-      <select aria-label="Circle scope" value={mode} onChange={e => chooseGraph(e.currentTarget.value)}>
+    <HelpField topic="atlas-scope"><label class="atlas-label">Circle scope
+      <select {...describe("atlas-scope")} aria-label="Circle scope" value={mode} onChange={e => chooseGraph(e.currentTarget.value)}>
         <option value="selection">Selected addresses</option>
         <optgroup label="Emitted separator graphs">
           {model.graphs.map(g => <option key={g.id} value={g.id}>
@@ -121,8 +122,8 @@ function AddressCircle({graph, entry, picked, chooseGraph, pickVertex, mode}) {
           </option>)}
         </optgroup>
       </select>
-    </label>
-    <svg viewBox="0 0 320 320" class="atlas-circle" role="img"
+    </label></HelpField>
+    <svg viewBox="0 0 320 320" class="atlas-circle" role="img" {...describe("atlas-circle")}
          aria-label={graph ? "Finite separator graph on residues modulo "+graph.den+". Blue separators, orange nonproductive pairs and heavy cycles. Select a vertex below to inspect it."
            : "Selected exact fractions on the address circle. Screen positions are display only."}>
       <circle class="atlas-ring" cx="160" cy="160" r="123"/>
@@ -137,7 +138,7 @@ function AddressCircle({graph, entry, picked, chooseGraph, pickVertex, mode}) {
         })}
         {numbers.map(n => {
           const [x,y] = circlePoint([n,graph.den]), [tx,ty] = circlePoint([n,graph.den],140);
-          return <g key={n} data-vertex={n} data-selected={selected.has(n) ? "true" : "false"}
+          return <g key={n} {...describe("atlas-vertex")} data-vertex={n} data-selected={selected.has(n) ? "true" : "false"}
                     class="atlas-vtx" onClick={() => pickVertex(n)}>
             <title>{f([n,graph.den])} · {graph.catalogueSet.has(n) ? "catalogue" : "forward closure"}</title>
             <circle cx={x} cy={y} r="9.5" fill="transparent"/>
@@ -162,26 +163,26 @@ function AddressCircle({graph, entry, picked, chooseGraph, pickVertex, mode}) {
       </>}
     </svg>
     {graph ? <>
-      <div class="atlas-pair-legend">
+      <div class="atlas-pair-legend" {...describe("atlas-circle")}>
         <span><i class="atlas-line separator"/>Separator</span>
         <span><i class="atlas-line bad"/>Nonproductive</span>
         <span><i class="atlas-line cycle"/>Cycle</span>
         <span><i class="atlas-legend-dot catalogue"/>Catalogue</span>
         <span><i class="atlas-legend-dot closure"/>Closure</span>
       </div>
-      <div class="atlas-graph-stats">
+      <div class="atlas-graph-stats" {...describe("atlas-circle")}>
         <span><b>{graph.n_vertices}</b> vertices</span><span><b>{graph.undecided}</b> undecided</span>
         <span><b>{graph.nonproductive}</b> nonproductive</span><span><b>{graph.merging}</b> merging</span>
         <span><b>{graph.boundary}/{graph.interior}</b> boundary/interior</span>
         <span><Flag value={graph.obstruction_free} yes="Obstruction free" no="Not obstruction free"/></span>
       </div>
-      <label class="atlas-label atlas-vertex-control">Vertex
-        <select aria-label="Graph vertex" value={picked === null ? (selected.size === 1 ? String([...selected][0]) : "") : String(picked)}
+      <HelpField topic="atlas-vertex"><label class="atlas-label atlas-vertex-control">Vertex
+        <select {...describe("atlas-vertex")} aria-label="Graph vertex" value={picked === null ? (selected.size === 1 ? String([...selected][0]) : "") : String(picked)}
           onChange={e => {if(e.currentTarget.value !== "") pickVertex(Number(e.currentTarget.value));}}>
           <option value="" disabled>Choose a residue</option>
           {numbers.map(n => <option key={n} value={n}>{f([n,graph.den])} · {graph.catalogueSet.has(n) ? "catalogue" : "closure"}</option>)}
         </select>
-      </label>
+      </label></HelpField>
       {picked !== null && <p class="atlas-micro">Nonproductive partners: {partners.length ? partners.join(" · ") : "none in this graph"}</p>}
     </> : <p class="atlas-fractions">{rays.length ? rays.map(f).join(" · ") : "No source address selected"}<small>{graphForAddress(model,entry) ? "Separator graph available in the scope selector." : "No emitted separator graph for this row."}</small></p>}
     <p class="atlas-micro">Exact residues and pair lists; screen geometry only.</p>
@@ -191,12 +192,12 @@ function AddressCircle({graph, entry, picked, chooseGraph, pickVertex, mode}) {
 function Inspector({entry, graph, picked, related, chooseEntry}) {
   const row = entry?.row;
   const kn = matchingKneading(model, entry);
-  return <section class="atlas-inspector" aria-label="Selected source row" aria-live="polite" aria-atomic="true">
+  return <div class="ped-corner atlas-inspector-wrap"><section class="atlas-inspector" {...describe("atlas-inspector")} aria-label="Selected source row" aria-live="polite" aria-atomic="true">
     {!entry ? <>
       <strong>{graph && picked !== null ? f([picked,graph.den]) : "No selection"}</strong>
       <span>{related.length ? "Exact matching source rows:" : "No source placement for this vertex."}</span>
       {!!related.length && <div class="atlas-related">{related.map(e =>
-        <button type="button" class="atlas-control" key={e.id} onClick={() => chooseEntry(e.id,true)}>{e.label}</button>)}</div>}
+        <button type="button" class="atlas-control" {...describe("atlas-inspector")} key={e.id} onClick={() => chooseEntry(e.id,true)}>{e.label}</button>)}</div>}
     </> : <>
       <div class="atlas-inspect-title">
         <strong>{entry.kind === "address" ? "θ = " + f(entry.rays[0]) : entry.kind === "component" ? (row.name || "Unnamed component") : entry.kind === "box" ? row.name : "Tuning · " + row.component}</strong>
@@ -229,27 +230,27 @@ function Inspector({entry, graph, picked, related, chooseEntry}) {
         {kn.map(r => <span key={fractionKey(r.theta)}><code>{f(r.theta)}</code> · ν <b>{r.nu}</b> · {r.address.join(" → ")} · twist {r.twist === null ? "—" : yesNo(r.twist)}</span>)}
       </div>}
     </>}
-  </section>;
+  </section><Help topic="atlas-inspector"/></div>;
 }
 
 function Incidence({entry, widthIndex, chooseWidth, chooseTip}) {
   const r = data.exact.incidence[widthIndex];
   const bound = incidenceBound(model, entry);
-  return <section class="atlas-panel atlas-incidence" aria-label="Finite incidence package">
+  return <section class="atlas-panel atlas-incidence" aria-label="Finite incidence package" {...describe("atlas-incidence")}>
     <div class="atlas-panel-head">
       <h3>Incidence</h3>
-      <span class="atlas-kicker">{data.incidence_link.label} · {data.incidence_link.angles.map(f).join(" · ")}</span>
+      <span class="ped-inline"><span class="atlas-kicker">{data.incidence_link.label} · {data.incidence_link.angles.map(f).join(" · ")}</span><Help topic="atlas-incidence"/></span>
     </div>
     <div class="atlas-incidence-tools">
       <span class={"atlas-incidence-link " + (bound ? "bound" : "")}>{bound ? "Linked to current ray" : "No package for selected row"}</span>
-      {!bound && <button type="button" class="atlas-control" onClick={chooseTip}>Inspect tip</button>}
-      <label class="atlas-label">Half-width
-        <select aria-label="Incidence half-width" value={widthIndex} onChange={e=>chooseWidth(Number(e.currentTarget.value))}>
+      {!bound && <HelpAction topic="atlas-tip"><button type="button" {...describe("atlas-tip")} class="atlas-control" onClick={chooseTip}>Inspect tip</button></HelpAction>}
+      <HelpField topic="atlas-width"><label class="atlas-label">Half-width
+        <select {...describe("atlas-width")} aria-label="Incidence half-width" value={widthIndex} onChange={e=>chooseWidth(Number(e.currentTarget.value))}>
           {data.exact.incidence.map((x,i) => <option key={i} value={i}>{x.half_width_den_power ? "2^−"+x.half_width_den_power : "1 · wide control"}</option>)}
         </select>
-      </label>
+      </label></HelpField>
     </div>
-    <div class="atlas-carriers" aria-label="Three carrier vertices">
+    <div class="atlas-carriers" aria-label="Three carrier vertices" {...describe("atlas-incidence")}>
       {r.carrier.map(m => <div class="atlas-carrier" key={m.role}>
         <span>{m.role}</span><code>{m.id}</code>
       </div>)}
@@ -257,11 +258,11 @@ function Incidence({entry, widthIndex, chooseWidth, chooseTip}) {
     <svg class="atlas-carrier-links" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
       <path d="M50 0V9H150V24M150 0V9M250 0V9H150" fill="none" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
     </svg>
-    <div class="atlas-point-vertex">
+    <div class="atlas-point-vertex" {...describe("atlas-incidence")}>
       <div><b>PointVertex</b> <small>· carrier {r.carrier_size} · {r.incidence_only ? "incidence only" : "not incidence-only"}</small></div>
       <code>{r.vertex}</code><div><Flag value={r.vertex_valid} yes="Valid vertex" no="Invalid vertex"/> <Flag value={r.packaged} yes="Packaged" no="Not packaged"/></div>
     </div>
-    <div class="atlas-gates" aria-label="Recorded gates">
+    <div class="ped-corner"><div class="atlas-gates" aria-label="Recorded gates" {...describe("atlas-gates")}>
       <div><span>Krawczyk</span><Flag value={r.krawczyk} yes="Contracts" no="No contraction"/></div>
       <div><span>Exclusions</span><Flag value={!r.ambiguous && r.excluded === r.required} yes={r.excluded+"/"+r.required} no={r.excluded+"/"+r.required+" · ambiguous"}/></div>
       <div><span>Ray → critical type</span><b>{typeText(r.ray_preperiod,r.ray_period)} → {typeText(r.ell,r.period)}</b><small>offset +{r.preperiod_offset}</small></div>
@@ -269,7 +270,7 @@ function Incidence({entry, widthIndex, chooseWidth, chooseTip}) {
       <div><span>Theorem import</span><Flag value={r.theorem_import} yes="Accepted" no="Not accepted"/></div>
       <div><span>Certificate</span><Flag value={r.certificate_emitted} yes="Emitted" no="Not emitted"/></div>
       <div><span>Proves C1</span><Flag value={r.proves_c1}/></div>
-    </div>
+    </div><Help topic="atlas-gates"/></div>
     <p class="atlas-micro">Recorded tip package only. Widths are not the plane's exclusion boxes. Citation: <code>{r.citation}</code>.</p>
   </section>;
 }
@@ -292,29 +293,29 @@ function download(value, filename) {
 function Tables() {
   const [open,setOpen] = useState(false), [kind,setKind] = useState("counts");
   const table = TABLES[kind];
-  return <details class="atlas-details" onToggle={e=>setOpen(e.currentTarget.open)}>
-    <summary>Exact tables &amp; data <span>{Object.keys(data.exact).length} emitter sections</span></summary>
+  return <div class="ped-disclosure"><details class="atlas-details" onToggle={e=>setOpen(e.currentTarget.open)}>
+    <summary {...describe("atlas-tables")}>Exact tables &amp; data <span>{Object.keys(data.exact).length} emitter sections</span></summary>
     {open && <div class="atlas-detail-body">
       <div class="atlas-table-tools">
-        <select aria-label="Exact table" value={kind} onChange={e=>setKind(e.currentTarget.value)}>
+        <select {...describe("atlas-tables")} aria-label="Exact table" value={kind} onChange={e=>setKind(e.currentTarget.value)}>
           {Object.entries(TABLES).map(([k,t])=><option key={k} value={k}>{t.label}</option>)}
         </select>
-        <button type="button" class="atlas-control" onClick={()=>download(data.exact,"atlas-exact.json")}>Exact JSON</button>
-        <button type="button" class="atlas-control" onClick={()=>download(data,"atlas-snapshot.json")}>Full snapshot</button>
+        <button type="button" class="atlas-control" {...describe("atlas-download")} onClick={()=>download(data.exact,"atlas-exact.json")}>Exact JSON</button>
+        <button type="button" class="atlas-control" {...describe("atlas-download")} onClick={()=>download(data,"atlas-snapshot.json")}>Full snapshot</button><Help topic="atlas-download"/>
       </div>
-      <div class="atlas-table-scroll" tabIndex="0" role="region" aria-label={table.label}>
+      <div class="atlas-table-scroll" {...describe("atlas-tables")} tabIndex="0" role="region" aria-label={table.label}>
         <table><thead><tr>{table.head.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead>
           <tbody>{table.rows.map((r,i)=><tr key={i}>{r.map((v,j)=><td key={j}>{v}</td>)}</tr>)}</tbody>
         </table>
       </div>
     </div>}
-  </details>;
+  </details><Help topic="atlas-tables"/></div>;
 }
 
 function Provenance() {
   const p=data.provenance;
-  return <details class="atlas-details atlas-provenance">
-    <summary>Source provenance <span>Archived build · {p.revision.slice(0,8)}</span></summary>
+  return <div class="ped-disclosure"><details class="atlas-details atlas-provenance">
+    <summary {...describe("atlas-provenance")}>Source provenance <span>Archived build · {p.revision.slice(0,8)}</span></summary>
     <div class="atlas-detail-body">
       <p><a href={p.run_url} target="_blank" rel="noopener noreferrer">Successful vizops run {p.run_id}</a> · artifact {p.artifact_id}.</p>
       <p>Vizops <code>{p.revision}</code><br/>Finite Mandelbrot <code>{p.finite_revision}</code></p>
@@ -324,7 +325,7 @@ function Provenance() {
       <p>Component names match the declared period and complete reduced root-ray set, never centre proximity. Unmatched names remain absent unless the emitter supplies an alias.</p>
       <p>{p.stamp}</p>
     </div>
-  </details>;
+  </details><Help topic="atlas-provenance"/></div>;
 }
 
 export default function AtlasIsland() {
@@ -365,20 +366,20 @@ export default function AtlasIsland() {
   return <div class="live-island atlas-island" data-atlas="ray-atlas" aria-label="Ray address atlas">
     <header class="atlas-heading">
       <div><span class="atlas-kicker">44.13 · Finite regime</span><h2>Ray address atlas</h2></div>
-      <div class="atlas-counts"><span><b>{data.display.addresses.length}</b> rays</span>
+      <div class="atlas-counts" {...describe("atlas-header")}><span><b>{data.display.addresses.length}</b> rays</span>
         <span><b>{data.display.components.length}</b> components</span>
-        <span><b>{data.exact.graphs.length}</b> graphs</span></div>
+        <span><b>{data.exact.graphs.length}</b> graphs</span><Help topic="atlas-header"/></div>
     </header>
     <div class="atlas-top-select">
-      <label class="atlas-label">Inspect source row
-        <select aria-label="Inspect source row" value={selection ?? ""} onChange={e=>chooseEntry(e.currentTarget.value)}>
+      <HelpField topic="atlas-source-row"><label class="atlas-label">Inspect source row
+        <select {...describe("atlas-source-row")} aria-label="Inspect source row" value={selection ?? ""} onChange={e=>chooseEntry(e.currentTarget.value)}>
           <option value="" disabled>Select an exact row</option>
           {groups.map(([kind,label,count]) => <optgroup key={kind} label={label+" ("+count+")"}>
             {model.entries.filter(e=>e.kind===kind).map(e=><option key={e.id} value={e.id}>{e.label}</option>)}
           </optgroup>)}
         </select>
-      </label>
-      <button type="button" class="atlas-control" onClick={chooseTip}>Tip 1/2</button>
+      </label></HelpField>
+      <HelpAction topic="atlas-tip"><button type="button" {...describe("atlas-tip")} class="atlas-control" onClick={chooseTip}>Tip 1/2</button></HelpAction>
     </div>
     <div class="atlas-panels">
       <ParameterPlane entry={entry} graph={graph} layers={layers} focus={focus} setFocus={setFocus} onPick={chooseEntry} setLayers={setLayers}/>

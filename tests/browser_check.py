@@ -163,7 +163,7 @@ def main():
             expect(page.locator(".breadcrumbs")).to_contain_text("11.11")
             assert_width(page,"numbered record")
             page.locator("#record-search").fill("21.11")
-            page.locator("#site-search-form button").click()
+            page.locator("#site-search-form button[type=submit]").click()
             expect(page.locator("#project-lean-goose")).to_be_visible()
             expect(page.locator("#result-count")).to_have_text(f"1 of {N} projects")
             page.locator("#clear-filters").click()

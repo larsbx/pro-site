@@ -205,3 +205,94 @@ node scripts/torus_review.mjs ./review
 Performance and validation receipts: [rendering review](docs/torus-renderer-verification.md)
 and [raw benchmark results](docs/torus-benchmark-results.json).
 CPU/Canvas measurements are not a hardware WebGL FPS assertion.
+
+
+## Pedagogical pop-outs
+
+The register keeps its visual leads and compact labels. A small **?** opens a
+local explanation with “What it is” and “Why it matters”; related controls
+(e.g. camera sliders or the four atlas layers) share a topic, but each control
+has its own associated accessible description. The native modal is named,
+focuses its close button, closes with Escape/Close or an outside tap, returns
+focus, and clamps to the viewport. Hit regions are 32 px on desktop and 44 px
+on narrow/coarse-pointer screens. Hidden descriptions are available to assistive
+technology; when JavaScript or native dialogs are unavailable the original
+static content remains and inert help buttons are hidden.
+
+- One authored topic catalogue: `assets/pedagogy.json`.
+- Shared Preact component: `src/components/Help.jsx`; deterministic Python
+  helpers: `scripts/pedagogy.py`; one document-owned controller and stylesheet:
+  `assets/pedagogy.js` and `assets/pedagogy.css`. No new dependencies or
+  scientific animation loop.
+- Guided copies of the three imported labs under `demos/guided/` add help
+  via stable selectors. The pinned originals under `demos/` remain byte
+  identical; `data/pedagogy-lab-provenance.json` binds original and derivative
+  hashes. Engine scripts are unchanged, including Gridlock City's previously
+  observed paused-dashboard sample behavior. Its six baked maps still work
+  offline; the original optional arbitrary-place lookup needs map services.
+- Atlas topics distinguish exact address/residue, separator and incidence
+  data from the numerical raster, trace/centre placement, crop and box
+  glyphs. The wide control's refusal and the absence of a new C1 proof remain.
+
+```sh
+npm ci
+npm run build
+python3 scripts/verify_astro.py
+python3 scripts/verify_pedagogy.py
+npm test
+python3 -m unittest discover -s tests -p 'test_*.py'
+node scripts/build_help_preview.mjs
+# Optional actual browser checks (requires installed Chromium + Playwright):
+python3 tests/pedagogy_browser.py
+```
+
+Open `review/portfolio-pedagogy-preview.html` locally for a single-file
+interactive review with all four scientific islands and the three guided
+labs. The real Astro home retains its three visible-hydrated live islands;
+both existing atlas record routes remain. To inspect the full routed build
+without a deployment, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`.
+The review embeds local data and software; optional source links are not
+needed to run it.
+
+See [pedagogy verification](docs/pedagogy-verification.md) for the actual
+local evidence and browser-test limitation.
+
+## Glossary and terminology audit
+
+The numbered glossary **02.13** is generated from `data/glossary.json` (the
+authored canonical concept registry). Definitions have a stable ID, aliases,
+discipline, classification, applicable projects, a plain definition, local
+meaning/limit and source references. Classification concerns the sense in
+this portfolio, not historical coinage. Independent field terms, specialized
+uses, project-defined labels, external tools/standards and review-needed
+labels have separate classes.
+
+- Read `glossary.html` or use **Glossary** in the Astro navigation; each
+  project page links to its context and the first uniquely resolved technical
+  mention links to the definition. Help pop-outs disclose short, offline
+  definitions from the same registry (up to five); the reviewed
+  `data/help-glossary.json` overrides select the most useful ones.
+- Filter by term/alias, origin, project and lexical observation. With
+  JavaScript disabled, the native term disclosures remain readable.
+- The deterministic audit scans the portfolio catalogue, index, lab captions,
+  imported static lab text and existing pedagogical explanations. It excludes
+  its own generated copy and is not an exhaustive upstream-repository audit.
+  Review `docs/terminology-audit.md`, `data/terminology-audit.json` and
+  `data/glossary.csv` for matches, counts, examples, collisions and the
+  residual heuristic. The registry's background entries are not counted as
+  observed uses.
+- If adding new terminology: cite a disciplinary reference or an exact local
+  source, give the local restriction and choose a qualified ID. Keep
+  `C1` in PSC distinct from `C1` in Mandelbrot. The audit lists technical-
+  looking residuals; classify meaningful new terms or document the review
+  in `data/glossary-review.json`. Do not label an unresolved origin as
+  project-defined merely because it is unfamiliar.
+- Regenerate with `python3 scripts/build.py`; check with
+  `python3 scripts/audit_terminology.py --check` and run the Python and Node
+  suites. These checks defend the source/definition contract and the
+  generated views; they do not prove the referenced research results.
+
+The existing full single-file review includes the glossary as well as the
+four interactive islands. Actual Astro pages still have their same
+hydration boundaries. No new remote runtime dependency or deployment is
+needed.

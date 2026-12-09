@@ -11,6 +11,7 @@ from urllib.parse import urlparse
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/"scripts"))
 import build
+import glossary
 import portfolio_index as idx
 import html
 
@@ -152,7 +153,8 @@ class CatalogueTests(unittest.TestCase):
         self.assertFalse(site.resources)
         self.assertTrue(site.robot)
         self.assertEqual(len(site.ids),len(set(site.ids)))
-        self.assertTrue(all(h.startswith(("#","https://github.com/larsbx","data:application/json;base64,")) or h==self.index["inspiration"]["url"] for h in site.hrefs))
+        external={s["url"] for s in glossary.load()["sources"].values() if "url" in s}
+        self.assertTrue(all(h.startswith(("#","https://github.com/larsbx","data:application/json;base64,")) or h==self.index["inspiration"]["url"] or h in external for h in site.hrefs))
         self.assertTrue(set(site.labels)<=set(site.ids))
 
     def test_compact_default_copy(self):
@@ -201,7 +203,7 @@ class CatalogueTests(unittest.TestCase):
 
     def test_index_complete_and_stable(self):
         records=list(idx.entries(self.index))
-        self.assertEqual(len(records),29)
+        self.assertEqual(len(records),30)
         self.assertEqual(idx.lookup(self.index,"demo","mandelbrot-atlas")[2]["id"],"44.13")
         self.assertEqual(idx.lookup(self.index,"demo","gridlock-city")[2]["id"],"41.14")
         ids={e["id"] for _,_,e in records}
@@ -246,15 +248,18 @@ class CatalogueTests(unittest.TestCase):
             page=Markup().parse(text);all_pages[path]=page
             self.assertIn(e["id"],page.ids)
             self.assertIn("project-"+p["id"],page.ids)
-            self.assertIn(html.escape(p["boundary"],quote=True),text)
-            self.assertIn(html.escape(p["highlight"],quote=True),text)
-            self.assertIn(html.escape(p["scope_note"],quote=True),text)
-            self.assertIn(html.escape(p["next"],quote=True),text)
-            for value in p["overview"]: self.assertIn(html.escape(value,quote=True),text)
-            for c in p["claims"]: self.assertIn(html.escape(c["text"],quote=True),text)
+            original_copy=re.sub(r'<a class="term-link" [^>]*>(.*?)</a>',r"\1",text)
+            self.assertIn(html.escape(p["boundary"],quote=True),original_copy)
+            self.assertIn(html.escape(p["highlight"],quote=True),original_copy)
+            self.assertIn(html.escape(p["scope_note"],quote=True),original_copy)
+            self.assertIn(html.escape(p["next"],quote=True),original_copy)
+            for value in p["overview"]: self.assertIn(html.escape(value,quote=True),original_copy)
+            for c in p["claims"]: self.assertIn(html.escape(c["text"],quote=True),original_copy)
             self.assertIn('class="sources-details evidence-details"',text)
             self.assertTrue({s["url"] for s in p["sources"]}<=set(page.hrefs))
-        self.assertEqual(len(all_pages),15)
+        all_pages[ROOT/"glossary.html"]=Markup().parse((ROOT/"glossary.html").read_text())
+        allowed.update(s["url"] for s in glossary.load()["sources"].values() if "url" in s)
+        self.assertEqual(len(all_pages),16)
         for path,page in all_pages.items():
             self.assertEqual(len(page.ids),len(set(page.ids)),path)
             self.assertEqual(page.headings.count("h1"),1,path)

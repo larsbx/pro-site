@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "adaptation": "Presentation-only pedagogical help and embedded terminology; original scripts and model bytes retained.",
+  "original_manifest": "data/demo-provenance.json",
+  "component_inputs": {
+    "assets/pedagogy.json": "a6e0719393378810a1a243a0cc6fc0a48ab520726d2454fece9554174c95d889",
+    "assets/pedagogy.js": "5b2be7792dcf7abef231520d171d522139bde015cd10d9f962afd80f39501457",
+    "assets/pedagogy.css": "c0f7910af2f0f5459ecb57a7e539217b599d7953b11d4b8caaa7a99e151c7f06",
+    "scripts/pedagogy.py": "0d4a3be394c275d6dcab1a15fbc246cf1820d04f47245645148ff91f934a35dd",
+    "scripts/pedagogy_labs.py": "7be5ac59a97a6f5cb725d077179821f2e3e119f663476d0273b8c2532f541101",
+    "scripts/glossary.py": "e236dd079a4dc4510f443036e9fd88ffdedf017036493fdbd3942e792851c340",
+    "data/glossary.json": "f89ea2b31689297f54ba3aa7dd1473a0db23e31e60223d7f1a82f23f1fa3f949",
+    "data/help-glossary.json": "9d8882bf3f71d1301195304ed7cf691a2057cf0e090e34804961407cb8e8b956"
+  },
+  "demos": [
+    {
+      "original": "demos/fold-lab.html",
+      "original_sha256": "88b53e4cda9c0655efdb3b3588f10a369f1b1047a7fccd834bb84073243cd93d",
+      "guided": "demos/guided/fold-lab.html",
+      "guided_sha256": "19fe6c8faed46331fc8ec230dde5169aea57a881d521c21f34b4c0fbc93a3935",
+      "topics": [
+        "fold-chain",
+        "fold-chain-input",
+        "fold-convergence-input",
+        "fold-division",
+        "fold-division-input",
+        "fold-error",
+        "fold-method",
+        "fold-polygon",
+        "fold-strip"
+      ]
+    },
+    {
+      "original": "demos/mechanical-metamaterials.html",
+      "original_sha256": "09deba95c965c3820d96e24ab01714a0348358a1046e13094c73420ff0ebcb2a",
+      "guided": "demos/guided/mechanical-metamaterials.html",
+      "guided_sha256": "f3e0c24eb307b7b908b296bafa9bec2c415125b971ea4feb4033a410de0788d7",
+      "topics": [
+        "motif-compare",
+        "motif-comparison",
+        "motif-direction",
+        "motif-export",
+        "motif-focus",
+        "motif-hand",
+        "motif-orders",
+        "motif-policy",
+        "motif-print",
+        "motif-protocol",
+        "motif-radius",
+        "motif-ratio",
+        "motif-reset",
+        "motif-view"
+      ]
+    },
+    {
+      "original": "demos/gridlock-city.html",
+      "original_sha256": "3b97941328ae194f459ff52f88e019aadf9e63e96e3afa075e1de42f63f4acd8",
+      "guided": "demos/guided/gridlock-city.html",
+      "guided_sha256": "9b840a329360754ce9b464da86a28cb76d60d9924e32bcef160e9d50236394fa",
+      "topics": [
+        "city-actions",
+        "city-camera",
+        "city-density",
+        "city-evidence",
+        "city-find",
+        "city-flow",
+        "city-lab-input",
+        "city-law",
+        "city-live",
+        "city-mode",
+        "city-options",
+        "city-place",
+        "city-screen",
+        "city-time"
+      ]
+    }
+  ]
+}

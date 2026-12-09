@@ -92,9 +92,11 @@ async function bundle(entry){
   return chunks[0].code.replaceAll("</script","<\\/script");
 }
 function html(title,markup,css,js,bench=false){
-  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+baseCSS+css+(bench?benchCSS:"")+'</style></head><body><main><header><h1>'+title+'</h1><small>PSC #697 · local review</small></header>'+
+  const helpCss=read("assets/pedagogy.css"),helpJs=read("assets/pedagogy.js").replaceAll("</script","<\\/script");
+  const helpShell=execFileSync("python3",[join(ROOT,"scripts/pedagogy.py"),"torus-"],{encoding:"utf8"});
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+baseCSS+css+helpCss+(bench?benchCSS:"")+'</style></head><body><main><header><h1>'+title+'</h1><small>PSC #697 · local review</small></header>'+
     (bench?'<section id="bench"><button id="bench-run">Run matched workload</button><pre id="bench-result" aria-live="polite">Ready. Full-cloud playback and 120° camera sweep.</pre></section>':"")+
-    '<div id="host" class="live-island torus-island">'+markup+'</div><footer>Diagnostic only · not a covering-degree or PSC proof. <a href="https://github.com/larsbx/pisot-substitution-conjecture-research/pull/697">PSC #697</a></footer></main><script type="module">'+js+'</script>'+
+    '<div id="host" class="live-island torus-island">'+markup+'</div><footer>Diagnostic only · not a covering-degree or PSC proof. <a href="https://github.com/larsbx/pisot-substitution-conjecture-research/pull/697">PSC #697</a></footer></main>'+helpShell+'<script>'+helpJs+'</script><script type="module">'+js+'</script>'+
     (bench?'<script>'+benchmarkScript+'</script>':"")+'<!-- Bundled dependency notices\n'+notices().replaceAll("--","—")+'\n--></body></html>';
 }
 async function adapter(label,source,bench=false){

@@ -1,0 +1,230 @@
+{
+  "register-search": [
+    "source-schema",
+    "provenance"
+  ],
+  "register-discipline": [],
+  "register-reset": [],
+  "sigma-word": [
+    "substitution-word",
+    "literal-family",
+    "incidence-matrix"
+  ],
+  "sigma-counts": [
+    "incidence-matrix",
+    "substitution-word",
+    "finite-vs-unbounded"
+  ],
+  "sigma-seed": [
+    "seed",
+    "substitution-word"
+  ],
+  "gate-revision": [
+    "source-bound",
+    "evidence-lifecycle",
+    "gate-example-ids",
+    "receipt"
+  ],
+  "torus-view": [
+    "torus",
+    "orbit",
+    "rauzy",
+    "numerical",
+    "finite-vs-unbounded"
+  ],
+  "torus-camera": [
+    "torus",
+    "orbit",
+    "numerical"
+  ],
+  "torus-time": [
+    "orbit",
+    "return-map",
+    "numerical",
+    "named-return"
+  ],
+  "torus-play": [
+    "orbit",
+    "numerical",
+    "named-return"
+  ],
+  "torus-source": [
+    "rauzy",
+    "source-bound",
+    "provenance",
+    "numerical",
+    "cpu-gpu"
+  ],
+  "bml-board": [
+    "bml",
+    "cellular-automaton",
+    "torus",
+    "half-step",
+    "gridlock"
+  ],
+  "bml-run": [
+    "tick",
+    "half-step",
+    "seed",
+    "finite-state"
+  ],
+  "bml-grid": [
+    "torus",
+    "finite-state",
+    "traffic-density"
+  ],
+  "atlas-header": [
+    "ray-atlas",
+    "ray",
+    "separator-graph",
+    "numerical",
+    "mandelbrot-c1"
+  ],
+  "atlas-source-row": [
+    "ray",
+    "preperiod",
+    "period",
+    "tuning",
+    "exclusion"
+  ],
+  "atlas-tip": [
+    "crosswalk",
+    "incidence-package",
+    "ray-set",
+    "root-handle",
+    "misiurewicz"
+  ],
+  "atlas-layers": [
+    "ray",
+    "hyperbolic-component",
+    "tuning",
+    "rational-box",
+    "exclusion"
+  ],
+  "atlas-focus": [
+    "escape-time",
+    "parameter-plane",
+    "numerical"
+  ],
+  "atlas-circle": [
+    "residue",
+    "closure",
+    "doubling",
+    "nonproductive",
+    "merging-sink"
+  ],
+  "atlas-vertex": [
+    "graph",
+    "separator-graph",
+    "residue",
+    "ray-atlas"
+  ],
+  "atlas-scope": [
+    "separator",
+    "separator-graph",
+    "finite-vs-unbounded",
+    "preperiod"
+  ],
+  "atlas-inspector": [
+    "rational",
+    "internal-address",
+    "kneading",
+    "numerical-trace",
+    "exclusion"
+  ],
+  "atlas-incidence": [
+    "incidence-package",
+    "point-vertex",
+    "ray-set",
+    "rational-box",
+    "root-handle"
+  ],
+  "atlas-width": [
+    "half-width",
+    "dyadic",
+    "rational-box",
+    "krawczyk",
+    "mandelbrot-c1"
+  ],
+  "atlas-gates": [
+    "mandelbrot-c1",
+    "gate",
+    "separator-adequacy",
+    "finite-certificate",
+    "theorem-adapter"
+  ],
+  "atlas-tables": [
+    "separated-density",
+    "separator-graph",
+    "tuning",
+    "internal-address",
+    "kneading"
+  ],
+  "fold-division-input": [
+    "division-map",
+    "rational",
+    "reference-mark"
+  ],
+  "fold-division": [
+    "division-map",
+    "crease-pattern",
+    "exact-arithmetic",
+    "numerical",
+    "fold-division-labels"
+  ],
+  "fold-polygon": [
+    "fold-polygon-labels",
+    "numerical",
+    "rational",
+    "tolerance"
+  ],
+  "motif-direction": [
+    "orientation",
+    "sector",
+    "pleat"
+  ],
+  "motif-reset": [
+    "sweep",
+    "coupon"
+  ],
+  "motif-orders": [
+    "local-gluing",
+    "layer-tuples",
+    "mountain-valley",
+    "twist-source-labels"
+  ],
+  "city-camera": [
+    "cellular-automaton",
+    "lane-graph"
+  ],
+  "city-time": [
+    "tick",
+    "half-step",
+    "finite-state"
+  ],
+  "city-actions": [
+    "traffic-flow",
+    "traffic-density",
+    "sweep",
+    "seed"
+  ],
+  "city-find": [
+    "osm-tool",
+    "api"
+  ],
+  "glossary-project": [
+    "psc-c1",
+    "mandelbrot-c1",
+    "fiber",
+    "fiber-factor"
+  ],
+  "glossary-data": [
+    "provenance",
+    "source-bound",
+    "source-schema"
+  ],
+  "glossary-attested": [
+    "finite-vs-unbounded",
+    "supporting-evidence"
+  ]
+}

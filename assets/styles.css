@@ -453,3 +453,17 @@ input[type="range"] { width: 100%; accent-color: #377a58; min-height: 36px; marg
   .lab-disclosure.has-visual>summary .lab-thumb { grid-column:1/-1; }
   .lab-disclosure.has-visual>summary .lab-thumb .preview-art { max-height:145px; }
 }
+
+/* Compact help alongside labels, never inside interactive labels/links. */
+.site-search {grid-template-columns:minmax(0,1fr) auto auto auto}
+.filter-fields .ped-inline>.field-label{min-width:0}
+.filter-fields .ped-action{flex:none}
+.lab-control .ped-label-row {justify-content:space-between;align-items:center}
+.lab-control .ped-label-row>label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}
+.preview-box .ped-inline{justify-content:space-between}
+.preview-box .ped-inline>.preview-label{min-width:0}
+.site-footer nav .ped-inline{gap:0}
+@media(max-width:720px){
+  .project-card.has-visual>.ped-visual{margin-bottom:11px}
+  .project-card.has-visual>.ped-visual .preview-art{max-height:147px}
+}
