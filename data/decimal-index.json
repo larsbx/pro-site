@@ -61,6 +61,13 @@
               "target": "glossary",
               "title": "Glossary & terminology",
               "description": "Definitions, local meanings, origin classification and terminology audit."
+            },
+            {
+              "id": "02.14",
+              "kind": "section",
+              "target": "normalization",
+              "title": "Certified finite normalization",
+              "description": "Why finite normalization matters, how certificates work, and where the methodology appears in the portfolio."
             }
           ]
         }

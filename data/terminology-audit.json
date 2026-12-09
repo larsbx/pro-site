@@ -3,15 +3,15 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "014e780e59abb1dce817e67fb73f09122f0e54f95141de7ba96c0f415a6d3278",
+  "corpus_sha256": "01c49d1dba40932aae63caad98dd48aacf55c96b7861026254cae73f07b3c432",
   "glossary_sha256": "f89ea2b31689297f54ba3aa7dd1473a0db23e31e60223d7f1a82f23f1fa3f949",
-  "scope": "Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
+  "scope": "Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
   "counts": {
     "projects": 14,
     "demos": 10,
-    "help_topics": 106,
-    "source_units": 1277,
+    "help_topics": 109,
+    "source_units": 1409,
     "entries": 280,
     "observed": 261,
     "background": 19,
@@ -34,7 +34,7 @@
   "project_observed_by_origin": {
     "pisot": {
       "external": 4,
-      "field": 33,
+      "field": 34,
       "project": 7,
       "specialized": 9
     },
@@ -75,7 +75,7 @@
     },
     "spruce-goose": {
       "external": 3,
-      "field": 10,
+      "field": 11,
       "project": 1,
       "specialized": 5
     },
@@ -136,6 +136,7 @@
       "hash-digest",
       "incidence-matrix",
       "inflation",
+      "invariant",
       "invariant-probability",
       "kernel-check",
       "lean",
@@ -453,6 +454,7 @@
       "admission",
       "bounded-model",
       "ci",
+      "conformance",
       "counterexample",
       "finite-vs-unbounded",
       "functional-core",
@@ -681,8 +683,8 @@
       ]
     },
     "action-body": {
-      "units": 5,
-      "occurrences": 6,
+      "units": 6,
+      "occurrences": 7,
       "projects": [
         "biz-kit"
       ],
@@ -904,8 +906,8 @@
       ]
     },
     "automaton": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "finite-kernels"
       ],
@@ -919,6 +921,11 @@
           "unit": "project/finite-kernels/claim/1/text",
           "surface": "automata",
           "excerpt": "The documented packages provide finite arithmetic, exact matrix operations, polynomials, finite graph/automata tools and orbit replay. Python reference implementations are explicitly subordinate where they overlap Mojo."
+        },
+        {
+          "unit": "normalization/guide/77",
+          "surface": "finite automata",
+          "excerpt": "normal forms, quotients, invariants, matrices, finite automata and antichains."
         }
       ]
     },
@@ -1043,8 +1050,8 @@
       ]
     },
     "blocker-cycle": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 5,
+      "occurrences": 5,
       "projects": [
         "traffic"
       ],
@@ -1065,9 +1072,9 @@
           "excerpt": "The same transition model runs on lane graphs rasterized from six OpenStreetMap street windows, with signals, a keep-the-box-clear rule, turn bans, dawdling, breakdowns and optional re-routing. Frozen cars are certified by blocker cycles (a trap set when drivers re-route), and the shortest jam loop "
         },
         {
-          "unit": "imported/demos/gridlock-city.html/66",
-          "surface": "β-cycle",
-          "excerpt": "Jam loop core (flashing): a β-cycle"
+          "unit": "normalization/traffic/how",
+          "surface": "blocker cycles",
+          "excerpt": "Use periodic grids, conservation and blocker cycles to reason about legal traffic states."
         }
       ]
     },
@@ -1219,8 +1226,8 @@
       ]
     },
     "carrier": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "biz-kit"
       ],
@@ -1229,6 +1236,11 @@
           "unit": "project/biz-kit/claim/2/text",
           "surface": "carrier",
           "excerpt": "The pinned AssistantEffects action-body certificate checks the restricted helper/action language, explicit assignments, enablement and complete labelled post-state equality in the specified carrier/model. The earlier selection-boundary certificate is retained as a separate layer."
+        },
+        {
+          "unit": "normalization/guide/61",
+          "surface": "carrier",
+          "excerpt": "Declare the carrier, cutoff or abstraction."
         }
       ]
     },
@@ -1295,8 +1307,8 @@
       ]
     },
     "ci": {
-      "units": 35,
-      "occurrences": 37,
+      "units": 37,
+      "occurrences": 39,
       "projects": [
         "biz-kit",
         "estate",
@@ -1386,13 +1398,14 @@
       ]
     },
     "conformance": {
-      "units": 15,
-      "occurrences": 16,
+      "units": 16,
+      "occurrences": 17,
       "projects": [
         "biz-kit",
         "estate",
         "finite-kernels",
         "lean-goose",
+        "spruce-goose",
         "traffic"
       ],
       "examples": [
@@ -1598,8 +1611,8 @@
       ]
     },
     "covering-degree": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "math-vizops",
         "pisot"
@@ -1619,6 +1632,11 @@
           "unit": "help/torus-returns/why",
           "surface": "covering degree",
           "excerpt": "Compare discrete evidence with the interpolated line; samples alone do not certify density or covering degree."
+        },
+        {
+          "unit": "normalization/math-vizops/limit",
+          "surface": "covering-degree",
+          "excerpt": "A rendered ray or incidence row is not a landing or covering-degree certificate."
         }
       ]
     },
@@ -1808,8 +1826,8 @@
       ]
     },
     "cycle": {
-      "units": 14,
-      "occurrences": 17,
+      "units": 16,
+      "occurrences": 19,
       "projects": [
         "finite-kernels",
         "fujimoto",
@@ -1884,8 +1902,8 @@
       ]
     },
     "density-math": {
-      "units": 2,
-      "occurrences": 3,
+      "units": 3,
+      "occurrences": 4,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -1900,6 +1918,11 @@
           "unit": "project/math-vizops/claim/2/text",
           "surface": "density",
           "excerpt": "The atlas reads the emitted counts, catalogues, kneading, tunings, graphs, density and incidence; the names are crosswalk-bound and the traced placements are numerical. The torus bundle remains diagnostic."
+        },
+        {
+          "unit": "normalization/mandelbrot/limit",
+          "surface": "density",
+          "excerpt": "Algebraic roots do not supply complex localization, density or fiber triviality."
         }
       ]
     },
@@ -2024,8 +2047,8 @@
       ]
     },
     "domain-authority": {
-      "units": 24,
-      "occurrences": 25,
+      "units": 28,
+      "occurrences": 29,
       "projects": [
         "biz-kit",
         "estate",
@@ -2204,8 +2227,8 @@
       ]
     },
     "enablement": {
-      "units": 1,
-      "occurrences": 2,
+      "units": 2,
+      "occurrences": 3,
       "projects": [
         "biz-kit"
       ],
@@ -2214,12 +2237,17 @@
           "unit": "project/biz-kit/claim/2/text",
           "surface": "enablement",
           "excerpt": "The pinned AssistantEffects action-body certificate checks the restricted helper/action language, explicit assignments, enablement and complete labelled post-state equality in the specified carrier/model. The earlier selection-boundary certificate is retained as a separate layer."
+        },
+        {
+          "unit": "normalization/biz-kit/how",
+          "surface": "enablement",
+          "excerpt": "Compare complete labelled post-states and enablement in a specified action-body model."
         }
       ]
     },
     "error-bound": {
-      "units": 3,
-      "occurrences": 4,
+      "units": 4,
+      "occurrences": 5,
       "projects": [
         "fujimoto"
       ],
@@ -2238,6 +2266,11 @@
           "unit": "help/fold-error/what",
           "surface": "modeled bound",
           "excerpt": "The log-scale graph and round table show error, ratio to previous error and the modeled bound."
+        },
+        {
+          "unit": "normalization/fujimoto/limit",
+          "surface": "bounded error",
+          "excerpt": "Neither local gluing nor bounded error proves continuous folding or physical accuracy."
         }
       ]
     },
@@ -2272,8 +2305,8 @@
       ]
     },
     "evidence-lifecycle": {
-      "units": 9,
-      "occurrences": 10,
+      "units": 11,
+      "occurrences": 12,
       "projects": [
         "biz-kit",
         "estate"
@@ -2442,8 +2475,8 @@
       ]
     },
     "fiber": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "mandelbrot"
       ],
@@ -2452,6 +2485,11 @@
           "unit": "project/mandelbrot/boundary",
           "surface": "fiber-triviality",
           "excerpt": "An algebraic divisor does not select a complex embedding or provide a localization handle. It does not prove density, equidistribution, MLC or the open C1 fiber-triviality objective."
+        },
+        {
+          "unit": "normalization/mandelbrot/limit",
+          "surface": "fiber",
+          "excerpt": "Algebraic roots do not supply complex localization, density or fiber triviality."
         }
       ]
     },
@@ -2486,8 +2524,8 @@
       ]
     },
     "finite-certificate": {
-      "units": 33,
-      "occurrences": 34,
+      "units": 40,
+      "occurrences": 41,
       "projects": [
         "biz-kit",
         "finite-kernels",
@@ -2521,8 +2559,8 @@
       ]
     },
     "finite-field": {
-      "units": 10,
-      "occurrences": 10,
+      "units": 11,
+      "occurrences": 11,
       "projects": [
         "finite-kernels",
         "mandelbrot"
@@ -2575,8 +2613,8 @@
       ]
     },
     "finite-search": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "finite-kernels",
         "mandelbrot",
@@ -2592,6 +2630,11 @@
           "unit": "help/atlas-tables/what",
           "surface": "enumeration",
           "excerpt": "Choose counts (formula vs enumeration), catalogue lists, kneading (binary itinerary), tuning (address substitution) or separated density (rational share and residue for a prefix)."
+        },
+        {
+          "unit": "normalization/finite-kernels/limit",
+          "surface": "search cap",
+          "excerpt": "A search cap is not a negative result or an analytic theorem."
         }
       ]
     },
@@ -2626,8 +2669,8 @@
       ]
     },
     "finite-vs-unbounded": {
-      "units": 8,
-      "occurrences": 8,
+      "units": 11,
+      "occurrences": 11,
       "projects": [
         "biz-kit",
         "estate",
@@ -2915,8 +2958,8 @@
       ]
     },
     "git-object": {
-      "units": 10,
-      "occurrences": 10,
+      "units": 11,
+      "occurrences": 11,
       "projects": [
         "fujimoto",
         "mandelbrot",
@@ -2977,8 +3020,8 @@
       ]
     },
     "graph": {
-      "units": 19,
-      "occurrences": 19,
+      "units": 20,
+      "occurrences": 20,
       "projects": [
         "finite-kernels",
         "fujimoto",
@@ -3011,8 +3054,8 @@
       ]
     },
     "gridlock": {
-      "units": 19,
-      "occurrences": 24,
+      "units": 20,
+      "occurrences": 25,
       "projects": [
         "traffic"
       ],
@@ -3404,12 +3447,13 @@
       ]
     },
     "invariant": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 8,
+      "occurrences": 8,
       "projects": [
         "estate",
         "finite-kernels",
         "hawala",
+        "pisot",
         "traffic"
       ],
       "examples": [
@@ -3519,8 +3563,8 @@
       ]
     },
     "kernel-check": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 5,
+      "occurrences": 5,
       "projects": [
         "lean-goose",
         "pisot"
@@ -3589,8 +3633,8 @@
       ]
     },
     "landing": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 7,
+      "occurrences": 7,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -3743,8 +3787,8 @@
       ]
     },
     "literal-family": {
-      "units": 6,
-      "occurrences": 7,
+      "units": 7,
+      "occurrences": 8,
       "projects": [
         "pisot"
       ],
@@ -3772,8 +3816,8 @@
       ]
     },
     "local-gluing": {
-      "units": 12,
-      "occurrences": 12,
+      "units": 13,
+      "occurrences": 13,
       "projects": [
         "fujimoto"
       ],
@@ -3887,8 +3931,8 @@
       ]
     },
     "matrix": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "finite-kernels",
         "pisot"
@@ -3908,6 +3952,11 @@
           "unit": "index/41.11/description",
           "surface": "matrices",
           "excerpt": "Exact finite words, letter counts and incidence matrices."
+        },
+        {
+          "unit": "normalization/guide/77",
+          "surface": "matrices",
+          "excerpt": "normal forms, quotients, invariants, matrices, finite automata and antichains."
         }
       ]
     },
@@ -4247,8 +4296,8 @@
       ]
     },
     "numerator-denominator": {
-      "units": 5,
-      "occurrences": 6,
+      "units": 6,
+      "occurrences": 8,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -4277,8 +4326,8 @@
       ]
     },
     "numerical": {
-      "units": 35,
-      "occurrences": 35,
+      "units": 37,
+      "occurrences": 37,
       "projects": [
         "fujimoto",
         "mandelbrot",
@@ -4402,8 +4451,8 @@
       ]
     },
     "orbit": {
-      "units": 29,
-      "occurrences": 29,
+      "units": 32,
+      "occurrences": 32,
       "projects": [
         "finite-kernels",
         "mandelbrot",
@@ -4555,8 +4604,8 @@
       ]
     },
     "partition-accounting": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "spruce-goose"
       ],
@@ -4565,6 +4614,11 @@
           "unit": "project/spruce-goose/claim/1/text",
           "surface": "partition and accounting",
           "excerpt": "The implementation compares accepted/refused steps and complete state observations on generated paths, then checks live runs against the separate model. The partition and accounting conditions are asserted at steps."
+        },
+        {
+          "unit": "normalization/spruce-goose/how",
+          "surface": "partition and accounting",
+          "excerpt": "Compare generated and live traces with a separate model; check partition and accounting at steps."
         }
       ]
     },
@@ -4588,8 +4642,8 @@
       ]
     },
     "period": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "finite-kernels",
         "traffic"
@@ -4730,8 +4784,8 @@
       ]
     },
     "polynomial-root": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "mandelbrot"
       ],
@@ -4740,6 +4794,11 @@
           "unit": "project/mandelbrot/claim/1/text",
           "surface": "algebraic roots",
           "excerpt": "For A₄,₁(C) = Q₅(C) − Q₄(C), the residual factor F₇ supplies seven distinct algebraic roots of exact type (4,1). Integer division establishes membership; mod-5 witnesses certify squarefreeness and collision exclusions within the stated horizon."
+        },
+        {
+          "unit": "normalization/mandelbrot/limit",
+          "surface": "Algebraic roots",
+          "excerpt": "Algebraic roots do not supply complex localization, density or fiber triviality."
         }
       ]
     },
@@ -4877,8 +4936,8 @@
       ]
     },
     "proof": {
-      "units": 77,
-      "occurrences": 82,
+      "units": 89,
+      "occurrences": 95,
       "projects": [
         "biz-kit",
         "estate",
@@ -4995,8 +5054,8 @@
       ]
     },
     "psc-c4": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "pisot"
       ],
@@ -5005,6 +5064,11 @@
           "unit": "project/pisot/boundary",
           "surface": "general C4",
           "excerpt": "The general Pisot substitution conjecture, universal balanced-overlap completion, general C4 and coincidence-rank consequences remain open. The family result is source-bound and not a claim of peer-reviewed publication. The inspected main revision had queued research checks."
+        },
+        {
+          "unit": "normalization/pisot/limit",
+          "surface": "C4",
+          "excerpt": "Finite words alone do not prove the general conjecture or C4."
         }
       ]
     },
@@ -5167,8 +5231,8 @@
       ]
     },
     "quotient": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "lean-goose"
       ],
@@ -5177,6 +5241,11 @@
           "unit": "project/lean-goose/boundary",
           "surface": "quotients",
           "excerpt": "The checker supports a bounded fragment. General universes, inductives, recursors, quotients, proof irrelevance and other Lean kernel behavior are out of scope; general substitution and β-subject reduction still require typing up to conversion. No theorem or declaration admission authority."
+        },
+        {
+          "unit": "normalization/guide/77",
+          "surface": "quotients",
+          "excerpt": "normal forms, quotients, invariants, matrices, finite automata and antichains."
         }
       ]
     },
@@ -5356,8 +5425,8 @@
       ]
     },
     "reachable-state": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "estate",
         "fujimoto"
@@ -5372,6 +5441,11 @@
           "unit": "project/estate/claim/1/text",
           "surface": "reachable-state",
           "excerpt": "The model's unbounded reachable-state theorems require both current passed observations for verification and preserve initial domain authority. Source and policy revisions invalidate prior verification."
+        },
+        {
+          "unit": "normalization/estate/how",
+          "surface": "reachable-state",
+          "excerpt": "Separate bounded seeded tests from unbounded reachable-state theorems about the evidence lifecycle."
         }
       ]
     },
@@ -5456,8 +5530,8 @@
       ]
     },
     "refinement": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 5,
+      "occurrences": 5,
       "projects": [
         "biz-kit",
         "lean-goose",
@@ -5572,8 +5646,8 @@
       ]
     },
     "rigid-folding": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "fujimoto"
       ],
@@ -5587,6 +5661,11 @@
           "unit": "project/fujimoto/claim/4/text",
           "surface": "continuous rigid folding",
           "excerpt": "The merged global twist SAT exploration is explicitly numerical and exploratory. A positive local gluing result or an explored layer ordering does not establish whole-sheet continuous rigid folding."
+        },
+        {
+          "unit": "normalization/fujimoto/limit",
+          "surface": "continuous folding",
+          "excerpt": "Neither local gluing nor bounded error proves continuous folding or physical accuracy."
         },
         {
           "unit": "imported/demos/mechanical-metamaterials.html/78",
@@ -5728,8 +5807,8 @@
       ]
     },
     "satisfiability": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "fujimoto"
       ],
@@ -5738,12 +5817,17 @@
           "unit": "project/fujimoto/claim/4/text",
           "surface": "SAT",
           "excerpt": "The merged global twist SAT exploration is explicitly numerical and exploratory. A positive local gluing result or an explored layer ordering does not establish whole-sheet continuous rigid folding."
+        },
+        {
+          "unit": "normalization/guide/79",
+          "surface": "SAT",
+          "excerpt": "rewriting, symmetry reduction, state deduplication, exact algebra, SAT and model checking."
         }
       ]
     },
     "scope-key": {
-      "units": 4,
-      "occurrences": 5,
+      "units": 5,
+      "occurrences": 6,
       "projects": [
         "ida"
       ],
@@ -5800,8 +5884,8 @@
       ]
     },
     "seed": {
-      "units": 13,
-      "occurrences": 13,
+      "units": 14,
+      "occurrences": 14,
       "projects": [
         "estate",
         "finite-kernels",
@@ -6275,8 +6359,8 @@
       ]
     },
     "substitution-word": {
-      "units": 13,
-      "occurrences": 13,
+      "units": 14,
+      "occurrences": 14,
       "projects": [
         "pisot"
       ],
@@ -6531,8 +6615,8 @@
       ]
     },
     "tolerance": {
-      "units": 11,
-      "occurrences": 12,
+      "units": 13,
+      "occurrences": 14,
       "projects": [
         "fujimoto"
       ],
@@ -6591,8 +6675,8 @@
       ]
     },
     "trace": {
-      "units": 33,
-      "occurrences": 35,
+      "units": 39,
+      "occurrences": 41,
       "projects": [
         "biz-kit",
         "estate",
@@ -7047,8 +7131,8 @@
       ]
     },
     "witness": {
-      "units": 5,
-      "occurrences": 6,
+      "units": 9,
+      "occurrences": 10,
       "projects": [
         "fujimoto",
         "mandelbrot"
@@ -7070,9 +7154,9 @@
           "excerpt": "A refused chosen witness need not rule out another; all checks are local and zero-thickness."
         },
         {
-          "unit": "imported/demos/mechanical-metamaterials.html/4",
+          "unit": "normalization/mandelbrot/how",
           "surface": "witnesses",
-          "excerpt": "Compare four polygonal twist geometries on the same desk-scale sheet. Local layer and edge witnesses are checked separately from finite crease geometry, projected overlaps, and physical behavior."
+          "excerpt": "Use integer division and modular witnesses on the exact degree-seven residual divisor for type (4,1)."
         }
       ]
     },

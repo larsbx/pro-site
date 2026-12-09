@@ -14,7 +14,7 @@ class Pedagogy(unittest.TestCase):
     def setUpClass(cls):
         cls.home=(ROOT/"index.html").read_text()
     def test_descriptions_and_trigger_coverage_on_static_pages(self):
-        for path in [ROOT/"index.html",ROOT/"glossary.html",*sorted((ROOT/"records").glob("*.html"))]:
+        for path in [ROOT/"index.html",ROOT/"glossary.html",ROOT/"normalization.html",*sorted((ROOT/"records").glob("*.html"))]:
             with self.subTest(path=path.name):
                 a,b,keys=verify.check(path.read_text())
                 self.assertGreater(a,0);self.assertGreater(b,0)

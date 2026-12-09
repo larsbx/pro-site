@@ -107,8 +107,8 @@ def check(text):
 
 def main():
     root=ped.ROOT;dist=root/"dist"
-    paths=[dist/"index.html",dist/"glossary.html",*sorted((dist/"records").glob("*.html"))]
-    assert len(paths)==16,"Build first: npm run build"
+    paths=[dist/"index.html",dist/"glossary.html",dist/"normalization.html",*sorted((dist/"records").glob("*.html"))]
+    assert len(paths)==17,"Build first: npm run build"
     total=[0,0];keys=set();described=set()
     for path in paths:
         text=path.read_text()
