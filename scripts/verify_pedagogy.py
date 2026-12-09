@@ -54,6 +54,9 @@ def check(text):
     assert dialog.a.get("aria-labelledby")=="ped-help-title"
     assert all(x in ids for x in dialog.a["aria-describedby"].split())
     assert "hidden" in ids["ped-help-descriptions"].a
+    terms=ids["ped-help-terms"]
+    assert terms.tag=="details" and "open" not in terms.a and "hidden" in terms.a
+    assert ids["ped-terms-heading"].tag=="summary"
     for key,t in all_topics.items():
         desc=ids.get("ped-desc-"+key)
         if desc is None:continue

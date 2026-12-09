@@ -184,7 +184,7 @@ function AddressCircle({graph, entry, picked, chooseGraph, pickVertex, mode}) {
         </select>
       </label></HelpField>
       {picked !== null && <p class="atlas-micro">Nonproductive partners: {partners.length ? partners.join(" · ") : "none in this graph"}</p>}
-    </> : <p class="atlas-fractions">{rays.length ? rays.map(f).join(" · ") : "No source address selected"}<small>{graphForAddress(model,entry) ? "Separator graph available in the scope selector." : "No emitted separator graph for this row."}</small></p>}
+    </> : <p class="atlas-fractions" {...describe("atlas-circle")}>{rays.length ? rays.map(f).join(" · ") : "No source address selected"}<small>{graphForAddress(model,entry) ? "Separator graph available in the scope selector." : "No emitted separator graph for this row."}</small></p>}
     <p class="atlas-micro">Exact residues and pair lists; screen geometry only.</p>
   </section>;
 }
@@ -381,7 +381,7 @@ export default function AtlasIsland() {
       </label></HelpField>
       <HelpAction topic="atlas-tip"><button type="button" {...describe("atlas-tip")} class="atlas-control" onClick={chooseTip}>Tip 1/2</button></HelpAction>
     </div>
-    <div class="atlas-panels">
+    <div class="atlas-panels" data-ped-visual-group>
       <ParameterPlane entry={entry} graph={graph} layers={layers} focus={focus} setFocus={setFocus} onPick={chooseEntry} setLayers={setLayers}/>
       <AddressCircle graph={graph} entry={entry} picked={picked} mode={mode} chooseGraph={chooseGraph} pickVertex={pickVertex}/>
     </div>

@@ -3,7 +3,7 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "91c7d894479be0d38c36d26ab7c1d888e0154f6a47cf2ce6585b788b7863ff12",
+  "corpus_sha256": "014e780e59abb1dce817e67fb73f09122f0e54f95141de7ba96c0f415a6d3278",
   "glossary_sha256": "f89ea2b31689297f54ba3aa7dd1473a0db23e31e60223d7f1a82f23f1fa3f949",
   "scope": "Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
@@ -13,8 +13,8 @@
     "help_topics": 106,
     "source_units": 1277,
     "entries": 280,
-    "observed": 263,
-    "background": 17,
+    "observed": 261,
+    "background": 19,
     "entries_by_origin": {
       "external": 20,
       "field": 156,
@@ -23,8 +23,8 @@
     },
     "observed_by_origin": {
       "external": 19,
-      "field": 144,
-      "project": 49,
+      "field": 143,
+      "project": 48,
       "specialized": 51
     },
     "ambiguous_units": 0,
@@ -52,8 +52,8 @@
     },
     "mandelbrot": {
       "external": 3,
-      "field": 43,
-      "project": 17,
+      "field": 42,
+      "project": 16,
       "specialized": 11
     },
     "ida": {
@@ -111,8 +111,8 @@
     },
     "math-vizops": {
       "external": 6,
-      "field": 34,
-      "project": 12,
+      "field": 33,
+      "project": 11,
       "specialized": 12
     }
   },
@@ -282,7 +282,6 @@
       "a41",
       "characteristic",
       "ci",
-      "closure",
       "contraction",
       "coprime",
       "critical-point",
@@ -321,7 +320,6 @@
       "mlc",
       "mojo-tool",
       "multiset-bridge",
-      "nonproductive",
       "numerator-denominator",
       "numerical",
       "numerical-trace",
@@ -585,7 +583,6 @@
     ],
     "math-vizops": [
       "astro-island",
-      "closure",
       "contraction",
       "coprime",
       "covering-degree",
@@ -617,7 +614,6 @@
       "mechanical-word",
       "merging-sink",
       "mojo-tool",
-      "nonproductive",
       "numerator-denominator",
       "numerical",
       "numerical-trace",
@@ -1353,21 +1349,6 @@
           "unit": "imported/demos/mechanical-metamaterials.html/10",
           "surface": "Outer circumradius",
           "excerpt": "Outer circumradius"
-        }
-      ]
-    },
-    "closure": {
-      "units": 1,
-      "occurrences": 1,
-      "projects": [
-        "mandelbrot",
-        "math-vizops"
-      ],
-      "examples": [
-        {
-          "unit": "help/atlas-circle/what",
-          "surface": "forward-closure",
-          "excerpt": "Filled catalogue residues and hollow forward-closure residues under doubling. Blue chords are tagged separator pairs; orange pairs never separate under iteration; heavy orange marks cyclic sinks."
         }
       ]
     },
@@ -2126,7 +2107,7 @@
         {
           "unit": "help/atlas-circle/what",
           "surface": "doubling",
-          "excerpt": "Filled catalogue residues and hollow forward-closure residues under doubling. Blue chords are tagged separator pairs; orange pairs never separate under iteration; heavy orange marks cyclic sinks."
+          "excerpt": "Selection shows a row’s exact fractions. Graph scope shows filled catalogue and hollow doubling-closure residues. Blue chords are separators; orange pairs never separate; heavy orange marks cyclic sinks."
         }
       ]
     },
@@ -2505,8 +2486,8 @@
       ]
     },
     "finite-certificate": {
-      "units": 34,
-      "occurrences": 35,
+      "units": 33,
+      "occurrences": 34,
       "projects": [
         "biz-kit",
         "finite-kernels",
@@ -2905,8 +2886,8 @@
       ]
     },
     "girth": {
-      "units": 13,
-      "occurrences": 14,
+      "units": 14,
+      "occurrences": 15,
       "projects": [
         "traffic"
       ],
@@ -2922,14 +2903,14 @@
           "excerpt": "Box requires a clear path through the junction; cross-traffic turns allows those moves; reroute changes available choices; shortest jam loop toggles a diagnostic."
         },
         {
+          "unit": "help/city-options/why",
+          "surface": "shortest jam loop",
+          "excerpt": "The first three change model assumptions; the shortest jam loop switch only changes the diagnostic display."
+        },
+        {
           "unit": "help/city-live/what",
           "surface": "girth",
           "excerpt": "Density counts occupied cells; mean speed and flow describe simulated hops; Frozen, loops and girth are model diagnostics; Queue and Green show waiting and signal phase."
-        },
-        {
-          "unit": "imported/demos/gridlock-city.html/24",
-          "surface": "shortest jam loop",
-          "excerpt": "Show shortest jam loop"
         }
       ]
     },
@@ -2996,8 +2977,8 @@
       ]
     },
     "graph": {
-      "units": 17,
-      "occurrences": 17,
+      "units": 19,
+      "occurrences": 19,
       "projects": [
         "finite-kernels",
         "fujimoto",
@@ -3030,8 +3011,8 @@
       ]
     },
     "gridlock": {
-      "units": 20,
-      "occurrences": 25,
+      "units": 19,
+      "occurrences": 24,
       "projects": [
         "traffic"
       ],
@@ -3988,8 +3969,8 @@
       ]
     },
     "merging-sink": {
-      "units": 2,
-      "occurrences": 4,
+      "units": 1,
+      "occurrences": 1,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -3998,12 +3979,7 @@
         {
           "unit": "help/atlas-circle/what",
           "surface": "cyclic sinks",
-          "excerpt": "Filled catalogue residues and hollow forward-closure residues under doubling. Blue chords are tagged separator pairs; orange pairs never separate under iteration; heavy orange marks cyclic sinks."
-        },
-        {
-          "unit": "help/atlas-circle/why",
-          "surface": "merging sinks",
-          "excerpt": "The finite counts distinguish undecided-now pairs, merging sinks and boundary/interior cycles. Obstruction-free is relative to the declared prefix; landing tags are imported, and chord placement is display only."
+          "excerpt": "Selection shows a row’s exact fractions. Graph scope shows filled catalogue and hollow doubling-closure residues. Blue chords are separators; orange pairs never separate; heavy orange marks cyclic sinks."
         }
       ]
     },
@@ -4241,21 +4217,6 @@
         }
       ]
     },
-    "nonproductive": {
-      "units": 1,
-      "occurrences": 1,
-      "projects": [
-        "mandelbrot",
-        "math-vizops"
-      ],
-      "examples": [
-        {
-          "unit": "help/atlas-circle/why",
-          "surface": "undecided-now",
-          "excerpt": "The finite counts distinguish undecided-now pairs, merging sinks and boundary/interior cycles. Obstruction-free is relative to the declared prefix; landing tags are imported, and chord placement is display only."
-        }
-      ]
-    },
     "nucleation": {
       "units": 4,
       "occurrences": 7,
@@ -4441,8 +4402,8 @@
       ]
     },
     "orbit": {
-      "units": 30,
-      "occurrences": 30,
+      "units": 29,
+      "occurrences": 29,
       "projects": [
         "finite-kernels",
         "mandelbrot",
@@ -5249,8 +5210,8 @@
       ]
     },
     "rational": {
-      "units": 7,
-      "occurrences": 7,
+      "units": 8,
+      "occurrences": 8,
       "projects": [
         "finite-kernels",
         "fujimoto",
@@ -5552,7 +5513,7 @@
     },
     "residue": {
       "units": 7,
-      "occurrences": 10,
+      "occurrences": 9,
       "projects": [
         "finite-kernels",
         "mandelbrot",
@@ -5940,8 +5901,8 @@
       ]
     },
     "separator": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -5954,13 +5915,8 @@
         },
         {
           "unit": "help/atlas-circle/what",
-          "surface": "separator pairs",
-          "excerpt": "Filled catalogue residues and hollow forward-closure residues under doubling. Blue chords are tagged separator pairs; orange pairs never separate under iteration; heavy orange marks cyclic sinks."
-        },
-        {
-          "unit": "help/atlas-circle/why",
-          "surface": "declared prefix",
-          "excerpt": "The finite counts distinguish undecided-now pairs, merging sinks and boundary/interior cycles. Obstruction-free is relative to the declared prefix; landing tags are imported, and chord placement is display only."
+          "surface": "separators",
+          "excerpt": "Selection shows a row’s exact fractions. Graph scope shows filled catalogue and hollow doubling-closure residues. Blue chords are separators; orange pairs never separate; heavy orange marks cyclic sinks."
         },
         {
           "unit": "help/atlas-scope/what",
@@ -6759,8 +6715,8 @@
       ]
     },
     "trap-set": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "traffic"
       ],
@@ -6769,11 +6725,6 @@
           "unit": "project/traffic/claim/5/text",
           "surface": "trap set",
           "excerpt": "The same transition model runs on lane graphs rasterized from six OpenStreetMap street windows, with signals, a keep-the-box-clear rule, turn bans, dawdling, breakdowns and optional re-routing. Frozen cars are certified by blocker cycles (a trap set when drivers re-route), and the shortest jam loop "
-        },
-        {
-          "unit": "help/city-options/why",
-          "surface": "trap",
-          "excerpt": "These choices alter assumptions behind the model's jam and trap certificates."
         },
         {
           "unit": "imported/demos/gridlock-city.html/133",

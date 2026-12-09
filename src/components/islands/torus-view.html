@@ -1,13 +1,13 @@
 <section id="psc-leaf-viewer" aria-label="Rauzy torus leaf">
-  <div class="psc-panels">
+  <div class="psc-panels" data-ped-visual-group>
     <div class="psc-panel">
       <div class="psc-heading"><span class="ped-inline"><strong id="psc-geometry-title">Embedded two-torus</strong><!--PED_HELP:torus-view--></span><button type="button" id="psc-reset-view" __PED_DESC_torus-camera__>Reset view</button><!--PED_HELP:torus-camera--></div>
       <div id="psc-stage" __PED_DESC_torus-view__ tabindex="0" role="group" aria-label="Orbit view. Drag or use arrow keys to rotate; plus or minus to zoom; Home resets.">
         <!--TORUS_POSTER-->
-        <div id="psc-fallback" hidden role="img" aria-label="Canvas projection of the three-dimensional orbit">
+        <div id="psc-fallback" hidden role="img" __PED_DESC_torus-view__ aria-label="Canvas projection of the three-dimensional orbit">
           <canvas id="psc-base" aria-hidden="true"></canvas><canvas id="psc-curve" aria-hidden="true"></canvas><canvas id="psc-points" aria-hidden="true"></canvas><canvas id="psc-preview" aria-hidden="true"></canvas>
         </div>
-        <div id="psc-webgl" hidden role="img" aria-label="Three-dimensional orbit"></div>
+        <div id="psc-webgl" hidden role="img" __PED_DESC_torus-view__ aria-label="Three-dimensional orbit"></div>
       </div>
       <div class="psc-camera">
         <label>Angle <input id="psc-angle" __PED_DESC_torus-camera__ aria-label="Camera angle" type="range" min="-180" max="180" step="1" value="42"></label>
@@ -38,7 +38,7 @@
         <text x="302" y="311" text-anchor="end" class="psc-axis-label">u</text>
         <text x="12" y="19" class="psc-axis-label">v</text>
       </svg>
-      <div class="psc-legend psc-small">
+      <div class="psc-legend psc-small" __PED_DESC_torus-flat__>
         <span id="psc-legend"><i style="background:#0D9488"></i>0 <i style="background:#DB8130"></i>1 <i style="background:#8B68D8"></i>2</span>
         <span><i style="background:#F6C84B"></i><span id="psc-tip-label">Current position</span></span>
       </div>

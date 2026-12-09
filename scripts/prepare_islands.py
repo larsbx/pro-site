@@ -87,7 +87,7 @@ def torus():
         default_dots.append(f'<circle cx="{x:.3f}" cy="{y:.3f}" r="1.8" fill="{colors[int(row["letter"][i])]}"/>')
     q=[(v*20)%1 for v in d]
     f=[-v for v in d]; f.append(1-sum(f))
-    markup=(template.replace("<!--TORUS_POSTER-->",poster)
+    markup=(template.replace("<!--TORUS_POSTER-->",poster.replace('role="img"', 'role="img" '+ped.describe("torus-view"),1))
             .replace("__TRACE__"," ".join(flat))
             .replace("__DOTS__","".join(default_dots))
             .replace("__TIP_X__",f"{38+268*q[0]:.3f}")

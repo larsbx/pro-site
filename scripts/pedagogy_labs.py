@@ -59,6 +59,8 @@ RECIPES={
         rule("city-live",".window:has(.stats) .stats, details:has(.stats)>summary",".window:has(.stats) > h3","append"),
         rule("city-flow","#diagram","#diagram"),
         rule("city-evidence",".links details:not(:has(.stats))>summary",".links","append"),
+        rule("city-evidence","#real-readout, #lab-readout",".window:has(#lab-readout) > h3","append"),
+        rule("city-evidence",".legend",".window:has(.legend) > h3","append"),
     ],
 }
 # These styles are confined to guided copies and preserve existing plot and
@@ -74,6 +76,11 @@ body[data-mode] .ped-help-glyph{background:#10102b;color:#e8e6ff;border-color:#9
 body[data-mode] .ped-help-dialog .ped-help-glyph{background:#fff;color:#315e4f}
 body[data-mode] .ped-help-trigger:focus-visible{outline-color:#ffd23f!important}
 body[data-mode] .row + .ped-help-line{margin-block:-9px -6px}
+/* The source's evidence windows have a floating sticky Close control.
+   Give the heading/help its own formatting context so the targets do not
+   overlap. The original windows, close handlers and model stay intact. */
+body[data-mode] .window > h3:first-of-type{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
+body[data-mode] .window > button.close{min-width:var(--ped-target);min-height:var(--ped-target)}
 @media(max-width:640px){
   body[data-mode] .row{grid-template-columns:minmax(0,7em) minmax(0,1fr) minmax(0,3.4em)}
   body[data-mode] .row input{min-width:0}
