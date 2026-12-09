@@ -2,7 +2,7 @@
   "register-search": {
     "title": "Find by ID or keyword",
     "what": "Search the numbered register by an exact ID (such as 44.13) or words; Find shows the results, and / focuses search.",
-    "why": "Permanent IDs let you revisit work without changing its address."
+    "why": "Permanent IDs let you revisit work; matching subject groups expand automatically."
   },
   "register-discipline": {
     "title": "Discipline filter",
@@ -17,7 +17,7 @@
   "register-reset": {
     "title": "Reset filters",
     "what": "Clear the search and return both filters to All.",
-    "why": "Restore the complete catalogue without changing any record."
+    "why": "Restore the complete catalogue and its previous group layout without changing any record."
   },
   "register-data": {
     "title": "Catalogue data",
@@ -553,6 +553,176 @@
     "title": "Glossary and audit data",
     "what": "Download the authored definitions and source registry, a tabular catalogue, or the reproducible audit with examples.",
     "why": "You can inspect classifications and evidence independently instead of treating the glossary as proof or a claim of historical origin."
+  },
+  "register-contributions": {
+    "title": "Selected contributions",
+    "what": "Short entry points to pinned project results, counterexamples, finite evidence and implemented artifacts.",
+    "why": "The labels distinguish what was achieved from maturity or priority; open each record for its evidence and limits."
+  },
+  "register-groups": {
+    "title": "Subject groups",
+    "what": "Open a numbered category to see more projects; active searches and filters also open matching categories.",
+    "why": "The wider register stays compact while preserving every permanent record ID."
+  },
+  "atlas-snapshot-gallery": {
+    "title": "Atlas structure snapshots",
+    "what": "Locally computed escape-time views of named component neighbourhoods, crosswalk valley attachments, finite marked points and fixed-c Julia examples. These are new, higher-resolution rasters, not enlargements of the old atlas backdrop.",
+    "why": "Side-by-side images show the structures behind the exact source keys. The archived names, ray sets and positions are preserved; camera framing, colours and unescaped pixels are numerical display only."
+  },
+  "atlas-snapshot-more": {
+    "title": "More atlas structures",
+    "what": "Expand the remaining source-bound numerical images, grouped by components, valley seams, points and the Julia dynamical plane. The golden-mean Siegel limit is not shown because the pinned inputs supply no finite limiting coordinate.",
+    "why": "The fuller gallery gives examples of the crosswalk's distinct classes without making an invented geometric or analytic claim for a missing placement."
+  },
+  "atlas-snapshot-provenance": {
+    "title": "Snapshot provenance",
+    "what": "The local manifest lists the archived atlas and crosswalk digests, complete identity keys, camera recipes, exact or numerical inputs and SHA-256 image/pixel receipts.",
+    "why": "It allows the images to be replayed and inspected independently of the visuals; the receipts bind the numerical rendering, not a theorem or a membership certificate."
+  },
+  "atlas-snapshot-main-cardioid": {
+    "title": "Main cardioid",
+    "what": "Parameter-plane neighbourhood of the archived period-1 centre near 0 + 0i. The complete reduced root-ray key is 0/1. A 360-iteration numerical raster, not a certified boundary.",
+    "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+  },
+  "atlas-snapshot-period-2-bulb": {
+    "title": "Period-2 bulb",
+    "what": "Parameter-plane neighbourhood of the archived period-2 centre near -1 + 0i. The complete reduced root-ray key is 1/3, 2/3. A 440-iteration numerical raster, not a certified boundary.",
+    "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+  },
+  "atlas-snapshot-rabbit-bulb": {
+    "title": "Rabbit bulb",
+    "what": "Parameter-plane neighbourhood of the archived period-3 centre near -0.122561166877 + 0.74486176662i. The complete reduced root-ray key is 1/7, 2/7. A 480-iteration numerical raster, not a certified boundary.",
+    "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+  },
+  "atlas-snapshot-co-rabbit-bulb": {
+    "title": "Co-rabbit bulb",
+    "what": "Parameter-plane neighbourhood of the archived period-3 centre near -0.122561166877 − 0.74486176662i. The complete reduced root-ray key is 5/7, 6/7. A 480-iteration numerical raster, not a certified boundary.",
+    "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+  },
+  "atlas-snapshot-airplane-component": {
+    "title": "Airplane component",
+    "what": "Parameter-plane neighbourhood of the archived period-3 centre near -1.75487766625 + 0i. The complete reduced root-ray key is 3/7, 4/7. A 700-iteration numerical raster, not a certified boundary.",
+    "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+  },
+  "atlas-snapshot-period-4-satellite": {
+    "title": "Period-4 satellite",
+    "what": "Parameter-plane neighbourhood of the archived period-4 centre near -1.31070264134 + 0i. The complete reduced root-ray key is 2/5, 3/5. A 560-iteration numerical raster, not a certified boundary.",
+    "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+  },
+  "atlas-snapshot-kokopelli-component": {
+    "title": "Kokopelli component",
+    "what": "Parameter-plane neighbourhood of the archived period-4 centre near -0.156520166834 + 1.03224710892i. The complete reduced root-ray key is 1/5, 4/15. A 700-iteration numerical raster, not a certified boundary.",
+    "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+  },
+  "atlas-snapshot-quarter-bulb": {
+    "title": "1/4-bulb",
+    "what": "Parameter-plane neighbourhood of the archived period-4 centre near 0.282271390767 + 0.530060617579i. The complete reduced root-ray key is 1/15, 2/15. A 560-iteration numerical raster, not a certified boundary.",
+    "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+  },
+  "atlas-snapshot-primitive-period-4": {
+    "title": "Primitive period 4",
+    "what": "A small real-axis copy around the emitter's period-4 alias, near -1.94079980653 + 0i. Root-ray key: 7/15, 8/15. A 800-iteration numerical raster, not a certified boundary.",
+    "why": "This illustrates a primitive component distinct from the period-4 satellite. The alias is supplied by the emitter; no crosswalk ID is assigned."
+  },
+  "atlas-snapshot-seahorse-valley": {
+    "title": "Seahorse Valley",
+    "what": "New numerical parameter-plane window around the crosswalk's 1/2 accumulation on main cardioid, using c = λ/2 − λ²/4 with λ = exp(2πi·1/2). The attachment is (-3/4, 0); the camera is offset for detail. Both named valleys have this same attachment in the supplied crosswalk; the two frames do not establish a geometric division between them. A 850-iteration numerical raster, not a certified boundary.",
+    "why": "The attachment key makes the location reproducible. Spiral texture is rendered by actual iteration, while a folk region has no certified contour or extent in the input."
+  },
+  "atlas-snapshot-double-spiral-valley": {
+    "title": "Double Spiral Valley",
+    "what": "New numerical parameter-plane window around the crosswalk's 0/1 accumulation on period-2 bulb, using c = λ/4 − 1 with λ = exp(2πi·0/1). The attachment is (-3/4, 0); the camera is offset for detail. Both named valleys have this same attachment in the supplied crosswalk; the two frames do not establish a geometric division between them. A 700-iteration numerical raster, not a certified boundary.",
+    "why": "The attachment key makes the location reproducible. Spiral texture is rendered by actual iteration, while a folk region has no certified contour or extent in the input."
+  },
+  "atlas-snapshot-elephant-valley": {
+    "title": "Elephant Valley",
+    "what": "New numerical parameter-plane window around the crosswalk's 0/1 accumulation on main cardioid, using c = λ/2 − λ²/4 with λ = exp(2πi·0/1). The attachment is (1/4, 0); the camera is offset for detail. A 700-iteration numerical raster, not a certified boundary.",
+    "why": "The attachment key makes the location reproducible. Spiral texture is rendered by actual iteration, while a folk region has no certified contour or extent in the input."
+  },
+  "atlas-snapshot-triple-spiral-valley": {
+    "title": "Triple Spiral Valley",
+    "what": "New numerical parameter-plane window around the crosswalk's 1/3 accumulation on main cardioid, using c = λ/2 − λ²/4 with λ = exp(2πi·1/3). The attachment is (-1/8, 3√3/8); the camera is offset for detail. A 850-iteration numerical raster, not a certified boundary.",
+    "why": "The attachment key makes the location reproducible. Spiral texture is rendered by actual iteration, while a folk region has no certified contour or extent in the input."
+  },
+  "atlas-snapshot-quad-spiral-valley": {
+    "title": "Quad Spiral Valley",
+    "what": "New numerical parameter-plane window around the crosswalk's 1/4 accumulation on main cardioid, using c = λ/2 − λ²/4 with λ = exp(2πi·1/4). The attachment is (1/4, 1/2); the camera is offset for detail. A 780-iteration numerical raster, not a certified boundary.",
+    "why": "The attachment key makes the location reproducible. Spiral texture is rendered by actual iteration, while a folk region has no certified contour or extent in the input."
+  },
+  "atlas-snapshot-scepter-valley": {
+    "title": "Scepter Valley",
+    "what": "New numerical parameter-plane window around the crosswalk's 1/2 accumulation on period-2 bulb, using c = λ/4 − 1 with λ = exp(2πi·1/2). The attachment is (-5/4, 0); the camera is offset for detail. A 700-iteration numerical raster, not a certified boundary.",
+    "why": "The attachment key makes the location reproducible. Spiral texture is rendered by actual iteration, while a folk region has no certified contour or extent in the input."
+  },
+  "atlas-snapshot-tip": {
+    "title": "Antenna tip",
+    "what": "Parameter-plane filaments near the exact crosswalk parameter -2 + 0i. The declared address group is 1/2. A 600-iteration numerical raster, not a certified boundary.",
+    "why": "It connects a finite rational address group to a visible location. The image cannot establish landing, exact orbit type, or a localization certificate."
+  },
+  "atlas-snapshot-c-i": {
+    "title": "c = i",
+    "what": "Parameter-plane filaments near the exact crosswalk parameter 0 + 1i. The declared address group is 1/6. A 600-iteration numerical raster, not a certified boundary.",
+    "why": "It connects a finite rational address group to a visible location. The image cannot establish landing, exact orbit type, or a localization certificate."
+  },
+  "atlas-snapshot-c-minus-i": {
+    "title": "c = −i",
+    "what": "Parameter-plane filaments near the exact crosswalk parameter 0 − 1i. The declared address group is 5/6. A 600-iteration numerical raster, not a certified boundary.",
+    "why": "It connects a finite rational address group to a visible location. The image cannot establish landing, exact orbit type, or a localization certificate."
+  },
+  "atlas-snapshot-principal-misiurewicz-1-3": {
+    "title": "Principal 1/3 Misiurewicz point",
+    "what": "Parameter-plane filaments near the archived shared numerical trace -0.101096363846 + 0.956286510809i. The declared address group is 9/56, 11/56, 15/56. A 680-iteration numerical raster, not a certified boundary.",
+    "why": "It connects a finite rational address group to a visible location. The image cannot establish landing, exact orbit type, or a localization certificate."
+  },
+  "atlas-snapshot-period-doubling-cascade": {
+    "title": "Period-doubling cascade",
+    "what": "A numerical real-axis window containing the supplied period-4, 8 and 16 centre placements. The crosswalk declares the first four root-pair levels (periods 2, 4, 8, 16); the higher two positions are emitted tuning rows, not complete component rows. A 800-iteration numerical raster, not a certified boundary.",
+    "why": "Repeated doubling creates the shrinking bulb chain. These finite examples do not locate or certify the Feigenbaum limit."
+  },
+  "atlas-snapshot-julia-basilica": {
+    "title": "Basilica",
+    "what": "Filled-Julia escape-time image for fixed c = -1 + 0i (exact rational input), sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to period-2 bulb. A 500-iteration numerical raster, not a certified boundary.",
+    "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+  },
+  "atlas-snapshot-julia-douady-rabbit": {
+    "title": "Douady rabbit",
+    "what": "Filled-Julia escape-time image for fixed c = approximately -0.122561166877 + 0.74486176662i, sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to 1/3-bulb. A 520-iteration numerical raster, not a certified boundary.",
+    "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+  },
+  "atlas-snapshot-julia-co-rabbit": {
+    "title": "Co-rabbit",
+    "what": "Filled-Julia escape-time image for fixed c = approximately -0.122561166877 − 0.74486176662i, sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to 2/3-bulb. A 520-iteration numerical raster, not a certified boundary.",
+    "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+  },
+  "atlas-snapshot-julia-airplane": {
+    "title": "Airplane Julia set",
+    "what": "Filled-Julia escape-time image for fixed c = approximately -1.75487766625 + 0i, sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to period-3 window. A 520-iteration numerical raster, not a certified boundary.",
+    "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+  },
+  "atlas-snapshot-julia-kokopelli": {
+    "title": "Kokopelli",
+    "what": "Filled-Julia escape-time image for fixed c = approximately -0.156520166834 + 1.03224710892i, sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to Kokopelli component. A 580-iteration numerical raster, not a certified boundary.",
+    "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+  },
+  "atlas-snapshot-julia-cauliflower": {
+    "title": "Cauliflower",
+    "what": "Filled-Julia escape-time image for fixed c = 0.25 + 0i (exact rational input), sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to main cardioid. A 700-iteration numerical raster, not a certified boundary.",
+    "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+  },
+  "atlas-snapshot-julia-san-marco": {
+    "title": "San Marco fractal",
+    "what": "Filled-Julia escape-time image for fixed c = -0.75 + 0i (exact rational input), sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to period-2 bulb. A 700-iteration numerical raster, not a certified boundary.",
+    "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+  },
+  "atlas-snapshot-julia-dendrite": {
+    "title": "Dendrite",
+    "what": "Filled-Julia escape-time image for fixed c = 0 + 1i (exact rational input), sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to c = i. A 760-iteration numerical raster, not a certified boundary.",
+    "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+  },
+  "atlas-snapshot-julia-chebyshev-segment": {
+    "title": "Segment Julia set",
+    "what": "Filled-Julia escape-time image for fixed c = -2 + 0i (exact rational input), sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to tip. A 500-iteration numerical raster, not a certified boundary.",
+    "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
   },
   "normalization-orbits": {
     "title": "Finite rotation classes",

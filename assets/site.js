@@ -21,6 +21,10 @@
   const other = nodes("[data-index-lookup]");
   const headerSearch = search || byId("record-search");
   let category = "all";
+  // Snapshot user-chosen disclosures only when entering filter mode. A reset
+  // must not close a category that was open before the query.
+  let priorGroups = null;
+  const collapsible = groups.filter(group => group.dataset.collapsible === "true");
   const normalized = text => String(text || "").normalize("NFKD").toLowerCase().replace(/\s+/g," ").trim();
   cards.forEach(el => { el.searchText = normalized((el.dataset.searchText || el.textContent)+" "+el.dataset.category+" "+el.dataset.maturity+" "+el.dataset.decimalId); });
   function matches(query, exact, text, id) {
@@ -28,6 +32,8 @@
   }
   function applyFilter() {
     const query = normalized(search.value), exact = /^\d{2}\.\d{2}$/.test(query);
+    const filtering = Boolean(query) || category!=="all" || maturity.value!=="all";
+    if (filtering && !priorGroups) priorGroups = new Map(collapsible.map(group => [group, group.open]));
     let count=0, otherCount=0;
     cards.forEach(el => {
       const visible = (category==="all" || category===el.dataset.category) &&
@@ -36,7 +42,14 @@
       el.hidden=!visible;
       if (visible) count++;
     });
-    groups.forEach(group => { group.hidden=!cards.some(el=>!el.hidden && el.dataset.decimalId?.startsWith(group.dataset.indexCategory+".")); });
+    groups.forEach(group => {
+      group.hidden=!cards.some(el=>!el.hidden && el.dataset.decimalId?.startsWith(group.dataset.indexCategory+"."));
+      if (group.dataset.collapsible==="true") {
+        if (filtering && !group.hidden) group.open=true;
+        else if (!filtering && priorGroups) group.open=priorGroups.get(group);
+      }
+    });
+    if (!filtering) priorGroups=null;
     areas.forEach(area => { area.hidden=!cards.some(el=>!el.hidden && el.dataset.decimalId?.[0]===area.dataset.indexArea?.[0]); });
     other.forEach(el => {
       const visible=Boolean(query) && matches(query,exact,normalized(el.dataset.searchText),el.dataset.decimalId);
@@ -68,11 +81,14 @@
       const target=cards.find(el=>el.id===id || el.dataset.decimalId===id);
       if(target) {
         if(target.hidden) resetFilters();
+        const owner = groups.find(g => target.dataset.decimalId?.startsWith(g.dataset.indexCategory+"."));
+        if (owner?.dataset.collapsible==="true") owner.open=true;
         const detail=target.querySelector("details");
         if(detail) detail.open=true;
       } else {
         const group=groups.concat(areas).find(el=>el.id===id);
         if(group?.hidden) resetFilters();
+        if(group?.dataset.collapsible==="true") group.open=true;
       }
     }
     nodes('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>revealLinkedProject(a.getAttribute("href"))));
@@ -84,8 +100,11 @@
     let id;
     try { id=decodeURIComponent(hash.replace(/^#/,"")); } catch { return; }
     const target=byId(id);
-    const detail=target?.closest?.("details");
-    if(detail) detail.open=true;
+    let detail=target?.closest?.("details");
+    while(detail) {
+      detail.open=true;
+      detail=detail.parentElement?.closest?.("details");
+    }
   }
   nodes('a[href^="#"]').forEach(a=>a.addEventListener("click",()=>revealDisclosure(a.getAttribute("href"))));
   addEventListener("hashchange",()=>revealDisclosure(location.hash));

@@ -3,7 +3,7 @@
   "profile": {
     "name": "Lars Bendixen",
     "github": "https://github.com/larsbx",
-    "snapshot": "2026-12-07",
+    "snapshot": "2026-12-09",
     "portfolio_base": "d6288f52aa1033f2b19a388872a7d2dae7a1e892",
     "headline": "Exact ideas. Working systems.",
     "description": "Mathematical research, proof-conscious software, and cooperative infrastructure — with a visible boundary between what is established, what has been tested, and what remains open."
@@ -206,7 +206,17 @@
       "demos": [
         "substitution",
         "upstream-orbit"
-      ]
+      ],
+      "source_branch": "main",
+      "contribution": {
+        "title": "Pure discrete spectrum for a literal substitution family",
+        "kind": "theorem",
+        "spotlight": 1,
+        "sources": [
+          "family",
+          "family-receipt"
+        ]
+      }
     },
     {
       "id": "fujimoto",
@@ -340,7 +350,18 @@
       "demos": [
         "fold-lab",
         "paper-motifs"
-      ]
+      ],
+      "source_branch": "main",
+      "contribution": {
+        "title": "Conditional fold-error and calibration bounds",
+        "kind": "theorem",
+        "spotlight": 0,
+        "sources": [
+          "calibration",
+          "sweep",
+          "sweep-run"
+        ]
+      }
     },
     {
       "id": "traffic",
@@ -483,7 +504,17 @@
       ],
       "demos": [
         "bml"
-      ]
+      ],
+      "source_branch": "main",
+      "contribution": {
+        "title": "Reusable formal traffic-net semantics",
+        "kind": "theorem",
+        "spotlight": 0,
+        "sources": [
+          "net",
+          "roundabout"
+        ]
+      }
     },
     {
       "id": "mandelbrot",
@@ -565,7 +596,17 @@
         "mandelbrot-wake",
         "mandelbrot-atlas",
         "field-orbit"
-      ]
+      ],
+      "source_branch": "main",
+      "contribution": {
+        "title": "Exact degree-seven critical-orbit certificate",
+        "kind": "finite",
+        "spotlight": 9,
+        "sources": [
+          "bridge",
+          "audit"
+        ]
+      }
     },
     {
       "id": "ida",
@@ -670,7 +711,17 @@
           "note": "Draft PR; no general verified-claim promotion."
         }
       ],
-      "demos": []
+      "demos": [],
+      "source_branch": "main",
+      "contribution": {
+        "title": "Fiber criterion for preserving exact scope tests",
+        "kind": "theorem",
+        "spotlight": 10,
+        "sources": [
+          "scope",
+          "pipeline-run"
+        ]
+      }
     },
     {
       "id": "lean-goose",
@@ -764,7 +815,17 @@
           "blob_sha": "a0704880eabfee087419a19b2e098ca572acb1ea"
         }
       ],
-      "demos": []
+      "demos": [],
+      "source_branch": "main",
+      "contribution": {
+        "title": "Bounded independent Lean-style checking",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "pr9",
+          "ci"
+        ]
+      }
     },
     {
       "id": "finite-kernels",
@@ -862,7 +923,18 @@
       ],
       "demos": [
         "field-orbit"
-      ]
+      ],
+      "source_branch": "main",
+      "contribution": {
+        "title": "Exact orbit census and certificate contracts",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "orbit",
+          "ci",
+          "polyglot"
+        ]
+      }
     },
     {
       "id": "spruce-goose",
@@ -940,7 +1012,17 @@
           "note": "Named push workflow at inspected main."
         }
       ],
-      "demos": []
+      "demos": [],
+      "source_branch": "main",
+      "contribution": {
+        "title": "Bidirectional worker-trace validation",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "design",
+          "ci"
+        ]
+      }
     },
     {
       "id": "school-ops",
@@ -1063,7 +1145,18 @@
           "note": "Open draft; older successful run does not establish its new head."
         }
       ],
-      "demos": []
+      "demos": [],
+      "source_branch": "main",
+      "contribution": {
+        "title": "Source-bound curriculum and assessment gates",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "exercise-ci",
+          "archive-ci",
+          "model"
+        ]
+      }
     },
     {
       "id": "biz-kit",
@@ -1182,7 +1275,18 @@
       ],
       "demos": [
         "evidence-gate"
-      ]
+      ],
+      "source_branch": "main",
+      "contribution": {
+        "title": "Source-bound action and authority correspondence",
+        "kind": "artifact",
+        "spotlight": 12,
+        "sources": [
+          "bodies",
+          "formal-ci",
+          "dispatch-ci"
+        ]
+      }
     },
     {
       "id": "estate",
@@ -1279,7 +1383,17 @@
       ],
       "demos": [
         "evidence-gate"
-      ]
+      ],
+      "source_branch": "main",
+      "contribution": {
+        "title": "Separation of evidence, policy and authority",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "formal",
+          "formal-ci"
+        ]
+      }
     },
     {
       "id": "workflo",
@@ -1337,7 +1451,16 @@
           "blob_sha": "b2e8139ba8f0f417e6a112c47350f072148107b3"
         }
       ],
-      "demos": []
+      "demos": [],
+      "source_branch": "main",
+      "contribution": {
+        "title": "Host-backed cooperative task boards",
+        "kind": "candidate",
+        "spotlight": 0,
+        "sources": [
+          "readme"
+        ]
+      }
     },
     {
       "id": "hawala",
@@ -1435,7 +1558,18 @@
           "note": "Separate proof workflow did not pass at inspected main."
         }
       ],
-      "demos": []
+      "demos": [],
+      "source_branch": "main",
+      "contribution": {
+        "title": "Bilateral obligation accounting reference",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "ledger",
+          "vectors",
+          "formal-failed"
+        ]
+      }
     },
     {
       "id": "math-vizops",
@@ -1563,7 +1697,2704 @@
             "atlas-build"
           ]
         }
-      ]
+      ],
+      "source_branch": "main",
+      "contribution": {
+        "title": "Exact ray-address data with numerical placement",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "atlas",
+          "atlas-build"
+        ]
+      }
+    },
+    {
+      "id": "arithmetic-bicycle",
+      "title": "Arithmetic bicycle theory",
+      "category": "research",
+      "maturity": "formal",
+      "repo": "larsbx/arithmetic-bicycle-conjecture-research",
+      "visibility": "public",
+      "revision": "87737671a039ba610ba3cfda7c91b78c61fbc1d5",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Rank-two counterexample and surjective repair",
+        "kind": "counterexample",
+        "spotlight": 2,
+        "sources": [
+          "counterexample"
+        ]
+      },
+      "deck": "Modular cut–cycle intersections of integer representations.",
+      "overview": [
+        "Modular cut–cycle intersections of integer representations.",
+        "The program compares full compatible modular towers, including composite moduli, rather than treating them as a single field-valued shadow."
+      ],
+      "highlight": "Two rank-two realizations with identical arithmetic-matroid data have bicycle orders 1 and 5 modulo both 5 and 10.",
+      "scope_note": "The original realization-invariance conjecture is refuted; the repaired theorem requires essential surjective realizations.",
+      "highlight_sources": [
+        "counterexample"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Realization invariance fails",
+          "text": "The matrices [[1,1],[0,5]] and [[1,2],[0,5]] have identical labeled arithmetic data yet their bicycle modules modulo 5 and 10 differ.",
+          "sources": [
+            "counterexample"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Corrected domain",
+          "text": "With m(∅)=m(E)=1 and essential free-lattice realizations, signed column maps and integral row equivalences transport the compatible modular tower. Representation uniqueness is prior art.",
+          "sources": [
+            "surjective"
+          ]
+        }
+      ],
+      "boundary": "The original realization-invariance conjecture is refuted; the repaired theorem requires essential surjective realizations.",
+      "next": "Extend and independently review the corrected integral transport theorem.",
+      "stack": [
+        "Arithmetic matroids",
+        "Smith normal form",
+        "Lean 4"
+      ],
+      "sources": [
+        {
+          "id": "counterexample",
+          "label": "Rank-two counterexample",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arithmetic-bicycle-conjecture-research/blob/87737671a039ba610ba3cfda7c91b78c61fbc1d5/proof/arithmetic-realization-counterexample.md",
+          "revision": "87737671a039ba610ba3cfda7c91b78c61fbc1d5",
+          "note": "Exact matrices, equal ranks/multiplicities and distinct bicycle modules.",
+          "blob_sha": "9f3741741021a0ea4108174961a40a46d09d42e0"
+        },
+        {
+          "id": "surjective",
+          "label": "Surjective tower theorem",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arithmetic-bicycle-conjecture-research/blob/87737671a039ba610ba3cfda7c91b78c61fbc1d5/proof/surjective-realization-invariance.md",
+          "revision": "87737671a039ba610ba3cfda7c91b78c61fbc1d5",
+          "note": "Additional lattice-surjectivity hypothesis; imported representation uniqueness.",
+          "blob_sha": "af98263c386f58b61ab1384de68a32476c8380f0"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "golden-normality",
+      "title": "Golden-ratio normality",
+      "category": "research",
+      "maturity": "formal",
+      "repo": "larsbx/golden-ratio-normality-research",
+      "visibility": "public",
+      "revision": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Lower bounds for actual binary zero counts",
+        "kind": "theorem",
+        "spotlight": 5,
+        "sources": [
+          "carry",
+          "lean"
+        ]
+      },
+      "deck": "Exact digit and carry identities for integer-base normality of the golden ratio.",
+      "overview": [
+        "Exact digit and carry identities for integer-base normality of the golden ratio.",
+        "The signed complementary carry recurrence connects finite exact word counts to the quantified normality target; the earlier Fibonacci-input automaton is attributed prior art."
+      ],
+      "highlight": "For the actual binary zero count z_N, the source proves N ≤ 2z_N² + 6z_N − 1 for N ≥ 2.",
+      "scope_note": "A square-root-scale lower bound is not a limiting frequency or an all-block normality theorem.",
+      "highlight_sources": [
+        "carry",
+        "lean"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Actual zero-count estimate",
+          "text": "The aggregate positive-carry and gap argument yields N ≤ 2z_N² + 6z_N − 1 on every origin prefix of length N ≥ 2.",
+          "sources": [
+            "carry",
+            "lean"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Exact target and limits",
+          "text": "The binary power-orbit formulation retains all nonempty blocks, positive tolerances and eventual thresholds. Neither one- nor zero-count sparsity establishes normality.",
+          "sources": [
+            "target"
+          ]
+        }
+      ],
+      "boundary": "A square-root-scale lower bound is not a limiting frequency or an all-block normality theorem.",
+      "next": "Strengthen the actual digit and block-frequency estimates without dropping eventual quantifiers.",
+      "stack": [
+        "Lean 4",
+        "Integer arithmetic",
+        "Normality"
+      ],
+      "sources": [
+        {
+          "id": "carry",
+          "label": "Aggregate signed-carry bound",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/golden-ratio-normality-research/blob/203ea0ebac97243de4f2ad6f18516be8e7c786e3/docs/binary-aggregate-carries.md",
+          "revision": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
+          "note": "Derivation from actual complementary digits and gap counts.",
+          "blob_sha": "36d638e4598909cebc71d51e05ec88d4789efc71"
+        },
+        {
+          "id": "lean",
+          "label": "Lean aggregate carry source",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/golden-ratio-normality-research/blob/203ea0ebac97243de4f2ad6f18516be8e7c786e3/GoldenNormality/BinaryAggregateCarry.lean",
+          "revision": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
+          "note": "Actual carry definitions and interval-sum lemmas.",
+          "blob_sha": "8804547740ad137dc4cbc2d5c1e8ff948c450987"
+        },
+        {
+          "id": "target",
+          "label": "Normality contract",
+          "kind": "source",
+          "url": "https://github.com/larsbx/golden-ratio-normality-research/blob/203ea0ebac97243de4f2ad6f18516be8e7c786e3/README.md",
+          "revision": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
+          "note": "One-count bound, sparse checkpoint equivalence and unresolved normality target.",
+          "blob_sha": "15a4dd869ae9eaff11b0bb98029bff71b7842b3b"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "pisot-vijayaraghavan",
+      "title": "Pisot–Vijayaraghavan problem",
+      "category": "research",
+      "maturity": "formal",
+      "repo": "larsbx/pisot-vijayaraghavan-problem-research",
+      "visibility": "public",
+      "revision": "af65ece7ee09a7d0d2a9847133c9fceae6dfc67c",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Conditional Pisot theorem under exponential defect",
+        "kind": "theorem",
+        "spotlight": 3,
+        "sources": [
+          "window"
+        ]
+      },
+      "deck": "Hankel determinants and exact nearest-integer recurrence reductions.",
+      "overview": [
+        "Hankel determinants and exact nearest-integer recurrence reductions.",
+        "The proof uses a fixed-size contiguous Hankel bridge and an integral tail recurrence, not an uncontrolled inference from leading determinants."
+      ],
+      "highlight": "Under an expanding ratio limit α > 1 and exponential defect saving γ < 1, a fixed Hankel layer vanishes and α is Pisot.",
+      "scope_note": "The ratio-limit and exponential-saving hypotheses remain; the classical problem with merely vanishing approximation error is open.",
+      "highlight_sources": [
+        "window"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Exponential-window theorem",
+          "text": "For eventually positive integers with a_{n+1}/a_n → α > 1 and |a_n a_{n+2} − a_{n+1}²| = O(α^{γ n}), γ < 1, the least guaranteed vanishing Hankel size is floor(1/(1−γ))+2. The source derives a Pisot endpoint with degree below that size.",
+          "sources": [
+            "window"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Reconstruction boundary",
+          "text": "The converse defect reconstruction uses a uniform expanding ratio bound. The weaker decay frontier and general recurrence problem remain separate.",
+          "sources": [
+            "reconstruct"
+          ]
+        }
+      ],
+      "boundary": "The ratio-limit and exponential-saving hypotheses remain; the classical problem with merely vanishing approximation error is open.",
+      "next": "Close the recurrence gap under weaker defect decay, or find an explicit obstruction.",
+      "stack": [
+        "Integer sequences",
+        "Hankel determinants",
+        "Exact Python"
+      ],
+      "sources": [
+        {
+          "id": "window",
+          "label": "Exponential defect window",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-vijayaraghavan-problem-research/blob/af65ece7ee09a7d0d2a9847133c9fceae6dfc67c/docs/exponential-window-hankel.md",
+          "revision": "af65ece7ee09a7d0d2a9847133c9fceae6dfc67c",
+          "note": "Exact hypotheses, strict layer threshold and recurrence-to-Pisot argument.",
+          "blob_sha": "02774bdf34e1964c7b4630d80235bb9645b6a9a6"
+        },
+        {
+          "id": "reconstruct",
+          "label": "Normalized defect reconstruction",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-vijayaraghavan-problem-research/blob/af65ece7ee09a7d0d2a9847133c9fceae6dfc67c/docs/defect-reconstruction.md",
+          "revision": "af65ece7ee09a7d0d2a9847133c9fceae6dfc67c",
+          "note": "Converse and distinct decay regimes.",
+          "blob_sha": "40370a225744f92f0be501eb56e7693ff5541081"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "euler-powers",
+      "title": "Euler powers",
+      "category": "research",
+      "maturity": "finite",
+      "repo": "larsbx/euler-powers-research",
+      "visibility": "public",
+      "revision": "375cd3b09644e423395da2a7df66cf2fe7e6268d",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Certified bounded fifth-power search",
+        "kind": "finite",
+        "spotlight": 0,
+        "sources": [
+          "coverage"
+        ]
+      },
+      "deck": "Exact search for new primitive fifth-power identities.",
+      "overview": [
+        "Exact search for new primitive fifth-power identities.",
+        "Native arbitrary-precision arithmetic, independent Python enumeration and Lean plan/receipt checks distinguish actual coverage from a proposed plan."
+      ],
+      "highlight": "An 80-shard plan covers every positive ordered target height 2 through 320 with independently replayed native-search receipts.",
+      "scope_note": "Finite positive-solution coverage, not a new identity, an infinitude theorem or a compiler-correctness proof.",
+      "highlight_sources": [
+        "coverage"
+      ],
+      "claims": [
+        {
+          "kind": "certificate",
+          "title": "Bounded coverage",
+          "text": "The recorded B320 lane covers heights 2..320 via 80 contiguous small shards and compares actual native transcripts to an independent exact Python map.",
+          "sources": [
+            "coverage"
+          ]
+        },
+        {
+          "kind": "implementation",
+          "title": "Layered acceptance",
+          "text": "Lean covers arithmetic certificates and plan obligations; finite trace replay is separated from universal search correctness.",
+          "sources": [
+            "formal"
+          ]
+        }
+      ],
+      "boundary": "Finite positive-solution coverage, not a new identity, an infinitude theorem or a compiler-correctness proof.",
+      "next": "Continue complete bounded coverage and separate signed from positive primitive classes.",
+      "stack": [
+        "Mojo",
+        "Lean 4",
+        "Exact arithmetic"
+      ],
+      "sources": [
+        {
+          "id": "coverage",
+          "label": "Complete B320 height coverage",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/euler-powers-research/blob/375cd3b09644e423395da2a7df66cf2fe7e6268d/docs/BIGZ_B320_COMPLETE.md",
+          "revision": "375cd3b09644e423395da2a7df66cf2fe7e6268d",
+          "note": "Fixed plan, native transcript and independent exact comparison.",
+          "blob_sha": "bfcf1af64de7d0e7d8de172688ab54e6da819f8a"
+        },
+        {
+          "id": "formal",
+          "label": "Formal verification boundary",
+          "kind": "source",
+          "url": "https://github.com/larsbx/euler-powers-research/blob/375cd3b09644e423395da2a7df66cf2fe7e6268d/docs/FORMAL_VERIFICATION.md",
+          "revision": "375cd3b09644e423395da2a7df66cf2fe7e6268d",
+          "note": "Lean arithmetic and workflow checks, not a global search theorem.",
+          "blob_sha": "e643e7f2fda3aae8b2e2bad948c4473c5bc24cd6"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "langlands",
+      "title": "Langlands lab",
+      "category": "research",
+      "maturity": "finite",
+      "repo": "larsbx/langlands-lab",
+      "visibility": "public",
+      "revision": "9cec0d30a87a2489a53bef663d734087435c8f49",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Executable arithmetic–automorphic dictionary",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "dossier"
+        ]
+      },
+      "deck": "Exact small-instance computations of the Langlands correspondence.",
+      "overview": [
+        "Exact small-instance computations of the Langlands correspondence.",
+        "The dossier separates computed equalities, Lean structural proofs and literature assumptions across three entry points."
+      ],
+      "highlight": "Independent arithmetic routes compare Brandt matrices, Hecke traces and finite-field point counts on declared instances.",
+      "scope_note": "The deep correspondence theorems are imported; the lab explicitly claims no new case of the Langlands conjectures.",
+      "highlight_sources": [
+        "dossier"
+      ],
+      "claims": [
+        {
+          "kind": "certificate",
+          "title": "Two independent routes",
+          "text": "The dossier compares Brandt matrices from modular polynomials and Vélu computations and checks Eichler trace formulas on specified primes and indices.",
+          "sources": [
+            "dossier"
+          ]
+        },
+        {
+          "kind": "implementation",
+          "title": "Proof-aware laboratory",
+          "text": "The lab records exact finite computations, local Lean results and imported deep theorems separately.",
+          "sources": [
+            "scope"
+          ]
+        }
+      ],
+      "boundary": "The deep correspondence theorems are imported; the lab explicitly claims no new case of the Langlands conjectures.",
+      "next": "Extend exact examples and formal connectors while retaining imported theorem hypotheses.",
+      "stack": [
+        "Finite fields",
+        "Lean 4",
+        "Exact Python"
+      ],
+      "sources": [
+        {
+          "id": "dossier",
+          "label": "Executed exact dossier",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/langlands-lab/blob/9cec0d30a87a2489a53bef663d734087435c8f49/docs/dossier.md",
+          "revision": "9cec0d30a87a2489a53bef663d734087435c8f49",
+          "note": "Concrete finite-field and trace-formula comparisons.",
+          "blob_sha": "3d20e99c802b775ce8abd0741d8d014a0f7a9aca"
+        },
+        {
+          "id": "scope",
+          "label": "Three entry points and prior-art boundary",
+          "kind": "source",
+          "url": "https://github.com/larsbx/langlands-lab/blob/9cec0d30a87a2489a53bef663d734087435c8f49/README.md",
+          "revision": "9cec0d30a87a2489a53bef663d734087435c8f49",
+          "note": "Known mathematics made executable; no new conjecture solved.",
+          "blob_sha": "c626e66f6e320831fd93d46a3459940af5441be3"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "s-adic-pisot",
+      "title": "S-adic Pisot research",
+      "category": "research",
+      "maturity": "formal",
+      "repo": "larsbx/s-adic-pisot-conjecture-research",
+      "visibility": "public",
+      "revision": "74a611d4986a7cf4bd462775f35d0288339182f5",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Four-coordinate Selmer spectral instance",
+        "kind": "theorem",
+        "spotlight": 6,
+        "sources": [
+          "selmer"
+        ]
+      },
+      "deck": "Directive substitutions and exact continued-fraction spectral certificates.",
+      "overview": [
+        "Directive substitutions and exact continued-fraction spectral certificates.",
+        "The authored addition is the explicit realization and witness for the unaccelerated map; the known acceleration result is not appropriated."
+      ],
+      "highlight": "Theorem S gives almost-everywhere pure discrete spectrum for the actual sorted Selmer map with four coordinates and a concrete realization.",
+      "scope_note": "Uses the imported Pisot-condition and periodic-point theorems with all their hypotheses; the general S-adic conjecture remains open.",
+      "highlight_sources": [
+        "selmer"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Concrete Selmer realization",
+          "text": "Theorem S and its bounded-remainder corollary apply to the specified sorted map and realization, using the imported results and the finite witness.",
+          "sources": [
+            "selmer"
+          ]
+        },
+        {
+          "kind": "open",
+          "title": "General frontier",
+          "text": "Higher-dimensional Brun spectral implications retain the Pisot condition; universal S-adic tiling and spectrum claims remain open.",
+          "sources": [
+            "claims"
+          ]
+        }
+      ],
+      "boundary": "Uses the imported Pisot-condition and periodic-point theorems with all their hypotheses; the general S-adic conjecture remains open.",
+      "next": "Discharge the missing Brun Pisot conditions and all-depth overlap obligations.",
+      "stack": [
+        "S-adic dynamics",
+        "Mojo",
+        "Exact certificates"
+      ],
+      "sources": [
+        {
+          "id": "selmer",
+          "label": "Selmer four-coordinate theorem",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/74a611d4986a7cf4bd462775f35d0288339182f5/docs/selmer4-pure-discrete-spectrum.md",
+          "revision": "74a611d4986a7cf4bd462775f35d0288339182f5",
+          "note": "Explicit map, imported BST results, finite witness and novelty boundary.",
+          "blob_sha": "31b9969216f2b622614b6f610d9674dce76daba6"
+        },
+        {
+          "id": "claims",
+          "label": "Claim register",
+          "kind": "source",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/74a611d4986a7cf4bd462775f35d0288339182f5/CLAIMS.md",
+          "revision": "74a611d4986a7cf4bd462775f35d0288339182f5",
+          "note": "Imported, finite-domain and repository-proved results kept distinct.",
+          "blob_sha": "7deee0d7f15c16712e7acb38f67a01f7f709d67a"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "bulb-ford",
+      "title": "Mandelbrot bulbs & Ford circles",
+      "category": "research",
+      "maturity": "formal",
+      "repo": "larsbx/mandelbrot-bulbs-and-ford-circles-research",
+      "visibility": "public",
+      "revision": "70e9920a00b553a3e32649b7054cf45ff5fa51d1",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Second-order bulb shape correction",
+        "kind": "theorem",
+        "spotlight": 4,
+        "sources": [
+          "audit",
+          "finite"
+        ]
+      },
+      "deck": "Exact coefficients and scoped numerical tests of satellite-bulb geometry.",
+      "overview": [
+        "Exact coefficients and scoped numerical tests of satellite-bulb geometry.",
+        "The dated contributions audit distinguishes candidate new statements, known results, certificates and fits; it records that absence of found prior art is not priority."
+      ],
+      "highlight": "The source derives ρ = 1 − q²ε + q³(ι − ½)ε² + O(ε³), linking the second-order correction to the parabolic index.",
+      "scope_note": "The identity and its normalization are source-bound; fitted modular-inverse trends and universal component claims remain separate.",
+      "highlight_sources": [
+        "audit",
+        "finite"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Second-order identity",
+          "text": "The P2 coefficient is expressed through the holomorphic parabolic index; the audit reports independent re-derivation at 1/3, 1/4 and 2/5. Priority awaits specialist review.",
+          "sources": [
+            "audit",
+            "finite"
+          ]
+        },
+        {
+          "kind": "certificate",
+          "title": "Evidence tiers",
+          "text": "Low-denominator coefficient fixtures are exact; ball evaluations, fitted statistics and continuation remain separately scoped.",
+          "sources": [
+            "scope"
+          ]
+        }
+      ],
+      "boundary": "The identity and its normalization are source-bound; fitted modular-inverse trends and universal component claims remain separate.",
+      "next": "Extend exact coefficient and enclosure checks, and reconcile the remaining shape conjectures.",
+      "stack": [
+        "Complex dynamics",
+        "Exact cyclotomic coefficients",
+        "Interval certificates"
+      ],
+      "sources": [
+        {
+          "id": "audit",
+          "label": "Contributions and prior-art audit",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/mandelbrot-bulbs-and-ford-circles-research/blob/70e9920a00b553a3e32649b7054cf45ff5fa51d1/docs/contributions-audit.md",
+          "revision": "70e9920a00b553a3e32649b7054cf45ff5fa51d1",
+          "note": "P2 independent re-derivation, scoped novelty search and numerical boundaries.",
+          "blob_sha": "b9135d8994c41f2667a8b6f8a22e5ba37d5c8542"
+        },
+        {
+          "id": "finite",
+          "label": "Finite coefficient register",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/mandelbrot-bulbs-and-ford-circles-research/blob/70e9920a00b553a3e32649b7054cf45ff5fa51d1/RESEARCH_bulb-ford-correction_finite.md",
+          "revision": "70e9920a00b553a3e32649b7054cf45ff5fa51d1",
+          "note": "Exact Laurent-coefficient reformulation and finite-data tiers.",
+          "blob_sha": "37e3885eb8b771e1db22dc685f9750cad50190c6"
+        },
+        {
+          "id": "scope",
+          "label": "Exact/numerical evidence boundary",
+          "kind": "source",
+          "url": "https://github.com/larsbx/mandelbrot-bulbs-and-ford-circles-research/blob/70e9920a00b553a3e32649b7054cf45ff5fa51d1/EXACT_EVIDENCE_BOUNDARY.md",
+          "revision": "70e9920a00b553a3e32649b7054cf45ff5fa51d1",
+          "note": "Separates exact fixtures from ball, Fourier and continuation evidence.",
+          "blob_sha": "c3aee11143435f5f99a90857371e6b23eb0241b2"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "finite-swarm",
+      "title": "Finite swarm dynamics",
+      "category": "research",
+      "maturity": "prototype",
+      "repo": "larsbx/finite-swarm-dynamics",
+      "visibility": "public",
+      "revision": "a81e00e5b567ee7b56b1fe0ac9a4011deb892136",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Typed exact-domain swarm dynamics",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "domains"
+        ]
+      },
+      "deck": "Rational and modular models of alignment and collective motion.",
+      "overview": [
+        "Rational and modular models of alignment and collective motion.",
+        "The reference kernels make domain-specific ordering, division, geometry and orbit questions explicit; reusable arithmetic remains owned by the shared kernel."
+      ],
+      "highlight": "A guarded geometry and dynamics architecture separates integral, ordered rational, and finite-field semantics.",
+      "scope_note": "Finite cycles or rational alignment models are not classical flocking or convergence theorems.",
+      "highlight_sources": [
+        "domains"
+      ],
+      "claims": [
+        {
+          "kind": "implementation",
+          "title": "Typed arithmetic",
+          "text": "The architecture treats rationals as exact ordered values and finite fields as separately guarded modular domains, with independent reference semantics.",
+          "sources": [
+            "domains"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Geometry guards",
+          "text": "The chromatic Gram, spread and rotation notes keep the characteristic and null-denominator guards; finite experiments do not imply a continuum limit.",
+          "sources": [
+            "theorems"
+          ]
+        }
+      ],
+      "boundary": "Finite cycles or rational alignment models are not classical flocking or convergence theorems.",
+      "next": "Connect the remaining alignment and phase-model contracts to canonical exact implementations.",
+      "stack": [
+        "Finite fields",
+        "Exact rationals",
+        "Lean 4",
+        "Mojo"
+      ],
+      "sources": [
+        {
+          "id": "domains",
+          "label": "Exact domain architecture",
+          "kind": "source",
+          "url": "https://github.com/larsbx/finite-swarm-dynamics/blob/a81e00e5b567ee7b56b1fe0ac9a4011deb892136/docs/EXACT_ARITHMETIC_DOMAINS.md",
+          "revision": "a81e00e5b567ee7b56b1fe0ac9a4011deb892136",
+          "note": "Integral, ordered rational and modular domains.",
+          "blob_sha": "2aa6160d029c81d6d208a12f520740a52ba049a3"
+        },
+        {
+          "id": "theorems",
+          "label": "Guarded geometry proof notes",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/finite-swarm-dynamics/blob/a81e00e5b567ee7b56b1fe0ac9a4011deb892136/THEOREMS.md",
+          "revision": "a81e00e5b567ee7b56b1fe0ac9a4011deb892136",
+          "note": "Polynomial identities and nonzero-denominator conditions.",
+          "blob_sha": "6c398730112a62a0a211f810b01209f308a81ba3"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "graph-product-ring",
+      "title": "Graph product rings",
+      "category": "research",
+      "maturity": "finite",
+      "repo": "larsbx/graph-product-ring-research",
+      "visibility": "public",
+      "revision": "b5653ffad57b53d92dd85aed8769f3994caa6ab8",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Corrected ordinary-cycle counts and symbols",
+        "kind": "finite",
+        "spotlight": 0,
+        "sources": [
+          "c14"
+        ]
+      },
+      "deck": "Invariant-specific differential calculus for graph Cartesian products.",
+      "overview": [
+        "Invariant-specific differential calculus for graph Cartesian products.",
+        "The graph-ring framework fixes ordinary noninduced cycles, centered augmentation and support normalization. Classical Cartesian product structure is prior art."
+      ],
+      "highlight": "Exact independent counting gives 3,337,213,440 ordinary 14-cycles in Q7 and a positive full-support contribution 880,865,280.",
+      "scope_note": "The corrected finite count is not proof of every cycle-symbol formula; the general derivation and literature review remain separate.",
+      "highlight_sources": [
+        "c14"
+      ],
+      "claims": [
+        {
+          "kind": "certificate",
+          "title": "Exact correction",
+          "text": "The finite record rejects the old Q7 count and resulting negative seventh support coefficient under the stated cycle convention.",
+          "sources": [
+            "c14"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Invariant-specific calculus",
+          "text": "The centered graph-ring symbol uses disjoint union, Cartesian product and the vertex-count character; source derivations and novelty review are distinct.",
+          "sources": [
+            "symbol"
+          ]
+        }
+      ],
+      "boundary": "The corrected finite count is not proof of every cycle-symbol formula; the general derivation and literature review remain separate.",
+      "next": "Reconcile the universal cycle/walk symbol arguments with the independent review and formal endpoints.",
+      "stack": [
+        "Graph products",
+        "Cycle counts",
+        "Lean 4"
+      ],
+      "sources": [
+        {
+          "id": "c14",
+          "label": "Exact C14 cube correction",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/graph-product-ring-research/blob/b5653ffad57b53d92dd85aed8769f3994caa6ab8/docs/research/c14-exact-cubes.md",
+          "revision": "b5653ffad57b53d92dd85aed8769f3994caa6ab8",
+          "note": "Independent finite counts and rejected earlier sign conclusion.",
+          "blob_sha": "e67ab9aebee927164a4a7a9cf475095834222743"
+        },
+        {
+          "id": "symbol",
+          "label": "Support and principal-symbol proof record",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/graph-product-ring-research/blob/b5653ffad57b53d92dd85aed8769f3994caa6ab8/proof/even-cycle-order-symbol.md",
+          "revision": "b5653ffad57b53d92dd85aed8769f3994caa6ab8",
+          "note": "Precise ordinary-cycle convention and centered derivation; review boundary.",
+          "blob_sha": "7606c4b998d0d27e54c23504ae3391d163c8db81"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "even-cycle-calculus",
+      "title": "Even-cycle calculus",
+      "category": "research",
+      "maturity": "finite",
+      "repo": "larsbx/even-cycle-calculus-research",
+      "visibility": "public",
+      "revision": "265a4cfd4f52f12930a4943ec33c6312952ffa76",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Two-resolution formula for near-top support",
+        "kind": "candidate",
+        "spotlight": 0,
+        "sources": [
+          "resolution"
+        ]
+      },
+      "deck": "Exact factor-motif formulas for ordinary even cycles.",
+      "overview": [
+        "Exact factor-motif formulas for ordinary even cycles.",
+        "The method isolates collisions in the folded distinguished coordinate, then compares exact finite word counts with graph and matching oracles."
+      ],
+      "highlight": "The working all-length repeated-edge formula counts matchings whose two chord resolutions both connect; length-ten coefficient components have Lean certificates.",
+      "scope_note": "The matching-count translation and full graph-motif assembly remain working; no general accepted theorem or priority claim.",
+      "highlight_sources": [
+        "resolution"
+      ],
+      "claims": [
+        {
+          "kind": "design",
+          "title": "Candidate all-length contribution",
+          "text": "The repeated-edge coefficient is a finite sum over two connected chord resolutions; priority, full translation and graph assembly remain open.",
+          "sources": [
+            "resolution"
+          ]
+        },
+        {
+          "kind": "certificate",
+          "title": "Length-ten components",
+          "text": "The source records five kernel certificate counts from the literal axis-word generator and a prefix-extension decomposition; the theorem about all graph inventories is separate.",
+          "sources": [
+            "c10"
+          ]
+        }
+      ],
+      "boundary": "The matching-count translation and full graph-motif assembly remain working; no general accepted theorem or priority claim.",
+      "next": "Complete kernel correspondence for the general matching sum and independently review the assembled formula.",
+      "stack": [
+        "Finite combinatorics",
+        "Lean 4",
+        "Exact enumeration"
+      ],
+      "sources": [
+        {
+          "id": "resolution",
+          "label": "Repeated-edge resolution formula",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/even-cycle-calculus-research/blob/265a4cfd4f52f12930a4943ec33c6312952ffa76/proof/repeated-edge-resolutions.md",
+          "revision": "265a4cfd4f52f12930a4943ec33c6312952ffa76",
+          "note": "Working all-length finite sum and collision argument.",
+          "blob_sha": "7f1dc7b75d814ca06ee19f43a16e0ba3ead22199"
+        },
+        {
+          "id": "c10",
+          "label": "Kernel length-ten coefficients",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/even-cycle-calculus-research/blob/265a4cfd4f52f12930a4943ec33c6312952ffa76/proof/rooted-cycle-counting.md",
+          "revision": "265a4cfd4f52f12930a4943ec33c6312952ffa76",
+          "note": "Five literal coefficients and finite fixed-cycle representation component.",
+          "blob_sha": "21f988661459836e8d1900117ae124924aa65fc3"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "vizing-domination",
+      "title": "Vizing domination research",
+      "category": "research",
+      "maturity": "formal",
+      "repo": "larsbx/vizing-domination-conjecture-research",
+      "visibility": "public",
+      "revision": "e8fa14ef6521308d6fd03cf533dde6777d9f81f9",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Unbounded unit-block Hall obstruction",
+        "kind": "counterexample",
+        "spotlight": 0,
+        "sources": [
+          "broom"
+        ]
+      },
+      "deck": "Cartesian domination, exact witness identities and bounded search.",
+      "overview": [
+        "Cartesian domination, exact witness identities and bounded search.",
+        "The source also preserves the incomplete historical census and explicit unresolved search outcomes instead of claiming exhaustive corpus acceptance."
+      ],
+      "highlight": "For the reported broom family H_t, γ(P4 □ H_t)=2t and the designated unit-block Hall ratio is t−1, unbounded for t ≥ 3.",
+      "scope_note": "Refutes the proposed unit-capacity block Hall bound, not Vizing’s conjecture or capacitated alternatives.",
+      "highlight_sources": [
+        "broom"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Scoped obstruction",
+          "text": "The analytic broom argument gives the unbounded unit-block witness ratio even for a minimum dominating set. The capacitated alternative meets equality in this family.",
+          "sources": [
+            "broom"
+          ]
+        },
+        {
+          "kind": "open",
+          "title": "Separate census gate",
+          "text": "The authoritative 491-entry historical census is unavailable in the inspected source; selected search receipts do not settle the full strict square-surplus target.",
+          "sources": [
+            "roadmap"
+          ]
+        }
+      ],
+      "boundary": "Refutes the proposed unit-capacity block Hall bound, not Vizing’s conjecture or capacitated alternatives.",
+      "next": "Resolve source-corpus recovery and study overlap-sensitive capacitated bounds.",
+      "stack": [
+        "Graph domination",
+        "Constraint search",
+        "Exact finite evidence"
+      ],
+      "sources": [
+        {
+          "id": "broom",
+          "label": "Broom-family obstruction audit",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/vizing-domination-conjecture-research/blob/e8fa14ef6521308d6fd03cf533dde6777d9f81f9/docs/audits/support-hall-broom-thread-audit-2026-10-23.md",
+          "revision": "e8fa14ef6521308d6fd03cf533dde6777d9f81f9",
+          "note": "Infinite family, exact minimum sets and precise nonclaims.",
+          "blob_sha": "17bf393c368d5794169c86b012ef637d4b8ba937"
+        },
+        {
+          "id": "roadmap",
+          "label": "Census and checker boundary",
+          "kind": "source",
+          "url": "https://github.com/larsbx/vizing-domination-conjecture-research/blob/e8fa14ef6521308d6fd03cf533dde6777d9f81f9/README.md",
+          "revision": "e8fa14ef6521308d6fd03cf533dde6777d9f81f9",
+          "note": "Historical 16→3 identity and incomplete authoritative corpus.",
+          "blob_sha": "313b7e72de2895f4f00742abcde2faeaee212a83"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "cartesian-support-rank",
+      "title": "Cartesian support rank",
+      "category": "research",
+      "maturity": "draft",
+      "repo": "larsbx/cartesian-support-rank-research",
+      "visibility": "public",
+      "revision": "59f28e51b061a0bba527787db7c97e40a0f7db0c",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Checkable coordinate-support witnesses",
+        "kind": "candidate",
+        "spotlight": 0,
+        "sources": [
+          "first"
+        ]
+      },
+      "deck": "Coordinate-use rank of injective graph embeddings.",
+      "overview": [
+        "Coordinate-use rank of injective graph embeddings.",
+        "The checker requires injectivity, one-coordinate edge changes and nonconstant use of every coordinate."
+      ],
+      "highlight": "The bootstrap enumerates edge partitions for six selected connected graphs, checking actual tuple maps.",
+      "scope_note": "Observed maxima remain bounded witnesses; the general completeness reduction and additivity conjecture are open.",
+      "highlight_sources": [
+        "first"
+      ],
+      "claims": [
+        {
+          "kind": "certificate",
+          "title": "Bounded witnesses",
+          "text": "The recorded maxima for the selected six graphs are 1, 2, 1, 2, 3 and 2 respectively; no general maximality conclusion without the reduction.",
+          "sources": [
+            "first"
+          ]
+        },
+        {
+          "kind": "open",
+          "title": "Product additivity",
+          "text": "Constructed product witnesses motivate a lower bound; the general upper bound remains a separate proof obligation.",
+          "sources": [
+            "roadmap"
+          ]
+        }
+      ],
+      "boundary": "Observed maxima remain bounded witnesses; the general completeness reduction and additivity conjecture are open.",
+      "next": "Prove edge-partition completeness before claiming product additivity.",
+      "stack": [
+        "Graph embeddings",
+        "Finite certificates"
+      ],
+      "sources": [
+        {
+          "id": "first",
+          "label": "First certificate search",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/cartesian-support-rank-research/blob/59f28e51b061a0bba527787db7c97e40a0f7db0c/docs/first-results.md",
+          "revision": "59f28e51b061a0bba527787db7c97e40a0f7db0c",
+          "note": "Six graphs, explicit checked witnesses and completeness caveat.",
+          "blob_sha": "d35debed6ecd3f9aa05511dc4cfebb3f78d17325"
+        },
+        {
+          "id": "roadmap",
+          "label": "Proof obligations",
+          "kind": "source",
+          "url": "https://github.com/larsbx/cartesian-support-rank-research/blob/59f28e51b061a0bba527787db7c97e40a0f7db0c/docs/roadmap.md",
+          "revision": "59f28e51b061a0bba527787db7c97e40a0f7db0c",
+          "note": "General support-rank questions and ownership boundary.",
+          "blob_sha": "a727e2c6a4df4a4965f58b19337dfeb4c0756b9f"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "vizing-support",
+      "title": "Vizing coordinate support",
+      "category": "research",
+      "maturity": "finite",
+      "repo": "larsbx/vizing-coordinate-support-research",
+      "visibility": "public",
+      "revision": "192f515accc91fc51e70712b57d9225e8051acd7",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Projection-support bound refuted",
+        "kind": "counterexample",
+        "spotlight": 0,
+        "sources": [
+          "first"
+        ]
+      },
+      "deck": "Projection and overlap inequalities for domination witnesses.",
+      "overview": [
+        "Projection and overlap inequalities for domination witnesses.",
+        "The exact test exhausts dominating subsets of the declared small path products and retains witnesses instead of treating cycle counts as domination facts."
+      ],
+      "highlight": "A three-vertex dominating set on P2 □ P4 falsifies the proposed four-vertex projection bound.",
+      "scope_note": "A finite counterexample to the proposed stronger inequality, not to the usual Vizing product bound.",
+      "highlight_sources": [
+        "first"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Counterexample",
+          "text": "D={(0,2),(0,3),(1,0)} dominates P2 □ P4 and violates the proposed projection-support bound of 4.",
+          "sources": [
+            "first"
+          ]
+        },
+        {
+          "kind": "certificate",
+          "title": "Bounded census",
+          "text": "Every dominating subset of path products with both dimensions 2..4 was checked in the recorded experiment. This does not establish an all-graph bound.",
+          "sources": [
+            "receipt",
+            "first"
+          ]
+        }
+      ],
+      "boundary": "A finite counterexample to the proposed stronger inequality, not to the usual Vizing product bound.",
+      "next": "Formulate a corrected inequality accounting for external domination and fiber overlap.",
+      "stack": [
+        "Graph domination",
+        "Finite enumeration"
+      ],
+      "sources": [
+        {
+          "id": "first",
+          "label": "First support-bound falsification",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/vizing-coordinate-support-research/blob/192f515accc91fc51e70712b57d9225e8051acd7/docs/first-results.md",
+          "revision": "192f515accc91fc51e70712b57d9225e8051acd7",
+          "note": "Explicit vertices, exact factor domination numbers and direct independent check.",
+          "blob_sha": "f87318f61f21321cf361656d2981abefa099d734"
+        },
+        {
+          "id": "receipt",
+          "label": "Bounded enumeration receipt",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/vizing-coordinate-support-research/blob/192f515accc91fc51e70712b57d9225e8051acd7/conformance/first.json",
+          "revision": "192f515accc91fc51e70712b57d9225e8051acd7",
+          "note": "Recorded path-product fixtures and witnesses.",
+          "blob_sha": "b64585902b68d34a2fba01c93764047cd5c04c71"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "hypercube-cycles",
+      "title": "Hypercube cycle extrema",
+      "category": "research",
+      "maturity": "finite",
+      "repo": "larsbx/hypercube-cycle-extremal-research",
+      "visibility": "public",
+      "revision": "c20cf1244f597a6f4a896ddf3f61da7c91fe05b3",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Exhaustive edge-deleted cube envelopes",
+        "kind": "finite",
+        "spotlight": 0,
+        "sources": [
+          "first",
+          "receipt"
+        ]
+      },
+      "deck": "Support-stratified ordinary cycle counts in edge-deleted cubes.",
+      "overview": [
+        "Support-stratified ordinary cycle counts in edge-deleted cubes.",
+        "The implementation uses selected edge subsets inducing connected degree-two subgraphs, an independent convention from vertex traversal enumeration."
+      ],
+      "highlight": "All 4,096 spanning edge subsets of Q3 are enumerated; the minimum four-cycle counts at 10, 11 and 12 retained edges are 2, 4 and 6.",
+      "scope_note": "An exhaustive Q3 envelope only; no uniform-dimensional supersaturation theorem.",
+      "highlight_sources": [
+        "first",
+        "receipt"
+      ],
+      "claims": [
+        {
+          "kind": "certificate",
+          "title": "Exact small cube",
+          "text": "The full Q3 counts are 6 four-cycles, 16 six-cycles and 6 eight-cycles; every edge-deleted spanning subgraph is covered.",
+          "sources": [
+            "first",
+            "receipt"
+          ]
+        },
+        {
+          "kind": "certificate",
+          "title": "Incidence control",
+          "text": "Summing surviving m-cycles over single-edge deletions yields (12−m) times the full-cube count in the declared fixture.",
+          "sources": [
+            "first"
+          ]
+        }
+      ],
+      "boundary": "An exhaustive Q3 envelope only; no uniform-dimensional supersaturation theorem.",
+      "next": "Extend bounded envelopes to larger cubes and test explicit extremal conjectures.",
+      "stack": [
+        "Hypercubes",
+        "Cycle enumeration"
+      ],
+      "sources": [
+        {
+          "id": "first",
+          "label": "Exhaustive Q3 envelope",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/hypercube-cycle-extremal-research/blob/c20cf1244f597a6f4a896ddf3f61da7c91fe05b3/docs/first-results.md",
+          "revision": "c20cf1244f597a6f4a896ddf3f61da7c91fe05b3",
+          "note": "Exact minima/maxima by edge count, length and coordinate rank.",
+          "blob_sha": "5af9e1ffea459055633f1fcd29898187dfc8c234"
+        },
+        {
+          "id": "receipt",
+          "label": "Recorded envelope data",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/hypercube-cycle-extremal-research/blob/c20cf1244f597a6f4a896ddf3f61da7c91fe05b3/conformance/first.json",
+          "revision": "c20cf1244f597a6f4a896ddf3f61da7c91fe05b3",
+          "note": "Full finite support-stratified output.",
+          "blob_sha": "8d1965afd19d487b8d2d832d7f4e33c2b8af45c5"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "chord-diagram-symbols",
+      "title": "Chord-diagram symbols",
+      "category": "research",
+      "maturity": "finite",
+      "repo": "larsbx/chord-diagram-symbols-research",
+      "visibility": "public",
+      "revision": "1391205162672cbdcc0a9db0ff839c16a685c140",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Independent-condition replay of chord bridge",
+        "kind": "synthesis",
+        "spotlight": 0,
+        "sources": [
+          "first"
+        ]
+      },
+      "deck": "Connected chord enumerations and exact cycle-symbol normalization.",
+      "overview": [
+        "Connected chord enumerations and exact cycle-symbol normalization.",
+        "The project retains one theorem authority for the component-and-gap bridge and records the separate prior-art and normalization audit."
+      ],
+      "highlight": "The existing source oracle replays all 2,027,025 eight-chord pairings with zero mismatches between its two predicates.",
+      "scope_note": "A replay of existing implementations and known enumeration, not an independent new all-length proof or novelty claim.",
+      "highlight_sources": [
+        "first"
+      ],
+      "claims": [
+        {
+          "kind": "certificate",
+          "title": "Bounded agreement",
+          "text": "The replay reports 593,859 pairings passing both predicates out of 2,027,025; it does not independently enumerate Q8 cycles.",
+          "sources": [
+            "first"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Prior-art discipline",
+          "text": "The connected-chord enumeration itself is not claimed as new; only a specifically justified bridge delta could become a contribution.",
+          "sources": [
+            "prior"
+          ]
+        }
+      ],
+      "boundary": "A replay of existing implementations and known enumeration, not an independent new all-length proof or novelty claim.",
+      "next": "Complete the source proof and literature reconciliation before claiming new symbol results.",
+      "stack": [
+        "Chord diagrams",
+        "Exact counting"
+      ],
+      "sources": [
+        {
+          "id": "first",
+          "label": "Existing chord-bridge replay",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/chord-diagram-symbols-research/blob/1391205162672cbdcc0a9db0ff839c16a685c140/docs/first-results.md",
+          "revision": "1391205162672cbdcc0a9db0ff839c16a685c140",
+          "note": "Eight-chord scope, predicate agreement and prediction boundary.",
+          "blob_sha": "97311acae696db52b1b9366664180c1fbdd81b0b"
+        },
+        {
+          "id": "prior",
+          "label": "Prior-art ledger",
+          "kind": "source",
+          "url": "https://github.com/larsbx/chord-diagram-symbols-research/blob/1391205162672cbdcc0a9db0ff839c16a685c140/docs/prior-art-ledger.md",
+          "revision": "1391205162672cbdcc0a9db0ff839c16a685c140",
+          "note": "Separate known recurrence from the candidate graph-symbol bridge.",
+          "blob_sha": "4ecc8238d08c91fda2b3326bdbf1855f119bec77"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "z-spine",
+      "title": "Z-spine graph research",
+      "category": "research",
+      "maturity": "draft",
+      "repo": "larsbx/Z-spine-research",
+      "visibility": "public",
+      "revision": "30a1abc08a592f1fdb95b02b854a748101e17bba",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Integral cut–cycle research synthesis",
+        "kind": "synthesis",
+        "spotlight": 0,
+        "sources": [
+          "ecosystem"
+        ]
+      },
+      "deck": "A common arithmetic viewpoint on cut lattices, tensions and coloring.",
+      "overview": [
+        "A common arithmetic viewpoint on cut lattices, tensions and coloring.",
+        "The audit corrects index multiplicities, finite versus tropical Jacobians, and tree boundary cases before stating new research questions."
+      ],
+      "highlight": "The notes organize rational cut–cycle splitting, its integral defect and modular coloring/tension questions into one audited framework.",
+      "scope_note": "Core graph-lattice results are established background; no coloring or Hadwiger conjecture is solved.",
+      "highlight_sources": [
+        "ecosystem"
+      ],
+      "claims": [
+        {
+          "kind": "design",
+          "title": "Synthesis",
+          "text": "The framework separates rational splitting, integral finite defects and modular obstructions. No novelty of the standard theorems is claimed.",
+          "sources": [
+            "ecosystem"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Corrected conventions",
+          "text": "The audit distinguishes index multiplicity from squared-determinant formulas and finite critical groups from metric-graph Jacobians.",
+          "sources": [
+            "audit"
+          ]
+        }
+      ],
+      "boundary": "Core graph-lattice results are established background; no coloring or Hadwiger conjecture is solved.",
+      "next": "Identify a precise new coloring implication with an independent literature and proof gate.",
+      "stack": [
+        "Graph lattices",
+        "Critical groups",
+        "Coloring"
+      ],
+      "sources": [
+        {
+          "id": "ecosystem",
+          "label": "Theorem ecosystem",
+          "kind": "source",
+          "url": "https://github.com/larsbx/Z-spine-research/blob/30a1abc08a592f1fdb95b02b854a748101e17bba/docs/z-spine-theorem-ecosystem.md",
+          "revision": "30a1abc08a592f1fdb95b02b854a748101e17bba",
+          "note": "Arithmetic framework and standard mathematical foundations.",
+          "blob_sha": "9cc9d1c1f4e429455ac95cd314df76f8cec33b3c"
+        },
+        {
+          "id": "audit",
+          "label": "Corrections and scope audit",
+          "kind": "source",
+          "url": "https://github.com/larsbx/Z-spine-research/blob/30a1abc08a592f1fdb95b02b854a748101e17bba/docs/audit-2026-10-22.md",
+          "revision": "30a1abc08a592f1fdb95b02b854a748101e17bba",
+          "note": "Corrected conventions and open coloring targets.",
+          "blob_sha": "21dbff32cf95287a337a433d3357080400e3dd48"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "tiling",
+      "title": "Tiling theory",
+      "category": "research",
+      "maturity": "finite",
+      "repo": "larsbx/tiling-theory-research",
+      "visibility": "public",
+      "revision": "5f7dadb3b6cd98b3128aec8cda9d1e6d107c1c7d",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Exact periodic AKN atlas witness",
+        "kind": "counterexample",
+        "spotlight": 7,
+        "sources": [
+          "periodic"
+        ]
+      },
+      "deck": "Exact local tiling certificates and higher-dimensional matching-rule questions.",
+      "overview": [
+        "Exact local tiling certificates and higher-dimensional matching-rule questions.",
+        "Local incidence and volume certificates are separated from common-shift feasibility and conditional global patch-language bridges."
+      ],
+      "highlight": "A certified periodic 3/2 approximant has 576 vertices per period and its stars use 21 of the 24 allowed AKN classes.",
+      "scope_note": "The undecorated vertex atlas does not enforce the intended aperiodic hull; no concrete global decorated matching rule is proved.",
+      "highlight_sources": [
+        "periodic"
+      ],
+      "claims": [
+        {
+          "kind": "certificate",
+          "title": "Periodic countermodel",
+          "text": "The exact 3/2 witness is periodic yet every observed star belongs to the AKN atlas. It is not a decorated-rule counterexample.",
+          "sources": [
+            "periodic"
+          ]
+        },
+        {
+          "kind": "certificate",
+          "title": "Local feasibility boundary",
+          "text": "The radius-two common-shift experiment tests the fixed approximant under exact inequalities; it is not a universal radius-two rule.",
+          "sources": [
+            "radius"
+          ]
+        }
+      ],
+      "boundary": "The undecorated vertex atlas does not enforce the intended aperiodic hull; no concrete global decorated matching rule is proved.",
+      "next": "Derive the required consistency from an explicit decoration and audit singular strata.",
+      "stack": [
+        "Cut-and-project tilings",
+        "Exact quadratic arithmetic",
+        "Finite certificates"
+      ],
+      "sources": [
+        {
+          "id": "periodic",
+          "label": "Periodic approximant certificate",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/tiling-theory-research/blob/5f7dadb3b6cd98b3128aec8cda9d1e6d107c1c7d/docs/research/akn-vertex-atlas-periodic-approximant.md",
+          "revision": "5f7dadb3b6cd98b3128aec8cda9d1e6d107c1c7d",
+          "note": "Exact face-to-face periodic realization and vertex-star containment.",
+          "blob_sha": "7aefcafe84c9a63970b18ef5311e7d1646ccedd9"
+        },
+        {
+          "id": "radius",
+          "label": "Radius-two feasibility",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/tiling-theory-research/blob/5f7dadb3b6cd98b3128aec8cda9d1e6d107c1c7d/docs/research/akn-radius2-exact-feasibility.md",
+          "revision": "5f7dadb3b6cd98b3128aec8cda9d1e6d107c1c7d",
+          "note": "Fixed 576-center quotient and exact halfspace decisions.",
+          "blob_sha": "4f7c8af688b6ed64e6fcfc5ee276648bfe2d1454"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "tensor-multiplication",
+      "title": "Tensor multiplication",
+      "category": "research",
+      "maturity": "prototype",
+      "repo": "larsbx/tensor-multiplication-research",
+      "visibility": "public",
+      "revision": "75954173758bf48fcb29ce43439f2bdd7b711081",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Guarded tensor and ordering-cell certificates",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "split"
+        ]
+      },
+      "deck": "Exact split algebra, rational trigonometry and finite tensor geometry.",
+      "overview": [
+        "Exact split algebra, rational trigonometry and finite tensor geometry.",
+        "The project separates standard split-Cayley identities from proposed higher-rank, Coxeter-cell and cohomology bridges."
+      ],
+      "highlight": "Source-level polynomial coefficient checks and a bounded finite-field ordering-cell reference keep division guards explicit.",
+      "scope_note": "The algebra identities do not establish a new classification, cryptographic guarantee or general training theorem.",
+      "highlight_sources": [
+        "split"
+      ],
+      "claims": [
+        {
+          "kind": "implementation",
+          "title": "Exact identities",
+          "text": "The documented polynomial kernel retains non-null guards and correct split-Cayley sign conventions rather than inferring identities from numerical samples.",
+          "sources": [
+            "split"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Local ordering cells",
+          "text": "The bounded source-state gate requires every edge of a formal square or hexagon to pass; training and BSD analogies are not theorem claims.",
+          "sources": [
+            "cells"
+          ]
+        }
+      ],
+      "boundary": "The algebra identities do not establish a new classification, cryptographic guarantee or general training theorem.",
+      "next": "Formalize the guarded coefficient identities and validate the proposed higher-rank semantics.",
+      "stack": [
+        "Tensor algebra",
+        "Finite fields",
+        "Exact symbolic checks"
+      ],
+      "sources": [
+        {
+          "id": "split",
+          "label": "Corrected split-Cayley foundations",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/tensor-multiplication-research/blob/75954173758bf48fcb29ce43439f2bdd7b711081/research/split-cayley-rt-foundations.md",
+          "revision": "75954173758bf48fcb29ce43439f2bdd7b711081",
+          "note": "Guarded identities with imported algebra results identified.",
+          "blob_sha": "547003c14c5c134398b52624f249969e4e6e401d"
+        },
+        {
+          "id": "cells",
+          "label": "Gated ordering cells",
+          "kind": "source",
+          "url": "https://github.com/larsbx/tensor-multiplication-research/blob/75954173758bf48fcb29ce43439f2bdd7b711081/research/rt-coxeter-selmer-cohomology.md",
+          "revision": "75954173758bf48fcb29ce43439f2bdd7b711081",
+          "note": "Finite F5 model; local-to-global and BSD boundary.",
+          "blob_sha": "d0948c3c15b5581a762d9e5987c7c61c1ad7cee6"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "arborescent-tangles",
+      "title": "Arborescent tangle research",
+      "category": "research",
+      "maturity": "formal",
+      "repo": "larsbx/arborescent-tangle-research",
+      "visibility": "public",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Exact restricted elementary-flip quotient",
+        "kind": "theorem",
+        "spotlight": 8,
+        "sources": [
+          "flips"
+        ]
+      },
+      "deck": "Weighted planar-tree presentations and the limits of Catalan enumeration.",
+      "overview": [
+        "Weighted planar-tree presentations and the limits of Catalan enumeration.",
+        "The contribution translates sourced elementary moves with ordered sectors and counts their action on a finite branching grammar."
+      ],
+      "highlight": "For the specified connected-tree presentation grammar, F1/F2 generate a subgroup of size at most four and an exact restricted quotient series.",
+      "scope_note": "Presentation orbits are not general tangle isotopy classes or a complete topological normal form.",
+      "highlight_sources": [
+        "flips"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Elementary-flip quotient",
+          "text": "For connected weighted planar trees the sourced flips are generated by the two bipartition-class reflections, hence at most four operations; for the specified grammar the quotient series is algebraic.",
+          "sources": [
+            "flips"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Grammar versus topology",
+          "text": "The strict finite branching grammar admits exact syntax counts and screening conditions. A full arborescent classification requires additional moves and geometry.",
+          "sources": [
+            "grammar"
+          ]
+        }
+      ],
+      "boundary": "Presentation orbits are not general tangle isotopy classes or a complete topological normal form.",
+      "next": "Bind the remaining topological equivalence moves and prove completeness before isotopy enumeration.",
+      "stack": [
+        "Knot theory",
+        "Weighted plane trees",
+        "Lean 4"
+      ],
+      "sources": [
+        {
+          "id": "flips",
+          "label": "Elementary flip subsystem",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/flip-subgroup-a2-1.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Bonahon–Siebenmann move scope, subgroup and exact quotient.",
+          "blob_sha": "3efa324038050044b44730acf63466d3da635204"
+        },
+        {
+          "id": "grammar",
+          "label": "Weighted branching grammar",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/weighted-tree-a1.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Explicit syntax and local structural conditions; not full classification.",
+          "blob_sha": "41ce6d66c15506c1926e905f618f7ae65f7ef744"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "novelty-lab",
+      "title": "Novelty lab",
+      "category": "research",
+      "maturity": "prototype",
+      "repo": "larsbx/novelty-lab",
+      "visibility": "public",
+      "revision": "f4e1fd884ec8541bf6a622a07e2a51dcbaacbea4",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Auditable novelty and falsification ledger",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "policy"
+        ]
+      },
+      "deck": "Calibration-first mathematical discovery and independent review.",
+      "overview": [
+        "Calibration-first mathematical discovery and independent review.",
+        "Exact hypotheses, falsification controls, reviewed proof boundaries and content-addressed records separate discovery from promotion."
+      ],
+      "highlight": "The promotion policy requires a dated prior-art record and human review, and an audit records seven fragile claims withdrawn.",
+      "scope_note": "A literature-cleared candidate or passing test is not a novel theorem; priority is not self-certified.",
+      "highlight_sources": [
+        "policy"
+      ],
+      "claims": [
+        {
+          "kind": "design",
+          "title": "Novelty gate",
+          "text": "A script cannot promote a claim to a novel result. The policy requires explicit review of a dated nearest-prior-art dossier.",
+          "sources": [
+            "policy"
+          ]
+        },
+        {
+          "kind": "receipt",
+          "title": "Negative evidence retained",
+          "text": "The audit withdrew seven fragile claims, identifying failed assumptions and literature limits rather than presenting search misses as priority.",
+          "sources": [
+            "cull"
+          ]
+        }
+      ],
+      "boundary": "A literature-cleared candidate or passing test is not a novel theorem; priority is not self-certified.",
+      "next": "Review candidate deltas against primary literature and preserve negative outcomes.",
+      "stack": [
+        "Research governance",
+        "Lean 4",
+        "Exact experiments"
+      ],
+      "sources": [
+        {
+          "id": "policy",
+          "label": "Calibration and promotion policy",
+          "kind": "source",
+          "url": "https://github.com/larsbx/novelty-lab/blob/f4e1fd884ec8541bf6a622a07e2a51dcbaacbea4/docs/calibration.md",
+          "revision": "f4e1fd884ec8541bf6a622a07e2a51dcbaacbea4",
+          "note": "Permitted labels, stop conditions and independent-review gate.",
+          "blob_sha": "371d9c9d20332c11e4402baf004f21b6d1c919a4"
+        },
+        {
+          "id": "cull",
+          "label": "Claim-cull audit",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/novelty-lab/blob/f4e1fd884ec8541bf6a622a07e2a51dcbaacbea4/docs/audits/claim-cull-2026-10-01.md",
+          "revision": "f4e1fd884ec8541bf6a622a07e2a51dcbaacbea4",
+          "note": "Seven fragile claims retired and scope-safe dispositions.",
+          "blob_sha": "9545ef044eeeae9f5d570d24603df205cf438870"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "isnad-graph",
+      "title": "Isnad graph lab",
+      "category": "research",
+      "maturity": "finite",
+      "repo": "larsbx/isnad-graph-lab",
+      "visibility": "public",
+      "revision": "177cb21fed3edc8f16fe9802ae1faf624923c4b3",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Source-linked narration graph and criteria",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "manifest",
+          "scope"
+        ]
+      },
+      "deck": "Reproducible corpus graph and symbolic narration-criteria models.",
+      "overview": [
+        "Reproducible corpus graph and symbolic narration-criteria models.",
+        "The graph preserves source pins, transmission annotations and inference abstention; classical criteria require reviewed report-specific findings beyond the graph."
+      ],
+      "highlight": "The inspected graph manifest records a corpus of 715,790 reports across 425 collections; recorded and inferred chains are distinguished.",
+      "scope_note": "A bounded data corpus and conditional graph/criteria checks, not a comprehensive account of hadith authenticity or a religious ruling.",
+      "highlight_sources": [
+        "manifest",
+        "scope"
+      ],
+      "claims": [
+        {
+          "kind": "certificate",
+          "title": "Corpus scope",
+          "text": "The source manifest enumerates report, collection and recorded-chain counts, binding the upstream data revision and license.",
+          "sources": [
+            "manifest",
+            "scope"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Conditional criteria",
+          "text": "The symbolic Lean criteria take reviewed evidence; unresolved disqualifying defects cannot be replaced by a favorable graph score.",
+          "sources": [
+            "criteria"
+          ]
+        }
+      ],
+      "boundary": "A bounded data corpus and conditional graph/criteria checks, not a comprehensive account of hadith authenticity or a religious ruling.",
+      "next": "Improve chronology and grading evidence while retaining source coverage and unresolved findings.",
+      "stack": [
+        "Graph data",
+        "Provenance",
+        "Lean 4"
+      ],
+      "sources": [
+        {
+          "id": "manifest",
+          "label": "Pinned corpus graph manifest",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/isnad-graph-lab/blob/177cb21fed3edc8f16fe9802ae1faf624923c4b3/data/graph/manifest.json",
+          "revision": "177cb21fed3edc8f16fe9802ae1faf624923c4b3",
+          "note": "Source revision, license, corpus counts and construction metadata.",
+          "blob_sha": "65bd0ff33e642a01b605e458a3d28ac7cfd37944"
+        },
+        {
+          "id": "criteria",
+          "label": "Classical criteria formalization",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/isnad-graph-lab/blob/177cb21fed3edc8f16fe9802ae1faf624923c4b3/docs/hadith-formalizations.md",
+          "revision": "177cb21fed3edc8f16fe9802ae1faf624923c4b3",
+          "note": "Reviewed findings remain inputs; graph scores do not decide authenticity.",
+          "blob_sha": "0ea8fc5c8166b01a11b7ca5bc31e9ae52ea656ea"
+        },
+        {
+          "id": "scope",
+          "label": "Recorded and inferred chains",
+          "kind": "source",
+          "url": "https://github.com/larsbx/isnad-graph-lab/blob/177cb21fed3edc8f16fe9802ae1faf624923c4b3/README.md",
+          "revision": "177cb21fed3edc8f16fe9802ae1faf624923c4b3",
+          "note": "Corpus limits and distinction between observed and inferred chains.",
+          "blob_sha": "ec8c69cc92dfef69d344efc425b8b7de0f6cf402"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "lean-ocaml",
+      "title": "Lean-OCaml",
+      "category": "software",
+      "maturity": "tested",
+      "repo": "larsbx/Lean-OCaml",
+      "visibility": "public",
+      "revision": "90039393fcbfa12b72be07cd8e79e63510671e83",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Bounded concurrent OCaml checking reference",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "benchmark"
+        ]
+      },
+      "deck": "A bounded OCaml reference for a fragment of Lean expression checking.",
+      "overview": [
+        "A bounded OCaml reference for a fragment of Lean expression checking.",
+        "Independent definitions are checked over immutable environments with bounded worker groups and deterministic transactional merging."
+      ],
+      "highlight": "The recorded benchmark validated 245 samples over 35 configurations and compared an optimized bytecode reference with the native Lean kernel.",
+      "scope_note": "The checked fragment is not a general Lean kernel and has no theorem-acceptance authority.",
+      "highlight_sources": [
+        "benchmark"
+      ],
+      "claims": [
+        {
+          "kind": "receipt",
+          "title": "Measured reference behavior",
+          "text": "The recorded November benchmark checked 245 samples across 35 configurations with result validation; its workload is not a whole-library speed claim.",
+          "sources": [
+            "benchmark"
+          ]
+        },
+        {
+          "kind": "implementation",
+          "title": "Independent parallel checks",
+          "text": "The candidate checks independent transparent definitions in bounded dependency waves, merging only checked branches from the exact parent snapshot.",
+          "sources": [
+            "parallel"
+          ]
+        }
+      ],
+      "boundary": "The checked fragment is not a general Lean kernel and has no theorem-acceptance authority.",
+      "next": "Extend differential and refusal coverage without treating synthetic benchmarks as library-scale performance.",
+      "stack": [
+        "OCaml",
+        "Lean 4",
+        "Differential testing"
+      ],
+      "sources": [
+        {
+          "id": "benchmark",
+          "label": "Recorded bytecode comparison",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/Lean-OCaml/blob/90039393fcbfa12b72be07cd8e79e63510671e83/docs/bytecode-optimization.md",
+          "revision": "90039393fcbfa12b72be07cd8e79e63510671e83",
+          "note": "Fresh bounded benchmark and source identity.",
+          "blob_sha": "1d4cd6936703cb735c0b63da47258a9e4a508225"
+        },
+        {
+          "id": "parallel",
+          "label": "Bounded concurrency contract",
+          "kind": "source",
+          "url": "https://github.com/larsbx/Lean-OCaml/blob/90039393fcbfa12b72be07cd8e79e63510671e83/docs/reference-concurrency.md",
+          "revision": "90039393fcbfa12b72be07cd8e79e63510671e83",
+          "note": "Dependency waves, parent environments and transactional results.",
+          "blob_sha": "4490107ed036f2b56d5dc555eb9782e2b84ddcb6"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "lean-rust",
+      "title": "Lean-Rust",
+      "category": "software",
+      "maturity": "tested",
+      "repo": "larsbx/lean-rust",
+      "visibility": "public",
+      "revision": "f689769cb1ab3c5bb6f6d24377594e5b64233fbe",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Dependency-free bounded conversion reference",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "contract"
+        ]
+      },
+      "deck": "Rust expression syntax and capture-avoiding substitution compared with Lean.",
+      "overview": [
+        "Rust expression syntax and capture-avoiding substitution compared with Lean.",
+        "The API erases binder names, retains binder depth, and compares scoped syntax/closed typing through the pinned oracle fragment."
+      ],
+      "highlight": "A bounded β/ζ conversion reference replays Lean kernel fixtures and caches required ambient depth to skip closed subtrees.",
+      "scope_note": "Fixture correspondence and synthetic timings do not certify a complete Lean kernel or theorem admission.",
+      "highlight_sources": [
+        "contract"
+      ],
+      "claims": [
+        {
+          "kind": "implementation",
+          "title": "Scoped syntax correspondence",
+          "text": "The source reference maps bound variables, sorts, applications, binders and lets to the stated Lean syntax, with capture-avoiding β/ζ rules.",
+          "sources": [
+            "contract"
+          ]
+        },
+        {
+          "kind": "receipt",
+          "title": "Scope cache",
+          "text": "The recorded microbenchmarks observe a large closed-substitution improvement from skipped traversal; other ranges overlap and construction cost was not measured.",
+          "sources": [
+            "bench"
+          ]
+        }
+      ],
+      "boundary": "Fixture correspondence and synthetic timings do not certify a complete Lean kernel or theorem admission.",
+      "next": "Expand independent generated cases and unsupported-feature refusal coverage.",
+      "stack": [
+        "Rust",
+        "Lean 4",
+        "Exact syntax"
+      ],
+      "sources": [
+        {
+          "id": "contract",
+          "label": "Kernel correspondence contract",
+          "kind": "source",
+          "url": "https://github.com/larsbx/lean-rust/blob/f689769cb1ab3c5bb6f6d24377594e5b64233fbe/docs/kernel-correspondence.md",
+          "revision": "f689769cb1ab3c5bb6f6d24377594e5b64233fbe",
+          "note": "Pinned Lean operations and restricted compatibility.",
+          "blob_sha": "f680d54f98f17a9912408c36545b7a97dc4a706f"
+        },
+        {
+          "id": "bench",
+          "label": "Recorded microbenchmarks",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/lean-rust/blob/f689769cb1ab3c5bb6f6d24377594e5b64233fbe/docs/benchmarks.md",
+          "revision": "f689769cb1ab3c5bb6f6d24377594e5b64233fbe",
+          "note": "Bounded synthetic workload, scope-cache trade-offs.",
+          "blob_sha": "30afc2d66e36e0abcca90b91aa4a2ee4ff04d033"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "llm-kernel",
+      "title": "LLM kernel lab",
+      "category": "software",
+      "maturity": "formal",
+      "repo": "larsbx/llm-kernel-lab",
+      "visibility": "public",
+      "revision": "f1cffbdcb7d2730f150186a61f2cf051d18e4a52",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Exact speculative-sampling mass identity",
+        "kind": "theorem",
+        "spotlight": 11,
+        "sources": [
+          "mass"
+        ]
+      },
+      "deck": "Kernel-gated proof generation and exact sampling primitives.",
+      "overview": [
+        "Kernel-gated proof generation and exact sampling primitives.",
+        "Proof candidates and exact arithmetic acceptance are separated from model outputs; the reference decoder and Lean proof have explicit conformance boundaries."
+      ],
+      "highlight": "The Lean source proves integer-mass conservation and a target-distribution identity for one-token speculative correction.",
+      "scope_note": "Conditional on uniform tickets and the stated finite construction; no verified decoder, RNG, model-serving speedup or theorem-generation guarantee.",
+      "highlight_sources": [
+        "mass"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Finite correction identity",
+          "text": "The natural-number mass kernel proves conservation and the target-distribution identity under uniform tickets; this is not a full probabilistic decoder proof.",
+          "sources": [
+            "mass"
+          ]
+        },
+        {
+          "kind": "implementation",
+          "title": "Kernel-bound acceptance",
+          "text": "The source describes a gate compiling exact Lean modules and comparing their masses with Python; candidate speedups and RNG correctness remain outside the proof.",
+          "sources": [
+            "acceptance"
+          ]
+        }
+      ],
+      "boundary": "Conditional on uniform tickets and the stated finite construction; no verified decoder, RNG, model-serving speedup or theorem-generation guarantee.",
+      "next": "Connect the checked primitive to model-serving execution without claiming throughput before measurement.",
+      "stack": [
+        "Lean 4",
+        "Python",
+        "Exact probability"
+      ],
+      "sources": [
+        {
+          "id": "mass",
+          "label": "Finite mass theorem",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/llm-kernel-lab/blob/f1cffbdcb7d2730f150186a61f2cf051d18e4a52/lean/SpeculativeSampling.lean",
+          "revision": "f1cffbdcb7d2730f150186a61f2cf051d18e4a52",
+          "note": "Executable accepted/residual/rejected masses and precise assumptions.",
+          "blob_sha": "7dc0091a15d5eb424605ee9b7c148eb6cd048e9f"
+        },
+        {
+          "id": "acceptance",
+          "label": "Sampling acceptance contract",
+          "kind": "source",
+          "url": "https://github.com/larsbx/llm-kernel-lab/blob/f1cffbdcb7d2730f150186a61f2cf051d18e4a52/docs/ml-efficiency.md",
+          "revision": "f1cffbdcb7d2730f150186a61f2cf051d18e4a52",
+          "note": "Fresh Lean/Python comparison and one-token nonclaims.",
+          "blob_sha": "abb8f189fb132917be39887e0cc6f8fe88954362"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "julia-oracles",
+      "title": "Julia oracle lab",
+      "category": "software",
+      "maturity": "prototype",
+      "repo": "larsbx/julia-oracle-lab",
+      "visibility": "public",
+      "revision": "8796ea665b7699d37998e79ac6e718a104a348cf",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Independent bounded oracle contracts",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "boundary"
+        ]
+      },
+      "deck": "Reusable non-authoritative exact and numerical comparison tools.",
+      "overview": [
+        "Reusable non-authoritative exact and numerical comparison tools.",
+        "Bindings retain the domain claim, authoritative checker and boundary; exact cycle/gain comparisons keep independent algorithms distinct."
+      ],
+      "highlight": "Registry admission separates oracle questions from domain proof, certificate and authorization decisions.",
+      "scope_note": "An agrees/disagrees verdict is evidence only; the Growth Bridge loop-gain integration is a scaffold, not a theorem.",
+      "highlight_sources": [
+        "boundary"
+      ],
+      "claims": [
+        {
+          "kind": "design",
+          "title": "Four-valued result vocabulary",
+          "text": "An independent oracle can agree, disagree, be inconclusive, or error; it cannot promote another repository’s proof or authorize an effect.",
+          "sources": [
+            "boundary"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Independent module comparison",
+          "text": "The proposed Growth Bridge adapter checks cycle bases and generated gain modules on exact fixtures; Mojo remains the authoritative domain checker.",
+          "sources": [
+            "growth"
+          ]
+        }
+      ],
+      "boundary": "An agrees/disagrees verdict is evidence only; the Growth Bridge loop-gain integration is a scaffold, not a theorem.",
+      "next": "Implement and replay the remaining independently derived loop-gain fixtures.",
+      "stack": [
+        "Julia",
+        "Exact arithmetic",
+        "Differential tests"
+      ],
+      "sources": [
+        {
+          "id": "boundary",
+          "label": "Oracle authority boundary",
+          "kind": "source",
+          "url": "https://github.com/larsbx/julia-oracle-lab/blob/8796ea665b7699d37998e79ac6e718a104a348cf/docs/AUTHORITY_BOUNDARY.md",
+          "revision": "8796ea665b7699d37998e79ac6e718a104a348cf",
+          "note": "Registry admission and four allowed outcomes.",
+          "blob_sha": "38239e4a42c60381ba4f8ff55896d5e5f1c58a7c"
+        },
+        {
+          "id": "growth",
+          "label": "Loop-gain oracle scaffold",
+          "kind": "source",
+          "url": "https://github.com/larsbx/julia-oracle-lab/blob/8796ea665b7699d37998e79ac6e718a104a348cf/docs/GROWTH_BRIDGE_LOOP_GAIN_ORACLE.md",
+          "revision": "8796ea665b7699d37998e79ac6e718a104a348cf",
+          "note": "Finite input domain and independent exact algebra questions.",
+          "blob_sha": "e610569341962dd298fb835abafbe54e75dd5021"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "semantic-oracle",
+      "title": "Semantic categorical oracle",
+      "category": "software",
+      "maturity": "prototype",
+      "repo": "larsbx/semantic-categorical-oracle",
+      "visibility": "public",
+      "revision": "96c6af37408cb0c3d1fda32f26d3519ae22e5a45",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Conflict-quarantining semantic pre-filter",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "filter"
+        ]
+      },
+      "deck": "Executable Haskell semantic contracts and advisory model comparison.",
+      "overview": [
+        "Executable Haskell semantic contracts and advisory model comparison.",
+        "Registered normative semantic contracts and independent advisory comparisons have distinct questions and authority boundaries."
+      ],
+      "highlight": "The implemented concept pre-filter normalizes terms, collapses synonym classes, saturates relations and quarantines contradictions before an oracle runs.",
+      "scope_note": "Admission is not truth of semantic relations, mathematical proof or operational authority.",
+      "highlight_sources": [
+        "filter"
+      ],
+      "claims": [
+        {
+          "kind": "implementation",
+          "title": "Deterministic concept admission",
+          "text": "The pre-filter keeps aliases, saturates selected transitive relations and refuses conflicted classes without choosing a side.",
+          "sources": [
+            "filter"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Authority separation",
+          "text": "Only registered normative semantic contracts can answer their declared interpretation questions; advisory outputs never confer proof or domain authority.",
+          "sources": [
+            "authority"
+          ]
+        }
+      ],
+      "boundary": "Admission is not truth of semantic relations, mathematical proof or operational authority.",
+      "next": "Promote only explicitly registered contracts with independent comparison and source bindings.",
+      "stack": [
+        "Haskell",
+        "Semantic relations",
+        "Exact contracts"
+      ],
+      "sources": [
+        {
+          "id": "filter",
+          "label": "Concept admission pipeline",
+          "kind": "source",
+          "url": "https://github.com/larsbx/semantic-categorical-oracle/blob/96c6af37408cb0c3d1fda32f26d3519ae22e5a45/docs/concept-prefilter.md",
+          "revision": "96c6af37408cb0c3d1fda32f26d3519ae22e5a45",
+          "note": "Normalization, equivalence closure and contradiction quarantine.",
+          "blob_sha": "8842423903d6774c8d840785064335a4a5db4cb1"
+        },
+        {
+          "id": "authority",
+          "label": "Semantic authority contract",
+          "kind": "source",
+          "url": "https://github.com/larsbx/semantic-categorical-oracle/blob/96c6af37408cb0c3d1fda32f26d3519ae22e5a45/docs/authority-boundary.md",
+          "revision": "96c6af37408cb0c3d1fda32f26d3519ae22e5a45",
+          "note": "Separates registered semantic questions from proof and effects.",
+          "blob_sha": "08a15c2a35d5871eaca61afc92070b626fac21e7"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "math-homelab",
+      "title": "Mathematics research estate",
+      "category": "software",
+      "maturity": "prototype",
+      "repo": "larsbx/my-math-homelab",
+      "visibility": "public",
+      "revision": "ebd3259d4a1f385dd8e48dbceed46c4491c0d825",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Source-locked multi-program research workflow",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "contract"
+        ]
+      },
+      "deck": "Consolidated research workflows without silent transfer of theorem authority.",
+      "overview": [
+        "Consolidated research workflows without silent transfer of theorem authority.",
+        "Each programme records hypotheses, immutable source evidence, independent comparison, counterexamples and the next reproducible obligation separately."
+      ],
+      "highlight": "The recorded program contract registers 14 research programmes and two shared components, with exact-revision review and staged independent adapters.",
+      "scope_note": "A source-bound coordination system; imported history and a passing workflow do not promote a claim.",
+      "highlight_sources": [
+        "contract"
+      ],
+      "claims": [
+        {
+          "kind": "design",
+          "title": "Cross-programme orchestration",
+          "text": "The contract requires a scientific sequence of exact hypotheses, source revision, reproducible bounded experiment, independent replay and reviewed disposition.",
+          "sources": [
+            "contract"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Source ownership",
+          "text": "Historical imports and shared components do not transfer ownership of theorem and certificate acceptance merely by moving files.",
+          "sources": [
+            "arch"
+          ]
+        }
+      ],
+      "boundary": "A source-bound coordination system; imported history and a passing workflow do not promote a claim.",
+      "next": "Extend research-specific exact adapters and independent replay; keep source authority explicit.",
+      "stack": [
+        "Git provenance",
+        "Research coordination",
+        "Exact verification"
+      ],
+      "sources": [
+        {
+          "id": "contract",
+          "label": "Recurring research contract",
+          "kind": "source",
+          "url": "https://github.com/larsbx/my-math-homelab/blob/ebd3259d4a1f385dd8e48dbceed46c4491c0d825/docs/research/math-estate-programme.md",
+          "revision": "ebd3259d4a1f385dd8e48dbceed46c4491c0d825",
+          "note": "Registered programme counts, staged adapters and authority boundaries.",
+          "blob_sha": "e3c8a4527d560b3cc45cf08917562b4addc91776"
+        },
+        {
+          "id": "arch",
+          "label": "Multi-program architecture",
+          "kind": "source",
+          "url": "https://github.com/larsbx/my-math-homelab/blob/ebd3259d4a1f385dd8e48dbceed46c4491c0d825/ARCHITECTURE.md",
+          "revision": "ebd3259d4a1f385dd8e48dbceed46c4491c0d825",
+          "note": "Source locks and separate authority planes.",
+          "blob_sha": "43c1512a1b2247f9858a0d743e3c88217eac1042"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "objective-review",
+      "title": "Objective review skills",
+      "category": "software",
+      "maturity": "prototype",
+      "repo": "larsbx/objective-review-metasytem",
+      "visibility": "public",
+      "revision": "1f3523ae33643630a4e91b3e804e2401c8f4ab32",
+      "source_branch": "dev",
+      "featured": false,
+      "contribution": {
+        "title": "Independent domain review guidance",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "guide"
+        ]
+      },
+      "deck": "Reusable review procedures for technical and research decisions.",
+      "overview": [
+        "Reusable review procedures for technical and research decisions.",
+        "Research hygiene binds each claim to evidence, assumptions and scope; technical and ethical review skills remain independently usable."
+      ],
+      "highlight": "Nine self-contained review skill documents replace a shared advisor runtime or generated registry.",
+      "scope_note": "Authored guidance, not empirical proof that every review is correct or a certified compliance service.",
+      "highlight_sources": [
+        "guide"
+      ],
+      "claims": [
+        {
+          "kind": "implementation",
+          "title": "Composable review units",
+          "text": "The nine skill directories each carry their own guidance; there is no required model-specific advisor application.",
+          "sources": [
+            "guide"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Evidence discipline",
+          "text": "The research hygiene review distinguishes source-bound evidence from invalid claim promotion, even where tests pass.",
+          "sources": [
+            "research"
+          ]
+        }
+      ],
+      "boundary": "Authored guidance, not empirical proof that every review is correct or a certified compliance service.",
+      "next": "Calibrate the guidance with explicit review fixtures and independently evaluated outcomes.",
+      "stack": [
+        "Review methodology",
+        "Documentation",
+        "Research governance"
+      ],
+      "sources": [
+        {
+          "id": "guide",
+          "label": "Nine independent review skills",
+          "kind": "source",
+          "url": "https://github.com/larsbx/objective-review-metasytem/blob/1f3523ae33643630a4e91b3e804e2401c8f4ab32/README.md",
+          "revision": "1f3523ae33643630a4e91b3e804e2401c8f4ab32",
+          "note": "Authoritative documents, no duplicated registry/runtime.",
+          "blob_sha": "a3ecb5df12b566472ce430b1dba595d7cde1e2f6"
+        },
+        {
+          "id": "research",
+          "label": "Research hygiene review",
+          "kind": "source",
+          "url": "https://github.com/larsbx/objective-review-metasytem/blob/1f3523ae33643630a4e91b3e804e2401c8f4ab32/skills/research-hygiene-review/SKILL.md",
+          "revision": "1f3523ae33643630a4e91b3e804e2401c8f4ab32",
+          "note": "Claim-level status, reproducibility and authority guidance.",
+          "blob_sha": "aef4d2238fea66d10723f89593bbaca1b8ae86c4"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "tclmesh",
+      "title": "TclMesh",
+      "category": "software",
+      "maturity": "prototype",
+      "repo": "larsbx/tclmesh",
+      "visibility": "public",
+      "revision": "067dd6c1908de4dc4212707873860ac5361b527c",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Hash-bound language and effect semantics",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "spec"
+        ]
+      },
+      "deck": "Capability-scoped canonical application semantics and effect lifecycles.",
+      "overview": [
+        "Capability-scoped canonical application semantics and effect lifecycles.",
+        "Lean proof notes model information-flow decisions with idealized plaintext semantics; separate cryptographic mechanisms and implementation refinement remain out of scope."
+      ],
+      "highlight": "The reference design reduces dynamic Tcl definitions to immutable typed manifests, explicit activation and policy-bound effects.",
+      "scope_note": "Versioned reference kernel; full conformance and cryptographic private-computation security are not established.",
+      "highlight_sources": [
+        "spec"
+      ],
+      "claims": [
+        {
+          "kind": "design",
+          "title": "Canonical authority",
+          "text": "Authoritative execution depends on an installed immutable manifest and runtime state, not dynamically mutable callbacks.",
+          "sources": [
+            "spec"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Separate security proof plane",
+          "text": "The proof notes check typed information-flow constructs under idealized semantics; full runtime and cryptographic guarantees remain separate.",
+          "sources": [
+            "proofs",
+            "release"
+          ]
+        }
+      ],
+      "boundary": "Versioned reference kernel; full conformance and cryptographic private-computation security are not established.",
+      "next": "Close the remaining conformance and runtime refinement gates.",
+      "stack": [
+        "Tcl",
+        "Lean 4",
+        "Quint",
+        "Capability semantics"
+      ],
+      "sources": [
+        {
+          "id": "spec",
+          "label": "Canonical manifest contract",
+          "kind": "source",
+          "url": "https://github.com/larsbx/tclmesh/blob/067dd6c1908de4dc4212707873860ac5361b527c/docs/spec-v1.md",
+          "revision": "067dd6c1908de4dc4212707873860ac5361b527c",
+          "note": "Versioned installation, hash-bound activation and profile scope.",
+          "blob_sha": "b728c7f83d9215c136c709c25ea6583eb3aaa22d"
+        },
+        {
+          "id": "proofs",
+          "label": "Information-flow proof boundary",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/tclmesh/blob/067dd6c1908de4dc4212707873860ac5361b527c/docs/proofs.md",
+          "revision": "067dd6c1908de4dc4212707873860ac5361b527c",
+          "note": "Idealized semantic model, not cryptographic security.",
+          "blob_sha": "00f0c1c31bf2bc799af0adae5a60c18c9fae3431"
+        },
+        {
+          "id": "release",
+          "label": "Reference release boundary",
+          "kind": "source",
+          "url": "https://github.com/larsbx/tclmesh/blob/067dd6c1908de4dc4212707873860ac5361b527c/README.md",
+          "revision": "067dd6c1908de4dc4212707873860ac5361b527c",
+          "note": "Incomplete full conformance and private execution scope.",
+          "blob_sha": "c703a24f36eb33f22a2c2ea73aeb07b29c2cf995"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "tui-story",
+      "title": "Semantic graph TUI",
+      "category": "software",
+      "maturity": "prototype",
+      "repo": "larsbx/tui-story",
+      "visibility": "public",
+      "revision": "2161f5de022d9db59551dac2f1f32f758b5e6ff3",
+      "source_branch": "claude/zig-tui-libvaxis-01RJ8kmf7nmmikNLdx56mH5m",
+      "featured": false,
+      "contribution": {
+        "title": "Interactive semantic-relationship exploration",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "status"
+        ]
+      },
+      "deck": "Terminal and headless interfaces for inspecting semantic relations.",
+      "overview": [
+        "Terminal and headless interfaces for inspecting semantic relations.",
+        "The interface separates relation analysis, graph state and independently modeled validation behavior."
+      ],
+      "highlight": "The source describes the Elixir/Phoenix/Ash implementation of incremental concept entry, interactive graphs and headless MCP access.",
+      "scope_note": "Model-generated relations are hypotheses, not verified facts; the later concept pre-filter has its own oracle repository.",
+      "highlight_sources": [
+        "status"
+      ],
+      "claims": [
+        {
+          "kind": "implementation",
+          "title": "Graph interface",
+          "text": "The source record describes the implemented Elixir graph/TUI migration and incremental relationship exploration.",
+          "sources": [
+            "status"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Headless access",
+          "text": "The documented headless MCP interface exposes the graph workflow; it provides no proof that a generated semantic relation is true.",
+          "sources": [
+            "mcp"
+          ]
+        }
+      ],
+      "boundary": "Model-generated relations are hypotheses, not verified facts; the later concept pre-filter has its own oracle repository.",
+      "next": "Reconcile the UI with the newer semantic contract and validate advisory outputs.",
+      "stack": [
+        "Elixir",
+        "Ash",
+        "Terminal UI",
+        "MCP"
+      ],
+      "sources": [
+        {
+          "id": "status",
+          "label": "Elixir implementation record",
+          "kind": "source",
+          "url": "https://github.com/larsbx/tui-story/blob/2161f5de022d9db59551dac2f1f32f758b5e6ff3/docs/project/ELIXIR_IMPLEMENTATION_STATUS.md",
+          "revision": "2161f5de022d9db59551dac2f1f32f758b5e6ff3",
+          "note": "Reported implementation phases and architecture.",
+          "blob_sha": "588d68b9293919f073874a0d5ae87af5846565a5"
+        },
+        {
+          "id": "mcp",
+          "label": "Headless interface",
+          "kind": "source",
+          "url": "https://github.com/larsbx/tui-story/blob/2161f5de022d9db59551dac2f1f32f758b5e6ff3/docs/MCP_SERVER.md",
+          "revision": "2161f5de022d9db59551dac2f1f32f758b5e6ff3",
+          "note": "Documented stdio and HTTP integration modes.",
+          "blob_sha": "3b86793cd667697e0391fb249d404ddc9d5fa1d9"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "the-bridge",
+      "title": "The Bridge",
+      "category": "software",
+      "maturity": "tested",
+      "repo": "larsbx/the-bridge",
+      "visibility": "public",
+      "revision": "173af0b6138ca29b741a529d4e27394f730c950a",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Atomic read-only ledger reconciliation",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "contract"
+        ]
+      },
+      "deck": "Server-rendered single-owner financial dashboard source.",
+      "overview": [
+        "Server-rendered single-owner financial dashboard source.",
+        "The design refuses malformed snapshots, preserves historical rows, and distinguishes removed account identity from duplicate transaction inference."
+      ],
+      "highlight": "Item-scoped complete snapshots reconcile accounts and transactions atomically; the recorded validation exercises request-time server rendering without client-side accounting.",
+      "scope_note": "Source and isolated validation only; no account data, live financial connection or financial advice is shown.",
+      "highlight_sources": [
+        "contract"
+      ],
+      "claims": [
+        {
+          "kind": "design",
+          "title": "Atomic snapshot contract",
+          "text": "A complete unfiltered validated Item response updates active identities and transaction pages in a single commit; malformed or failed input is refused.",
+          "sources": [
+            "contract"
+          ]
+        },
+        {
+          "kind": "receipt",
+          "title": "Server-rendering evidence",
+          "text": "The recorded SvelteKit production-node validation reports 12 integration checks; accounting stays in the server rather than a browser cache.",
+          "sources": [
+            "validation"
+          ]
+        }
+      ],
+      "boundary": "Source and isolated validation only; no account data, live financial connection or financial advice is shown.",
+      "next": "Extend exact reconciliation and renderer validation on isolated fixtures.",
+      "stack": [
+        "Elixir",
+        "Ash",
+        "PostgreSQL",
+        "SvelteKit"
+      ],
+      "sources": [
+        {
+          "id": "contract",
+          "label": "Snapshot reconciliation contract",
+          "kind": "source",
+          "url": "https://github.com/larsbx/the-bridge/blob/173af0b6138ca29b741a529d4e27394f730c950a/README.md",
+          "revision": "173af0b6138ca29b741a529d4e27394f730c950a",
+          "note": "Complete Item-scoped snapshots, rollback and historical identity rules.",
+          "blob_sha": "ece1f20e991d5afe582d9b6b49f3a59be72c0de3"
+        },
+        {
+          "id": "validation",
+          "label": "Recorded renderer validation",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/the-bridge/blob/173af0b6138ca29b741a529d4e27394f730c950a/docs/sveltekit-validation.md",
+          "revision": "173af0b6138ca29b741a529d4e27394f730c950a",
+          "note": "Historical production-build and 12 HTTP integration checks.",
+          "blob_sha": "3773ec901bf807aaa9f28ac582100b3e4ce0c575"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "crypto-composer",
+      "title": "Crypto-composer",
+      "category": "software",
+      "maturity": "prototype",
+      "repo": "larsbx/crypto-composer",
+      "visibility": "public",
+      "revision": "65eec11468a701efb0b33a5606cf20efefb552b6",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Declarative composition constraints",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "checker"
+        ]
+      },
+      "deck": "Design-time review of typed cryptographic composition graphs.",
+      "overview": [
+        "Design-time review of typed cryptographic composition graphs.",
+        "Graph expansion, checking, and test provenance are separate; threshold contract declarations cannot enable an effect or substitute for cryptographic verification."
+      ],
+      "highlight": "The prototype checks declared composition-graph constraints and records failures with proof-bound test fixtures.",
+      "scope_note": "A necessary-condition design checker, not proof of protocol security or an operational cryptographic implementation.",
+      "highlight_sources": [
+        "checker"
+      ],
+      "claims": [
+        {
+          "kind": "implementation",
+          "title": "Reviewable composition graph",
+          "text": "Typed operation and value nodes allow a checker to report declared constraint findings with explicit test justification.",
+          "sources": [
+            "checker"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Inert declarations",
+          "text": "The threshold contract is a declaration and necessary-condition gate, not a security proof or release-capability flag.",
+          "sources": [
+            "boundary"
+          ]
+        }
+      ],
+      "boundary": "A necessary-condition design checker, not proof of protocol security or an operational cryptographic implementation.",
+      "next": "Complete independently reviewed composition semantics and verification boundaries.",
+      "stack": [
+        "Zig",
+        "Typed graphs",
+        "Design constraints"
+      ],
+      "sources": [
+        {
+          "id": "checker",
+          "label": "Composition-graph overview",
+          "kind": "source",
+          "url": "https://github.com/larsbx/crypto-composer/blob/65eec11468a701efb0b33a5606cf20efefb552b6/README.md",
+          "revision": "65eec11468a701efb0b33a5606cf20efefb552b6",
+          "note": "Typed schema/checker skeleton and stated remaining work.",
+          "blob_sha": "e7dc7334482eb3059c4a884446f663d8c0a65e45"
+        },
+        {
+          "id": "boundary",
+          "label": "Inert contract boundary",
+          "kind": "source",
+          "url": "https://github.com/larsbx/crypto-composer/blob/65eec11468a701efb0b33a5606cf20efefb552b6/docs/THRESHOLD_CONTRACT_V0.md",
+          "revision": "65eec11468a701efb0b33a5606cf20efefb552b6",
+          "note": "Necessary-condition checks only; no cryptographic authorization.",
+          "blob_sha": "b41b4b28bd326eef57ecc0b0eecbd37d9be205b0"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "sprucegoose-platform",
+      "title": "SpruceGoose control plane",
+      "category": "cooperative",
+      "maturity": "prototype",
+      "repo": "larsbx/sprucegoose",
+      "visibility": "public",
+      "revision": "beb513dc8186d4c246383cf7d9c381eea6c849ad",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Authority-separated orchestration history",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "planes"
+        ]
+      },
+      "deck": "Versioned task hierarchy and guarded orchestration transitions.",
+      "overview": [
+        "Versioned task hierarchy and guarded orchestration transitions.",
+        "The task-control architecture retains stable task identity and explicit authority. Migration preserves historical evidence rather than fabricating prior consent."
+      ],
+      "highlight": "The platform separates constitutive artifacts, certified historical events, evidentiary objects and derived projections.",
+      "scope_note": "Distinct from the Spruce-goose worker-runtime research; retirement and platform cutover remain gated.",
+      "highlight_sources": [
+        "planes"
+      ],
+      "claims": [
+        {
+          "kind": "design",
+          "title": "Four authority planes",
+          "text": "The architecture distinguishes rules, what happened, admitted evidence and rebuildable views; projections do not become authority.",
+          "sources": [
+            "planes"
+          ]
+        },
+        {
+          "kind": "open",
+          "title": "Retirement gate",
+          "text": "The selected move to Biz-kit does not itself change live service authority or permit fabrication of historical signatures.",
+          "sources": [
+            "retire"
+          ]
+        }
+      ],
+      "boundary": "Distinct from the Spruce-goose worker-runtime research; retirement and platform cutover remain gated.",
+      "next": "Complete verified parity and controlled handover before retiring the old authority.",
+      "stack": [
+        "Elixir",
+        "Ash",
+        "PostgreSQL",
+        "Event ledger"
+      ],
+      "sources": [
+        {
+          "id": "planes",
+          "label": "Authority planes",
+          "kind": "source",
+          "url": "https://github.com/larsbx/sprucegoose/blob/beb513dc8186d4c246383cf7d9c381eea6c849ad/docs/authority-planes.md",
+          "revision": "beb513dc8186d4c246383cf7d9c381eea6c849ad",
+          "note": "Constitutive, historical, evidentiary and derived responsibilities.",
+          "blob_sha": "adfcab0e3e6eeadfd500dd6768f91e7e93217da8"
+        },
+        {
+          "id": "retire",
+          "label": "Retirement decision",
+          "kind": "source",
+          "url": "https://github.com/larsbx/sprucegoose/blob/beb513dc8186d4c246383cf7d9c381eea6c849ad/docs/decisions/2026-10-30-biz-kit-retirement-storage.md",
+          "revision": "beb513dc8186d4c246383cf7d9c381eea6c849ad",
+          "note": "Selected target, historical-preservation obligations and cutover gate.",
+          "blob_sha": "06f296311c1f1395b41f725ffe1445fc9d333b21"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "dispatch-client",
+      "title": "Dispatch field platform",
+      "category": "cooperative",
+      "maturity": "prototype",
+      "repo": "larsbx/d-patch",
+      "visibility": "public",
+      "revision": "60f14d2a2c4358385147dbb68ec50fa64ee1aaeb",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Source-aware declarations and durable offline intent",
+        "kind": "artifact",
+        "spotlight": 0,
+        "sources": [
+          "four"
+        ]
+      },
+      "deck": "Role-aware field-client and operations interface architecture.",
+      "overview": [
+        "Role-aware field-client and operations interface architecture.",
+        "The client consumes typed platform contracts while the server authority belongs to Biz-kit; delivery and admission order are distinguished."
+      ],
+      "highlight": "Participant declarations, observations, external notices and AI inferences remain distinct; offline intent is not erased by cache expiry.",
+      "scope_note": "Public source and design/test boundaries only; no live deployment, private operational data or migration acceptance.",
+      "highlight_sources": [
+        "four"
+      ],
+      "claims": [
+        {
+          "kind": "design",
+          "title": "Provenance of facts",
+          "text": "An AI inference cannot overwrite a participant declaration; visible facts state source and freshness.",
+          "sources": [
+            "four"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Offline durability",
+          "text": "The integration decision preserves original mutation identities and offline intent while platform-owned storage and admission remain separate.",
+          "sources": [
+            "offline",
+            "client"
+          ]
+        }
+      ],
+      "boundary": "Public source and design/test boundaries only; no live deployment, private operational data or migration acceptance.",
+      "next": "Finish isolated offline acceptance and platform-integration parity.",
+      "stack": [
+        "Kotlin",
+        "Android",
+        "Elixir",
+        "Formal contracts"
+      ],
+      "sources": [
+        {
+          "id": "four",
+          "label": "Four information classes",
+          "kind": "source",
+          "url": "https://github.com/larsbx/d-patch/blob/60f14d2a2c4358385147dbb68ec50fa64ee1aaeb/README.md",
+          "revision": "60f14d2a2c4358385147dbb68ec50fa64ee1aaeb",
+          "note": "Participant authority, observations and AI boundary.",
+          "blob_sha": "99d9bcbb85803dbfd7af90dafcc3616bdfd4eb2d"
+        },
+        {
+          "id": "offline",
+          "label": "Offline intent and delivery contract",
+          "kind": "source",
+          "url": "https://github.com/larsbx/d-patch/blob/60f14d2a2c4358385147dbb68ec50fa64ee1aaeb/docs/adr/0016-platform-storage-and-delivery.md",
+          "revision": "60f14d2a2c4358385147dbb68ec50fa64ee1aaeb",
+          "note": "Selected integration target; cutover gated.",
+          "blob_sha": "2ce1205d6502c7d300fbeb3c3c42867b33292f60"
+        },
+        {
+          "id": "client",
+          "label": "Role-aware client source",
+          "kind": "source",
+          "url": "https://github.com/larsbx/d-patch/blob/60f14d2a2c4358385147dbb68ec50fa64ee1aaeb/apps/android-driver/README.md",
+          "revision": "60f14d2a2c4358385147dbb68ec50fa64ee1aaeb",
+          "note": "Capability-based features and isolated client checks.",
+          "blob_sha": "68f4092c6e89df6dde8d8e98b4436c5eabdf6323"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "senad-multisig",
+      "title": "Senad+ multisignature design",
+      "category": "cooperative",
+      "maturity": "prototype",
+      "repo": "larsbx/senad-multisig",
+      "visibility": "public",
+      "revision": "5f92a3297f0478a0fda6100ec51f3340ed71ab8a",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Algorithm-independent authorization quorum",
+        "kind": "candidate",
+        "spotlight": 0,
+        "sources": [
+          "spec"
+        ]
+      },
+      "deck": "Versioned authorization and long-term signature-evidence semantics.",
+      "overview": [
+        "Versioned authorization and long-term signature-evidence semantics.",
+        "The design keeps one canonical authorization statement and signer eligibility separate from optional cryptographic aggregation or migration."
+      ],
+      "highlight": "The specification makes quorum meaning a property of a committed policy, not a particular signature primitive or coordinator.",
+      "scope_note": "Specification baseline only; no production cryptography, executed interoperability vectors or secure implementation claimed.",
+      "highlight_sources": [
+        "spec"
+      ],
+      "claims": [
+        {
+          "kind": "design",
+          "title": "Semantic quorum",
+          "text": "The proposed authorization policy defines eligible coalitions independently of signature ordering or algorithm; aggregation may not redefine authority.",
+          "sources": [
+            "spec"
+          ]
+        },
+        {
+          "kind": "draft",
+          "title": "Lifecycle boundary",
+          "text": "The crypto-agility component is a reviewed specification seed, not a demonstrated production implementation or interoperability result.",
+          "sources": [
+            "agility"
+          ]
+        }
+      ],
+      "boundary": "Specification baseline only; no production cryptography, executed interoperability vectors or secure implementation claimed.",
+      "next": "Implement and independently verify the declared lifecycle and policy contracts before operational adoption.",
+      "stack": [
+        "Authorization policy",
+        "Canonical statements",
+        "Cryptographic lifecycle"
+      ],
+      "sources": [
+        {
+          "id": "spec",
+          "label": "Multisignature specification",
+          "kind": "source",
+          "url": "https://github.com/larsbx/senad-multisig/blob/5f92a3297f0478a0fda6100ec51f3340ed71ab8a/docs/SPEC.md",
+          "revision": "5f92a3297f0478a0fda6100ec51f3340ed71ab8a",
+          "note": "Policy semantics and statement/roster commitments.",
+          "blob_sha": "787788943d1d42b75833cd57da5771e89fa8ffb9"
+        },
+        {
+          "id": "agility",
+          "label": "Cryptographic lifecycle scope",
+          "kind": "source",
+          "url": "https://github.com/larsbx/senad-multisig/blob/5f92a3297f0478a0fda6100ec51f3340ed71ab8a/crypto-agility/README.md",
+          "revision": "5f92a3297f0478a0fda6100ec51f3340ed71ab8a",
+          "note": "Specification-only boundary and remaining gates.",
+          "blob_sha": "e781f7f7420eb95e4247c3ae4ce30efecb592f12"
+        }
+      ],
+      "demos": []
     }
   ]
 }

@@ -25,11 +25,19 @@ import pedagogy_labs
 import glossary as gl
 import normalization as norm
 import audit_terminology as terminology
+import atlas_gallery
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "data/projects.json"
 PROVENANCE = ROOT / "data/demo-provenance.json"
 VISUAL_PREVIEWS = ROOT / "data/visual-previews.json"
+COVERAGE = ROOT / "data/repository-coverage.json"
+CONTRIBUTION_KINDS = {
+    "theorem":"Scoped result", "counterexample":"Counterexample",
+    "finite":"Finite evidence", "artifact":"Research / software artifact",
+    "candidate":"Working candidate", "synthesis":"Synthesis / formalization",
+}
+EXPANDED_CATEGORIES = {"14","15","16","17","18","23","24","25","33"}
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 HEX64 = re.compile(r"^[0-9a-f]{64}$")
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -64,7 +72,7 @@ def validate(data, *, check_files=True):
     require(len(cats) == len(data["categories"]) and len(mats) == len(data["maturities"]), "duplicate classes")
     projects = data["projects"]
     require(isinstance(projects, list) and len(projects) >= 3, "project inventory")
-    seen, repos, featured = set(), set(), []
+    seen, repos, featured, spotlight = set(), set(), [], []
     for p in projects:
         pid = p["id"]
         require(bool(SLUG.fullmatch(pid)) and pid not in seen, f"bad/duplicate project: {pid}")
@@ -74,6 +82,7 @@ def validate(data, *, check_files=True):
         require(p["repo"] not in repos, f"duplicate repo: {pid}")
         repos.add(p["repo"])
         require(bool(HEX40.fullmatch(p["revision"])), f"revision: {pid}")
+        require(isinstance(p["source_branch"],str) and 0<len(p["source_branch"])<=200 and not re.search(r"\s",p["source_branch"]), f"source branch: {pid}")
         require(isinstance(p["featured"], bool), f"featured flag: {pid}")
         if p["featured"]:
             featured.append(p["category"])
@@ -103,6 +112,15 @@ def validate(data, *, check_files=True):
             sources[sid] = src
         require(len(sources) >= 1, f"missing sources: {pid}")
         require(p["highlight_sources"] and len(set(p["highlight_sources"]))==len(p["highlight_sources"]) and set(p["highlight_sources"]) <= sources.keys(), f"unbound selected result: {pid}")
+        contribution=p["contribution"]
+        require(set(contribution)=={"title","kind","spotlight","sources"}, f"contribution shape: {pid}")
+        require(isinstance(contribution["title"],str) and 0<len(contribution["title"].strip())<=100, f"contribution title: {pid}")
+        require(contribution["kind"] in CONTRIBUTION_KINDS, f"contribution kind: {pid}")
+        require(type(contribution["spotlight"]) is int and 0<=contribution["spotlight"]<=12, f"contribution order: {pid}")
+        require(contribution["sources"]==p["highlight_sources"], f"contribution must use selected-result evidence: {pid}")
+        if contribution["spotlight"]:
+            spotlight.append(contribution["spotlight"])
+            require(contribution["kind"]!="candidate", f"unreviewed candidate in spotlight: {pid}")
         require(len(p["claims"]) >= 2, f"missing claims: {pid}")
         used = set()
         for claim in p["claims"]:
@@ -114,7 +132,9 @@ def validate(data, *, check_files=True):
                 require(any(sources[v]["kind"] == "workflow" for v in claim["sources"]), f"hosted claim lacks workflow: {pid}")
         require(used, f"no supported claims: {pid}")
     require(sorted(featured) == sorted(cats), "one featured project per discipline")
+    require(sorted(spotlight)==list(range(1,13)), "twelve uniquely ordered spotlight contributions")
     if check_files:
+        validate_coverage(data)
         provenance = json.loads(PROVENANCE.read_text(encoding="utf-8"))
         require(provenance["schema_version"] == 1 and sorted(d["path"] for d in provenance["demos"]) == sorted(REUSED_SOURCES), "demo provenance")
         for d in provenance["demos"]:
@@ -129,36 +149,47 @@ def validate(data, *, check_files=True):
         visuals()
     return data
 
+def validate_coverage(data, coverage=None):
+    """Inventory reconciliation, not a live visibility check or priority audit."""
+    if coverage is None: coverage=json.loads(COVERAGE.read_text(encoding="utf-8"))
+    require(set(coverage)=={"schema_version","review_date","scope","entries"} and coverage["schema_version"]==1,"coverage schema")
+    date.fromisoformat(coverage["review_date"])
+    require(bool(coverage["scope"].strip()), "coverage scope")
+    by_repo={p["repo"]:p for p in data["projects"]}
+    seen=set(); included=set()
+    for row in coverage["entries"]:
+        repo=row["repo"]
+        require(isinstance(repo,str) and REPO.fullmatch(repo) and repo not in seen and row["visibility"]=="public", "coverage public repository uniqueness")
+        seen.add(repo)
+        require(isinstance(row["default_branch"],str) and row["default_branch"].strip(),f"coverage branch: {repo}")
+        decision=row["decision"]
+        if decision=="included":
+            require(set(row)=={"repo","default_branch","visibility","decision","project","revision","inspection"},f"coverage inclusion shape: {repo}")
+            p=by_repo.get(repo)
+            require(p is not None and row["project"]==p["id"] and row["revision"]==p["revision"] and row["default_branch"]==p["source_branch"],f"coverage pin: {repo}")
+            require(row["inspection"] in {"new-default-branch-review","retained-reviewed-pin"},f"coverage inspection: {repo}")
+            included.add(repo)
+        else:
+            require(decision in {"empty","placeholder","superseded","portfolio-source"} and repo not in by_repo and row["reason"].strip() and "project" not in row,f"coverage exclusion: {repo}")
+            require(("revision" in row)==(decision in {"placeholder","superseded"}),f"coverage exclusion revision: {repo}")
+            require(set(row)=={"repo","default_branch","visibility","decision","reason"} | ({"revision"} if "revision" in row else set()), f"coverage exclusion shape: {repo}")
+            if "revision" in row: require(HEX40.fullmatch(row["revision"]),f"coverage revision: {repo}")
+    require(included==set(by_repo),"coverage must account for every included project")
+    return coverage
+
+
 def outside(url, label, cls=""):
     return f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer" class="{esc(cls)}">{esc(label)}</a>'
 
 def badge(id, maturities):
     return f'<span class="badge badge--{esc(id)}">{esc(maturities[id]["label"])}</span>'
 
-# Presentation-only summaries. Detailed public evidence stays in projects.json
-# and in the named record. These are subjects, not new research claims.
-INDEX_SUMMARIES = {
-    "pisot": "Spectral theory of substitutions.",
-    "traffic": "Discrete traffic and queue models.",
-    "mandelbrot": "Exact algebraic orbit certificates.",
-    "fujimoto": "Fold geometry and calibration.",
-    "ida": "Context, obligation and provenance.",
-    "lean-goose": "Bounded expression checking.",
-    "finite-kernels": "Exact arithmetic and finite certificates.",
-    "spruce-goose": "Worker pools and trace validation.",
-    "school-ops": "Curriculum and assessment tooling.",
-    "biz-kit": "Composable business infrastructure.",
-    "workflo": "Host-backed cooperative task boards.",
-    "estate": "Source-bound verification and authority.",
-    "hawala": "Bilateral obligations and settlement models.",
-    "math-vizops": "Source-bound mathematical visualization.",
-}
 AREA_LABELS = {"00":"Notes", "10":"Research", "20":"Software",
                "30":"Cooperative infrastructure", "40":"Labs"}
 
 def search_text(p):
     # Hidden text retains full-catalogue keyword lookup on the compact index.
-    return " ".join([p["id"],p["title"],p["deck"],p["highlight"],p["scope_note"],
+    return " ".join([p["id"],p["repo"],p["title"],p["contribution"]["title"],CONTRIBUTION_KINDS[p["contribution"]["kind"]],p["deck"],p["highlight"],p["scope_note"],
         p["boundary"],p["next"],*p["stack"],*p["overview"],
         *(c["title"]+" "+c["text"] for c in p["claims"]),
         *(r["label"]+" "+r["note"] for r in p["sources"])])
@@ -232,7 +263,8 @@ def record_visuals(p,*,astro=False):
             live.append(island_marker(d));continue
         href={"paper-motifs":"../demos/guided/mechanical-metamaterials.html","fold-lab":"../demos/guided/fold-lab.html"}.get(d,"../index.html#demo-"+d)
         links.append(lead_visual(d,href,caption=True))
-    return "".join(live)+('<div class="record-visuals" aria-label="Demonstrations">'+"".join(links)+'</div>' if links else "")
+    gallery=atlas_gallery.record_gallery() if p["id"]=="math-vizops" else ""
+    return gallery+"".join(live)+('<div class="record-visuals" aria-label="Demonstrations">'+"".join(links)+'</div>' if links else "")
 
 def lab_thumb(d):
     return f'<span class="lab-thumb" data-visual-id="{esc(d)}" {ped.describe("poster-"+d)}>{get_visual(d)["svg"]}</span>'
@@ -277,7 +309,8 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
         href=(prefix+"index.html" if prefix else "")+"#demo-"+d
         demos.append(f'<a href="{esc(href)}"><code>{esc(e["id"])}</code> {esc(e["title"])}</a>')
     demo_block=f'<div class="lab-links" aria-label="Related demonstrations">{"".join(demos)}</div>' if demos else ""
-    result_sources="".join(outside(src[s]["url"],"Source" if len(p["highlight_sources"])==1 else f"Source {i+1}") for i,s in enumerate(p["highlight_sources"]))
+    contribution=p["contribution"]
+    result_sources="".join(outside(src[s]["url"],"Source" if len(contribution["sources"])==1 else f"Source {i+1}") for i,s in enumerate(contribution["sources"]))
     details=f"""<{h}>Overview</{h}><div class="case-copy">{overview}</div>
       <{h}>Evidence</{h}><ol class="claims">{''.join(claims)}</ol>
       <aside class="boundary"><{h}>Limits</{h}><p>{boundary}</p></aside>
@@ -287,12 +320,12 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
     context=f' data-glossary-context="{esc(p["id"])}"' if standalone else ""
     method_link=(f'<p class="glossary-record-link"><a href="{("#normalization" if standalone else prefix+"normalization.html")}">02.14 · Normalization methodology</a></p>' if p["id"] in norm.PROJECTS else "")
     return f"""<div class="case-content">
-      <div class="project-result"><strong>{highlight}</strong><div class="evidence-links">{result_sources}</div></div>
+      <div class="project-result"><span class="contribution-kind">{esc(CONTRIBUTION_KINDS[contribution["kind"]])}</span><{h} class="contribution-title">{linked(contribution["title"])}</{h}><strong>{highlight}</strong><div class="evidence-links">{result_sources}</div></div>
       <p class="project-limit"><strong>Scope:</strong> {scope_note}</p>
       <p class="glossary-record-link"><a href="{esc(glossary_href)}"{context}>Project terminology</a></p>
       {method_link}
       {demo_block}
-      <div class="card-source-foot">{outside('https://github.com/'+p['repo'],'Repository')}<code title="Inspected public main: {esc(p['revision'])}">{esc(p['revision'][:8])}</code></div>
+      <div class="card-source-foot">{outside('https://github.com/'+p['repo'],'Repository')}<code title="Inspected public {esc(p['source_branch'])}: {esc(p['revision'])}">{esc(p['revision'][:8])}</code></div>
       <details class="sources-details evidence-details"><summary>Evidence ({len(p["claims"])})</summary><div class="case-content evidence-content">{details}</div></details>
       <details class="sources-details"><summary>Sources ({len(p["sources"])})</summary><ul class="source-list">{''.join(source_entries)}</ul></details>
     </div>"""
@@ -304,13 +337,16 @@ def card(p, entry, data, *, standalone=False, astro=False, live_review=False):
     inline=f'<details class="case-study"><summary>Evidence</summary>{case_body(p,data,standalone=True)}</details>' if standalone else ""
     ds=project_visual_ids(p)
     live=astro and (p["id"] in {"pisot","traffic","mandelbrot"} or (live_review and p["id"]=="math-vizops"))
+    atlas_feature=p["id"]=="math-vizops"
     visual=island_marker(LIVE_PRIMARY[p["id"]]) if live else (lead_visual(ds[0],href,project=p["title"]) if ds else "")
-    return f"""<article class="project-card directory-record{" island-entry" if live else " has-visual" if ds else ""}" id="project-{esc(p['id'])}" data-category="{esc(p['category'])}" data-maturity="{esc(p['maturity'])}" data-decimal-id="{esc(entry['id'])}" data-search-text="{esc(search_text(p))}">
+    if atlas_feature:
+        visual=atlas_gallery.index_strip(href,standalone=standalone)+(visual if live else "")
+    return f"""<article class="project-card directory-record{" island-entry" if live else " has-visual" if ds else ""}{" atlas-feature-entry" if atlas_feature else ""}" id="project-{esc(p['id'])}" data-category="{esc(p['category'])}" data-maturity="{esc(p['maturity'])}" data-decimal-id="{esc(entry['id'])}" data-search-text="{esc(search_text(p))}">
       {visual}
       <div class="record-entry">
         <a class="record-number" id="{esc(entry['id'])}" href="{esc(href)}" aria-label="Record {esc(entry['id'])}: {esc(p['title'])}">{esc(entry['id'])}</a>
         <div class="record-summary"><h3><a href="{esc(href)}">{esc(p["title"])}</a></h3>
-          <p class="project-deck">{esc(INDEX_SUMMARIES[p["id"]])}</p>
+          <p class="project-deck">{esc(p["contribution"]["title"])}</p>
         </div>
         <div class="entry-scope">{badge(p["maturity"],mat)}</div>
       </div>
@@ -527,7 +563,7 @@ def document(data,index,body,*,current=None,standalone=False):
   <details class="mobile-index"><summary>Contents</summary>{tree}</details>
   <main class="document" id="main">{body}</main>
 </div>
-<footer class="site-footer"><div class="footer-inner"><span>Sources checked {esc(snap)} · Private preview</span><nav aria-label="Footer"><a href="{esc(home)}">Top</a><span class="ped-inline"><a {ped.describe("register-data")} href="{esc(metadata)}" download="projects.json">Data</a>{ped.trigger("register-data")}</span></nav></div></footer>
+<footer class="site-footer"><div class="footer-inner"><span>Inventory reviewed {esc(snap)} · Private preview</span><nav aria-label="Footer"><a href="{esc(home)}">Top</a><span class="ped-inline"><a {ped.describe("register-data")} href="{esc(metadata)}" download="projects.json">Data</a>{ped.trigger("register-data")}</span></nav></div></footer>
 {ped.shell(ped.page_keys(body, extra=("register-search","register-data")))}
 {script}
 </body>
@@ -538,6 +574,7 @@ def evidence_and_approach(data,index,*,standalone=False):
     projects=data["projects"];profile=data["profile"]
     mats={x["id"]:x for x in data["maturities"]}
     source_count=sum(len(p["sources"]) for p in projects)
+    reviewed=len(validate_coverage(data)["entries"])
     snap=date.fromisoformat(profile["snapshot"])
     date_long=str(snap.day)+snap.strftime(" %B %Y")
     maturity_list="".join(f'<li>{badge(m["id"],mats)}<p>{esc(m["description"])}</p></li>' for m in data["maturities"])
@@ -554,15 +591,16 @@ def evidence_and_approach(data,index,*,standalone=False):
       </details>
       <span id="category-02" class="anchor-alias"></span>
       <details id="evidence" class="note-record"><summary><code id="02.11">02.11</code><span>Maturity</span></summary>
-        <div class="note-content"><p>Public source snapshot: {esc(date_long)}. Upstream suites were not fully rerun. Labels describe scope, not rank.</p>
+        <div class="note-content"><p>Public inventory review: {esc(date_long)}. Each record has its own inspected revision; earlier pins are retained. Upstream suites were not fully rerun. Labels describe scope, not rank.</p>
           <ul class="maturity-list" aria-label="Evidence maturity definitions">{maturity_list}</ul></div>
       </details>
       <details id="metadata" class="note-record"><summary><code id="02.12">02.12</code><span>Data</span></summary>
         <div class="note-content">
-          <div class="ped-inline"><p>{len(projects)} projects · {sum(len(p["claims"]) for p in projects)} claims · {source_count} sources</p>{ped.trigger("register-data")}</div>
+          <div class="ped-inline"><p>{len(projects)} projects from {reviewed} public repositories · {sum(len(p["claims"]) for p in projects)} claims · {source_count} sources</p>{ped.trigger("register-data")}</div>
           <ul class="metadata-links" {ped.describe("register-data")}>
             <li><a href="{esc(link('data/projects.json'))}" download="projects.json">Projects (JSON)</a></li>
             <li><a href="{esc(link('data/projects.schema.json'))}" download="projects.schema.json">Project schema (JSON)</a></li>
+            <li><a href="{esc(link('data/repository-coverage.json'))}" download="repository-coverage.json">Repository coverage (JSON)</a></li>
             <li><a href="{esc(link('data/decimal-index.json'))}" download="decimal-index.json">Index (JSON)</a></li>
             <li><a href="{esc(link('data/decimal-index.schema.json'))}" download="decimal-index.schema.json">Index schema (JSON)</a></li>
             <li><a href="{esc(link('data/visual-previews.json'))}" download="visual-previews.json">Visuals (JSON)</a></li><li><a href="{esc(link('data/island-provenance.json'))}" download="island-provenance.json">Island provenance (JSON)</a></li><li><a href="{esc(link('data/pedagogy-lab-provenance.json'))}" download="pedagogy-lab-provenance.json">Guided lab provenance (JSON)</a></li>
@@ -572,6 +610,23 @@ def evidence_and_approach(data,index,*,standalone=False):
       </details>
       <a class="glossary-entry-link" href="{'#glossary' if standalone else 'glossary.html'}"><code id="02.13">02.13</code> Glossary &amp; terminology</a>
       <a class="glossary-entry-link" href="{'#normalization' if standalone else 'normalization.html'}"><code id="02.14">02.14</code> Certified finite normalization</a>
+    </section>"""
+
+
+def contribution_section(data,index,*,standalone=False):
+    """Short, source-bound entry points, not an independent priority ranking."""
+    selected=sorted((p for p in data["projects"] if p["contribution"]["spotlight"]),key=lambda p:p["contribution"]["spotlight"])
+    def tile(p):
+        entry=idx.lookup(index,"project",p["id"])[2]
+        c=p["contribution"]
+        return f'<li><a class="contribution-link" {ped.describe("register-contributions")} href="{esc(idx.href_for(entry,standalone=standalone))}"><span class="contribution-kind">{esc(CONTRIBUTION_KINDS[c["kind"]])}</span><strong>{esc(c["title"])}</strong><span class="contribution-project"><code>{esc(entry["id"])}</code> {esc(p["title"])}</span></a></li>'
+    first="".join(map(tile,selected[:6])); rest="".join(map(tile,selected[6:]))
+    return f"""<section class="contributions" id="contributions" aria-labelledby="contributions-title">
+      <span id="01.14" class="anchor-alias"></span>
+      <div class="contributions-heading"><div class="ped-inline"><h2 id="contributions-title">Selected contributions</h2>{ped.trigger("register-contributions")}</div><a href="#projects">Full index</a></div>
+      <p class="small">Source-bound results and artifacts; no claim of priority.</p>
+      <ul class="contribution-grid">{first}</ul>
+      <details class="more-contributions"><summary {ped.describe("register-contributions")}>More contributions</summary><ul class="contribution-grid">{rest}</ul></details>
     </section>"""
 
 
@@ -586,7 +641,11 @@ def render(data, *, standalone=False, astro=False, live_review=False):
         cats=[]
         for cat in a["categories"]:
             rows="".join(card(by_id[e["target"]],e,data,standalone=standalone,astro=astro,live_review=live_review) for e in cat["entries"])
-            cats.append(f'<div class="directory-category" id="category-{esc(cat["id"])}" data-index-category="{esc(cat["id"])}"><h3 class="category-heading"><code>{esc(cat["id"])}</code>{esc(cat["title"])}</h3><div class="project-grid">{rows}</div></div>')
+            cid=esc(cat["id"])
+            if cid in EXPANDED_CATEGORIES:
+                cats.append(f'<details class="directory-category directory-disclosure" id="category-{cid}" data-index-category="{cid}" data-collapsible="true"><summary {ped.describe("register-groups")}><code>{cid}</code><strong>{esc(cat["title"])}</strong><span class="directory-count">{len(cat["entries"])}</span></summary><div class="project-grid">{rows}</div></details>')
+            else:
+                cats.append(f'<div class="directory-category" id="category-{cid}" data-index-category="{cid}"><h3 class="category-heading"><code>{cid}</code>{esc(cat["title"])}</h3><div class="project-grid">{rows}</div></div>')
         groups.append(f'<section class="directory-area" id="area-{esc(a["id"])}" data-index-area="{esc(a["id"])}"><header class="area-heading"><span class="area-code">{esc(idx.span(a))}</span><h2>{esc(AREA_LABELS[a["id"]])}</h2></header>{"".join(cats)}</section>')
     other=[]
     for a,c,e in idx.entries(index):
@@ -599,13 +658,14 @@ def render(data, *, standalone=False, astro=False, live_review=False):
       <span id="area-00" class="anchor-alias"></span><span id="category-01" class="anchor-alias"></span><span id="01.11" class="anchor-alias"></span>
       <h1 id="hero-title">{esc(p["name"])}</h1>
       <p class="subtitle">Mathematics · Software · Cooperative systems</p>
-      <a class="normalization-home-link" href="{'#normalization' if standalone else 'normalization.html'}">Research method · Certified finite normalization</a>
+      <a class="normalization-home-link" href="{'#normalization' if standalone else 'normalization.html'}" aria-label="Research method · Certified finite normalization">Normalization methodology</a>
     </section>
+    {contribution_section(data,index,standalone=standalone)}
     <section class="directory" id="projects" aria-labelledby="projects-title">
       <span id="work" class="anchor-alias"></span><span id="01.12" class="anchor-alias"></span><h2 id="projects-title" class="visually-hidden">Index</h2>
       <div class="filters" data-enhance hidden><div class="category-buttons" role="group" aria-label="Project discipline">{category_buttons}{ped.trigger("register-discipline")}</div>
         <div class="filter-fields"><span class="ped-inline"><label class="field-label" for="maturity-filter"><span class="visually-hidden">Maturity</span><select id="maturity-filter" {ped.describe("register-maturity")}><option value="all">All maturities</option>{maturity_options}</select></label>{ped.trigger("register-maturity")}</span><span class="ped-action"><button {ped.describe("register-reset")} class="clear-button" id="clear-filters" type="button">Reset</button>{ped.trigger("register-reset")}</span></div></div>
-      <div class="results-bar"><strong id="result-count" aria-live="polite">{len(projects)} of {len(projects)} projects</strong><a href="#evidence">Maturity</a></div>
+      <div class="results-bar"><strong id="result-count" aria-live="polite">{len(projects)} of {len(projects)} projects</strong><div class="ped-inline"><a href="#evidence">Maturity</a>{ped.trigger("register-groups")}</div></div>
       <div id="other-record-results" class="other-results" hidden><h3>Matches</h3><ul>{"".join(other)}</ul></div>
       <div class="no-results" id="no-projects" hidden>No matches.</div>
       {"".join(groups)}
@@ -657,11 +717,11 @@ def render_csv(data):
     by_id={p["id"]:p for p in data["projects"]}
     buf=io.StringIO(newline="")
     w=csv.writer(buf,lineterminator="\n")
-    w.writerow(["decimal_id","id","title","category","maturity","public_repository","inspected_main","highlight","scope_boundary","next_step","source_records","snapshot"])
+    w.writerow(["decimal_id","id","title","category","maturity","public_repository","inspected_main","highlight","scope_boundary","next_step","source_records","snapshot","source_branch","inspected_revision","contribution","contribution_kind","spotlight"])
     for a,c,e in idx.entries(index):
         if e["kind"]!="project": continue
         p=by_id[e["target"]]
-        w.writerow([e["id"],p["id"],p["title"],p["category"],p["maturity"],"https://github.com/"+p["repo"],p["revision"],p["highlight"],p["boundary"],p["next"],len(p["sources"]),data["profile"]["snapshot"]])
+        w.writerow([e["id"],p["id"],p["title"],p["category"],p["maturity"],"https://github.com/"+p["repo"],p["revision"] if p["source_branch"]=="main" else "",p["highlight"],p["boundary"],p["next"],len(p["sources"]),data["profile"]["snapshot"],p["source_branch"],p["revision"],p["contribution"]["title"],p["contribution"]["kind"],p["contribution"]["spotlight"]])
     return buf.getvalue()
 
 def render_register_csv(data,index):

@@ -255,6 +255,8 @@ def main():
                 glossary_in_help(mp,b)
                 for route,key in (
                     ("index.html","register-search"),
+                    ("index.html","register-contributions"),
+                    ("index.html","register-groups"),
                     ("records/11.11.html","torus-camera"),
                     ("records/11.12.html","bml-density"),
                     ("records/11.13.html","wake-cycle"),
@@ -268,6 +270,11 @@ def main():
                     check_help(mp,mp.locator('[data-ped-help="'+key+'"]:visible').first,key,method="tap",dismiss="button")
                 mobile.close()
                 print(f"Touch layouts at {width}px",flush=True)
+            # The single-file review mounts four independent graphics engines.
+            # Release the earlier renderer processes before testing it, so the
+            # desktop and touch runs cannot exhaust the browser's GPU budget.
+            browser.close()
+            browser=p.chromium.launch(headless=True,executable_path=executable,args=["--no-sandbox"])
             # No web server is needed for the single-file preview. Deny even
             # loopback HTTP, not merely third-party requests.
             local=ctx(viewport={"width":1280,"height":900},offline=True)
@@ -279,6 +286,8 @@ def main():
             offline=local.new_page()
             offline.goto(args.preview.resolve().as_uri())
             expect(offline.locator("html")).to_have_class(re.compile(r"\bped-help-ready\b"))
+            for key in ("register-contributions","register-groups"):
+                check_help(offline,offline.locator('[data-ped-help="'+key+'"]:visible').first,key)
             mount=offline.locator('[data-review-island="atlas"]');mount.scroll_into_view_if_needed()
             expect(mount.locator(".atlas-island")).to_be_visible()
             check_help(offline,mount.locator('[data-ped-help="atlas-plane"]'),"atlas-plane",method="Enter")
@@ -286,6 +295,7 @@ def main():
                 mount=offline.locator('[data-review-island="'+kind+'"]')
                 mount.scroll_into_view_if_needed()
                 check_help(offline,mount.locator('[data-ped-help="'+key+'"]'),key)
+                print(f"Offline island: {kind}",flush=True)
             bml=offline.locator(".bml-island")
             bml.get_by_role("button",name="Real streets: Gridlock City",exact=True).click()
             frame=offline.frame_locator(".bml-city")

@@ -615,9 +615,135 @@
       "path": "README.md",
       "repo": "larsbx/workflo-co-op",
       "kind": "project-source"
+    },
+    "arithmetic-bicycle:counterexample": {
+      "title": "Rank-two counterexample",
+      "url": "https://github.com/larsbx/arithmetic-bicycle-conjecture-research/blob/87737671a039ba610ba3cfda7c91b78c61fbc1d5/proof/arithmetic-realization-counterexample.md",
+      "revision": "87737671a039ba610ba3cfda7c91b78c61fbc1d5",
+      "git_blob": "9f3741741021a0ea4108174961a40a46d09d42e0",
+      "path": "proof/arithmetic-realization-counterexample.md",
+      "repo": "larsbx/arithmetic-bicycle-conjecture-research",
+      "kind": "project-source"
+    },
+    "golden-normality:carry": {
+      "title": "Aggregate signed-carry bound",
+      "url": "https://github.com/larsbx/golden-ratio-normality-research/blob/203ea0ebac97243de4f2ad6f18516be8e7c786e3/docs/binary-aggregate-carries.md",
+      "revision": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
+      "git_blob": "36d638e4598909cebc71d51e05ec88d4789efc71",
+      "path": "docs/binary-aggregate-carries.md",
+      "repo": "larsbx/golden-ratio-normality-research",
+      "kind": "project-source"
+    },
+    "pisot-vijayaraghavan:window": {
+      "title": "Exponential defect window",
+      "url": "https://github.com/larsbx/pisot-vijayaraghavan-problem-research/blob/af65ece7ee09a7d0d2a9847133c9fceae6dfc67c/docs/exponential-window-hankel.md",
+      "revision": "af65ece7ee09a7d0d2a9847133c9fceae6dfc67c",
+      "git_blob": "02774bdf34e1964c7b4630d80235bb9645b6a9a6",
+      "path": "docs/exponential-window-hankel.md",
+      "repo": "larsbx/pisot-vijayaraghavan-problem-research",
+      "kind": "project-source"
+    },
+    "bulb-ford:audit": {
+      "title": "Contributions and prior-art audit",
+      "url": "https://github.com/larsbx/mandelbrot-bulbs-and-ford-circles-research/blob/70e9920a00b553a3e32649b7054cf45ff5fa51d1/docs/contributions-audit.md",
+      "revision": "70e9920a00b553a3e32649b7054cf45ff5fa51d1",
+      "git_blob": "b9135d8994c41f2667a8b6f8a22e5ba37d5c8542",
+      "path": "docs/contributions-audit.md",
+      "repo": "larsbx/mandelbrot-bulbs-and-ford-circles-research",
+      "kind": "project-source"
+    },
+    "tiling:periodic": {
+      "title": "Periodic approximant certificate",
+      "url": "https://github.com/larsbx/tiling-theory-research/blob/5f7dadb3b6cd98b3128aec8cda9d1e6d107c1c7d/docs/research/akn-vertex-atlas-periodic-approximant.md",
+      "revision": "5f7dadb3b6cd98b3128aec8cda9d1e6d107c1c7d",
+      "git_blob": "7aefcafe84c9a63970b18ef5311e7d1646ccedd9",
+      "path": "docs/research/akn-vertex-atlas-periodic-approximant.md",
+      "repo": "larsbx/tiling-theory-research",
+      "kind": "project-source"
+    },
+    "bonahon-siebenmann": {
+      "kind": "field-source",
+      "title": "Bonahon and Siebenmann — New Geometric Splittings of Classical Knots, §12.3",
+      "url": "https://dornsife.usc.edu/francis-bonahon/wp-content/uploads/sites/205/2023/06/BonSieb-compressed.pdf"
+    },
+    "arborescent-tangles:flips": {
+      "title": "Elementary flip subsystem",
+      "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/flip-subgroup-a2-1.md",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "git_blob": "3efa324038050044b44730acf63466d3da635204",
+      "path": "docs/flip-subgroup-a2-1.md",
+      "repo": "larsbx/arborescent-tangle-research",
+      "kind": "project-source"
+    },
+    "vizing-domination:broom": {
+      "title": "Broom-family obstruction audit",
+      "url": "https://github.com/larsbx/vizing-domination-conjecture-research/blob/e8fa14ef6521308d6fd03cf533dde6777d9f81f9/docs/audits/support-hall-broom-thread-audit-2026-10-23.md",
+      "revision": "e8fa14ef6521308d6fd03cf533dde6777d9f81f9",
+      "git_blob": "17bf393c368d5794169c86b012ef637d4b8ba937",
+      "path": "docs/audits/support-hall-broom-thread-audit-2026-10-23.md",
+      "repo": "larsbx/vizing-domination-conjecture-research",
+      "kind": "project-source"
+    },
+    "even-cycle-calculus:resolution": {
+      "title": "Repeated-edge resolution formula",
+      "url": "https://github.com/larsbx/even-cycle-calculus-research/blob/265a4cfd4f52f12930a4943ec33c6312952ffa76/proof/repeated-edge-resolutions.md",
+      "revision": "265a4cfd4f52f12930a4943ec33c6312952ffa76",
+      "git_blob": "7f1dc7b75d814ca06ee19f43a16e0ba3ead22199",
+      "path": "proof/repeated-edge-resolutions.md",
+      "repo": "larsbx/even-cycle-calculus-research",
+      "kind": "project-source"
+    },
+    "z-spine:ecosystem": {
+      "title": "Theorem ecosystem",
+      "url": "https://github.com/larsbx/Z-spine-research/blob/30a1abc08a592f1fdb95b02b854a748101e17bba/docs/z-spine-theorem-ecosystem.md",
+      "revision": "30a1abc08a592f1fdb95b02b854a748101e17bba",
+      "git_blob": "9cc9d1c1f4e429455ac95cd314df76f8cec33b3c",
+      "path": "docs/z-spine-theorem-ecosystem.md",
+      "repo": "larsbx/Z-spine-research",
+      "kind": "project-source"
+    },
+    "llm-kernel:mass": {
+      "title": "Finite mass theorem",
+      "url": "https://github.com/larsbx/llm-kernel-lab/blob/f1cffbdcb7d2730f150186a61f2cf051d18e4a52/lean/SpeculativeSampling.lean",
+      "revision": "f1cffbdcb7d2730f150186a61f2cf051d18e4a52",
+      "git_blob": "7dc0091a15d5eb424605ee9b7c148eb6cd048e9f",
+      "path": "lean/SpeculativeSampling.lean",
+      "repo": "larsbx/llm-kernel-lab",
+      "kind": "project-source"
+    },
+    "s-adic-pisot:selmer": {
+      "title": "Selmer four-coordinate theorem",
+      "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/74a611d4986a7cf4bd462775f35d0288339182f5/docs/selmer4-pure-discrete-spectrum.md",
+      "revision": "74a611d4986a7cf4bd462775f35d0288339182f5",
+      "git_blob": "31b9969216f2b622614b6f610d9674dce76daba6",
+      "path": "docs/selmer4-pure-discrete-spectrum.md",
+      "repo": "larsbx/s-adic-pisot-conjecture-research",
+      "kind": "project-source"
     }
   },
   "entries": [
+    {
+      "id": "a41",
+      "term": "A₄,₁ and Qₙ (marked-orbit notation)",
+      "origin": "project",
+      "domain": "Complex dynamics",
+      "aliases": [
+        "A₄,₁",
+        "Q₅",
+        "Q₄",
+        "Qₙ",
+        "critical-relation divisor"
+      ],
+      "definition": "Project notation Q₀=0, Qₙ₊₁=Qₙ²+C; A₄,₁(C)=Q₅(C)−Q₄(C) is the indicated critical collision polynomial.",
+      "portfolio_use": "A collision divisor includes lower types until exclusions/refinement are proved.",
+      "field_sources": [],
+      "local_sources": [
+        "mandelbrot:bridge"
+      ],
+      "projects": [
+        "mandelbrot"
+      ]
+    },
     {
       "id": "aaa-ttt",
       "term": "AAA / TTT ethos",
@@ -641,60 +767,27 @@
       ]
     },
     {
-      "id": "gate",
-      "term": "Acceptance gate",
-      "origin": "specialized",
+      "id": "action-body",
+      "term": "Restricted action-body certificate",
+      "origin": "project",
       "domain": "Formal methods",
       "aliases": [
-        "gate",
-        "gates",
-        "acceptance gate",
-        "formal gate",
-        "review gate",
-        "acceptance checkpoint",
-        "promotion"
+        "action-body",
+        "action body",
+        "action-body certificate",
+        "quint-body-certificate",
+        "selection-boundary certificate",
+        "selection boundary"
       ],
-      "definition": "An explicitly declared condition or set of evidence checks before an item reaches a named accepted state.",
-      "portfolio_use": "Passing proof, model, platform, teaching or operational gates are different events, not interchangeable.",
-      "field_sources": [
-        "ci",
-        "provenance"
-      ],
+      "definition": "Biz-kit's source-bound proof/checking artifact translating a restricted AssistantEffects syntax with explicit input fields and assignments into a specified transition model.",
+      "portfolio_use": "Selection-boundary and body-level certificates are separate; general Quint semantics and runtime refinement are nonclaims.",
+      "field_sources": [],
       "local_sources": [
-        "estate:formal",
-        "biz-kit:induction",
-        "school-ops:model"
-      ],
-      "projects": [
-        "*"
-      ]
-    },
-    {
-      "id": "enablement",
-      "term": "Action enablement / post-state",
-      "origin": "field",
-      "domain": "Formal methods",
-      "aliases": [
-        "enablement",
-        "enabled",
-        "post-state",
-        "poststate",
-        "labelled post-state",
-        "next state"
-      ],
-      "definition": "Whether a transition is permitted at the current state, and the resulting state after it occurs.",
-      "portfolio_use": "The body certificate compares enablement and all tracked post-state fields for its closed model.",
-      "field_sources": [
-        "tla",
-        "quint"
-      ],
-      "local_sources": [
+        "biz-kit:boundary",
         "biz-kit:bodies"
       ],
       "projects": [
-        "biz-kit",
-        "estate",
-        "spruce-goose"
+        "biz-kit"
       ]
     },
     {
@@ -725,29 +818,23 @@
       ]
     },
     {
-      "id": "occurrence",
-      "term": "Actual marked occurrence",
-      "origin": "specialized",
-      "domain": "Substitution dynamics",
+      "id": "actual-binary-zero-count",
+      "term": "Actual binary zero count",
+      "origin": "project",
+      "domain": "Number theory",
       "aliases": [
-        "occurrence",
-        "occurrences",
-        "occurrence certificates",
-        "original-occurrence",
-        "occurrence transfer",
-        "actual occurrence"
+        "binary zero count",
+        "binary zero counts",
+        "z_N"
       ],
-      "definition": "A specific occurrence of a word or tile with its placement and context, not merely its label.",
-      "portfolio_use": "The project's occurrence certificates preserve actual positions and legal refinement correspondence rather than assuming label agreement suffices.",
-      "field_sources": [
-        "symbolic"
-      ],
+      "definition": "The count of zero digits among the specified first N digits of the actual base-two expansion, not an arbitrary admissible string.",
+      "portfolio_use": "The carry argument gives a finite lower bound on this count; it does not establish limiting digit frequencies.",
+      "field_sources": [],
       "local_sources": [
-        "pisot:readme",
-        "pisot:h4"
+        "golden-normality:carry"
       ],
       "projects": [
-        "pisot"
+        "golden-normality"
       ]
     },
     {
@@ -777,6 +864,26 @@
       ],
       "projects": [
         "*"
+      ]
+    },
+    {
+      "id": "akn-atlas",
+      "term": "AKN vertex atlas",
+      "origin": "project",
+      "domain": "Tiling theory",
+      "aliases": [
+        "AKN",
+        "AKN atlas",
+        "AKN classes"
+      ],
+      "definition": "The local catalogue of vertex stars, classified up to icosahedral symmetry, for the stated rhombohedral tiling.",
+      "portfolio_use": "The periodic witness uses only allowed atlas classes. This refutes sufficiency of the undecorated local vertex atlas, not a fully decorated matching rule.",
+      "field_sources": [],
+      "local_sources": [
+        "tiling:periodic"
+      ],
+      "projects": [
+        "tiling"
       ]
     },
     {
@@ -825,29 +932,6 @@
       ],
       "projects": [
         "school-ops"
-      ]
-    },
-    {
-      "id": "take-report",
-      "term": "Assign / TAKE / COMPLETE reports",
-      "origin": "project",
-      "domain": "Programming",
-      "aliases": [
-        "TAKE",
-        "TAKE report",
-        "crash before acknowledgement",
-        "crash-before-take",
-        "Assign",
-        "COMPLETE"
-      ],
-      "definition": "The Spruce-goose supervisor uses a named assignment and reports to relate job ownership, completion and worker state.",
-      "portfolio_use": "The initial modeled fault follows TAKE; a pre-report crash may lose the association. This is detected, not recovered, by the cited model.",
-      "field_sources": [],
-      "local_sources": [
-        "spruce-goose:design"
-      ],
-      "projects": [
-        "spruce-goose"
       ]
     },
     {
@@ -924,6 +1008,31 @@
       ]
     },
     {
+      "id": "automaton",
+      "term": "Finite automaton",
+      "origin": "field",
+      "domain": "Exact mathematics",
+      "aliases": [
+        "automata",
+        "finite automata",
+        "automaton"
+      ],
+      "definition": "A finite-state transition machine, often reading symbols in order.",
+      "portfolio_use": "Use in exact finite computations and source-certified substitution witness searches.",
+      "field_sources": [
+        "discrete",
+        "symbolic"
+      ],
+      "local_sources": [
+        "finite-kernels:readme",
+        "pisot:readme"
+      ],
+      "projects": [
+        "pisot",
+        "finite-kernels"
+      ]
+    },
+    {
       "id": "autonomy",
       "term": "Autonomy and delegation",
       "origin": "field",
@@ -979,28 +1088,6 @@
       ]
     },
     {
-      "id": "a41",
-      "term": "A₄,₁ and Qₙ (marked-orbit notation)",
-      "origin": "project",
-      "domain": "Complex dynamics",
-      "aliases": [
-        "A₄,₁",
-        "Q₅",
-        "Q₄",
-        "Qₙ",
-        "critical-relation divisor"
-      ],
-      "definition": "Project notation Q₀=0, Qₙ₊₁=Qₙ²+C; A₄,₁(C)=Q₅(C)−Q₄(C) is the indicated critical collision polynomial.",
-      "portfolio_use": "A collision divisor includes lower types until exclusions/refinement are proved.",
-      "field_sources": [],
-      "local_sources": [
-        "mandelbrot:bridge"
-      ],
-      "projects": [
-        "mandelbrot"
-      ]
-    },
-    {
       "id": "barge-diamond",
       "term": "Barge–Diamond complex",
       "origin": "field",
@@ -1025,29 +1112,29 @@
       ]
     },
     {
-      "id": "bml",
-      "term": "Biham–Middleton–Levine model (BML)",
+      "id": "beta-reduction",
+      "term": "β-reduction / subject reduction",
       "origin": "field",
-      "domain": "Traffic",
+      "domain": "Formal methods",
       "aliases": [
-        "BML",
-        "BML traffic",
-        "BML LAB",
-        "Biham-Middleton-Levine",
-        "Biham–Middleton–Levine"
+        "β-reduction",
+        "beta reduction",
+        "β-subject reduction",
+        "subject reduction",
+        "subject-reduction"
       ],
-      "definition": "An established traffic automaton with east- and north-going particles advancing alternately on a periodic lattice if the rule permits.",
-      "portfolio_use": "The portfolio retains exact upstream half-step transitions, with separate classic and train variants.",
+      "definition": "β-reduction applies a lambda by capture-avoiding substitution; subject reduction says an appropriate reduction preserves typing (possibly up to conversion).",
+      "portfolio_use": "The project retains open general β-subject-reduction obligations in its bounded checker research.",
       "field_sources": [
-        "bml-field",
-        "bml-overview"
+        "lean-field",
+        "lean-equality"
       ],
       "local_sources": [
-        "traffic:net",
-        "traffic:city-app"
+        "lean-goose:weakening",
+        "lean-goose:readme"
       ],
       "projects": [
-        "traffic"
+        "lean-goose"
       ]
     },
     {
@@ -1128,6 +1215,80 @@
       ]
     },
     {
+      "id": "bml",
+      "term": "Biham–Middleton–Levine model (BML)",
+      "origin": "field",
+      "domain": "Traffic",
+      "aliases": [
+        "BML",
+        "BML traffic",
+        "BML LAB",
+        "Biham-Middleton-Levine",
+        "Biham–Middleton–Levine"
+      ],
+      "definition": "An established traffic automaton with east- and north-going particles advancing alternately on a periodic lattice if the rule permits.",
+      "portfolio_use": "The portfolio retains exact upstream half-step transitions, with separate classic and train variants.",
+      "field_sources": [
+        "bml-field",
+        "bml-overview"
+      ],
+      "local_sources": [
+        "traffic:net",
+        "traffic:city-app"
+      ],
+      "projects": [
+        "traffic"
+      ]
+    },
+    {
+      "id": "bml-classic",
+      "term": "Classic BML rule",
+      "origin": "specialized",
+      "domain": "Traffic",
+      "aliases": [
+        "classic rule",
+        "Classic",
+        "CLASSIC",
+        "classic BML"
+      ],
+      "definition": "The active-direction car may advance into a cell empty at the beginning of that half-step; other cars wait.",
+      "portfolio_use": "This is the source model's named classic rule, not all real traffic behavior.",
+      "field_sources": [
+        "bml-overview"
+      ],
+      "local_sources": [
+        "traffic:net",
+        "traffic:city-app"
+      ],
+      "projects": [
+        "traffic"
+      ]
+    },
+    {
+      "id": "bml-train",
+      "term": "Train rule (traffic)",
+      "origin": "specialized",
+      "domain": "Traffic",
+      "aliases": [
+        "train rule",
+        "Train",
+        "TRAIN",
+        "train transition"
+      ],
+      "definition": "The project’s variant allowing eligible chains of cars to advance together, including appropriate fully occupied directed straight rings.",
+      "portfolio_use": "It is related to the Austin–Benjamini variant; use the pinned rule rather than assuming it is ordinary BML.",
+      "field_sources": [
+        "bml-field"
+      ],
+      "local_sources": [
+        "traffic:net",
+        "traffic:city-app"
+      ],
+      "projects": [
+        "traffic"
+      ]
+    },
+    {
       "id": "bounded-model",
       "term": "Bounded model checking / simulation",
       "origin": "field",
@@ -1156,89 +1317,65 @@
       ]
     },
     {
-      "id": "mandelbrot-c1",
-      "term": "C1 — Mandelbrot fiber-separation objective",
+      "id": "box-rule",
+      "term": "Keep-the-box-clear rule",
+      "origin": "specialized",
+      "domain": "Traffic",
+      "aliases": [
+        "keep-the-box-clear",
+        "box rule",
+        "Don’t block the box",
+        "block the box",
+        "kept-clear junctions"
+      ],
+      "definition": "Do not enter the junction when the path required to leave it is blocked; actual traffic-law details depend on jurisdiction.",
+      "portfolio_use": "The model's explicit junction-path check changes the assumptions of jam-loop results; not legal driving advice.",
+      "field_sources": [
+        "traffic-field"
+      ],
+      "local_sources": [
+        "traffic:city-app"
+      ],
+      "projects": [
+        "traffic"
+      ]
+    },
+    {
+      "id": "broom-hall-family",
+      "term": "Broom family H_t",
+      "origin": "project",
+      "domain": "Graph theory",
+      "aliases": [
+        "H_t",
+        "broom family"
+      ],
+      "definition": "The specified family of trees used with a four-vertex path in the unit-block Hall audit.",
+      "portfolio_use": "Its unbounded Hall ratio obstructs the proposed proof route, not Vizing’s domination conjecture.",
+      "field_sources": [],
+      "local_sources": [
+        "vizing-domination:broom"
+      ],
+      "projects": [
+        "vizing-domination"
+      ]
+    },
+    {
+      "id": "bulb-second-order",
+      "term": "Bulb second-order coefficient",
       "origin": "project",
       "domain": "Complex dynamics",
       "aliases": [
-        "C1",
-        "fiber frontier",
-        "residual closure gap",
-        "residual non-separation"
+        "second-order bulb shape correction",
+        "P2 coefficient"
       ],
-      "definition": "The local conjecture requires distinct admissible boundary representatives to be separated by some finite catalogue prefix, with all classical adapter and residual blocks proved.",
-      "portfolio_use": "C1 is open. In PSC the same label C1 instead denotes regional proximality foundations.",
+      "definition": "The coefficient of the quadratic term in the specified radial boundary expansion; the source expresses it through the parabolic index.",
+      "portfolio_use": "It refines the first-order comparison. The normalization is essential; numerical fits alone do not establish the identity or its universality.",
       "field_sources": [],
       "local_sources": [
-        "mandelbrot:c1"
+        "bulb-ford:audit"
       ],
       "projects": [
-        "mandelbrot",
-        "math-vizops"
-      ]
-    },
-    {
-      "id": "psc-c1",
-      "term": "C1 — PSC regional proximality foundation",
-      "origin": "project",
-      "domain": "Substitution dynamics",
-      "aliases": [
-        "C1",
-        "PSC C1"
-      ],
-      "definition": "The first C-layer of the PSC rank roadmap, formalizing regional proximality in the appropriate flow uniformity.",
-      "portfolio_use": "Not the Mandelbrot C1 conjecture.",
-      "field_sources": [],
-      "local_sources": [
-        "pisot:c4"
-      ],
-      "projects": [
-        "pisot"
-      ]
-    },
-    {
-      "id": "psc-c4",
-      "term": "C4 — PSC coincidence-rank frontier",
-      "origin": "project",
-      "domain": "Substitution dynamics",
-      "aliases": [
-        "C4",
-        "general C4",
-        "C4 target"
-      ],
-      "definition": "Local C-layer and research frontier; the rank-two foundations specify derivation of Barge's unique twin from rank two, within the broader occurrence/coincidence extraction program.",
-      "portfolio_use": "The general objective is not closed by the literal family spectral endpoint or nonunit conditional result.",
-      "field_sources": [],
-      "local_sources": [
-        "pisot:c4",
-        "pisot:readme"
-      ],
-      "projects": [
-        "pisot"
-      ]
-    },
-    {
-      "id": "projection",
-      "term": "Candidate reflected projection",
-      "origin": "specialized",
-      "domain": "Origami",
-      "aliases": [
-        "reflected projection",
-        "candidate projection",
-        "candidate reflected projection",
-        "projection overlap",
-        "nonincident overlap"
-      ],
-      "definition": "Represent face images in a plane after the modeled reflections; overlapping regions are candidates for further constraints.",
-      "portfolio_use": "The numerical overlap count and canonical bounds do not certify collision, global layer consistency, or a footprint.",
-      "field_sources": [
-        "origami-field"
-      ],
-      "local_sources": [
-        "fujimoto:sweep"
-      ],
-      "projects": [
-        "fujimoto"
+        "bulb-ford"
       ]
     },
     {
@@ -1266,6 +1403,30 @@
       ],
       "projects": [
         "*"
+      ]
+    },
+    {
+      "id": "cech",
+      "term": "Čech cohomology (Čech H¹)",
+      "origin": "field",
+      "domain": "Substitution dynamics",
+      "aliases": [
+        "Čech",
+        "Cech cohomology",
+        "Čech cohomology",
+        "Čech H¹",
+        "cohomology"
+      ],
+      "definition": "A topological invariant built using compatible information from open covers; H¹ detects first-degree cohomological structure.",
+      "portfolio_use": "A finite graph model has to be identified with the hull's actual Čech group; a graph dimension alone does not prove H4.",
+      "field_sources": [
+        "coho-field"
+      ],
+      "local_sources": [
+        "pisot:h4"
+      ],
+      "projects": [
+        "pisot"
       ]
     },
     {
@@ -1317,6 +1478,33 @@
       ]
     },
     {
+      "id": "ci",
+      "term": "Continuous integration (CI)",
+      "origin": "field",
+      "domain": "Programming",
+      "aliases": [
+        "CI",
+        "workflow",
+        "workflows",
+        "hosted checks",
+        "hosted run",
+        "hosted workflow"
+      ],
+      "definition": "Automated compilation, tests or other checks executed for source changes, often grouped into named jobs and workflows.",
+      "portfolio_use": "A workflow's success is limited to its exact inputs, jobs and scope; pending/failing lanes remain separate.",
+      "field_sources": [
+        "ci"
+      ],
+      "local_sources": [
+        "pisot:integration",
+        "estate:formal",
+        "biz-kit:induction"
+      ],
+      "projects": [
+        "*"
+      ]
+    },
+    {
       "id": "circumradius",
       "term": "Circumradius",
       "origin": "field",
@@ -1339,50 +1527,30 @@
       ]
     },
     {
-      "id": "bml-classic",
-      "term": "Classic BML rule",
-      "origin": "specialized",
-      "domain": "Traffic",
-      "aliases": [
-        "classic rule",
-        "Classic",
-        "CLASSIC",
-        "classic BML"
-      ],
-      "definition": "The active-direction car may advance into a cell empty at the beginning of that half-step; other cars wait.",
-      "portfolio_use": "This is the source model's named classic rule, not all real traffic behavior.",
-      "field_sources": [
-        "bml-overview"
-      ],
-      "local_sources": [
-        "traffic:net",
-        "traffic:city-app"
-      ],
-      "projects": [
-        "traffic"
-      ]
-    },
-    {
-      "id": "orientation",
-      "term": "Clockwise / counterclockwise",
+      "id": "closure",
+      "term": "Forward closure / reachable set",
       "origin": "field",
-      "domain": "Geometry",
+      "domain": "Exact mathematics",
       "aliases": [
-        "CW",
-        "CCW",
-        "clockwise",
-        "counterclockwise"
+        "forward closure",
+        "forward-closure",
+        "reachable closure"
       ],
-      "definition": "The two traversal orientations around a plane point, relative to a chosen viewing direction.",
-      "portfolio_use": "The paper motif indexing switches between reference and mirror direction; direction is not a theorem of foldability.",
+      "definition": "All states obtained by repeatedly applying the allowed transition starting from a seed set.",
+      "portfolio_use": "Atlas uses forward closure under doubling; in a state machine reachable states depend on initial states and enabled transitions.",
       "field_sources": [
-        "origami-field"
+        "discrete",
+        "quint-model"
       ],
       "local_sources": [
-        "fujimoto:sweep"
+        "math-vizops:atlas"
       ],
       "projects": [
-        "fujimoto"
+        "biz-kit",
+        "estate",
+        "math-vizops",
+        "mandelbrot",
+        "spruce-goose"
       ]
     },
     {
@@ -1432,32 +1600,6 @@
       ],
       "projects": [
         "pisot"
-      ]
-    },
-    {
-      "id": "set-off",
-      "term": "Commercial set-off and discharge",
-      "origin": "field",
-      "domain": "Governance",
-      "aliases": [
-        "setoff",
-        "set-off",
-        "commercial discharge",
-        "discharge"
-      ],
-      "definition": "A mechanism by which reciprocal obligations are reduced or extinguished to the extent allowed by the applicable arrangement and law.",
-      "portfolio_use": "Not the same event as external payments settlement. The portfolio does not validate enforceability or authorize transfers.",
-      "field_sources": [
-        "setoff",
-        "settlement"
-      ],
-      "local_sources": [
-        "hawala:ledger",
-        "biz-kit:ethos"
-      ],
-      "projects": [
-        "biz-kit",
-        "hawala"
       ]
     },
     {
@@ -1518,33 +1660,6 @@
       ]
     },
     {
-      "id": "ci",
-      "term": "Continuous integration (CI)",
-      "origin": "field",
-      "domain": "Programming",
-      "aliases": [
-        "CI",
-        "workflow",
-        "workflows",
-        "hosted checks",
-        "hosted run",
-        "hosted workflow"
-      ],
-      "definition": "Automated compilation, tests or other checks executed for source changes, often grouped into named jobs and workflows.",
-      "portfolio_use": "A workflow's success is limited to its exact inputs, jobs and scope; pending/failing lanes remain separate.",
-      "field_sources": [
-        "ci"
-      ],
-      "local_sources": [
-        "pisot:integration",
-        "estate:formal",
-        "biz-kit:induction"
-      ],
-      "projects": [
-        "*"
-      ]
-    },
-    {
       "id": "contraction",
       "term": "Contraction / fixed point",
       "origin": "field",
@@ -1572,28 +1687,6 @@
       ]
     },
     {
-      "id": "fold-convergence-labels",
-      "term": "Convergence theorem labels",
-      "origin": "project",
-      "domain": "Fold geometry",
-      "aliases": [
-        "thirds_error",
-        "fifths_error",
-        "rate_ge",
-        "tendsto"
-      ],
-      "definition": "Upstream result identifiers grouped with the convergent strip-division method and its errors, limits and rate comparison.",
-      "portfolio_use": "The local plot illustrates iterations; exact theorem hypotheses live at the pinned source.",
-      "field_sources": [],
-      "local_sources": [
-        "fujimoto:fold-lab",
-        "fujimoto:calibration"
-      ],
-      "projects": [
-        "fujimoto"
-      ]
-    },
-    {
       "id": "convergent-fold",
       "term": "Convergent folding method",
       "origin": "specialized",
@@ -1615,6 +1708,32 @@
       ],
       "projects": [
         "fujimoto"
+      ]
+    },
+    {
+      "id": "conversion",
+      "term": "Definitional equality / conversion",
+      "origin": "field",
+      "domain": "Formal methods",
+      "aliases": [
+        "conversion",
+        "definitional equality",
+        "typing up to conversion",
+        "delta reduction",
+        "zeta reduction",
+        "beta/zeta/delta"
+      ],
+      "definition": "The equality checked computationally by a type theory; conversion allows a term's type to be replaced by a definitionally equal type.",
+      "portfolio_use": "The reference supports a stated reduction fragment, not all Lean kernel behavior.",
+      "field_sources": [
+        "lean-equality",
+        "lean-field"
+      ],
+      "local_sources": [
+        "lean-goose:readme"
+      ],
+      "projects": [
+        "lean-goose"
       ]
     },
     {
@@ -1699,6 +1818,33 @@
       ],
       "projects": [
         "*"
+      ]
+    },
+    {
+      "id": "coupon",
+      "term": "Matched paper coupon experiment",
+      "origin": "specialized",
+      "domain": "Origami",
+      "aliases": [
+        "paper coupon",
+        "paper coupons",
+        "coupon",
+        "coupons",
+        "matched specimens",
+        "specimen",
+        "specimens"
+      ],
+      "definition": "A small test sample used in a controlled comparison of material or manufacturing behavior.",
+      "portfolio_use": "Matched desk-scale vertex pairs compare local feasibility and tolerance with consistent stock and ruler checks; no observations have yet been supplied.",
+      "field_sources": [
+        "origami-field"
+      ],
+      "local_sources": [
+        "fujimoto:sweep",
+        "fujimoto:calibration"
+      ],
+      "projects": [
+        "fujimoto"
       ]
     },
     {
@@ -1827,6 +1973,30 @@
       ]
     },
     {
+      "id": "crosswalk",
+      "term": "Structure crosswalk",
+      "origin": "specialized",
+      "domain": "Visualization",
+      "aliases": [
+        "crosswalk",
+        "crosswalk-bound",
+        "structure crosswalk"
+      ],
+      "definition": "A mapping between identifiers in distinct schemas or sources.",
+      "portfolio_use": "The atlas matches period and complete normalized root-ray sets to known structure IDs; unmatched rows remain unnamed rather than guessed.",
+      "field_sources": [
+        "provenance"
+      ],
+      "local_sources": [
+        "math-vizops:atlas",
+        "math-vizops:sources"
+      ],
+      "projects": [
+        "mandelbrot",
+        "math-vizops"
+      ]
+    },
+    {
       "id": "curriculum",
       "term": "Curriculum outcomes and prerequisites",
       "origin": "field",
@@ -1904,31 +2074,25 @@
       ]
     },
     {
-      "id": "source-schema",
-      "term": "Data schema and stable identifier",
+      "id": "dag",
+      "term": "Expression DAG",
       "origin": "field",
       "domain": "Programming",
       "aliases": [
-        "stable IDs",
-        "permanent IDs",
-        "data schema",
-        "record ID",
-        "stable identifier",
-        "ID",
-        "identifier",
-        "record IDs"
+        "expression DAG",
+        "DAG",
+        "directed acyclic graph"
       ],
-      "definition": "A schema specifies the expected shape/constraints for records; stable IDs identify records independently of their display order.",
-      "portfolio_use": "The numbered portfolio index preserves explicit IDs and does not renumber existing records.",
+      "definition": "A graph of expression nodes with shared subexpressions, no directed cycle, and explicit dependencies.",
+      "portfolio_use": "Lean-Goose checks topology and binder-scope record contracts; it is not complete kernel support.",
       "field_sources": [
-        "json-field",
-        "provenance"
+        "discrete"
       ],
       "local_sources": [
-        "portfolio"
+        "lean-goose:readme"
       ],
       "projects": [
-        "*"
+        "lean-goose"
       ]
     },
     {
@@ -1998,32 +2162,6 @@
         "ida",
         "hawala",
         "biz-kit"
-      ]
-    },
-    {
-      "id": "conversion",
-      "term": "Definitional equality / conversion",
-      "origin": "field",
-      "domain": "Formal methods",
-      "aliases": [
-        "conversion",
-        "definitional equality",
-        "typing up to conversion",
-        "delta reduction",
-        "zeta reduction",
-        "beta/zeta/delta"
-      ],
-      "definition": "The equality checked computationally by a type theory; conversion allows a term's type to be replaced by a definitionally equal type.",
-      "portfolio_use": "The reference supports a stated reduction fragment, not all Lean kernel behavior.",
-      "field_sources": [
-        "lean-equality",
-        "lean-field"
-      ],
-      "local_sources": [
-        "lean-goose:readme"
-      ],
-      "projects": [
-        "lean-goose"
       ]
     },
     {
@@ -2155,20 +2293,25 @@
       ]
     },
     {
-      "id": "fold-chain-labels",
-      "term": "Division-map iteration theorem labels",
-      "origin": "project",
-      "domain": "Fold geometry",
+      "id": "division-map",
+      "term": "Fujimoto division map φ(a)=1/(1+a)",
+      "origin": "specialized",
+      "domain": "Origami",
       "aliases": [
-        "phi_iterate_zero",
-        "phi_iterate_error",
-        "phi_tendsto"
+        "division method",
+        "inner point",
+        "45° line",
+        "increasing division",
+        "φ(a)",
+        "division chain"
       ],
-      "definition": "Upstream identifiers for results on successive applications of the division map, including start value, error and limit.",
-      "portfolio_use": "The chain diagram illustrates the recurrence rather than proving these results.",
-      "field_sources": [],
+      "definition": "The three modeled construction methods implement the same new normalized division, 1/(1+a), for starting a=k/n.",
+      "portfolio_use": "The mathematical identity does not imply identical physical performance of the procedures.",
+      "field_sources": [
+        "contraction-field"
+      ],
       "local_sources": [
-        "fujimoto:fold-lab"
+        "fujimoto:calibration"
       ],
       "projects": [
         "fujimoto"
@@ -2203,32 +2346,6 @@
       ],
       "projects": [
         "*"
-      ]
-    },
-    {
-      "id": "tuning",
-      "term": "Douady tuning",
-      "origin": "field",
-      "domain": "Complex dynamics",
-      "aliases": [
-        "tuning",
-        "tunings",
-        "tuned angles",
-        "tuned placements",
-        "address substitution"
-      ],
-      "definition": "A construction replacing quadratic combinatorics within another component's combinatorial pattern; in angle coding it acts by binary block substitution.",
-      "portfolio_use": "Atlas shows source-emitted exact tuned addresses and separate numerical tuned positions.",
-      "field_sources": [
-        "internal-field",
-        "ray-field"
-      ],
-      "local_sources": [
-        "math-vizops:atlas"
-      ],
-      "projects": [
-        "mandelbrot",
-        "math-vizops"
       ]
     },
     {
@@ -2334,6 +2451,46 @@
       ]
     },
     {
+      "id": "elementary-flip-f1",
+      "term": "Elementary flip F1",
+      "origin": "specialized",
+      "domain": "Topology",
+      "aliases": [
+        "F1"
+      ],
+      "definition": "Reverse the cyclic order at every vertex of the weighted planar tree, carrying sector weights with the reflection.",
+      "portfolio_use": "The project counts presentation orbits under F1 and F2; it does not decide general tangle isotopy.",
+      "field_sources": [
+        "bonahon-siebenmann"
+      ],
+      "local_sources": [
+        "arborescent-tangles:flips"
+      ],
+      "projects": [
+        "arborescent-tangles"
+      ]
+    },
+    {
+      "id": "elementary-flip-f2",
+      "term": "Elementary flip F2",
+      "origin": "specialized",
+      "domain": "Topology",
+      "aliases": [
+        "F2"
+      ],
+      "definition": "Reverse the cyclic order at a chosen vertex and all vertices at even graph distance, carrying sector weights with the reflection.",
+      "portfolio_use": "On a connected tree this acts on one bipartition class. The restricted two-flip subsystem has at most four presentations per orbit.",
+      "field_sources": [
+        "bonahon-siebenmann"
+      ],
+      "local_sources": [
+        "arborescent-tangles:flips"
+      ],
+      "projects": [
+        "arborescent-tangles"
+      ]
+    },
+    {
       "id": "elixir-tool",
       "term": "Elixir / Erlang OTP",
       "origin": "external",
@@ -2356,6 +2513,80 @@
       ],
       "projects": [
         "biz-kit"
+      ]
+    },
+    {
+      "id": "embedding",
+      "term": "Field embedding",
+      "origin": "field",
+      "domain": "Exact mathematics",
+      "aliases": [
+        "complex embedding",
+        "embeddings",
+        "field embedding"
+      ],
+      "definition": "An injective map preserving the field operations and identity, such as a chosen embedding of an algebraic number field into the complex numbers.",
+      "portfolio_use": "An algebraic root or divisor need not specify which complex point is meant.",
+      "field_sources": [
+        "algebra"
+      ],
+      "local_sources": [
+        "mandelbrot:bridge"
+      ],
+      "projects": [
+        "mandelbrot"
+      ]
+    },
+    {
+      "id": "emitter",
+      "term": "Exact emitter (atlas)",
+      "origin": "project",
+      "domain": "Visualization",
+      "aliases": [
+        "emitter",
+        "emitter stamp",
+        "emitter rows",
+        "emitter output",
+        "emitter digest prefix"
+      ],
+      "definition": "The named Mojo program that emits the finite data sections consumed by the atlas.",
+      "portfolio_use": "The portfolio recovers archived bytes matching the stamp prefix; the full recovered digest is local and no fresh Mojo run is claimed.",
+      "field_sources": [],
+      "local_sources": [
+        "math-vizops:atlas",
+        "math-vizops:sources"
+      ],
+      "projects": [
+        "mandelbrot",
+        "math-vizops"
+      ]
+    },
+    {
+      "id": "enablement",
+      "term": "Action enablement / post-state",
+      "origin": "field",
+      "domain": "Formal methods",
+      "aliases": [
+        "enablement",
+        "enabled",
+        "post-state",
+        "poststate",
+        "labelled post-state",
+        "next state"
+      ],
+      "definition": "Whether a transition is permitted at the current state, and the resulting state after it occurs.",
+      "portfolio_use": "The body certificate compares enablement and all tracked post-state fields for its closed model.",
+      "field_sources": [
+        "tla",
+        "quint"
+      ],
+      "local_sources": [
+        "biz-kit:bodies"
+      ],
+      "projects": [
+        "biz-kit",
+        "estate",
+        "spruce-goose"
       ]
     },
     {
@@ -2455,57 +2686,6 @@
       ]
     },
     {
-      "id": "maturity",
-      "term": "Evidence maturity (portfolio labels)",
-      "origin": "project",
-      "domain": "Formal methods",
-      "aliases": [
-        "maturity",
-        "evidence maturity",
-        "tested software",
-        "prototype",
-        "draft status"
-      ],
-      "definition": "The portfolio's nonordinal classification of evidence type: formal, finite, tested, prototype or draft.",
-      "portfolio_use": "Read the stated scope and actual source gate; a badge is not a ranking or review approval.",
-      "field_sources": [],
-      "local_sources": [
-        "portfolio"
-      ],
-      "projects": [
-        "*"
-      ]
-    },
-    {
-      "id": "supporting-evidence",
-      "term": "Evidence scope / nonclaim",
-      "origin": "specialized",
-      "domain": "Formal methods",
-      "aliases": [
-        "scope note",
-        "scope boundary",
-        "non-claim",
-        "nonclaims",
-        "non-claims",
-        "evidence boundary",
-        "acceptance scope"
-      ],
-      "definition": "The conditions, carrier, statement, environment and limits to which an observation or proof applies.",
-      "portfolio_use": "The portfolio records evidence alongside explicit nonclaims and preserves them across presentation changes.",
-      "field_sources": [
-        "provenance",
-        "tla"
-      ],
-      "local_sources": [
-        "estate:formal",
-        "pisot:integration",
-        "biz-kit:induction"
-      ],
-      "projects": [
-        "*"
-      ]
-    },
-    {
       "id": "exact-arithmetic",
       "term": "Exact arithmetic",
       "origin": "specialized",
@@ -2531,30 +2711,6 @@
       ],
       "projects": [
         "*"
-      ]
-    },
-    {
-      "id": "emitter",
-      "term": "Exact emitter (atlas)",
-      "origin": "project",
-      "domain": "Visualization",
-      "aliases": [
-        "emitter",
-        "emitter stamp",
-        "emitter rows",
-        "emitter output",
-        "emitter digest prefix"
-      ],
-      "definition": "The named Mojo program that emits the finite data sections consumed by the atlas.",
-      "portfolio_use": "The portfolio recovers archived bytes matching the stamp prefix; the full recovered digest is local and no fresh Mojo run is claimed.",
-      "field_sources": [],
-      "local_sources": [
-        "math-vizops:atlas",
-        "math-vizops:sources"
-      ],
-      "projects": [
-        "mandelbrot",
-        "math-vizops"
       ]
     },
     {
@@ -2610,96 +2766,48 @@
       ]
     },
     {
-      "id": "trace",
-      "term": "Execution trace / replay",
-      "origin": "field",
-      "domain": "Formal methods",
-      "aliases": [
-        "trace",
-        "traces",
-        "trace replay",
-        "trace validation",
-        "replay",
-        "replays",
-        "runtime replay"
-      ],
-      "definition": "An ordered record of modeled or actual execution steps and observations; replay repeats/checks a recorded sequence.",
-      "portfolio_use": "A finite checked trace does not prove all interleavings. A plotted numerical trace has a different meaning.",
-      "field_sources": [
-        "mbt",
-        "tla"
-      ],
-      "local_sources": [
-        "spruce-goose:design",
-        "biz-kit:induction",
-        "estate:formal"
-      ],
-      "projects": [
-        "pisot",
-        "traffic",
-        "ida",
-        "lean-goose",
-        "finite-kernels",
-        "spruce-goose",
-        "school-ops",
-        "biz-kit",
-        "estate",
-        "workflo",
-        "hawala",
-        "fujimoto"
-      ]
-    },
-    {
-      "id": "dag",
-      "term": "Expression DAG",
-      "origin": "field",
-      "domain": "Programming",
-      "aliases": [
-        "expression DAG",
-        "DAG",
-        "directed acyclic graph"
-      ],
-      "definition": "A graph of expression nodes with shared subexpressions, no directed cycle, and explicit dependencies.",
-      "portfolio_use": "Lean-Goose checks topology and binder-scope record contracts; it is not complete kernel support.",
-      "field_sources": [
-        "discrete"
-      ],
-      "local_sources": [
-        "lean-goose:readme"
-      ],
-      "projects": [
-        "lean-goose"
-      ]
-    },
-    {
-      "id": "ray",
-      "term": "External / parameter ray",
-      "origin": "field",
+      "id": "f7",
+      "term": "F₇ (residual polynomial)",
+      "origin": "project",
       "domain": "Complex dynamics",
       "aliases": [
-        "external ray",
-        "external rays",
-        "rational ray",
-        "rational rays",
-        "parameter ray",
-        "parameter rays",
-        "characteristic rays",
-        "ray address",
-        "ray addresses"
+        "F₇",
+        "F7"
       ],
-      "definition": "Curves in the complement defined by an external angular coordinate; parameter rays live in parameter space. A rational address is an exact angle modulo one.",
-      "portfolio_use": "Exact emitted addresses and imported landing facts are distinct from traced numerical curves and centres.",
-      "field_sources": [
-        "ray-field"
-      ],
+      "definition": "Named degree-seven residual factor of the project's A₄,₁ example.",
+      "portfolio_use": "The cited checks certify seven distinct algebraic roots of exact type (4,1) within the declared scope, not numerical localization.",
+      "field_sources": [],
       "local_sources": [
-        "math-vizops:sources",
-        "math-vizops:atlas",
-        "mandelbrot:c1"
+        "mandelbrot:bridge"
       ],
       "projects": [
-        "mandelbrot",
-        "math-vizops"
+        "mandelbrot"
+      ]
+    },
+    {
+      "id": "factor-divisor",
+      "term": "Polynomial factor / divisor",
+      "origin": "field",
+      "domain": "Exact mathematics",
+      "aliases": [
+        "algebraic divisor",
+        "polynomial divisor",
+        "divisor multiset",
+        "divisor multisets",
+        "factorwise",
+        "divisibility",
+        "residual factor"
+      ],
+      "definition": "A polynomial divides another if multiplication by a polynomial gives the latter exactly. A multiset counts elements with multiplicity.",
+      "portfolio_use": "The bridge checks integer factors and root types before claiming membership or localization.",
+      "field_sources": [
+        "algebra"
+      ],
+      "local_sources": [
+        "mandelbrot:bridge"
+      ],
+      "projects": [
+        "mandelbrot"
       ]
     },
     {
@@ -2725,6 +2833,31 @@
       ],
       "projects": [
         "ida"
+      ]
+    },
+    {
+      "id": "fiber",
+      "term": "Fiber (Mandelbrot)",
+      "origin": "field",
+      "domain": "Complex dynamics",
+      "aliases": [
+        "fiber",
+        "fibers",
+        "fibre-triviality",
+        "fiber-triviality",
+        "same-fiber"
+      ],
+      "definition": "For the selected classical separation relation, a fiber contains points that cannot be separated by the allowed separation lines.",
+      "portfolio_use": "Trivial means a singleton. The project's finite relation must be bound to the classical relation by adequacy, not merely by a finite picture.",
+      "field_sources": [
+        "fiber-field"
+      ],
+      "local_sources": [
+        "mandelbrot:c1"
+      ],
+      "projects": [
+        "mandelbrot",
+        "math-vizops"
       ]
     },
     {
@@ -2754,31 +2887,6 @@
       ]
     },
     {
-      "id": "fiber",
-      "term": "Fiber (Mandelbrot)",
-      "origin": "field",
-      "domain": "Complex dynamics",
-      "aliases": [
-        "fiber",
-        "fibers",
-        "fibre-triviality",
-        "fiber-triviality",
-        "same-fiber"
-      ],
-      "definition": "For the selected classical separation relation, a fiber contains points that cannot be separated by the allowed separation lines.",
-      "portfolio_use": "Trivial means a singleton. The project's finite relation must be bound to the classical relation by adequacy, not merely by a finite picture.",
-      "field_sources": [
-        "fiber-field"
-      ],
-      "local_sources": [
-        "mandelbrot:c1"
-      ],
-      "projects": [
-        "mandelbrot",
-        "math-vizops"
-      ]
-    },
-    {
       "id": "fibonacci",
       "term": "Fibonacci sequence / golden section",
       "origin": "field",
@@ -2804,53 +2912,6 @@
         "fujimoto",
         "pisot",
         "math-vizops"
-      ]
-    },
-    {
-      "id": "embedding",
-      "term": "Field embedding",
-      "origin": "field",
-      "domain": "Exact mathematics",
-      "aliases": [
-        "complex embedding",
-        "embeddings",
-        "field embedding"
-      ],
-      "definition": "An injective map preserving the field operations and identity, such as a chosen embedding of an algebraic number field into the complex numbers.",
-      "portfolio_use": "An algebraic root or divisor need not specify which complex point is meant.",
-      "field_sources": [
-        "algebra"
-      ],
-      "local_sources": [
-        "mandelbrot:bridge"
-      ],
-      "projects": [
-        "mandelbrot"
-      ]
-    },
-    {
-      "id": "automaton",
-      "term": "Finite automaton",
-      "origin": "field",
-      "domain": "Exact mathematics",
-      "aliases": [
-        "automata",
-        "finite automata",
-        "automaton"
-      ],
-      "definition": "A finite-state transition machine, often reading symbols in order.",
-      "portfolio_use": "Use in exact finite computations and source-certified substitution witness searches.",
-      "field_sources": [
-        "discrete",
-        "symbolic"
-      ],
-      "local_sources": [
-        "finite-kernels:readme",
-        "pisot:readme"
-      ],
-      "projects": [
-        "pisot",
-        "finite-kernels"
       ]
     },
     {
@@ -2910,28 +2971,26 @@
       ]
     },
     {
-      "id": "incidence-package",
-      "term": "Finite incidence package",
+      "id": "finite-regime",
+      "term": "Finite-regime research",
       "origin": "project",
       "domain": "Complex dynamics",
       "aliases": [
-        "incidence package",
-        "incidence rows",
-        "incidence only",
-        "incidence-only",
-        "finite incidence",
-        "carrier roles"
+        "finite regime",
+        "finite-regime",
+        "finite certificate layer"
       ],
-      "definition": "Recorded association between the source's carrier IDs and a finite PointVertex, with separate validity and package flags.",
-      "portfolio_use": "The wide control refuses packaging; even a narrow packaged row lacks accepted theorem import, emitted certificate and C1 proof.",
+      "definition": "The project's program of expressing selected observations through exact finite encodings and checked objects instead of primitive analytic objects.",
+      "portfolio_use": "This is house terminology for an implementation/proof strategy, not a replacement definition of classical complex dynamics.",
       "field_sources": [],
       "local_sources": [
         "mandelbrot:readme",
-        "math-vizops:atlas"
+        "finite-kernels:readme"
       ],
       "projects": [
         "mandelbrot",
-        "math-vizops"
+        "math-vizops",
+        "finite-kernels"
       ]
     },
     {
@@ -2958,29 +3017,6 @@
       ],
       "projects": [
         "*"
-      ]
-    },
-    {
-      "id": "separator-graph",
-      "term": "Finite separator graph",
-      "origin": "project",
-      "domain": "Complex dynamics",
-      "aliases": [
-        "separator graph",
-        "separator graphs",
-        "separator-pair graph",
-        "pair graph"
-      ],
-      "definition": "The emitted finite graph of address residues and their unordered pair transitions under doubling for a declared separator prefix.",
-      "portfolio_use": "Edges/chords display recorded lists. Obstruction status is scoped to this prefix, not the whole Mandelbrot boundary.",
-      "field_sources": [],
-      "local_sources": [
-        "mandelbrot:c1",
-        "math-vizops:atlas"
-      ],
-      "projects": [
-        "mandelbrot",
-        "math-vizops"
       ]
     },
     {
@@ -3037,29 +3073,6 @@
       ]
     },
     {
-      "id": "finite-regime",
-      "term": "Finite-regime research",
-      "origin": "project",
-      "domain": "Complex dynamics",
-      "aliases": [
-        "finite regime",
-        "finite-regime",
-        "finite certificate layer"
-      ],
-      "definition": "The project's program of expressing selected observations through exact finite encodings and checked objects instead of primitive analytic objects.",
-      "portfolio_use": "This is house terminology for an implementation/proof strategy, not a replacement definition of classical complex dynamics.",
-      "field_sources": [],
-      "local_sources": [
-        "mandelbrot:readme",
-        "finite-kernels:readme"
-      ],
-      "projects": [
-        "mandelbrot",
-        "math-vizops",
-        "finite-kernels"
-      ]
-    },
-    {
       "id": "flat-foldability",
       "term": "Flat foldability",
       "origin": "field",
@@ -3086,29 +3099,83 @@
       ]
     },
     {
-      "id": "traffic-flow",
-      "term": "Flow, speed and fundamental diagram",
-      "origin": "field",
-      "domain": "Traffic",
+      "id": "fold-chain-labels",
+      "term": "Division-map iteration theorem labels",
+      "origin": "project",
+      "domain": "Fold geometry",
       "aliases": [
-        "flow J",
-        "fundamental diagram",
-        "mean speed",
-        "mean velocity",
-        "throughput",
-        "traffic flow",
-        "flow against density"
+        "phi_iterate_zero",
+        "phi_iterate_error",
+        "phi_tendsto"
       ],
-      "definition": "Flow is vehicles passing per time; density and speed are related to flow under a chosen model. A fundamental diagram relates such variables.",
-      "portfolio_use": "The city lab reports finite model hops and sampled J(ρ); no road capacity or live traffic measurement is inferred.",
-      "field_sources": [
-        "traffic-field"
-      ],
+      "definition": "Upstream identifiers for results on successive applications of the division map, including start value, error and limit.",
+      "portfolio_use": "The chain diagram illustrates the recurrence rather than proving these results.",
+      "field_sources": [],
       "local_sources": [
-        "traffic:city-app"
+        "fujimoto:fold-lab"
       ],
       "projects": [
-        "traffic"
+        "fujimoto"
+      ]
+    },
+    {
+      "id": "fold-convergence-labels",
+      "term": "Convergence theorem labels",
+      "origin": "project",
+      "domain": "Fold geometry",
+      "aliases": [
+        "thirds_error",
+        "fifths_error",
+        "rate_ge",
+        "tendsto"
+      ],
+      "definition": "Upstream result identifiers grouped with the convergent strip-division method and its errors, limits and rate comparison.",
+      "portfolio_use": "The local plot illustrates iterations; exact theorem hypotheses live at the pinned source.",
+      "field_sources": [],
+      "local_sources": [
+        "fujimoto:fold-lab",
+        "fujimoto:calibration"
+      ],
+      "projects": [
+        "fujimoto"
+      ]
+    },
+    {
+      "id": "fold-division-labels",
+      "term": "Sheet-division theorem labels",
+      "origin": "project",
+      "domain": "Fold geometry",
+      "aliases": [
+        "innerPoint",
+        "fortyFive",
+        "increasing"
+      ],
+      "definition": "Source identifiers displayed by the sheet-division bench for its interior-point, 45° and monotonicity results.",
+      "portfolio_use": "They identify existing results in the upstream lab; the browser drawing is not a Lean kernel replay.",
+      "field_sources": [],
+      "local_sources": [
+        "fujimoto:fold-lab"
+      ],
+      "projects": [
+        "fujimoto"
+      ]
+    },
+    {
+      "id": "fold-polygon-labels",
+      "term": "Polygon side-division theorem labels",
+      "origin": "project",
+      "domain": "Fold geometry",
+      "aliases": [
+        "side_points"
+      ],
+      "definition": "Upstream identifier displayed with the side-division polygon-construction results.",
+      "portfolio_use": "The bench illustrates geometric constructions and reported angle-error bounds; it does not prove physical angular accuracy.",
+      "field_sources": [],
+      "local_sources": [
+        "fujimoto:fold-lab"
+      ],
+      "projects": [
+        "fujimoto"
       ]
     },
     {
@@ -3136,33 +3203,6 @@
       ],
       "projects": [
         "*"
-      ]
-    },
-    {
-      "id": "closure",
-      "term": "Forward closure / reachable set",
-      "origin": "field",
-      "domain": "Exact mathematics",
-      "aliases": [
-        "forward closure",
-        "forward-closure",
-        "reachable closure"
-      ],
-      "definition": "All states obtained by repeatedly applying the allowed transition starting from a seed set.",
-      "portfolio_use": "Atlas uses forward closure under doubling; in a state machine reachable states depend on initial states and enabled transitions.",
-      "field_sources": [
-        "discrete",
-        "quint-model"
-      ],
-      "local_sources": [
-        "math-vizops:atlas"
-      ],
-      "projects": [
-        "biz-kit",
-        "estate",
-        "math-vizops",
-        "mandelbrot",
-        "spruce-goose"
       ]
     },
     {
@@ -3209,31 +3249,6 @@
       ]
     },
     {
-      "id": "division-map",
-      "term": "Fujimoto division map φ(a)=1/(1+a)",
-      "origin": "specialized",
-      "domain": "Origami",
-      "aliases": [
-        "division method",
-        "inner point",
-        "45° line",
-        "increasing division",
-        "φ(a)",
-        "division chain"
-      ],
-      "definition": "The three modeled construction methods implement the same new normalized division, 1/(1+a), for starting a=k/n.",
-      "portfolio_use": "The mathematical identity does not imply identical physical performance of the procedures.",
-      "field_sources": [
-        "contraction-field"
-      ],
-      "local_sources": [
-        "fujimoto:calibration"
-      ],
-      "projects": [
-        "fujimoto"
-      ]
-    },
-    {
       "id": "functional-core",
       "term": "Functional core / actor shell",
       "origin": "specialized",
@@ -3258,22 +3273,55 @@
       ]
     },
     {
-      "id": "f7",
-      "term": "F₇ (residual polynomial)",
-      "origin": "project",
-      "domain": "Complex dynamics",
+      "id": "gate",
+      "term": "Acceptance gate",
+      "origin": "specialized",
+      "domain": "Formal methods",
       "aliases": [
-        "F₇",
-        "F7"
+        "gate",
+        "gates",
+        "acceptance gate",
+        "formal gate",
+        "review gate",
+        "acceptance checkpoint",
+        "promotion"
       ],
-      "definition": "Named degree-seven residual factor of the project's A₄,₁ example.",
-      "portfolio_use": "The cited checks certify seven distinct algebraic roots of exact type (4,1) within the declared scope, not numerical localization.",
-      "field_sources": [],
+      "definition": "An explicitly declared condition or set of evidence checks before an item reaches a named accepted state.",
+      "portfolio_use": "Passing proof, model, platform, teaching or operational gates are different events, not interchangeable.",
+      "field_sources": [
+        "ci",
+        "provenance"
+      ],
       "local_sources": [
-        "mandelbrot:bridge"
+        "estate:formal",
+        "biz-kit:induction",
+        "school-ops:model"
       ],
       "projects": [
-        "mandelbrot"
+        "*"
+      ]
+    },
+    {
+      "id": "gate-example-ids",
+      "term": "S1 / P1 (evidence simulation)",
+      "origin": "project",
+      "domain": "Verification",
+      "aliases": [
+        "S1",
+        "P1",
+        "source S1",
+        "policy P1"
+      ],
+      "definition": "Example identifiers for the first source revision and first policy revision of the local evidence-lifecycle demonstration.",
+      "portfolio_use": "Changing either identity makes previous simulated verification receipts stale; the identifiers themselves carry no authority.",
+      "field_sources": [],
+      "local_sources": [
+        "pedagogy",
+        "estate:formal"
+      ],
+      "projects": [
+        "estate",
+        "biz-kit"
       ]
     },
     {
@@ -3423,27 +3471,6 @@
       ]
     },
     {
-      "id": "psc-h4",
-      "term": "H4 — PSC hull cohomology comparison",
-      "origin": "project",
-      "domain": "Substitution dynamics",
-      "aliases": [
-        "H4",
-        "H4 topology",
-        "H4 comparison"
-      ],
-      "definition": "The local H4 obligation identifying the Barge–Diamond rational model with Čech H¹ of the actual ordinary hull.",
-      "portfolio_use": "The source candidate retains geometric gluing, placed primitivity, expansion and bijective inflation; governance and hosted acceptance are separate.",
-      "field_sources": [],
-      "local_sources": [
-        "pisot:h4",
-        "pisot:c4"
-      ],
-      "projects": [
-        "pisot"
-      ]
-    },
-    {
       "id": "haar",
       "term": "Haar measure / Haar-conull set",
       "origin": "field",
@@ -3492,6 +3519,30 @@
       ]
     },
     {
+      "id": "half-width",
+      "term": "Incidence half-width",
+      "origin": "specialized",
+      "domain": "Complex dynamics",
+      "aliases": [
+        "half-width",
+        "half width",
+        "wide control",
+        "dyadic half-width"
+      ],
+      "definition": "The radius of an interval around its centre; here a selector chooses one of four archived dyadic box sizes.",
+      "portfolio_use": "The width-1 control demonstrates refusal; widths are not interchangeable with the plane's exclusion boxes.",
+      "field_sources": [
+        "interval-field"
+      ],
+      "local_sources": [
+        "math-vizops:atlas"
+      ],
+      "projects": [
+        "mandelbrot",
+        "math-vizops"
+      ]
+    },
+    {
       "id": "handedness",
       "term": "Handedness / chirality",
       "origin": "field",
@@ -3512,6 +3563,33 @@
       ],
       "projects": [
         "fujimoto"
+      ]
+    },
+    {
+      "id": "hash-digest",
+      "term": "SHA-256 / content digest",
+      "origin": "field",
+      "domain": "Programming",
+      "aliases": [
+        "SHA-256",
+        "digest",
+        "digests",
+        "hash",
+        "content-addressed",
+        "digest-pinned"
+      ],
+      "definition": "A deterministic fixed-length hash computed from bytes; SHA-256 produces a 256-bit digest.",
+      "portfolio_use": "Digest equality binds checked content under assumptions but does not prove the content's meaning, source authority or correctness.",
+      "field_sources": [
+        "hash",
+        "git"
+      ],
+      "local_sources": [
+        "estate:formal",
+        "math-vizops:sources"
+      ],
+      "projects": [
+        "*"
       ]
     },
     {
@@ -3552,6 +3630,29 @@
       ],
       "projects": [
         "hawala"
+      ]
+    },
+    {
+      "id": "history-observation",
+      "term": "Independent history and observation guards",
+      "origin": "project",
+      "domain": "Deontic logic",
+      "aliases": [
+        "history completeness",
+        "report soundness",
+        "observation guards",
+        "history-to-observation",
+        "event history",
+        "current admission"
+      ],
+      "definition": "The project's premise separation between actual event history, reports that soundly describe it, and the conditions for observations/admission.",
+      "portfolio_use": "Conditional semantic claims depend on independently supported histories, not self-certification by the report.",
+      "field_sources": [],
+      "local_sources": [
+        "ida:scope"
+      ],
+      "projects": [
+        "ida"
       ]
     },
     {
@@ -3626,50 +3727,52 @@
       ]
     },
     {
-      "id": "half-width",
-      "term": "Incidence half-width",
-      "origin": "specialized",
-      "domain": "Complex dynamics",
+      "id": "incidence-matrix",
+      "term": "Substitution incidence matrix",
+      "origin": "field",
+      "domain": "Substitution dynamics",
       "aliases": [
-        "half-width",
-        "half width",
-        "wide control",
-        "dyadic half-width"
+        "incidence matrix",
+        "incidence M",
+        "incidence square",
+        "incidence"
       ],
-      "definition": "The radius of an interval around its centre; here a selector chooses one of four archived dyadic box sizes.",
-      "portfolio_use": "The width-1 control demonstrates refusal; widths are not interchangeable with the plane's exclusion boxes.",
+      "definition": "A matrix whose (i,j) entry counts letter i in the substituted image of j.",
+      "portfolio_use": "This project's column convention sends a letter-count vector to the next count vector; do not confuse with PointVertex incidence.",
       "field_sources": [
-        "interval-field"
+        "symbolic",
+        "rauzy-field"
       ],
       "local_sources": [
+        "pisot:family"
+      ],
+      "projects": [
+        "pisot"
+      ]
+    },
+    {
+      "id": "incidence-package",
+      "term": "Finite incidence package",
+      "origin": "project",
+      "domain": "Complex dynamics",
+      "aliases": [
+        "incidence package",
+        "incidence rows",
+        "incidence only",
+        "incidence-only",
+        "finite incidence",
+        "carrier roles"
+      ],
+      "definition": "Recorded association between the source's carrier IDs and a finite PointVertex, with separate validity and package flags.",
+      "portfolio_use": "The wide control refuses packaging; even a narrow packaged row lacks accepted theorem import, emitted certificate and C1 proof.",
+      "field_sources": [],
+      "local_sources": [
+        "mandelbrot:readme",
         "math-vizops:atlas"
       ],
       "projects": [
         "mandelbrot",
         "math-vizops"
-      ]
-    },
-    {
-      "id": "history-observation",
-      "term": "Independent history and observation guards",
-      "origin": "project",
-      "domain": "Deontic logic",
-      "aliases": [
-        "history completeness",
-        "report soundness",
-        "observation guards",
-        "history-to-observation",
-        "event history",
-        "current admission"
-      ],
-      "definition": "The project's premise separation between actual event history, reports that soundly describe it, and the conditions for observations/admission.",
-      "portfolio_use": "Conditional semantic claims depend on independently supported histories, not self-certification by the report.",
-      "field_sources": [],
-      "local_sources": [
-        "ida:scope"
-      ],
-      "projects": [
-        "ida"
       ]
     },
     {
@@ -3739,6 +3842,32 @@
       "projects": [
         "mandelbrot",
         "math-vizops"
+      ]
+    },
+    {
+      "id": "interpretation",
+      "term": "Monotone interpretation / order ideal",
+      "origin": "field",
+      "domain": "Deontic logic",
+      "aliases": [
+        "monotone interpretation",
+        "order ideal",
+        "order ideals",
+        "determining-set",
+        "determining set",
+        "constrained interpretation"
+      ],
+      "definition": "A monotone map preserves order. A down-set/order ideal is closed downward in the given order; determining data fixes a compatible interpretation only under the required constraints.",
+      "portfolio_use": "The cited counting draft is bounded/proposed, not a general verified identifiability theorem.",
+      "field_sources": [
+        "order-field",
+        "discrete"
+      ],
+      "local_sources": [
+        "ida:scope"
+      ],
+      "projects": [
+        "ida"
       ]
     },
     {
@@ -3837,29 +3966,6 @@
       ]
     },
     {
-      "id": "nucleation",
-      "term": "Jam nucleation and capture",
-      "origin": "specialized",
-      "domain": "Traffic models",
-      "aliases": [
-        "nucleation",
-        "capture",
-        "jam nucleation"
-      ],
-      "definition": "Nucleation describes the formation of a localized seed of a jam; capture describes its subsequent growth by collecting other cars.",
-      "portfolio_use": "The city simulator illustrates these mechanisms qualitatively, not a calibrated real-road forecast.",
-      "field_sources": [
-        "bml-field",
-        "traffic-field"
-      ],
-      "local_sources": [
-        "traffic:city-app"
-      ],
-      "projects": [
-        "traffic"
-      ]
-    },
-    {
       "id": "javascript-tool",
       "term": "JavaScript / TypeScript",
       "origin": "external",
@@ -3877,33 +3983,6 @@
       ],
       "local_sources": [
         "workflo:readme",
-        "math-vizops:sources"
-      ],
-      "projects": [
-        "*"
-      ]
-    },
-    {
-      "id": "serialization",
-      "term": "JSON / CSV serialization",
-      "origin": "external",
-      "domain": "Programming",
-      "aliases": [
-        "JSON",
-        "CSV",
-        "serialization",
-        "serialize",
-        "serializes",
-        "schema"
-      ],
-      "definition": "Encode structured data into a specified textual form; JSON represents objects/lists, CSV represents tabular rows.",
-      "portfolio_use": "Exact emitter byte serialization and its digest are distinguished from a full snapshot including numerical display metadata.",
-      "field_sources": [
-        "json-field",
-        "csv-field"
-      ],
-      "local_sources": [
-        "math-vizops:atlas",
         "math-vizops:sources"
       ],
       "projects": [
@@ -3933,27 +4012,31 @@
       ]
     },
     {
-      "id": "box-rule",
-      "term": "Keep-the-box-clear rule",
-      "origin": "specialized",
-      "domain": "Traffic",
+      "id": "kernel-check",
+      "term": "Proof kernel / kernel check",
+      "origin": "field",
+      "domain": "Formal methods",
       "aliases": [
-        "keep-the-box-clear",
-        "box rule",
-        "Don’t block the box",
-        "block the box",
-        "kept-clear junctions"
+        "kernel-checked",
+        "proof kernel",
+        "Lean kernel",
+        "kernel behavior",
+        "kernel replay",
+        "kernel-replay"
       ],
-      "definition": "Do not enter the junction when the path required to leave it is blocked; actual traffic-law details depend on jurisdiction.",
-      "portfolio_use": "The model's explicit junction-path check changes the assumptions of jam-loop results; not legal driving advice.",
+      "definition": "A small trusted component checks proof terms against the type theory and declared environment.",
+      "portfolio_use": "The Lean-based results and their axioms differ from finite computable witness checkers or software kernels.",
       "field_sources": [
-        "traffic-field"
+        "lean-field",
+        "lean-equality"
       ],
       "local_sources": [
-        "traffic:city-app"
+        "lean-goose:readme",
+        "estate:formal",
+        "biz-kit:induction"
       ],
       "projects": [
-        "traffic"
+        "*"
       ]
     },
     {
@@ -3996,6 +4079,31 @@
       "local_sources": [
         "math-vizops:atlas",
         "mandelbrot:readme"
+      ],
+      "projects": [
+        "mandelbrot",
+        "math-vizops"
+      ]
+    },
+    {
+      "id": "landing",
+      "term": "Ray landing / co-landing",
+      "origin": "field",
+      "domain": "Complex dynamics",
+      "aliases": [
+        "landing",
+        "co-landing",
+        "landing theorem",
+        "landing relation"
+      ],
+      "definition": "A ray lands when its endpoint limit exists; co-landing means distinct rays have the same landing point.",
+      "portfolio_use": "Rational landing is classical imported evidence, not proved by an atlas dot or trace.",
+      "field_sources": [
+        "ray-field"
+      ],
+      "local_sources": [
+        "mandelbrot:c1",
+        "math-vizops:sources"
       ],
       "projects": [
         "mandelbrot",
@@ -4174,20 +4282,19 @@
       ]
     },
     {
-      "id": "mlc",
-      "term": "Mandelbrot local connectivity (MLC)",
-      "origin": "field",
+      "id": "mandelbrot-c1",
+      "term": "C1 — Mandelbrot fiber-separation objective",
+      "origin": "project",
       "domain": "Complex dynamics",
       "aliases": [
-        "MLC",
-        "local connectivity",
-        "locally connected"
+        "C1",
+        "fiber frontier",
+        "residual closure gap",
+        "residual non-separation"
       ],
-      "definition": "The conjecture that the Mandelbrot set is locally connected: neighborhoods can be refined to connected relative neighborhoods.",
-      "portfolio_use": "C1's global fiber-triviality-strength formulation remains open; a finite algebraic result does not prove MLC.",
-      "field_sources": [
-        "fiber-field"
-      ],
+      "definition": "The local conjecture requires distinct admissible boundary representatives to be separated by some finite catalogue prefix, with all classical adapter and residual blocks proved.",
+      "portfolio_use": "C1 is open. In PSC the same label C1 instead denotes regional proximality foundations.",
+      "field_sources": [],
       "local_sources": [
         "mandelbrot:c1"
       ],
@@ -4220,58 +4327,6 @@
         "mandelbrot",
         "math-vizops",
         "finite-kernels"
-      ]
-    },
-    {
-      "id": "wake",
-      "term": "Mandelbrot wake",
-      "origin": "field",
-      "domain": "Complex dynamics",
-      "aliases": [
-        "wake",
-        "wakes",
-        "characteristic pair",
-        "wake label",
-        "wake fractions"
-      ],
-      "definition": "The region separated by characteristic co-landing parameter rays of a component.",
-      "portfolio_use": "The wake viewer shows exact characteristic fractions and schematic ray strokes; no new landing theorem is asserted.",
-      "field_sources": [
-        "ray-field"
-      ],
-      "local_sources": [
-        "math-vizops:sources"
-      ],
-      "projects": [
-        "mandelbrot",
-        "math-vizops"
-      ]
-    },
-    {
-      "id": "coupon",
-      "term": "Matched paper coupon experiment",
-      "origin": "specialized",
-      "domain": "Origami",
-      "aliases": [
-        "paper coupon",
-        "paper coupons",
-        "coupon",
-        "coupons",
-        "matched specimens",
-        "specimen",
-        "specimens"
-      ],
-      "definition": "A small test sample used in a controlled comparison of material or manufacturing behavior.",
-      "portfolio_use": "Matched desk-scale vertex pairs compare local feasibility and tolerance with consistent stock and ruler checks; no observations have yet been supplied.",
-      "field_sources": [
-        "origami-field"
-      ],
-      "local_sources": [
-        "fujimoto:sweep",
-        "fujimoto:calibration"
-      ],
-      "projects": [
-        "fujimoto"
       ]
     },
     {
@@ -4322,24 +4377,25 @@
       ]
     },
     {
-      "id": "metamaterials",
-      "term": "Mechanical metamaterials",
-      "origin": "field",
-      "domain": "Origami",
+      "id": "maturity",
+      "term": "Evidence maturity (portfolio labels)",
+      "origin": "project",
+      "domain": "Formal methods",
       "aliases": [
-        "mechanical metamaterials",
-        "metamaterials"
+        "maturity",
+        "evidence maturity",
+        "tested software",
+        "prototype",
+        "draft status"
       ],
-      "definition": "Designed material structures whose geometry is used to control mechanical response.",
-      "portfolio_use": "The portfolio's paper motif research is nonstructural exploration, not a tested engineered material.",
-      "field_sources": [
-        "meta-field"
-      ],
+      "definition": "The portfolio's nonordinal classification of evidence type: formal, finite, tested, prototype or draft.",
+      "portfolio_use": "Read the stated scope and actual source gate; a badge is not a ranking or review approval.",
+      "field_sources": [],
       "local_sources": [
-        "fujimoto:sweep"
+        "portfolio"
       ],
       "projects": [
-        "fujimoto"
+        "*"
       ]
     },
     {
@@ -4391,6 +4447,27 @@
       ]
     },
     {
+      "id": "metamaterials",
+      "term": "Mechanical metamaterials",
+      "origin": "field",
+      "domain": "Origami",
+      "aliases": [
+        "mechanical metamaterials",
+        "metamaterials"
+      ],
+      "definition": "Designed material structures whose geometry is used to control mechanical response.",
+      "portfolio_use": "The portfolio's paper motif research is nonstructural exploration, not a tested engineered material.",
+      "field_sources": [
+        "meta-field"
+      ],
+      "local_sources": [
+        "fujimoto:sweep"
+      ],
+      "projects": [
+        "fujimoto"
+      ]
+    },
+    {
       "id": "misiurewicz",
       "term": "Misiurewicz parameter",
       "origin": "field",
@@ -4407,6 +4484,29 @@
       "local_sources": [
         "mandelbrot:bridge",
         "math-vizops:atlas"
+      ],
+      "projects": [
+        "mandelbrot",
+        "math-vizops"
+      ]
+    },
+    {
+      "id": "mlc",
+      "term": "Mandelbrot local connectivity (MLC)",
+      "origin": "field",
+      "domain": "Complex dynamics",
+      "aliases": [
+        "MLC",
+        "local connectivity",
+        "locally connected"
+      ],
+      "definition": "The conjecture that the Mandelbrot set is locally connected: neighborhoods can be refined to connected relative neighborhoods.",
+      "portfolio_use": "C1's global fiber-triviality-strength formulation remains open; a finite algebraic result does not prove MLC.",
+      "field_sources": [
+        "fiber-field"
+      ],
+      "local_sources": [
+        "mandelbrot:c1"
       ],
       "projects": [
         "mandelbrot",
@@ -4437,6 +4537,26 @@
       ]
     },
     {
+      "id": "modular-bicycle-tower",
+      "term": "Modular bicycle tower",
+      "origin": "project",
+      "domain": "Discrete mathematics",
+      "aliases": [
+        "bicycle tower",
+        "bicycle orders",
+        "realization-invariance"
+      ],
+      "definition": "For a realization matrix A, the modular bicycle at n is the intersection of the image of its transpose and its kernel modulo n; the tower records these groups over moduli.",
+      "portfolio_use": "Identical arithmetic-matroid data need not determine the tower. The repaired theorem requires a surjective essential realization.",
+      "field_sources": [],
+      "local_sources": [
+        "arithmetic-bicycle:counterexample"
+      ],
+      "projects": [
+        "arithmetic-bicycle"
+      ]
+    },
+    {
       "id": "module-induction",
       "term": "Module induction (I0–I6)",
       "origin": "project",
@@ -4457,25 +4577,6 @@
       ],
       "projects": [
         "biz-kit"
-      ]
-    },
-    {
-      "id": "mojo-tool",
-      "term": "Mojo",
-      "origin": "external",
-      "domain": "Programming",
-      "aliases": [
-        "Mojo"
-      ],
-      "definition": "A programming language used here for exact finite arithmetic and certificate-checking implementations.",
-      "portfolio_use": "Mojo-first is the finite-kernel repository's preference and ownership discipline, not a language requirement or general theorem prover guarantee.",
-      "field_sources": [],
-      "local_sources": [
-        "finite-kernels:readme",
-        "mandelbrot:readme"
-      ],
-      "projects": [
-        "*"
       ]
     },
     {
@@ -4505,29 +4606,22 @@
       ]
     },
     {
-      "id": "interpretation",
-      "term": "Monotone interpretation / order ideal",
-      "origin": "field",
-      "domain": "Deontic logic",
+      "id": "mojo-tool",
+      "term": "Mojo",
+      "origin": "external",
+      "domain": "Programming",
       "aliases": [
-        "monotone interpretation",
-        "order ideal",
-        "order ideals",
-        "determining-set",
-        "determining set",
-        "constrained interpretation"
+        "Mojo"
       ],
-      "definition": "A monotone map preserves order. A down-set/order ideal is closed downward in the given order; determining data fixes a compatible interpretation only under the required constraints.",
-      "portfolio_use": "The cited counting draft is bounded/proposed, not a general verified identifiability theorem.",
-      "field_sources": [
-        "order-field",
-        "discrete"
-      ],
+      "definition": "A programming language used here for exact finite arithmetic and certificate-checking implementations.",
+      "portfolio_use": "Mojo-first is the finite-kernel repository's preference and ownership discipline, not a language requirement or general theorem prover guarantee.",
+      "field_sources": [],
       "local_sources": [
-        "ida:scope"
+        "finite-kernels:readme",
+        "mandelbrot:readme"
       ],
       "projects": [
-        "ida"
+        "*"
       ]
     },
     {
@@ -4647,6 +4741,29 @@
       ]
     },
     {
+      "id": "nucleation",
+      "term": "Jam nucleation and capture",
+      "origin": "specialized",
+      "domain": "Traffic models",
+      "aliases": [
+        "nucleation",
+        "capture",
+        "jam nucleation"
+      ],
+      "definition": "Nucleation describes the formation of a localized seed of a jam; capture describes its subsequent growth by collecting other cars.",
+      "portfolio_use": "The city simulator illustrates these mechanisms qualitatively, not a calibrated real-road forecast.",
+      "field_sources": [
+        "bml-field",
+        "traffic-field"
+      ],
+      "local_sources": [
+        "traffic:city-app"
+      ],
+      "projects": [
+        "traffic"
+      ]
+    },
+    {
       "id": "numerator-denominator",
       "term": "Numerator and denominator",
       "origin": "field",
@@ -4752,27 +4869,55 @@
       ]
     },
     {
-      "id": "osm-tool",
-      "term": "OpenStreetMap (OSM)",
-      "origin": "external",
-      "domain": "Traffic",
+      "id": "occurrence",
+      "term": "Actual marked occurrence",
+      "origin": "specialized",
+      "domain": "Substitution dynamics",
       "aliases": [
-        "OpenStreetMap",
-        "OSM",
-        "OSM API",
-        "Nominatim",
-        "Overpass"
+        "occurrence",
+        "occurrences",
+        "occurrence certificates",
+        "original-occurrence",
+        "occurrence transfer",
+        "actual occurrence"
       ],
-      "definition": "A collaborative open map dataset with services used by some applications to retrieve places and roads.",
-      "portfolio_use": "The six baked map windows can run offline; optional new-place retrieval requires external services.",
+      "definition": "A specific occurrence of a word or tile with its placement and context, not merely its label.",
+      "portfolio_use": "The project's occurrence certificates preserve actual positions and legal refinement correspondence rather than assuming label agreement suffices.",
       "field_sources": [
-        "osm"
+        "symbolic"
       ],
       "local_sources": [
-        "traffic:city-app"
+        "pisot:readme",
+        "pisot:h4"
       ],
       "projects": [
-        "traffic"
+        "pisot"
+      ]
+    },
+    {
+      "id": "oracle",
+      "term": "Reference implementation / oracle",
+      "origin": "specialized",
+      "domain": "Formal methods",
+      "aliases": [
+        "oracle",
+        "oracles",
+        "reference implementation",
+        "reference implementations",
+        "reference model"
+      ],
+      "definition": "An independent or designated source of expected answers for comparing a computation; it may embody a simpler implementation or specification.",
+      "portfolio_use": "Python recovers/replays finite data but is subordinate where Mojo is canonical; independent checks do not replace theorem adapters.",
+      "field_sources": [
+        "mbt"
+      ],
+      "local_sources": [
+        "finite-kernels:readme",
+        "mandelbrot:readme",
+        "lean-goose:readme"
+      ],
+      "projects": [
+        "*"
       ]
     },
     {
@@ -4807,6 +4952,53 @@
       ]
     },
     {
+      "id": "orientation",
+      "term": "Clockwise / counterclockwise",
+      "origin": "field",
+      "domain": "Geometry",
+      "aliases": [
+        "CW",
+        "CCW",
+        "clockwise",
+        "counterclockwise"
+      ],
+      "definition": "The two traversal orientations around a plane point, relative to a chosen viewing direction.",
+      "portfolio_use": "The paper motif indexing switches between reference and mirror direction; direction is not a theorem of foldability.",
+      "field_sources": [
+        "origami-field"
+      ],
+      "local_sources": [
+        "fujimoto:sweep"
+      ],
+      "projects": [
+        "fujimoto"
+      ]
+    },
+    {
+      "id": "osm-tool",
+      "term": "OpenStreetMap (OSM)",
+      "origin": "external",
+      "domain": "Traffic",
+      "aliases": [
+        "OpenStreetMap",
+        "OSM",
+        "OSM API",
+        "Nominatim",
+        "Overpass"
+      ],
+      "definition": "A collaborative open map dataset with services used by some applications to retrieve places and roads.",
+      "portfolio_use": "The six baked map windows can run offline; optional new-place retrieval requires external services.",
+      "field_sources": [
+        "osm"
+      ],
+      "local_sources": [
+        "traffic:city-app"
+      ],
+      "projects": [
+        "traffic"
+      ]
+    },
+    {
       "id": "overlap-coincidence",
       "term": "Overlap / coincidence",
       "origin": "field",
@@ -4834,6 +5026,31 @@
       ]
     },
     {
+      "id": "paper-thickness",
+      "term": "Thickness / zero-thickness model",
+      "origin": "field",
+      "domain": "Origami",
+      "aliases": [
+        "zero-thickness",
+        "material thickness",
+        "paper thickness",
+        "thickness",
+        "crease radius"
+      ],
+      "definition": "A zero-thickness model treats faces as infinitely thin; actual paper has thickness and finite bend regions.",
+      "portfolio_use": "Model feasibility alone cannot establish real layer clearance, motion, stiffness or structural safety.",
+      "field_sources": [
+        "rigid-field",
+        "origami-field"
+      ],
+      "local_sources": [
+        "fujimoto:sweep"
+      ],
+      "projects": [
+        "fujimoto"
+      ]
+    },
+    {
       "id": "parameter-plane",
       "term": "Parameter plane",
       "origin": "field",
@@ -4855,33 +5072,6 @@
       "projects": [
         "mandelbrot",
         "math-vizops"
-      ]
-    },
-    {
-      "id": "sweep",
-      "term": "Parameter sweep",
-      "origin": "field",
-      "domain": "Exact mathematics",
-      "aliases": [
-        "parameter sweep",
-        "sweep",
-        "96-case",
-        "96 reference cases",
-        "finite sweep",
-        "matched settings"
-      ],
-      "definition": "Evaluate a declared finite grid of parameter combinations, holding other conditions fixed.",
-      "portfolio_use": "The paper sweep covers its specified 96 motif cases; the city density sweep samples traffic model runs. Neither gives an all-parameter theorem.",
-      "field_sources": [
-        "discrete"
-      ],
-      "local_sources": [
-        "fujimoto:sweep",
-        "traffic:city-app"
-      ],
-      "projects": [
-        "fujimoto",
-        "traffic"
       ]
     },
     {
@@ -4982,34 +5172,14 @@
       ],
       "local_sources": [
         "pisot:readme",
-        "pisot:c4"
-      ],
-      "projects": [
-        "pisot"
-      ]
-    },
-    {
-      "id": "psc",
-      "term": "Pisot substitution conjecture (PSC)",
-      "origin": "field",
-      "domain": "Substitution dynamics",
-      "aliases": [
-        "PSC",
-        "Pisot substitution conjecture"
-      ],
-      "definition": "A conjectural pure discrete spectral property of irreducible Pisot substitution dynamical systems (formulations vary by carrier and hypotheses).",
-      "portfolio_use": "The cited family theorem is not a proof for arbitrary Pisot substitutions.",
-      "field_sources": [
-        "pisot-field",
-        "rank-field"
-      ],
-      "local_sources": [
-        "pisot:readme",
-        "pisot:family"
+        "pisot:c4",
+        "pisot-vijayaraghavan:window",
+        "s-adic-pisot:selmer"
       ],
       "projects": [
         "pisot",
-        "math-vizops"
+        "pisot-vijayaraghavan",
+        "s-adic-pisot"
       ]
     },
     {
@@ -5080,24 +5250,6 @@
       ]
     },
     {
-      "id": "fold-polygon-labels",
-      "term": "Polygon side-division theorem labels",
-      "origin": "project",
-      "domain": "Fold geometry",
-      "aliases": [
-        "side_points"
-      ],
-      "definition": "Upstream identifier displayed with the side-division polygon-construction results.",
-      "portfolio_use": "The bench illustrates geometric constructions and reported angle-error bounds; it does not prove physical angular accuracy.",
-      "field_sources": [],
-      "local_sources": [
-        "fujimoto:fold-lab"
-      ],
-      "projects": [
-        "fujimoto"
-      ]
-    },
-    {
       "id": "polynomial",
       "term": "Polynomial",
       "origin": "field",
@@ -5120,32 +5272,6 @@
       "projects": [
         "mandelbrot",
         "finite-kernels"
-      ]
-    },
-    {
-      "id": "factor-divisor",
-      "term": "Polynomial factor / divisor",
-      "origin": "field",
-      "domain": "Exact mathematics",
-      "aliases": [
-        "algebraic divisor",
-        "polynomial divisor",
-        "divisor multiset",
-        "divisor multisets",
-        "factorwise",
-        "divisibility",
-        "residual factor"
-      ],
-      "definition": "A polynomial divides another if multiplication by a polynomial gives the latter exactly. A multiset counts elements with multiplicity.",
-      "portfolio_use": "The bridge checks integer factors and root types before claiming membership or localization.",
-      "field_sources": [
-        "algebra"
-      ],
-      "local_sources": [
-        "mandelbrot:bridge"
-      ],
-      "projects": [
-        "mandelbrot"
       ]
     },
     {
@@ -5197,6 +5323,32 @@
       ],
       "projects": [
         "ida"
+      ]
+    },
+    {
+      "id": "pr",
+      "term": "Pull request (PR)",
+      "origin": "field",
+      "domain": "Programming",
+      "aliases": [
+        "PR",
+        "pull request",
+        "pull requests",
+        "merged PR",
+        "draft PR"
+      ],
+      "definition": "A proposal to merge a set of source changes, including its review and commit history.",
+      "portfolio_use": "Opening or merging a PR does not certify every mathematical claim or deploy a product.",
+      "field_sources": [
+        "ci",
+        "git"
+      ],
+      "local_sources": [
+        "pisot:integration",
+        "school-ops:model"
+      ],
+      "projects": [
+        "*"
       ]
     },
     {
@@ -5276,6 +5428,30 @@
       ]
     },
     {
+      "id": "projection",
+      "term": "Candidate reflected projection",
+      "origin": "specialized",
+      "domain": "Origami",
+      "aliases": [
+        "reflected projection",
+        "candidate projection",
+        "candidate reflected projection",
+        "projection overlap",
+        "nonincident overlap"
+      ],
+      "definition": "Represent face images in a plane after the modeled reflections; overlapping regions are candidates for further constraints.",
+      "portfolio_use": "The numerical overlap count and canonical bounds do not certify collision, global layer consistency, or a footprint.",
+      "field_sources": [
+        "origami-field"
+      ],
+      "local_sources": [
+        "fujimoto:sweep"
+      ],
+      "projects": [
+        "fujimoto"
+      ]
+    },
+    {
       "id": "proof",
       "term": "Proof / theorem",
       "origin": "field",
@@ -5323,34 +5499,6 @@
       ]
     },
     {
-      "id": "kernel-check",
-      "term": "Proof kernel / kernel check",
-      "origin": "field",
-      "domain": "Formal methods",
-      "aliases": [
-        "kernel-checked",
-        "proof kernel",
-        "Lean kernel",
-        "kernel behavior",
-        "kernel replay",
-        "kernel-replay"
-      ],
-      "definition": "A small trusted component checks proof terms against the type theory and declared environment.",
-      "portfolio_use": "The Lean-based results and their axioms differ from finite computable witness checkers or software kernels.",
-      "field_sources": [
-        "lean-field",
-        "lean-equality"
-      ],
-      "local_sources": [
-        "lean-goose:readme",
-        "estate:formal",
-        "biz-kit:induction"
-      ],
-      "projects": [
-        "*"
-      ]
-    },
-    {
       "id": "provenance",
       "term": "Provenance",
       "origin": "field",
@@ -5377,55 +5525,131 @@
       ]
     },
     {
-      "id": "pr",
-      "term": "Pull request (PR)",
-      "origin": "field",
-      "domain": "Programming",
-      "aliases": [
-        "PR",
-        "pull request",
-        "pull requests",
-        "merged PR",
-        "draft PR"
-      ],
-      "definition": "A proposal to merge a set of source changes, including its review and commit history.",
-      "portfolio_use": "Opening or merging a PR does not certify every mathematical claim or deploy a product.",
-      "field_sources": [
-        "ci",
-        "git"
-      ],
-      "local_sources": [
-        "pisot:integration",
-        "school-ops:model"
-      ],
-      "projects": [
-        "*"
-      ]
-    },
-    {
-      "id": "spectrum",
-      "term": "Pure discrete spectrum",
+      "id": "proximality",
+      "term": "Regional proximality",
       "origin": "field",
       "domain": "Substitution dynamics",
       "aliases": [
-        "pure discrete",
-        "pure discrete spectrum",
-        "spectral theorem",
-        "spectral behavior",
-        "L² spectrum",
-        "spectral transfer"
+        "regional proximality",
+        "regionally proximal",
+        "proximality",
+        "non-proximal"
       ],
-      "definition": "For a measured system, the relevant unitary action has an L² space spanned (in closure) by eigenfunctions. Under appropriate hypotheses this gives a discrete spectral structure.",
-      "portfolio_use": "The portfolio's family-specific theorem concerns the stated measured shift/carrier, not every Pisot system.",
+      "definition": "A dynamical closeness relation; regional proximality permits arbitrarily small perturbations whose images become close under a common action.",
+      "portfolio_use": "PSC uses this in its C1 foundations and Barge's twin relation.",
       "field_sources": [
-        "pisot-field",
-        "coincidence-field"
+        "rank-field"
       ],
       "local_sources": [
-        "pisot:family"
+        "pisot:c4"
       ],
       "projects": [
         "pisot"
+      ]
+    },
+    {
+      "id": "psc",
+      "term": "Pisot substitution conjecture (PSC)",
+      "origin": "field",
+      "domain": "Substitution dynamics",
+      "aliases": [
+        "PSC",
+        "Pisot substitution conjecture"
+      ],
+      "definition": "A conjectural pure discrete spectral property of irreducible Pisot substitution dynamical systems (formulations vary by carrier and hypotheses).",
+      "portfolio_use": "The cited family theorem is not a proof for arbitrary Pisot substitutions.",
+      "field_sources": [
+        "pisot-field",
+        "rank-field"
+      ],
+      "local_sources": [
+        "pisot:readme",
+        "pisot:family"
+      ],
+      "projects": [
+        "pisot",
+        "math-vizops"
+      ]
+    },
+    {
+      "id": "psc-c1",
+      "term": "C1 — PSC regional proximality foundation",
+      "origin": "project",
+      "domain": "Substitution dynamics",
+      "aliases": [
+        "C1",
+        "PSC C1"
+      ],
+      "definition": "The first C-layer of the PSC rank roadmap, formalizing regional proximality in the appropriate flow uniformity.",
+      "portfolio_use": "Not the Mandelbrot C1 conjecture.",
+      "field_sources": [],
+      "local_sources": [
+        "pisot:c4"
+      ],
+      "projects": [
+        "pisot"
+      ]
+    },
+    {
+      "id": "psc-c4",
+      "term": "C4 — PSC coincidence-rank frontier",
+      "origin": "project",
+      "domain": "Substitution dynamics",
+      "aliases": [
+        "C4",
+        "general C4",
+        "C4 target"
+      ],
+      "definition": "Local C-layer and research frontier; the rank-two foundations specify derivation of Barge's unique twin from rank two, within the broader occurrence/coincidence extraction program.",
+      "portfolio_use": "The general objective is not closed by the literal family spectral endpoint or nonunit conditional result.",
+      "field_sources": [],
+      "local_sources": [
+        "pisot:c4",
+        "pisot:readme"
+      ],
+      "projects": [
+        "pisot"
+      ]
+    },
+    {
+      "id": "psc-h4",
+      "term": "H4 — PSC hull cohomology comparison",
+      "origin": "project",
+      "domain": "Substitution dynamics",
+      "aliases": [
+        "H4",
+        "H4 topology",
+        "H4 comparison"
+      ],
+      "definition": "The local H4 obligation identifying the Barge–Diamond rational model with Čech H¹ of the actual ordinary hull.",
+      "portfolio_use": "The source candidate retains geometric gluing, placed primitivity, expansion and bijective inflation; governance and hosted acceptance are separate.",
+      "field_sources": [],
+      "local_sources": [
+        "pisot:h4",
+        "pisot:c4"
+      ],
+      "projects": [
+        "pisot"
+      ]
+    },
+    {
+      "id": "pv-defect-window",
+      "term": "Exponential-defect Hankel window",
+      "origin": "project",
+      "domain": "Number theory",
+      "aliases": [
+        "exponential defect",
+        "Hankel layer",
+        "Hankel size"
+      ],
+      "definition": "A finite matrix window of integer sequence values, with constant entries along antidiagonals, whose determinant is controlled by the assumed exponential saving in adjacent minors.",
+      "portfolio_use": "The finite vanishing layer depends on the exponent and the expanding ratio limit. A merely vanishing approximation error is not the same hypothesis.",
+      "field_sources": [],
+      "local_sources": [
+        "pisot-vijayaraghavan:window"
+      ],
+      "projects": [
+        "pisot-vijayaraghavan"
       ]
     },
     {
@@ -5658,6 +5882,37 @@
       ]
     },
     {
+      "id": "ray",
+      "term": "External / parameter ray",
+      "origin": "field",
+      "domain": "Complex dynamics",
+      "aliases": [
+        "external ray",
+        "external rays",
+        "rational ray",
+        "rational rays",
+        "parameter ray",
+        "parameter rays",
+        "characteristic rays",
+        "ray address",
+        "ray addresses"
+      ],
+      "definition": "Curves in the complement defined by an external angular coordinate; parameter rays live in parameter space. A rational address is an exact angle modulo one.",
+      "portfolio_use": "Exact emitted addresses and imported landing facts are distinct from traced numerical curves and centres.",
+      "field_sources": [
+        "ray-field"
+      ],
+      "local_sources": [
+        "math-vizops:sources",
+        "math-vizops:atlas",
+        "mandelbrot:c1"
+      ],
+      "projects": [
+        "mandelbrot",
+        "math-vizops"
+      ]
+    },
+    {
       "id": "ray-atlas",
       "term": "Ray address atlas",
       "origin": "project",
@@ -5673,31 +5928,6 @@
       "field_sources": [],
       "local_sources": [
         "math-vizops:atlas",
-        "math-vizops:sources"
-      ],
-      "projects": [
-        "mandelbrot",
-        "math-vizops"
-      ]
-    },
-    {
-      "id": "landing",
-      "term": "Ray landing / co-landing",
-      "origin": "field",
-      "domain": "Complex dynamics",
-      "aliases": [
-        "landing",
-        "co-landing",
-        "landing theorem",
-        "landing relation"
-      ],
-      "definition": "A ray lands when its endpoint limit exists; co-landing means distinct rays have the same landing point.",
-      "portfolio_use": "Rational landing is classical imported evidence, not proved by an atlas dot or trace.",
-      "field_sources": [
-        "ray-field"
-      ],
-      "local_sources": [
-        "mandelbrot:c1",
         "math-vizops:sources"
       ],
       "projects": [
@@ -5753,26 +5983,50 @@
       ]
     },
     {
-      "id": "oracle",
-      "term": "Reference implementation / oracle",
+      "id": "readiness",
+      "term": "SchoolOps readiness gate",
+      "origin": "project",
+      "domain": "Education",
+      "aliases": [
+        "readiness",
+        "readiness criteria",
+        "teaching-ready",
+        "draft teaching material",
+        "reviewed instruction"
+      ],
+      "definition": "Scope-specific status identifying whether curriculum content may advance from draft to reviewed/approved use under the recorded process.",
+      "portfolio_use": "Passing tool workflows and merging authoring changes are not themselves teaching approval.",
+      "field_sources": [],
+      "local_sources": [
+        "school-ops:model"
+      ],
+      "projects": [
+        "school-ops"
+      ]
+    },
+    {
+      "id": "receipt",
+      "term": "Verification receipt",
       "origin": "specialized",
       "domain": "Formal methods",
       "aliases": [
-        "oracle",
-        "oracles",
-        "reference implementation",
-        "reference implementations",
-        "reference model"
+        "receipt",
+        "receipts",
+        "verification receipt",
+        "historical receipt",
+        "source receipt",
+        "simulated receipt"
       ],
-      "definition": "An independent or designated source of expected answers for comparing a computation; it may embody a simpler implementation or specification.",
-      "portfolio_use": "Python recovers/replays finite data but is subordinate where Mojo is canonical; independent checks do not replace theorem adapters.",
+      "definition": "A recorded observation that a particular check ran with a stated input identity, outcome, and scope.",
+      "portfolio_use": "A historical receipt may be accurate yet stale; the demo uses simulated receipts, not real checker executions or signatures.",
       "field_sources": [
-        "mbt"
+        "provenance",
+        "ci"
       ],
       "local_sources": [
-        "finite-kernels:readme",
-        "mandelbrot:readme",
-        "lean-goose:readme"
+        "estate:formal",
+        "biz-kit:induction",
+        "pisot:integration"
       ],
       "projects": [
         "*"
@@ -5828,29 +6082,6 @@
       ]
     },
     {
-      "id": "proximality",
-      "term": "Regional proximality",
-      "origin": "field",
-      "domain": "Substitution dynamics",
-      "aliases": [
-        "regional proximality",
-        "regionally proximal",
-        "proximality",
-        "non-proximal"
-      ],
-      "definition": "A dynamical closeness relation; regional proximality permits arbitrarily small perturbations whose images become close under a common action.",
-      "portfolio_use": "PSC uses this in its C1 foundations and Barge's twin relation.",
-      "field_sources": [
-        "rank-field"
-      ],
-      "local_sources": [
-        "pisot:c4"
-      ],
-      "projects": [
-        "pisot"
-      ]
-    },
-    {
       "id": "residual-error",
       "term": "Residual / perturbation",
       "origin": "specialized",
@@ -5901,30 +6132,6 @@
         "mandelbrot",
         "finite-kernels",
         "math-vizops"
-      ]
-    },
-    {
-      "id": "action-body",
-      "term": "Restricted action-body certificate",
-      "origin": "project",
-      "domain": "Formal methods",
-      "aliases": [
-        "action-body",
-        "action body",
-        "action-body certificate",
-        "quint-body-certificate",
-        "selection-boundary certificate",
-        "selection boundary"
-      ],
-      "definition": "Biz-kit's source-bound proof/checking artifact translating a restricted AssistantEffects syntax with explicit input fields and assignments into a specified transition model.",
-      "portfolio_use": "Selection-boundary and body-level certificates are separate; general Quint semantics and runtime refinement are nonclaims.",
-      "field_sources": [],
-      "local_sources": [
-        "biz-kit:boundary",
-        "biz-kit:bodies"
-      ],
-      "projects": [
-        "biz-kit"
       ]
     },
     {
@@ -6103,29 +6310,6 @@
       ]
     },
     {
-      "id": "gate-example-ids",
-      "term": "S1 / P1 (evidence simulation)",
-      "origin": "project",
-      "domain": "Verification",
-      "aliases": [
-        "S1",
-        "P1",
-        "source S1",
-        "policy P1"
-      ],
-      "definition": "Example identifiers for the first source revision and first policy revision of the local evidence-lifecycle demonstration.",
-      "portfolio_use": "Changing either identity makes previous simulated verification receipts stale; the identifiers themselves carry no authority.",
-      "field_sources": [],
-      "local_sources": [
-        "pedagogy",
-        "estate:formal"
-      ],
-      "projects": [
-        "estate",
-        "biz-kit"
-      ]
-    },
-    {
       "id": "safety-liveness",
       "term": "Safety and liveness properties",
       "origin": "field",
@@ -6175,28 +6359,6 @@
       "projects": [
         "fujimoto",
         "pisot"
-      ]
-    },
-    {
-      "id": "readiness",
-      "term": "SchoolOps readiness gate",
-      "origin": "project",
-      "domain": "Education",
-      "aliases": [
-        "readiness",
-        "readiness criteria",
-        "teaching-ready",
-        "draft teaching material",
-        "reviewed instruction"
-      ],
-      "definition": "Scope-specific status identifying whether curriculum content may advance from draft to reviewed/approved use under the recorded process.",
-      "portfolio_use": "Passing tool workflows and merging authoring changes are not themselves teaching approval.",
-      "field_sources": [],
-      "local_sources": [
-        "school-ops:model"
-      ],
-      "projects": [
-        "school-ops"
       ]
     },
     {
@@ -6397,6 +6559,82 @@
       ]
     },
     {
+      "id": "separator-graph",
+      "term": "Finite separator graph",
+      "origin": "project",
+      "domain": "Complex dynamics",
+      "aliases": [
+        "separator graph",
+        "separator graphs",
+        "separator-pair graph",
+        "pair graph"
+      ],
+      "definition": "The emitted finite graph of address residues and their unordered pair transitions under doubling for a declared separator prefix.",
+      "portfolio_use": "Edges/chords display recorded lists. Obstruction status is scoped to this prefix, not the whole Mandelbrot boundary.",
+      "field_sources": [],
+      "local_sources": [
+        "mandelbrot:c1",
+        "math-vizops:atlas"
+      ],
+      "projects": [
+        "mandelbrot",
+        "math-vizops"
+      ]
+    },
+    {
+      "id": "serialization",
+      "term": "JSON / CSV serialization",
+      "origin": "external",
+      "domain": "Programming",
+      "aliases": [
+        "JSON",
+        "CSV",
+        "serialization",
+        "serialize",
+        "serializes",
+        "schema"
+      ],
+      "definition": "Encode structured data into a specified textual form; JSON represents objects/lists, CSV represents tabular rows.",
+      "portfolio_use": "Exact emitter byte serialization and its digest are distinguished from a full snapshot including numerical display metadata.",
+      "field_sources": [
+        "json-field",
+        "csv-field"
+      ],
+      "local_sources": [
+        "math-vizops:atlas",
+        "math-vizops:sources"
+      ],
+      "projects": [
+        "*"
+      ]
+    },
+    {
+      "id": "set-off",
+      "term": "Commercial set-off and discharge",
+      "origin": "field",
+      "domain": "Governance",
+      "aliases": [
+        "setoff",
+        "set-off",
+        "commercial discharge",
+        "discharge"
+      ],
+      "definition": "A mechanism by which reciprocal obligations are reduced or extinguished to the extent allowed by the applicable arrangement and law.",
+      "portfolio_use": "Not the same event as external payments settlement. The portfolio does not validate enforceability or authorize transfers.",
+      "field_sources": [
+        "setoff",
+        "settlement"
+      ],
+      "local_sources": [
+        "hawala:ledger",
+        "biz-kit:ethos"
+      ],
+      "projects": [
+        "biz-kit",
+        "hawala"
+      ]
+    },
+    {
       "id": "settlement",
       "term": "Settlement",
       "origin": "field",
@@ -6420,53 +6658,6 @@
       "projects": [
         "hawala",
         "biz-kit"
-      ]
-    },
-    {
-      "id": "hash-digest",
-      "term": "SHA-256 / content digest",
-      "origin": "field",
-      "domain": "Programming",
-      "aliases": [
-        "SHA-256",
-        "digest",
-        "digests",
-        "hash",
-        "content-addressed",
-        "digest-pinned"
-      ],
-      "definition": "A deterministic fixed-length hash computed from bytes; SHA-256 produces a 256-bit digest.",
-      "portfolio_use": "Digest equality binds checked content under assumptions but does not prove the content's meaning, source authority or correctness.",
-      "field_sources": [
-        "hash",
-        "git"
-      ],
-      "local_sources": [
-        "estate:formal",
-        "math-vizops:sources"
-      ],
-      "projects": [
-        "*"
-      ]
-    },
-    {
-      "id": "fold-division-labels",
-      "term": "Sheet-division theorem labels",
-      "origin": "project",
-      "domain": "Fold geometry",
-      "aliases": [
-        "innerPoint",
-        "fortyFive",
-        "increasing"
-      ],
-      "definition": "Source identifiers displayed by the sheet-division bench for its interior-point, 45° and monotonicity results.",
-      "portfolio_use": "They identify existing results in the upstream lab; the browser drawing is not a Lean kernel replay.",
-      "field_sources": [],
-      "local_sources": [
-        "fujimoto:fold-lab"
-      ],
-      "projects": [
-        "fujimoto"
       ]
     },
     {
@@ -6604,6 +6795,79 @@
       ]
     },
     {
+      "id": "source-schema",
+      "term": "Data schema and stable identifier",
+      "origin": "field",
+      "domain": "Programming",
+      "aliases": [
+        "stable IDs",
+        "permanent IDs",
+        "data schema",
+        "record ID",
+        "stable identifier",
+        "ID",
+        "identifier",
+        "record IDs"
+      ],
+      "definition": "A schema specifies the expected shape/constraints for records; stable IDs identify records independently of their display order.",
+      "portfolio_use": "The numbered portfolio index preserves explicit IDs and does not renumber existing records.",
+      "field_sources": [
+        "json-field",
+        "provenance"
+      ],
+      "local_sources": [
+        "portfolio"
+      ],
+      "projects": [
+        "*"
+      ]
+    },
+    {
+      "id": "spectrum",
+      "term": "Pure discrete spectrum",
+      "origin": "field",
+      "domain": "Substitution dynamics",
+      "aliases": [
+        "pure discrete",
+        "pure discrete spectrum",
+        "spectral theorem",
+        "spectral behavior",
+        "L² spectrum",
+        "spectral transfer"
+      ],
+      "definition": "For a measured system, the relevant unitary action has an L² space spanned (in closure) by eigenfunctions. Under appropriate hypotheses this gives a discrete spectral structure.",
+      "portfolio_use": "The portfolio's family-specific theorem concerns the stated measured shift/carrier, not every Pisot system.",
+      "field_sources": [
+        "pisot-field",
+        "coincidence-field"
+      ],
+      "local_sources": [
+        "pisot:family"
+      ],
+      "projects": [
+        "pisot"
+      ]
+    },
+    {
+      "id": "speculative-mass",
+      "term": "Speculative-sampling mass identity",
+      "origin": "project",
+      "domain": "Formal methods",
+      "aliases": [
+        "speculative-sampling mass identity",
+        "target-distribution identity"
+      ],
+      "definition": "An equality of finite integer masses showing the correction step has the target distribution under uniform tickets.",
+      "portfolio_use": "The result concerns the specified single-token construction, not the correctness or speed of a deployed large-language-model decoder.",
+      "field_sources": [],
+      "local_sources": [
+        "llm-kernel:mass"
+      ],
+      "projects": [
+        "llm-kernel"
+      ]
+    },
+    {
       "id": "squarefree",
       "term": "Squarefree polynomial",
       "origin": "field",
@@ -6623,6 +6887,34 @@
       ],
       "projects": [
         "mandelbrot"
+      ]
+    },
+    {
+      "id": "state-machine",
+      "term": "Transition system / state machine",
+      "origin": "field",
+      "domain": "Formal methods",
+      "aliases": [
+        "transition system",
+        "transition systems",
+        "state machine",
+        "state transition",
+        "transitions",
+        "transition model"
+      ],
+      "definition": "A collection of states, initial states and allowed transitions between them.",
+      "portfolio_use": "Lean, Quint, traffic and supervisor models specify distinct carriers and rules; transitions must be compared explicitly.",
+      "field_sources": [
+        "tla",
+        "quint"
+      ],
+      "local_sources": [
+        "estate:formal",
+        "biz-kit:bodies",
+        "spruce-goose:design"
+      ],
+      "projects": [
+        "*"
       ]
     },
     {
@@ -6647,30 +6939,6 @@
       ],
       "projects": [
         "lean-goose"
-      ]
-    },
-    {
-      "id": "crosswalk",
-      "term": "Structure crosswalk",
-      "origin": "specialized",
-      "domain": "Visualization",
-      "aliases": [
-        "crosswalk",
-        "crosswalk-bound",
-        "structure crosswalk"
-      ],
-      "definition": "A mapping between identifiers in distinct schemas or sources.",
-      "portfolio_use": "The atlas matches period and complete normalized root-ray sets to known structure IDs; unmatched rows remain unnamed rather than guessed.",
-      "field_sources": [
-        "provenance"
-      ],
-      "local_sources": [
-        "math-vizops:atlas",
-        "math-vizops:sources"
-      ],
-      "projects": [
-        "mandelbrot",
-        "math-vizops"
       ]
     },
     {
@@ -6699,24 +6967,25 @@
       ]
     },
     {
-      "id": "incidence-matrix",
-      "term": "Substitution incidence matrix",
+      "id": "substitution-word",
+      "term": "Word substitution",
       "origin": "field",
       "domain": "Substitution dynamics",
       "aliases": [
-        "incidence matrix",
-        "incidence M",
-        "incidence square",
-        "incidence"
+        "substitution",
+        "substitutions",
+        "substitution system",
+        "substitution dynamics",
+        "rewriting"
       ],
-      "definition": "A matrix whose (i,j) entry counts letter i in the substituted image of j.",
-      "portfolio_use": "This project's column convention sends a letter-count vector to the next count vector; do not confuse with PointVertex incidence.",
+      "definition": "A rule that replaces each alphabet symbol with a finite word; extending by concatenation defines its action on words.",
+      "portfolio_use": "The explorer applies simultaneous letter rewriting, not typed-program substitution.",
       "field_sources": [
-        "symbolic",
-        "rauzy-field"
+        "symbolic"
       ],
       "local_sources": [
-        "pisot:family"
+        "pisot:family",
+        "pisot:readme"
       ],
       "projects": [
         "pisot"
@@ -6743,6 +7012,35 @@
       ]
     },
     {
+      "id": "supporting-evidence",
+      "term": "Evidence scope / nonclaim",
+      "origin": "specialized",
+      "domain": "Formal methods",
+      "aliases": [
+        "scope note",
+        "scope boundary",
+        "non-claim",
+        "nonclaims",
+        "non-claims",
+        "evidence boundary",
+        "acceptance scope"
+      ],
+      "definition": "The conditions, carrier, statement, environment and limits to which an observation or proof applies.",
+      "portfolio_use": "The portfolio records evidence alongside explicit nonclaims and preserves them across presentation changes.",
+      "field_sources": [
+        "provenance",
+        "tla"
+      ],
+      "local_sources": [
+        "estate:formal",
+        "pisot:integration",
+        "biz-kit:induction"
+      ],
+      "projects": [
+        "*"
+      ]
+    },
+    {
       "id": "svg",
       "term": "SVG (Scalable Vector Graphics)",
       "origin": "external",
@@ -6761,6 +7059,33 @@
       ],
       "projects": [
         "*"
+      ]
+    },
+    {
+      "id": "sweep",
+      "term": "Parameter sweep",
+      "origin": "field",
+      "domain": "Exact mathematics",
+      "aliases": [
+        "parameter sweep",
+        "sweep",
+        "96-case",
+        "96 reference cases",
+        "finite sweep",
+        "matched settings"
+      ],
+      "definition": "Evaluate a declared finite grid of parameter combinations, holding other conditions fixed.",
+      "portfolio_use": "The paper sweep covers its specified 96 motif cases; the city density sweep samples traffic model runs. Neither gives an all-parameter theorem.",
+      "field_sources": [
+        "discrete"
+      ],
+      "local_sources": [
+        "fujimoto:sweep",
+        "traffic:city-app"
+      ],
+      "projects": [
+        "fujimoto",
+        "traffic"
       ]
     },
     {
@@ -6789,6 +7114,29 @@
       ]
     },
     {
+      "id": "take-report",
+      "term": "Assign / TAKE / COMPLETE reports",
+      "origin": "project",
+      "domain": "Programming",
+      "aliases": [
+        "TAKE",
+        "TAKE report",
+        "crash before acknowledgement",
+        "crash-before-take",
+        "Assign",
+        "COMPLETE"
+      ],
+      "definition": "The Spruce-goose supervisor uses a named assignment and reports to relate job ownership, completion and worker state.",
+      "portfolio_use": "The initial modeled fault follows TAKE; a pre-report crash may lose the association. This is detected, not recovered, by the cited model.",
+      "field_sources": [],
+      "local_sources": [
+        "spruce-goose:design"
+      ],
+      "projects": [
+        "spruce-goose"
+      ]
+    },
+    {
       "id": "task-host",
       "term": "Task host / source of record (Workflo)",
       "origin": "project",
@@ -6810,6 +7158,30 @@
       "projects": [
         "workflo",
         "biz-kit"
+      ]
+    },
+    {
+      "id": "tc-model",
+      "term": "TLC / Apalache",
+      "origin": "external",
+      "domain": "Programming",
+      "aliases": [
+        "TLC",
+        "Apalache"
+      ],
+      "definition": "Model checkers supporting variants of the Quint/TLA+ ecosystem; their checking strategies and input bounds differ.",
+      "portfolio_use": "Named tool outcomes only certify their declared model/configuration.",
+      "field_sources": [
+        "quint-model",
+        "tla"
+      ],
+      "local_sources": [
+        "biz-kit:induction"
+      ],
+      "projects": [
+        "biz-kit",
+        "estate",
+        "spruce-goose"
       ]
     },
     {
@@ -6841,31 +7213,6 @@
       ],
       "projects": [
         "*"
-      ]
-    },
-    {
-      "id": "paper-thickness",
-      "term": "Thickness / zero-thickness model",
-      "origin": "field",
-      "domain": "Origami",
-      "aliases": [
-        "zero-thickness",
-        "material thickness",
-        "paper thickness",
-        "thickness",
-        "crease radius"
-      ],
-      "definition": "A zero-thickness model treats faces as infinitely thin; actual paper has thickness and finite bend regions.",
-      "portfolio_use": "Model feasibility alone cannot establish real layer clearance, motion, stiffness or structural safety.",
-      "field_sources": [
-        "rigid-field",
-        "origami-field"
-      ],
-      "local_sources": [
-        "fujimoto:sweep"
-      ],
-      "projects": [
-        "fujimoto"
       ]
     },
     {
@@ -6941,30 +7288,6 @@
       ]
     },
     {
-      "id": "tc-model",
-      "term": "TLC / Apalache",
-      "origin": "external",
-      "domain": "Programming",
-      "aliases": [
-        "TLC",
-        "Apalache"
-      ],
-      "definition": "Model checkers supporting variants of the Quint/TLA+ ecosystem; their checking strategies and input bounds differ.",
-      "portfolio_use": "Named tool outcomes only certify their declared model/configuration.",
-      "field_sources": [
-        "quint-model",
-        "tla"
-      ],
-      "local_sources": [
-        "biz-kit:induction"
-      ],
-      "projects": [
-        "biz-kit",
-        "estate",
-        "spruce-goose"
-      ]
-    },
-    {
       "id": "tolerance",
       "term": "Tolerance and measurement uncertainty",
       "origin": "field",
@@ -7021,6 +7344,46 @@
       ]
     },
     {
+      "id": "trace",
+      "term": "Execution trace / replay",
+      "origin": "field",
+      "domain": "Formal methods",
+      "aliases": [
+        "trace",
+        "traces",
+        "trace replay",
+        "trace validation",
+        "replay",
+        "replays",
+        "runtime replay"
+      ],
+      "definition": "An ordered record of modeled or actual execution steps and observations; replay repeats/checks a recorded sequence.",
+      "portfolio_use": "A finite checked trace does not prove all interleavings. A plotted numerical trace has a different meaning.",
+      "field_sources": [
+        "mbt",
+        "tla"
+      ],
+      "local_sources": [
+        "spruce-goose:design",
+        "biz-kit:induction",
+        "estate:formal"
+      ],
+      "projects": [
+        "pisot",
+        "traffic",
+        "ida",
+        "lean-goose",
+        "finite-kernels",
+        "spruce-goose",
+        "school-ops",
+        "biz-kit",
+        "estate",
+        "workflo",
+        "hawala",
+        "fujimoto"
+      ]
+    },
+    {
       "id": "traffic-density",
       "term": "Traffic density",
       "origin": "field",
@@ -7040,6 +7403,32 @@
       ],
       "local_sources": [
         "traffic:net",
+        "traffic:city-app"
+      ],
+      "projects": [
+        "traffic"
+      ]
+    },
+    {
+      "id": "traffic-flow",
+      "term": "Flow, speed and fundamental diagram",
+      "origin": "field",
+      "domain": "Traffic",
+      "aliases": [
+        "flow J",
+        "fundamental diagram",
+        "mean speed",
+        "mean velocity",
+        "throughput",
+        "traffic flow",
+        "flow against density"
+      ],
+      "definition": "Flow is vehicles passing per time; density and speed are related to flow under a chosen model. A fundamental diagram relates such variables.",
+      "portfolio_use": "The city lab reports finite model hops and sampled J(ρ); no road capacity or live traffic measurement is inferred.",
+      "field_sources": [
+        "traffic-field"
+      ],
+      "local_sources": [
         "traffic:city-app"
       ],
       "projects": [
@@ -7069,58 +7458,6 @@
       ]
     },
     {
-      "id": "bml-train",
-      "term": "Train rule (traffic)",
-      "origin": "specialized",
-      "domain": "Traffic",
-      "aliases": [
-        "train rule",
-        "Train",
-        "TRAIN",
-        "train transition"
-      ],
-      "definition": "The project’s variant allowing eligible chains of cars to advance together, including appropriate fully occupied directed straight rings.",
-      "portfolio_use": "It is related to the Austin–Benjamini variant; use the pinned rule rather than assuming it is ordinary BML.",
-      "field_sources": [
-        "bml-field"
-      ],
-      "local_sources": [
-        "traffic:net",
-        "traffic:city-app"
-      ],
-      "projects": [
-        "traffic"
-      ]
-    },
-    {
-      "id": "state-machine",
-      "term": "Transition system / state machine",
-      "origin": "field",
-      "domain": "Formal methods",
-      "aliases": [
-        "transition system",
-        "transition systems",
-        "state machine",
-        "state transition",
-        "transitions",
-        "transition model"
-      ],
-      "definition": "A collection of states, initial states and allowed transitions between them.",
-      "portfolio_use": "Lean, Quint, traffic and supervisor models specify distinct carriers and rules; transitions must be compared explicitly.",
-      "field_sources": [
-        "tla",
-        "quint"
-      ],
-      "local_sources": [
-        "estate:formal",
-        "biz-kit:bodies",
-        "spruce-goose:design"
-      ],
-      "projects": [
-        "*"
-      ]
-    },
-    {
       "id": "trap-set",
       "term": "Trap set (rerouting model)",
       "origin": "specialized",
@@ -7141,6 +7478,32 @@
       ],
       "projects": [
         "traffic"
+      ]
+    },
+    {
+      "id": "tuning",
+      "term": "Douady tuning",
+      "origin": "field",
+      "domain": "Complex dynamics",
+      "aliases": [
+        "tuning",
+        "tunings",
+        "tuned angles",
+        "tuned placements",
+        "address substitution"
+      ],
+      "definition": "A construction replacing quadratic combinatorics within another component's combinatorial pattern; in angle coding it acts by binary block substitution.",
+      "portfolio_use": "Atlas shows source-emitted exact tuned addresses and separate numerical tuned positions.",
+      "field_sources": [
+        "internal-field",
+        "ray-field"
+      ],
+      "local_sources": [
+        "math-vizops:atlas"
+      ],
+      "projects": [
+        "mandelbrot",
+        "math-vizops"
       ]
     },
     {
@@ -7240,6 +7603,25 @@
       ]
     },
     {
+      "id": "two-resolution-calculus",
+      "term": "Two-resolution formula",
+      "origin": "project",
+      "domain": "Graph theory",
+      "aliases": [
+        "two-resolution translation",
+        "two-resolution formula"
+      ],
+      "definition": "The proposed translation from a closed walk with repeated edges to a signed combination of the two resolution types in the source note.",
+      "portfolio_use": "The finite evaluated identities and formal collision component do not establish the full general identity or its priority.",
+      "field_sources": [],
+      "local_sources": [
+        "even-cycle-calculus:resolution"
+      ],
+      "projects": [
+        "even-cycle-calculus"
+      ]
+    },
+    {
       "id": "type-theory",
       "term": "Type theory / dependent types",
       "origin": "field",
@@ -7265,30 +7647,6 @@
         "lean-goose",
         "ida",
         "biz-kit"
-      ]
-    },
-    {
-      "id": "typed-target",
-      "term": "Typed acts, omissions and affects",
-      "origin": "project",
-      "domain": "Deontic logic",
-      "aliases": [
-        "typed acts",
-        "typed target",
-        "typed targets",
-        "omission",
-        "omissions",
-        "affective targets",
-        "affect"
-      ],
-      "definition": "IDA's disjoint target forms perform(a), omit(a,o), affect(z). An omission includes an opportunity, and affect is an affective quality, not a causal effect.",
-      "portfolio_use": "Structural well-formedness alone does not establish actual opportunity, nonperformance, intent, voluntariness or a ruling.",
-      "field_sources": [],
-      "local_sources": [
-        "ida:scope"
-      ],
-      "projects": [
-        "ida"
       ]
     },
     {
@@ -7344,6 +7702,30 @@
       ]
     },
     {
+      "id": "typed-target",
+      "term": "Typed acts, omissions and affects",
+      "origin": "project",
+      "domain": "Deontic logic",
+      "aliases": [
+        "typed acts",
+        "typed target",
+        "typed targets",
+        "omission",
+        "omissions",
+        "affective targets",
+        "affect"
+      ],
+      "definition": "IDA's disjoint target forms perform(a), omit(a,o), affect(z). An omission includes an opportunity, and affect is an affective quality, not a causal effect.",
+      "portfolio_use": "Structural well-formedness alone does not establish actual opportunity, nonperformance, intent, voluntariness or a ruling.",
+      "field_sources": [],
+      "local_sources": [
+        "ida:scope"
+      ],
+      "projects": [
+        "ida"
+      ]
+    },
+    {
       "id": "unique-ergodicity",
       "term": "Unique ergodicity",
       "origin": "field",
@@ -7393,31 +7775,28 @@
       ]
     },
     {
-      "id": "receipt",
-      "term": "Verification receipt",
-      "origin": "specialized",
-      "domain": "Formal methods",
+      "id": "wake",
+      "term": "Mandelbrot wake",
+      "origin": "field",
+      "domain": "Complex dynamics",
       "aliases": [
-        "receipt",
-        "receipts",
-        "verification receipt",
-        "historical receipt",
-        "source receipt",
-        "simulated receipt"
+        "wake",
+        "wakes",
+        "characteristic pair",
+        "wake label",
+        "wake fractions"
       ],
-      "definition": "A recorded observation that a particular check ran with a stated input identity, outcome, and scope.",
-      "portfolio_use": "A historical receipt may be accurate yet stale; the demo uses simulated receipts, not real checker executions or signatures.",
+      "definition": "The region separated by characteristic co-landing parameter rays of a component.",
+      "portfolio_use": "The wake viewer shows exact characteristic fractions and schematic ray strokes; no new landing theorem is asserted.",
       "field_sources": [
-        "provenance",
-        "ci"
+        "ray-field"
       ],
       "local_sources": [
-        "estate:formal",
-        "biz-kit:induction",
-        "pisot:integration"
+        "math-vizops:sources"
       ],
       "projects": [
-        "*"
+        "mandelbrot",
+        "math-vizops"
       ]
     },
     {
@@ -7472,31 +7851,6 @@
       ]
     },
     {
-      "id": "substitution-word",
-      "term": "Word substitution",
-      "origin": "field",
-      "domain": "Substitution dynamics",
-      "aliases": [
-        "substitution",
-        "substitutions",
-        "substitution system",
-        "substitution dynamics",
-        "rewriting"
-      ],
-      "definition": "A rule that replaces each alphabet symbol with a finite word; extending by concatenation defines its action on words.",
-      "portfolio_use": "The explorer applies simultaneous letter rewriting, not typed-program substitution.",
-      "field_sources": [
-        "symbolic"
-      ],
-      "local_sources": [
-        "pisot:family",
-        "pisot:readme"
-      ],
-      "projects": [
-        "pisot"
-      ]
-    },
-    {
       "id": "word-measure",
       "term": "wordMeasure",
       "origin": "project",
@@ -7518,53 +7872,21 @@
       ]
     },
     {
-      "id": "cech",
-      "term": "Čech cohomology (Čech H¹)",
-      "origin": "field",
-      "domain": "Substitution dynamics",
+      "id": "z-spine",
+      "term": "Z-spine",
+      "origin": "project",
+      "domain": "Graph theory",
       "aliases": [
-        "Čech",
-        "Cech cohomology",
-        "Čech cohomology",
-        "Čech H¹",
-        "cohomology"
+        "Z-Spine"
       ],
-      "definition": "A topological invariant built using compatible information from open covers; H¹ detects first-degree cohomological structure.",
-      "portfolio_use": "A finite graph model has to be identified with the hull's actual Čech group; a graph dimension alone does not prove H4.",
-      "field_sources": [
-        "coho-field"
-      ],
+      "definition": "The project’s integral graph-lattice synthesis organized around the cut lattice image of the transposed incidence matrix and the cycle lattice kernel of the incidence matrix.",
+      "portfolio_use": "The organization connects established lattice theorems and scoped computational checks; it is not a claim that all underlying results are new.",
+      "field_sources": [],
       "local_sources": [
-        "pisot:h4"
+        "z-spine:ecosystem"
       ],
       "projects": [
-        "pisot"
-      ]
-    },
-    {
-      "id": "beta-reduction",
-      "term": "β-reduction / subject reduction",
-      "origin": "field",
-      "domain": "Formal methods",
-      "aliases": [
-        "β-reduction",
-        "beta reduction",
-        "β-subject reduction",
-        "subject reduction",
-        "subject-reduction"
-      ],
-      "definition": "β-reduction applies a lambda by capture-avoiding substitution; subject reduction says an appropriate reduction preserves typing (possibly up to conversion).",
-      "portfolio_use": "The project retains open general β-subject-reduction obligations in its bounded checker research.",
-      "field_sources": [
-        "lean-field",
-        "lean-equality"
-      ],
-      "local_sources": [
-        "lean-goose:weakening",
-        "lean-goose:readme"
-      ],
-      "projects": [
-        "lean-goose"
+        "z-spine"
       ]
     }
   ]

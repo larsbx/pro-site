@@ -43,7 +43,7 @@ function rig(initialSearch="",initialHash="") {
   });
   const buttons=["all","research","software","cooperative"].map(value=>new Node("",{dataset:{categoryFilter:value}}));
   const enhanced=[new Node("",{hidden:true}),new Node("",{hidden:true})];
-  const groups=index.areas.filter(a=>["10","20","30"].includes(a.id)).flatMap(a=>a.categories.map(c=>new Node("category-"+c.id,{dataset:{indexCategory:c.id}})));
+  const groups=index.areas.filter(a=>["10","20","30"].includes(a.id)).flatMap(a=>a.categories.map(c=>new Node("category-"+c.id,{dataset:{indexCategory:c.id,collapsible:["14","15","16","17","18","23","24","25","33"].includes(c.id)?"true":"false"}})));
   const areas=["10","20","30"].map(a=>new Node("area-"+a,{dataset:{indexArea:a}}));
   const other=entries.filter(e=>e.kind!=="project").map(e=>new Node("",{dataset:{decimalId:e.id,searchText:e.id+" "+e.title+" "+e.description}}));
   const projectLinks=cards.flatMap(c=>[new Node("",{attrs:{href:"#"+c.id}}),new Node("",{attrs:{href:"#"+c.dataset.decimalId}})]).concat(groups.map(g=>new Node("",{attrs:{href:"#"+g.id}})));
@@ -75,7 +75,7 @@ test("generated controls and catalogue event wiring",()=>{
   r.buttons.find(b=>b.dataset.categoryFilter==="research").fire("click");
   assert.equal(r.cards.filter(c=>!c.hidden).length,data.projects.filter(p=>p.category==="research").length);
   r.change("maturity-filter","finite","change");
-  assert.equal(r.cards.filter(c=>!c.hidden).length,1);
+  assert.equal(r.cards.filter(c=>!c.hidden).length,data.projects.filter(p=>p.category==="research"&&p.maturity==="finite").length);
   r.get("clear-filters").fire("click");
   r.change("project-search","zzzzzz-no-match");
   assert.equal(r.get("no-projects").hidden,false);
@@ -88,6 +88,22 @@ test("generated controls and catalogue event wiring",()=>{
   r.change("project-search","fujimoto");
   assert.equal(r.cards.filter(c=>!c.hidden).length,1);
   assert.equal(r.get("project-fujimoto").hidden,false);
+});
+test("expanded subject groups follow filters and direct links without losing prior state",()=>{
+  const r=rig(), group=id=>r.groups.find(g=>g.dataset.indexCategory===id);
+  assert.equal(group("14").open,false);
+  group("15").open=true;
+  r.change("project-search","14.11");
+  assert.equal(group("14").open,true);
+  assert.equal(group("15").hidden,true);
+  assert.equal(r.cards.filter(c=>!c.hidden).length,1);
+  r.get("clear-filters").fire("click");
+  assert.equal(group("14").open,false);
+  assert.equal(group("15").open,true);
+  r.projectLinks.find(l=>l.attrs.href==="#project-arithmetic-bicycle").fire("click");
+  assert.equal(group("14").open,true);
+  const direct=rig("","#17.13");
+  assert.equal(direct.groups.find(g=>g.dataset.indexCategory==="17").open,true);
 });
 test("substitution and orbit wiring render exact local outputs",()=>{
   const r=rig();

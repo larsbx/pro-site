@@ -6,6 +6,7 @@ are separately exercised by tests/pedagogy_browser.py when a browser exists.
 """
 from __future__ import annotations
 from html.parser import HTMLParser
+import json
 import glossary as gl
 import pedagogy as ped
 import pedagogy_labs
@@ -108,7 +109,7 @@ def check(text):
 def main():
     root=ped.ROOT;dist=root/"dist"
     paths=[dist/"index.html",dist/"glossary.html",dist/"normalization.html",*sorted((dist/"records").glob("*.html"))]
-    assert len(paths)==17,"Build first: npm run build"
+    assert len(paths)==len(json.loads((root/"data/projects.json").read_text())["projects"])+3,"Build first: npm run build"
     total=[0,0];keys=set();described=set()
     for path in paths:
         text=path.read_text()

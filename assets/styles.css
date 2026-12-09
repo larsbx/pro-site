@@ -468,6 +468,101 @@ input[type="range"] { width: 100%; accent-color: #377a58; min-height: 36px; marg
   .project-card.has-visual>.ped-visual .preview-art{max-height:147px}
 }
 
+/* Contribution-first register: evidence labels, not promotional claims.
+   Native disclosures keep the expanded inventory usable without scripts. */
+.contributions { padding:0 0 25px; display:grid; gap:9px; }
+.contributions-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.contributions-heading h2 { font-size:1.45rem; }
+.contributions-heading>a { font-size:.875rem; }
+.contribution-grid { list-style:none; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.contribution-grid li { min-width:0; }
+.contribution-link { display:grid; align-content:start; height:100%; gap:4px; padding:10px 12px; border:1px solid var(--line); border-radius:4px; color:var(--ink); text-decoration:none; background:var(--surface); }
+.contribution-link:hover { border-color:var(--accent); }
+.contribution-link:hover strong { text-decoration:underline; text-underline-offset:.2em; }
+.contribution-link>strong { line-height:1.35; font-weight:650; color:var(--ink-deep); }
+.contribution-kind { color:var(--muted); font-size:.78rem; font-weight:580; line-height:1.3; }
+.contribution-project { color:var(--accent); font-size:.82rem; line-height:1.35; overflow-wrap:anywhere; }
+.contribution-title { font-size:1.13rem; line-height:1.35; }
+.more-contributions>summary { min-height:44px; padding:10px 0; color:var(--accent); font-weight:600; }
+.directory-disclosure { border-bottom:1px solid var(--line); }
+.directory-disclosure>summary { list-style:none; display:grid; grid-template-columns:7ch minmax(0,1fr) auto 1ch; align-items:center; gap:10px; padding:10px 0; color:var(--accent); min-height:44px; }
+.directory-disclosure>summary::-webkit-details-marker { display:none; }
+.directory-disclosure>summary::after { content:"+"; font:650 1rem var(--mono); color:var(--muted); }
+.directory-disclosure[open]>summary::after { content:"−"; }
+.directory-disclosure>summary strong { font-weight:650; line-height:1.4; min-width:0; overflow-wrap:anywhere; }
+.directory-disclosure>summary code,.directory-count { font-size:.875rem; color:var(--muted); }
+.directory-disclosure[open]>.project-grid { padding-bottom:5px; }
+.directory-disclosure>summary:hover strong { text-decoration:underline; }
+@media(max-width:720px) {
+  .directory-disclosure>summary { grid-template-columns:6.4ch minmax(0,1fr) auto 1ch; gap:9px; }
+}
+@media(max-width:480px) {
+  .contribution-grid { grid-template-columns:minmax(0,1fr); }
+  .contribution-link { padding:9px 11px; }
+}
+
+/* Source-bound structure imagery leads the one Math-vizops entry. All
+   snapshots keep their actual render aspect ratio, independent of layout. */
+.project-card.has-visual.atlas-feature-entry {
+  grid-template-columns:minmax(0,1fr);align-items:start;gap:9px;
+}
+.project-card.atlas-feature-entry .record-entry {grid-template-columns:7ch minmax(0,1fr) auto}
+.project-card.atlas-feature-entry .entry-scope {grid-column:auto;justify-content:flex-end}
+.atlas-showcase,.atlas-feature-gallery,.atlas-snapshot-group {min-width:0;max-width:100%}
+.atlas-showcase {grid-column:1/-1}
+.atlas-snapshot-grid {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  align-items:start;min-width:0
+}
+.atlas-snapshot-card {margin:0;min-width:0;max-width:100%;scroll-margin-top:92px}
+.atlas-snapshot-image,.atlas-snapshot-card .entry-visual {
+  display:block;border:1px solid #b9cfc2;border-radius:5px;overflow:hidden;
+  background:#dceae0;min-width:0;max-width:100%;text-decoration:none;
+}
+.atlas-snapshot-image:focus-visible,.atlas-snapshot-card .entry-visual:focus-visible {
+  outline:2px solid var(--accent,#126359);outline-offset:3px
+}
+.atlas-snapshot-pixels {display:block;width:100%;height:auto;max-width:100%;aspect-ratio:641/481}
+.atlas-snapshot-card figcaption {
+  display:flex;align-items:baseline;gap:3px 7px;flex-wrap:wrap;
+  padding:5px 1px 2px;min-width:0;color:var(--ink,#26453a);line-height:1.34;
+  font-size:.9rem;overflow-wrap:anywhere
+}
+.atlas-snapshot-card figcaption strong {font-weight:650;min-width:0}
+.atlas-snapshot-type {font-size:.72rem;color:var(--muted,#567267);font-weight:550}
+.atlas-snapshot-meta {flex-basis:100%;font-size:.78rem;color:var(--muted,#567267);overflow-wrap:anywhere}
+.atlas-showcase-foot {display:flex;align-items:center;justify-content:flex-end;gap:3px;font-size:.85rem}
+.atlas-feature-gallery {
+  display:grid;gap:11px;padding:0 0 16px;margin:0 0 15px;
+  border-bottom:1px solid var(--line,#c7d9cd)
+}
+.atlas-gallery-head {display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+.atlas-gallery-head h2 {font-size:1.22rem;line-height:1.16;margin:0}
+.atlas-gallery-head p,.atlas-gallery-boundary {font-size:.84rem;color:var(--muted,#557267);margin:3px 0 0}
+.atlas-gallery-boundary {font-weight:600;white-space:nowrap}
+.atlas-snapshot-disclosure {margin-top:2px}
+.atlas-snapshot-more {border-top:1px solid var(--line,#c7d9cd);border-bottom:1px solid var(--line,#c7d9cd)}
+.atlas-snapshot-more summary {cursor:pointer;color:var(--accent,#126359);font-weight:650;padding:10px 5px;min-height:42px}
+.atlas-snapshot-group {padding:8px 0 14px}
+.atlas-snapshot-group h3 {font-size:1rem;margin:0 0 9px}
+.atlas-gallery-foot {display:flex;justify-content:flex-end;font-size:.83rem;color:var(--muted)}
+@media (hover:hover) and (pointer:fine) {
+  .atlas-snapshot-image:hover,.atlas-snapshot-card .entry-visual:hover {border-color:var(--accent,#126359)}
+}
+@media (max-width:700px) {
+  .atlas-snapshot-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .atlas-showcase .atlas-snapshot-grid>.atlas-snapshot-card:first-child {grid-column:1/-1}
+  .atlas-showcase .atlas-snapshot-grid>.atlas-snapshot-card:first-child .atlas-snapshot-pixels {max-height:260px;object-fit:contain}
+  .project-card.atlas-feature-entry .record-entry {grid-template-columns:6ch minmax(0,1fr)}
+  .project-card.atlas-feature-entry .entry-scope {grid-column:2;justify-content:flex-start}
+}
+@media (max-width:370px) {
+  .atlas-snapshot-grid {gap:7px}
+  .atlas-snapshot-card figcaption {font-size:.83rem}
+  .atlas-gallery-head {align-items:start}
+  .atlas-gallery-boundary {white-space:normal}
+}
+
 /* 02.14 – compact, exact visual guide; no new runtime dependency. */
 .normalization-home-link { width:fit-content; font-size:.91rem; font-weight:650; }
 .normalization-guide { display:grid; gap:24px; margin-bottom:40px; }

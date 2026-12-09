@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import sys
 import build,portfolio_index as idx
+import atlas_gallery
 
 ROOT=Path(__file__).resolve().parent.parent
 subprocess.run([sys.executable,str(ROOT/"scripts/prepare_islands.py")],cwd=ROOT,check=True)
@@ -27,6 +28,13 @@ for dir in ("assets","data","demos"):
     for f in (ROOT/dir).iterdir():
         if f.is_file() and f.suffix in {".js",".css",".svg",".json",".csv",".html"} and f.name!="package.json":
             shutil.copyfile(f,public/dir/f.name)
+# Stage the exact manifest-bound picture inventory. Never copy arbitrary
+# nested files from the repository or its source vendors into the Site.
+gallery=atlas_gallery.manifest()
+for row in gallery["snapshots"]:
+    relative=Path(row["image"])
+    (public/relative).parent.mkdir(parents=True,exist_ok=True)
+    shutil.copyfile(ROOT/relative,public/relative)
 # Stage only the explicitly generated local guided lab pages.
 (public/"demos/guided").mkdir(parents=True,exist_ok=True)
 for f in (ROOT/"demos/guided").glob("*.html"):

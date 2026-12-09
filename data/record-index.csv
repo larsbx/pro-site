@@ -2,6 +2,7 @@ id,area,category,kind,title,target,relative_url,description
 01.11,00–09 Portfolio & evidence,01 Portfolio guide,section,Welcome,welcome,#welcome,Who I am and how to navigate the research register.
 01.12,00–09 Portfolio & evidence,01 Portfolio guide,section,Master index,projects,#projects,Browse and search the numbered public project records.
 01.13,00–09 Portfolio & evidence,01 Portfolio guide,section,Approach,approach,#approach,"Explicit definitions, reproducibility and independent authority."
+01.14,00–09 Portfolio & evidence,01 Portfolio guide,section,Selected contributions,contributions,#contributions,"Source-bound project contributions, separating results, counterexamples, finite evidence, synthesis and research artifacts."
 02.11,00–09 Portfolio & evidence,02 Evidence policy,section,Research maturity,evidence,#evidence,"Interpret formal results, finite certificates, tests, prototypes and drafts."
 02.12,00–09 Portfolio & evidence,02 Evidence policy,section,Download the register,metadata,#metadata,"Machine-readable data, permanent IDs, pinned source identities and schemas."
 02.13,00–09 Portfolio & evidence,02 Evidence policy,section,Glossary & terminology,glossary,glossary.html,"Definitions, local meanings, origin classification and terminology audit."
@@ -11,15 +12,50 @@ id,area,category,kind,title,target,relative_url,description
 11.13,10–19 Mathematical research,11 Discrete dynamics,project,Finite-regime Mandelbrot research,mandelbrot,records/11.13.html,"Certificate-carrying algebraic computations for marked quadratic orbits, with explicit limits on transfer to the classical analytic locus."
 12.11,10–19 Mathematical research,12 Geometry & constructions,project,Fujimoto origami theory,fujimoto,records/12.11.html,"Formal folding geometry, exact fold-program arithmetic, and calibration of reference marks, alongside interactive paper-motif studies."
 13.11,10–19 Mathematical research,13 Formal reasoning,project,Islamic Deontic Algebra,ida,records/13.11.html,"Typed contextual and deontic reasoning with explicit provenance, scope preservation and conditional semantic claims."
+14.11,10–19 Mathematical research,14 Arithmetic & number theory,project,Arithmetic bicycle theory,arithmetic-bicycle,records/14.11.html,Modular cut–cycle intersections of integer representations.
+14.12,10–19 Mathematical research,14 Arithmetic & number theory,project,Golden-ratio normality,golden-normality,records/14.12.html,Exact digit and carry identities for integer-base normality of the golden ratio.
+14.13,10–19 Mathematical research,14 Arithmetic & number theory,project,Pisot–Vijayaraghavan problem,pisot-vijayaraghavan,records/14.13.html,Hankel determinants and exact nearest-integer recurrence reductions.
+14.14,10–19 Mathematical research,14 Arithmetic & number theory,project,Euler powers,euler-powers,records/14.14.html,Exact search for new primitive fifth-power identities.
+14.15,10–19 Mathematical research,14 Arithmetic & number theory,project,Langlands lab,langlands,records/14.15.html,Exact small-instance computations of the Langlands correspondence.
+15.11,10–19 Mathematical research,15 Symbolic & finite dynamics,project,S-adic Pisot research,s-adic-pisot,records/15.11.html,Directive substitutions and exact continued-fraction spectral certificates.
+15.12,10–19 Mathematical research,15 Symbolic & finite dynamics,project,Mandelbrot bulbs & Ford circles,bulb-ford,records/15.12.html,Exact coefficients and scoped numerical tests of satellite-bulb geometry.
+15.13,10–19 Mathematical research,15 Symbolic & finite dynamics,project,Finite swarm dynamics,finite-swarm,records/15.13.html,Rational and modular models of alignment and collective motion.
+16.11,10–19 Mathematical research,16 Graph theory & combinatorics,project,Graph product rings,graph-product-ring,records/16.11.html,Invariant-specific differential calculus for graph Cartesian products.
+16.12,10–19 Mathematical research,16 Graph theory & combinatorics,project,Even-cycle calculus,even-cycle-calculus,records/16.12.html,Exact factor-motif formulas for ordinary even cycles.
+16.13,10–19 Mathematical research,16 Graph theory & combinatorics,project,Vizing domination research,vizing-domination,records/16.13.html,"Cartesian domination, exact witness identities and bounded search."
+16.14,10–19 Mathematical research,16 Graph theory & combinatorics,project,Cartesian support rank,cartesian-support-rank,records/16.14.html,Coordinate-use rank of injective graph embeddings.
+16.15,10–19 Mathematical research,16 Graph theory & combinatorics,project,Vizing coordinate support,vizing-support,records/16.15.html,Projection and overlap inequalities for domination witnesses.
+16.16,10–19 Mathematical research,16 Graph theory & combinatorics,project,Hypercube cycle extrema,hypercube-cycles,records/16.16.html,Support-stratified ordinary cycle counts in edge-deleted cubes.
+16.17,10–19 Mathematical research,16 Graph theory & combinatorics,project,Chord-diagram symbols,chord-diagram-symbols,records/16.17.html,Connected chord enumerations and exact cycle-symbol normalization.
+16.18,10–19 Mathematical research,16 Graph theory & combinatorics,project,Z-spine graph research,z-spine,records/16.18.html,"A common arithmetic viewpoint on cut lattices, tensions and coloring."
+17.11,10–19 Mathematical research,"17 Geometry, algebra & topology",project,Tiling theory,tiling,records/17.11.html,Exact local tiling certificates and higher-dimensional matching-rule questions.
+17.12,10–19 Mathematical research,"17 Geometry, algebra & topology",project,Tensor multiplication,tensor-multiplication,records/17.12.html,"Exact split algebra, rational trigonometry and finite tensor geometry."
+17.13,10–19 Mathematical research,"17 Geometry, algebra & topology",project,Arborescent tangle research,arborescent-tangles,records/17.13.html,Weighted planar-tree presentations and the limits of Catalan enumeration.
+18.11,10–19 Mathematical research,18 Research corpora & methods,project,Novelty lab,novelty-lab,records/18.11.html,Calibration-first mathematical discovery and independent review.
+18.12,10–19 Mathematical research,18 Research corpora & methods,project,Isnad graph lab,isnad-graph,records/18.12.html,Reproducible corpus graph and symbolic narration-criteria models.
 21.11,20–29 Practical software,21 Executable foundations,project,Lean-Goose,lean-goose,records/21.11.html,"A bounded expression-checking reference in Goose, compared with pinned Lean and OCaml engines and accompanied by Lean and Quint models."
 21.12,20–29 Practical software,21 Executable foundations,project,Finite math kernels,finite-kernels,records/21.12.html,"Reusable exact-arithmetic and finite-certificate libraries, separating canonical Mojo computations from reference oracles and theorem consumers."
 21.13,20–29 Practical software,21 Executable foundations,project,Spruce-goose,spruce-goose,records/21.13.html,A supervised worker-pool experiment whose actual actor traces are checked against a separate Quint transition model in both directions.
 21.14,20–29 Practical software,21 Executable foundations,project,Math-vizops,math-vizops,records/21.14.html,"Source-bound mathematical visualization: Mandelbrot wake cycles, ray-address atlases and Rauzy torus evidence."
 22.11,20–29 Practical software,22 Learning operations,project,SchoolOps,school-ops,records/22.11.html,"A source-controlled curriculum and assessment authoring system, with reproducible practice forms, explicit prerequisites and reviewable readiness criteria."
+23.11,20–29 Practical software,23 Research & checking tools,project,Lean-OCaml,lean-ocaml,records/23.11.html,A bounded OCaml reference for a fragment of Lean expression checking.
+23.12,20–29 Practical software,23 Research & checking tools,project,Lean-Rust,lean-rust,records/23.12.html,Rust expression syntax and capture-avoiding substitution compared with Lean.
+23.13,20–29 Practical software,23 Research & checking tools,project,LLM kernel lab,llm-kernel,records/23.13.html,Kernel-gated proof generation and exact sampling primitives.
+23.14,20–29 Practical software,23 Research & checking tools,project,Julia oracle lab,julia-oracles,records/23.14.html,Reusable non-authoritative exact and numerical comparison tools.
+23.15,20–29 Practical software,23 Research & checking tools,project,Semantic categorical oracle,semantic-oracle,records/23.15.html,Executable Haskell semantic contracts and advisory model comparison.
+23.16,20–29 Practical software,23 Research & checking tools,project,Mathematics research estate,math-homelab,records/23.16.html,Consolidated research workflows without silent transfer of theorem authority.
+23.17,20–29 Practical software,23 Research & checking tools,project,Objective review skills,objective-review,records/23.17.html,Reusable review procedures for technical and research decisions.
+24.11,20–29 Practical software,24 Interface & semantic systems,project,TclMesh,tclmesh,records/24.11.html,Capability-scoped canonical application semantics and effect lifecycles.
+24.12,20–29 Practical software,24 Interface & semantic systems,project,Semantic graph TUI,tui-story,records/24.12.html,Terminal and headless interfaces for inspecting semantic relations.
+24.13,20–29 Practical software,24 Interface & semantic systems,project,The Bridge,the-bridge,records/24.13.html,Server-rendered single-owner financial dashboard source.
+25.11,20–29 Practical software,25 Design-time composition,project,Crypto-composer,crypto-composer,records/25.11.html,Design-time review of typed cryptographic composition graphs.
 31.11,30–39 Cooperative infrastructure,31 Business coordination,project,Biz-kit,biz-kit,records/31.11.html,"Composable business infrastructure organized around independently held authority, autonomous decision-making and evidence-bearing cooperative workflows."
 31.12,30–39 Cooperative infrastructure,31 Business coordination,project,Workflo co-op,workflo,records/31.12.html,"A public Astro site and member-business task-board prototype, using a shared task host rather than duplicating the source of record."
 32.11,30–39 Cooperative infrastructure,32 Governance & obligations,project,Estate governance,estate,records/32.11.html,"An explicit repository evidence standard: immutable provenance, independent verification lanes, scope documentation and preserved domain authority."
 32.12,30–39 Cooperative infrastructure,32 Governance & obligations,project,Hawala-core,hawala,records/32.12.html,"An experimental protocol and reference-model investigation of peer identity, bilateral obligation evidence and separate settlement attestations."
+33.11,30–39 Cooperative infrastructure,33 Operational and authorization platforms,project,SpruceGoose control plane,sprucegoose-platform,records/33.11.html,Versioned task hierarchy and guarded orchestration transitions.
+33.12,30–39 Cooperative infrastructure,33 Operational and authorization platforms,project,Dispatch field platform,dispatch-client,records/33.12.html,Role-aware field-client and operations interface architecture.
+33.13,30–39 Cooperative infrastructure,33 Operational and authorization platforms,project,Senad+ multisignature design,senad-multisig,records/33.13.html,Versioned authorization and long-term signature-evidence semantics.
 41.11,40–49 Interactive laboratory,41 Exact dynamics,demo,Literal substitution explorer,substitution,#demo-substitution,"Exact finite words, letter counts and incidence matrices."
 41.12,40–49 Interactive laboratory,41 Exact dynamics,demo,Prime-field orbit notebook,field-orbit,#demo-field-orbit,Exact preperiods and cycles over selectable small prime fields.
 41.13,40–49 Interactive laboratory,41 Exact dynamics,demo,BML traffic torus,bml,#demo-bml,Classic and train rules on a finite periodic traffic grid.

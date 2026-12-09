@@ -1,0 +1,521 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-09",
+  "scope": "Public repositories returned by the owner-scoped inventory; public source records only. Previously reviewed project revisions remain pinned.",
+  "entries": [
+    {
+      "repo": "larsbx/accountabot",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "placeholder",
+      "revision": "2c3aed924b0f5e0e92314f90ce4cea5e1be842de",
+      "reason": "Inspected tree contains a one-line README only."
+    },
+    {
+      "repo": "larsbx/arborescent-tangle-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "arborescent-tangles",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/arithmetic-bicycle-conjecture-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "arithmetic-bicycle",
+      "revision": "87737671a039ba610ba3cfda7c91b78c61fbc1d5",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/bashful",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "empty",
+      "reason": "Repository metadata reports no content to review."
+    },
+    {
+      "repo": "larsbx/biz-kit",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "biz-kit",
+      "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+      "inspection": "retained-reviewed-pin"
+    },
+    {
+      "repo": "larsbx/cartesian-support-rank-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "cartesian-support-rank",
+      "revision": "59f28e51b061a0bba527787db7c97e40a0f7db0c",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/carwel",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "empty",
+      "reason": "Repository metadata reports no content to review."
+    },
+    {
+      "repo": "larsbx/chord-diagram-symbols-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "chord-diagram-symbols",
+      "revision": "1391205162672cbdcc0a9db0ff839c16a685c140",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/crypto-composer",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "crypto-composer",
+      "revision": "65eec11468a701efb0b33a5606cf20efefb552b6",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/d-patch",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "dispatch-client",
+      "revision": "60f14d2a2c4358385147dbb68ec50fa64ee1aaeb",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/deontic-ops",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "empty",
+      "reason": "Repository metadata reports no content to review."
+    },
+    {
+      "repo": "larsbx/estate-governance",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "estate",
+      "revision": "db13c39df3ebea808ac6378f7326e40bb4e9d94b",
+      "inspection": "retained-reviewed-pin"
+    },
+    {
+      "repo": "larsbx/euler-powers-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "euler-powers",
+      "revision": "375cd3b09644e423395da2a7df66cf2fe7e6268d",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/even-cycle-calculus-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "even-cycle-calculus",
+      "revision": "265a4cfd4f52f12930a4943ec33c6312952ffa76",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/falcon-ntt-ftt",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "empty",
+      "reason": "Repository metadata reports no content to review."
+    },
+    {
+      "repo": "larsbx/fibonacci-hamiltonian-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "empty",
+      "reason": "Repository metadata reports no content to review."
+    },
+    {
+      "repo": "larsbx/finite-dynamics",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "superseded",
+      "revision": "e1d1b1ef30026302dc34ea2c30f5b064e1a62af3",
+      "reason": "README identifies it as superseded by the public mathematics research estate; not a separate active programme."
+    },
+    {
+      "repo": "larsbx/finite-mandelbrot-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "mandelbrot",
+      "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
+      "inspection": "retained-reviewed-pin"
+    },
+    {
+      "repo": "larsbx/finite-math-kernels",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "finite-kernels",
+      "revision": "1848ecc80c7095451b8e7d2a789818df3807be3a",
+      "inspection": "retained-reviewed-pin"
+    },
+    {
+      "repo": "larsbx/finite-swarm-dynamics",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "finite-swarm",
+      "revision": "a81e00e5b567ee7b56b1fe0ac9a4011deb892136",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/fujimoto-oragami-theory-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "fujimoto",
+      "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+      "inspection": "retained-reviewed-pin"
+    },
+    {
+      "repo": "larsbx/golden-ratio-normality-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "golden-normality",
+      "revision": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/graph-product-ring-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "graph-product-ring",
+      "revision": "b5653ffad57b53d92dd85aed8769f3994caa6ab8",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/hawala-core",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "hawala",
+      "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
+      "inspection": "retained-reviewed-pin"
+    },
+    {
+      "repo": "larsbx/hypercube-cycle-extremal-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "hypercube-cycles",
+      "revision": "c20cf1244f597a6f4a896ddf3f61da7c91fe05b3",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/isnad-graph-lab",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "isnad-graph",
+      "revision": "177cb21fed3edc8f16fe9802ae1faf624923c4b3",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/julia-oracle-lab",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "julia-oracles",
+      "revision": "8796ea665b7699d37998e79ac6e718a104a348cf",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/langlands-lab",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "langlands",
+      "revision": "9cec0d30a87a2489a53bef663d734087435c8f49",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/Lean-Goose",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "lean-goose",
+      "revision": "5e49c7ebb209e9f33e15f818eaeeb161a0743c01",
+      "inspection": "retained-reviewed-pin"
+    },
+    {
+      "repo": "larsbx/Lean-OCaml",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "lean-ocaml",
+      "revision": "90039393fcbfa12b72be07cd8e79e63510671e83",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/Lean-OCcaml-kernel",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "empty",
+      "reason": "Repository metadata reports no content to review."
+    },
+    {
+      "repo": "larsbx/lean-rust",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "lean-rust",
+      "revision": "f689769cb1ab3c5bb6f6d24377594e5b64233fbe",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/llm-kernel-lab",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "llm-kernel",
+      "revision": "f1cffbdcb7d2730f150186a61f2cf051d18e4a52",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/mandelbrot-bulbs-and-ford-circles-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "bulb-ford",
+      "revision": "70e9920a00b553a3e32649b7054cf45ff5fa51d1",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/math-vizops",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "math-vizops",
+      "revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+      "inspection": "retained-reviewed-pin"
+    },
+    {
+      "repo": "larsbx/my-math-homelab",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "math-homelab",
+      "revision": "ebd3259d4a1f385dd8e48dbceed46c4491c0d825",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/novelty-lab",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "novelty-lab",
+      "revision": "f4e1fd884ec8541bf6a622a07e2a51dcbaacbea4",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/objective-review-metasytem",
+      "default_branch": "dev",
+      "visibility": "public",
+      "decision": "included",
+      "project": "objective-review",
+      "revision": "1f3523ae33643630a4e91b3e804e2401c8f4ab32",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/pisot-substitution-conjecture-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "pisot",
+      "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+      "inspection": "retained-reviewed-pin"
+    },
+    {
+      "repo": "larsbx/pisot-vijayaraghavan-problem-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "pisot-vijayaraghavan",
+      "revision": "af65ece7ee09a7d0d2a9847133c9fceae6dfc67c",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/pro-site",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "portfolio-source",
+      "reason": "This is the register implementation, not a separately featured research programme."
+    },
+    {
+      "repo": "larsbx/s-adic-pisot-conjecture-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "s-adic-pisot",
+      "revision": "74a611d4986a7cf4bd462775f35d0288339182f5",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/school-ops",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "school-ops",
+      "revision": "8568f308ce9317aa4e4df692bcb35332fa117512",
+      "inspection": "retained-reviewed-pin"
+    },
+    {
+      "repo": "larsbx/semantic-categorical-oracle",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "semantic-oracle",
+      "revision": "96c6af37408cb0c3d1fda32f26d3519ae22e5a45",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/senad-multisig",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "senad-multisig",
+      "revision": "5f92a3297f0478a0fda6100ec51f3340ed71ab8a",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/spruce-goose",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "spruce-goose",
+      "revision": "ae727d4a1c3108946987871982a95411c753b1bd",
+      "inspection": "retained-reviewed-pin"
+    },
+    {
+      "repo": "larsbx/spruce-goose-",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "placeholder",
+      "revision": "fe01a612abb6a18390a6f49eb7e77a18058454fd",
+      "reason": "Inspected tree contains a one-line README only."
+    },
+    {
+      "repo": "larsbx/sprucegoose",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "sprucegoose-platform",
+      "revision": "beb513dc8186d4c246383cf7d9c381eea6c849ad",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/tclmesh",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "tclmesh",
+      "revision": "067dd6c1908de4dc4212707873860ac5361b527c",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/tensor-multiplication-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "tensor-multiplication",
+      "revision": "75954173758bf48fcb29ce43439f2bdd7b711081",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/the-bridge",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "the-bridge",
+      "revision": "173af0b6138ca29b741a529d4e27394f730c950a",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/tiling-theory-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "tiling",
+      "revision": "5f7dadb3b6cd98b3128aec8cda9d1e6d107c1c7d",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/traffic-theory-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "traffic",
+      "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+      "inspection": "retained-reviewed-pin"
+    },
+    {
+      "repo": "larsbx/tui-story",
+      "default_branch": "claude/zig-tui-libvaxis-01RJ8kmf7nmmikNLdx56mH5m",
+      "visibility": "public",
+      "decision": "included",
+      "project": "tui-story",
+      "revision": "2161f5de022d9db59551dac2f1f32f758b5e6ff3",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/usul-al-fiqh-deontic-circuits",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "ida",
+      "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+      "inspection": "retained-reviewed-pin"
+    },
+    {
+      "repo": "larsbx/vizing-coordinate-support-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "vizing-support",
+      "revision": "192f515accc91fc51e70712b57d9225e8051acd7",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/vizing-domination-conjecture-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "vizing-domination",
+      "revision": "e8fa14ef6521308d6fd03cf533dde6777d9f81f9",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/workflo-co-op",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "workflo",
+      "revision": "45f0ed85303213fc40bcac4c057a1dcd60670d4a",
+      "inspection": "retained-reviewed-pin"
+    },
+    {
+      "repo": "larsbx/Z-spine-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "z-spine",
+      "revision": "30a1abc08a592f1fdb95b02b854a748101e17bba",
+      "inspection": "new-default-branch-review"
+    }
+  ]
+}

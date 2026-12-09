@@ -3,32 +3,32 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "01c49d1dba40932aae63caad98dd48aacf55c96b7861026254cae73f07b3c432",
-  "glossary_sha256": "f89ea2b31689297f54ba3aa7dd1473a0db23e31e60223d7f1a82f23f1fa3f949",
+  "corpus_sha256": "203ebd073b0dd4504d6cb47e42e2135f2ca6c92c5eb20934cedf7f2266cadbdf",
+  "glossary_sha256": "13b6c44e931360caaa1e3e598c545d99b3c0108c73ecdd2f8c564f6c0143c83f",
   "scope": "Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
   "counts": {
-    "projects": 14,
+    "projects": 49,
     "demos": 10,
-    "help_topics": 109,
-    "source_units": 1409,
-    "entries": 280,
-    "observed": 261,
-    "background": 19,
+    "help_topics": 143,
+    "source_units": 2225,
+    "entries": 291,
+    "observed": 275,
+    "background": 16,
     "entries_by_origin": {
       "external": 20,
       "field": 156,
-      "project": 50,
-      "specialized": 54
+      "project": 59,
+      "specialized": 56
     },
     "observed_by_origin": {
       "external": 19,
-      "field": 143,
-      "project": 48,
-      "specialized": 51
+      "field": 145,
+      "project": 57,
+      "specialized": 54
     },
     "ambiguous_units": 0,
-    "review_candidates": 47,
+    "review_candidates": 65,
     "unresolved_candidates": 0
   },
   "project_observed_by_origin": {
@@ -52,9 +52,9 @@
     },
     "mandelbrot": {
       "external": 3,
-      "field": 42,
+      "field": 46,
       "project": 16,
-      "specialized": 11
+      "specialized": 13
     },
     "ida": {
       "external": 3,
@@ -83,7 +83,7 @@
       "external": 1,
       "field": 7,
       "project": 3,
-      "specialized": 2
+      "specialized": 4
     },
     "biz-kit": {
       "external": 4,
@@ -111,9 +111,171 @@
     },
     "math-vizops": {
       "external": 6,
-      "field": 33,
+      "field": 36,
       "project": 11,
-      "specialized": 12
+      "specialized": 14
+    },
+    "arithmetic-bicycle": {
+      "external": 1,
+      "field": 3,
+      "project": 1
+    },
+    "golden-normality": {
+      "external": 1,
+      "field": 1,
+      "project": 1,
+      "specialized": 1
+    },
+    "pisot-vijayaraghavan": {
+      "external": 1,
+      "field": 2,
+      "project": 1
+    },
+    "euler-powers": {
+      "external": 3,
+      "field": 3,
+      "specialized": 4
+    },
+    "langlands": {
+      "external": 2,
+      "field": 2
+    },
+    "s-adic-pisot": {
+      "external": 1,
+      "field": 4,
+      "specialized": 1
+    },
+    "bulb-ford": {
+      "field": 1,
+      "project": 1,
+      "specialized": 3
+    },
+    "finite-swarm": {
+      "external": 2,
+      "field": 3
+    },
+    "graph-product-ring": {
+      "external": 1,
+      "field": 4
+    },
+    "even-cycle-calculus": {
+      "external": 1,
+      "field": 4,
+      "project": 1,
+      "specialized": 3
+    },
+    "vizing-domination": {
+      "field": 2,
+      "project": 1,
+      "specialized": 5
+    },
+    "cartesian-support-rank": {
+      "field": 4,
+      "specialized": 1
+    },
+    "vizing-support": {
+      "field": 4,
+      "specialized": 2
+    },
+    "hypercube-cycles": {
+      "field": 3,
+      "specialized": 1
+    },
+    "chord-diagram-symbols": {
+      "field": 3,
+      "specialized": 3
+    },
+    "z-spine": {
+      "field": 3,
+      "project": 1,
+      "specialized": 1
+    },
+    "tiling": {
+      "field": 4,
+      "project": 1,
+      "specialized": 1
+    },
+    "tensor-multiplication": {
+      "field": 2,
+      "specialized": 2
+    },
+    "arborescent-tangles": {
+      "external": 1,
+      "field": 1,
+      "specialized": 3
+    },
+    "novelty-lab": {
+      "external": 1,
+      "field": 2,
+      "specialized": 1
+    },
+    "isnad-graph": {
+      "external": 2,
+      "field": 4
+    },
+    "lean-ocaml": {
+      "external": 1,
+      "field": 2,
+      "specialized": 3
+    },
+    "lean-rust": {
+      "external": 1,
+      "field": 5,
+      "specialized": 2
+    },
+    "llm-kernel": {
+      "external": 2,
+      "field": 2,
+      "project": 1,
+      "specialized": 3
+    },
+    "julia-oracles": {
+      "external": 1,
+      "field": 3,
+      "specialized": 5
+    },
+    "semantic-oracle": {
+      "field": 1,
+      "specialized": 3
+    },
+    "math-homelab": {
+      "external": 1,
+      "field": 4,
+      "specialized": 3
+    },
+    "objective-review": {
+      "field": 1,
+      "specialized": 3
+    },
+    "tclmesh": {
+      "external": 2,
+      "field": 4,
+      "specialized": 2
+    },
+    "tui-story": {
+      "field": 3,
+      "specialized": 1
+    },
+    "the-bridge": {
+      "external": 1,
+      "specialized": 1
+    },
+    "crypto-composer": {
+      "external": 1,
+      "field": 3,
+      "project": 1,
+      "specialized": 1
+    },
+    "sprucegoose-platform": {
+      "field": 1,
+      "specialized": 4
+    },
+    "dispatch-client": {
+      "field": 2,
+      "specialized": 2
+    },
+    "senad-multisig": {
+      "specialized": 4
     }
   },
   "project_observed_terms": {
@@ -295,6 +457,7 @@
       "embedding",
       "emitter",
       "escape-time",
+      "exact-arithmetic",
       "exclusion",
       "f7",
       "factor-divisor",
@@ -318,6 +481,7 @@
       "mandelbrot-set",
       "mechanical-word",
       "merging-sink",
+      "misiurewicz",
       "mlc",
       "mojo-tool",
       "multiset-bridge",
@@ -326,6 +490,7 @@
       "numerical-trace",
       "orbit",
       "parameter-plane",
+      "period",
       "point-vertex",
       "polynomial",
       "polynomial-root",
@@ -337,6 +502,7 @@
       "rational-box",
       "ray-atlas",
       "ray-set",
+      "receipt",
       "refinement",
       "residue",
       "root-handle",
@@ -347,9 +513,11 @@
       "separator-graph",
       "serialization",
       "source-bound",
+      "source-schema",
       "squarefree",
       "theorem-adapter",
       "tuning",
+      "vendoring",
       "wake",
       "witness"
     ],
@@ -477,6 +645,7 @@
       "curriculum",
       "diagnostic-tree",
       "exact-source-revision",
+      "gate",
       "maturity",
       "pr",
       "provenance",
@@ -484,6 +653,7 @@
       "readiness",
       "seed",
       "seeded-form",
+      "source-bound",
       "source-schema"
     ],
     "biz-kit": [
@@ -596,6 +766,7 @@
       "dyadic",
       "emitter",
       "escape-time",
+      "exact-arithmetic",
       "exclusion",
       "finite-certificate",
       "finite-search",
@@ -615,12 +786,14 @@
       "mandelbrot-set",
       "mechanical-word",
       "merging-sink",
+      "misiurewicz",
       "mojo-tool",
       "numerator-denominator",
       "numerical",
       "numerical-trace",
       "orbit",
       "parameter-plane",
+      "period",
       "point-vertex",
       "preperiod",
       "proof",
@@ -633,6 +806,7 @@
       "ray",
       "ray-atlas",
       "ray-set",
+      "receipt",
       "residue",
       "root-handle",
       "rotation-label",
@@ -641,11 +815,278 @@
       "separator-graph",
       "serialization",
       "source-bound",
+      "source-schema",
       "theorem-adapter",
       "torus",
       "tuning",
       "vendoring",
       "wake"
+    ],
+    "arithmetic-bicycle": [
+      "counterexample",
+      "cycle",
+      "lean",
+      "modular-bicycle-tower",
+      "proof"
+    ],
+    "golden-normality": [
+      "actual-binary-zero-count",
+      "exact-arithmetic",
+      "lean",
+      "proof"
+    ],
+    "pisot-vijayaraghavan": [
+      "pisot-number",
+      "proof",
+      "pv-defect-window",
+      "python-tool"
+    ],
+    "euler-powers": [
+      "ci",
+      "exact-arithmetic",
+      "finite-certificate",
+      "finite-search",
+      "formal-verification",
+      "lean",
+      "mojo-tool",
+      "proof",
+      "python-tool",
+      "receipt"
+    ],
+    "langlands": [
+      "conformance",
+      "lean",
+      "proof",
+      "python-tool"
+    ],
+    "s-adic-pisot": [
+      "finite-certificate",
+      "finite-state",
+      "mojo-tool",
+      "pisot-number",
+      "proof",
+      "witness"
+    ],
+    "bulb-ford": [
+      "bulb-second-order",
+      "finite-certificate",
+      "numerical",
+      "source-bound",
+      "supporting-evidence"
+    ],
+    "finite-swarm": [
+      "cycle",
+      "lean",
+      "mojo-tool",
+      "proof",
+      "rational"
+    ],
+    "graph-product-ring": [
+      "cycle",
+      "graph",
+      "invariant",
+      "lean",
+      "proof"
+    ],
+    "even-cycle-calculus": [
+      "conformance",
+      "cycle",
+      "finite-certificate",
+      "finite-search",
+      "graph",
+      "lean",
+      "oracle",
+      "proof",
+      "two-resolution-calculus"
+    ],
+    "vizing-domination": [
+      "broom-hall-family",
+      "finite-search",
+      "finite-vs-unbounded",
+      "gate",
+      "graph",
+      "receipt",
+      "supporting-evidence",
+      "witness"
+    ],
+    "cartesian-support-rank": [
+      "finite-certificate",
+      "graph",
+      "proof",
+      "soundness-completeness",
+      "witness"
+    ],
+    "vizing-support": [
+      "counterexample",
+      "cycle",
+      "finite-search",
+      "graph",
+      "receipt",
+      "witness"
+    ],
+    "hypercube-cycles": [
+      "cycle",
+      "finite-search",
+      "graph",
+      "proof"
+    ],
+    "chord-diagram-symbols": [
+      "cycle",
+      "domain-authority",
+      "finite-search",
+      "graph",
+      "oracle",
+      "proof"
+    ],
+    "z-spine": [
+      "cycle",
+      "gate",
+      "graph",
+      "proof",
+      "z-spine"
+    ],
+    "tiling": [
+      "akn-atlas",
+      "counterexample",
+      "finite-certificate",
+      "graph",
+      "proof",
+      "witness"
+    ],
+    "tensor-multiplication": [
+      "finite-certificate",
+      "gate",
+      "numerical",
+      "proof"
+    ],
+    "arborescent-tangles": [
+      "elementary-flip-f1",
+      "elementary-flip-f2",
+      "finite-search",
+      "lean",
+      "soundness-completeness"
+    ],
+    "novelty-lab": [
+      "gate",
+      "hash-digest",
+      "lean",
+      "proof"
+    ],
+    "isnad-graph": [
+      "formal-verification",
+      "git-object",
+      "graph",
+      "lean",
+      "provenance",
+      "vendoring"
+    ],
+    "lean-ocaml": [
+      "admission",
+      "domain-authority",
+      "kernel-check",
+      "lean",
+      "proof",
+      "source-bound"
+    ],
+    "lean-rust": [
+      "admission",
+      "api",
+      "conformance",
+      "kernel-check",
+      "lean",
+      "oracle",
+      "proof",
+      "vendoring"
+    ],
+    "llm-kernel": [
+      "conformance",
+      "exact-arithmetic",
+      "gate",
+      "lean",
+      "proof",
+      "python-tool",
+      "speculative-mass",
+      "supporting-evidence"
+    ],
+    "julia-oracles": [
+      "admission",
+      "cycle",
+      "domain-authority",
+      "exact-arithmetic",
+      "finite-certificate",
+      "mojo-tool",
+      "numerical",
+      "oracle",
+      "proof"
+    ],
+    "semantic-oracle": [
+      "admission",
+      "domain-authority",
+      "oracle",
+      "proof"
+    ],
+    "math-homelab": [
+      "ci",
+      "counterexample",
+      "domain-authority",
+      "finite-certificate",
+      "git-object",
+      "proof",
+      "provenance",
+      "source-bound"
+    ],
+    "objective-review": [
+      "domain-authority",
+      "gate",
+      "proof",
+      "source-bound"
+    ],
+    "tclmesh": [
+      "conformance",
+      "domain-authority",
+      "gate",
+      "hash-digest",
+      "lean",
+      "proof",
+      "quint-tool",
+      "refinement"
+    ],
+    "tui-story": [
+      "ci",
+      "graph",
+      "oracle",
+      "proof"
+    ],
+    "the-bridge": [
+      "admission",
+      "git-object"
+    ],
+    "crypto-composer": [
+      "gate",
+      "graph",
+      "maturity",
+      "proof",
+      "provenance",
+      "serialization"
+    ],
+    "sprucegoose-platform": [
+      "admission",
+      "attestation",
+      "domain-authority",
+      "gate",
+      "state-machine"
+    ],
+    "dispatch-client": [
+      "admission",
+      "domain-authority",
+      "mutation-testing",
+      "provenance"
+    ],
+    "senad-multisig": [
+      "attestation",
+      "domain-authority",
+      "gate",
+      "seed"
     ]
   },
   "observed": {
@@ -740,16 +1181,42 @@
         }
       ]
     },
+    "actual-binary-zero-count": {
+      "units": 2,
+      "occurrences": 3,
+      "projects": [
+        "golden-normality"
+      ],
+      "examples": [
+        {
+          "unit": "project/golden-normality/highlight",
+          "surface": "actual binary zero count",
+          "excerpt": "For the actual binary zero count z_N, the source proves N ≤ 2z_N² + 6z_N − 1 for N ≥ 2."
+        },
+        {
+          "unit": "project/golden-normality/contribution",
+          "surface": "binary zero counts",
+          "excerpt": "Lower bounds for actual binary zero counts"
+        }
+      ]
+    },
     "admission": {
-      "units": 9,
-      "occurrences": 9,
+      "units": 23,
+      "occurrences": 23,
       "projects": [
         "biz-kit",
+        "dispatch-client",
         "estate",
         "fujimoto",
         "ida",
+        "julia-oracles",
+        "lean-ocaml",
+        "lean-rust",
         "pisot",
+        "semantic-oracle",
         "spruce-goose",
+        "sprucegoose-platform",
+        "the-bridge",
         "traffic",
         "workflo"
       ],
@@ -776,13 +1243,43 @@
         }
       ]
     },
-    "api": {
-      "units": 2,
-      "occurrences": 2,
+    "akn-atlas": {
+      "units": 3,
+      "occurrences": 3,
       "projects": [
+        "tiling"
+      ],
+      "examples": [
+        {
+          "unit": "project/tiling/highlight",
+          "surface": "AKN classes",
+          "excerpt": "A certified periodic 3/2 approximant has 576 vertices per period and its stars use 21 of the 24 allowed AKN classes."
+        },
+        {
+          "unit": "project/tiling/contribution",
+          "surface": "AKN atlas",
+          "excerpt": "Exact periodic AKN atlas witness"
+        },
+        {
+          "unit": "project/tiling/claim/1/text",
+          "surface": "AKN atlas",
+          "excerpt": "The exact 3/2 witness is periodic yet every observed star belongs to the AKN atlas. It is not a decorated-rule counterexample."
+        }
+      ]
+    },
+    "api": {
+      "units": 3,
+      "occurrences": 3,
+      "projects": [
+        "lean-rust",
         "traffic"
       ],
       "examples": [
+        {
+          "unit": "project/lean-rust/overview/2",
+          "surface": "API",
+          "excerpt": "The API erases binder names, retains binder depth, and compares scoped syntax/closed typing through the pinned oracle fragment."
+        },
         {
           "unit": "help/city-find/why",
           "surface": "API",
@@ -818,9 +1315,9 @@
           "excerpt": "Keep draft pilots distinct from reviewed instruction; validate assessment equivalence and readiness before teaching."
         },
         {
-          "unit": "project/school-ops/overview/1",
-          "surface": "assessments",
-          "excerpt": "SchoolOps organizes learning from outcomes through units, lessons and assessments, with stable IDs and readiness rules. It separates draft material from reviewed material and keeps individual learner records outside the public repository."
+          "unit": "project/school-ops/contribution",
+          "surface": "assessment",
+          "excerpt": "Source-bound curriculum and assessment gates"
         }
       ]
     },
@@ -874,12 +1371,14 @@
       ]
     },
     "attestation": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 10,
+      "occurrences": 10,
       "projects": [
         "biz-kit",
         "estate",
         "hawala",
+        "senad-multisig",
+        "sprucegoose-platform",
         "workflo"
       ],
       "examples": [
@@ -899,9 +1398,9 @@
           "excerpt": "The public project explores how independent peers can record accepted obligations and replay evidence without treating a signature as proof of physical fulfillment. Its reference accounting component checks exact integer double-entry invariants, independently for each currency."
         },
         {
-          "unit": "help/poster-evidence-gate/why",
+          "unit": "project/sprucegoose-platform/claim/2/text",
           "surface": "signatures",
-          "excerpt": "Current passing evidence is necessary for this toy gate; it does not grant signatures, authority or execute verification."
+          "excerpt": "The selected move to Biz-kit does not itself change live service authority or permit fabrication of historical signatures."
         }
       ]
     },
@@ -1014,14 +1513,14 @@
           "excerpt": "An experimental protocol and reference-model investigation of peer identity, bilateral obligation evidence and separate settlement attestations."
         },
         {
+          "unit": "project/hawala/contribution",
+          "surface": "Bilateral obligation",
+          "excerpt": "Bilateral obligation accounting reference"
+        },
+        {
           "unit": "project/hawala/overview/1",
           "surface": "accepted obligations",
           "excerpt": "The public project explores how independent peers can record accepted obligations and replay evidence without treating a signature as proof of physical fulfillment. Its reference accounting component checks exact integer double-entry invariants, independently for each currency."
-        },
-        {
-          "unit": "index/project/hawala",
-          "surface": "Bilateral obligations",
-          "excerpt": "Bilateral obligations and settlement models."
         }
       ]
     },
@@ -1225,6 +1724,39 @@
         }
       ]
     },
+    "broom-hall-family": {
+      "units": 1,
+      "occurrences": 2,
+      "projects": [
+        "vizing-domination"
+      ],
+      "examples": [
+        {
+          "unit": "project/vizing-domination/highlight",
+          "surface": "broom family H_t",
+          "excerpt": "For the reported broom family H_t, γ(P4 □ H_t)=2t and the designated unit-block Hall ratio is t−1, unbounded for t ≥ 3."
+        }
+      ]
+    },
+    "bulb-second-order": {
+      "units": 2,
+      "occurrences": 2,
+      "projects": [
+        "bulb-ford"
+      ],
+      "examples": [
+        {
+          "unit": "project/bulb-ford/contribution",
+          "surface": "Second-order bulb shape correction",
+          "excerpt": "Second-order bulb shape correction"
+        },
+        {
+          "unit": "project/bulb-ford/claim/1/text",
+          "surface": "P2 coefficient",
+          "excerpt": "The P2 coefficient is expressed through the holomorphic parabolic index; the audit reports independent re-derivation at 1/3, 1/4 and 2/5. Priority awaits specialist review."
+        }
+      ]
+    },
     "carrier": {
       "units": 2,
       "occurrences": 2,
@@ -1307,20 +1839,23 @@
       ]
     },
     "ci": {
-      "units": 37,
-      "occurrences": 39,
+      "units": 44,
+      "occurrences": 46,
       "projects": [
         "biz-kit",
         "estate",
+        "euler-powers",
         "finite-kernels",
         "fujimoto",
         "hawala",
         "ida",
         "lean-goose",
         "mandelbrot",
+        "math-homelab",
         "school-ops",
         "spruce-goose",
-        "traffic"
+        "traffic",
+        "tui-story"
       ],
       "examples": [
         {
@@ -1398,14 +1933,19 @@
       ]
     },
     "conformance": {
-      "units": 16,
-      "occurrences": 17,
+      "units": 31,
+      "occurrences": 32,
       "projects": [
         "biz-kit",
         "estate",
+        "even-cycle-calculus",
         "finite-kernels",
+        "langlands",
         "lean-goose",
+        "lean-rust",
+        "llm-kernel",
         "spruce-goose",
+        "tclmesh",
         "traffic"
       ],
       "examples": [
@@ -1551,12 +2091,16 @@
       ]
     },
     "counterexample": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 16,
+      "occurrences": 16,
       "projects": [
+        "arithmetic-bicycle",
         "biz-kit",
         "ida",
-        "spruce-goose"
+        "math-homelab",
+        "spruce-goose",
+        "tiling",
+        "vizing-support"
       ],
       "examples": [
         {
@@ -1694,12 +2238,17 @@
       ]
     },
     "critical-point": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "mandelbrot"
       ],
       "examples": [
+        {
+          "unit": "project/mandelbrot/contribution",
+          "surface": "critical-orbit",
+          "excerpt": "Exact degree-seven critical-orbit certificate"
+        },
         {
           "unit": "project/mandelbrot/overview/1",
           "surface": "critical point",
@@ -1738,8 +2287,8 @@
       ]
     },
     "crosswalk": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 29,
+      "occurrences": 31,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -1780,6 +2329,11 @@
           "excerpt": "A source-controlled curriculum and assessment authoring system, with reproducible practice forms, explicit prerequisites and reviewable readiness criteria."
         },
         {
+          "unit": "project/school-ops/contribution",
+          "surface": "curriculum",
+          "excerpt": "Source-bound curriculum and assessment gates"
+        },
+        {
           "unit": "project/school-ops/overview/1",
           "surface": "outcomes",
           "excerpt": "SchoolOps organizes learning from outcomes through units, lessons and assessments, with stable IDs and readiness rules. It separates draft material from reviewed material and keeps individual learner records outside the public repository."
@@ -1788,11 +2342,6 @@
           "unit": "project/school-ops/stack/2",
           "surface": "Curriculum",
           "excerpt": "Curriculum tooling"
-        },
-        {
-          "unit": "project/school-ops/claim/1/title",
-          "surface": "Curriculum",
-          "excerpt": "Curriculum evidence model"
         }
       ]
     },
@@ -1826,14 +2375,23 @@
       ]
     },
     "cycle": {
-      "units": 16,
-      "occurrences": 19,
+      "units": 48,
+      "occurrences": 53,
       "projects": [
+        "arithmetic-bicycle",
+        "chord-diagram-symbols",
+        "even-cycle-calculus",
         "finite-kernels",
+        "finite-swarm",
         "fujimoto",
+        "graph-product-ring",
+        "hypercube-cycles",
+        "julia-oracles",
         "mandelbrot",
         "math-vizops",
-        "traffic"
+        "traffic",
+        "vizing-support",
+        "z-spine"
       ],
       "examples": [
         {
@@ -1842,19 +2400,19 @@
           "excerpt": "Source-bound mathematical visualization: Mandelbrot wake cycles, ray-address atlases and Rauzy torus evidence."
         },
         {
-          "unit": "index/41.12/description",
-          "surface": "cycles",
-          "excerpt": "Exact preperiods and cycles over selectable small prime fields."
-        },
-        {
-          "unit": "help/poster-field-orbit/what",
+          "unit": "project/arithmetic-bicycle/deck",
           "surface": "cycle",
-          "excerpt": "The diagram shows residues visited by x ↦ x² + c modulo a prime, distinguishing the tail and eventual cycle."
+          "excerpt": "Modular cut–cycle intersections of integer representations."
         },
         {
-          "unit": "help/orbit-c/why",
+          "unit": "project/arithmetic-bicycle/overview/1",
+          "surface": "cycle",
+          "excerpt": "Modular cut–cycle intersections of integer representations."
+        },
+        {
+          "unit": "project/finite-swarm/scope_note",
           "surface": "cycles",
-          "excerpt": "Compare how the same finite state space yields different tails and cycles."
+          "excerpt": "Finite cycles or rational alignment models are not classical flocking or convergence theorems."
         }
       ]
     },
@@ -1927,8 +2485,8 @@
       ]
     },
     "deontic-logic": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "ida"
       ],
@@ -1942,11 +2500,6 @@
           "unit": "policy/claim_kinds/8/label",
           "surface": "obligation",
           "excerpt": "Open obligation"
-        },
-        {
-          "unit": "index/project/ida",
-          "surface": "obligation",
-          "excerpt": "Context, obligation and provenance."
         }
       ]
     },
@@ -2047,14 +2600,24 @@
       ]
     },
     "domain-authority": {
-      "units": 28,
-      "occurrences": 29,
+      "units": 56,
+      "occurrences": 57,
       "projects": [
         "biz-kit",
+        "chord-diagram-symbols",
+        "dispatch-client",
         "estate",
         "hawala",
         "ida",
+        "julia-oracles",
         "lean-goose",
+        "lean-ocaml",
+        "math-homelab",
+        "objective-review",
+        "semantic-oracle",
+        "senad-multisig",
+        "sprucegoose-platform",
+        "tclmesh",
         "workflo"
       ],
       "examples": [
@@ -2105,8 +2668,8 @@
       ]
     },
     "doubling": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -2163,6 +2726,34 @@
         }
       ]
     },
+    "elementary-flip-f1": {
+      "units": 1,
+      "occurrences": 1,
+      "projects": [
+        "arborescent-tangles"
+      ],
+      "examples": [
+        {
+          "unit": "project/arborescent-tangles/highlight",
+          "surface": "F1",
+          "excerpt": "For the specified connected-tree presentation grammar, F1/F2 generate a subgroup of size at most four and an exact restricted quotient series."
+        }
+      ]
+    },
+    "elementary-flip-f2": {
+      "units": 1,
+      "occurrences": 1,
+      "projects": [
+        "arborescent-tangles"
+      ],
+      "examples": [
+        {
+          "unit": "project/arborescent-tangles/highlight",
+          "surface": "F2",
+          "excerpt": "For the specified connected-tree presentation grammar, F1/F2 generate a subgroup of size at most four and an exact restricted quotient series."
+        }
+      ]
+    },
     "elixir-tool": {
       "units": 2,
       "occurrences": 3,
@@ -2197,8 +2788,8 @@
       ]
     },
     "emitter": {
-      "units": 7,
-      "occurrences": 9,
+      "units": 9,
+      "occurrences": 11,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -2275,8 +2866,8 @@
       ]
     },
     "escape-time": {
-      "units": 10,
-      "occurrences": 12,
+      "units": 40,
+      "occurrences": 52,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -2335,12 +2926,18 @@
       ]
     },
     "exact-arithmetic": {
-      "units": 9,
-      "occurrences": 9,
+      "units": 17,
+      "occurrences": 17,
       "projects": [
+        "euler-powers",
         "finite-kernels",
         "fujimoto",
-        "hawala"
+        "golden-normality",
+        "hawala",
+        "julia-oracles",
+        "llm-kernel",
+        "mandelbrot",
+        "math-vizops"
       ],
       "examples": [
         {
@@ -2524,15 +3121,24 @@
       ]
     },
     "finite-certificate": {
-      "units": 40,
-      "occurrences": 41,
+      "units": 63,
+      "occurrences": 64,
       "projects": [
         "biz-kit",
+        "bulb-ford",
+        "cartesian-support-rank",
+        "euler-powers",
+        "even-cycle-calculus",
         "finite-kernels",
         "fujimoto",
+        "julia-oracles",
         "mandelbrot",
+        "math-homelab",
         "math-vizops",
         "pisot",
+        "s-adic-pisot",
+        "tensor-multiplication",
+        "tiling",
         "traffic"
       ],
       "examples": [
@@ -2613,12 +3219,19 @@
       ]
     },
     "finite-search": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 18,
+      "occurrences": 18,
       "projects": [
+        "arborescent-tangles",
+        "chord-diagram-symbols",
+        "euler-powers",
+        "even-cycle-calculus",
         "finite-kernels",
+        "hypercube-cycles",
         "mandelbrot",
-        "math-vizops"
+        "math-vizops",
+        "vizing-domination",
+        "vizing-support"
       ],
       "examples": [
         {
@@ -2627,25 +3240,36 @@
           "excerpt": "A finite computed fact is not a proof of the consumer's theorem. A search cap is not a negative result; consumers must identify and justify their theorem adapters."
         },
         {
-          "unit": "help/atlas-tables/what",
+          "unit": "project/euler-powers/overview/2",
           "surface": "enumeration",
-          "excerpt": "Choose counts (formula vs enumeration), catalogue lists, kneading (binary itinerary), tuning (address substitution) or separated density (rational share and residue for a prefix)."
+          "excerpt": "Native arbitrary-precision arithmetic, independent Python enumeration and Lean plan/receipt checks distinguish actual coverage from a proposed plan."
         },
         {
-          "unit": "normalization/finite-kernels/limit",
-          "surface": "search cap",
-          "excerpt": "A search cap is not a negative result or an analytic theorem."
+          "unit": "project/even-cycle-calculus/stack/3",
+          "surface": "enumeration",
+          "excerpt": "Exact enumeration"
+        },
+        {
+          "unit": "project/vizing-domination/deck",
+          "surface": "bounded search",
+          "excerpt": "Cartesian domination, exact witness identities and bounded search."
         }
       ]
     },
     "finite-state": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 5,
+      "occurrences": 5,
       "projects": [
         "finite-kernels",
+        "s-adic-pisot",
         "traffic"
       ],
       "examples": [
+        {
+          "unit": "project/s-adic-pisot/source/claims/note",
+          "surface": "finite-domain",
+          "excerpt": "Imported, finite-domain and repository-proved results kept distinct."
+        },
         {
           "unit": "help/poster-field-orbit/why",
           "surface": "finite state space",
@@ -2660,23 +3284,19 @@
           "unit": "help/orbit-grid/why",
           "surface": "finite states",
           "excerpt": "Shows which finite states the orbit visits, not positions in a continuous parameter plane."
-        },
-        {
-          "unit": "help/bml-grid/why",
-          "surface": "finite state space",
-          "excerpt": "Changing dimensions changes the finite state space and wrap lengths."
         }
       ]
     },
     "finite-vs-unbounded": {
-      "units": 11,
-      "occurrences": 11,
+      "units": 14,
+      "occurrences": 14,
       "projects": [
         "biz-kit",
         "estate",
         "finite-kernels",
         "lean-goose",
-        "spruce-goose"
+        "spruce-goose",
+        "vizing-domination"
       ],
       "examples": [
         {
@@ -2782,11 +3402,13 @@
       ]
     },
     "formal-verification": {
-      "units": 9,
-      "occurrences": 9,
+      "units": 11,
+      "occurrences": 11,
       "projects": [
         "estate",
+        "euler-powers",
         "ida",
+        "isnad-graph",
         "pisot"
       ],
       "examples": [
@@ -2875,20 +3497,31 @@
       ]
     },
     "gate": {
-      "units": 28,
-      "occurrences": 28,
+      "units": 44,
+      "occurrences": 44,
       "projects": [
         "biz-kit",
+        "crypto-composer",
         "estate",
         "finite-kernels",
         "hawala",
         "ida",
         "lean-goose",
+        "llm-kernel",
         "mandelbrot",
         "math-vizops",
+        "novelty-lab",
+        "objective-review",
         "pisot",
+        "school-ops",
+        "senad-multisig",
         "spruce-goose",
-        "traffic"
+        "sprucegoose-platform",
+        "tclmesh",
+        "tensor-multiplication",
+        "traffic",
+        "vizing-domination",
+        "z-spine"
       ],
       "examples": [
         {
@@ -2958,12 +3591,15 @@
       ]
     },
     "git-object": {
-      "units": 11,
-      "occurrences": 11,
+      "units": 17,
+      "occurrences": 17,
       "projects": [
         "fujimoto",
+        "isnad-graph",
         "mandelbrot",
+        "math-homelab",
         "pisot",
+        "the-bridge",
         "workflo"
       ],
       "examples": [
@@ -3020,15 +3656,27 @@
       ]
     },
     "graph": {
-      "units": 20,
-      "occurrences": 20,
+      "units": 74,
+      "occurrences": 75,
       "projects": [
+        "cartesian-support-rank",
+        "chord-diagram-symbols",
+        "crypto-composer",
+        "even-cycle-calculus",
         "finite-kernels",
         "fujimoto",
+        "graph-product-ring",
+        "hypercube-cycles",
+        "isnad-graph",
         "mandelbrot",
         "math-vizops",
         "pisot",
-        "traffic"
+        "tiling",
+        "traffic",
+        "tui-story",
+        "vizing-domination",
+        "vizing-support",
+        "z-spine"
       ],
       "examples": [
         {
@@ -3190,12 +3838,14 @@
       ]
     },
     "hash-digest": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 9,
+      "occurrences": 10,
       "projects": [
         "mandelbrot",
         "math-vizops",
+        "novelty-lab",
         "pisot",
+        "tclmesh",
         "workflo"
       ],
       "examples": [
@@ -3215,9 +3865,9 @@
           "excerpt": "Successful archived site build; the atlas HTML and manifest are digest-pinned in island provenance."
         },
         {
-          "unit": "help/atlas-provenance/why",
-          "surface": "hash",
-          "excerpt": "The full recovered hash matches the recorded stamp prefix; no new Mojo run or theorem proof is claimed."
+          "unit": "project/novelty-lab/overview/2",
+          "surface": "content-addressed",
+          "excerpt": "Exact hypotheses, falsification controls, reviewed proof boundaries and content-addressed records separate discovery from promotion."
         }
       ]
     },
@@ -3447,11 +4097,12 @@
       ]
     },
     "invariant": {
-      "units": 8,
-      "occurrences": 8,
+      "units": 11,
+      "occurrences": 11,
       "projects": [
         "estate",
         "finite-kernels",
+        "graph-product-ring",
         "hawala",
         "pisot",
         "traffic"
@@ -3563,10 +4214,12 @@
       ]
     },
     "kernel-check": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 11,
+      "occurrences": 11,
       "projects": [
         "lean-goose",
+        "lean-ocaml",
+        "lean-rust",
         "pisot"
       ],
       "examples": [
@@ -3633,8 +4286,8 @@
       ]
     },
     "landing": {
-      "units": 7,
-      "occurrences": 7,
+      "units": 11,
+      "occurrences": 11,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -3750,17 +4403,31 @@
       ]
     },
     "lean": {
-      "units": 35,
-      "occurrences": 37,
+      "units": 71,
+      "occurrences": 73,
       "projects": [
+        "arborescent-tangles",
+        "arithmetic-bicycle",
         "biz-kit",
         "estate",
+        "euler-powers",
+        "even-cycle-calculus",
         "finite-kernels",
+        "finite-swarm",
         "fujimoto",
+        "golden-normality",
+        "graph-product-ring",
         "hawala",
         "ida",
+        "isnad-graph",
+        "langlands",
         "lean-goose",
+        "lean-ocaml",
+        "lean-rust",
+        "llm-kernel",
+        "novelty-lab",
         "pisot",
+        "tclmesh",
         "traffic"
       ],
       "examples": [
@@ -3787,8 +4454,8 @@
       ]
     },
     "literal-family": {
-      "units": 7,
-      "occurrences": 8,
+      "units": 8,
+      "occurrences": 9,
       "projects": [
         "pisot"
       ],
@@ -3799,6 +4466,11 @@
           "excerpt": "Repository-proved pure discrete complex L² spectrum for the literal family, k ≥ 2, for every shift-invariant Borel probability."
         },
         {
+          "unit": "project/pisot/contribution",
+          "surface": "literal substitution",
+          "excerpt": "Pure discrete spectrum for a literal substitution family"
+        },
+        {
           "unit": "project/pisot/overview/2",
           "surface": "literal three-letter family",
           "excerpt": "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
@@ -3807,11 +4479,6 @@
           "unit": "index/41.11/title",
           "surface": "Literal substitution",
           "excerpt": "Literal substitution explorer"
-        },
-        {
-          "unit": "help/poster-substitution/title",
-          "surface": "Literal substitution",
-          "excerpt": "Literal substitution"
         }
       ]
     },
@@ -3961,9 +4628,10 @@
       ]
     },
     "maturity": {
-      "units": 11,
-      "occurrences": 11,
+      "units": 13,
+      "occurrences": 13,
       "projects": [
+        "crypto-composer",
         "fujimoto",
         "hawala",
         "school-ops",
@@ -4046,6 +4714,21 @@
         }
       ]
     },
+    "misiurewicz": {
+      "units": 1,
+      "occurrences": 1,
+      "projects": [
+        "mandelbrot",
+        "math-vizops"
+      ],
+      "examples": [
+        {
+          "unit": "help/atlas-snapshot-principal-misiurewicz-1-3/title",
+          "surface": "Misiurewicz point",
+          "excerpt": "Principal 1/3 Misiurewicz point"
+        }
+      ]
+    },
     "mlc": {
       "units": 1,
       "occurrences": 1,
@@ -4081,6 +4764,30 @@
           "unit": "project/spruce-goose/claim/1/title",
           "surface": "Model-based testing",
           "excerpt": "Model-based testing and trace validation"
+        }
+      ]
+    },
+    "modular-bicycle-tower": {
+      "units": 3,
+      "occurrences": 3,
+      "projects": [
+        "arithmetic-bicycle"
+      ],
+      "examples": [
+        {
+          "unit": "project/arithmetic-bicycle/highlight",
+          "surface": "bicycle orders",
+          "excerpt": "Two rank-two realizations with identical arithmetic-matroid data have bicycle orders 1 and 5 modulo both 5 and 10."
+        },
+        {
+          "unit": "project/arithmetic-bicycle/scope_note",
+          "surface": "realization-invariance",
+          "excerpt": "The original realization-invariance conjecture is refuted; the repaired theorem requires essential surjective realizations."
+        },
+        {
+          "unit": "project/arithmetic-bicycle/boundary",
+          "surface": "realization-invariance",
+          "excerpt": "The original realization-invariance conjecture is refuted; the repaired theorem requires essential surjective realizations."
         }
       ]
     },
@@ -4139,13 +4846,17 @@
       ]
     },
     "mojo-tool": {
-      "units": 7,
-      "occurrences": 7,
+      "units": 11,
+      "occurrences": 11,
       "projects": [
+        "euler-powers",
         "finite-kernels",
+        "finite-swarm",
+        "julia-oracles",
         "mandelbrot",
         "math-vizops",
-        "pisot"
+        "pisot",
+        "s-adic-pisot"
       ],
       "examples": [
         {
@@ -4214,9 +4925,10 @@
       ]
     },
     "mutation-testing": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
+        "dispatch-client",
         "spruce-goose"
       ],
       "examples": [
@@ -4234,6 +4946,11 @@
           "unit": "project/spruce-goose/source/readme/note",
           "surface": "mutant",
           "excerpt": "Tests, mutant controls and no-proof disclaimer."
+        },
+        {
+          "unit": "project/dispatch-client/claim/2/text",
+          "surface": "mutation",
+          "excerpt": "The integration decision preserves original mutation identities and offline intent while platform-owned storage and admission remain separate."
         }
       ]
     },
@@ -4326,13 +5043,16 @@
       ]
     },
     "numerical": {
-      "units": 37,
-      "occurrences": 37,
+      "units": 78,
+      "occurrences": 85,
       "projects": [
+        "bulb-ford",
         "fujimoto",
+        "julia-oracles",
         "mandelbrot",
         "math-vizops",
-        "pisot"
+        "pisot",
+        "tensor-multiplication"
       ],
       "examples": [
         {
@@ -4358,8 +5078,8 @@
       ]
     },
     "numerical-trace": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 5,
+      "occurrences": 5,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -4426,11 +5146,17 @@
       ]
     },
     "oracle": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 16,
+      "occurrences": 16,
       "projects": [
+        "chord-diagram-symbols",
+        "even-cycle-calculus",
         "finite-kernels",
-        "hawala"
+        "hawala",
+        "julia-oracles",
+        "lean-rust",
+        "semantic-oracle",
+        "tui-story"
       ],
       "examples": [
         {
@@ -4447,12 +5173,17 @@
           "unit": "project/hawala/scope_note",
           "surface": "reference model",
           "excerpt": "Experimental, non-operational reference model; formal gate did not pass."
+        },
+        {
+          "unit": "project/even-cycle-calculus/overview/2",
+          "surface": "oracles",
+          "excerpt": "The method isolates collisions in the folded distinguished coordinate, then compares exact finite word counts with graph and matching oracles."
         }
       ]
     },
     "orbit": {
-      "units": 32,
-      "occurrences": 32,
+      "units": 80,
+      "occurrences": 89,
       "projects": [
         "finite-kernels",
         "mandelbrot",
@@ -4471,14 +5202,14 @@
           "excerpt": "Exact finite-field orbit census and certificate contracts; current CI and polyglot gates passed."
         },
         {
+          "unit": "project/finite-kernels/contribution",
+          "surface": "orbit",
+          "excerpt": "Exact orbit census and certificate contracts"
+        },
+        {
           "unit": "project/finite-kernels/claim/1/text",
           "surface": "orbit",
           "excerpt": "The documented packages provide finite arithmetic, exact matrix operations, polynomials, finite graph/automata tools and orbit replay. Python reference implementations are explicitly subordinate where they overlap Mojo."
-        },
-        {
-          "unit": "project/finite-kernels/claim/2/title",
-          "surface": "orbit",
-          "excerpt": "Prime-field orbit contract"
         }
       ]
     },
@@ -4584,8 +5315,8 @@
       ]
     },
     "parameter-plane": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 30,
+      "occurrences": 30,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -4600,6 +5331,16 @@
           "unit": "help/atlas-plane/title",
           "surface": "Parameter plane",
           "excerpt": "Parameter plane"
+        },
+        {
+          "unit": "help/atlas-snapshot-more/what",
+          "surface": "dynamical plane",
+          "excerpt": "Expand the remaining source-bound numerical images, grouped by components, valley seams, points and the Julia dynamical plane. The golden-mean Siegel limit is not shown because the pinned inputs supply no finite limiting coordinate."
+        },
+        {
+          "unit": "help/atlas-snapshot-main-cardioid/what",
+          "surface": "Parameter-plane",
+          "excerpt": "Parameter-plane neighbourhood of the archived period-1 centre near 0 + 0i. The complete reduced root-ray key is 0/1. A 360-iteration numerical raster, not a certified boundary."
         }
       ]
     },
@@ -4642,10 +5383,12 @@
       ]
     },
     "period": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 7,
+      "occurrences": 7,
       "projects": [
         "finite-kernels",
+        "mandelbrot",
+        "math-vizops",
         "traffic"
       ],
       "examples": [
@@ -4672,21 +5415,33 @@
       ]
     },
     "pisot-number": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 12,
+      "occurrences": 12,
       "projects": [
-        "pisot"
+        "pisot",
+        "pisot-vijayaraghavan",
+        "s-adic-pisot"
       ],
       "examples": [
         {
-          "unit": "index/44.11/title",
+          "unit": "project/pisot-vijayaraghavan/title",
           "surface": "Pisot",
-          "excerpt": "Pisot torus-leaf viewer"
+          "excerpt": "Pisot–Vijayaraghavan problem"
         },
         {
-          "unit": "help/poster-upstream-orbit/why",
+          "unit": "project/pisot-vijayaraghavan/highlight",
           "surface": "Pisot",
-          "excerpt": "Compare translation and discrete return geometry; this is not a covering-degree or Pisot substitution proof."
+          "excerpt": "Under an expanding ratio limit α > 1 and exponential defect saving γ < 1, a fixed Hankel layer vanishes and α is Pisot."
+        },
+        {
+          "unit": "project/pisot-vijayaraghavan/contribution",
+          "surface": "Pisot",
+          "excerpt": "Conditional Pisot theorem under exponential defect"
+        },
+        {
+          "unit": "project/pisot-vijayaraghavan/claim/1/text",
+          "surface": "Pisot",
+          "excerpt": "For eventually positive integers with a_{n+1}/a_n → α > 1 and |a_n a_{n+2} − a_{n+1}²| = O(α^{γ n}), γ < 1, the least guaranteed vanishing Hankel size is floor(1/(1−γ))+2. The source derives a Pisot endpoint with degree below that size."
         }
       ]
     },
@@ -4936,21 +5691,47 @@
       ]
     },
     "proof": {
-      "units": 89,
-      "occurrences": 95,
+      "units": 175,
+      "occurrences": 184,
       "projects": [
+        "arithmetic-bicycle",
         "biz-kit",
+        "cartesian-support-rank",
+        "chord-diagram-symbols",
+        "crypto-composer",
         "estate",
+        "euler-powers",
+        "even-cycle-calculus",
         "finite-kernels",
+        "finite-swarm",
         "fujimoto",
+        "golden-normality",
+        "graph-product-ring",
         "hawala",
+        "hypercube-cycles",
         "ida",
+        "julia-oracles",
+        "langlands",
         "lean-goose",
+        "lean-ocaml",
+        "lean-rust",
+        "llm-kernel",
         "mandelbrot",
+        "math-homelab",
         "math-vizops",
+        "novelty-lab",
+        "objective-review",
         "pisot",
+        "pisot-vijayaraghavan",
+        "s-adic-pisot",
+        "semantic-oracle",
         "spruce-goose",
-        "traffic"
+        "tclmesh",
+        "tensor-multiplication",
+        "tiling",
+        "traffic",
+        "tui-story",
+        "z-spine"
       ],
       "examples": [
         {
@@ -4990,12 +5771,16 @@
       ]
     },
     "provenance": {
-      "units": 10,
-      "occurrences": 10,
+      "units": 14,
+      "occurrences": 14,
       "projects": [
+        "crypto-composer",
+        "dispatch-client",
         "estate",
         "ida",
+        "isnad-graph",
         "mandelbrot",
+        "math-homelab",
         "math-vizops",
         "school-ops",
         "workflo"
@@ -5101,15 +5886,48 @@
         }
       ]
     },
+    "pv-defect-window": {
+      "units": 4,
+      "occurrences": 5,
+      "projects": [
+        "pisot-vijayaraghavan"
+      ],
+      "examples": [
+        {
+          "unit": "project/pisot-vijayaraghavan/highlight",
+          "surface": "exponential defect",
+          "excerpt": "Under an expanding ratio limit α > 1 and exponential defect saving γ < 1, a fixed Hankel layer vanishes and α is Pisot."
+        },
+        {
+          "unit": "project/pisot-vijayaraghavan/contribution",
+          "surface": "exponential defect",
+          "excerpt": "Conditional Pisot theorem under exponential defect"
+        },
+        {
+          "unit": "project/pisot-vijayaraghavan/claim/1/text",
+          "surface": "Hankel size",
+          "excerpt": "For eventually positive integers with a_{n+1}/a_n → α > 1 and |a_n a_{n+2} − a_{n+1}²| = O(α^{γ n}), γ < 1, the least guaranteed vanishing Hankel size is floor(1/(1−γ))+2. The source derives a Pisot endpoint with degree below that size."
+        },
+        {
+          "unit": "project/pisot-vijayaraghavan/source/window/label",
+          "surface": "Exponential defect",
+          "excerpt": "Exponential defect window"
+        }
+      ]
+    },
     "python-tool": {
-      "units": 14,
-      "occurrences": 15,
+      "units": 21,
+      "occurrences": 22,
       "projects": [
         "estate",
+        "euler-powers",
         "finite-kernels",
         "ida",
+        "langlands",
         "lean-goose",
+        "llm-kernel",
         "math-vizops",
+        "pisot-vijayaraghavan",
         "school-ops",
         "traffic"
       ],
@@ -5167,8 +5985,8 @@
       ]
     },
     "queue-service": {
-      "units": 8,
-      "occurrences": 10,
+      "units": 7,
+      "occurrences": 9,
       "projects": [
         "traffic"
       ],
@@ -5184,20 +6002,20 @@
           "excerpt": "Close remaining general-species bounds and connect protected cyclic queues to verified delay and service contracts."
         },
         {
-          "unit": "index/project/traffic",
-          "surface": "queue",
-          "excerpt": "Discrete traffic and queue models."
-        },
-        {
           "unit": "help/bml-rule/what",
           "surface": "queues",
           "excerpt": "Classic moves a car into a cell empty before its half-step; Train also permits queues or a full straight ring to move together."
+        },
+        {
+          "unit": "help/city-density/why",
+          "surface": "delay",
+          "excerpt": "Changes loading and random delay; this is a finite simulation, not observed driving behavior."
         }
       ]
     },
     "quint-tool": {
-      "units": 21,
-      "occurrences": 21,
+      "units": 22,
+      "occurrences": 22,
       "projects": [
         "biz-kit",
         "estate",
@@ -5205,6 +6023,7 @@
         "ida",
         "lean-goose",
         "spruce-goose",
+        "tclmesh",
         "traffic"
       ],
       "examples": [
@@ -5279,10 +6098,11 @@
       ]
     },
     "rational": {
-      "units": 8,
-      "occurrences": 8,
+      "units": 10,
+      "occurrences": 10,
       "projects": [
         "finite-kernels",
+        "finite-swarm",
         "fujimoto",
         "mandelbrot",
         "math-vizops"
@@ -5299,14 +6119,14 @@
           "excerpt": "Interactive numerical Mandelbrot backdrop, schematic characteristic rays and exact fractions."
         },
         {
-          "unit": "help/poster-mandelbrot-wake/why",
-          "surface": "Exact fractions",
-          "excerpt": "Exact fractions describe the finite combinatorics; the raster, root location and ray strokes are numerical or schematic."
+          "unit": "project/finite-swarm/stack/2",
+          "surface": "rationals",
+          "excerpt": "Exact rationals"
         },
         {
-          "unit": "help/wake-raster/why",
-          "surface": "exact fractions",
-          "excerpt": "Use the exact fractions and cycle beside it for combinatorics; the image is not a membership or landing proof."
+          "unit": "project/finite-swarm/claim/1/text",
+          "surface": "rationals",
+          "excerpt": "The architecture treats rationals as exact ordered values and finite fields as separately guarded modular domains, with independent reference semantics."
         }
       ]
     },
@@ -5479,13 +6299,18 @@
       ]
     },
     "receipt": {
-      "units": 8,
-      "occurrences": 8,
+      "units": 14,
+      "occurrences": 14,
       "projects": [
         "biz-kit",
         "estate",
+        "euler-powers",
         "finite-kernels",
-        "pisot"
+        "mandelbrot",
+        "math-vizops",
+        "pisot",
+        "vizing-domination",
+        "vizing-support"
       ],
       "examples": [
         {
@@ -5499,14 +6324,14 @@
           "excerpt": "Separates the historical receipt from integration verification."
         },
         {
-          "unit": "help/poster-evidence-gate/what",
+          "unit": "project/euler-powers/highlight",
           "surface": "receipts",
-          "excerpt": "Source and policy revisions, two simulated receipts and a verification gate."
+          "excerpt": "An 80-shard plan covers every positive ordered target height 2 through 320 with independently replayed native-search receipts."
         },
         {
-          "unit": "help/orbit-metrics/why",
-          "surface": "receipts",
-          "excerpt": "These are exact bounded computations, not analytic Mandelbrot or Mojo receipts."
+          "unit": "project/euler-powers/overview/2",
+          "surface": "receipt",
+          "excerpt": "Native arbitrary-precision arithmetic, independent Python enumeration and Lean plan/receipt checks distinguish actual coverage from a proposed plan."
         }
       ]
     },
@@ -5530,13 +6355,14 @@
       ]
     },
     "refinement": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 7,
+      "occurrences": 7,
       "projects": [
         "biz-kit",
         "lean-goose",
         "mandelbrot",
-        "spruce-goose"
+        "spruce-goose",
+        "tclmesh"
       ],
       "examples": [
         {
@@ -5826,8 +6652,8 @@
       ]
     },
     "scope-key": {
-      "units": 5,
-      "occurrences": 6,
+      "units": 6,
+      "occurrences": 7,
       "projects": [
         "ida"
       ],
@@ -5843,14 +6669,14 @@
           "excerpt": "A projection preserves every exact scope test iff the scope key is constant on its fibers; conditional omission semantics."
         },
         {
+          "unit": "project/ida/contribution",
+          "surface": "exact scope",
+          "excerpt": "Fiber criterion for preserving exact scope tests"
+        },
+        {
           "unit": "project/ida/claim/1/text",
           "surface": "exact scope",
           "excerpt": "The source manuscript and its Lean appendix establish the exact scope-key factorization criterion and a native omission counterexample. Its semantic adequacy theorem assumes independent history completeness, report soundness and observation guards."
-        },
-        {
-          "unit": "project/ida/source/scope/label",
-          "surface": "exact scope",
-          "excerpt": "Context abstraction and exact scope"
         }
       ]
     },
@@ -5884,13 +6710,14 @@
       ]
     },
     "seed": {
-      "units": 14,
-      "occurrences": 14,
+      "units": 15,
+      "occurrences": 15,
       "projects": [
         "estate",
         "finite-kernels",
         "pisot",
         "school-ops",
+        "senad-multisig",
         "traffic"
       ],
       "examples": [
@@ -5905,14 +6732,14 @@
           "excerpt": "The formal scope declares nine deterministic tests plus 1,000 seeded traces of at most 40 transitions; a designated incorrect transition must violate the invariant. A bounded simulation is not an unbounded proof."
         },
         {
+          "unit": "project/senad-multisig/claim/2/text",
+          "surface": "seed",
+          "excerpt": "The crypto-agility component is a reviewed specification seed, not a demonstrated production implementation or interoperability result."
+        },
+        {
           "unit": "help/poster-bml/what",
           "surface": "seed",
           "excerpt": "East- and north-going cars on a periodic grid from a fixed seed."
-        },
-        {
-          "unit": "help/sigma-steps/why",
-          "surface": "seed",
-          "excerpt": "Inspect growth from the same seed; the displayed prefix may be shorter than the whole word."
         }
       ]
     },
@@ -6054,9 +6881,10 @@
       ]
     },
     "serialization": {
-      "units": 8,
-      "occurrences": 9,
+      "units": 9,
+      "occurrences": 10,
       "projects": [
+        "crypto-composer",
         "fujimoto",
         "mandelbrot",
         "math-vizops",
@@ -6074,20 +6902,20 @@
           "excerpt": "The successful site build recorded a rendered atlas. Its HTML and manifest are pinned; the recovered compact exact-section serialization matches the archived emitter digest prefix. No fresh emitter run or new theorem is claimed."
         },
         {
+          "unit": "project/crypto-composer/source/checker/note",
+          "surface": "schema",
+          "excerpt": "Typed schema/checker skeleton and stated remaining work."
+        },
+        {
           "unit": "help/atlas-download/title",
           "surface": "JSON",
           "excerpt": "Atlas JSON exports"
-        },
-        {
-          "unit": "help/atlas-download/what",
-          "surface": "JSON",
-          "excerpt": "Exact JSON downloads all seven recovered emitter sections; Full snapshot includes numerical placements, exclusions, raster metadata and provenance."
         }
       ]
     },
     "settlement": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "biz-kit",
         "hawala"
@@ -6107,11 +6935,6 @@
           "unit": "project/hawala/boundary",
           "surface": "final settlement",
           "excerpt": "No real funds, regulated wallet, custody, licensed network, hardware integration or final settlement capability is claimed. Not an instruction or recommendation to use the protocol for transactions; the proof gate is not accepted."
-        },
-        {
-          "unit": "index/project/hawala",
-          "surface": "settlement",
-          "excerpt": "Bilateral obligations and settlement models."
         }
       ]
     },
@@ -6187,17 +7010,52 @@
         }
       ]
     },
+    "soundness-completeness": {
+      "units": 5,
+      "occurrences": 5,
+      "projects": [
+        "arborescent-tangles",
+        "cartesian-support-rank"
+      ],
+      "examples": [
+        {
+          "unit": "project/cartesian-support-rank/scope_note",
+          "surface": "completeness",
+          "excerpt": "Observed maxima remain bounded witnesses; the general completeness reduction and additivity conjecture are open."
+        },
+        {
+          "unit": "project/cartesian-support-rank/boundary",
+          "surface": "completeness",
+          "excerpt": "Observed maxima remain bounded witnesses; the general completeness reduction and additivity conjecture are open."
+        },
+        {
+          "unit": "project/cartesian-support-rank/next",
+          "surface": "completeness",
+          "excerpt": "Prove edge-partition completeness before claiming product additivity."
+        },
+        {
+          "unit": "project/cartesian-support-rank/source/first/note",
+          "surface": "completeness",
+          "excerpt": "Six graphs, explicit checked witnesses and completeness caveat."
+        }
+      ]
+    },
     "source-bound": {
-      "units": 16,
-      "occurrences": 16,
+      "units": 24,
+      "occurrences": 24,
       "projects": [
         "biz-kit",
+        "bulb-ford",
         "estate",
         "finite-kernels",
         "fujimoto",
+        "lean-ocaml",
         "mandelbrot",
+        "math-homelab",
         "math-vizops",
-        "pisot"
+        "objective-review",
+        "pisot",
+        "school-ops"
       ],
       "examples": [
         {
@@ -6223,9 +7081,11 @@
       ]
     },
     "source-schema": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 8,
+      "occurrences": 8,
       "projects": [
+        "mandelbrot",
+        "math-vizops",
         "school-ops"
       ],
       "examples": [
@@ -6252,8 +7112,8 @@
       ]
     },
     "spectrum": {
-      "units": 4,
-      "occurrences": 5,
+      "units": 5,
+      "occurrences": 6,
       "projects": [
         "pisot"
       ],
@@ -6269,14 +7129,38 @@
           "excerpt": "Repository-proved pure discrete complex L² spectrum for the literal family, k ≥ 2, for every shift-invariant Borel probability."
         },
         {
+          "unit": "project/pisot/contribution",
+          "surface": "Pure discrete spectrum",
+          "excerpt": "Pure discrete spectrum for a literal substitution family"
+        },
+        {
           "unit": "project/pisot/overview/1",
           "surface": "spectral theorem",
           "excerpt": "A substitution replaces each letter by a finite word. The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from "
+        }
+      ]
+    },
+    "speculative-mass": {
+      "units": 3,
+      "occurrences": 3,
+      "projects": [
+        "llm-kernel"
+      ],
+      "examples": [
+        {
+          "unit": "project/llm-kernel/highlight",
+          "surface": "target-distribution identity",
+          "excerpt": "The Lean source proves integer-mass conservation and a target-distribution identity for one-token speculative correction."
         },
         {
-          "unit": "project/pisot/claim/1/title",
-          "surface": "spectral theorem",
-          "excerpt": "A family-specific spectral theorem"
+          "unit": "project/llm-kernel/contribution",
+          "surface": "speculative-sampling mass identity",
+          "excerpt": "Exact speculative-sampling mass identity"
+        },
+        {
+          "unit": "project/llm-kernel/claim/1/text",
+          "surface": "target-distribution identity",
+          "excerpt": "The natural-number mass kernel proves conservation and the target-distribution identity under uniform tickets; this is not a full probabilistic decoder proof."
         }
       ]
     },
@@ -6295,11 +7179,12 @@
       ]
     },
     "state-machine": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 7,
+      "occurrences": 7,
       "projects": [
         "estate",
         "spruce-goose",
+        "sprucegoose-platform",
         "traffic"
       ],
       "examples": [
@@ -6359,8 +7244,8 @@
       ]
     },
     "substitution-word": {
-      "units": 14,
-      "occurrences": 14,
+      "units": 13,
+      "occurrences": 13,
       "projects": [
         "pisot"
       ],
@@ -6381,9 +7266,9 @@
           "excerpt": "Substitution dynamics"
         },
         {
-          "unit": "index/project/pisot",
-          "surface": "substitutions",
-          "excerpt": "Spectral theory of substitutions."
+          "unit": "help/poster-substitution/what",
+          "surface": "substitution",
+          "excerpt": "Each colored tile is a letter in a finite iterate of the substitution; only a bounded prefix is shown."
         }
       ]
     },
@@ -6413,6 +7298,32 @@
           "unit": "imported/demos/gridlock-city.html/151",
           "surface": "SUMO",
           "excerpt": "The theorems were run against the SUMO microscopic simulator (Krauß car following, real lanes, kept-clear junctions, signals) on these six maps. Each map had one hour of random trips at 900, 1800 and 3600 veh/h, with three seeds, run once with fixed routes and once with SUMO's rerouting: 108 runs."
+        }
+      ]
+    },
+    "supporting-evidence": {
+      "units": 3,
+      "occurrences": 3,
+      "projects": [
+        "bulb-ford",
+        "llm-kernel",
+        "vizing-domination"
+      ],
+      "examples": [
+        {
+          "unit": "project/bulb-ford/source/scope/label",
+          "surface": "evidence boundary",
+          "excerpt": "Exact/numerical evidence boundary"
+        },
+        {
+          "unit": "project/vizing-domination/source/broom/note",
+          "surface": "nonclaims",
+          "excerpt": "Infinite family, exact minimum sets and precise nonclaims."
+        },
+        {
+          "unit": "project/llm-kernel/source/acceptance/note",
+          "surface": "nonclaims",
+          "excerpt": "Fresh Lean/Python comparison and one-token nonclaims."
         }
       ]
     },
@@ -6515,9 +7426,9 @@
           "excerpt": "Keep public communication separate from authenticated member operations; obtain fresh mock-host and integration evidence for the reviewed revision."
         },
         {
-          "unit": "project/workflo/overview/2",
-          "surface": "mock-host",
-          "excerpt": "The project is useful as a practical frontend example of provenance: it vendors shared browser modules with commit and digest metadata, and its described tests include drift checks and a mock-host browser path."
+          "unit": "project/workflo/contribution",
+          "surface": "Host-backed",
+          "excerpt": "Host-backed cooperative task boards"
         }
       ]
     },
@@ -6637,9 +7548,9 @@
           "excerpt": "Connect exact overlap constraints to global layering certificates, then validate modeled tolerances against matched paper coupons."
         },
         {
-          "unit": "project/fujimoto/overview/2",
+          "unit": "project/fujimoto/contribution",
           "surface": "calibration",
-          "excerpt": "A manufacturing calibration model tracks additive mark residuals through finite fold sequences. The paper-motif lab compares nonstructural 7-, 9-, 12- and 30-sided specimens; its source-bound local witness is not a motion simulation or proof of global folding."
+          "excerpt": "Conditional fold-error and calibration bounds"
         }
       ]
     },
@@ -6770,8 +7681,8 @@
       ]
     },
     "traffic-net": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "traffic"
       ],
@@ -6787,14 +7698,14 @@
           "excerpt": "A reusable formal traffic-net model; 26,650 ticks reported in cross-language replay in the roundabout integration."
         },
         {
+          "unit": "project/traffic/contribution",
+          "surface": "traffic-net",
+          "excerpt": "Reusable formal traffic-net semantics"
+        },
+        {
           "unit": "project/traffic/overview/1",
           "surface": "net abstraction",
           "excerpt": "Traffic cellular automata give a finite setting for distinguishing existence of jams, universal movement properties and probability of eventual gridlock. A general net abstraction represents routes, gates and merge order across several models."
-        },
-        {
-          "unit": "project/traffic/claim/1/text",
-          "surface": "net model",
-          "excerpt": "The net model proves the gridlock criterion, a blocker cycle in every gridlock, per-class conservation and a finite free-flow recurrence criterion. The roundabout integration proves capacity WH, gridlock population results and the coprime frontier case."
         }
       ]
     },
@@ -6823,8 +7734,8 @@
       ]
     },
     "tuning": {
-      "units": 5,
-      "occurrences": 7,
+      "units": 6,
+      "occurrences": 8,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -6926,6 +7837,20 @@
           "unit": "imported/demos/mechanical-metamaterials.html/100",
           "surface": "pleat_width",
           "excerpt": "pleat_width"
+        }
+      ]
+    },
+    "two-resolution-calculus": {
+      "units": 1,
+      "occurrences": 1,
+      "projects": [
+        "even-cycle-calculus"
+      ],
+      "examples": [
+        {
+          "unit": "project/even-cycle-calculus/contribution",
+          "surface": "Two-resolution formula",
+          "excerpt": "Two-resolution formula for near-top support"
         }
       ]
     },
@@ -7037,12 +7962,15 @@
       ]
     },
     "vendoring": {
-      "units": 12,
-      "occurrences": 12,
+      "units": 17,
+      "occurrences": 17,
       "projects": [
         "biz-kit",
         "fujimoto",
+        "isnad-graph",
         "lean-goose",
+        "lean-rust",
+        "mandelbrot",
         "math-vizops",
         "pisot",
         "traffic",
@@ -7131,11 +8059,16 @@
       ]
     },
     "witness": {
-      "units": 9,
-      "occurrences": 10,
+      "units": 27,
+      "occurrences": 28,
       "projects": [
+        "cartesian-support-rank",
         "fujimoto",
-        "mandelbrot"
+        "mandelbrot",
+        "s-adic-pisot",
+        "tiling",
+        "vizing-domination",
+        "vizing-support"
       ],
       "examples": [
         {
@@ -7144,19 +8077,19 @@
           "excerpt": "For A₄,₁(C) = Q₅(C) − Q₄(C), the residual factor F₇ supplies seven distinct algebraic roots of exact type (4,1). Integer division establishes membership; mod-5 witnesses certify squarefreeness and collision exclusions within the stated horizon."
         },
         {
-          "unit": "help/motif-policy/what",
+          "unit": "project/s-adic-pisot/overview/2",
           "surface": "witness",
-          "excerpt": "Automatic selects a source witness; A/B or alternating C/D test a specific order. Reverse flips the layer order and M/V assignment."
+          "excerpt": "The authored addition is the explicit realization and witness for the unaccelerated map; the known acceleration result is not appropriated."
         },
         {
-          "unit": "help/motif-policy/why",
+          "unit": "project/s-adic-pisot/claim/1/text",
           "surface": "witness",
-          "excerpt": "A refused chosen witness need not rule out another; all checks are local and zero-thickness."
+          "excerpt": "Theorem S and its bounded-remainder corollary apply to the specified sorted map and realization, using the imported results and the finite witness."
         },
         {
-          "unit": "normalization/mandelbrot/how",
-          "surface": "witnesses",
-          "excerpt": "Use integer division and modular witnesses on the exact degree-seven residual divisor for type (4,1)."
+          "unit": "project/s-adic-pisot/source/selmer/note",
+          "surface": "witness",
+          "excerpt": "Explicit map, imported BST results, finite witness and novelty boundary."
         }
       ]
     },
@@ -7181,6 +8114,20 @@
           "unit": "project/pisot/source/family-receipt/label",
           "surface": "Canonical-measure",
           "excerpt": "Canonical-measure review packet"
+        }
+      ]
+    },
+    "z-spine": {
+      "units": 1,
+      "occurrences": 1,
+      "projects": [
+        "z-spine"
+      ],
+      "examples": [
+        {
+          "unit": "project/z-spine/title",
+          "surface": "Z-spine",
+          "excerpt": "Z-spine graph research"
         }
       ]
     }
@@ -7231,6 +8178,24 @@
         }
       ]
     },
+    "AI": {
+      "units": 3,
+      "disposition": "Artificial intelligence; the dispatch-client source distinguishes machine inference from a participant declaration.",
+      "examples": [
+        {
+          "unit": "project/dispatch-client/highlight",
+          "excerpt": "Participant declarations, observations, external notices and AI inferences remain distinct; offline intent is not erased by cache expiry."
+        },
+        {
+          "unit": "project/dispatch-client/claim/1/text",
+          "excerpt": "An AI inference cannot overwrite a participant declaration; visible facts state source and freshness."
+        },
+        {
+          "unit": "project/dispatch-client/source/four/note",
+          "excerpt": "Participant authority, observations and AI boundary."
+        }
+      ]
+    },
     "AND": {
       "units": 1,
       "disposition": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
@@ -7261,6 +8226,20 @@
         }
       ]
     },
+    "B320": {
+      "units": 2,
+      "disposition": "Euler-powers search-lane identifier, bounded integer heights 2–320; not a general theorem.",
+      "examples": [
+        {
+          "unit": "project/euler-powers/claim/1/text",
+          "excerpt": "The recorded B320 lane covers heights 2..320 via 80 contiguous small shards and compares actual native transcripts to an independent exact Python map."
+        },
+        {
+          "unit": "project/euler-powers/source/coverage/label",
+          "excerpt": "Complete B320 height coverage"
+        }
+      ]
+    },
     "BREAK": {
       "units": 1,
       "disposition": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
@@ -7268,6 +8247,40 @@
         {
           "unit": "imported/demos/gridlock-city.html/26",
           "excerpt": "BREAK DOWN A CAR"
+        }
+      ]
+    },
+    "BSD": {
+      "units": 2,
+      "disposition": "Birch and Swinnerton-Dyer conjecture, referenced by analogy only in tensor-multiplication; no claim of resolution.",
+      "examples": [
+        {
+          "unit": "project/tensor-multiplication/claim/2/text",
+          "excerpt": "The bounded source-state gate requires every edge of a formal square or hexagon to pass; training and BSD analogies are not theorem claims."
+        },
+        {
+          "unit": "project/tensor-multiplication/source/cells/note",
+          "excerpt": "Finite F5 model; local-to-global and BSD boundary."
+        }
+      ]
+    },
+    "BST": {
+      "units": 1,
+      "disposition": "Berthé–Steiner–Thuswaldner imported results in the Selmer proof; not a new result of this portfolio.",
+      "examples": [
+        {
+          "unit": "project/s-adic-pisot/source/selmer/note",
+          "excerpt": "Explicit map, imported BST results, finite witness and novelty boundary."
+        }
+      ]
+    },
+    "C14": {
+      "units": 1,
+      "disposition": "Ordinary cycle of length fourteen in the graph-product-ring source’s counting convention.",
+      "examples": [
+        {
+          "unit": "project/graph-product-ring/source/c14/label",
+          "excerpt": "Exact C14 cube correction"
         }
       ]
     },
@@ -7345,6 +8358,16 @@
         }
       ]
     },
+    "F5": {
+      "units": 1,
+      "disposition": "Finite field of five elements; the tensor finite-model notation.",
+      "examples": [
+        {
+          "unit": "project/tensor-multiplication/source/cells/note",
+          "excerpt": "Finite F5 model; local-to-global and BSD boundary."
+        }
+      ]
+    },
     "GREEN": {
       "units": 1,
       "disposition": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
@@ -7362,6 +8385,20 @@
         {
           "unit": "imported/demos/gridlock-city.html/61",
           "excerpt": "WHAT IS PROVED HERE"
+        }
+      ]
+    },
+    "HTTP": {
+      "units": 2,
+      "disposition": "Hypertext Transfer Protocol; interface/testing label in software records.",
+      "examples": [
+        {
+          "unit": "project/tui-story/source/mcp/note",
+          "excerpt": "Documented stdio and HTTP integration modes."
+        },
+        {
+          "unit": "project/the-bridge/source/validation/note",
+          "excerpt": "Historical production-build and 12 HTTP integration checks."
         }
       ]
     },
@@ -7435,6 +8472,16 @@
         }
       ]
     },
+    "LLM": {
+      "units": 1,
+      "disposition": "Large language model; the bounded sampling and checking project title.",
+      "examples": [
+        {
+          "unit": "project/llm-kernel/title",
+          "excerpt": "LLM kernel lab"
+        }
+      ]
+    },
     "LOAD": {
       "units": 2,
       "disposition": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
@@ -7456,6 +8503,24 @@
         {
           "unit": "imported/demos/gridlock-city.html/79",
           "excerpt": "THE RULE: BML ON A MAP"
+        }
+      ]
+    },
+    "MCP": {
+      "units": 3,
+      "disposition": "Model Context Protocol, software interface designation in the graph project; distinct from mathematical proofs.",
+      "examples": [
+        {
+          "unit": "project/tui-story/highlight",
+          "excerpt": "The source describes the Elixir/Phoenix/Ash implementation of incremental concept entry, interactive graphs and headless MCP access."
+        },
+        {
+          "unit": "project/tui-story/stack/4",
+          "excerpt": "MCP"
+        },
+        {
+          "unit": "project/tui-story/claim/2/text",
+          "excerpt": "The documented headless MCP interface exposes the graph workflow; it provides no proof that a generated semantic relation is true."
         }
       ]
     },
@@ -7501,6 +8566,42 @@
         }
       ]
     },
+    "P2": {
+      "units": 3,
+      "disposition": "Contextual notation: quadratic coefficient label in bulb-Ford, two-vertex path in Vizing-support. No shared sense asserted.",
+      "examples": [
+        {
+          "unit": "project/bulb-ford/source/audit/note",
+          "excerpt": "P2 independent re-derivation, scoped novelty search and numerical boundaries."
+        },
+        {
+          "unit": "project/vizing-support/highlight",
+          "excerpt": "A three-vertex dominating set on P2 □ P4 falsifies the proposed four-vertex projection bound."
+        },
+        {
+          "unit": "project/vizing-support/claim/1/text",
+          "excerpt": "D={(0,2),(0,3),(1,0)} dominates P2 □ P4 and violates the proposed projection-support bound of 4."
+        }
+      ]
+    },
+    "P4": {
+      "units": 3,
+      "disposition": "Path graph on four vertices in the graph-product domination examples.",
+      "examples": [
+        {
+          "unit": "project/vizing-domination/highlight",
+          "excerpt": "For the reported broom family H_t, γ(P4 □ H_t)=2t and the designated unit-block Hall ratio is t−1, unbounded for t ≥ 3."
+        },
+        {
+          "unit": "project/vizing-support/highlight",
+          "excerpt": "A three-vertex dominating set on P2 □ P4 falsifies the proposed four-vertex projection bound."
+        },
+        {
+          "unit": "project/vizing-support/claim/1/text",
+          "excerpt": "D={(0,2),(0,3),(1,0)} dominates P2 □ P4 and violates the proposed projection-support bound of 4."
+        }
+      ]
+    },
     "PAUSE": {
       "units": 1,
       "disposition": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
@@ -7518,6 +8619,48 @@
         {
           "unit": "imported/demos/gridlock-city.html/167",
           "excerpt": "ANY PLACE: THE OSM API"
+        }
+      ]
+    },
+    "Q3": {
+      "units": 5,
+      "disposition": "Three-dimensional hypercube graph, in the edge-subset enumeration.",
+      "examples": [
+        {
+          "unit": "project/hypercube-cycles/highlight",
+          "excerpt": "All 4,096 spanning edge subsets of Q3 are enumerated; the minimum four-cycle counts at 10, 11 and 12 retained edges are 2, 4 and 6."
+        },
+        {
+          "unit": "project/hypercube-cycles/scope_note",
+          "excerpt": "An exhaustive Q3 envelope only; no uniform-dimensional supersaturation theorem."
+        },
+        {
+          "unit": "project/hypercube-cycles/boundary",
+          "excerpt": "An exhaustive Q3 envelope only; no uniform-dimensional supersaturation theorem."
+        }
+      ]
+    },
+    "Q7": {
+      "units": 2,
+      "disposition": "Seven-dimensional hypercube graph, in the exact cycle-count correction.",
+      "examples": [
+        {
+          "unit": "project/graph-product-ring/highlight",
+          "excerpt": "Exact independent counting gives 3,337,213,440 ordinary 14-cycles in Q7 and a positive full-support contribution 880,865,280."
+        },
+        {
+          "unit": "project/graph-product-ring/claim/1/text",
+          "excerpt": "The finite record rejects the old Q7 count and resulting negative seventh support coefficient under the stated cycle convention."
+        }
+      ]
+    },
+    "Q8": {
+      "units": 1,
+      "disposition": "Eight-dimensional hypercube graph, in the chord-pairing replay boundary.",
+      "examples": [
+        {
+          "unit": "project/chord-diagram-symbols/claim/1/text",
+          "excerpt": "The replay reports 593,859 pairings passing both predicates out of 2,027,025; it does not independently enumerate Q8 cycles."
         }
       ]
     },
@@ -7552,6 +8695,24 @@
         {
           "unit": "imported/demos/gridlock-city.html/109",
           "excerpt": "REAL TRAFFIC: R1–R5"
+        }
+      ]
+    },
+    "RNG": {
+      "units": 3,
+      "disposition": "Random-number generator; explicitly outside the finite mass identity.",
+      "examples": [
+        {
+          "unit": "project/llm-kernel/scope_note",
+          "excerpt": "Conditional on uniform tickets and the stated finite construction; no verified decoder, RNG, model-serving speedup or theorem-generation guarantee."
+        },
+        {
+          "unit": "project/llm-kernel/boundary",
+          "excerpt": "Conditional on uniform tickets and the stated finite construction; no verified decoder, RNG, model-serving speedup or theorem-generation guarantee."
+        },
+        {
+          "unit": "project/llm-kernel/claim/2/text",
+          "excerpt": "The source describes a gate compiling exact Lean modules and comparing their masses with Python; candidate speedups and RNG correctness remain outside the proof."
         }
       ]
     },
@@ -7663,6 +8824,20 @@
         }
       ]
     },
+    "TUI": {
+      "units": 2,
+      "disposition": "Terminal user interface; descriptive software title rather than a mathematical term.",
+      "examples": [
+        {
+          "unit": "project/tui-story/title",
+          "excerpt": "Semantic graph TUI"
+        },
+        {
+          "unit": "project/tui-story/claim/1/text",
+          "excerpt": "The source record describes the implemented Elixir graph/TUI migration and incremental relationship exploration."
+        }
+      ]
+    },
     "TURN": {
       "units": 1,
       "disposition": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
@@ -7670,6 +8845,20 @@
         {
           "unit": "imported/demos/gridlock-city.html/8",
           "excerpt": "TURN"
+        }
+      ]
+    },
+    "UI": {
+      "units": 2,
+      "disposition": "User interface; ordinary software terminology.",
+      "examples": [
+        {
+          "unit": "project/tui-story/next",
+          "excerpt": "Reconcile the UI with the newer semantic contract and validate advisory outputs."
+        },
+        {
+          "unit": "project/tui-story/stack/3",
+          "excerpt": "Terminal UI"
         }
       ]
     },
@@ -7710,6 +8899,20 @@
         {
           "unit": "imported/demos/gridlock-city.html/9",
           "excerpt": "ZOOM"
+        }
+      ]
+    },
+    "a_n": {
+      "units": 1,
+      "disposition": "Sequence notation for the eventually positive integer terms in the Pisot–Vijayaraghavan result.",
+      "examples": [
+        {
+          "unit": "project/pisot-vijayaraghavan/claim/1/text",
+          "excerpt": "For eventually positive integers with a_{n+1}/a_n → α > 1 and |a_n a_{n+2} − a_{n+1}²| = O(α^{γ n}), γ < 1, the least guaranteed vanishing Hankel size is floor(1/(1−γ))+2. The source derives a Pisot endpoint with degree below that size."
+        },
+        {
+          "unit": "project/pisot-vijayaraghavan/claim/1/text",
+          "excerpt": "For eventually positive integers with a_{n+1}/a_n → α > 1 and |a_n a_{n+2} − a_{n+1}²| = O(α^{γ n}), γ < 1, the least guaranteed vanishing Hankel size is floor(1/(1−γ))+2. The source derives a Pisot endpoint with degree below that size."
         }
       ]
     },

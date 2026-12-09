@@ -8,13 +8,13 @@ Portfolio records (including evidence/source prose), index/demo descriptions, ma
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-1409 source units across 14 projects, 10 demonstrations and 109 original help topics. 280 glossary entries: 261 uniquely matched, 19 supporting/background.
+2225 source units across 49 projects, 10 demonstrations and 143 original help topics. 291 glossary entries: 275 uniquely matched, 16 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
-| Established field term | 156 | 143 |
-| Project-specialized use | 54 | 51 |
-| Project-defined label | 50 | 48 |
+| Established field term | 156 | 145 |
+| Project-specialized use | 56 | 54 |
+| Project-defined label | 59 | 57 |
 | External tool / standard | 20 | 19 |
 | Needs review | 0 | 0 |
 
@@ -27,17 +27,52 @@ Counts are distinct matched entries per project context; a shared entry can occu
 | pisot | 34 | 9 | 7 | 4 | 0 | 54 |
 | fujimoto | 29 | 13 | 7 | 6 | 0 | 55 |
 | traffic | 22 | 17 | 3 | 5 | 0 | 47 |
-| mandelbrot | 42 | 11 | 16 | 3 | 0 | 72 |
+| mandelbrot | 46 | 13 | 16 | 3 | 0 | 78 |
 | ida | 12 | 4 | 5 | 3 | 0 | 24 |
 | lean-goose | 20 | 5 | 0 | 5 | 0 | 30 |
 | finite-kernels | 20 | 11 | 2 | 3 | 0 | 36 |
 | spruce-goose | 11 | 5 | 1 | 3 | 0 | 20 |
-| school-ops | 7 | 2 | 3 | 1 | 0 | 13 |
+| school-ops | 7 | 4 | 3 | 1 | 0 | 15 |
 | biz-kit | 13 | 9 | 6 | 4 | 0 | 32 |
 | estate | 10 | 8 | 2 | 3 | 0 | 23 |
 | workflo | 5 | 3 | 3 | 4 | 0 | 15 |
 | hawala | 9 | 5 | 2 | 3 | 0 | 19 |
-| math-vizops | 33 | 12 | 11 | 6 | 0 | 62 |
+| math-vizops | 36 | 14 | 11 | 6 | 0 | 67 |
+| arithmetic-bicycle | 3 | 0 | 1 | 1 | 0 | 5 |
+| golden-normality | 1 | 1 | 1 | 1 | 0 | 4 |
+| pisot-vijayaraghavan | 2 | 0 | 1 | 1 | 0 | 4 |
+| euler-powers | 3 | 4 | 0 | 3 | 0 | 10 |
+| langlands | 2 | 0 | 0 | 2 | 0 | 4 |
+| s-adic-pisot | 4 | 1 | 0 | 1 | 0 | 6 |
+| bulb-ford | 1 | 3 | 1 | 0 | 0 | 5 |
+| finite-swarm | 3 | 0 | 0 | 2 | 0 | 5 |
+| graph-product-ring | 4 | 0 | 0 | 1 | 0 | 5 |
+| even-cycle-calculus | 4 | 3 | 1 | 1 | 0 | 9 |
+| vizing-domination | 2 | 5 | 1 | 0 | 0 | 8 |
+| cartesian-support-rank | 4 | 1 | 0 | 0 | 0 | 5 |
+| vizing-support | 4 | 2 | 0 | 0 | 0 | 6 |
+| hypercube-cycles | 3 | 1 | 0 | 0 | 0 | 4 |
+| chord-diagram-symbols | 3 | 3 | 0 | 0 | 0 | 6 |
+| z-spine | 3 | 1 | 1 | 0 | 0 | 5 |
+| tiling | 4 | 1 | 1 | 0 | 0 | 6 |
+| tensor-multiplication | 2 | 2 | 0 | 0 | 0 | 4 |
+| arborescent-tangles | 1 | 3 | 0 | 1 | 0 | 5 |
+| novelty-lab | 2 | 1 | 0 | 1 | 0 | 4 |
+| isnad-graph | 4 | 0 | 0 | 2 | 0 | 6 |
+| lean-ocaml | 2 | 3 | 0 | 1 | 0 | 6 |
+| lean-rust | 5 | 2 | 0 | 1 | 0 | 8 |
+| llm-kernel | 2 | 3 | 1 | 2 | 0 | 8 |
+| julia-oracles | 3 | 5 | 0 | 1 | 0 | 9 |
+| semantic-oracle | 1 | 3 | 0 | 0 | 0 | 4 |
+| math-homelab | 4 | 3 | 0 | 1 | 0 | 8 |
+| objective-review | 1 | 3 | 0 | 0 | 0 | 4 |
+| tclmesh | 4 | 2 | 0 | 2 | 0 | 8 |
+| tui-story | 3 | 1 | 0 | 0 | 0 | 4 |
+| the-bridge | 0 | 1 | 0 | 1 | 0 | 2 |
+| crypto-composer | 3 | 1 | 1 | 1 | 0 | 6 |
+| sprucegoose-platform | 1 | 4 | 0 | 0 | 0 | 5 |
+| dispatch-client | 2 | 2 | 0 | 0 | 0 | 4 |
+| senad-multisig | 0 | 4 | 0 | 0 | 0 | 4 |
 
 ## Project-specific labels actually matched
 
@@ -57,6 +92,41 @@ These are local label/notation/contract entries, not a claim that the underlying
 - **workflo**: Exact-head evidence; Evidence maturity (portfolio labels); Task host / source of record (Workflo)
 - **hawala**: Hawala-core reference protocol; Evidence maturity (portfolio labels)
 - **math-vizops**: Exact emitter (atlas); Finite incidence package; C1 — Mandelbrot fiber-separation objective; Merging sink (atlas); PointVertex / finite incidence point; RationalBox; Ray address atlas; RayAddressSet; RootHandle; Separated-pair density; Finite separator graph
+- **arithmetic-bicycle**: Modular bicycle tower
+- **golden-normality**: Actual binary zero count
+- **pisot-vijayaraghavan**: Exponential-defect Hankel window
+- **euler-powers**: No uniquely matched project-defined entry in this corpus.
+- **langlands**: No uniquely matched project-defined entry in this corpus.
+- **s-adic-pisot**: No uniquely matched project-defined entry in this corpus.
+- **bulb-ford**: Bulb second-order coefficient
+- **finite-swarm**: No uniquely matched project-defined entry in this corpus.
+- **graph-product-ring**: No uniquely matched project-defined entry in this corpus.
+- **even-cycle-calculus**: Two-resolution formula
+- **vizing-domination**: Broom family H_t
+- **cartesian-support-rank**: No uniquely matched project-defined entry in this corpus.
+- **vizing-support**: No uniquely matched project-defined entry in this corpus.
+- **hypercube-cycles**: No uniquely matched project-defined entry in this corpus.
+- **chord-diagram-symbols**: No uniquely matched project-defined entry in this corpus.
+- **z-spine**: Z-spine
+- **tiling**: AKN vertex atlas
+- **tensor-multiplication**: No uniquely matched project-defined entry in this corpus.
+- **arborescent-tangles**: No uniquely matched project-defined entry in this corpus.
+- **novelty-lab**: No uniquely matched project-defined entry in this corpus.
+- **isnad-graph**: No uniquely matched project-defined entry in this corpus.
+- **lean-ocaml**: No uniquely matched project-defined entry in this corpus.
+- **lean-rust**: No uniquely matched project-defined entry in this corpus.
+- **llm-kernel**: Speculative-sampling mass identity
+- **julia-oracles**: No uniquely matched project-defined entry in this corpus.
+- **semantic-oracle**: No uniquely matched project-defined entry in this corpus.
+- **math-homelab**: No uniquely matched project-defined entry in this corpus.
+- **objective-review**: No uniquely matched project-defined entry in this corpus.
+- **tclmesh**: No uniquely matched project-defined entry in this corpus.
+- **tui-story**: No uniquely matched project-defined entry in this corpus.
+- **the-bridge**: No uniquely matched project-defined entry in this corpus.
+- **crypto-composer**: Evidence maturity (portfolio labels)
+- **sprucegoose-platform**: No uniquely matched project-defined entry in this corpus.
+- **dispatch-client**: No uniquely matched project-defined entry in this corpus.
+- **senad-multisig**: No uniquely matched project-defined entry in this corpus.
 
 ## Important ambiguity and boundary findings
 
@@ -84,15 +154,20 @@ These are local label/notation/contract entries, not a claim that the underlying
 
 ## Residual candidate review
 
-47 technical-looking strings; 0 require further owner/source review. The heuristic is intentionally conservative: ordinary abbreviations and label fragments are not automatically glossary terms.
+65 technical-looking strings; 0 require further owner/source review. The heuristic is intentionally conservative: ordinary abbreviations and label fragments are not automatically glossary terms.
 
 | Candidate | Source units | Disposition | First location |
 |---|---:|---|---|
 | A4 | 1 | Standard A4 paper size; the lab shows dimensions beside the name. | imported/demos/mechanical-metamaterials.html/47 |
+| AI | 3 | Artificial intelligence; the dispatch-client source distinguishes machine inference from a participant declaration. | project/dispatch-client/highlight |
 | AND | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/161 |
 | ANY | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/167 |
 | ARE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/100 |
+| B320 | 2 | Euler-powers search-lane identifier, bounded integer heights 2–320; not a general theorem. | project/euler-powers/claim/1/text |
 | BREAK | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/26 |
+| BSD | 2 | Birch and Swinnerton-Dyer conjecture, referenced by analogy only in tensor-multiplication; no claim of resolution. | project/tensor-multiplication/claim/2/text |
+| BST | 1 | Berthé–Steiner–Thuswaldner imported results in the Selmer proof; not a new result of this portfolio. | project/s-adic-pisot/source/selmer/note |
+| C14 | 1 | Ordinary cycle of length fourteen in the graph-product-ring source’s counting convention. | project/graph-product-ring/source/c14/label |
 | CAR | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/26 |
 | CARS | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/25 |
 | CERTAIN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/100 |
@@ -100,8 +175,10 @@ These are local label/notation/contract entries, not a claim that the underlying
 | CONTROLS | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/12 |
 | DATA | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/41 |
 | DOWN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/26 |
+| F5 | 1 | Finite field of five elements; the tensor finite-model notation. | project/tensor-multiplication/source/cells/note |
 | GREEN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/56 |
 | HERE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/61 |
+| HTTP | 2 | Hypertext Transfer Protocol; interface/testing label in software records. | project/tui-story/source/mcp/note |
 | IEEE | 1 | Publisher/professional association named in the city lab bibliography; not a local model term. | imported/demos/gridlock-city.html/202 |
 | IN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/150 |
 | IS | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/61 |
@@ -109,16 +186,24 @@ These are local label/notation/contract entries, not a claim that the underlying
 | LANES | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/74 |
 | LEGEND | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/63 |
 | LIVE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/41 |
+| LLM | 1 | Large language model; the bounded sampling and checking project title. | project/llm-kernel/title |
 | LOAD | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/30 |
 | MAP | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/79 |
+| MCP | 3 | Model Context Protocol, software interface designation in the graph project; distinct from mathematical proofs. | project/tui-story/highlight |
 | MEASURE | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/27 |
 | NEW | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/25 |
 | ON | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/3 |
+| P2 | 3 | Contextual notation: quadratic coefficient label in bulb-Ford, two-vertex path in Vizing-support. No shared sense asserted. | project/bulb-ford/source/audit/note |
+| P4 | 3 | Path graph on four vertices in the graph-product domination examples. | project/vizing-domination/highlight |
 | PAUSE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/11 |
 | PLACE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/167 |
+| Q3 | 5 | Three-dimensional hypercube graph, in the edge-subset enumeration. | project/hypercube-cycles/highlight |
+| Q7 | 2 | Seven-dimensional hypercube graph, in the exact cycle-count correction. | project/graph-product-ring/highlight |
+| Q8 | 1 | Eight-dimensional hypercube graph, in the chord-pairing replay boundary. | project/chord-diagram-symbols/claim/1/text |
 | R6124 | 1 | Journal page/article locator in a citation; not a theorem or model label. | imported/demos/gridlock-city.html/185 |
 | README | 1 | Repository readme filename; supporting source identity, not mathematical terminology. | project/workflo/claim/1/text |
 | REAL | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/3 |
+| RNG | 3 | Random-number generator; explicitly outside the finite mass identity. | project/llm-kernel/scope_note |
 | RULE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/79 |
 | SOURCES | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/182 |
 | SPACE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/71 |
@@ -129,11 +214,14 @@ These are local label/notation/contract entries, not a claim that the underlying
 | TILT | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/7 |
 | TO | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/74 |
 | TRAFFIC | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/109 |
+| TUI | 2 | Terminal user interface; descriptive software title rather than a mathematical term. | project/tui-story/title |
 | TURN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/8 |
+| UI | 2 | User interface; ordinary software terminology. | project/tui-story/next |
 | US | 1 | Regional qualifier of US Letter paper size, shown with dimensions. | imported/demos/mechanical-metamaterials.html/48 |
 | WHAT | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/61 |
 | WHY | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/100 |
 | ZOOM | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/9 |
+| a_n | 1 | Sequence notation for the eventually positive integer terms in the Pisot–Vijayaraghavan result. | project/pisot-vijayaraghavan/claim/1/text |
 | arXiv | 1 | Research preprint archive named in a bibliography; not a project-defined concept. | imported/demos/gridlock-city.html/190 |
 
 ## Governance recommendation
@@ -152,5 +240,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `01c49d1dba40932aae63caad98dd48aacf55c96b7861026254cae73f07b3c432`
-Glossary digest: `f89ea2b31689297f54ba3aa7dd1473a0db23e31e60223d7f1a82f23f1fa3f949`
+Corpus digest: `203ebd073b0dd4504d6cb47e42e2135f2ca6c92c5eb20934cedf7f2266cadbdf`
+Glossary digest: `13b6c44e931360caaa1e3e598c545d99b3c0108c73ecdd2f8c564f6c0143c83f`
