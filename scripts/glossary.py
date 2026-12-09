@@ -28,7 +28,7 @@ TOPIC_PROJECTS = {
     "fold": ("fujimoto",), "motif": ("fujimoto",),
     "wake": ("mandelbrot", "math-vizops"), "atlas": ("mandelbrot", "math-vizops"),
     "orbit": ("finite-kernels",), "gate": ("estate", "biz-kit"),
-    "register": (), "glossary": (),
+    "register": (), "glossary": (), "normalization": (),
 }
 DEMO_PROJECTS = {
     "substitution": ("pisot",), "upstream-orbit": ("pisot",),

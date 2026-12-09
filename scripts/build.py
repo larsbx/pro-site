@@ -23,6 +23,7 @@ import portfolio_index as idx
 import pedagogy as ped
 import pedagogy_labs
 import glossary as gl
+import normalization as norm
 import audit_terminology as terminology
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -284,10 +285,12 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
       <ul class="tags" aria-label="Methods">{tags}</ul>"""
     glossary_href="#glossary" if standalone else prefix+"glossary.html?project="+p["id"]
     context=f' data-glossary-context="{esc(p["id"])}"' if standalone else ""
+    method_link=(f'<p class="glossary-record-link"><a href="{("#normalization" if standalone else prefix+"normalization.html")}">02.14 · Normalization methodology</a></p>' if p["id"] in norm.PROJECTS else "")
     return f"""<div class="case-content">
       <div class="project-result"><strong>{highlight}</strong><div class="evidence-links">{result_sources}</div></div>
       <p class="project-limit"><strong>Scope:</strong> {scope_note}</p>
       <p class="glossary-record-link"><a href="{esc(glossary_href)}"{context}>Project terminology</a></p>
+      {method_link}
       {demo_block}
       <div class="card-source-foot">{outside('https://github.com/'+p['repo'],'Repository')}<code title="Inspected public main: {esc(p['revision'])}">{esc(p['revision'][:8])}</code></div>
       <details class="sources-details evidence-details"><summary>Evidence ({len(p["claims"])})</summary><div class="case-content evidence-content">{details}</div></details>
@@ -568,6 +571,7 @@ def evidence_and_approach(data,index,*,standalone=False):
         </div>
       </details>
       <a class="glossary-entry-link" href="{'#glossary' if standalone else 'glossary.html'}"><code id="02.13">02.13</code> Glossary &amp; terminology</a>
+      <a class="glossary-entry-link" href="{'#normalization' if standalone else 'normalization.html'}"><code id="02.14">02.14</code> Certified finite normalization</a>
     </section>"""
 
 
@@ -595,6 +599,7 @@ def render(data, *, standalone=False, astro=False, live_review=False):
       <span id="area-00" class="anchor-alias"></span><span id="category-01" class="anchor-alias"></span><span id="01.11" class="anchor-alias"></span>
       <h1 id="hero-title">{esc(p["name"])}</h1>
       <p class="subtitle">Mathematics · Software · Cooperative systems</p>
+      <a class="normalization-home-link" href="{'#normalization' if standalone else 'normalization.html'}">Research method · Certified finite normalization</a>
     </section>
     <section class="directory" id="projects" aria-labelledby="projects-title">
       <span id="work" class="anchor-alias"></span><span id="01.12" class="anchor-alias"></span><h2 id="projects-title" class="visually-hidden">Index</h2>
@@ -609,13 +614,19 @@ def render(data, *, standalone=False, astro=False, live_review=False):
     {evidence_and_approach(data,index,standalone=standalone)}
     """
     body=re.sub(r'<a (?=[^>]*\bdownload=")',lambda _:f'<a {ped.describe("register-data")} ',body)
-    if standalone: body+=gl.render_section(data,terminology.audit(),ped,standalone=True,embedded=True)
+    if standalone:
+        body+=norm.render_section(data,index,embedded=True)
+        body+=gl.render_section(data,terminology.audit(),ped,standalone=True,embedded=True)
     return document(data,index,body,standalone=standalone)
 
 def render_glossary(data,index):
     entry=idx.lookup(index,"section","glossary")[2]
     body=gl.render_section(data,terminology.audit(),ped)
     return document(data,index,body,current=entry)
+
+def render_normalization(data,index):
+    entry=idx.lookup(index,"section","normalization")[2]
+    return document(data,index,norm.render_section(data,index),current=entry)
 
 def render_record(data,index,entry,*,astro=False):
     p=next(p for p in data["projects"] if p["id"]==entry["target"])
@@ -670,6 +681,7 @@ def main():
     index=idx.validate_index(idx.load_index(),data)
     products={ROOT/"index.html":render(data),ROOT/"data/project-index.csv":render_csv(data),ROOT/"data/record-index.csv":render_register_csv(data,index)}
     products[ROOT/"glossary.html"]=render_glossary(data,index)
+    products[ROOT/"normalization.html"]=render_normalization(data,index)
     products.update(terminology.products())
     records=ROOT/"records"
     for _,_,entry in idx.entries(index):

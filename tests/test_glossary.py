@@ -54,7 +54,7 @@ class Glossary(unittest.TestCase):
         r=audit.audit();c=r["counts"]
         self.assertEqual(c["projects"],14)
         self.assertEqual(c["demos"],10)
-        self.assertEqual(c["help_topics"],106)
+        self.assertEqual(c["help_topics"],109)
         self.assertEqual(c["entries"],c["observed"]+c["background"])
         self.assertEqual(c["entries"],sum(c["entries_by_origin"].values()))
         self.assertEqual(c["observed"],len(r["observed"]))

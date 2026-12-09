@@ -12,6 +12,7 @@ ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/"scripts"))
 import build
 import glossary
+import normalization as norm
 import portfolio_index as idx
 import html
 
@@ -203,7 +204,8 @@ class CatalogueTests(unittest.TestCase):
 
     def test_index_complete_and_stable(self):
         records=list(idx.entries(self.index))
-        self.assertEqual(len(records),30)
+        self.assertEqual(len(records),31)
+        self.assertEqual(idx.lookup(self.index,"section","normalization")[2]["id"],"02.14")
         self.assertEqual(idx.lookup(self.index,"demo","mandelbrot-atlas")[2]["id"],"44.13")
         self.assertEqual(idx.lookup(self.index,"demo","gridlock-city")[2]["id"],"41.14")
         ids={e["id"] for _,_,e in records}
@@ -259,7 +261,9 @@ class CatalogueTests(unittest.TestCase):
             self.assertTrue({s["url"] for s in p["sources"]}<=set(page.hrefs))
         all_pages[ROOT/"glossary.html"]=Markup().parse((ROOT/"glossary.html").read_text())
         allowed.update(s["url"] for s in glossary.load()["sources"].values() if "url" in s)
-        self.assertEqual(len(all_pages),16)
+        all_pages[ROOT/"normalization.html"]=Markup().parse((ROOT/"normalization.html").read_text())
+        allowed.add(norm.ESTATE_SOURCE)
+        self.assertEqual(len(all_pages),17)
         for path,page in all_pages.items():
             self.assertEqual(len(page.ids),len(set(page.ids)),path)
             self.assertEqual(page.headings.count("h1"),1,path)

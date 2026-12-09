@@ -40,6 +40,7 @@ records=[e["id"] for a in index["areas"] for c in a["categories"] for e in c["en
 assert len(records)==14
 p=check(DIST/"index.html",3)
 check(DIST/"glossary.html",0)
+check(DIST/"normalization.html",0)
 for r in records:
     check(DIST/"records"/(r+".html"), 2 if r in {"11.13","21.14"} else 1 if r in {"11.11","11.12"} else 0)
     if r in {"11.13","21.14"}:
@@ -57,4 +58,4 @@ bundle="".join(p.read_text(errors="replace") for p in chunks)
 assert "WebGLRenderer" in bundle or "THREE.WebGLRenderer" in bundle
 assert "scaleLinear" in bundle or "tickFormat" in bundle
 assert "cdn.jsdelivr.net/npm/three" not in bundle and "cdn.jsdelivr.net/npm/d3" not in bundle
-print(f"Astro output verified: 16 pages, 9 visible-hydrated islands, {len(chunks)} local JS chunks.")
+print(f"Astro output verified: 17 pages, 9 visible-hydrated islands, {len(chunks)} local JS chunks.")

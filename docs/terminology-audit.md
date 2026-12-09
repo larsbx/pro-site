@@ -4,11 +4,11 @@ Reviewed 2026-12-09 · public portfolio base `cb42e95b92d0db9d7205aed09f4f436098
 
 ## Scope and method
 
-Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.
+Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-1277 source units across 14 projects, 10 demonstrations and 106 original help topics. 280 glossary entries: 261 uniquely matched, 19 supporting/background.
+1409 source units across 14 projects, 10 demonstrations and 109 original help topics. 280 glossary entries: 261 uniquely matched, 19 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
@@ -24,14 +24,14 @@ Counts are distinct matched entries per project context; a shared entry can occu
 
 | Project | Field | Specialized | Project-defined | External | Review | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| pisot | 33 | 9 | 7 | 4 | 0 | 53 |
+| pisot | 34 | 9 | 7 | 4 | 0 | 54 |
 | fujimoto | 29 | 13 | 7 | 6 | 0 | 55 |
 | traffic | 22 | 17 | 3 | 5 | 0 | 47 |
 | mandelbrot | 42 | 11 | 16 | 3 | 0 | 72 |
 | ida | 12 | 4 | 5 | 3 | 0 | 24 |
 | lean-goose | 20 | 5 | 0 | 5 | 0 | 30 |
 | finite-kernels | 20 | 11 | 2 | 3 | 0 | 36 |
-| spruce-goose | 10 | 5 | 1 | 3 | 0 | 19 |
+| spruce-goose | 11 | 5 | 1 | 3 | 0 | 20 |
 | school-ops | 7 | 2 | 3 | 1 | 0 | 13 |
 | biz-kit | 13 | 9 | 6 | 4 | 0 | 32 |
 | estate | 10 | 8 | 2 | 3 | 0 | 23 |
@@ -152,5 +152,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `014e780e59abb1dce817e67fb73f09122f0e54f95141de7ba96c0f415a6d3278`
+Corpus digest: `01c49d1dba40932aae63caad98dd48aacf55c96b7861026254cae73f07b3c432`
 Glossary digest: `f89ea2b31689297f54ba3aa7dd1473a0db23e31e60223d7f1a82f23f1fa3f949`

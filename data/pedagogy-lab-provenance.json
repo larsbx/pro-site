@@ -3,12 +3,12 @@
   "adaptation": "Presentation-only pedagogical help and embedded terminology; original scripts and model bytes retained.",
   "original_manifest": "data/demo-provenance.json",
   "component_inputs": {
-    "assets/pedagogy.json": "d1eb0fef28454cb8ad766d16f60231ec91afdcadb70fa84eccf02866ae7b516f",
+    "assets/pedagogy.json": "9df0000d43826fcf0b3b9cbbd80660d3954a828d209527fe0b1f570347a5f0bd",
     "assets/pedagogy.js": "398c642f94fbc15b8edc7afb1e740f0ff3d82cb89d0dab335893ae8bd8490869",
     "assets/pedagogy.css": "448ac171431637cf4f8a014e6dccdab34e283efba407548dc777b44004c1f422",
     "scripts/pedagogy.py": "db3590252ca6df306796f4201bd40e8b8ac7678ea765f5efd5b4115913969e9d",
     "scripts/pedagogy_labs.py": "139fa528445554cd49bd32e4b4028e567934e68b3764bde0a3124555f9dbcb24",
-    "scripts/glossary.py": "e236dd079a4dc4510f443036e9fd88ffdedf017036493fdbd3942e792851c340",
+    "scripts/glossary.py": "ccbb320c4644ffd350dfdc3f4822624e3cb5a91e5138dccd8b97930f1a3dd4fd",
     "data/glossary.json": "f89ea2b31689297f54ba3aa7dd1473a0db23e31e60223d7f1a82f23f1fa3f949",
     "data/help-glossary.json": "9d8882bf3f71d1301195304ed7cf691a2057cf0e090e34804961407cb8e8b956"
   },

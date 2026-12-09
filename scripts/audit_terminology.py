@@ -19,6 +19,7 @@ from unicodedata import normalize
 
 import glossary as gl
 import portfolio_index as idx
+import normalization as norm
 
 ROOT=gl.ROOT
 REVIEW=ROOT/"data/glossary-review.json"
@@ -73,6 +74,14 @@ def corpus():
     for key,t in topics.items():
         if key.startswith("glossary-"):continue
         for field in ("title","what","why"):add(f"help/{key}/{field}",t[field],gl.topic_projects(key))
+    # The methodology guide is authored content, not a self-attestation by the glossary.
+    for pid,method,how,limit,_ in norm.CASES:
+        for field,value in (("method",method),("how",how),("limit",limit)):
+            add(f"normalization/{pid}/{field}",value,(pid,))
+    guide=norm.render_section(data,idx.load_index())
+    general=re.sub(r'<ul class="normalization-cases">.*?</ul>',"",guide,flags=re.S)
+    for i,value in enumerate(HumanText(general).values):
+        add(f"normalization/guide/{i+1}",value)
     raw={
         "demos/fold-lab.html":("fujimoto",),
         "demos/mechanical-metamaterials.html":("fujimoto",),
@@ -131,7 +140,7 @@ def audit():
         "schema_version":1,"as_of":gl.load()["review_date"],
         "portfolio_base":gl.load()["portfolio_base"],"prior_help_tree":gl.load()["pedagogy_base_tree"],
         "corpus_sha256":digest(units),"glossary_sha256":sha256(gl.CATALOG.read_bytes()).hexdigest(),
-        "scope":"Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
+        "scope":"Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
         "method":"Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
         "counts":{
             "projects":len(per_project),"demos":len(gl.DEMO_PROJECTS),"help_topics":n_topics,"source_units":len(units),

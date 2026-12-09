@@ -16,6 +16,7 @@ pages=ROOT/"src/generated/pages"
 (pages/"records").mkdir(parents=True,exist_ok=True)
 (pages/"index.html").write_text(build.render(data,astro=True),encoding="utf-8")
 (pages/"glossary.html").write_text(build.render_glossary(data,index),encoding="utf-8")
+(pages/"normalization.html").write_text(build.render_normalization(data,index),encoding="utf-8")
 for _,_,e in idx.entries(index):
     if e["kind"]=="project":
         (pages/"records"/(e["id"]+".html")).write_text(build.render_record(data,index,e,astro=True),encoding="utf-8")

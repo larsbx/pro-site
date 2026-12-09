@@ -553,5 +553,20 @@
     "title": "Glossary and audit data",
     "what": "Download the authored definitions and source registry, a tabular catalogue, or the reproducible audit with examples.",
     "why": "You can inspect classifications and evidence independently instead of treating the glossary as proof or a claim of historical origin."
+  },
+  "normalization-orbits": {
+    "title": "Finite rotation classes",
+    "what": "The displayed partition lists every four-bit word once, grouped by cyclic rotations. The least word in each group is its canonical representative.",
+    "why": "The finite example turns sixteen inputs into six representative cases without losing rotation equivalence. Equal bit counts alone cannot distinguish all classes."
+  },
+  "normalization-pipeline": {
+    "title": "Finite normalization workflow",
+    "what": "Specify a finite regime, choose representatives, solve the encoded instance, then replay the certificate independently.",
+    "why": "Separating the stages makes failures visible: a correct decision on the wrong encoding does not prove the intended claim."
+  },
+  "normalization-lifting": {
+    "title": "Lifting a finite result",
+    "what": "A separate theorem or explicit implication relates all relevant original cases to the finite regime and preserves the claim.",
+    "why": "A checked finite catalogue can be complete within its bounds while the original general problem remains open."
   }
 }
