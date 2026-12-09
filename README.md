@@ -4,7 +4,7 @@
 
 Source-only Astro portfolio, with a dependency-free static fallback, based on the initial
 `main` commit `d6288f52aa1033f2b19a388872a7d2dae7a1e892`.
-The reviewed public-source snapshot is **7 December 2026**. No website deployment, external service, analytics, signing, or live data is required.
+The public-repository inventory was reviewed on **9 December 2026**. Each record identifies its inspected revision, including retained earlier evidence pins. No external service, analytics, signing, or live data is required.
 
 ## Open the portfolio
 
@@ -24,7 +24,7 @@ Visit `http://127.0.0.1:8000/`. Stop the server when finished.
 ## Update the content and rebuild
 
 The canonical reviewed catalogue is **data/projects.json**. It contains the
-project's public repository and inspected commit, evidence maturity, substantive
+project's public repository, inspected branch and commit, evidence maturity, selected contribution, substantive
 summary, individual claims and their source IDs, boundaries, and next work.
 Every source file link is commit-pinned. Workflow and PR links identify the
 observed run or change, its revision, and its distinct state. A successful
@@ -39,6 +39,17 @@ python3 scripts/build.py                  # validate catalogue and regenerate HT
 python3 scripts/build.py --check          # reject drift
 python3 scripts/build.py --preview /tmp/portfolio-preview.html
 ```
+
+The contribution register **01.14** features twelve selected results and artifacts,
+with six visible by default. Contribution kind is independent of evidence
+maturity; a source-pinned result is not a claim of historical priority.
+Every project has a contribution-led summary and source-linked limits.
+
+`data/repository-coverage.json` reconciles all 59 public repositories reviewed:
+49 substantive project records, six empty repositories, two placeholders,
+one superseded programme and this portfolio's own source. The 14 existing
+record IDs and evidence pins are retained, with 35 additional records. See
+[the coverage and contribution review](docs/repository-coverage-2026-12-09.md).
 
 The standalone preview inlines CSS, JS, and downloadable catalogue data.
 Its links to the older research laboratories point to the pinned upstream
@@ -123,7 +134,7 @@ project remains subject to explicit deployment authorization.
 The redesigned portfolio uses a stable area/category/record structure inspired
 by the public Johnny.Decimal concepts, with an original visual identity.
 
-- `data/decimal-index.json`: explicit permanent IDs for 24 project, laboratory
+- `data/decimal-index.json`: explicit permanent IDs for 66 project, laboratory
   and guide records. Numbers are never derived from list positions.
 - `data/decimal-index.schema.json`: interoperable directory schema.
 - `data/record-index.csv`: complete master register; `data/project-index.csv`
@@ -135,9 +146,10 @@ by the public Johnny.Decimal concepts, with an original visual identity.
   controls expand on demand. The standalone preview retains inline evidence.
   Search accepts exact IDs, keywords and auxiliary laboratory/guide records;
   the slash key focuses search. Project filters remain separate from the
-  permanent hierarchy.
+  permanent hierarchy. Newly added subject groups use native disclosures;
+  active filters reveal matches and reset restores the previous group layout.
 
-The source catalogue and reused laboratory bytes are unchanged. Rebuild the
+Existing evidence pins, demonstrations and reused laboratory bytes are unchanged. Rebuild the
 directory and static output together; a duplicate ID, wrong project assignment,
 missing record, or unexpected generated record page is refused by the builder.
 Assign new IDs explicitly; do not renumber or recycle existing project IDs.
@@ -321,3 +333,17 @@ regressions reject omission, duplication, substitution and noncanonical
 representatives. Existing scientific islands and source snapshot are unchanged.
 `python3 tests/normalization_browser.py` optionally exercises the guide on
 Chromium after building the Astro site.
+
+## Expanded atlas snapshots
+
+The 29 locally computed Mandelbrot and Julia structure images, their exact
+source-key crosswalk, numerical framing and hash receipts are versioned in
+`assets/atlas-snapshots/` and `data/atlas-snapshots.json`. See
+[the snapshot reproduction and evidence boundaries](docs/atlas-structure-snapshots.md).
+The gallery is part of the source-only build; its numerical rasters are not
+analytic membership, landing or localization certificates.
+
+The expanded 49-project register, 12 selected contributions, atlas gallery
+and normalization guide were reconciled from the verified hosted portfolio
+version 13 in December 2026. Hosting configuration, local runtime state and
+deployment archives are intentionally outside this public source repository.

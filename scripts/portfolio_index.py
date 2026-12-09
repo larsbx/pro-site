@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 INDEX=ROOT/"data/decimal-index.json"
 DEMO_TARGETS={"substitution","field-orbit","evidence-gate","fold-lab","paper-motifs","upstream-orbit","bml","gridlock-city","mandelbrot-wake","mandelbrot-atlas"}
-SECTION_TARGETS={"welcome","projects","approach","evidence","metadata","glossary","normalization"}
+SECTION_TARGETS={"welcome","projects","approach","evidence","metadata","glossary","contributions","normalization"}
 AREA_DISCIPLINE={"10":"research","20":"software","30":"cooperative"}
 
 def load_index():

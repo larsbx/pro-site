@@ -95,7 +95,12 @@ class CatalogueTests(unittest.TestCase):
             lambda d:d["projects"][0]["sources"][-2].pop("state"),
             lambda d:d["projects"][1].update(id=d["projects"][0]["id"]),
             lambda d:d["projects"][0].update(overview=["Too short"]),
-            lambda d:d["projects"][0].update(revision="main")
+            lambda d:d["projects"][0].update(revision="main"),
+            lambda d:d["projects"][0]["contribution"].update(sources=["unknown-id"]),
+            lambda d:d["projects"][0]["contribution"].update(spotlight=2),
+            lambda d:d["projects"][0]["contribution"].update(kind="candidate"),
+            lambda d:d["projects"][0]["contribution"].update(title=""),
+            lambda d:d["projects"][0].update(source_branch="not a branch")
         ]
         for i, mutation in enumerate(mutations):
             with self.subTest(case=i):
@@ -103,6 +108,31 @@ class CatalogueTests(unittest.TestCase):
                 mutation(d)
                 with self.assertRaises((ValueError, KeyError, TypeError)):
                     build.validate(d, check_files=False)
+
+    def test_contributions_and_public_coverage(self):
+        from collections import Counter
+        coverage=build.validate_coverage(self.data)
+        self.assertEqual(Counter(r["decision"] for r in coverage["entries"]),
+                         {"included":49,"empty":6,"placeholder":2,"superseded":1,"portfolio-source":1})
+        self.assertEqual(Counter(r["inspection"] for r in coverage["entries"] if r["decision"]=="included"),
+                         {"retained-reviewed-pin":14,"new-default-branch-review":35})
+        selected=sorted((p for p in self.data["projects"] if p["contribution"]["spotlight"]),key=lambda p:p["contribution"]["spotlight"])
+        self.assertEqual([p["contribution"]["spotlight"] for p in selected],list(range(1,13)))
+        markup=build.contribution_section(self.data,self.index)
+        self.assertEqual(markup.count('class="contribution-link"'),12)
+        for p in selected:
+            record=idx.lookup(self.index,"project",p["id"])[2]
+            self.assertIn('href="records/'+record["id"]+'.html"',markup)
+            self.assertIn(html.escape(p["contribution"]["title"]),markup)
+        for fn in (lambda d:d["entries"].append(copy.deepcopy(d["entries"][0])),
+                   lambda d:d["entries"][0].update(visibility="private"),
+                   lambda d:next(r for r in d["entries"] if r["decision"]=="included").update(revision="a"*40),
+                   lambda d:d["entries"].remove(next(r for r in d["entries"] if r["decision"]=="included"))):
+            changed=copy.deepcopy(coverage);fn(changed)
+            with self.assertRaises((ValueError,KeyError,TypeError)):build.validate_coverage(self.data,changed)
+        for p in self.data["projects"]:
+            self.assertEqual(p["contribution"]["sources"],p["highlight_sources"])
+            if p["repo"]=="larsbx/objective-review-metasytem":self.assertEqual(p["source_branch"],"dev")
 
     def test_generated_drift(self):
         self.assertEqual((ROOT/"index.html").read_text(),build.render(self.data))
@@ -133,7 +163,13 @@ class CatalogueTests(unittest.TestCase):
             elif "://" in h:
                 self.assertIn(h,allowed,h)
             else:
-                self.assertTrue((ROOT/h).is_file(),h)
+                # Local gallery image leads may target a specific figure in
+                # a numbered record; verify the file AND its anchor.
+                u=urlparse(h)
+                target=ROOT/u.path
+                self.assertTrue(target.is_file(),h)
+                if u.fragment:
+                    self.assertIn(u.fragment,Markup().parse(target.read_text()).ids,h)
         for r in site.resources:
             self.assertFalse(urlparse(r).scheme,r)
             self.assertTrue((ROOT/r).is_file(),r)
@@ -160,7 +196,9 @@ class CatalogueTests(unittest.TestCase):
 
     def test_compact_default_copy(self):
         # Bound the first reading surface, not the available research detail.
-        self.assertLessEqual(VisibleCopy().count((ROOT/"index.html").read_text()),300)
+        # Six short spotlight links plus nine collapsed subject groups;
+        # all evidence prose and the 35 new records remain disclosed on demand.
+        self.assertLessEqual(VisibleCopy().count((ROOT/"index.html").read_text()),450)
         for p in self.data["projects"]:
             entry=idx.lookup(self.index,"project",p["id"])[2]
             text=(ROOT/"records"/(entry["id"]+".html")).read_text()
@@ -204,7 +242,7 @@ class CatalogueTests(unittest.TestCase):
 
     def test_index_complete_and_stable(self):
         records=list(idx.entries(self.index))
-        self.assertEqual(len(records),31)
+        self.assertEqual(len(records),len(self.data["projects"])+len(idx.SECTION_TARGETS)+len(idx.DEMO_TARGETS))
         self.assertEqual(idx.lookup(self.index,"section","normalization")[2]["id"],"02.14")
         self.assertEqual(idx.lookup(self.index,"demo","mandelbrot-atlas")[2]["id"],"44.13")
         self.assertEqual(idx.lookup(self.index,"demo","gridlock-city")[2]["id"],"41.14")
@@ -216,7 +254,12 @@ class CatalogueTests(unittest.TestCase):
         expected={"pisot":"11.11","traffic":"11.12","mandelbrot":"11.13","fujimoto":"12.11","ida":"13.11",
                   "lean-goose":"21.11","finite-kernels":"21.12","spruce-goose":"21.13","school-ops":"22.11",
                   "biz-kit":"31.11","workflo":"31.12","estate":"32.11","hawala":"32.12","math-vizops":"21.14"}
-        self.assertEqual({e["target"]:e["id"] for _,_,e in records if e["kind"]=="project"},expected)
+        actual={e["target"]:e["id"] for _,_,e in records if e["kind"]=="project"}
+        self.assertEqual({k:actual[k] for k in expected},expected)
+        self.assertEqual(actual["arithmetic-bicycle"],"14.11")
+        self.assertEqual(actual["bulb-ford"],"15.12")
+        self.assertEqual(actual["arborescent-tangles"],"17.13")
+        self.assertEqual(idx.lookup(self.index,"section","contributions")[2]["id"],"01.14")
         markup=Markup().parse((ROOT/"index.html").read_text())
         self.assertTrue(ids<=set(markup.ids))
         self.assertTrue({e["target"] for _,_,e in records if e["kind"]=="project"}=={p["id"] for p in self.data["projects"]})
@@ -263,7 +306,7 @@ class CatalogueTests(unittest.TestCase):
         allowed.update(s["url"] for s in glossary.load()["sources"].values() if "url" in s)
         all_pages[ROOT/"normalization.html"]=Markup().parse((ROOT/"normalization.html").read_text())
         allowed.add(norm.ESTATE_SOURCE)
-        self.assertEqual(len(all_pages),17)
+        self.assertEqual(len(all_pages),len(self.data["projects"])+3)
         for path,page in all_pages.items():
             self.assertEqual(len(page.ids),len(set(page.ids)),path)
             self.assertEqual(page.headings.count("h1"),1,path)

@@ -34,6 +34,13 @@
               "target": "approach",
               "title": "Approach",
               "description": "Explicit definitions, reproducibility and independent authority."
+            },
+            {
+              "id": "01.14",
+              "kind": "section",
+              "target": "contributions",
+              "title": "Selected contributions",
+              "description": "Source-bound project contributions, separating results, counterexamples, finite evidence, synthesis and research artifacts."
             }
           ]
         },
@@ -120,6 +127,141 @@
               "target": "ida"
             }
           ]
+        },
+        {
+          "id": "14",
+          "title": "Arithmetic & number theory",
+          "entries": [
+            {
+              "id": "14.11",
+              "kind": "project",
+              "target": "arithmetic-bicycle"
+            },
+            {
+              "id": "14.12",
+              "kind": "project",
+              "target": "golden-normality"
+            },
+            {
+              "id": "14.13",
+              "kind": "project",
+              "target": "pisot-vijayaraghavan"
+            },
+            {
+              "id": "14.14",
+              "kind": "project",
+              "target": "euler-powers"
+            },
+            {
+              "id": "14.15",
+              "kind": "project",
+              "target": "langlands"
+            }
+          ]
+        },
+        {
+          "id": "15",
+          "title": "Symbolic & finite dynamics",
+          "entries": [
+            {
+              "id": "15.11",
+              "kind": "project",
+              "target": "s-adic-pisot"
+            },
+            {
+              "id": "15.12",
+              "kind": "project",
+              "target": "bulb-ford"
+            },
+            {
+              "id": "15.13",
+              "kind": "project",
+              "target": "finite-swarm"
+            }
+          ]
+        },
+        {
+          "id": "16",
+          "title": "Graph theory & combinatorics",
+          "entries": [
+            {
+              "id": "16.11",
+              "kind": "project",
+              "target": "graph-product-ring"
+            },
+            {
+              "id": "16.12",
+              "kind": "project",
+              "target": "even-cycle-calculus"
+            },
+            {
+              "id": "16.13",
+              "kind": "project",
+              "target": "vizing-domination"
+            },
+            {
+              "id": "16.14",
+              "kind": "project",
+              "target": "cartesian-support-rank"
+            },
+            {
+              "id": "16.15",
+              "kind": "project",
+              "target": "vizing-support"
+            },
+            {
+              "id": "16.16",
+              "kind": "project",
+              "target": "hypercube-cycles"
+            },
+            {
+              "id": "16.17",
+              "kind": "project",
+              "target": "chord-diagram-symbols"
+            },
+            {
+              "id": "16.18",
+              "kind": "project",
+              "target": "z-spine"
+            }
+          ]
+        },
+        {
+          "id": "17",
+          "title": "Geometry, algebra & topology",
+          "entries": [
+            {
+              "id": "17.11",
+              "kind": "project",
+              "target": "tiling"
+            },
+            {
+              "id": "17.12",
+              "kind": "project",
+              "target": "tensor-multiplication"
+            },
+            {
+              "id": "17.13",
+              "kind": "project",
+              "target": "arborescent-tangles"
+            }
+          ]
+        },
+        {
+          "id": "18",
+          "title": "Research corpora & methods",
+          "entries": [
+            {
+              "id": "18.11",
+              "kind": "project",
+              "target": "novelty-lab"
+            },
+            {
+              "id": "18.12",
+              "kind": "project",
+              "target": "isnad-graph"
+            }
+          ]
         }
       ]
     },
@@ -164,6 +306,79 @@
               "target": "school-ops"
             }
           ]
+        },
+        {
+          "id": "23",
+          "title": "Research & checking tools",
+          "entries": [
+            {
+              "id": "23.11",
+              "kind": "project",
+              "target": "lean-ocaml"
+            },
+            {
+              "id": "23.12",
+              "kind": "project",
+              "target": "lean-rust"
+            },
+            {
+              "id": "23.13",
+              "kind": "project",
+              "target": "llm-kernel"
+            },
+            {
+              "id": "23.14",
+              "kind": "project",
+              "target": "julia-oracles"
+            },
+            {
+              "id": "23.15",
+              "kind": "project",
+              "target": "semantic-oracle"
+            },
+            {
+              "id": "23.16",
+              "kind": "project",
+              "target": "math-homelab"
+            },
+            {
+              "id": "23.17",
+              "kind": "project",
+              "target": "objective-review"
+            }
+          ]
+        },
+        {
+          "id": "24",
+          "title": "Interface & semantic systems",
+          "entries": [
+            {
+              "id": "24.11",
+              "kind": "project",
+              "target": "tclmesh"
+            },
+            {
+              "id": "24.12",
+              "kind": "project",
+              "target": "tui-story"
+            },
+            {
+              "id": "24.13",
+              "kind": "project",
+              "target": "the-bridge"
+            }
+          ]
+        },
+        {
+          "id": "25",
+          "title": "Design-time composition",
+          "entries": [
+            {
+              "id": "25.11",
+              "kind": "project",
+              "target": "crypto-composer"
+            }
+          ]
         }
       ]
     },
@@ -201,6 +416,27 @@
               "id": "32.12",
               "kind": "project",
               "target": "hawala"
+            }
+          ]
+        },
+        {
+          "id": "33",
+          "title": "Operational and authorization platforms",
+          "entries": [
+            {
+              "id": "33.11",
+              "kind": "project",
+              "target": "sprucegoose-platform"
+            },
+            {
+              "id": "33.12",
+              "kind": "project",
+              "target": "dispatch-client"
+            },
+            {
+              "id": "33.13",
+              "kind": "project",
+              "target": "senad-multisig"
             }
           ]
         }

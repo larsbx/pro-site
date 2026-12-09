@@ -6,7 +6,6 @@ upstream source symbol has been classified. It never consults the network.
 """
 from __future__ import annotations
 import argparse
-import ast
 from collections import Counter, defaultdict
 import csv
 from hashlib import sha256
@@ -50,6 +49,7 @@ def corpus():
         pid=p["id"];where="project/"+pid;ctx=(pid,)
         for field in ("title","deck","highlight","scope_note","boundary","next"):
             add(where+"/"+field,p[field],ctx)
+        add(where+"/contribution",p["contribution"]["title"],ctx)
         for field in ("overview","stack"):
             for i,item in enumerate(p[field]):add(f"{where}/{field}/{i+1}",item,ctx)
         for i,c in enumerate(p["claims"]):
@@ -65,11 +65,6 @@ def corpus():
         for i,entry in enumerate(data[table]):
             for field,value in entry.items():
                 if field!="id":add(f"policy/{table}/{i+1}/{field}",value)
-    # Public short descriptions authored directly in the shell.
-    tree=ast.parse((ROOT/"scripts/build.py").read_text())
-    for node in tree.body:
-        if isinstance(node,ast.Assign) and any(isinstance(t,ast.Name) and t.id=="INDEX_SUMMARIES" for t in node.targets):
-            for pid,s in ast.literal_eval(node.value).items():add("index/project/"+pid,s,(pid,))
     topics=json.loads((ROOT/"assets/pedagogy.json").read_text())
     for key,t in topics.items():
         if key.startswith("glossary-"):continue

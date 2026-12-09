@@ -1,0 +1,1823 @@
+{
+  "schema": "portfolio-atlas-structure-snapshots/1",
+  "source": {
+    "vizops_revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
+    "finite_revision": "d73a577f1c0de1f954f74b4dfa9d1b9a97dfdb85",
+    "archived_html_sha256": "88b3a2881360e382ac4db1e20f494d0cc405b208af227ea000e99ea4c2f1ebc4",
+    "archived_manifest_sha256": "4a70b818bf3a0604ae99cbad847af774dcfea19adbafc36167268b73368250aa",
+    "recovered_exact_sha256": "c5834767d3fb84d07fcddd8f7e7f6f26aee93482113972fe425cf17734444c4b",
+    "crosswalk_sha256": "494144f41ed260670fa413dd81f5e0d2e4cd973a1c952393b671d7d8e1e5d655",
+    "archived_build": "https://github.com/larsbx/math-vizops/actions/runs/39678854719",
+    "crosswalk_source": "https://github.com/larsbx/finite-mandelbrot-research/blob/d73a577f1c0de1f954f74b4dfa9d1b9a97dfdb85/docs/structure_crosswalk.json"
+  },
+  "renderer_sha256": "88e7f16b4b3d62171710e0df17c55cac63121a1c68d89839b00471fbe88374a0",
+  "render_boundary": "New local binary64 images of finite escape-time calculations; frames, colours, unescaped pixels and displayed anchors are not certified geometry, membership, landing or new source data.",
+  "groups": {
+    "components": "Component neighbourhoods",
+    "valleys": "Valley seams",
+    "points": "Marked points & cascade",
+    "julia": "Julia sets"
+  },
+  "featured": [
+    "seahorse-valley",
+    "airplane-component",
+    "julia-douady-rabbit",
+    "kokopelli-component",
+    "triple-spiral-valley",
+    "julia-basilica"
+  ],
+  "omissions": [
+    {
+      "id": "golden-mean-siegel",
+      "reason": "The pinned crosswalk explicitly describes a limit with no finite key; the archived atlas supplies no limiting coordinate."
+    },
+    {
+      "id": "siegel-disk",
+      "reason": "No finite source coordinate for the named Siegel limit is supplied. No named Siegel-disk raster is fabricated."
+    }
+  ],
+  "gallery_help": {
+    "atlas-snapshot-gallery": {
+      "title": "Atlas structure snapshots",
+      "what": "Locally computed escape-time views of named component neighbourhoods, crosswalk valley attachments, finite marked points and fixed-c Julia examples. These are new, higher-resolution rasters, not enlargements of the old atlas backdrop.",
+      "why": "Side-by-side images show the structures behind the exact source keys. The archived names, ray sets and positions are preserved; camera framing, colours and unescaped pixels are numerical display only."
+    },
+    "atlas-snapshot-more": {
+      "title": "More atlas structures",
+      "what": "Expand the remaining source-bound numerical images, grouped by components, valley seams, points and the Julia dynamical plane. The golden-mean Siegel limit is not shown because the pinned inputs supply no finite limiting coordinate.",
+      "why": "The fuller gallery gives examples of the crosswalk's distinct classes without making an invented geometric or analytic claim for a missing placement."
+    },
+    "atlas-snapshot-provenance": {
+      "title": "Snapshot provenance",
+      "what": "The local manifest lists the archived atlas and crosswalk digests, complete identity keys, camera recipes, exact or numerical inputs and SHA-256 image/pixel receipts.",
+      "why": "It allows the images to be replayed and inspected independently of the visuals; the receipts bind the numerical rendering, not a theorem or a membership certificate."
+    }
+  },
+  "snapshots": [
+    {
+      "id": "main-cardioid",
+      "title": "Main cardioid",
+      "group": "components",
+      "topic": "atlas-snapshot-main-cardioid",
+      "image": "assets/atlas-snapshots/main-cardioid.png",
+      "caption": "Period 1 · 0/1",
+      "alt": "Main cardioid — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "main-cardioid",
+        "component_row": 0,
+        "period": 1,
+        "root_rays": [
+          [
+            0,
+            1
+          ]
+        ],
+        "names": [
+          "main cardioid",
+          "period-1 component"
+        ],
+        "coordinate_kind": "archived numerical centre"
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          0.0,
+          0.0
+        ],
+        "horizontal_span": 1.9,
+        "iterations": 360,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          0.0,
+          0.0
+        ],
+        "camera_offset": [
+          0,
+          0
+        ]
+      },
+      "help": {
+        "title": "Main cardioid",
+        "what": "Parameter-plane neighbourhood of the archived period-1 centre near 0 + 0i. The complete reduced root-ray key is 0/1. A 360-iteration numerical raster, not a certified boundary.",
+        "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+      },
+      "image_receipt": {
+        "id": "main-cardioid",
+        "sha256": "2118b9cc863f08429fad3db3095d41cc5037c10aab72f99e927816657ad0f6a0",
+        "pixel_sha256": "b2cf644d428630ef0b121ea21a42f2d02232a074152433fb1b0b13954114c2b5",
+        "bytes": 103508
+      }
+    },
+    {
+      "id": "period-2-bulb",
+      "title": "Period-2 bulb",
+      "group": "components",
+      "topic": "atlas-snapshot-period-2-bulb",
+      "image": "assets/atlas-snapshots/period-2-bulb.png",
+      "caption": "Period 2 · 1/3, 2/3",
+      "alt": "Period-2 bulb — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "bulb-1/2",
+        "component_row": 1,
+        "period": 2,
+        "root_rays": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "names": [
+          "period-2 bulb",
+          "1/2-bulb",
+          "doubling"
+        ],
+        "coordinate_kind": "archived numerical centre"
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          -1.0,
+          0.0
+        ],
+        "horizontal_span": 0.77,
+        "iterations": 440,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          -1.0,
+          0.0
+        ],
+        "camera_offset": [
+          0,
+          0
+        ]
+      },
+      "help": {
+        "title": "Period-2 bulb",
+        "what": "Parameter-plane neighbourhood of the archived period-2 centre near -1 + 0i. The complete reduced root-ray key is 1/3, 2/3. A 440-iteration numerical raster, not a certified boundary.",
+        "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+      },
+      "image_receipt": {
+        "id": "period-2-bulb",
+        "sha256": "faa20970940964fd034d724f3b89f138a2d31d1b5292d1372e8ed299f25cdc1f",
+        "pixel_sha256": "074a2d9a84b497bd6beeb33db458d586ba33ddaeb7eb4e1b3f44a7d25f997741",
+        "bytes": 127056
+      }
+    },
+    {
+      "id": "rabbit-bulb",
+      "title": "Rabbit bulb",
+      "group": "components",
+      "topic": "atlas-snapshot-rabbit-bulb",
+      "image": "assets/atlas-snapshots/rabbit-bulb.png",
+      "caption": "Period 3 · 1/7, 2/7",
+      "alt": "Rabbit bulb — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "bulb-1/3",
+        "component_row": 4,
+        "period": 3,
+        "root_rays": [
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ]
+        ],
+        "names": [
+          "1/3-bulb",
+          "rabbit bulb",
+          "rabbit"
+        ],
+        "coordinate_kind": "archived numerical centre"
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          -0.122561166877,
+          0.74486176662
+        ],
+        "horizontal_span": 0.45,
+        "iterations": 480,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          -0.122561166877,
+          0.74486176662
+        ],
+        "camera_offset": [
+          0,
+          0
+        ]
+      },
+      "help": {
+        "title": "Rabbit bulb",
+        "what": "Parameter-plane neighbourhood of the archived period-3 centre near -0.122561166877 + 0.74486176662i. The complete reduced root-ray key is 1/7, 2/7. A 480-iteration numerical raster, not a certified boundary.",
+        "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+      },
+      "image_receipt": {
+        "id": "rabbit-bulb",
+        "sha256": "ef9c6bb385d9baafa5f35dbf35ef4db12a500b3ea7f36c2e0947cf893e7b0015",
+        "pixel_sha256": "728d8c59baab378fb68891b319e8d6c0749f83d566363e735643443694d4908a",
+        "bytes": 157179
+      }
+    },
+    {
+      "id": "co-rabbit-bulb",
+      "title": "Co-rabbit bulb",
+      "group": "components",
+      "topic": "atlas-snapshot-co-rabbit-bulb",
+      "image": "assets/atlas-snapshots/co-rabbit-bulb.png",
+      "caption": "Period 3 · 5/7, 6/7",
+      "alt": "Co-rabbit bulb — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "bulb-2/3",
+        "component_row": 3,
+        "period": 3,
+        "root_rays": [
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "names": [
+          "2/3-bulb",
+          "co-rabbit bulb"
+        ],
+        "coordinate_kind": "archived numerical centre"
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          -0.122561166877,
+          -0.74486176662
+        ],
+        "horizontal_span": 0.45,
+        "iterations": 480,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          -0.122561166877,
+          -0.74486176662
+        ],
+        "camera_offset": [
+          0,
+          0
+        ]
+      },
+      "help": {
+        "title": "Co-rabbit bulb",
+        "what": "Parameter-plane neighbourhood of the archived period-3 centre near -0.122561166877 − 0.74486176662i. The complete reduced root-ray key is 5/7, 6/7. A 480-iteration numerical raster, not a certified boundary.",
+        "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+      },
+      "image_receipt": {
+        "id": "co-rabbit-bulb",
+        "sha256": "3d4d6884cd7e4cbae9242bceabd10b0409121334812b42cd4a661fb58518aa86",
+        "pixel_sha256": "fff60460626b2a83d177ecc3c31bcb852138cb2b31805412e5729ea6636cd490",
+        "bytes": 156195
+      }
+    },
+    {
+      "id": "airplane-component",
+      "title": "Airplane component",
+      "group": "components",
+      "topic": "atlas-snapshot-airplane-component",
+      "image": "assets/atlas-snapshots/airplane-component.png",
+      "caption": "Period 3 · 3/7, 4/7",
+      "alt": "Airplane component — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "airplane-component",
+        "component_row": 2,
+        "period": 3,
+        "root_rays": [
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "names": [
+          "period-3 window",
+          "airplane component",
+          "largest real island",
+          "airplane"
+        ],
+        "coordinate_kind": "archived numerical centre"
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          -1.754877666247,
+          0.0
+        ],
+        "horizontal_span": 0.058,
+        "iterations": 700,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          -1.754877666247,
+          0.0
+        ],
+        "camera_offset": [
+          0,
+          0
+        ]
+      },
+      "help": {
+        "title": "Airplane component",
+        "what": "Parameter-plane neighbourhood of the archived period-3 centre near -1.75487766625 + 0i. The complete reduced root-ray key is 3/7, 4/7. A 700-iteration numerical raster, not a certified boundary.",
+        "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+      },
+      "image_receipt": {
+        "id": "airplane-component",
+        "sha256": "1424853d91d07d3d916174e96a911de4488001422321d29fac02621c441ad766",
+        "pixel_sha256": "697108fef529eedb9bc23b4b98a183124033073045133ce367003ada2ac8973b",
+        "bytes": 141668
+      }
+    },
+    {
+      "id": "period-4-satellite",
+      "title": "Period-4 satellite",
+      "group": "components",
+      "topic": "atlas-snapshot-period-4-satellite",
+      "image": "assets/atlas-snapshots/period-4-satellite.png",
+      "caption": "Period 4 · 2/5, 3/5",
+      "alt": "Period-4 satellite — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "bulb-1/2.1/2",
+        "component_row": 6,
+        "period": 4,
+        "root_rays": [
+          [
+            6,
+            15
+          ],
+          [
+            9,
+            15
+          ]
+        ],
+        "names": [
+          "period-4 bulb of the period-2 bulb",
+          "1/2-bulb of the 1/2-bulb",
+          "satellite period 4"
+        ],
+        "coordinate_kind": "archived numerical centre"
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          -1.310702641337,
+          0.0
+        ],
+        "horizontal_span": 0.25,
+        "iterations": 560,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          -1.310702641337,
+          0.0
+        ],
+        "camera_offset": [
+          0,
+          0
+        ]
+      },
+      "help": {
+        "title": "Period-4 satellite",
+        "what": "Parameter-plane neighbourhood of the archived period-4 centre near -1.31070264134 + 0i. The complete reduced root-ray key is 2/5, 3/5. A 560-iteration numerical raster, not a certified boundary.",
+        "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+      },
+      "image_receipt": {
+        "id": "period-4-satellite",
+        "sha256": "3d9e96cf88e43d708b03e5cd298d5191a9b33af0c2776d22caf216f82e36a658",
+        "pixel_sha256": "2e40559d4ec311b1abe1bfa9181208c24df7fffd23be397bd999030162270849",
+        "bytes": 162461
+      }
+    },
+    {
+      "id": "kokopelli-component",
+      "title": "Kokopelli component",
+      "group": "components",
+      "topic": "atlas-snapshot-kokopelli-component",
+      "image": "assets/atlas-snapshots/kokopelli-component.png",
+      "caption": "Period 4 · 1/5, 4/15",
+      "alt": "Kokopelli component — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "kokopelli-component",
+        "component_row": 8,
+        "period": 4,
+        "root_rays": [
+          [
+            3,
+            15
+          ],
+          [
+            4,
+            15
+          ]
+        ],
+        "names": [
+          "Kokopelli component"
+        ],
+        "coordinate_kind": "archived numerical centre"
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          -0.156520166834,
+          1.032247108923
+        ],
+        "horizontal_span": 0.036,
+        "iterations": 700,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          -0.156520166834,
+          1.032247108923
+        ],
+        "camera_offset": [
+          0,
+          0
+        ]
+      },
+      "help": {
+        "title": "Kokopelli component",
+        "what": "Parameter-plane neighbourhood of the archived period-4 centre near -0.156520166834 + 1.03224710892i. The complete reduced root-ray key is 1/5, 4/15. A 700-iteration numerical raster, not a certified boundary.",
+        "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+      },
+      "image_receipt": {
+        "id": "kokopelli-component",
+        "sha256": "7eaf6d760044303083ee6d630adb8fdc1547a688613a8b1e8efb74c260492581",
+        "pixel_sha256": "b42ef8b8264723e490985f84cf0cbc2b02aa2bee8af2711483ed7a63dda289f0",
+        "bytes": 151630
+      }
+    },
+    {
+      "id": "quarter-bulb",
+      "title": "1/4-bulb",
+      "group": "components",
+      "topic": "atlas-snapshot-quarter-bulb",
+      "image": "assets/atlas-snapshots/quarter-bulb.png",
+      "caption": "Period 4 · 1/15, 2/15",
+      "alt": "1/4-bulb — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "bulb-1/4",
+        "component_row": 10,
+        "period": 4,
+        "root_rays": [
+          [
+            1,
+            15
+          ],
+          [
+            2,
+            15
+          ]
+        ],
+        "names": [
+          "1/4-bulb"
+        ],
+        "coordinate_kind": "archived numerical centre"
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          0.282271390767,
+          0.530060617579
+        ],
+        "horizontal_span": 0.32,
+        "iterations": 560,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          0.282271390767,
+          0.530060617579
+        ],
+        "camera_offset": [
+          0,
+          0
+        ]
+      },
+      "help": {
+        "title": "1/4-bulb",
+        "what": "Parameter-plane neighbourhood of the archived period-4 centre near 0.282271390767 + 0.530060617579i. The complete reduced root-ray key is 1/15, 2/15. A 560-iteration numerical raster, not a certified boundary.",
+        "why": "The close-up shows the component and its surrounding filaments. The ray key identifies the source row; visual resemblance or distance cannot establish the identity."
+      },
+      "image_receipt": {
+        "id": "quarter-bulb",
+        "sha256": "867c9890b26f5d8da49ba7a6a79a9075c45e3c363964c3aea305f3aceecafa26",
+        "pixel_sha256": "5f7c9958aac07473cd18e77e38b88e89626faeb06add836f17e47dcbc4c8eb56",
+        "bytes": 153563
+      }
+    },
+    {
+      "id": "primitive-period-4",
+      "title": "Primitive period 4",
+      "group": "components",
+      "topic": "atlas-snapshot-primitive-period-4",
+      "image": "assets/atlas-snapshots/primitive-period-4.png",
+      "caption": "Period 4 · 7/15, 8/15",
+      "alt": "Primitive period 4 — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": null,
+        "component_row": 5,
+        "period": 4,
+        "root_rays": [
+          [
+            7,
+            15
+          ],
+          [
+            8,
+            15
+          ]
+        ],
+        "emitter_alias": "primitive period 4",
+        "coordinate_kind": "archived numerical centre"
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          -1.940799806529,
+          -0.0
+        ],
+        "horizontal_span": 0.005,
+        "iterations": 800,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          -1.940799806529,
+          -0.0
+        ],
+        "camera_offset": [
+          0,
+          0
+        ]
+      },
+      "help": {
+        "title": "Primitive period 4",
+        "what": "A small real-axis copy around the emitter's period-4 alias, near -1.94079980653 + 0i. Root-ray key: 7/15, 8/15. A 800-iteration numerical raster, not a certified boundary.",
+        "why": "This illustrates a primitive component distinct from the period-4 satellite. The alias is supplied by the emitter; no crosswalk ID is assigned."
+      },
+      "image_receipt": {
+        "id": "primitive-period-4",
+        "sha256": "f9947c2fba0ac868a27e5afbaf3e7977df52b04cb84047682086d96f1b6dfb9a",
+        "pixel_sha256": "affdb49349b6d6324d506ec977ab34e8e6c9cbe3d9307e82a89e323c5392946b",
+        "bytes": 108977
+      }
+    },
+    {
+      "id": "seahorse-valley",
+      "title": "Seahorse Valley",
+      "group": "valleys",
+      "topic": "atlas-snapshot-seahorse-valley",
+      "image": "assets/atlas-snapshots/seahorse-valley.png",
+      "caption": "Shared −3/4 seam",
+      "alt": "Seahorse Valley — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "seahorse-valley",
+        "accumulation": {
+          "parent": "main-cardioid",
+          "rotation": "1/2"
+        },
+        "region_at": [
+          "bulb-1/2",
+          "main-cardioid"
+        ],
+        "derived_anchor": {
+          "real": "-3/4",
+          "imaginary": "0",
+          "formula": "c = λ/2 − λ²/4"
+        },
+        "coordinate_kind": "derived multiplier attachment; camera framing is illustrative"
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          -0.79,
+          0.155
+        ],
+        "horizontal_span": 0.045,
+        "iterations": 850,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          -0.75,
+          0.0
+        ],
+        "camera_offset": [
+          -0.04,
+          0.155
+        ]
+      },
+      "help": {
+        "title": "Seahorse Valley",
+        "what": "New numerical parameter-plane window around the crosswalk's 1/2 accumulation on main cardioid, using c = λ/2 − λ²/4 with λ = exp(2πi·1/2). The attachment is (-3/4, 0); the camera is offset for detail. Both named valleys have this same attachment in the supplied crosswalk; the two frames do not establish a geometric division between them. A 850-iteration numerical raster, not a certified boundary.",
+        "why": "The attachment key makes the location reproducible. Spiral texture is rendered by actual iteration, while a folk region has no certified contour or extent in the input."
+      },
+      "image_receipt": {
+        "id": "seahorse-valley",
+        "sha256": "b58c99e4f3674b6895c9c1bdedfd40dd4485bdd03e3cbc9ab7984d9c5583b1c6",
+        "pixel_sha256": "18c3fe790240da893c0b830923af577c862ccd0d58060e88dd6cdefc75ba5090",
+        "bytes": 168562
+      }
+    },
+    {
+      "id": "double-spiral-valley",
+      "title": "Double Spiral Valley",
+      "group": "valleys",
+      "topic": "atlas-snapshot-double-spiral-valley",
+      "image": "assets/atlas-snapshots/double-spiral-valley.png",
+      "caption": "Shared −3/4 seam",
+      "alt": "Double Spiral Valley — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "double-spiral-valley",
+        "accumulation": {
+          "parent": "bulb-1/2",
+          "rotation": "0/1"
+        },
+        "region_at": [
+          "bulb-1/2",
+          "main-cardioid"
+        ],
+        "derived_anchor": {
+          "real": "-3/4",
+          "imaginary": "0",
+          "formula": "c = λ/4 − 1"
+        },
+        "coordinate_kind": "derived multiplier attachment; camera framing is illustrative",
+        "tuning_of": {
+          "image_of": "elephant-valley",
+          "by": "bulb-1/2"
+        }
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          -0.758,
+          0.062
+        ],
+        "horizontal_span": 0.14,
+        "iterations": 700,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          -0.75,
+          0.0
+        ],
+        "camera_offset": [
+          -0.008,
+          0.062
+        ]
+      },
+      "help": {
+        "title": "Double Spiral Valley",
+        "what": "New numerical parameter-plane window around the crosswalk's 0/1 accumulation on period-2 bulb, using c = λ/4 − 1 with λ = exp(2πi·0/1). The attachment is (-3/4, 0); the camera is offset for detail. Both named valleys have this same attachment in the supplied crosswalk; the two frames do not establish a geometric division between them. A 700-iteration numerical raster, not a certified boundary.",
+        "why": "The attachment key makes the location reproducible. Spiral texture is rendered by actual iteration, while a folk region has no certified contour or extent in the input."
+      },
+      "image_receipt": {
+        "id": "double-spiral-valley",
+        "sha256": "c3700f6c55ecff2939a2c0a1813cd7270fd43926b06dba8d2283631ad11f2c09",
+        "pixel_sha256": "76375af110ed85f005943364ddfeb4043fe4210ad302e5a896b067410d23f518",
+        "bytes": 38828
+      }
+    },
+    {
+      "id": "elephant-valley",
+      "title": "Elephant Valley",
+      "group": "valleys",
+      "topic": "atlas-snapshot-elephant-valley",
+      "image": "assets/atlas-snapshots/elephant-valley.png",
+      "caption": "0/1 attachment",
+      "alt": "Elephant Valley — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "elephant-valley",
+        "accumulation": {
+          "parent": "main-cardioid",
+          "rotation": "0/1"
+        },
+        "region_at": [
+          "main-cardioid"
+        ],
+        "derived_anchor": {
+          "real": "1/4",
+          "imaginary": "0",
+          "formula": "c = λ/2 − λ²/4"
+        },
+        "coordinate_kind": "derived multiplier attachment; camera framing is illustrative"
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          0.278,
+          0.003
+        ],
+        "horizontal_span": 0.17,
+        "iterations": 700,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          0.25,
+          0.0
+        ],
+        "camera_offset": [
+          0.028,
+          0.003
+        ]
+      },
+      "help": {
+        "title": "Elephant Valley",
+        "what": "New numerical parameter-plane window around the crosswalk's 0/1 accumulation on main cardioid, using c = λ/2 − λ²/4 with λ = exp(2πi·0/1). The attachment is (1/4, 0); the camera is offset for detail. A 700-iteration numerical raster, not a certified boundary.",
+        "why": "The attachment key makes the location reproducible. Spiral texture is rendered by actual iteration, while a folk region has no certified contour or extent in the input."
+      },
+      "image_receipt": {
+        "id": "elephant-valley",
+        "sha256": "17ab3ebd0cdf2bc966c81234a4d1356567171c8cc342363526ab6351076e7a1e",
+        "pixel_sha256": "e225c89a13f8c10bd624379a5e1c797fcd3e7f06eec41e86f4fcc37843380602",
+        "bytes": 65203
+      }
+    },
+    {
+      "id": "triple-spiral-valley",
+      "title": "Triple Spiral Valley",
+      "group": "valleys",
+      "topic": "atlas-snapshot-triple-spiral-valley",
+      "image": "assets/atlas-snapshots/triple-spiral-valley.png",
+      "caption": "1/3 attachment",
+      "alt": "Triple Spiral Valley — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "triple-spiral-valley",
+        "accumulation": {
+          "parent": "main-cardioid",
+          "rotation": "1/3"
+        },
+        "region_at": [
+          "bulb-1/3",
+          "main-cardioid"
+        ],
+        "derived_anchor": {
+          "real": "-1/8",
+          "imaginary": "3√3/8",
+          "formula": "c = λ/2 − λ²/4"
+        },
+        "coordinate_kind": "derived multiplier attachment; camera framing is illustrative"
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          -0.20500000000000002,
+          0.655519052838329
+        ],
+        "horizontal_span": 0.065,
+        "iterations": 850,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          -0.125,
+          0.649519052838329
+        ],
+        "camera_offset": [
+          -0.08,
+          0.006
+        ]
+      },
+      "help": {
+        "title": "Triple Spiral Valley",
+        "what": "New numerical parameter-plane window around the crosswalk's 1/3 accumulation on main cardioid, using c = λ/2 − λ²/4 with λ = exp(2πi·1/3). The attachment is (-1/8, 3√3/8); the camera is offset for detail. A 850-iteration numerical raster, not a certified boundary.",
+        "why": "The attachment key makes the location reproducible. Spiral texture is rendered by actual iteration, while a folk region has no certified contour or extent in the input."
+      },
+      "image_receipt": {
+        "id": "triple-spiral-valley",
+        "sha256": "82c68b045fbadfc42a22ede142522fd98ef33dd9b4a7550efd42165491181b74",
+        "pixel_sha256": "2402a2377626809e1b84b51af12e1194263f34404a0ca894cb07b87d063e0e80",
+        "bytes": 159452
+      }
+    },
+    {
+      "id": "quad-spiral-valley",
+      "title": "Quad Spiral Valley",
+      "group": "valleys",
+      "topic": "atlas-snapshot-quad-spiral-valley",
+      "image": "assets/atlas-snapshots/quad-spiral-valley.png",
+      "caption": "1/4 attachment",
+      "alt": "Quad Spiral Valley — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "quad-spiral-valley",
+        "accumulation": {
+          "parent": "main-cardioid",
+          "rotation": "1/4"
+        },
+        "region_at": [
+          "bulb-1/4",
+          "main-cardioid"
+        ],
+        "derived_anchor": {
+          "real": "1/4",
+          "imaginary": "1/2",
+          "formula": "c = λ/2 − λ²/4"
+        },
+        "coordinate_kind": "derived multiplier attachment; camera framing is illustrative"
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          0.275,
+          0.56
+        ],
+        "horizontal_span": 0.065,
+        "iterations": 780,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          0.25,
+          0.5
+        ],
+        "camera_offset": [
+          0.025,
+          0.06
+        ]
+      },
+      "help": {
+        "title": "Quad Spiral Valley",
+        "what": "New numerical parameter-plane window around the crosswalk's 1/4 accumulation on main cardioid, using c = λ/2 − λ²/4 with λ = exp(2πi·1/4). The attachment is (1/4, 1/2); the camera is offset for detail. A 780-iteration numerical raster, not a certified boundary.",
+        "why": "The attachment key makes the location reproducible. Spiral texture is rendered by actual iteration, while a folk region has no certified contour or extent in the input."
+      },
+      "image_receipt": {
+        "id": "quad-spiral-valley",
+        "sha256": "3e3e383b441e5e1aeefebeb7e07fa48e48707a35859b226f0467e6d36c844996",
+        "pixel_sha256": "bbf78e66c65f5f64ffeaf962524d7a4c9b9fc4b5f44de6b63c184123e604ff77",
+        "bytes": 111454
+      }
+    },
+    {
+      "id": "scepter-valley",
+      "title": "Scepter Valley",
+      "group": "valleys",
+      "topic": "atlas-snapshot-scepter-valley",
+      "image": "assets/atlas-snapshots/scepter-valley.png",
+      "caption": "1/2 attachment",
+      "alt": "Scepter Valley — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "scepter-valley",
+        "accumulation": {
+          "parent": "bulb-1/2",
+          "rotation": "1/2"
+        },
+        "region_at": [
+          "bulb-1/2",
+          "bulb-1/2.1/2"
+        ],
+        "derived_anchor": {
+          "real": "-5/4",
+          "imaginary": "0",
+          "formula": "c = λ/4 − 1"
+        },
+        "coordinate_kind": "derived multiplier attachment; camera framing is illustrative",
+        "tuning_of": {
+          "image_of": "seahorse-valley",
+          "by": "bulb-1/2"
+        }
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          -1.243,
+          0.052
+        ],
+        "horizontal_span": 0.135,
+        "iterations": 700,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          -1.25,
+          0.0
+        ],
+        "camera_offset": [
+          0.007,
+          0.052
+        ]
+      },
+      "help": {
+        "title": "Scepter Valley",
+        "what": "New numerical parameter-plane window around the crosswalk's 1/2 accumulation on period-2 bulb, using c = λ/4 − 1 with λ = exp(2πi·1/2). The attachment is (-5/4, 0); the camera is offset for detail. A 700-iteration numerical raster, not a certified boundary.",
+        "why": "The attachment key makes the location reproducible. Spiral texture is rendered by actual iteration, while a folk region has no certified contour or extent in the input."
+      },
+      "image_receipt": {
+        "id": "scepter-valley",
+        "sha256": "4b2dc3e234cca6d6eb8fafc74f776782203a0cd9010a589bfed2f2e89912e264",
+        "pixel_sha256": "f7ca35df236c9dd943f07558108faf40b013c7dd11d3fc1587875c89511a4f46",
+        "bytes": 97005
+      }
+    },
+    {
+      "id": "tip",
+      "title": "Antenna tip",
+      "group": "points",
+      "topic": "atlas-snapshot-tip",
+      "image": "assets/atlas-snapshots/tip.png",
+      "caption": "1/2",
+      "alt": "Antenna tip — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "tip",
+        "address_rows": [
+          0
+        ],
+        "angles": [
+          "1/2"
+        ],
+        "angle_type": [
+          1,
+          1
+        ],
+        "coordinate_kind": "exact crosswalk parameter",
+        "parameter": [
+          "-2",
+          "0"
+        ]
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          -1.92,
+          0.0
+        ],
+        "horizontal_span": 0.235,
+        "iterations": 600,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          -2.0,
+          0.0
+        ],
+        "camera_offset": [
+          0.08,
+          0
+        ]
+      },
+      "help": {
+        "title": "Antenna tip",
+        "what": "Parameter-plane filaments near the exact crosswalk parameter -2 + 0i. The declared address group is 1/2. A 600-iteration numerical raster, not a certified boundary.",
+        "why": "It connects a finite rational address group to a visible location. The image cannot establish landing, exact orbit type, or a localization certificate."
+      },
+      "image_receipt": {
+        "id": "tip",
+        "sha256": "713fb065eff9c9c98af084d167b697cc13b81c70d767d4cf7b450b4c83cd5f74",
+        "pixel_sha256": "042903cf566c4bfaccfa71615e93e7c449293cc848dd74176851118ce7783232",
+        "bytes": 28101
+      }
+    },
+    {
+      "id": "c-i",
+      "title": "c = i",
+      "group": "points",
+      "topic": "atlas-snapshot-c-i",
+      "image": "assets/atlas-snapshots/c-i.png",
+      "caption": "1/6",
+      "alt": "c = i — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "c-i",
+        "address_rows": [
+          1
+        ],
+        "angles": [
+          "1/6"
+        ],
+        "angle_type": [
+          1,
+          2
+        ],
+        "coordinate_kind": "exact crosswalk parameter",
+        "parameter": [
+          "0",
+          "1"
+        ]
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          0.0,
+          0.982
+        ],
+        "horizontal_span": 0.19,
+        "iterations": 600,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          0.0,
+          1.0
+        ],
+        "camera_offset": [
+          0.0,
+          -0.018
+        ]
+      },
+      "help": {
+        "title": "c = i",
+        "what": "Parameter-plane filaments near the exact crosswalk parameter 0 + 1i. The declared address group is 1/6. A 600-iteration numerical raster, not a certified boundary.",
+        "why": "It connects a finite rational address group to a visible location. The image cannot establish landing, exact orbit type, or a localization certificate."
+      },
+      "image_receipt": {
+        "id": "c-i",
+        "sha256": "a50fa1c1234edaed883a69d680beaa5c013dfc001904e22cb520326582a5b3f1",
+        "pixel_sha256": "b012c3315dc8c32a710b7ed8d05f3bf341afb9cf7015cf03a546593aa86ce47a",
+        "bytes": 60237
+      }
+    },
+    {
+      "id": "c-minus-i",
+      "title": "c = −i",
+      "group": "points",
+      "topic": "atlas-snapshot-c-minus-i",
+      "image": "assets/atlas-snapshots/c-minus-i.png",
+      "caption": "5/6",
+      "alt": "c = −i — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "c-minus-i",
+        "address_rows": [
+          2
+        ],
+        "angles": [
+          "5/6"
+        ],
+        "angle_type": [
+          1,
+          2
+        ],
+        "coordinate_kind": "exact crosswalk parameter",
+        "parameter": [
+          "0",
+          "-1"
+        ]
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          0.0,
+          -0.982
+        ],
+        "horizontal_span": 0.19,
+        "iterations": 600,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          0.0,
+          -1.0
+        ],
+        "camera_offset": [
+          0.0,
+          0.018
+        ]
+      },
+      "help": {
+        "title": "c = −i",
+        "what": "Parameter-plane filaments near the exact crosswalk parameter 0 − 1i. The declared address group is 5/6. A 600-iteration numerical raster, not a certified boundary.",
+        "why": "It connects a finite rational address group to a visible location. The image cannot establish landing, exact orbit type, or a localization certificate."
+      },
+      "image_receipt": {
+        "id": "c-minus-i",
+        "sha256": "4c4a8382e09ef183537ee9ad625b61aa01af0c35c6e0416a6e874ee48926b555",
+        "pixel_sha256": "cc1cfed3aa11d68f51b8550b264958bee53689baaa0536ac5c55d2aae687c7ff",
+        "bytes": 58964
+      }
+    },
+    {
+      "id": "principal-misiurewicz-1-3",
+      "title": "Principal 1/3 Misiurewicz point",
+      "group": "points",
+      "topic": "atlas-snapshot-principal-misiurewicz-1-3",
+      "image": "assets/atlas-snapshots/principal-misiurewicz-1-3.png",
+      "caption": "9/56, 11/56, 15/56",
+      "alt": "Principal 1/3 Misiurewicz point — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "principal-misiurewicz-1/3",
+        "address_rows": [
+          168,
+          169,
+          171
+        ],
+        "angles": [
+          "9/56",
+          "11/56",
+          "15/56"
+        ],
+        "angle_type": [
+          3,
+          3
+        ],
+        "coordinate_kind": "archived shared numerical trace"
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          -0.101096363846,
+          0.946286510809
+        ],
+        "horizontal_span": 0.13,
+        "iterations": 680,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          -0.101096363846,
+          0.956286510809
+        ],
+        "camera_offset": [
+          0.0,
+          -0.01
+        ]
+      },
+      "help": {
+        "title": "Principal 1/3 Misiurewicz point",
+        "what": "Parameter-plane filaments near the archived shared numerical trace -0.101096363846 + 0.956286510809i. The declared address group is 9/56, 11/56, 15/56. A 680-iteration numerical raster, not a certified boundary.",
+        "why": "It connects a finite rational address group to a visible location. The image cannot establish landing, exact orbit type, or a localization certificate."
+      },
+      "image_receipt": {
+        "id": "principal-misiurewicz-1-3",
+        "sha256": "b7ac7926d009d01de2671ae088df5c082036f5e07aa9826f0a21ea52f4fdba53",
+        "pixel_sha256": "629203419fea62c2181bd8ecef1dd24fe3f1ec73710111089e0535409089ad13",
+        "bytes": 130637
+      }
+    },
+    {
+      "id": "period-doubling-cascade",
+      "title": "Period-doubling cascade",
+      "group": "points",
+      "topic": "atlas-snapshot-period-doubling-cascade",
+      "image": "assets/atlas-snapshots/period-doubling-cascade.png",
+      "caption": "Periods 4 · 8 · 16",
+      "alt": "Period-doubling cascade — numerical parameter-plane close-up",
+      "binding": {
+        "atlas_node": "feigenbaum-cascade",
+        "levels": [
+          {
+            "period": 2,
+            "declared_root_pair": [
+              "1/3",
+              "2/3"
+            ],
+            "component_row": 1,
+            "position": [
+              -1.0,
+              0.0
+            ]
+          },
+          {
+            "period": 4,
+            "declared_root_pair": [
+              "2/5",
+              "3/5"
+            ],
+            "component_row": 6,
+            "position": [
+              -1.310702641337,
+              0.0
+            ]
+          },
+          {
+            "period": 8,
+            "declared_root_pair": [
+              "7/17",
+              "10/17"
+            ],
+            "tuning_rows": [
+              12
+            ],
+            "emitted_tuned_angles": [
+              [
+                7,
+                17
+              ]
+            ],
+            "position": [
+              -1.381547484432,
+              -0.0
+            ]
+          },
+          {
+            "period": 16,
+            "declared_root_pair": [
+              "106/257",
+              "151/257"
+            ],
+            "tuning_rows": [
+              14
+            ],
+            "emitted_tuned_angles": [
+              [
+                106,
+                257
+              ]
+            ],
+            "position": [
+              -1.396945359705,
+              -0.0
+            ]
+          }
+        ],
+        "coordinate_kind": "archived component/tuning placements"
+      },
+      "render": {
+        "mode": "parameter",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          -1.35,
+          0.0
+        ],
+        "horizontal_span": 0.24,
+        "iterations": 800,
+        "escape_radius_squared": 64,
+        "parameter": null,
+        "anchor": [
+          -1.396945359705,
+          -0.0
+        ],
+        "camera_offset": [
+          0.0469453597049998,
+          0
+        ]
+      },
+      "help": {
+        "title": "Period-doubling cascade",
+        "what": "A numerical real-axis window containing the supplied period-4, 8 and 16 centre placements. The crosswalk declares the first four root-pair levels (periods 2, 4, 8, 16); the higher two positions are emitted tuning rows, not complete component rows. A 800-iteration numerical raster, not a certified boundary.",
+        "why": "Repeated doubling creates the shrinking bulb chain. These finite examples do not locate or certify the Feigenbaum limit."
+      },
+      "image_receipt": {
+        "id": "period-doubling-cascade",
+        "sha256": "52607c5d45e60ba06a84505965997bbf1b0e47888dfcacb49639dd547c07b808",
+        "pixel_sha256": "997ea90d1e8cf4bb20299c372998a5be4c93c038d9b341de1f7f4054c4ffb2e6",
+        "bytes": 173512
+      }
+    },
+    {
+      "id": "julia-basilica",
+      "title": "Basilica",
+      "group": "julia",
+      "topic": "atlas-snapshot-julia-basilica",
+      "image": "assets/atlas-snapshots/julia-basilica.png",
+      "caption": "c = -1 + 0i",
+      "alt": "Basilica — numerical filled Julia escape-time rendering",
+      "binding": {
+        "atlas_node": "basilica",
+        "julia_set_of": "bulb-1/2",
+        "crosswalk_occurrence": "fjs-corpus-basilica",
+        "exact_parameter": [
+          "-1",
+          "0"
+        ],
+        "coordinate_kind": "rational parameter declared by pinned crosswalk"
+      },
+      "render": {
+        "mode": "julia",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          0.0,
+          0.0
+        ],
+        "horizontal_span": 3.75,
+        "iterations": 500,
+        "escape_radius_squared": 64,
+        "parameter": [
+          -1.0,
+          0.0
+        ],
+        "anchor": null,
+        "camera_offset": null
+      },
+      "help": {
+        "title": "Basilica",
+        "what": "Filled-Julia escape-time image for fixed c = -1 + 0i (exact rational input), sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to period-2 bulb. A 500-iteration numerical raster, not a certified boundary.",
+        "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+      },
+      "image_receipt": {
+        "id": "julia-basilica",
+        "sha256": "f8e3f384a46a9a4b2145c269b2db586c6f869664226bc219e4951bab556bb212",
+        "pixel_sha256": "f0540025ff2650c9e3542beddbb86912ec7e2c892accbb88223d6cd1ce27d947",
+        "bytes": 58857
+      }
+    },
+    {
+      "id": "julia-douady-rabbit",
+      "title": "Douady rabbit",
+      "group": "julia",
+      "topic": "atlas-snapshot-julia-douady-rabbit",
+      "image": "assets/atlas-snapshots/julia-douady-rabbit.png",
+      "caption": "At archived centre",
+      "alt": "Douady rabbit — numerical filled Julia escape-time rendering",
+      "binding": {
+        "atlas_node": "douady-rabbit",
+        "julia_set_of": "bulb-1/3",
+        "component_row": 4,
+        "period": 3,
+        "root_rays": [
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            7
+          ]
+        ],
+        "coordinate_kind": "archived numerical component centre"
+      },
+      "render": {
+        "mode": "julia",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          0.0,
+          0.0
+        ],
+        "horizontal_span": 3.3,
+        "iterations": 520,
+        "escape_radius_squared": 64,
+        "parameter": [
+          -0.122561166877,
+          0.74486176662
+        ],
+        "anchor": null,
+        "camera_offset": null
+      },
+      "help": {
+        "title": "Douady rabbit",
+        "what": "Filled-Julia escape-time image for fixed c = approximately -0.122561166877 + 0.74486176662i, sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to 1/3-bulb. A 520-iteration numerical raster, not a certified boundary.",
+        "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+      },
+      "image_receipt": {
+        "id": "julia-douady-rabbit",
+        "sha256": "621c434f270960c6614cdfb662ab41b13202f20f58f4b6d8c205d7cf0cc9a60b",
+        "pixel_sha256": "bce49dd6234b6c53ec1c1695d3c5e3179aa4ef2acb3cb2f66f7ffecd66249a3c",
+        "bytes": 85206
+      }
+    },
+    {
+      "id": "julia-co-rabbit",
+      "title": "Co-rabbit",
+      "group": "julia",
+      "topic": "atlas-snapshot-julia-co-rabbit",
+      "image": "assets/atlas-snapshots/julia-co-rabbit.png",
+      "caption": "At archived centre",
+      "alt": "Co-rabbit — numerical filled Julia escape-time rendering",
+      "binding": {
+        "atlas_node": "co-rabbit",
+        "julia_set_of": "bulb-2/3",
+        "component_row": 3,
+        "period": 3,
+        "root_rays": [
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "coordinate_kind": "archived numerical component centre"
+      },
+      "render": {
+        "mode": "julia",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          0.0,
+          0.0
+        ],
+        "horizontal_span": 3.3,
+        "iterations": 520,
+        "escape_radius_squared": 64,
+        "parameter": [
+          -0.122561166877,
+          -0.74486176662
+        ],
+        "anchor": null,
+        "camera_offset": null
+      },
+      "help": {
+        "title": "Co-rabbit",
+        "what": "Filled-Julia escape-time image for fixed c = approximately -0.122561166877 − 0.74486176662i, sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to 2/3-bulb. A 520-iteration numerical raster, not a certified boundary.",
+        "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+      },
+      "image_receipt": {
+        "id": "julia-co-rabbit",
+        "sha256": "23e7db946b80bd7ba61799644aa9cddbb6c3e4126b325fd23d56cceed8ff936b",
+        "pixel_sha256": "5a75e2ff410903e55f04bd783ff7fdb4bd90b052b158cf0bbbd8d7406547bca3",
+        "bytes": 84915
+      }
+    },
+    {
+      "id": "julia-airplane",
+      "title": "Airplane Julia set",
+      "group": "julia",
+      "topic": "atlas-snapshot-julia-airplane",
+      "image": "assets/atlas-snapshots/julia-airplane.png",
+      "caption": "At archived centre",
+      "alt": "Airplane Julia set — numerical filled Julia escape-time rendering",
+      "binding": {
+        "atlas_node": "airplane",
+        "julia_set_of": "airplane-component",
+        "component_row": 2,
+        "period": 3,
+        "root_rays": [
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            7
+          ]
+        ],
+        "coordinate_kind": "archived numerical component centre"
+      },
+      "render": {
+        "mode": "julia",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          0.0,
+          0.0
+        ],
+        "horizontal_span": 4.05,
+        "iterations": 520,
+        "escape_radius_squared": 64,
+        "parameter": [
+          -1.754877666247,
+          0.0
+        ],
+        "anchor": null,
+        "camera_offset": null
+      },
+      "help": {
+        "title": "Airplane Julia set",
+        "what": "Filled-Julia escape-time image for fixed c = approximately -1.75487766625 + 0i, sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to period-3 window. A 520-iteration numerical raster, not a certified boundary.",
+        "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+      },
+      "image_receipt": {
+        "id": "julia-airplane",
+        "sha256": "1623fc0ff4aaa9cc787c21e51d1ab0419bdfb1a60d96b3b65416b31f57bb39c6",
+        "pixel_sha256": "5167dfba20182529eddfa0b94e578574bb8914d7afd911c1970d081a93a54078",
+        "bytes": 40627
+      }
+    },
+    {
+      "id": "julia-kokopelli",
+      "title": "Kokopelli",
+      "group": "julia",
+      "topic": "atlas-snapshot-julia-kokopelli",
+      "image": "assets/atlas-snapshots/julia-kokopelli.png",
+      "caption": "At archived centre",
+      "alt": "Kokopelli — numerical filled Julia escape-time rendering",
+      "binding": {
+        "atlas_node": "kokopelli",
+        "julia_set_of": "kokopelli-component",
+        "component_row": 8,
+        "period": 4,
+        "root_rays": [
+          [
+            3,
+            15
+          ],
+          [
+            4,
+            15
+          ]
+        ],
+        "coordinate_kind": "archived numerical component centre"
+      },
+      "render": {
+        "mode": "julia",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          0.0,
+          0.0
+        ],
+        "horizontal_span": 3.35,
+        "iterations": 580,
+        "escape_radius_squared": 64,
+        "parameter": [
+          -0.156520166834,
+          1.032247108923
+        ],
+        "anchor": null,
+        "camera_offset": null
+      },
+      "help": {
+        "title": "Kokopelli",
+        "what": "Filled-Julia escape-time image for fixed c = approximately -0.156520166834 + 1.03224710892i, sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to Kokopelli component. A 580-iteration numerical raster, not a certified boundary.",
+        "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+      },
+      "image_receipt": {
+        "id": "julia-kokopelli",
+        "sha256": "91580a483f236c342678464cf1c0bde9828b026a5b96c66a9a1cf4fd184c3b6a",
+        "pixel_sha256": "98f753ca57911ae808fb281953692b06b8fbedc2fea342c49b979ce0305d5c8b",
+        "bytes": 85982
+      }
+    },
+    {
+      "id": "julia-cauliflower",
+      "title": "Cauliflower",
+      "group": "julia",
+      "topic": "atlas-snapshot-julia-cauliflower",
+      "image": "assets/atlas-snapshots/julia-cauliflower.png",
+      "caption": "c = 0.25 + 0i",
+      "alt": "Cauliflower — numerical filled Julia escape-time rendering",
+      "binding": {
+        "atlas_node": "cauliflower",
+        "julia_set_of": "main-cardioid",
+        "crosswalk_occurrence": "fjs-corpus-cauliflower",
+        "exact_parameter": [
+          "1/4",
+          "0"
+        ],
+        "coordinate_kind": "rational parameter declared by pinned crosswalk"
+      },
+      "render": {
+        "mode": "julia",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          0.0,
+          0.0
+        ],
+        "horizontal_span": 3.05,
+        "iterations": 700,
+        "escape_radius_squared": 64,
+        "parameter": [
+          0.25,
+          0.0
+        ],
+        "anchor": null,
+        "camera_offset": null
+      },
+      "help": {
+        "title": "Cauliflower",
+        "what": "Filled-Julia escape-time image for fixed c = 0.25 + 0i (exact rational input), sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to main cardioid. A 700-iteration numerical raster, not a certified boundary.",
+        "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+      },
+      "image_receipt": {
+        "id": "julia-cauliflower",
+        "sha256": "fe395c70b3b4db6574f5a41f3497f708d75a39f49dd782faf2a686020ef3f0a3",
+        "pixel_sha256": "1121069f8e766ad12a51a959d8aa67df73942404302612e856b7581c4dead084",
+        "bytes": 35627
+      }
+    },
+    {
+      "id": "julia-san-marco",
+      "title": "San Marco fractal",
+      "group": "julia",
+      "topic": "atlas-snapshot-julia-san-marco",
+      "image": "assets/atlas-snapshots/julia-san-marco.png",
+      "caption": "c = -0.75 + 0i",
+      "alt": "San Marco fractal — numerical filled Julia escape-time rendering",
+      "binding": {
+        "atlas_node": "san-marco",
+        "julia_set_of": "bulb-1/2",
+        "crosswalk_occurrence": "fjs-corpus-san-marco",
+        "exact_parameter": [
+          "-3/4",
+          "0"
+        ],
+        "coordinate_kind": "rational parameter declared by pinned crosswalk"
+      },
+      "render": {
+        "mode": "julia",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          0.0,
+          0.0
+        ],
+        "horizontal_span": 3.45,
+        "iterations": 700,
+        "escape_radius_squared": 64,
+        "parameter": [
+          -0.75,
+          0.0
+        ],
+        "anchor": null,
+        "camera_offset": null
+      },
+      "help": {
+        "title": "San Marco fractal",
+        "what": "Filled-Julia escape-time image for fixed c = -0.75 + 0i (exact rational input), sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to period-2 bulb. A 700-iteration numerical raster, not a certified boundary.",
+        "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+      },
+      "image_receipt": {
+        "id": "julia-san-marco",
+        "sha256": "57494e60d721ea866dd89522232934919aa33ee43a07d2a6c56398a867d6c199",
+        "pixel_sha256": "10ae309aa2504fe93565bad78310764cba411eaefc2285ce097f90c5c7ff42b8",
+        "bytes": 50799
+      }
+    },
+    {
+      "id": "julia-dendrite",
+      "title": "Dendrite",
+      "group": "julia",
+      "topic": "atlas-snapshot-julia-dendrite",
+      "image": "assets/atlas-snapshots/julia-dendrite.png",
+      "caption": "c = 0 + 1i",
+      "alt": "Dendrite — numerical filled Julia escape-time rendering",
+      "binding": {
+        "atlas_node": "dendrite",
+        "julia_set_of": "c-i",
+        "crosswalk_occurrence": "fjs-corpus-dendrite",
+        "exact_parameter": [
+          "0",
+          "1"
+        ],
+        "coordinate_kind": "rational parameter declared by pinned crosswalk"
+      },
+      "render": {
+        "mode": "julia",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          0.0,
+          0.0
+        ],
+        "horizontal_span": 3.55,
+        "iterations": 760,
+        "escape_radius_squared": 64,
+        "parameter": [
+          0.0,
+          1.0
+        ],
+        "anchor": null,
+        "camera_offset": null
+      },
+      "help": {
+        "title": "Dendrite",
+        "what": "Filled-Julia escape-time image for fixed c = 0 + 1i (exact rational input), sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to c = i. A 760-iteration numerical raster, not a certified boundary.",
+        "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+      },
+      "image_receipt": {
+        "id": "julia-dendrite",
+        "sha256": "54cc57cbc7bc1b162a2af5e3f66885d99d8e930dcc92ef109e11ca3b383818b7",
+        "pixel_sha256": "5e3530c6c769b8aa5c0fe4026cef4bd18525da075ceafaba83922682d8c917b4",
+        "bytes": 75188
+      }
+    },
+    {
+      "id": "julia-chebyshev-segment",
+      "title": "Segment Julia set",
+      "group": "julia",
+      "topic": "atlas-snapshot-julia-chebyshev-segment",
+      "image": "assets/atlas-snapshots/julia-chebyshev-segment.png",
+      "caption": "c = -2 + 0i",
+      "alt": "Segment Julia set — numerical filled Julia escape-time rendering",
+      "binding": {
+        "atlas_node": "chebyshev-segment",
+        "julia_set_of": "tip",
+        "crosswalk_occurrence": "fjs-corpus-chebyshev",
+        "exact_parameter": [
+          "-2",
+          "0"
+        ],
+        "coordinate_kind": "rational parameter declared by pinned crosswalk"
+      },
+      "render": {
+        "mode": "julia",
+        "size": [
+          641,
+          481
+        ],
+        "camera_center": [
+          0.0,
+          0.0
+        ],
+        "horizontal_span": 4.55,
+        "iterations": 500,
+        "escape_radius_squared": 64,
+        "parameter": [
+          -2.0,
+          0.0
+        ],
+        "anchor": null,
+        "camera_offset": null
+      },
+      "help": {
+        "title": "Segment Julia set",
+        "what": "Filled-Julia escape-time image for fixed c = -2 + 0i (exact rational input), sampling the initial dynamical-plane point z. The crosswalk explicitly relates this name to tip. A 500-iteration numerical raster, not a certified boundary.",
+        "why": "Unlike the parameter plane, every pixel starts a different orbit at the same c. The picture illustrates the named dynamics; approximate centres and bounded iteration are not Julia-set membership or topology proofs."
+      },
+      "image_receipt": {
+        "id": "julia-chebyshev-segment",
+        "sha256": "e7ae41cecdd5842e8516650eedce13fe2fddddcc660e199e95752c6a530138e4",
+        "pixel_sha256": "e9511474cb61ea070fa2ee0f453f9e2bfbe0074b0361cdd39a298667eb6b50d5",
+        "bytes": 21672
+      }
+    }
+  ]
+}

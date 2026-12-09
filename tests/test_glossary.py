@@ -52,9 +52,9 @@ class Glossary(unittest.TestCase):
             with self.assertRaises((ValueError,KeyError,TypeError)):gl.validate(changed)
     def test_audit_reproducible_and_counts_conserved(self):
         r=audit.audit();c=r["counts"]
-        self.assertEqual(c["projects"],14)
+        self.assertEqual(c["projects"],len(build.load_catalog()["projects"]))
         self.assertEqual(c["demos"],10)
-        self.assertEqual(c["help_topics"],109)
+        self.assertEqual(c["help_topics"],len([k for k in ped.topics() if not k.startswith("glossary-")]))
         self.assertEqual(c["entries"],c["observed"]+c["background"])
         self.assertEqual(c["entries"],sum(c["entries_by_origin"].values()))
         self.assertEqual(c["observed"],len(r["observed"]))
@@ -64,6 +64,9 @@ class Glossary(unittest.TestCase):
         self.assertEqual(c["unresolved_candidates"],0)
         self.assertNotIn("psc-c1",r["observed"])
         self.assertIn("mandelbrot-c1",r["observed"])
+        self.assertEqual(gl.resolve("F1",("arborescent-tangles",)),("elementary-flip-f1",))
+        self.assertEqual(gl.resolve("z_N",("golden-normality",)),("actual-binary-zero-count",))
+        self.assertIn("pv-defect-window",r["observed"])
         self.assertTrue(r["corpus_sha256"] and r["glossary_sha256"]==sha256(gl.CATALOG.read_bytes()).hexdigest())
         self.assertFalse(any(u.startswith("help/glossary-") or u.startswith("index/02.13") for u,_,_ in audit.corpus()))
         for path,content in audit.products().items():self.assertEqual(path.read_text(),content)
