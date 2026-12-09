@@ -1,12 +1,16 @@
 # pro-site
 
-**Lars Bendixen — research, software and cooperative systems**
+**Lars Bendixen — Open Research Workspace**
 
-Source-only Astro portfolio, with a dependency-free static fallback, based on the initial
+Pro-site is a public learning and research workspace: a place to cultivate understanding, organize repositories, catalogue discoveries and candidate novel contributions, follow proof obligations, and connect ideas across research programmes. Its primary purpose is to advance the work, not to demonstrate competence to others.
+
+The [project charter](docs/project-charter.md) records the accepted purpose, research record model, evidence boundaries, information architecture and incremental roadmap. Open questions, failed approaches and unfinished work belong alongside verified results. The existing portfolio implementation is the starting point for this evolution; planned registers are not yet claims of implemented functionality.
+
+Source-only Astro workspace, with a dependency-free static fallback, based on the initial
 `main` commit `d6288f52aa1033f2b19a388872a7d2dae7a1e892`.
 The public-repository inventory was reviewed on **9 December 2026**. Each record identifies its inspected revision, including retained earlier evidence pins. No external service, analytics, signing, or live data is required.
 
-## Open the portfolio
+## Open the workspace
 
 Open **index.html** in a browser from an extracted copy of this directory.
 The portfolio, three inline experiments and both included Fujimoto laboratories
