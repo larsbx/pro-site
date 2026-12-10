@@ -8,6 +8,7 @@ from __future__ import annotations
 from hashlib import sha256
 import json
 import pedagogy as ped
+import journal
 
 ROOT=ped.ROOT
 
@@ -93,7 +94,7 @@ def sha(content):
 def products():
     existing=json.loads((ROOT/"data/demo-provenance.json").read_text())["demos"]
     out={}
-    receipt={"schema_version":1,"adaptation":"Presentation-only notebook theme, pedagogical help and embedded terminology; original scripts and model bytes retained.","original_manifest":"data/demo-provenance.json","component_inputs":{p:sha((ROOT/p).read_bytes()) for p in ("assets/pedagogy.json","assets/pedagogy.js","assets/pedagogy.css","assets/fold-theme.css","assets/guided-theme.css","scripts/pedagogy.py","scripts/pedagogy_labs.py","scripts/glossary.py","data/glossary.json","data/help-glossary.json")},"demos":[]}
+    receipt={"schema_version":1,"adaptation":"Presentation-only notebook theme, contextual journal, pedagogical help and embedded terminology; original scripts and model bytes retained.","original_manifest":"data/demo-provenance.json","component_inputs":{p:sha((ROOT/p).read_bytes()) for p in ("assets/pedagogy.json","assets/pedagogy.js","assets/pedagogy.css","assets/fold-theme.css","assets/guided-theme.css","assets/journal.css","assets/journal.js","data/journal.json","scripts/journal.py","scripts/pedagogy.py","scripts/pedagogy_labs.py","scripts/glossary.py","data/glossary.json","data/help-glossary.json")},"demos":[]}
     for original in existing:
         source=ROOT/original["path"]
         raw=source.read_bytes()
@@ -104,9 +105,11 @@ def products():
         # unchanged, then the recipe decorates their public document.
         recipe_json=json.dumps(recipe,ensure_ascii=False).replace("<","\\u003c")
         theme=(ROOT/"assets/fold-theme.css").read_text()+(ROOT/"assets/guided-theme.css").read_text()
-        injection=("\n<!-- Generated pedagogical presentation; original lab retained separately. -->\n"+
+        lab=source.stem
+        journal_assets="<style>"+(ROOT/"assets/journal.css").read_text()+"</style><script>"+journal.guided_script(lab)+(ROOT/"assets/journal.js").read_text()+"</script>"
+        injection= ("\n<!-- Generated pedagogical presentation; original lab retained separately. -->\n"+
             "<style>"+theme+"</style>"+
-            ped.inline_css()+"<style>"+LAB_CSS+"</style>"+ped.shell(keys)+ped.inline_script()+
+            ped.inline_css()+"<style>"+LAB_CSS+"</style>"+ped.shell(keys)+ped.inline_script()+journal_assets+
             "<script>window.PortfolioPedagogy?.decorate("+recipe_json+");</script>\n").encode()
         assert raw.count(b"</body>")==1,source
         guided=raw.replace(b"</body>",injection+b"</body>")
