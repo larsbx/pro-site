@@ -1,0 +1,36 @@
+/* Open Workspace notebook theme — the exact palette and font stacks of
+   the pinned demos/fold-lab.html, with separate UI roles and semantic states.
+   No downloaded fonts; the same local fallbacks work offline. */
+:root {
+  --ow-paper:#f5f5f0; --ow-sheet:#fffffb; --ow-ink:#1c2747;
+  --ow-muted:#56607d; --ow-rule:#d9dbe3; --ow-crease:#5d6c9e;
+  --ow-kami:#e8b600; --ow-kami-soft:#f6e7a6; --ow-point:#b4361c;
+  --ow-ok:#2f7a4f; --ow-explore:#8a5a00;
+  --ow-soft:#eeedf1; --ow-link:#485883; --ow-on-kami:#1c2747;
+  --ow-ok-soft:#e7f2e9; --ow-warn-soft:#f6ecd4; --ow-error-soft:#fae7e2;
+  --ow-info-soft:#e7eaf6; --ow-plot-paper:#fffffb;
+  --ow-display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --ow-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ow-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --ow-panel-radius:8px; --ow-control-radius:6px;
+}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --ow-paper:#11151f; --ow-sheet:#171c29; --ow-ink:#e2e6f3;
+    --ow-muted:#9aa3bf; --ow-rule:#2b3246; --ow-crease:#8e9dd0;
+    --ow-kami:#f2c94c; --ow-kami-soft:#4a3f17; --ow-point:#f07a55;
+    --ow-ok:#6cc597; --ow-explore:#e0b45a;
+    --ow-soft:#212638; --ow-link:#aab9e5; --ow-on-kami:#1c2747;
+    --ow-ok-soft:#21382e; --ow-warn-soft:#40351d; --ow-error-soft:#412a2c;
+    --ow-info-soft:#283249;
+  }
+}
+:root[data-theme="dark"] {
+  --ow-paper:#11151f; --ow-sheet:#171c29; --ow-ink:#e2e6f3;
+  --ow-muted:#9aa3bf; --ow-rule:#2b3246; --ow-crease:#8e9dd0;
+  --ow-kami:#f2c94c; --ow-kami-soft:#4a3f17; --ow-point:#f07a55;
+  --ow-ok:#6cc597; --ow-explore:#e0b45a;
+  --ow-soft:#212638; --ow-link:#aab9e5; --ow-on-kami:#1c2747;
+  --ow-ok-soft:#21382e; --ow-warn-soft:#40351d; --ow-error-soft:#412a2c;
+  --ow-info-soft:#283249;
+}

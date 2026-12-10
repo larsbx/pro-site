@@ -153,3 +153,28 @@
 .atlas-top-select .atlas-label,.atlas-incidence-tools .atlas-label{flex:1 1 0;margin:0}
 .atlas-details{min-height:var(--ped-target)}
 @container(max-width:430px){.atlas-incidence-tools>.ped-field{margin-left:0;flex:1 1 135px}}
+
+.atlas-island {--atlas-ink:var(--ow-ink);--atlas-muted:var(--ow-muted);--atlas-rule:var(--ow-rule);--atlas-surface:var(--ow-sheet);--atlas-focus:var(--ow-crease)}
+.atlas-panel {border-radius:var(--ow-panel-radius)}
+.atlas-island h2,.atlas-island h3{font-family:var(--ow-display)}
+.atlas-island select,.atlas-control,.atlas-island .atlas-layer {background:var(--ow-sheet);border-color:var(--ow-rule);color:var(--ow-ink);border-radius:var(--ow-control-radius)}
+.atlas-control[aria-pressed=true],.atlas-island .atlas-layer[aria-pressed=true] {background:var(--ow-kami-soft);border-color:var(--ow-ink);color:var(--ow-ink);box-shadow:inset 0 0 0 1px var(--ow-ink)}
+.atlas-island :is(button,select,summary,[tabindex]):focus-visible {outline-color:var(--ow-crease)}
+.atlas-inspector {background:var(--ow-soft);border-left-color:var(--ow-crease)}
+.atlas-ring {fill:var(--ow-plot-paper)}
+/* Published diagram geometry and distinguishable data-series colors are unchanged. */
+.atlas-circle-halo {fill:#f6e7a6;stroke:#5d6c9e}
+.atlas-vtx text,.atlas-circle-centre,.atlas-circle-sub {fill:#1c2747}
+.atlas-circle-centre,.atlas-circle-sub {stroke:#fffffb}
+.atlas-island code,.atlas-kicker,.atlas-fractions {font-family:var(--ow-mono)}
+.atlas-inspector-wrap {background:var(--ow-soft)}
+.atlas-carrier,.atlas-point-vertex,.atlas-gates>div,.atlas-details {background:var(--ow-sheet);border-color:var(--ow-rule);border-radius:var(--ow-control-radius)}
+.atlas-table-scroll th {background:var(--ow-soft);color:var(--ow-ink)}
+.atlas-table-scroll td,.atlas-table-scroll th {border-color:var(--ow-rule)}
+.atlas-flag {font-family:var(--ow-mono);border-radius:999px}
+.atlas-flag.pass {background:var(--ow-ok-soft);color:var(--ow-ok);border-color:var(--ow-ok)}
+.atlas-flag.refused {background:var(--ow-warn-soft);color:var(--ow-explore);border-color:var(--ow-explore)}
+.atlas-flag.absent {background:var(--ow-soft);color:var(--ow-muted);border-color:var(--ow-rule)}
+.atlas-incidence-link {color:var(--ow-explore);border-color:var(--ow-explore)}
+.atlas-incidence-link.bound {color:var(--ow-ok);border-color:var(--ow-ok)}
+.atlas-carrier-links {color:var(--ow-crease)}

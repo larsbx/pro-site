@@ -56,3 +56,11 @@
 #psc-leaf-viewer .psc-heading>.ped-inline{flex-wrap:wrap}
 #psc-leaf-viewer .psc-source summary{padding-inline-end:0}
 #psc-leaf-viewer .ped-disclosure>.psc-source{min-height:var(--ped-target)}
+
+.torus-island {--viz-text:var(--ow-ink);--viz-muted:var(--ow-muted);--viz-panel:var(--ow-sheet);--viz-card:var(--ow-sheet);--viz-border:var(--ow-rule);--viz-accent:var(--ow-crease)}
+#psc-leaf-viewer .psc-panel,#psc-leaf-viewer .psc-time {border-radius:var(--ow-panel-radius)}
+#psc-leaf-viewer .psc-heading strong {font-family:var(--ow-display);font-size:1rem}
+#psc-leaf-viewer select,#psc-leaf-viewer button {border-radius:var(--ow-control-radius)}
+#psc-leaf-viewer #psc-play {color:var(--ow-ink);background:var(--ow-kami-soft);border-color:var(--ow-ink)}
+#psc-leaf-viewer .psc-number {font-family:var(--ow-mono)}
+#psc-leaf-viewer #psc-stage {background:var(--ow-plot-paper);border-radius:var(--ow-control-radius)}

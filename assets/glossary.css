@@ -49,3 +49,10 @@
 .glossary-classification{display:grid;gap:6px;margin:12px 0;font-size:.85rem}
 .glossary-classification dt{font-weight:650;color:var(--ink-deep)}
 .glossary-classification dd{color:var(--muted);overflow-wrap:anywhere}
+
+.glossary-filter input,.glossary-filter select {border-color:var(--line);border-radius:var(--ow-control-radius)}
+.glossary-audit,.glossary-definition {border-color:var(--ow-rule)}
+.glossary-origin {font-family:var(--ow-mono);font-weight:500;border-radius:999px}
+.origin-project {color:var(--ow-explore);background:var(--ow-warn-soft);border-color:var(--ow-explore)}
+.origin-specialized {color:var(--ow-link);background:var(--ow-info-soft);border-color:var(--ow-crease)}
+.origin-review {color:var(--ink);background:var(--ow-kami-soft);border-color:var(--ow-crease)}

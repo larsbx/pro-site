@@ -325,10 +325,102 @@ footer { border-top: 3px double var(--maze); padding-top: 14px; margin-top: 10px
 
 
 <!-- Generated pedagogical presentation; original lab retained separately. -->
-<style>
+<style>/* Open Workspace notebook theme — the exact palette and font stacks of
+   the pinned demos/fold-lab.html, with separate UI roles and semantic states.
+   No downloaded fonts; the same local fallbacks work offline. */
+:root {
+  --ow-paper:#f5f5f0; --ow-sheet:#fffffb; --ow-ink:#1c2747;
+  --ow-muted:#56607d; --ow-rule:#d9dbe3; --ow-crease:#5d6c9e;
+  --ow-kami:#e8b600; --ow-kami-soft:#f6e7a6; --ow-point:#b4361c;
+  --ow-ok:#2f7a4f; --ow-explore:#8a5a00;
+  --ow-soft:#eeedf1; --ow-link:#485883; --ow-on-kami:#1c2747;
+  --ow-ok-soft:#e7f2e9; --ow-warn-soft:#f6ecd4; --ow-error-soft:#fae7e2;
+  --ow-info-soft:#e7eaf6; --ow-plot-paper:#fffffb;
+  --ow-display:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --ow-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ow-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --ow-panel-radius:8px; --ow-control-radius:6px;
+}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --ow-paper:#11151f; --ow-sheet:#171c29; --ow-ink:#e2e6f3;
+    --ow-muted:#9aa3bf; --ow-rule:#2b3246; --ow-crease:#8e9dd0;
+    --ow-kami:#f2c94c; --ow-kami-soft:#4a3f17; --ow-point:#f07a55;
+    --ow-ok:#6cc597; --ow-explore:#e0b45a;
+    --ow-soft:#212638; --ow-link:#aab9e5; --ow-on-kami:#1c2747;
+    --ow-ok-soft:#21382e; --ow-warn-soft:#40351d; --ow-error-soft:#412a2c;
+    --ow-info-soft:#283249;
+  }
+}
+:root[data-theme="dark"] {
+  --ow-paper:#11151f; --ow-sheet:#171c29; --ow-ink:#e2e6f3;
+  --ow-muted:#9aa3bf; --ow-rule:#2b3246; --ow-crease:#8e9dd0;
+  --ow-kami:#f2c94c; --ow-kami-soft:#4a3f17; --ow-point:#f07a55;
+  --ow-ok:#6cc597; --ow-explore:#e0b45a;
+  --ow-soft:#212638; --ow-link:#aab9e5; --ow-on-kami:#1c2747;
+  --ow-ok-soft:#21382e; --ow-warn-soft:#40351d; --ow-error-soft:#412a2c;
+  --ow-info-soft:#283249;
+}
+/* Presentation-only layer on guided imported labs. Original model HTML,
+   scripts and scientific drawing palettes remain byte-pinned. */
+:root:has(#focus-drawing),:root:has(.cab) {color-scheme:light dark}
+:root:has(#focus-drawing) {
+ --ink:var(--ow-ink);--muted:var(--ow-muted);--paper:var(--ow-paper);
+ --card:var(--ow-sheet);--line:var(--ow-rule);--accent:var(--ow-link);--soft:var(--ow-soft);
+ --warn:var(--ow-explore);--bad:var(--ow-point);
+}
+:root:has(#focus-drawing) body {font-family:var(--ow-body);background:var(--ow-paper)}
+:root:has(#focus-drawing) header {background:var(--ow-paper);color:var(--ow-ink);border-bottom:1px solid var(--ow-rule)}
+:root:has(#focus-drawing) header p,:root:has(#focus-drawing) header .eyebrow {color:var(--ow-muted)}
+:root:has(#focus-drawing) header .status {color:var(--ow-ok);border-color:var(--ow-ok);font-family:var(--ow-mono)}
+:root:has(#focus-drawing) h1,:root:has(#focus-drawing) h2,:root:has(#focus-drawing) h3 {font-family:var(--ow-display);letter-spacing:0}
+:root:has(#focus-drawing) .panel {border-radius:var(--ow-panel-radius)}
+:root:has(#focus-drawing) :is(button,select) {background:var(--ow-sheet);color:var(--ow-ink);border-color:var(--ow-rule);border-radius:var(--ow-control-radius)}
+:root:has(#focus-drawing) :is(button.primary,.motif[aria-pressed="true"]) {background:var(--ow-kami-soft);color:var(--ow-ink);border-color:var(--ow-ink)}
+:root:has(#focus-drawing) :is(button,input,select,a):focus-visible {outline-color:var(--ow-crease)}
+:root:has(#focus-drawing) input {accent-color:var(--ow-crease)}
+:root:has(#focus-drawing) .metric-box,:root:has(#focus-drawing) .research article {background:var(--ow-soft)}
+:root:has(#focus-drawing) .metric-box .value,:root:has(#focus-drawing) output {font-family:var(--ow-mono)}
+:root:has(#focus-drawing) .motif svg,:root:has(#focus-drawing) .canvas-area {background:var(--ow-plot-paper)}
+:root:has(#focus-drawing) th {background:var(--ow-soft);color:var(--ow-muted)}
+:root:has(#focus-drawing) th,:root:has(#focus-drawing) td {border-color:var(--ow-rule)}
+:root:has(#focus-drawing) :is(.tag,.note) {background:var(--ow-warn-soft);color:var(--ow-explore);border-color:var(--ow-explore)}
+:root:has(#focus-drawing) :is(.tag.ok,.note.ok) {background:var(--ow-ok-soft);color:var(--ow-ok);border-color:var(--ow-ok)}
+:root:has(#focus-drawing) :is(.tag.fail,.note.fail) {background:var(--ow-error-soft);color:var(--ow-point);border-color:var(--ow-point)}
+:root:has(#focus-drawing) td.pass {color:var(--ow-ok)}
+:root:has(#focus-drawing) td.fail {color:var(--ow-point)}
+:root:has(#focus-drawing) a {color:var(--ow-link)}
+
+/* City retains its actual arcade map and vehicle colors; only surrounding
+   controls, notebook panels, status readouts and typography are themed. */
+:root:has(.cab) {
+ --void:var(--ow-paper);--panel:var(--ow-sheet);--ink:var(--ow-ink);--dim:var(--ow-muted);
+}
+:root:has(.cab) body {font-family:var(--ow-body)}
+:root:has(.cab) h1 {font:700 clamp(30px,5vw,46px)/1.1 var(--ow-display);color:var(--ow-ink);letter-spacing:0;text-shadow:none}
+:root:has(.cab) h1 small {font:12px/1.5 var(--ow-mono);color:var(--ow-muted);letter-spacing:.06em}
+:root:has(.cab) :is(button,select,input) {font:14px/1.35 var(--ow-body)}
+:root:has(.cab) :is(button,select,input[type=number],input[type=text]) {background:var(--ow-sheet);border:1px solid var(--ow-rule);color:var(--ow-ink);border-radius:var(--ow-control-radius)}
+:root:has(.cab) button:hover {background:var(--ow-soft);color:var(--ow-ink);border-color:var(--ow-crease)}
+:root:has(.cab) body[data-mode="city"] [data-mode="city"],:root:has(.cab) body[data-mode="lab"] [data-mode="lab"] {background:var(--ow-kami-soft);color:var(--ow-ink);border-color:var(--ow-ink)}
+:root:has(.cab) #stage {background:#050510;border:1px solid var(--ow-rule);border-radius:var(--ow-panel-radius)}
+:root:has(.cab) :is(.panel,.window,.stats) {border:1px solid var(--ow-rule);border-radius:var(--ow-panel-radius);background:var(--ow-sheet)}
+:root:has(.cab) .stats {gap:1px;background:var(--ow-rule);overflow:hidden;font-family:var(--ow-mono)}
+:root:has(.cab) .stats b {font:600 17px var(--ow-mono)}
+:root:has(.cab) .stats div[data-alert="true"] b {color:var(--ow-point)}
+:root:has(.cab) :is(.panel h2,.window h3) {font:700 21px/1.3 var(--ow-display);color:var(--ow-ink);letter-spacing:0}
+:root:has(.cab) :is(.bar-ctl,.row output,dl.readout dt,kbd,#place) {font-family:var(--ow-mono);color:var(--ow-muted)}
+:root:has(.cab) :is(.bar-ctl output,.row output,dl.readout b) {color:var(--ow-link)}
+:root:has(.cab) #find-msg {color:var(--ow-explore)}
+:root:has(.cab) input {accent-color:var(--ow-crease)}
+:root:has(.cab) :is(button,select,input):focus-visible {outline-color:var(--ow-crease)}
+:root:has(.cab) footer {border-top:1px solid var(--ow-rule)}
+:root:has(.cab) a {color:var(--ow-link)}
+:root:has(.cab) .ped-help-glyph,:root:has(.cab) .ped-help-dialog .ped-help-glyph {background:var(--ped-help-surface);color:var(--ped-help-ink);border-color:var(--ped-help-line)}
+</style><style>
 /* Local, shared help: all content is hidden until requested. The 18px glyph
    has its own generous hit target. Never rely on hover or a browser title. */
-:root{--ped-help-ink:#315e4f;--ped-help-focus:#126359;--ped-help-surface:#fff;--ped-help-line:#b7cbbb;--ped-help-copy:#263d34;--ped-help-muted:#506b5d;--ped-target:32px}
+:root{--ped-help-ink:var(--ow-link,#485883);--ped-help-focus:var(--ow-crease,#5d6c9e);--ped-help-surface:var(--ow-sheet,#fffffb);--ped-help-line:var(--ow-rule,#d9dbe3);--ped-help-copy:var(--ow-ink,#1c2747);--ped-help-muted:var(--ow-muted,#56607d);--ped-target:32px}
 button.ped-help-trigger{display:none!important}
 html.ped-help-ready button.ped-help-trigger{
   display:inline-grid!important;place-items:center;flex:none;position:relative;
@@ -348,7 +440,7 @@ button.ped-help-trigger:focus-visible,.ped-help-close:focus-visible{
   outline:2px solid var(--ped-help-focus)!important;outline-offset:2px!important
 }
 @media(hover:hover) and (pointer:fine){
-  button.ped-help-trigger:hover .ped-help-glyph{border-color:var(--ped-help-focus);background:#e8f0e9}
+  button.ped-help-trigger:hover .ped-help-glyph{border-color:var(--ped-help-focus);background:var(--ow-kami-soft,#f6e7a6)}
 }
 .ped-inline,.ped-action,.ped-field,.ped-label-row{display:flex;align-items:center;gap:3px;min-width:0;max-width:100%}
 .ped-action{display:inline-flex;flex-wrap:nowrap}
@@ -361,7 +453,7 @@ button.ped-help-trigger:focus-visible,.ped-help-close:focus-visible{
 .ped-visual>button.ped-help-trigger,.ped-disclosure>button.ped-help-trigger,.ped-corner>button.ped-help-trigger{
   position:absolute!important;z-index:2;inset-block-start:2px;inset-inline-end:2px
 }
-.ped-visual>button.ped-help-trigger .ped-help-glyph{background:#fff}
+.ped-visual>button.ped-help-trigger .ped-help-glyph{background:var(--ped-help-surface)}
 .ped-disclosure,.ped-corner{position:relative;min-width:0}
 html.ped-help-ready .ped-disclosure>details>summary{padding-inline-end:calc(var(--ped-target) + 6px)}
 html.ped-help-ready .ped-corner{padding-inline-end:calc(var(--ped-target) + 4px)}
@@ -375,11 +467,11 @@ html.ped-help-ready .ped-corner{padding-inline-end:calc(var(--ped-target) + 4px)
   width:min(340px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
   overflow:auto;overscroll-behavior:contain;padding:14px;border:1px solid var(--ped-help-line);
   border-radius:9px;background:var(--ped-help-surface);color:var(--ped-help-copy);
-  box-shadow:0 10px 28px #143b3029;line-height:1.5;text-align:start;
+  box-shadow:0 10px 28px #11151f29;line-height:1.5;text-align:start;
   font:400 15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  color-scheme:light
+  color-scheme:light dark
 }
-.ped-help-dialog::backdrop{background:#172b221b}
+.ped-help-dialog::backdrop{background:#11151f1b}
 .ped-help-dialog .ped-help-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin-bottom:10px;position:sticky;top:0;z-index:1;background:var(--ped-help-surface)}
 .ped-help-dialog #ped-help-title{margin:0;min-width:0;overflow-wrap:anywhere;font:700 17px/1.3 system-ui,sans-serif;color:var(--ped-help-copy)}
 .ped-help-dialog .ped-help-close{
@@ -399,7 +491,7 @@ html.ped-help-ready .ped-corner{padding-inline-end:calc(var(--ped-target) + 4px)
 .ped-help-dialog .ped-help-terms{border-top:1px solid var(--ped-help-line);margin-top:12px}
 .ped-help-dialog .ped-help-terms>summary{min-height:var(--ped-target);padding:7px 0;font:680 13px/1.5 system-ui,sans-serif;color:var(--ped-help-ink);cursor:pointer;overflow-wrap:anywhere}
 .ped-help-dialog .ped-help-terms>summary:focus-visible{outline:2px solid var(--ped-help-focus);outline-offset:2px}
-.ped-help-dialog .ped-term{border-bottom:1px solid #dde5df;min-width:0}
+.ped-help-dialog .ped-term{border-bottom:1px solid var(--ped-help-line);min-width:0}
 .ped-help-dialog .ped-term summary{color:var(--ped-help-ink);font:650 14px/1.4 system-ui,sans-serif;padding:9px 0;min-height:44px;overflow-wrap:anywhere;cursor:pointer}
 .ped-help-dialog .ped-term summary span{display:block;padding-inline-start:13px;font:400 12px/1.5 system-ui,sans-serif;color:var(--ped-help-muted)}
 .ped-help-dialog .ped-term>div{padding:2px 5px 12px 13px}
@@ -411,11 +503,10 @@ html.ped-help-ready .ped-corner{padding-inline-end:calc(var(--ped-target) + 4px)
 .ped-help-ready .heading-row .ped-help-trigger{margin-inline-start:auto!important}
 .ped-help-ready .view-switch{flex-wrap:wrap}
 .ped-help-ready .ped-help-line{min-height:var(--ped-target)}
-/* The dark arcade's diagrams keep their original theme; the help card is a
-   readable light surface consistent with the rest of the portfolio. */
-body[data-mode] .ped-help-glyph{background:#10102b;color:#e8e6ff;border-color:#9896c8}
-body[data-mode] .ped-help-dialog .ped-help-glyph{background:#fff;color:#315e4f}
-body[data-mode] .ped-help-trigger:focus-visible{outline-color:#ffd23f!important}
+/* The arcade map retains its source colors; guide surfaces use notebook tokens. */
+body[data-mode] .ped-help-glyph{background:var(--ped-help-surface);color:var(--ped-help-ink);border-color:var(--ped-help-line)}
+body[data-mode] .ped-help-dialog .ped-help-glyph{background:var(--ped-help-surface);color:var(--ped-help-ink)}
+body[data-mode] .ped-help-trigger:focus-visible{outline-color:var(--ow-crease)!important}
 body[data-mode] .row + .ped-help-line{margin-block:-9px -6px}
 /* The source's evidence windows have a floating sticky Close control.
    Give the heading/help its own formatting context so the targets do not

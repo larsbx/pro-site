@@ -60,3 +60,13 @@
 }
 #theorem-register .theorem-register-entry { border-top:1px solid var(--line); }
 #theorem-register .theorem-register-entry>summary { color:var(--ink-deep); padding:9px 0; line-height:1.45; overflow-wrap:anywhere; }
+
+.theorem-statement {border-left-color:var(--ow-crease);border-radius:var(--ow-panel-radius)}
+.theorem-status {color:var(--ow-ok);background:var(--ow-ok-soft);border-color:var(--ow-ok);font-family:var(--ow-mono);font-weight:500;border-radius:999px}
+.theorem-status:not([data-proof-status="lean"]) {color:var(--ow-explore);background:var(--ow-warn-soft);border-color:var(--ow-explore)}
+.lean-details>summary {color:var(--ink);background:var(--ow-kami-soft);border-color:var(--ow-rule);border-radius:var(--ow-control-radius)}
+.lean-details>summary:hover {background:var(--ow-soft)}
+.lean-excerpt pre {color:var(--ink);background:var(--ow-soft);border-radius:var(--ow-panel-radius)}
+.lean-dialog {border-color:var(--ow-rule);border-radius:var(--ow-panel-radius)}
+.lean-dialog::backdrop {background:#11151f80}
+.lean-dialog-header button {border-color:var(--ow-rule)}
