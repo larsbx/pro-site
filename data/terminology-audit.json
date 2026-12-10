@@ -3,15 +3,15 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "950dec9776295c39349e712f0e1a93becb23ee6e9e4a93f38ae0ab3d2883d654",
-  "glossary_sha256": "13b6c44e931360caaa1e3e598c545d99b3c0108c73ecdd2f8c564f6c0143c83f",
+  "corpus_sha256": "1b9e33db756c36c586949b9bb0f754d59baa11c03409aae3ec688332db361ae1",
+  "glossary_sha256": "911cec29caadee42634e30a9fadfd25e0e218f981d8f5e41513218e9b6f86575",
   "scope": "Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
   "counts": {
     "projects": 49,
     "demos": 10,
     "help_topics": 144,
-    "source_units": 2185,
+    "source_units": 2199,
     "entries": 291,
     "observed": 275,
     "background": 16,
@@ -138,12 +138,12 @@
     },
     "langlands": {
       "external": 2,
-      "field": 2
+      "field": 4
     },
     "s-adic-pisot": {
       "external": 1,
       "field": 4,
-      "specialized": 1
+      "specialized": 2
     },
     "bulb-ford": {
       "field": 1,
@@ -186,7 +186,7 @@
       "specialized": 3
     },
     "z-spine": {
-      "field": 3,
+      "field": 4,
       "project": 1,
       "specialized": 1
     },
@@ -600,6 +600,7 @@
       "matrix",
       "mojo-first",
       "mojo-tool",
+      "numerical",
       "oracle",
       "orbit",
       "period",
@@ -609,7 +610,6 @@
       "proof",
       "python-tool",
       "quadratic",
-      "rational",
       "receipt",
       "residue",
       "seed",
@@ -855,11 +855,14 @@
     ],
     "langlands": [
       "conformance",
+      "invariant",
       "lean",
+      "numerical",
       "proof",
       "python-tool"
     ],
     "s-adic-pisot": [
+      "admission",
       "finite-certificate",
       "finite-state",
       "mojo-tool",
@@ -943,6 +946,7 @@
       "gate",
       "graph",
       "proof",
+      "rational",
       "z-spine"
     ],
     "tiling": [
@@ -1105,14 +1109,19 @@
       ]
     },
     "aaa-ttt": {
-      "units": 2,
-      "occurrences": 3,
+      "units": 3,
+      "occurrences": 4,
       "projects": [
         "biz-kit"
       ],
       "examples": [
         {
           "unit": "project/biz-kit/overview/1",
+          "surface": "truth, transparency and trust",
+          "excerpt": "Independent businesses need to cooperate without giving up control of their decisions. The public project organizes reusable business services around authority, autonomy, access, truth, transparency and trust."
+        },
+        {
+          "unit": "project/biz-kit/overview/2",
           "surface": "Authority, Autonomy and Access",
           "excerpt": "The public Elixir umbrella brings together reusable business-domain cores and host applications. Its stated ethos is Authority, Autonomy and Access for each business; Truth, Transparency and Trust across relationships. The portfolio describes the public architecture, not private operations or custom"
         },
@@ -1136,7 +1145,7 @@
           "excerpt": "Restricted Quint action-body correspondence: all 11 state fields, 7 blocks and 77 explicit assignments; named formal-link job passed."
         },
         {
-          "unit": "project/biz-kit/overview/2",
+          "unit": "project/biz-kit/overview/3",
           "surface": "restricted action-body certificate",
           "excerpt": "Formal module induction connects a contract with a model, real-code replay, negative controls, CI and a Lean twin. The current restricted action-body certificate binds a particular AssistantEffects model to checked syntax and typed denotations, while retaining independent runtime and model-checking "
         },
@@ -1153,8 +1162,8 @@
       ]
     },
     "actor": {
-      "units": 5,
-      "occurrences": 6,
+      "units": 6,
+      "occurrences": 7,
       "projects": [
         "spruce-goose"
       ],
@@ -1167,17 +1176,17 @@
         {
           "unit": "project/spruce-goose/overview/1",
           "surface": "supervisor",
+          "excerpt": "A worker may stop before finishing a job. The project studies how a supervisor tracks jobs and compares its implementation traces with the separate Quint model."
+        },
+        {
+          "unit": "project/spruce-goose/overview/2",
+          "surface": "supervisor",
           "excerpt": "The supervisor serializes events and keeps a functional state core separate from its worker/monitor shell. Model-generated paths drive the real implementation, and real contained-worker traces replay in Quint. Refusal probes and mutants check that the validation can fail."
         },
         {
           "unit": "project/spruce-goose/stack/3",
           "surface": "Actor supervision",
           "excerpt": "Actor supervision"
-        },
-        {
-          "unit": "project/spruce-goose/source/design/label",
-          "surface": "Supervisor",
-          "excerpt": "Supervisor design and assumptions"
         }
       ]
     },
@@ -1201,8 +1210,8 @@
       ]
     },
     "admission": {
-      "units": 23,
-      "occurrences": 23,
+      "units": 26,
+      "occurrences": 26,
       "projects": [
         "biz-kit",
         "dispatch-client",
@@ -1213,6 +1222,7 @@
         "lean-ocaml",
         "lean-rust",
         "pisot",
+        "s-adic-pisot",
         "semantic-oracle",
         "spruce-goose",
         "sprucegoose-platform",
@@ -1239,7 +1249,7 @@
         {
           "unit": "project/workflo/overview/1",
           "surface": "admission",
-          "excerpt": "The public website explains the producer-cooperative concept for businesses; the associated board projects host tasks into table and kanban views. The browser code is designed to defer lifecycle choices and admission to the host, not treat a status field as independent authority."
+          "excerpt": "A cooperative task board should display shared work without creating a second source of truth. The prototype uses host tasks and leaves admission and lifecycle decisions to the host."
         }
       ]
     },
@@ -1329,7 +1339,7 @@
       ],
       "examples": [
         {
-          "unit": "project/biz-kit/overview/2",
+          "unit": "project/biz-kit/overview/3",
           "surface": "AssistantEffects",
           "excerpt": "Formal module induction connects a contract with a model, real-code replay, negative controls, CI and a Lean twin. The current restricted action-body certificate binds a particular AssistantEffects model to checked syntax and typed denotations, while retaining independent runtime and model-checking "
         },
@@ -1393,7 +1403,7 @@
           "excerpt": "An experimental protocol and reference-model investigation of peer identity, bilateral obligation evidence and separate settlement attestations."
         },
         {
-          "unit": "project/hawala/overview/1",
+          "unit": "project/hawala/overview/2",
           "surface": "signature",
           "excerpt": "The public project explores how independent peers can record accepted obligations and replay evidence without treating a signature as proof of physical fulfillment. Its reference accounting component checks exact integer double-entry invariants, independently for each currency."
         },
@@ -1412,9 +1422,9 @@
       ],
       "examples": [
         {
-          "unit": "project/finite-kernels/overview/1",
+          "unit": "project/finite-kernels/overview/2",
           "surface": "automata",
-          "excerpt": "The library supplies exact integers, rationals, matrices, polynomial and finite-field operations, automata, graphs and substitution primitives. Its consumers include exact dynamics and substitution research."
+          "excerpt": "The shared primitives also cover matrices, automata, graphs and substitution operations. Their consumers include exact dynamics and substitution research."
         },
         {
           "unit": "project/finite-kernels/claim/1/text",
@@ -1429,8 +1439,8 @@
       ]
     },
     "autonomy": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "biz-kit"
       ],
@@ -1439,6 +1449,11 @@
           "unit": "project/biz-kit/deck",
           "surface": "autonomous",
           "excerpt": "Composable business infrastructure organized around independently held authority, autonomous decision-making and evidence-bearing cooperative workflows."
+        },
+        {
+          "unit": "project/biz-kit/overview/1",
+          "surface": "autonomy",
+          "excerpt": "Independent businesses need to cooperate without giving up control of their decisions. The public project organizes reusable business services around authority, autonomy, access, truth, transparency and trust."
         },
         {
           "unit": "policy/categories/3/description",
@@ -1475,7 +1490,7 @@
       ],
       "examples": [
         {
-          "unit": "project/pisot/overview/2",
+          "unit": "project/pisot/overview/3",
           "surface": "Barge–Diamond graph",
           "excerpt": "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
         }
@@ -1518,7 +1533,7 @@
           "excerpt": "Bilateral obligation accounting reference"
         },
         {
-          "unit": "project/hawala/overview/1",
+          "unit": "project/hawala/overview/2",
           "surface": "accepted obligations",
           "excerpt": "The public project explores how independent peers can record accepted obligations and replay evidence without treating a signature as proof of physical fulfillment. Its reference accounting component checks exact integer double-entry invariants, independently for each currency."
         }
@@ -1532,7 +1547,7 @@
       ],
       "examples": [
         {
-          "unit": "project/lean-goose/overview/2",
+          "unit": "project/lean-goose/overview/3",
           "surface": "dependent binder",
           "excerpt": "The recent context-weakening proof transports exact inference and sort judgments through dependent binder insertions. Finite runtime/model replays complement the formal results; they do not turn the whole checker into a proven refinement."
         },
@@ -1556,7 +1571,7 @@
       ],
       "examples": [
         {
-          "unit": "project/traffic/overview/2",
+          "unit": "project/traffic/overview/3",
           "surface": "blocker cycles",
           "excerpt": "The work combines Lean theorems about conservation, blocker cycles and finite recurrence certificates with exact Python-to-Lean trace comparisons. More difficult asymptotic probability and density questions remain separate."
         },
@@ -1784,7 +1799,7 @@
       ],
       "examples": [
         {
-          "unit": "project/pisot/overview/2",
+          "unit": "project/pisot/overview/3",
           "surface": "Čech cohomology",
           "excerpt": "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
         }
@@ -1803,9 +1818,9 @@
           "excerpt": "Traffic cellular automata"
         },
         {
-          "unit": "project/traffic/overview/1",
+          "unit": "project/traffic/overview/2",
           "surface": "cellular automata",
-          "excerpt": "Traffic cellular automata give a finite setting for distinguishing existence of jams, universal movement properties and probability of eventual gridlock. A general net abstraction represents routes, gates and merge order across several models."
+          "excerpt": "Traffic cellular automata distinguish existence of jams, universal movement properties and probability of eventual gridlock. One general net abstraction covers the individual models."
         },
         {
           "unit": "project/traffic/stack/4",
@@ -1839,8 +1854,8 @@
       ]
     },
     "ci": {
-      "units": 44,
-      "occurrences": 46,
+      "units": 43,
+      "occurrences": 45,
       "projects": [
         "biz-kit",
         "estate",
@@ -1981,7 +1996,7 @@
       ],
       "examples": [
         {
-          "unit": "project/fujimoto/overview/1",
+          "unit": "project/fujimoto/overview/2",
           "surface": "contraction",
           "excerpt": "The research formalizes constructions from Shuzo Fujimoto's folding work in Lean and Mathlib: division, contraction methods, exact rational reachability, polygon geometry and local twist-fold conditions. The arithmetic and geometry have distinct hypotheses."
         },
@@ -2046,8 +2061,8 @@
       ]
     },
     "cooperative": {
-      "units": 9,
-      "occurrences": 9,
+      "units": 10,
+      "occurrences": 10,
       "projects": [
         "biz-kit",
         "workflo"
@@ -2114,7 +2129,7 @@
           "excerpt": "Manuscript, Lean declarations, countermodels and limitations."
         },
         {
-          "unit": "project/spruce-goose/overview/1",
+          "unit": "project/spruce-goose/overview/2",
           "surface": "Refusal probes",
           "excerpt": "The supervisor serializes events and keeps a functional state core separate from its worker/monitor shell. Model-generated paths drive the real implementation, and real contained-worker traces replay in Quint. Refusal probes and mutants check that the validation can fail."
         },
@@ -2143,7 +2158,7 @@
           "excerpt": "Connect exact overlap constraints to global layering certificates, then validate modeled tolerances against matched paper coupons."
         },
         {
-          "unit": "project/fujimoto/overview/2",
+          "unit": "project/fujimoto/overview/3",
           "surface": "specimens",
           "excerpt": "A manufacturing calibration model tracks additive mark residuals through finite fold sequences. The paper-motif lab compares nonstructural 7-, 9-, 12- and 30-sided specimens; its source-bound local witness is not a motion simulation or proof of global folding."
         },
@@ -2155,8 +2170,8 @@
       ]
     },
     "covering-degree": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 5,
+      "occurrences": 5,
       "projects": [
         "math-vizops",
         "pisot"
@@ -2173,14 +2188,14 @@
           "excerpt": "Compare translation and discrete return geometry; this is not a covering-degree or Pisot substitution proof."
         },
         {
+          "unit": "help/torus-time/why",
+          "surface": "covering degree",
+          "excerpt": "Predict where the marker will reappear at a wrap crossing, then scrub time. Both views show the same diagnostic; a finite prefix does not prove covering degree."
+        },
+        {
           "unit": "help/torus-returns/why",
           "surface": "covering degree",
           "excerpt": "Compare discrete evidence with the interpolated line; samples alone do not certify density or covering degree."
-        },
-        {
-          "unit": "normalization/math-vizops/limit",
-          "surface": "covering-degree",
-          "excerpt": "A rendered ray or incidence row is not a landing or covering-degree certificate."
         }
       ]
     },
@@ -2209,12 +2224,17 @@
       ]
     },
     "crease-pattern": {
-      "units": 7,
-      "occurrences": 7,
+      "units": 8,
+      "occurrences": 8,
       "projects": [
         "fujimoto"
       ],
       "examples": [
+        {
+          "unit": "project/fujimoto/overview/1",
+          "surface": "creases",
+          "excerpt": "Fold a sheet to mark a fraction of its width. How many creases are needed, and how does error carry from one mark to the next? The project separates exact mathematical fold programs from physical calibration."
+        },
         {
           "unit": "help/poster-fold-lab/what",
           "surface": "creases",
@@ -2229,17 +2249,12 @@
           "unit": "imported/demos/fold-lab.html/19",
           "surface": "creases",
           "excerpt": "= k/n you already have creased. The red point is where the construction creases cross; folding through it gives the new division."
-        },
-        {
-          "unit": "imported/demos/fold-lab.html/27",
-          "surface": "Creases",
-          "excerpt": "Creases you have: n"
         }
       ]
     },
     "critical-point": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 1,
+      "occurrences": 1,
       "projects": [
         "mandelbrot"
       ],
@@ -2248,11 +2263,6 @@
           "unit": "project/mandelbrot/contribution",
           "surface": "critical-orbit",
           "excerpt": "Exact degree-seven critical-orbit certificate"
-        },
-        {
-          "unit": "project/mandelbrot/overview/1",
-          "surface": "critical point",
-          "excerpt": "The project starts from the quadratic family z ↦ z² + c with marked critical point zero. Finite algebra, rational enclosures, divisor multisets and symbolic addresses serve as exact typed observations of that family rather than alternative definitions of the Mandelbrot set."
         }
       ]
     },
@@ -2270,7 +2280,7 @@
           "excerpt": "An exact degree-seven residual divisor certificate for critical-orbit type (4,1)."
         },
         {
-          "unit": "project/mandelbrot/overview/2",
+          "unit": "project/mandelbrot/overview/3",
           "surface": "critical-orbit type",
           "excerpt": "A worked example separates points of exact critical-orbit type (4,1) from earlier collisions by factorwise integer polynomial checks. Finite facts, analytic imports and the remaining generic fiber frontier are explicitly distinguished."
         },
@@ -2297,10 +2307,10 @@
         {
           "unit": "project/math-vizops/scope_note",
           "surface": "crosswalk",
-          "excerpt": "Archived exact emitter rows and crosswalk names; numerical placement, not a certificate."
+          "excerpt": "Exact archived rows and crosswalk names; numerical placement, not certification."
         },
         {
-          "unit": "project/math-vizops/overview/1",
+          "unit": "project/math-vizops/overview/2",
           "surface": "structure crosswalk",
           "excerpt": "The ray atlas reads the archived Mojo emitter output and exact structure crosswalk through math-vizops. Names use complete rational root-ray sets; unknown pairs remain unnamed unless the emitter supplies an alias."
         },
@@ -2317,8 +2327,8 @@
       ]
     },
     "curriculum": {
-      "units": 7,
-      "occurrences": 13,
+      "units": 8,
+      "occurrences": 12,
       "projects": [
         "school-ops"
       ],
@@ -2335,13 +2345,13 @@
         },
         {
           "unit": "project/school-ops/overview/1",
-          "surface": "outcomes",
-          "excerpt": "SchoolOps organizes learning from outcomes through units, lessons and assessments, with stable IDs and readiness rules. It separates draft material from reviewed material and keeps individual learner records outside the public repository."
+          "surface": "lessons",
+          "excerpt": "Start from what a learner should be able to do, then design lessons and assessments that show whether they can do it. SchoolOps makes these materials reproducible and reviewable without exposing learner records."
         },
         {
-          "unit": "project/school-ops/stack/2",
-          "surface": "Curriculum",
-          "excerpt": "Curriculum tooling"
+          "unit": "project/school-ops/overview/2",
+          "surface": "prerequisites",
+          "excerpt": "Stable IDs and readiness rules separate draft from reviewed material and make prerequisites explicit. Individual learner records remain outside the public repository."
         }
       ]
     },
@@ -2363,7 +2373,7 @@
           "excerpt": "Resolve the outstanding proof/integration gates and separately review any real-world authority, custody and legal obligations before operational use."
         },
         {
-          "unit": "project/hawala/overview/2",
+          "unit": "project/hawala/overview/3",
           "surface": "custody claims",
           "excerpt": "The project intentionally separates protocol evidence, custody claims, legal authority and external execution. It is included as research infrastructure, not as an available financial service."
         },
@@ -2375,8 +2385,8 @@
       ]
     },
     "cycle": {
-      "units": 47,
-      "occurrences": 52,
+      "units": 49,
+      "occurrences": 55,
       "projects": [
         "arithmetic-bicycle",
         "chord-diagram-symbols",
@@ -2407,7 +2417,7 @@
         {
           "unit": "project/arithmetic-bicycle/overview/1",
           "surface": "cycle",
-          "excerpt": "Modular cut–cycle intersections of integer representations."
+          "excerpt": "A vector can belong to both a cut space and a cycle space after reducing an integer matrix modulo a number. Which properties of the original matrix determine this intersection?"
         },
         {
           "unit": "project/finite-swarm/scope_note",
@@ -2453,7 +2463,7 @@
       ],
       "examples": [
         {
-          "unit": "project/lean-goose/overview/1",
+          "unit": "project/lean-goose/overview/2",
           "surface": "de Bruijn variables",
           "excerpt": "The reference implements a stated fragment of expression checking: numeric sorts, de Bruijn variables, dependent products and functions, typed lets and transparent monomorphic definitions. The comparison aims at exact observed outcomes and stored-binding preservation, not a replacement for Lean's ke"
         }
@@ -2511,15 +2521,15 @@
       ],
       "examples": [
         {
-          "unit": "project/lean-goose/overview/1",
+          "unit": "project/lean-goose/overview/2",
           "surface": "dependent products",
           "excerpt": "The reference implements a stated fragment of expression checking: numeric sorts, de Bruijn variables, dependent products and functions, typed lets and transparent monomorphic definitions. The comparison aims at exact observed outcomes and stored-binding preservation, not a replacement for Lean's ke"
         }
       ]
     },
     "determinant": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "pisot"
       ],
@@ -2535,14 +2545,14 @@
           "excerpt": "Extend the original-occurrence completion and spectral-transfer arguments while retaining nonunit and actual-hull hypotheses."
         },
         {
-          "unit": "help/sigma-matrix/why",
-          "surface": "det M",
-          "excerpt": "Multiplying a count vector by M gives the next counts; det M = 2 is not a spectral proof."
-        },
-        {
           "unit": "help/torus-model/why",
           "surface": "nonunit",
           "excerpt": "Compare associated translation directions and named samples; the nonunit solenoid case is not represented by this torus."
+        },
+        {
+          "unit": "imported/src/components/islands/torus-view.html/47",
+          "surface": "nonunit",
+          "excerpt": "The nonunit control is refused: full solenoid history is not this torus."
         }
       ]
     },
@@ -2554,7 +2564,7 @@
       ],
       "examples": [
         {
-          "unit": "project/school-ops/overview/2",
+          "unit": "project/school-ops/overview/3",
           "surface": "reasoning pilot",
           "excerpt": "Seeded exercise-bank tooling and fictional worked examples support repeatable authoring and assessment review. The Grade 5 reasoning pilot explores evidence lineage, diagnostic trees and conflicting observations; no student performance is inferred."
         },
@@ -2600,8 +2610,8 @@
       ]
     },
     "domain-authority": {
-      "units": 55,
-      "occurrences": 56,
+      "units": 56,
+      "occurrences": 57,
       "projects": [
         "biz-kit",
         "chord-diagram-symbols",
@@ -2627,7 +2637,7 @@
           "excerpt": "No juristic authority, religious ruling, full verified event-ledger semantics or general model-identifiability theorem is conferred. The cited context results are conditional, and some current gates fail."
         },
         {
-          "unit": "project/ida/overview/1",
+          "unit": "project/ida/overview/2",
           "surface": "authority",
           "excerpt": "This formal research programme develops typed acts, omissions and affective targets, premise contexts, evidence-bearing transport and distinctions between conditional model semantics and authority."
         },
@@ -2651,7 +2661,7 @@
       ],
       "examples": [
         {
-          "unit": "project/hawala/overview/1",
+          "unit": "project/hawala/overview/2",
           "surface": "double-entry",
           "excerpt": "The public project explores how independent peers can record accepted obligations and replay evidence without treating a signature as proof of physical fulfillment. Its reference accounting component checks exact integer double-entry invariants, independently for each currency."
         },
@@ -2762,7 +2772,7 @@
       ],
       "examples": [
         {
-          "unit": "project/biz-kit/overview/1",
+          "unit": "project/biz-kit/overview/2",
           "surface": "Elixir",
           "excerpt": "The public Elixir umbrella brings together reusable business-domain cores and host applications. Its stated ethos is Authority, Autonomy and Access for each business; Truth, Transparency and Trust across relationships. The portfolio describes the public architecture, not private operations or custom"
         },
@@ -2788,25 +2798,20 @@
       ]
     },
     "emitter": {
-      "units": 9,
-      "occurrences": 11,
+      "units": 8,
+      "occurrences": 10,
       "projects": [
         "mandelbrot",
         "math-vizops"
       ],
       "examples": [
         {
-          "unit": "project/math-vizops/scope_note",
-          "surface": "emitter rows",
-          "excerpt": "Archived exact emitter rows and crosswalk names; numerical placement, not a certificate."
-        },
-        {
           "unit": "project/math-vizops/next",
           "surface": "emitter",
           "excerpt": "Refresh the atlas only from a verified upstream emitter/site snapshot. Keep exact evidence separate from numerical placement."
         },
         {
-          "unit": "project/math-vizops/overview/1",
+          "unit": "project/math-vizops/overview/2",
           "surface": "emitter output",
           "excerpt": "The ray atlas reads the archived Mojo emitter output and exact structure crosswalk through math-vizops. Names use complete rational root-ray sets; unknown pairs remain unnamed unless the emitter supplies an alias."
         },
@@ -2814,6 +2819,11 @@
           "unit": "project/math-vizops/claim/3/text",
           "surface": "emitter digest prefix",
           "excerpt": "The successful site build recorded a rendered atlas. Its HTML and manifest are pinned; the recovered compact exact-section serialization matches the archived emitter digest prefix. No fresh emitter run or new theorem is claimed."
+        },
+        {
+          "unit": "project/math-vizops/source/atlas/note",
+          "surface": "emitter",
+          "excerpt": "Registered exact emitter and crosswalk contract; numerical trace, assembly and name matching."
         }
       ]
     },
@@ -2837,8 +2847,8 @@
       ]
     },
     "error-bound": {
-      "units": 4,
-      "occurrences": 5,
+      "units": 5,
+      "occurrences": 6,
       "projects": [
         "fujimoto"
       ],
@@ -2854,14 +2864,14 @@
           "excerpt": "For a binary sequence of N half-folds, the proved error envelope is 2⁻ᴺ E₀ + 2ε(1 − 2⁻ᴺ) under exact endpoints and the stated residual model. Matched 12-fold blocks distinguish the ideal gain comparison from bounded error."
         },
         {
+          "unit": "help/poster-fold-lab/why",
+          "surface": "error bounds",
+          "excerpt": "Predict whether an error from an earlier fold shrinks or grows after the next midpoint fold. Exact rational divisions and modeled error bounds are not measured folding accuracy."
+        },
+        {
           "unit": "help/fold-error/what",
           "surface": "modeled bound",
           "excerpt": "The log-scale graph and round table show error, ratio to previous error and the modeled bound."
-        },
-        {
-          "unit": "normalization/fujimoto/limit",
-          "surface": "bounded error",
-          "excerpt": "Neither local gluing nor bounded error proves continuous folding or physical accuracy."
         }
       ]
     },
@@ -2909,7 +2919,7 @@
           "excerpt": "Evidence freshness is formalized; domain authority is not granted."
         },
         {
-          "unit": "project/estate/overview/2",
+          "unit": "project/estate/overview/3",
           "surface": "evidence lifecycle",
           "excerpt": "Its evidence lifecycle formalizes how replacing a verification observation or revising source/policy invalidates a prior verification flag. The model deliberately never grants domain authority."
         },
@@ -2941,7 +2951,7 @@
       ],
       "examples": [
         {
-          "unit": "project/fujimoto/overview/1",
+          "unit": "project/fujimoto/overview/2",
           "surface": "exact rational",
           "excerpt": "The research formalizes constructions from Shuzo Fujimoto's folding work in Lean and Mathlib: division, contraction methods, exact rational reachability, polygon geometry and local twist-fold conditions. The arithmetic and geometry have distinct hypotheses."
         },
@@ -2951,9 +2961,9 @@
           "excerpt": "Exact rational geometry"
         },
         {
-          "unit": "project/finite-kernels/overview/1",
-          "surface": "exact integers",
-          "excerpt": "The library supplies exact integers, rationals, matrices, polynomial and finite-field operations, automata, graphs and substitution primitives. Its consumers include exact dynamics and substitution research."
+          "unit": "project/mandelbrot/overview/1",
+          "surface": "exact arithmetic",
+          "excerpt": "Start with zero, square it and add a fixed parameter, then repeat. The research uses exact arithmetic and symbolic addresses to study this orbit without equating finite observations with the classical Mandelbrot set."
         },
         {
           "unit": "project/finite-kernels/stack/4",
@@ -3041,12 +3051,12 @@
           "excerpt": "An algebraic divisor does not select a complex embedding or provide a localization handle. It does not prove density, equidistribution, MLC or the open C1 fiber-triviality objective."
         },
         {
-          "unit": "project/mandelbrot/overview/1",
+          "unit": "project/mandelbrot/overview/2",
           "surface": "divisor multisets",
-          "excerpt": "The project starts from the quadratic family z ↦ z² + c with marked critical point zero. Finite algebra, rational enclosures, divisor multisets and symbolic addresses serve as exact typed observations of that family rather than alternative definitions of the Mandelbrot set."
+          "excerpt": "Finite algebra, rational enclosures, divisor multisets and symbolic addresses serve as exact typed observations of the quadratic family rather than alternative definitions of the Mandelbrot set."
         },
         {
-          "unit": "project/mandelbrot/overview/2",
+          "unit": "project/mandelbrot/overview/3",
           "surface": "factorwise",
           "excerpt": "A worked example separates points of exact critical-orbit type (4,1) from earlier collisions by factorwise integer polynomial checks. Finite facts, analytic imports and the remaining generic fiber frontier are explicitly distinguished."
         },
@@ -3121,8 +3131,8 @@
       ]
     },
     "finite-certificate": {
-      "units": 62,
-      "occurrences": 63,
+      "units": 60,
+      "occurrences": 61,
       "projects": [
         "biz-kit",
         "bulb-ford",
@@ -3143,12 +3153,17 @@
       ],
       "examples": [
         {
+          "unit": "project/pisot/overview/1",
+          "surface": "certificates",
+          "excerpt": "Replace each letter in a word by a fixed finite word, then repeat. The research asks when the resulting sequences have a regular spectral structure, and uses exact overlap certificates to connect the words to that structure."
+        },
+        {
           "unit": "project/fujimoto/next",
           "surface": "certificates",
           "excerpt": "Connect exact overlap constraints to global layering certificates, then validate modeled tolerances against matched paper coupons."
         },
         {
-          "unit": "project/traffic/overview/2",
+          "unit": "project/traffic/overview/3",
           "surface": "certificates",
           "excerpt": "The work combines Lean theorems about conservation, blocker cycles and finite recurrence certificates with exact Python-to-Lean trace comparisons. More difficult asymptotic probability and density questions remain separate."
         },
@@ -3156,11 +3171,6 @@
           "unit": "project/traffic/source/city-app/note",
           "surface": "certificates",
           "excerpt": "Lane graphs from OpenStreetMap, BML half-steps with signals, box rule, turn bans, dawdling, breakdowns and re-routing; jam certificates and the R1–R5 readouts."
-        },
-        {
-          "unit": "project/mandelbrot/deck",
-          "surface": "Certificate-carrying",
-          "excerpt": "Certificate-carrying algebraic computations for marked quadratic orbits, with explicit limits on transfer to the classical analytic locus."
         }
       ]
     },
@@ -3185,7 +3195,7 @@
         {
           "unit": "project/finite-kernels/overview/1",
           "surface": "finite-field",
-          "excerpt": "The library supplies exact integers, rationals, matrices, polynomial and finite-field operations, automata, graphs and substitution primitives. Its consumers include exact dynamics and substitution research."
+          "excerpt": "When a calculation must be checked exactly, a reusable arithmetic library avoids ad hoc numerical approximations. The project supplies integer, rational, polynomial, finite-field and discrete-structure operations."
         },
         {
           "unit": "project/finite-kernels/claim/2/title",
@@ -3219,8 +3229,8 @@
       ]
     },
     "finite-search": {
-      "units": 18,
-      "occurrences": 18,
+      "units": 16,
+      "occurrences": 16,
       "projects": [
         "arborescent-tangles",
         "chord-diagram-symbols",
@@ -3257,8 +3267,8 @@
       ]
     },
     "finite-state": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "finite-kernels",
         "s-adic-pisot",
@@ -3276,14 +3286,14 @@
           "excerpt": "The finite state space makes the first repeat and period exact; this is not a complex Mandelbrot theorem."
         },
         {
-          "unit": "help/orbit-c/why",
-          "surface": "finite state space",
-          "excerpt": "Compare how the same finite state space yields different tails and cycles."
-        },
-        {
           "unit": "help/orbit-grid/why",
           "surface": "finite states",
           "excerpt": "Shows which finite states the orbit visits, not positions in a continuous parameter plane."
+        },
+        {
+          "unit": "help/bml-grid/why",
+          "surface": "finite state space",
+          "excerpt": "Changing dimensions changes the finite state space and wrap lengths."
         }
       ]
     },
@@ -3305,7 +3315,7 @@
           "excerpt": "The checker supports a bounded fragment. General universes, inductives, recursors, quotients, proof irrelevance and other Lean kernel behavior are out of scope; general substitution and β-subject reduction still require typing up to conversion. No theorem or declaration admission authority."
         },
         {
-          "unit": "project/finite-kernels/overview/2",
+          "unit": "project/finite-kernels/overview/3",
           "surface": "unbounded",
           "excerpt": "A finite computation may verify its own record, refuse an invalid input or stay inconclusive when capped. It must not silently become an analytic or unbounded theorem."
         },
@@ -3428,7 +3438,7 @@
           "excerpt": "Formalization pipeline"
         },
         {
-          "unit": "project/estate/overview/1",
+          "unit": "project/estate/overview/2",
           "surface": "formalization",
           "excerpt": "The v3 contract requires source-bound Lean and Quint formalization for declared obligations while leaving implementation language choices open. Static audits, executed proof/model checks and reviewed adoption are distinct states."
         }
@@ -3490,7 +3500,7 @@
       ],
       "examples": [
         {
-          "unit": "project/spruce-goose/overview/1",
+          "unit": "project/spruce-goose/overview/2",
           "surface": "state core",
           "excerpt": "The supervisor serializes events and keeps a functional state core separate from its worker/monitor shell. Model-generated paths drive the real implementation, and real contained-worker traces replay in Quint. Refusal probes and mutants check that the validation can fail."
         }
@@ -3542,7 +3552,7 @@
         {
           "unit": "project/traffic/overview/1",
           "surface": "gates",
-          "excerpt": "Traffic cellular automata give a finite setting for distinguishing existence of jams, universal movement properties and probability of eventual gridlock. A general net abstraction represents routes, gates and merge order across several models."
+          "excerpt": "Place cars on a grid and let them move according to local rules. Which configurations guarantee movement, and which trap the cars? The project models routes, gates, merge order and queues in one finite framework."
         }
       ]
     },
@@ -3656,8 +3666,8 @@
       ]
     },
     "graph": {
-      "units": 74,
-      "occurrences": 75,
+      "units": 80,
+      "occurrences": 84,
       "projects": [
         "cartesian-support-rank",
         "chord-diagram-symbols",
@@ -3680,9 +3690,9 @@
       ],
       "examples": [
         {
-          "unit": "project/finite-kernels/overview/1",
+          "unit": "project/finite-kernels/overview/2",
           "surface": "graphs",
-          "excerpt": "The library supplies exact integers, rationals, matrices, polynomial and finite-field operations, automata, graphs and substitution primitives. Its consumers include exact dynamics and substitution research."
+          "excerpt": "The shared primitives also cover matrices, automata, graphs and substitution operations. Their consumers include exact dynamics and substitution research."
         },
         {
           "unit": "project/finite-kernels/claim/1/text",
@@ -3690,7 +3700,7 @@
           "excerpt": "The documented packages provide finite arithmetic, exact matrix operations, polynomials, finite graph/automata tools and orbit replay. Python reference implementations are explicitly subordinate where they overlap Mojo."
         },
         {
-          "unit": "project/math-vizops/overview/2",
+          "unit": "project/math-vizops/overview/3",
           "surface": "graph",
           "excerpt": "The separate wake viewer retains the vendored rational-dynamics table. Both surfaces use numerical Mandelbrot backdrops; the atlas also displays traced positions and graph layouts."
         },
@@ -3719,9 +3729,9 @@
           "excerpt": "The general mixed-species frontier upper bound was still a written argument at the cited roundabout integration. Finite torus extremal results and bounded replay do not resolve a fixed-positive-density jamming threshold or real road performance."
         },
         {
-          "unit": "project/traffic/overview/1",
+          "unit": "project/traffic/overview/2",
           "surface": "gridlock",
-          "excerpt": "Traffic cellular automata give a finite setting for distinguishing existence of jams, universal movement properties and probability of eventual gridlock. A general net abstraction represents routes, gates and merge order across several models."
+          "excerpt": "Traffic cellular automata distinguish existence of jams, universal movement properties and probability of eventual gridlock. One general net abstraction covers the individual models."
         },
         {
           "unit": "project/traffic/claim/1/text",
@@ -3760,8 +3770,8 @@
       ]
     },
     "half-step": {
-      "units": 13,
-      "occurrences": 16,
+      "units": 14,
+      "occurrences": 17,
       "projects": [
         "traffic"
       ],
@@ -3850,7 +3860,7 @@
       ],
       "examples": [
         {
-          "unit": "project/workflo/overview/2",
+          "unit": "project/workflo/overview/3",
           "surface": "digest",
           "excerpt": "The project is useful as a practical frontend example of provenance: it vendors shared browser modules with commit and digest metadata, and its described tests include drift checks and a mock-host browser path."
         },
@@ -3889,12 +3899,12 @@
           "excerpt": "In-memory reference accounting and scoped specification checks; broader safety gate not passing."
         },
         {
-          "unit": "project/hawala/overview/1",
+          "unit": "project/hawala/overview/2",
           "surface": "reference accounting",
           "excerpt": "The public project explores how independent peers can record accepted obligations and replay evidence without treating a signature as proof of physical fulfillment. Its reference accounting component checks exact integer double-entry invariants, independently for each currency."
         },
         {
-          "unit": "project/hawala/overview/2",
+          "unit": "project/hawala/overview/3",
           "surface": "protocol evidence",
           "excerpt": "The project intentionally separates protocol evidence, custody claims, legal authority and external execution. It is included as research infrastructure, not as an available financial service."
         }
@@ -3913,7 +3923,7 @@
           "excerpt": "Complete independent history-to-observation premises and the finite-preorder/dual interpretation counting obligations."
         },
         {
-          "unit": "project/ida/overview/2",
+          "unit": "project/ida/overview/3",
           "surface": "current admission",
           "excerpt": "The context-abstraction work studies exactly when an answer and its application scope survive information loss. It separates type correctness, answer equality, conditional truth and current admission instead of treating them as the same relation."
         },
@@ -3951,7 +3961,7 @@
       ],
       "examples": [
         {
-          "unit": "project/math-vizops/overview/1",
+          "unit": "project/math-vizops/overview/2",
           "surface": "root-ray sets",
           "excerpt": "The ray atlas reads the archived Mojo emitter output and exact structure crosswalk through math-vizops. Names use complete rational root-ray sets; unknown pairs remain unnamed unless the emitter supplies an alias."
         }
@@ -4090,9 +4100,9 @@
       ],
       "examples": [
         {
-          "unit": "project/mandelbrot/overview/1",
+          "unit": "project/mandelbrot/overview/2",
           "surface": "rational enclosures",
-          "excerpt": "The project starts from the quadratic family z ↦ z² + c with marked critical point zero. Finite algebra, rational enclosures, divisor multisets and symbolic addresses serve as exact typed observations of that family rather than alternative definitions of the Mandelbrot set."
+          "excerpt": "Finite algebra, rational enclosures, divisor multisets and symbolic addresses serve as exact typed observations of the quadratic family rather than alternative definitions of the Mandelbrot set."
         }
       ]
     },
@@ -4104,6 +4114,7 @@
         "finite-kernels",
         "graph-product-ring",
         "hawala",
+        "langlands",
         "pisot",
         "traffic"
       ],
@@ -4119,7 +4130,7 @@
           "excerpt": "The formal scope declares nine deterministic tests plus 1,000 seeded traces of at most 40 transitions; a designated incorrect transition must violate the invariant. A bounded simulation is not an unbounded proof."
         },
         {
-          "unit": "project/hawala/overview/1",
+          "unit": "project/hawala/overview/2",
           "surface": "invariants",
           "excerpt": "The public project explores how independent peers can record accepted obligations and replay evidence without treating a signature as proof of physical fulfillment. Its reference accounting component checks exact integer double-entry invariants, independently for each currency."
         },
@@ -4195,8 +4206,8 @@
       ]
     },
     "kanban": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "workflo"
       ],
@@ -4208,6 +4219,11 @@
         },
         {
           "unit": "project/workflo/overview/1",
+          "surface": "task board",
+          "excerpt": "A cooperative task board should display shared work without creating a second source of truth. The prototype uses host tasks and leaves admission and lifecycle decisions to the host."
+        },
+        {
+          "unit": "project/workflo/overview/2",
           "surface": "kanban",
           "excerpt": "The public website explains the producer-cooperative concept for businesses; the associated board projects host tasks into table and kanban views. The browser code is designed to defer lifecycle choices and admission to the host, not treat a status field as independent authority."
         }
@@ -4364,7 +4380,7 @@
         {
           "unit": "help/poster-paper-motifs/why",
           "surface": "global layer order",
-          "excerpt": "Compare local geometry and gluing without assuming global layer order, continuous motion, thickness or structural safety."
+          "excerpt": "Change the number of polygon sides and compare the local crease and gluing geometry. Local matching does not establish global layer order, continuous motion, thickness or structural safety."
         },
         {
           "unit": "help/motif-policy/what",
@@ -4403,8 +4419,8 @@
       ]
     },
     "lean": {
-      "units": 73,
-      "occurrences": 75,
+      "units": 74,
+      "occurrences": 76,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -4432,9 +4448,9 @@
       ],
       "examples": [
         {
-          "unit": "project/pisot/overview/1",
+          "unit": "project/pisot/overview/2",
           "surface": "Lean",
-          "excerpt": "A substitution replaces each letter by a finite word. The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from "
+          "excerpt": "The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling."
         },
         {
           "unit": "project/pisot/stack/1",
@@ -4447,7 +4463,7 @@
           "excerpt": "Fresh Lean candidate and Mojo-first finite calibration succeeded on this predecessor."
         },
         {
-          "unit": "project/fujimoto/overview/1",
+          "unit": "project/fujimoto/overview/2",
           "surface": "Lean",
           "excerpt": "The research formalizes constructions from Shuzo Fujimoto's folding work in Lean and Mathlib: division, contraction methods, exact rational reachability, polygon geometry and local twist-fold conditions. The arithmetic and geometry have distinct hypotheses."
         }
@@ -4471,7 +4487,7 @@
           "excerpt": "Pure discrete spectrum for a literal substitution family"
         },
         {
-          "unit": "project/pisot/overview/2",
+          "unit": "project/pisot/overview/3",
           "surface": "literal three-letter family",
           "excerpt": "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
         },
@@ -4490,7 +4506,7 @@
       ],
       "examples": [
         {
-          "unit": "project/fujimoto/overview/2",
+          "unit": "project/fujimoto/overview/3",
           "surface": "local witness",
           "excerpt": "A manufacturing calibration model tracks additive mark residuals through finite fold sequences. The paper-motif lab compares nonstructural 7-, 9-, 12- and 30-sided specimens; its source-bound local witness is not a motion simulation or proof of global folding."
         },
@@ -4535,15 +4551,15 @@
           "excerpt": "Strengthen localization and separator-catalogue adequacy with named analytic adapters; retain the residual closure gap."
         },
         {
-          "unit": "project/mandelbrot/overview/2",
+          "unit": "project/mandelbrot/overview/3",
           "surface": "fiber frontier",
           "excerpt": "A worked example separates points of exact critical-orbit type (4,1) from earlier collisions by factorwise integer polynomial checks. Finite facts, analytic imports and the remaining generic fiber frontier are explicitly distinguished."
         }
       ]
     },
     "mandelbrot-set": {
-      "units": 8,
-      "occurrences": 8,
+      "units": 9,
+      "occurrences": 9,
       "projects": [
         "finite-kernels",
         "mandelbrot",
@@ -4563,12 +4579,12 @@
         {
           "unit": "project/mandelbrot/overview/1",
           "surface": "Mandelbrot set",
-          "excerpt": "The project starts from the quadratic family z ↦ z² + c with marked critical point zero. Finite algebra, rational enclosures, divisor multisets and symbolic addresses serve as exact typed observations of that family rather than alternative definitions of the Mandelbrot set."
+          "excerpt": "Start with zero, square it and add a fixed parameter, then repeat. The research uses exact arithmetic and symbolic addresses to study this orbit without equating finite observations with the classical Mandelbrot set."
         },
         {
-          "unit": "project/math-vizops/overview/2",
-          "surface": "Mandelbrot",
-          "excerpt": "The separate wake viewer retains the vendored rational-dynamics table. Both surfaces use numerical Mandelbrot backdrops; the atlas also displays traced positions and graph layouts."
+          "unit": "project/mandelbrot/overview/2",
+          "surface": "Mandelbrot set",
+          "excerpt": "Finite algebra, rational enclosures, divisor multisets and symbolic addresses serve as exact typed observations of the quadratic family rather than alternative definitions of the Mandelbrot set."
         }
       ]
     },
@@ -4586,7 +4602,7 @@
           "excerpt": "Mathlib"
         },
         {
-          "unit": "project/fujimoto/overview/1",
+          "unit": "project/fujimoto/overview/2",
           "surface": "Mathlib",
           "excerpt": "The research formalizes constructions from Shuzo Fujimoto's folding work in Lean and Mathlib: division, contraction methods, exact rational reachability, polygon geometry and local twist-fold conditions. The arithmetic and geometry have distinct hypotheses."
         },
@@ -4606,9 +4622,9 @@
       ],
       "examples": [
         {
-          "unit": "project/finite-kernels/overview/1",
+          "unit": "project/finite-kernels/overview/2",
           "surface": "matrices",
-          "excerpt": "The library supplies exact integers, rationals, matrices, polynomial and finite-field operations, automata, graphs and substitution primitives. Its consumers include exact dynamics and substitution research."
+          "excerpt": "The shared primitives also cover matrices, automata, graphs and substitution operations. Their consumers include exact dynamics and substitution research."
         },
         {
           "unit": "project/finite-kernels/claim/1/text",
@@ -4628,8 +4644,8 @@
       ]
     },
     "maturity": {
-      "units": 12,
-      "occurrences": 12,
+      "units": 14,
+      "occurrences": 14,
       "projects": [
         "crypto-composer",
         "fujimoto",
@@ -4751,7 +4767,7 @@
       ],
       "examples": [
         {
-          "unit": "project/spruce-goose/overview/2",
+          "unit": "project/spruce-goose/overview/3",
           "surface": "model-based testing",
           "excerpt": "The work is a practical example of model-based testing and structured failure recovery, with limits stated rather than hidden."
         },
@@ -4799,7 +4815,7 @@
       ],
       "examples": [
         {
-          "unit": "project/biz-kit/overview/2",
+          "unit": "project/biz-kit/overview/3",
           "surface": "module induction",
           "excerpt": "Formal module induction connects a contract with a model, real-code replay, negative controls, CI and a Lean twin. The current restricted action-body certificate binds a particular AssistantEffects model to checked syntax and typed denotations, while retaining independent runtime and model-checking "
         },
@@ -4938,7 +4954,7 @@
           "excerpt": "Bidirectional generated-trace and live-trace checks, with explicit mutation controls."
         },
         {
-          "unit": "project/spruce-goose/overview/1",
+          "unit": "project/spruce-goose/overview/2",
           "surface": "mutants",
           "excerpt": "The supervisor serializes events and keeps a functional state core separate from its worker/monitor shell. Model-generated paths drive the real implementation, and real contained-worker traces replay in Quint. Refusal probes and mutants check that the validation can fail."
         },
@@ -5047,8 +5063,10 @@
       "occurrences": 85,
       "projects": [
         "bulb-ford",
+        "finite-kernels",
         "fujimoto",
         "julia-oracles",
+        "langlands",
         "mandelbrot",
         "math-vizops",
         "pisot",
@@ -5066,14 +5084,14 @@
           "excerpt": "Merged numerical exploration explicitly leaves exact/global verification open."
         },
         {
-          "unit": "project/math-vizops/scope_note",
-          "surface": "numerical placement",
-          "excerpt": "Archived exact emitter rows and crosswalk names; numerical placement, not a certificate."
+          "unit": "project/finite-kernels/overview/1",
+          "surface": "numerical",
+          "excerpt": "When a calculation must be checked exactly, a reusable arithmetic library avoids ad hoc numerical approximations. The project supplies integer, rational, polynomial, finite-field and discrete-structure operations."
         },
         {
-          "unit": "project/math-vizops/next",
+          "unit": "project/math-vizops/scope_note",
           "surface": "numerical placement",
-          "excerpt": "Refresh the atlas only from a verified upstream emitter/site snapshot. Keep exact evidence separate from numerical placement."
+          "excerpt": "Exact archived rows and crosswalk names; numerical placement, not certification."
         }
       ]
     },
@@ -5086,7 +5104,7 @@
       ],
       "examples": [
         {
-          "unit": "project/math-vizops/overview/2",
+          "unit": "project/math-vizops/overview/3",
           "surface": "traced positions",
           "excerpt": "The separate wake viewer retains the vendored rational-dynamics table. Both surfaces use numerical Mandelbrot backdrops; the atlas also displays traced positions and graph layouts."
         },
@@ -5108,8 +5126,8 @@
       ]
     },
     "ocaml-tool": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "lean-goose"
       ],
@@ -5118,6 +5136,11 @@
           "unit": "project/lean-goose/deck",
           "surface": "OCaml",
           "excerpt": "A bounded expression-checking reference in Goose, compared with pinned Lean and OCaml engines and accompanied by Lean and Quint models."
+        },
+        {
+          "unit": "project/lean-goose/overview/1",
+          "surface": "OCaml",
+          "excerpt": "An expression checker decides whether a given mathematical expression has a specified type. The project compares a restricted implementation of this process with pinned Lean and OCaml references."
         },
         {
           "unit": "project/lean-goose/stack/3",
@@ -5139,9 +5162,9 @@
           "excerpt": "Extend the original-occurrence completion and spectral-transfer arguments while retaining nonunit and actual-hull hypotheses."
         },
         {
-          "unit": "project/pisot/overview/1",
+          "unit": "project/pisot/overview/2",
           "surface": "occurrence certificates",
-          "excerpt": "A substitution replaces each letter by a finite word. The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from "
+          "excerpt": "The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling."
         }
       ]
     },
@@ -5182,8 +5205,8 @@
       ]
     },
     "orbit": {
-      "units": 79,
-      "occurrences": 88,
+      "units": 82,
+      "occurrences": 91,
       "projects": [
         "finite-kernels",
         "mandelbrot",
@@ -5197,6 +5220,11 @@
           "excerpt": "Certificate-carrying algebraic computations for marked quadratic orbits, with explicit limits on transfer to the classical analytic locus."
         },
         {
+          "unit": "project/mandelbrot/overview/1",
+          "surface": "orbit",
+          "excerpt": "Start with zero, square it and add a fixed parameter, then repeat. The research uses exact arithmetic and symbolic addresses to study this orbit without equating finite observations with the classical Mandelbrot set."
+        },
+        {
           "unit": "project/finite-kernels/highlight",
           "surface": "orbit",
           "excerpt": "Exact finite-field orbit census and certificate contracts; current CI and polyglot gates passed."
@@ -5205,11 +5233,6 @@
           "unit": "project/finite-kernels/contribution",
           "surface": "orbit",
           "excerpt": "Exact orbit census and certificate contracts"
-        },
-        {
-          "unit": "project/finite-kernels/claim/1/text",
-          "surface": "orbit",
-          "excerpt": "The documented packages provide finite arithmetic, exact matrix operations, polynomials, finite graph/automata tools and orbit replay. Python reference implementations are explicitly subordinate where they overlap Mojo."
         }
       ]
     },
@@ -5262,8 +5285,8 @@
       ]
     },
     "overlap-coincidence": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "pisot"
       ],
@@ -5276,7 +5299,12 @@
         {
           "unit": "project/pisot/overview/1",
           "surface": "overlap",
-          "excerpt": "A substitution replaces each letter by a finite word. The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from "
+          "excerpt": "Replace each letter in a word by a fixed finite word, then repeat. The research asks when the resulting sequences have a regular spectral structure, and uses exact overlap certificates to connect the words to that structure."
+        },
+        {
+          "unit": "project/pisot/overview/2",
+          "surface": "overlap",
+          "excerpt": "The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling."
         },
         {
           "unit": "help/poster-substitution/why",
@@ -5295,7 +5323,7 @@
         {
           "unit": "help/poster-paper-motifs/why",
           "surface": "thickness",
-          "excerpt": "Compare local geometry and gluing without assuming global layer order, continuous motion, thickness or structural safety."
+          "excerpt": "Change the number of polygon sides and compare the local crease and gluing geometry. Local matching does not establish global layer order, continuous motion, thickness or structural safety."
         },
         {
           "unit": "help/motif-policy/why",
@@ -5383,8 +5411,8 @@
       ]
     },
     "period": {
-      "units": 7,
-      "occurrences": 7,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "finite-kernels",
         "mandelbrot",
@@ -5398,11 +5426,6 @@
           "excerpt": "Classic and train rules on a finite periodic traffic grid."
         },
         {
-          "unit": "help/orbit-sequence/why",
-          "surface": "periodic",
-          "excerpt": "The repeat identifies exactly where the tail ends and the periodic cycle begins."
-        },
-        {
           "unit": "help/orbit-metrics/what",
           "surface": "cycle length",
           "excerpt": "μ counts the steps before the cycle; λ is the cycle length; visited counts distinct residues."
@@ -5411,6 +5434,11 @@
           "unit": "help/bml-grid/what",
           "surface": "periodic",
           "excerpt": "Choose the dimensions of the periodic lattice."
+        },
+        {
+          "unit": "help/city-mode/what",
+          "surface": "periodic",
+          "excerpt": "City uses a baked street-lane graph; BML Lab switches to the ideal periodic east/north lattice."
         }
       ]
     },
@@ -5517,7 +5545,7 @@
       ],
       "examples": [
         {
-          "unit": "project/mandelbrot/overview/2",
+          "unit": "project/mandelbrot/overview/3",
           "surface": "polynomial",
           "excerpt": "A worked example separates points of exact critical-orbit type (4,1) from earlier collisions by factorwise integer polynomial checks. Finite facts, analytic imports and the remaining generic fiber frontier are explicitly distinguished."
         },
@@ -5529,7 +5557,7 @@
         {
           "unit": "project/finite-kernels/overview/1",
           "surface": "polynomial",
-          "excerpt": "The library supplies exact integers, rationals, matrices, polynomial and finite-field operations, automata, graphs and substitution primitives. Its consumers include exact dynamics and substitution research."
+          "excerpt": "When a calculation must be checked exactly, a reusable arithmetic library avoids ad hoc numerical approximations. The project supplies integer, rational, polynomial, finite-field and discrete-structure operations."
         },
         {
           "unit": "project/finite-kernels/claim/1/text",
@@ -5691,8 +5719,8 @@
       ]
     },
     "proof": {
-      "units": 178,
-      "occurrences": 188,
+      "units": 179,
+      "occurrences": 189,
       "projects": [
         "arithmetic-bicycle",
         "biz-kit",
@@ -5745,9 +5773,9 @@
           "excerpt": "Family-specific theorem; the general conjecture remains open."
         },
         {
-          "unit": "project/pisot/overview/1",
+          "unit": "project/pisot/overview/2",
           "surface": "proof",
-          "excerpt": "A substitution replaces each letter by a finite word. The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from "
+          "excerpt": "The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling."
         },
         {
           "unit": "project/pisot/claim/1/text",
@@ -5771,8 +5799,8 @@
       ]
     },
     "provenance": {
-      "units": 14,
-      "occurrences": 14,
+      "units": 15,
+      "occurrences": 15,
       "projects": [
         "crypto-composer",
         "dispatch-client",
@@ -5792,7 +5820,7 @@
           "excerpt": "Typed contextual and deontic reasoning with explicit provenance, scope preservation and conditional semantic claims."
         },
         {
-          "unit": "project/school-ops/overview/2",
+          "unit": "project/school-ops/overview/3",
           "surface": "evidence lineage",
           "excerpt": "Seeded exercise-bank tooling and fictional worked examples support repeatable authoring and assessment review. The Grade 5 reasoning pilot explores evidence lineage, diagnostic trees and conflicting observations; no student performance is inferred."
         },
@@ -5802,9 +5830,9 @@
           "excerpt": "An explicit repository evidence standard: immutable provenance, independent verification lanes, scope documentation and preserved domain authority."
         },
         {
-          "unit": "project/estate/stack/4",
-          "surface": "Provenance",
-          "excerpt": "Provenance"
+          "unit": "project/estate/overview/1",
+          "surface": "provenance",
+          "excerpt": "A passing verification check needs to identify the exact source and claim it checked. The estate standard separates provenance, independent verification and domain authority."
         }
       ]
     },
@@ -5865,7 +5893,7 @@
       ],
       "examples": [
         {
-          "unit": "project/pisot/overview/2",
+          "unit": "project/pisot/overview/3",
           "surface": "H4 comparison",
           "excerpt": "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
         },
@@ -5933,7 +5961,7 @@
       ],
       "examples": [
         {
-          "unit": "project/traffic/overview/2",
+          "unit": "project/traffic/overview/3",
           "surface": "Python",
           "excerpt": "The work combines Lean theorems about conservation, blocker cycles and finite recurrence certificates with exact Python-to-Lean trace comparisons. More difficult asymptotic probability and density questions remain separate."
         },
@@ -5956,16 +5984,16 @@
     },
     "quadratic": {
       "units": 4,
-      "occurrences": 5,
+      "occurrences": 4,
       "projects": [
         "finite-kernels",
         "mandelbrot"
       ],
       "examples": [
         {
-          "unit": "project/mandelbrot/overview/1",
+          "unit": "project/mandelbrot/overview/2",
           "surface": "quadratic family",
-          "excerpt": "The project starts from the quadratic family z ↦ z² + c with marked critical point zero. Finite algebra, rational enclosures, divisor multisets and symbolic addresses serve as exact typed observations of that family rather than alternative definitions of the Mandelbrot set."
+          "excerpt": "Finite algebra, rational enclosures, divisor multisets and symbolic addresses serve as exact typed observations of the quadratic family rather than alternative definitions of the Mandelbrot set."
         },
         {
           "unit": "project/finite-kernels/claim/2/text",
@@ -5985,8 +6013,8 @@
       ]
     },
     "queue-service": {
-      "units": 7,
-      "occurrences": 9,
+      "units": 9,
+      "occurrences": 11,
       "projects": [
         "traffic"
       ],
@@ -6002,20 +6030,20 @@
           "excerpt": "Close remaining general-species bounds and connect protected cyclic queues to verified delay and service contracts."
         },
         {
+          "unit": "project/traffic/overview/1",
+          "surface": "queues",
+          "excerpt": "Place cars on a grid and let them move according to local rules. Which configurations guarantee movement, and which trap the cars? The project models routes, gates, merge order and queues in one finite framework."
+        },
+        {
           "unit": "help/bml-rule/what",
           "surface": "queues",
           "excerpt": "Classic moves a car into a cell empty before its half-step; Train also permits queues or a full straight ring to move together."
-        },
-        {
-          "unit": "help/city-density/why",
-          "surface": "delay",
-          "excerpt": "Changes loading and random delay; this is a finite simulation, not observed driving behavior."
         }
       ]
     },
     "quint-tool": {
-      "units": 22,
-      "occurrences": 22,
+      "units": 23,
+      "occurrences": 23,
       "projects": [
         "biz-kit",
         "estate",
@@ -6101,18 +6129,13 @@
       "units": 10,
       "occurrences": 10,
       "projects": [
-        "finite-kernels",
         "finite-swarm",
         "fujimoto",
         "mandelbrot",
-        "math-vizops"
+        "math-vizops",
+        "z-spine"
       ],
       "examples": [
-        {
-          "unit": "project/finite-kernels/overview/1",
-          "surface": "rationals",
-          "excerpt": "The library supplies exact integers, rationals, matrices, polynomial and finite-field operations, automata, graphs and substitution primitives. Its consumers include exact dynamics and substitution research."
-        },
         {
           "unit": "project/math-vizops/source/wake-view/note",
           "surface": "exact fractions",
@@ -6127,6 +6150,11 @@
           "unit": "project/finite-swarm/claim/1/text",
           "surface": "rationals",
           "excerpt": "The architecture treats rationals as exact ordered values and finite fields as separately guarded modular domains, with independent reference semantics."
+        },
+        {
+          "unit": "project/z-spine/overview/1",
+          "surface": "rationals",
+          "excerpt": "Cuts and cycles describe complementary aspects of a graph over the rationals, but integral and modular arithmetic introduce additional structure. The notes relate these distinctions to tensions and coloring."
         }
       ]
     },
@@ -6200,8 +6228,8 @@
       ]
     },
     "ray-atlas": {
-      "units": 7,
-      "occurrences": 7,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -6213,12 +6241,7 @@
           "excerpt": "Source-bound mathematical visualization: Mandelbrot wake cycles, ray-address atlases and Rauzy torus evidence."
         },
         {
-          "unit": "project/math-vizops/highlight",
-          "surface": "Ray address atlas",
-          "excerpt": "Ray address atlas: 357 traced catalogue addresses, 26 displayed components, six exact separator graphs."
-        },
-        {
-          "unit": "project/math-vizops/overview/1",
+          "unit": "project/math-vizops/overview/2",
           "surface": "ray atlas",
           "excerpt": "The ray atlas reads the archived Mojo emitter output and exact structure crosswalk through math-vizops. Names use complete rational root-ray sets; unknown pairs remain unnamed unless the emitter supplies an alias."
         },
@@ -6226,6 +6249,11 @@
           "unit": "project/math-vizops/claim/3/title",
           "surface": "ray atlas",
           "excerpt": "Archived ray atlas evidence"
+        },
+        {
+          "unit": "project/math-vizops/source/atlas/label",
+          "surface": "Ray address atlas",
+          "excerpt": "Ray address atlas builder"
         }
       ]
     },
@@ -6253,7 +6281,7 @@
       ],
       "examples": [
         {
-          "unit": "project/fujimoto/overview/1",
+          "unit": "project/fujimoto/overview/2",
           "surface": "reachability",
           "excerpt": "The research formalizes constructions from Shuzo Fujimoto's folding work in Lean and Mathlib: division, contraction methods, exact rational reachability, polygon geometry and local twist-fold conditions. The arithmetic and geometry have distinct hypotheses."
         },
@@ -6287,9 +6315,9 @@
           "excerpt": "Keep draft pilots distinct from reviewed instruction; validate assessment equivalence and readiness before teaching."
         },
         {
-          "unit": "project/school-ops/overview/1",
+          "unit": "project/school-ops/overview/2",
           "surface": "readiness",
-          "excerpt": "SchoolOps organizes learning from outcomes through units, lessons and assessments, with stable IDs and readiness rules. It separates draft material from reviewed material and keeps individual learner records outside the public repository."
+          "excerpt": "Stable IDs and readiness rules separate draft from reviewed material and make prerequisites explicit. Individual learner records remain outside the public repository."
         },
         {
           "unit": "project/school-ops/claim/1/text",
@@ -6336,8 +6364,8 @@
       ]
     },
     "reference-mark": {
-      "units": 2,
-      "occurrences": 3,
+      "units": 3,
+      "occurrences": 4,
       "projects": [
         "fujimoto"
       ],
@@ -6346,6 +6374,11 @@
           "unit": "project/fujimoto/deck",
           "surface": "fold-program",
           "excerpt": "Formal folding geometry, exact fold-program arithmetic, and calibration of reference marks, alongside interactive paper-motif studies."
+        },
+        {
+          "unit": "project/fujimoto/overview/1",
+          "surface": "fold programs",
+          "excerpt": "Fold a sheet to mark a fraction of its width. How many creases are needed, and how does error carry from one mark to the next? The project separates exact mathematical fold programs from physical calibration."
         },
         {
           "unit": "visual/fold-lab/scope",
@@ -6371,7 +6404,7 @@
           "excerpt": "Exact algebraic type refinement"
         },
         {
-          "unit": "project/lean-goose/overview/2",
+          "unit": "project/lean-goose/overview/3",
           "surface": "refinement",
           "excerpt": "The recent context-weakening proof transports exact inference and sort judgments through dependent binder insertions. Finite runtime/model replays complement the formal results; they do not turn the whole checker into a proven refinement."
         },
@@ -6395,7 +6428,7 @@
       ],
       "examples": [
         {
-          "unit": "project/fujimoto/overview/2",
+          "unit": "project/fujimoto/overview/3",
           "surface": "mark residuals",
           "excerpt": "A manufacturing calibration model tracks additive mark residuals through finite fold sequences. The paper-motif lab compares nonstructural 7-, 9-, 12- and 30-sided specimens; its source-bound local witness is not a motion simulation or proof of global folding."
         },
@@ -6412,8 +6445,8 @@
       ]
     },
     "residue": {
-      "units": 7,
-      "occurrences": 9,
+      "units": 8,
+      "occurrences": 10,
       "projects": [
         "finite-kernels",
         "mandelbrot",
@@ -6722,7 +6755,7 @@
       ],
       "examples": [
         {
-          "unit": "project/school-ops/overview/2",
+          "unit": "project/school-ops/overview/3",
           "surface": "Seeded",
           "excerpt": "Seeded exercise-bank tooling and fictional worked examples support repeatable authoring and assessment review. The Grade 5 reasoning pilot explores evidence lineage, diagnostic trees and conflicting observations; no student performance is inferred."
         },
@@ -6761,7 +6794,7 @@
           "excerpt": "Current exercise-bank and source-archiver workflows passed; teaching material retains its own draft status."
         },
         {
-          "unit": "project/school-ops/overview/2",
+          "unit": "project/school-ops/overview/3",
           "surface": "exercise-bank",
           "excerpt": "Seeded exercise-bank tooling and fictional worked examples support repeatable authoring and assessment review. The Grade 5 reasoning pilot explores evidence lineage, diagnostic trees and conflicting observations; no student performance is inferred."
         },
@@ -6785,7 +6818,7 @@
           "excerpt": "No juristic authority, religious ruling, full verified event-ledger semantics or general model-identifiability theorem is conferred. The cited context results are conditional, and some current gates fail."
         },
         {
-          "unit": "project/ida/overview/2",
+          "unit": "project/ida/overview/3",
           "surface": "conditional truth",
           "excerpt": "The context-abstraction work studies exactly when an answer and its application scope survive information loss. It separates type correctness, answer equality, conditional truth and current admission instead of treating them as the same relation."
         },
@@ -6812,8 +6845,8 @@
       ]
     },
     "separator": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 5,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -6833,6 +6866,11 @@
           "unit": "help/atlas-scope/what",
           "surface": "separator",
           "excerpt": "Show only the selected fractions or one emitted graph for a specified (preperiod, period), modulus and separator prefix."
+        },
+        {
+          "unit": "help/atlas-scope/why",
+          "surface": "separators",
+          "excerpt": "Compare two emitted scopes and ask which residues or separators change. A graph only supports conclusions within its declared prefix."
         }
       ]
     },
@@ -6861,7 +6899,7 @@
         {
           "unit": "project/math-vizops/highlight",
           "surface": "separator graphs",
-          "excerpt": "Ray address atlas: 357 traced catalogue addresses, 26 displayed components, six exact separator graphs."
+          "excerpt": "357 traced catalogue addresses, 26 displayed components, six exact separator graphs."
         },
         {
           "unit": "index/44.13/description",
@@ -6892,7 +6930,7 @@
       ],
       "examples": [
         {
-          "unit": "project/spruce-goose/overview/1",
+          "unit": "project/spruce-goose/overview/2",
           "surface": "serializes",
           "excerpt": "The supervisor serializes events and keeps a functional state core separate from its worker/monitor shell. Model-generated paths drive the real implementation, and real contained-worker traces replay in Quint. Refusal probes and mutants check that the validation can fail."
         },
@@ -6914,8 +6952,8 @@
       ]
     },
     "settlement": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "biz-kit",
         "hawala"
@@ -6935,6 +6973,11 @@
           "unit": "project/hawala/boundary",
           "surface": "final settlement",
           "excerpt": "No real funds, regulated wallet, custody, licensed network, hardware integration or final settlement capability is claimed. Not an instruction or recommendation to use the protocol for transactions; the proof gate is not accepted."
+        },
+        {
+          "unit": "project/hawala/overview/1",
+          "surface": "settlement",
+          "excerpt": "Recording an accepted obligation is not the same as recording its fulfillment. The protocol study separates evidence of agreement, delivery and settlement."
         }
       ]
     },
@@ -6999,7 +7042,7 @@
           "excerpt": "The checker supports a bounded fragment. General universes, inductives, recursors, quotients, proof irrelevance and other Lean kernel behavior are out of scope; general substitution and β-subject reduction still require typing up to conversion. No theorem or declaration admission authority."
         },
         {
-          "unit": "project/lean-goose/overview/1",
+          "unit": "project/lean-goose/overview/2",
           "surface": "numeric sorts",
           "excerpt": "The reference implements a stated fragment of expression checking: numeric sorts, de Bruijn variables, dependent products and functions, typed lets and transparent monomorphic definitions. The comparison aims at exact observed outcomes and stored-binding preservation, not a replacement for Lean's ke"
         },
@@ -7069,7 +7112,7 @@
           "excerpt": "Source-bound formal evidence"
         },
         {
-          "unit": "project/fujimoto/overview/2",
+          "unit": "project/fujimoto/overview/3",
           "surface": "source-bound",
           "excerpt": "A manufacturing calibration model tracks additive mark residuals through finite fold sequences. The paper-motif lab compares nonstructural 7-, 9-, 12- and 30-sided specimens; its source-bound local witness is not a motion simulation or proof of global folding."
         },
@@ -7090,9 +7133,9 @@
       ],
       "examples": [
         {
-          "unit": "project/school-ops/overview/1",
-          "surface": "stable IDs",
-          "excerpt": "SchoolOps organizes learning from outcomes through units, lessons and assessments, with stable IDs and readiness rules. It separates draft material from reviewed material and keeps individual learner records outside the public repository."
+          "unit": "project/school-ops/overview/2",
+          "surface": "Stable IDs",
+          "excerpt": "Stable IDs and readiness rules separate draft from reviewed material and make prerequisites explicit. Individual learner records remain outside the public repository."
         },
         {
           "unit": "index/02.12/description",
@@ -7134,9 +7177,9 @@
           "excerpt": "Pure discrete spectrum for a literal substitution family"
         },
         {
-          "unit": "project/pisot/overview/1",
+          "unit": "project/pisot/overview/2",
           "surface": "spectral theorem",
-          "excerpt": "A substitution replaces each letter by a finite word. The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from "
+          "excerpt": "The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling."
         }
       ]
     },
@@ -7179,8 +7222,8 @@
       ]
     },
     "state-machine": {
-      "units": 7,
-      "occurrences": 7,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "estate",
         "spruce-goose",
@@ -7218,7 +7261,7 @@
       ],
       "examples": [
         {
-          "unit": "project/lean-goose/overview/1",
+          "unit": "project/lean-goose/overview/2",
           "surface": "stored-binding",
           "excerpt": "The reference implements a stated fragment of expression checking: numeric sorts, de Bruijn variables, dependent products and functions, typed lets and transparent monomorphic definitions. The comparison aims at exact observed outcomes and stored-binding preservation, not a replacement for Lean's ke"
         },
@@ -7244,8 +7287,8 @@
       ]
     },
     "substitution-word": {
-      "units": 13,
-      "occurrences": 13,
+      "units": 12,
+      "occurrences": 12,
       "projects": [
         "pisot"
       ],
@@ -7256,11 +7299,6 @@
           "excerpt": "Exact symbolic and geometric methods for the spectral behavior of substitution systems, with particular attention to non-unimodular families."
         },
         {
-          "unit": "project/pisot/overview/1",
-          "surface": "substitution",
-          "excerpt": "A substitution replaces each letter by a finite word. The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from "
-        },
-        {
           "unit": "project/pisot/stack/4",
           "surface": "Substitution dynamics",
           "excerpt": "Substitution dynamics"
@@ -7269,6 +7307,11 @@
           "unit": "help/poster-substitution/what",
           "surface": "substitution",
           "excerpt": "Each colored tile is a letter in a finite iterate of the substitution; only a bounded prefix is shown."
+        },
+        {
+          "unit": "help/poster-substitution/why",
+          "surface": "rewriting",
+          "excerpt": "Exact rewriting and counts can be checked separately from the unresolved spectral and coincidence questions."
         }
       ]
     },
@@ -7500,7 +7543,7 @@
           "excerpt": "Extend the original-occurrence completion and spectral-transfer arguments while retaining nonunit and actual-hull hypotheses."
         },
         {
-          "unit": "project/pisot/overview/2",
+          "unit": "project/pisot/overview/3",
           "surface": "ordinary-hull",
           "excerpt": "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
         }
@@ -7526,8 +7569,8 @@
       ]
     },
     "tolerance": {
-      "units": 13,
-      "occurrences": 14,
+      "units": 14,
+      "occurrences": 15,
       "projects": [
         "fujimoto"
       ],
@@ -7586,8 +7629,8 @@
       ]
     },
     "trace": {
-      "units": 39,
-      "occurrences": 41,
+      "units": 41,
+      "occurrences": 44,
       "projects": [
         "biz-kit",
         "estate",
@@ -7623,8 +7666,8 @@
       ]
     },
     "traffic-density": {
-      "units": 15,
-      "occurrences": 15,
+      "units": 16,
+      "occurrences": 16,
       "projects": [
         "traffic"
       ],
@@ -7640,14 +7683,14 @@
           "excerpt": "The general mixed-species frontier upper bound was still a written argument at the cited roundabout integration. Finite torus extremal results and bounded replay do not resolve a fixed-positive-density jamming threshold or real road performance."
         },
         {
-          "unit": "project/traffic/overview/2",
+          "unit": "project/traffic/overview/3",
           "surface": "density",
           "excerpt": "The work combines Lean theorems about conservation, blocker cycles and finite recurrence certificates with exact Python-to-Lean trace comparisons. More difficult asymptotic probability and density questions remain separate."
         },
         {
-          "unit": "help/bml-density/title",
-          "surface": "Density",
-          "excerpt": "Density"
+          "unit": "help/bml-rule/why",
+          "surface": "density",
+          "excerpt": "Keep the seed, grid and density fixed. Predict what allowing a queue to move together changes, then compare the traces. One trace does not establish a universal threshold."
         }
       ]
     },
@@ -7703,19 +7746,24 @@
           "excerpt": "Reusable formal traffic-net semantics"
         },
         {
-          "unit": "project/traffic/overview/1",
+          "unit": "project/traffic/overview/2",
           "surface": "net abstraction",
-          "excerpt": "Traffic cellular automata give a finite setting for distinguishing existence of jams, universal movement properties and probability of eventual gridlock. A general net abstraction represents routes, gates and merge order across several models."
+          "excerpt": "Traffic cellular automata distinguish existence of jams, universal movement properties and probability of eventual gridlock. One general net abstraction covers the individual models."
         }
       ]
     },
     "trap-set": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "traffic"
       ],
       "examples": [
+        {
+          "unit": "project/traffic/overview/1",
+          "surface": "trap",
+          "excerpt": "Place cars on a grid and let them move according to local rules. Which configurations guarantee movement, and which trap the cars? The project models routes, gates, merge order and queues in one finite framework."
+        },
         {
           "unit": "project/traffic/claim/5/text",
           "surface": "trap set",
@@ -7771,7 +7819,7 @@
       ],
       "examples": [
         {
-          "unit": "project/fujimoto/overview/1",
+          "unit": "project/fujimoto/overview/2",
           "surface": "twist-fold conditions",
           "excerpt": "The research formalizes constructions from Shuzo Fujimoto's folding work in Lean and Mathlib: division, contraction methods, exact rational reachability, polygon geometry and local twist-fold conditions. The arithmetic and geometry have distinct hypotheses."
         },
@@ -7863,12 +7911,12 @@
       ],
       "examples": [
         {
-          "unit": "project/ida/overview/2",
+          "unit": "project/ida/overview/3",
           "surface": "type correctness",
           "excerpt": "The context-abstraction work studies exactly when an answer and its application scope survive information loss. It separates type correctness, answer equality, conditional truth and current admission instead of treating them as the same relation."
         },
         {
-          "unit": "project/lean-goose/overview/2",
+          "unit": "project/lean-goose/overview/3",
           "surface": "inference",
           "excerpt": "The recent context-weakening proof transports exact inference and sort judgments through dependent binder insertions. Finite runtime/model replays complement the formal results; they do not turn the whole checker into a proven refinement."
         },
@@ -7893,7 +7941,7 @@
           "excerpt": "Typed semantics"
         },
         {
-          "unit": "project/biz-kit/overview/2",
+          "unit": "project/biz-kit/overview/3",
           "surface": "typed denotations",
           "excerpt": "Formal module induction connects a contract with a model, real-code replay, negative controls, CI and a Lean twin. The current restricted action-body certificate binds a particular AssistantEffects model to checked syntax and typed denotations, while retaining independent runtime and model-checking "
         },
@@ -7936,7 +7984,7 @@
           "excerpt": "A projection preserves every exact scope test iff the scope key is constant on its fibers; conditional omission semantics."
         },
         {
-          "unit": "project/ida/overview/1",
+          "unit": "project/ida/overview/2",
           "surface": "typed acts",
           "excerpt": "This formal research programme develops typed acts, omissions and affective targets, premise contexts, evidence-bearing transport and distinctions between conditional model semantics and authority."
         },
@@ -7962,8 +8010,8 @@
       ]
     },
     "vendoring": {
-      "units": 18,
-      "occurrences": 18,
+      "units": 19,
+      "occurrences": 19,
       "projects": [
         "biz-kit",
         "fujimoto",
@@ -7983,6 +8031,11 @@
           "excerpt": "A bounded expression-checking reference in Goose, compared with pinned Lean and OCaml engines and accompanied by Lean and Quint models."
         },
         {
+          "unit": "project/lean-goose/overview/1",
+          "surface": "pinned",
+          "excerpt": "An expression checker decides whether a given mathematical expression has a specified type. The project compares a restricted implementation of this process with pinned Lean and OCaml references."
+        },
+        {
           "unit": "project/biz-kit/claim/2/text",
           "surface": "pinned",
           "excerpt": "The pinned AssistantEffects action-body certificate checks the restricted helper/action language, explicit assignments, enablement and complete labelled post-state equality in the specified carrier/model. The earlier selection-boundary certificate is retained as a separate layer."
@@ -7991,11 +8044,6 @@
           "unit": "project/workflo/source/readme/note",
           "surface": "vendoring",
           "excerpt": "Public-page scope, board host requirement, test commands and vendoring."
-        },
-        {
-          "unit": "project/math-vizops/overview/2",
-          "surface": "vendored",
-          "excerpt": "The separate wake viewer retains the vendored rational-dynamics table. Both surfaces use numerical Mandelbrot backdrops; the atlas also displays traced positions and graph layouts."
         }
       ]
     },
@@ -8013,7 +8061,7 @@
           "excerpt": "Source-bound mathematical visualization: Mandelbrot wake cycles, ray-address atlases and Rauzy torus evidence."
         },
         {
-          "unit": "project/math-vizops/overview/2",
+          "unit": "project/math-vizops/overview/3",
           "surface": "wake",
           "excerpt": "The separate wake viewer retains the vendored rational-dynamics table. Both surfaces use numerical Mandelbrot backdrops; the atlas also displays traced positions and graph layouts."
         },
@@ -8037,7 +8085,7 @@
       ],
       "examples": [
         {
-          "unit": "project/lean-goose/overview/2",
+          "unit": "project/lean-goose/overview/3",
           "surface": "context-weakening",
           "excerpt": "The recent context-weakening proof transports exact inference and sort judgments through dependent binder insertions. Finite runtime/model replays complement the formal results; they do not turn the whole checker into a proven refinement."
         },
@@ -8059,8 +8107,8 @@
       ]
     },
     "witness": {
-      "units": 27,
-      "occurrences": 28,
+      "units": 25,
+      "occurrences": 26,
       "projects": [
         "cartesian-support-rank",
         "fujimoto",

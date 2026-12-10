@@ -30,6 +30,7 @@ import workspace_register as workspace
 import workspace_search as uxsearch
 import journal
 import theorems as th
+import exposition
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "data/projects.json"
@@ -290,8 +291,9 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
     ch = "h3" if full else "h4"
     seen=set()
     linked=lambda value: gl.text_links(value,p["id"],seen,prefix=prefix,standalone=standalone)
+    entry_intro=linked(p["overview"][0])
     highlight=linked(p["highlight"]);scope_note=linked(p["scope_note"])
-    overview="".join("<p>"+linked(value)+"</p>" for value in p["overview"])
+    overview="".join("<p>"+linked(value)+"</p>" for value in p["overview"][1:])
     claims=[]
     for c in p["claims"]:
         links="".join(outside(src[s]["url"],src[s]["label"]) for s in c["sources"])
@@ -332,6 +334,7 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
     theorem_section=th.section(p["id"],heading=h,child_heading=ch)
     theorem_section=("\n      "+theorem_section) if theorem_section else ""
     return f"""<div class="case-content">
+      <p class="project-intro">{entry_intro}</p>
       <div class="project-result"{' id="project-result"' if full else ''}{jpart("result")}><span class="contribution-kind">{esc(CONTRIBUTION_KINDS[contribution["kind"]])}</span><{h} class="contribution-title">{linked(contribution["title"])}</{h}><strong>{highlight}</strong><div class="evidence-links">{result_sources}</div></div>
       <p class="project-limit"><strong>Scope:</strong> {scope_note}</p>{theorem_section}
       <p class="glossary-record-link"><a href="{esc(glossary_href)}"{context}>Project terminology</a></p>
@@ -780,6 +783,7 @@ def main():
     parser.add_argument("--preview", type=Path, help="write a single-file HTML review copy with inline case studies")
     args=parser.parse_args()
     data=validate(load_catalog())
+    exposition.audit(data)
     index=idx.validate_index(idx.load_index(),data)
     products={ROOT/"index.html":render(data),ROOT/"data/project-index.csv":render_csv(data),ROOT/"data/record-index.csv":render_register_csv(data,index)}
     products[ROOT/"workspace.html"]=render_workspace(data,index)

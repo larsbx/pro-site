@@ -701,3 +701,6 @@ button:not(.ped-help-trigger),input:not([type=range]):not([type=checkbox]),selec
 .visual-caption {background:var(--surface);color:var(--accent)}
 .register-filters input,.register-filters select {font-family:var(--font)}
 input::placeholder {color:var(--muted)}
+
+/* Project motivation follows the visual lead and precedes technical results. */
+.project-intro { margin:0 0 14px; max-width:68ch; line-height:1.6; overflow-wrap:anywhere; }

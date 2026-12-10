@@ -1988,7 +1988,7 @@
       "novelty": "Priority not established",
       "project": "math-vizops",
       "repository": "larsbx/math-vizops",
-      "scope": "Archived exact emitter rows and crosswalk names; numerical placement, not a certificate.",
+      "scope": "Exact archived rows and crosswalk names; numerical placement, not certification.",
       "sources": [
         {
           "blob_sha": "653825e9794bb89ffb4a666b6dac982c073d6422",
@@ -2009,7 +2009,7 @@
           "url": "https://github.com/larsbx/math-vizops/actions/runs/39678854719"
         }
       ],
-      "statement": "Ray address atlas: 357 traced catalogue addresses, 26 displayed components, six exact separator graphs.",
+      "statement": "357 traced catalogue addresses, 26 displayed components, six exact separator graphs.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Exact ray-address data with numerical placement"

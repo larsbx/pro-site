@@ -14,6 +14,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 import pedagogy as ped
+import exposition
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOGUE = ROOT / "data/theorems.json"
@@ -185,7 +186,8 @@ def validate(data, catalogue=None, snapshot=None, manifest=None):
     require(covered == expected, "not all reviewed theorem claims have explicit statements")
     require(used == set(sources), "unused source snapshot material")
     math = validate_math(manifest,cat["records"],digest)
-    return {"records":cat["records"], "by_id":{r["id"]:r for r in cat["records"]}, "sources":sources, "math":math}
+    notes = exposition.theorem_notes(cat["records"], sources)
+    return {"notes":notes, "records":cat["records"], "by_id":{r["id"]:r for r in cat["records"]}, "sources":sources, "math":math}
 
 
 @lru_cache(maxsize=1)
@@ -222,6 +224,7 @@ def anchor(record):
 def render(record, *, data=None, ident=None, heading="h3"):
     b=bundle() if data is None else data
     sources, math = b["sources"], b["math"]
+    note=b["notes"][record["id"]]
     ident=ident or anchor(record)
     mid=ident+"-title"
     blocks=[]
@@ -254,7 +257,9 @@ def render(record, *, data=None, ident=None, heading="h3"):
     return f'''<article class="theorem-statement" data-theorem-statement="{esc(record['id'])}" id="{esc(ident)}" aria-labelledby="{esc(mid)}" {ped.describe('theorem-statement')}>
       <header class="theorem-header"><div class="ped-inline"><{heading} id="{esc(mid)}"><span class="theorem-label">{esc(record['label'])}.</span> {esc(record['title'])}</{heading}>{ped.trigger('theorem-statement')}</div>
         <span class="theorem-status" data-proof-status="{esc(record['proof_status'])}">{esc(status)}</span></header>
+      <p class="theorem-lead">{esc(note["lead"])}</p>
       <div class="theorem-math">{''.join(blocks)}</div>
+      <p class="theorem-idea"><strong>Key idea.</strong> {esc(note["idea"])}</p>
       <p class="theorem-scope"><strong>Scope.</strong> {esc(record['scope'])}</p>
       <div class="theorem-actions"><details class="lean-details" data-lean-details data-lean-title="{esc(record['title'])}"><summary {ped.describe('theorem-lean')}>{esc(trigger)}</summary>
         <div class="lean-panel" data-lean-panel {ped.describe('theorem-lean')}><p class="lean-status">{esc(status)}</p><p>{esc(record['formalization_note'])}</p>{exact_note}{''.join(codes)}<h4>Mathematical sources</h4>{evidence}</div>
