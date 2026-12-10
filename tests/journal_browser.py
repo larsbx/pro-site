@@ -32,9 +32,9 @@ def main():
                 ctx.route('**/*',route);page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
                 page.goto(base+'records/11.11.html')
                 pbtn=page.locator('[data-journal-open="11.11"]')
-                expect(pbtn).to_have_text('Journal (1)')
+                expect(pbtn).to_have_text('blog (1)')
                 pbtn.click();dialog=page.locator('#ow-journal-dialog')
-                expect(dialog).to_be_visible();expect(dialog).to_contain_text('Test publication')
+                expect(dialog).to_be_visible();expect(dialog.get_by_role('heading',name='blog',exact=True)).to_be_visible();expect(dialog).to_contain_text('Test publication')
                 expect(dialog).to_contain_text('<img src=x onerror=alert(1)> literal text')
                 expect(dialog.locator('img')).to_have_count(0)
                 dialog.get_by_role('button',name='New draft',exact=True).click()
@@ -46,7 +46,7 @@ def main():
                 expect(dialog).to_contain_text('Device-local draft')
                 expect(dialog).to_contain_text('In reply to: Test publication')
                 page.keyboard.press('Escape');expect(dialog).not_to_be_visible();expect(pbtn).to_be_focused()
-                page.reload();expect(pbtn).to_have_text('Journal (2)');pbtn.click()
+                page.reload();expect(pbtn).to_have_text('blog (2)');pbtn.click()
                 expect(dialog).to_contain_text('Private observation')
                 dialog.get_by_role('button',name='Edit',exact=True).click()
                 dialog.locator('textarea[name=body]').fill('Revised observation')
@@ -54,6 +54,7 @@ def main():
                 expect(dialog).to_contain_text('Revised observation')
                 with page.expect_download() as download:
                     dialog.get_by_role('button',name='Export drafts').click()
+                assert download.value.suggested_filename=='open-workspace-blog-drafts.json'
                 exported=json.loads(Path(download.value.path()).read_text())
                 assert len(exported['entries'])==1 and exported['entries'][0]['target']=='11.11'
                 page.keyboard.press('Escape')
@@ -62,7 +63,7 @@ def main():
                 page.keyboard.press('Escape')
                 page.goto(base+'index.html')
                 page.locator('#directory-view>summary').click()
-                home=page.locator('[data-journal-open="11.11"]');expect(home).to_have_text('Journal (2)')
+                home=page.locator('[data-journal-open="11.11"]');expect(home).to_have_text('blog (2)')
                 home.click();expect(dialog).to_contain_text('Revised observation');page.keyboard.press('Escape')
                 page.goto(base+'workspace.html#O-pisot-next')
                 page.locator('[data-journal-open="O-pisot-next"]').click()
