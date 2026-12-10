@@ -30,3 +30,4 @@
 @media(pointer:coarse){.ow-journal-trigger{min-height:44px!important}}
 .ow-journal-stage{position:absolute;inset-block-start:6px;inset-inline-start:6px;z-index:3;padding:0}
 .ow-journal-inline{margin-inline-start:6px;vertical-align:middle}
+.ow-journal-form button[hidden]{display:none!important}

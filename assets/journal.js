@@ -17,7 +17,8 @@
     if(!Array.isArray(parsed))throw Error("invalid draft store");
     drafts=parsed.filter(valid);
   } catch (_) {storageOK=false;}
-  let active=null, opener=null, editing=null;
+  let active=null, opener=null, editing=null, editingPublished=false;
+  let live=bundle.entries, remoteReady=false, owner=false, publishing=false, feedback="", remoteSequence=0;
   const triggers=[];
   const dialog=make("dialog",undefined,"ow-journal-dialog");dialog.id="ow-journal-dialog";dialog.setAttribute("aria-labelledby","ow-journal-title");dialog.setAttribute("aria-modal","true");
   const header=make("header",undefined,"ow-journal-head"), heading=make("h2","blog");heading.id="ow-journal-title";
@@ -38,10 +39,11 @@
   const replyField=field("Reply to a published post (optional)",reply);replyField.hidden=true;
   kind.addEventListener("change",()=>{replyField.hidden=kind.value!=="comment";if(replyField.hidden)reply.value="";});
   const actions=make("div",undefined,"ow-journal-controls"),save=make("button","Save local draft");save.type="submit";
-  actions.append(save,btn("Cancel",()=>{form.hidden=true;newButton.focus();}));
+  const publish=btn("Publish",publishEntry);publish.hidden=true;
+  actions.append(save,publish,btn("Cancel",()=>{form.hidden=true;newButton.focus();}));
   form.append(field("Entry type",kind),field("Title",title),replyField,field("Text",text),actions);
   form.addEventListener("submit",e=>{
-    e.preventDefault();if(!active||!title.value.trim()||!text.value.trim())return;
+    e.preventDefault();if(!active||editingPublished||publishing||!title.value.trim()||!text.value.trim())return;
     const d={id:editing?.id||("j-"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2))),target:active.key,kind:kind.value,title:title.value.trim(),body:text.value.trim(),created_at:editing?.created_at||new Date().toISOString()};
     if(kind.value==="comment"&&reply.value)d.reply_to=reply.value;
     if(!valid(d))return;
@@ -57,43 +59,82 @@
     const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"}));
     const a=make("a");a.href=url;a.download="open-workspace-blog-drafts.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
-  function formOpen(d){
-    editing=d;kind.value=d?.kind||"note";title.value=d?.title||"";text.value=d?.body||"";
+  function formOpen(d,published=false){
+    if(publishing)return;editing=d;editingPublished=published;feedback="";kind.disabled=published;reply.disabled=published;kind.value=d?.kind||"note";title.value=d?.title||"";text.value=d?.body||"";
     reply.replaceChildren();const empty=make("option","No reply");empty.value="";reply.append(empty);
-    for(const post of bundle.entries.filter(e=>e.target===active.key&&e.kind==="post")){const o=make("option",post.title);o.value=post.id;reply.append(o);}
-    reply.value=d?.reply_to||"";replyField.hidden=kind.value!=="comment";form.hidden=false;title.focus();
+    for(const post of live.filter(e=>e.target===active.key&&e.kind==="post")){const o=make("option",post.title);o.value=post.id;reply.append(o);}
+    reply.value=d?.reply_to||"";replyField.hidden=kind.value!=="comment";form.hidden=false;syncForm();title.focus();
   }
   function entry(d,draft){
     const article=make("article",undefined,"ow-journal-entry"),meta=make("p",kinds[d.kind]+" · "+(draft?"Device-local draft":"Published")+" · "+d.created_at.slice(0,10),"ow-journal-meta");
     article.append(meta,make("h4",d.title),make("p",d.body,"ow-journal-text"));
-    if(d.reply_to){const parent=bundle.entries.find(x=>x.id===d.reply_to);if(parent)article.append(make("p","In reply to: "+parent.title,"ow-journal-meta"));}
+    if(d.reply_to){const parent=live.find(x=>x.id===d.reply_to);if(parent)article.append(make("p","In reply to: "+parent.title,"ow-journal-meta"));}
     if(draft){
       const actions=make("div",undefined,"ow-journal-controls");
       actions.append(btn("Edit",()=>formOpen(d)),btn("Delete",()=>{if(confirm("Delete this device-local draft?")){drafts=drafts.filter(x=>x.id!==d.id);persist();form.hidden=true;refresh();}}));article.append(actions);
+    }else if(owner){
+      article.append(btn("Edit published entry",()=>formOpen(d,true)));
     }
     return article;
   }
   function refresh(){
     if(!active)return;
-    const pub=bundle.entries.filter(e=>e.target===active.key),priv=drafts.filter(e=>e.target===active.key);
+    const pub=live.filter(e=>e.target===active.key),priv=drafts.filter(e=>e.target===active.key);
     heading.textContent="blog";context.textContent=active.title+" · "+active.key;
-    status.textContent=storageOK?"Drafts are stored in this browser only. They are not published or synced.":"Browser storage is unavailable; drafts may disappear on reload. Export to keep them.";
+    status.textContent=(feedback?feedback+" ":"")+(owner?"Owner authenticated · Publish saves directly to this section. ":remoteReady?"Read-only blog · Owner sign-in required to publish. ":"")+(storageOK?"Drafts are stored in this browser only.":"Browser storage is unavailable; drafts may disappear on reload. Export to keep them.");
+    syncForm();
     published.replaceChildren(make("h3","Published writing"),...(pub.length?pub.map(e=>entry(e,false)):[make("p","No published posts, comments or notes yet.","ow-journal-empty")]));
     local.replaceChildren(make("h3","Your drafts on this device"),...(priv.length?priv.map(e=>entry(e,true)):[make("p","No local drafts for this section.","ow-journal-empty")]));
     exportButton.disabled=!drafts.length;updateCounts();
   }
   function updateCounts(){
     for(const {node,target} of triggers){
-      const pub=bundle.entries.filter(e=>e.target===target.key).length,priv=drafts.filter(e=>e.target===target.key).length;
+      const pub=live.filter(e=>e.target===target.key).length,priv=drafts.filter(e=>e.target===target.key).length;
       node.textContent="blog"+(pub+priv?" ("+(pub+priv)+")":"");
       node.setAttribute("aria-label","blog for "+target.title+(pub+priv?", "+(pub+priv)+" entries":""));
     }
   }
   function open(t,b){
     if(dialog.open)return;
-    active=t;opener=b;form.hidden=true;editing=null;refresh();b.setAttribute("aria-expanded","true");
+    active=t;opener=b;form.hidden=true;editing=null;editingPublished=false;feedback="";refresh();loadRemote();b.setAttribute("aria-expanded","true");
     if(typeof dialog.showModal==="function")dialog.showModal();else dialog.setAttribute("open","");
     body.scrollTop=0;close.focus();
+  }
+  function syncForm(){
+    save.hidden=editingPublished;save.disabled=publishing;
+    publish.hidden=!owner;
+    publish.disabled=publishing||!owner;
+    publish.textContent=publishing?"Publishing…":editingPublished?"Publish changes":"Publish";
+  }
+  async function loadRemote(){
+    const seq=++remoteSequence;
+    try{
+      const res=await fetch("/api/blog",{credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"}});
+      if(!res.ok||!res.headers.get("content-type")?.includes("application/json"))throw Error("offline");
+      const data=await res.json();
+      if(!Array.isArray(data.entries)||typeof data.owner!=="boolean")throw Error("invalid");
+      if(seq!==remoteSequence)return;
+      live=data.entries.filter(valid);owner=data.owner;remoteReady=true;
+    }catch(_){if(seq!==remoteSequence)return;owner=false;remoteReady=false;}
+    updateCounts();if(active)refresh();
+  }
+  async function publishEntry(){
+    if(!owner||publishing||!active||!form.reportValidity())return;
+    const destination=active.key, draftID=editing?.id, wasPublished=editingPublished;
+    const d={id:draftID||("j-"+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2))),target:destination,kind:kind.value,title:title.value.trim(),body:text.value.trim(),created_at:editing?.created_at||new Date().toISOString(),revision:editingPublished?editing.revision:0};
+    if(kind.value==="comment"&&reply.value)d.reply_to=reply.value;
+    if(!valid(d))return;
+    publishing=true;remoteSequence++;feedback="";syncForm();
+    try{
+      const res=await fetch("/api/blog",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+      const result=await res.json();
+      if(!res.ok||!valid(result.entry))throw Error(result.error||"Publish failed");
+      live=live.filter(e=>e.id!==result.entry.id).concat(result.entry);
+      if(draftID&&!wasPublished){drafts=drafts.filter(e=>e.id!==draftID);persist();}
+      if(active?.key===destination){form.hidden=true;editing=null;editingPublished=false;feedback="Published.";newButton.focus();}
+      await loadRemote();
+    }catch(e){feedback=e.message||"Publish failed; draft remains unchanged.";if(active)await loadRemote();}
+    finally{publishing=false;updateCounts();if(active)refresh();}
   }
   function closeJournal(){if(typeof dialog.close==="function")dialog.close();else{dialog.removeAttribute("open");restore();}}
   function restore(){form.hidden=true;editing=null;active=null;if(opener){opener.setAttribute("aria-expanded","false");opener.focus({preventScroll:true});opener=null;}}
@@ -123,5 +164,6 @@
   }
   document.querySelectorAll("[data-journal-key]").forEach(el=>{const t=targets.get(el.dataset.journalKey);if(t)mount(el,t);});
   updateCounts();
+  if(location.protocol==="https:"||location.protocol==="http:")loadRemote();
   addEventListener("storage",e=>{if(e.key===storageKey){try{const x=JSON.parse(e.newValue||"[]");drafts=Array.isArray(x)?x.filter(valid):drafts;updateCounts();if(active)refresh();}catch(_){}}});
 })();

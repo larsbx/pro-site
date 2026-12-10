@@ -1,0 +1,17 @@
+import {createBlogHandler} from "./blog.mjs";
+import source from "./blog-source.mjs";
+const blog=createBlogHandler(source);
+export default {async fetch(request,env){
+  const url=new URL(request.url);
+  if(url.pathname==="/api/blog")return blog(request,env);
+  if(url.pathname==="/data/journal.json"&&request.method==="GET"){
+    const response=await blog(request,env);
+    if(!response.ok)return response;
+    const {entries}=await response.json();
+    return Response.json({schema_version:1,entries:entries.map(({revision,updated_at,...e})=>e)},{headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
+  }
+  if(request.method!=="GET"&&request.method!=="HEAD")return new Response("Method not allowed",{status:405});
+  if(!env.ASSETS)return new Response("Site assets unavailable",{status:503});
+  if(url.pathname==="/"){url.pathname="/index.html";return env.ASSETS.fetch(new Request(url,request));}
+  return env.ASSETS.fetch(request);
+}};
