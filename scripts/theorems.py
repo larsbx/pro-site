@@ -14,6 +14,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 import pedagogy as ped
+import research_papers as papers
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOGUE = ROOT / "data/theorems.json"
@@ -297,11 +298,11 @@ def render(record, *, data=None, ident=None, heading="h3"):
     </article>'''
 
 
-def section(project, *, heading="h2", child_heading="h3"):
+def section(project, *, heading="h2", child_heading="h3", paper_prefix=None):
     records=for_project(project)
     if not records: return ""
     overview = (psc_featured()+'<p class="small">Sixteen candidate contributions; priority and independent human validation are not established. The general conjecture remains open.</p>') if project=="pisot" else ""
-    return f'<section class="theorem-section" aria-label="Mathematical results"><{heading}>Mathematical results ({len(records)})</{heading}>{overview}'+"".join(render(r,heading=child_heading) for r in records)+'</section>'
+    return f'<section class="theorem-section" aria-label="Mathematical results"><{heading}>Mathematical results ({len(records)})</{heading}>{overview}'+"".join(render(r,heading=child_heading)+(papers.render_for(r["id"],prefix=paper_prefix,records=bundle()["records"]) if paper_prefix is not None and project=="pisot" else "") for r in records)+'</section>'
 
 
 def dialog_shell():

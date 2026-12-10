@@ -50,6 +50,8 @@ for r in records:
 for file in ("island-provenance.json","projects.json","repository-coverage.json","decimal-index.json","workspace-register.json","theorems.json","theorem-math.json"):
     assert (DIST/"data"/file).read_bytes()==(ROOT/"data"/file).read_bytes()
 assert not (DIST/"data/upstream/theorem-sources.json").exists()
+import research_papers
+research_papers.verify_staged(DIST)
 assert (DIST/"assets/theorems.js").read_bytes()==(ROOT/"assets/theorems.js").read_bytes()
 assert (DIST/"assets/theorems.css").read_bytes()==(ROOT/"assets/theorems.css").read_bytes()
 assert (DIST/"assets/wake-background.png").is_file()
