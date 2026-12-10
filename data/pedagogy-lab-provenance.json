@@ -8,8 +8,8 @@
     "assets/pedagogy.css": "bbeb13fbe8fd940f8fb99cdb73394540f2bb0856212edcd51b597a891911ec57",
     "assets/fold-theme.css": "7695456b2f919d77fe92ff5c0db3a12e3213ec21ec1dd2b90727da2dcad8b6ef",
     "assets/guided-theme.css": "0883e1b5347241174a8c56d71c5fbbfac8cc0f27d8002357dcccfe8cc9d38b46",
-    "assets/journal.css": "6c09ab2c5ac21fe3a9a12e57dad55aa108665bdb475be79e2adda828beee2c3d",
-    "assets/journal.js": "4ad82df922645b6ff1e6389b51f8902e7c53a2e668f816f6d0849e4891200725",
+    "assets/journal.css": "c8d2884d476730cb7aa6abb3b4749e239aac4f4e977fce9d2832b833ab93aa87",
+    "assets/journal.js": "bd6aafc1d17b970cd664c709934defee1469a38577fe4ee2fbd84940b1accf74",
     "data/journal.json": "406e9052d7c5782d0e70febbe2a12d5a9e72046854bdac2684c4c7909900ddc3",
     "scripts/journal.py": "365808755d97a6ec75c79455ee8ab5f260016f3d3510c37f6b18856e1965f9cf",
     "scripts/pedagogy.py": "db3590252ca6df306796f4201bd40e8b8ac7678ea765f5efd5b4115913969e9d",
@@ -23,7 +23,7 @@
       "original": "demos/fold-lab.html",
       "original_sha256": "88b53e4cda9c0655efdb3b3588f10a369f1b1047a7fccd834bb84073243cd93d",
       "guided": "demos/guided/fold-lab.html",
-      "guided_sha256": "99f99811bd5318adf8b772a098ab19f86b6c203f52dcbd04dec230e63f94ca1f",
+      "guided_sha256": "22b76c638956372b8c40a960cd08d07f3c1f7eca3eee62c87f004db4dfefffa6",
       "topics": [
         "fold-chain",
         "fold-chain-input",
@@ -40,7 +40,7 @@
       "original": "demos/mechanical-metamaterials.html",
       "original_sha256": "09deba95c965c3820d96e24ab01714a0348358a1046e13094c73420ff0ebcb2a",
       "guided": "demos/guided/mechanical-metamaterials.html",
-      "guided_sha256": "31ac6f94a365d959af9286e235a8d544f967c658380035fe398b46302a9da291",
+      "guided_sha256": "c761e279c42bf0702425e42145124bfbc092aef621d8bd81421de0a2b7ae2df4",
       "topics": [
         "motif-compare",
         "motif-comparison",
@@ -62,7 +62,7 @@
       "original": "demos/gridlock-city.html",
       "original_sha256": "3b97941328ae194f459ff52f88e019aadf9e63e96e3afa075e1de42f63f4acd8",
       "guided": "demos/guided/gridlock-city.html",
-      "guided_sha256": "ebd51d40ace9175a70960bdf82130ca3201be1f26ca6a970408d1ba49e109714",
+      "guided_sha256": "83b01fc32dd540433f15a48a01e9b2362ef437438fc62172f22b858dc19fca19",
       "topics": [
         "city-actions",
         "city-camera",

@@ -1,0 +1,44 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {DatabaseSync} from "node:sqlite";
+import {readFileSync} from "node:fs";
+import {createBlogHandler} from "../worker/blog.mjs";
+const SOURCE={targets:[{key:"11.11"},{key:"11.12"}],entries:[{id:"source",target:"11.11",kind:"post",title:"Source",body:"Reviewed",created_at:"2026-12-10T00:00:00Z"}]};
+const owner={"oai-authenticated-user-id":"site-specific-id","oai-authenticated-user-email":"owner@example.test"};
+const base="https://workspace.example.test";
+function setup(){
+  const sql=new DatabaseSync(":memory:");sql.exec(readFileSync(new URL("../drizzle/0000_blog_entries.sql",import.meta.url),"utf8"));
+  const db={prepare(query){const p=sql.prepare(query);return {async all(){return {results:p.all()}},bind(...args){return {async run(){return {meta:p.run(...args)}}}}}}};
+  const env={BLOG_DB:db,BLOG_OWNER_EMAIL:"owner@example.test"};
+  const handler=createBlogHandler(SOURCE);
+  const req=(method,headers={},body)=>handler(new Request(base+"/api/blog",{method,headers:{...(method==="POST"?{origin:base,"content-type":"application/json"}:{}),...headers},body:body===undefined?undefined:JSON.stringify(body)}),env);
+  return {req,env,sql};
+}
+const post={id:"p1",target:"11.11",kind:"post",title:"Title",body:"Draft",revision:0};
+test("published blog: owner only, server-side checks, persisted entries and CAS",async()=>{
+  const {req,env,sql}=setup();
+  assert.equal((await req("POST",{},post)).status,403);
+  assert.equal((await req("POST",{"oai-authenticated-user-email":"owner@example.test"},post)).status,403);
+  assert.equal((await req("POST",{...owner,"oai-authenticated-user-email":"reader@example.test"},post)).status,403);
+  assert.equal((await req("POST",{...owner,origin:"https://different.test"},post)).status,403);
+  assert.equal((await req("POST",{...owner,"content-type":"text/plain"},post)).status,403);
+  const reader=await req("GET");assert.equal(reader.headers.get("cache-control"),"private, no-store");assert.equal((await reader.json()).owner,false);
+  assert.equal((await (await req("GET",owner)).json()).owner,true);
+  assert.equal((await req("POST",owner,{...post,target:"missing"})).status,400);
+  assert.equal((await req("POST",owner,{...post,kind:"comment",reply_to:"missing"})).status,400);
+  assert.equal((await req("POST",owner,{...post,body:"x".repeat(30001)})).status,400);
+  const created=await req("POST",owner,post);assert.equal(created.status,200);assert.equal((await created.json()).entry.revision,1);
+  assert.equal(sql.prepare("SELECT COUNT(*) AS n FROM blog_entries").get().n,1);
+  const visible=await (await req("GET")).json();assert.equal(visible.owner,false);assert.equal(visible.entries.find(x=>x.id==="p1").body,"Draft");
+  assert.equal((await req("POST",owner,{...post,revision:1,target:"11.12"})).status,400);
+  assert.equal((await req("POST",owner,{...post,revision:1,body:"Edited"})).status,200);
+  assert.equal((await req("POST",owner,{...post,revision:1,body:"Stale"})).status,409);
+  const both=await Promise.all([req("POST",owner,{...post,revision:2,body:"a"}),req("POST",owner,{...post,revision:2,body:"b"})]);
+  assert.deepEqual(both.map(x=>x.status).sort(),[200,409]);
+  assert.equal((await req("POST",owner,{id:"r1",target:"11.12",kind:"comment",title:"Reply",body:"No",reply_to:"p1",revision:0})).status,400);
+  assert.equal((await req("POST",owner,{id:"r1",target:"11.11",kind:"comment",title:"Reply",body:"Yes",reply_to:"p1",revision:0})).status,200);
+  assert.equal((await req("POST",owner,{...SOURCE.entries[0],body:"Updated reviewed content",revision:0})).status,200);
+  assert.equal((await (await req("GET")).json()).entries.find(x=>x.id==="source").body,"Updated reviewed content");
+  delete env.BLOG_OWNER_EMAIL;assert.equal((await req("POST",owner,post)).status,403);
+  sql.close();
+});
