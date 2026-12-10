@@ -365,3 +365,19 @@ C1 graph claims and math-vizops artifact-input declarations are imported
 without changing their epistemic status. Read
 [register contract and synchronization](docs/workspace-register.md) for
 scope, source adapters, upstream opt-in schema and review workflow.
+
+## Mathematical statements and Lean pop-ups
+
+The workspace theorem register and canonical project records display the actual
+scoped statements in authored LaTeX, compiled locally to semantic MathML.
+The separate **Lean formalization** disclosure shows verbatim source-pinned
+declarations, proof bodies, revisions, line ranges and their evidence boundary.
+Missing, related-only, and archived Lean evidence is explicitly distinguished.
+See [the theorem register contract and verification](docs/theorem-register.md).
+
+```sh
+npm run check:theorems
+# After a reviewed theorem edit only:
+npm run render:theorems
+python3 scripts/build.py
+```

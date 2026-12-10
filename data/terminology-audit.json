@@ -3,15 +3,15 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "203ebd073b0dd4504d6cb47e42e2135f2ca6c92c5eb20934cedf7f2266cadbdf",
+  "corpus_sha256": "fde47b32ecc7c65d2ae28253b1f6018d81f2567734790c2f9772fa1e5c0251f7",
   "glossary_sha256": "13b6c44e931360caaa1e3e598c545d99b3c0108c73ecdd2f8c564f6c0143c83f",
   "scope": "Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
   "counts": {
     "projects": 49,
     "demos": 10,
-    "help_topics": 143,
-    "source_units": 2225,
+    "help_topics": 145,
+    "source_units": 2231,
     "entries": 291,
     "observed": 275,
     "background": 16,
@@ -3402,8 +3402,8 @@
       ]
     },
     "formal-verification": {
-      "units": 11,
-      "occurrences": 11,
+      "units": 13,
+      "occurrences": 13,
       "projects": [
         "estate",
         "euler-powers",
@@ -3591,8 +3591,8 @@
       ]
     },
     "git-object": {
-      "units": 17,
-      "occurrences": 17,
+      "units": 18,
+      "occurrences": 18,
       "projects": [
         "fujimoto",
         "isnad-graph",
@@ -4214,8 +4214,8 @@
       ]
     },
     "kernel-check": {
-      "units": 11,
-      "occurrences": 11,
+      "units": 12,
+      "occurrences": 12,
       "projects": [
         "lean-goose",
         "lean-ocaml",
@@ -4403,8 +4403,8 @@
       ]
     },
     "lean": {
-      "units": 71,
-      "occurrences": 73,
+      "units": 73,
+      "occurrences": 75,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -5691,8 +5691,8 @@
       ]
     },
     "proof": {
-      "units": 175,
-      "occurrences": 184,
+      "units": 178,
+      "occurrences": 188,
       "projects": [
         "arithmetic-bicycle",
         "biz-kit",
@@ -7962,8 +7962,8 @@
       ]
     },
     "vendoring": {
-      "units": 17,
-      "occurrences": 17,
+      "units": 18,
+      "occurrences": 18,
       "projects": [
         "biz-kit",
         "fujimoto",

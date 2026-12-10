@@ -41,7 +41,7 @@ Unfinished work is first-class: expose open questions, contradictions, negative 
 
 ## Learning experience
 
-Preserve the visual-first minimalist design, stable numbered register, visual leads, offline-first Astro islands and static fallbacks. Visuals should help the learner explore, not decorate a showcase. Each visual and control should have concise accessible pedagogical help explaining what it is, why it matters and any evidence boundary. Link to the glossary and underlying sources. Feature actual atlas snapshots where available, distinguishing exact structures from numerical renderings. Keep detail available on demand without dense landing-page prose.
+Preserve the visual-first minimalist design, stable numbered register, visual leads, offline-first Astro islands and static fallbacks. Visuals should help the learner explore, not decorate a showcase. Each visual and control should have concise accessible pedagogical help explaining what it is, why it matters and any evidence boundary. Link to the glossary and underlying sources. Feature actual atlas snapshots where available, distinguishing exact structures from numerical renderings. Keep detail available on demand without dense landing-page prose. Actual mathematical theorems are written with their hypotheses and conclusions in professional LaTeX notation; the corresponding source-pinned Lean declarations and proof bodies are an accessible pop-up. Preserve the separate status of manuscript results, partial formalization, archived continuations, finite evidence and open obligations.
 
 ## Repository-backed maintenance
 

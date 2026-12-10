@@ -1,0 +1,62 @@
+/* Mathematical reading surface: semantic MathML compiled from reviewed TeX.
+   All fonts are local; the proof pop-up has a native disclosure fallback. */
+.theorem-section { display:grid; gap:14px; min-width:0; margin:18px 0 8px; }
+.theorem-section>h2, .theorem-section>h4 { margin:0; }
+.theorem-statement {
+  min-width:0; max-width:100%; display:grid; gap:12px;
+  padding:clamp(13px,2.5vw,22px); border:1px solid var(--line);
+  border-left:3px solid #438c70; border-radius:4px; background:var(--surface);
+}
+.theorem-header { min-width:0; display:grid; gap:5px; }
+.theorem-header .ped-inline { display:flex; gap:8px; align-items:flex-start; justify-content:space-between; }
+.theorem-header .ped-help-trigger { flex:none; }
+.theorem-header h3,.theorem-header h4 { margin:0; color:var(--ink-deep); font-size:1.09rem; line-height:1.45; }
+.theorem-label { font-weight:750; }
+.theorem-status { width:fit-content; max-width:100%; font-size:.77rem; line-height:1.4; font-weight:650; color:#355f50; padding:3px 7px; border:1px solid #c5d8ca; border-radius:3px; background:#edf4ee; }
+.theorem-status:not([data-proof-status="lean"]) { color:#75501e; background:#faf4e9; border-color:#dfcba8; }
+.theorem-math { display:grid; min-width:0; gap:8px; color:var(--ink-deep); }
+.theorem-prose { margin:0; min-width:0; font:italic 1.065rem/1.65 Georgia,"Times New Roman",serif; overflow-wrap:anywhere; overflow-x:auto; scrollbar-width:thin; overscroll-behavior-inline:contain; }
+.theorem-prose math { font-style:normal; font-size:1em; }
+.theorem-equation { min-width:0; max-width:100%; overflow-x:auto; padding:6px 2px; scrollbar-width:thin; overscroll-behavior-inline:contain; }
+.theorem-equation math { font-size:clamp(1rem,1.8vw,1.14rem); width:max-content; margin-inline:auto; }
+.theorem-scope { margin:0; border-top:1px solid var(--line); padding-top:9px; color:var(--muted); font-size:.84rem; line-height:1.55; }
+.theorem-actions { min-width:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 12px; }
+.theorem-source-link { font-size:.86rem; }
+.lean-details { flex:0 1 auto; min-width:0; max-width:100%; }
+.lean-details[open] { flex:1 1 100%; }
+.lean-details>summary { color:var(--accent); background:#edf4ee; border:1px solid #a6c2ae; border-radius:4px; font-size:.86rem; font-weight:650; line-height:1.35; padding:10px 12px; min-height:44px; width:fit-content; max-width:100%; }
+.lean-details>summary:hover { background:#e2eee4; }
+.lean-details>summary[aria-haspopup="dialog"] { list-style:none; }
+.lean-details>summary[aria-haspopup="dialog"]::-webkit-details-marker { display:none; }
+.lean-panel { min-width:0; max-width:100%; display:grid; gap:12px; color:var(--ink); font-size:.9rem; line-height:1.55; }
+.lean-details .lean-panel { margin-top:12px; padding:12px 0 0; border-top:1px solid var(--line); }
+.lean-panel p,.lean-panel h4,.lean-panel ul { margin:0; }
+.lean-status { font-weight:700; color:var(--ink-deep); }
+.lean-qualification,.lean-role { font-size:.82rem; color:var(--muted); }
+.lean-excerpt { display:grid; gap:6px; min-width:0; padding:12px 0 14px; border-top:1px solid var(--line); }
+.lean-excerpt h4 { font:650 .93rem/1.4 var(--mono); overflow-wrap:anywhere; }
+.lean-excerpt pre { margin:0; width:100%; max-width:100%; min-width:0; overflow:auto; padding:12px; color:#17372f; background:#f3f6f3; border:1px solid var(--line); border-radius:4px; font:normal .81rem/1.55 var(--mono); tab-size:2; overscroll-behavior-inline:contain; }
+.lean-excerpt pre code { font:inherit; white-space:pre; color:inherit; background:none; padding:0; }
+.lean-source,.theorem-source-list { font-size:.81rem; color:var(--muted); overflow-wrap:anywhere; }
+.lean-source code,.theorem-source-list code { font-size:.76rem; overflow-wrap:anywhere; word-break:break-all; }
+.theorem-source-list { padding-left:1.25em; display:grid; gap:8px; }
+.lean-dialog { padding:0; border:1px solid #9eb7a7; border-radius:8px; color:var(--ink); background:var(--surface); width:min(880px,calc(100% - 24px)); max-width:calc(100% - 24px); max-height:min(86vh,840px); margin:auto; overflow:hidden; }
+.lean-dialog[open] { display:flex; flex-direction:column; }
+.lean-dialog::backdrop { background:rgba(18,39,32,.54); }
+.lean-dialog-header { display:flex; flex:0 0 auto; justify-content:space-between; gap:12px; align-items:flex-start; padding:14px clamp(12px,3vw,22px); background:var(--paper); border-bottom:1px solid var(--line); }
+.lean-dialog-header h2 { min-width:0; margin:0; padding-top:5px; font-size:clamp(.98rem,2.2vw,1.2rem); overflow-wrap:anywhere; line-height:1.35; }
+.lean-dialog-header button { flex:none; background:var(--surface); color:var(--accent); border:1px solid #a6c2ae; border-radius:4px; padding:7px 12px; min-height:44px; font-size:.88rem; font-weight:650; }
+.lean-dialog-body { flex:1 1 auto; min-height:0; min-width:0; overflow:auto; overscroll-behavior:contain; padding:16px clamp(12px,3vw,22px) 22px; }
+#workspace-register .theorem-statement { margin:8px 0 4px; }
+#workspace-register .theorem-related { font-size:.86rem; display:flex; flex-wrap:wrap; gap:5px 11px; }
+#workspace-register .theorem-related strong { color:var(--ink-deep); }
+@media (max-width:480px) {
+  .theorem-statement { padding:12px; gap:9px; }
+  .theorem-header h3,.theorem-header h4 { font-size:1rem; }
+  .theorem-prose { font-size:1rem; }
+  .theorem-equation { padding-block:8px; }
+  .lean-dialog { max-height:calc(100vh - 24px); }
+  .lean-dialog-header { gap:7px; padding:12px; }
+}
+#theorem-register .theorem-register-entry { border-top:1px solid var(--line); }
+#theorem-register .theorem-register-entry>summary { color:var(--ink-deep); padding:9px 0; line-height:1.45; overflow-wrap:anywhere; }

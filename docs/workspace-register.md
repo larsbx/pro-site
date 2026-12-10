@@ -6,6 +6,10 @@ The visual leads and existing project IDs remain intact.
 
 ## Identity and evidence
 
+- `T-<project>-<statement-slug>` is a stable reviewed mathematical statement.
+  Its canonical LaTeX, source ranges and Lean formalization status are specified
+  in [the theorem register](theorem-register.md). Contribution-to-theorem links
+  associate records without asserting an implicative dependency.
 - `C-<project>-selected` and `O-<project>-next` are stable local seed identities;
   one of each is derived from each of the 49 reviewed project catalogue rows.
   A next step may be engineering or validation, not a mathematical theorem.
@@ -28,7 +32,7 @@ No inferred dependencies are fabricated for the remaining projects.
 
 ## Synchronization
 
-The source snapshot is `data/upstream/register-snapshot.json`. The initial
+The theorem source snapshot is first re-audited read-only at its pinned revisions; current-head freshness flags apply to theorem records but do not change their mathematical statements or evidence. The workspace source snapshot is `data/upstream/register-snapshot.json`. The initial
 snapshot contains exact bytes from two commit-pinned native sources:
 Mandelbrot `docs/C1_claim_relationship_graph.json` and math-vizops
 `vizops/sources.toml`. Other reviewed rows initially have heads not checked.

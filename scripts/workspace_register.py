@@ -1,6 +1,8 @@
 """Offline research register; upstream assertions remain source-attributed."""
 from pathlib import Path
 import hashlib, html, json, re, tomllib
+import theorems as th
+import portfolio_index as idx
 
 ROOT = Path(__file__).resolve().parent.parent
 SNAPSHOT = ROOT / "data/upstream/register-snapshot.json"
@@ -28,6 +30,8 @@ def build(data, snapshot=None):
     require(snapshot["version"]==1,"snapshot version")
     projects={p["id"]:p for p in data["projects"]}
     require(set(snapshot["repositories"])==set(projects),"snapshot coverage")
+    mathematics=th.validate(data)
+    by_project={pid:[r for r in mathematics["records"] if r["project"]==pid] for pid in projects}
     records={}
     edges=[]
     def add(r):
@@ -42,8 +46,14 @@ def build(data, snapshot=None):
         require(head is None or SHA.fullmatch(head),"invalid head")
         freshness="not checked" if not head else "reviewed revision" if head==p["revision"] else "upstream changed; review needed"
         base={"project":pid,"repository":p["repo"],"freshness":freshness}
-        add(dict(base,id="C-"+pid+"-selected",kind="contribution",title=c["title"],statement=p["highlight"],scope=p["scope_note"],status=c["kind"],novelty="Priority not established",sources=[s[x] for x in c["sources"]]))
+        claim_titles={row["title"] for row in p["claims"] if row["kind"]=="theorem" and set(row["sources"]) & set(c["sources"])}
+        related=[r["id"] for r in by_project[pid] if r["claim_title"] in claim_titles]
+        add(dict(base,id="C-"+pid+"-selected",kind="contribution",title=c["title"],statement=p["highlight"],scope=p["scope_note"],status=c["kind"],novelty="Priority not established",theorem_ids=related,sources=[s[x] for x in c["sources"]]))
         add(dict(base,id="O-"+pid+"-next",kind="obligation",title="Reviewed next step",statement=p["next"],scope=p["boundary"],status="reviewed next step — closure not established",sources=[x for x in p["sources"] if "blob_sha" in x]))
+        for theorem in by_project[pid]:
+            # Reviewed statements are not inferred implication edges or
+            # status promotions from an upstream manifest.
+            add(dict(base,id=theorem["id"],kind="theorem",title=theorem["title"],statement=th.statement_text(theorem),scope=theorem["scope"],status=th.STATUSES[theorem["proof_status"]][0],proof_status=theorem["proof_status"],novelty="Priority not established",sources=th.source_rows(theorem,mathematics["sources"])))
     for pid,observed in snapshot["repositories"].items():
         for bundle in observed.get("bundles",[]):
             rev=bundle["revision"]; path=bundle["path"]; sha=bundle["blob_sha"]; raw=bundle["raw"].encode()
@@ -91,6 +101,8 @@ def build(data, snapshot=None):
             else:
                 raise ValueError("unsupported upstream bundle")
     seen=set()
+    for r in records.values():
+        require(all(t in records and records[t]["kind"]=="theorem" and records[t]["project"]==r["project"] for t in r.get("theorem_ids",[])),"unbound theorem reference")
     for e in edges:
         require(e["from"] in records and e["to"] in records and e["from"]!=e["to"],"dangling/self dependency")
         key=(e["from"],e["to"],e["type"])
@@ -98,7 +110,7 @@ def build(data, snapshot=None):
         seen.add(key)
     return {"version":1,"records":list(records.values()),"dependencies":edges}
 
-def render(data, reg):
+def render(data, reg, *, standalone=False):
     esc=lambda s:html.escape(str(s),quote=True)
     byid={r["id"]:r for r in reg["records"]}
     def link(rid):
@@ -106,6 +118,13 @@ def render(data, reg):
     def sources(rows):
         return " · ".join(f'<a href="{esc(s["url"])}">{esc(s["label"])}</a>' for s in rows)
     def item(r):
+        if r["kind"]=="theorem":
+            theorem=th.bundle()["by_id"][r["id"]]
+            e=idx.lookup(idx.load_index(),"project",r["project"])[2]
+            href=("" if standalone else idx.href_for(e))+"#"+th.anchor(theorem)
+            return (f'<details class="theorem-register-entry" id="{esc(r["id"])}"><summary><strong>{esc(r["title"])}</strong> · {esc(r["project"])} · {esc(r["status"])}</summary>'
+                    f'<p><code>{esc(r["id"])}</code> · {esc(r["freshness"])} · <a href="{esc(href)}">Project record</a></p>'
+                    +th.render(theorem,ident="register-"+r["id"],heading="h3")+'</details>')
         incoming=[e for e in reg["dependencies"] if e["to"]==r["id"]]
         outgoing=[e for e in reg["dependencies"] if e["from"]==r["id"]]
         def edge(e,endpoint):
@@ -113,9 +132,11 @@ def render(data, reg):
         deps=("<p>Incoming relationships</p><ul>"+"".join(edge(e,"from") for e in incoming)+"</ul>") if incoming else ""
         deps+=("<p>Outgoing relationships</p><ul>"+"".join(edge(e,"to") for e in outgoing)+"</ul>") if outgoing else ""
         if not deps: deps="<p>No explicit dependency edge recorded.</p>"
-        return f'<details id="{esc(r["id"])}"><summary><strong>{esc(r["title"])}</strong> · {esc(r["project"])} · {esc(r["status"])}</summary><p><code>{esc(r["id"])}</code> · {esc(r["freshness"])}</p><p>{esc(r["statement"])}</p><p>Scope: {esc(r["scope"])}</p><p>{esc(r.get("novelty","No priority claim"))}</p>{deps}<p>Evidence: {sources(r["sources"])}</p></details>'
+        related=r.get("theorem_ids",[])
+        theorem_links=('<div class="theorem-related"><strong>Mathematical statements:</strong>'+"".join(f'<a href="#{esc(t)}">{esc(byid[t]["title"])}</a>' for t in related)+'</div>') if related else ""
+        return f'<details id="{esc(r["id"])}"><summary><strong>{esc(r["title"])}</strong> · {esc(r["project"])} · {esc(r["status"])}</summary><p><code>{esc(r["id"])}</code> · {esc(r["freshness"])}</p><p>{esc(r["statement"])}</p>{theorem_links}<p>Scope: {esc(r["scope"])}</p><p>{esc(r.get("novelty","No priority claim"))}</p>{deps}<p>Evidence: {sources(r["sources"])}</p></details>'
     sections=[]
-    for kind,title in [("contribution","Contribution register"),("obligation","Proof obligation & next-step register"),("context","Source inputs and assumption sets")]:
+    for kind,title in [("contribution","Contribution register"),("theorem","Theorem register"),("obligation","Proof obligation & next-step register"),("context","Source inputs and assumption sets")]:
         rows=[r for r in reg["records"] if r["kind"]==kind]
-        sections.append(f'<section id="{kind}-register"><h2>{title} ({len(rows)})</h2>'+'<details><summary>Browse records</summary>'+"".join(item(r) for r in rows)+"</details></section>")
-    return '<section id="workspace-register"><details><summary><strong>Workspace registers</strong></summary><p>Reviewed catalogue entries and upstream-reported records. A next step is not necessarily a mathematical proof obligation. Incoming edges retain upstream relationship types; only declared prerequisites or implicative edges indicate dependencies, not established proofs. Novelty and closure require independent review.</p><p><a href="#contribution-register">Contributions</a> · <a href="#obligation-register">Obligations</a></p>'+"".join(sections)+"</details></section>"
+        sections.append(f'<section id="{kind}-register"><h2>{title} ({len(rows)})</h2>'+('<details open>' if kind=="theorem" else '<details>')+'<summary>Browse records</summary>'+"".join(item(r) for r in rows)+"</details></section>")
+    return '<section id="workspace-register"><details><summary><strong>Workspace registers</strong></summary><p>Reviewed catalogue entries and upstream-reported records. A next step is not necessarily a mathematical proof obligation. The theorem register displays scoped statements; Lean evidence and its limits are available on demand. Incoming edges retain upstream relationship types; only declared prerequisites or implicative edges indicate dependencies, not established proofs. Novelty and closure require independent review.</p><p><a href="#contribution-register">Contributions</a> · <a href="#theorem-register">Theorems</a> · <a href="#obligation-register">Obligations</a></p>'+"".join(sections)+"</details></section>"

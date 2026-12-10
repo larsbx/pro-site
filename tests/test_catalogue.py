@@ -52,7 +52,11 @@ class VisibleCopy(HTMLParser):
         parent=self.stack[-1] if self.stack else ("",False,False,False)
         _,inside,blocked,closed=parent
         inside=inside or tag=="main"
-        blocked=blocked or (closed and tag!="summary") or tag in {"script","style","noscript","svg"} or ("hidden" in a and "data-enhance" not in a) or "visually-hidden" in a.get("class","").split()
+        # The user explicitly requested actual mathematical statements on the
+        # reading surface. Bound surrounding editorial copy independently;
+        # theorem coverage/visibility is asserted by test_theorems.py.
+        classes=a.get("class","").split()
+        blocked=blocked or (closed and tag!="summary") or tag in {"script","style","noscript","svg"} or ("hidden" in a and "data-enhance" not in a) or "visually-hidden" in classes or "theorem-section" in classes
         if tag not in self.VOID:
             self.stack.append((tag,inside,blocked,tag=="details" and "open" not in a))
     def handle_endtag(self,tag):

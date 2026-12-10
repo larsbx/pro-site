@@ -392,6 +392,9 @@
       ],
       "statement": "Repository-proved pure discrete complex L² spectrum for the literal family, k ≥ 2, for every shift-invariant Borel probability.",
       "status": "theorem",
+      "theorem_ids": [
+        "T-pisot-family-spectrum"
+      ],
       "title": "Pure discrete spectrum for a literal substitution family"
     },
     {
@@ -454,6 +457,96 @@
     },
     {
       "freshness": "not checked",
+      "id": "T-pisot-family-spectrum",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "lean",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Literal family only, with k ≥ 2. This is not the general Pisot substitution conjecture, not a result for k = 1, and not a claim of independent human review.",
+      "sources": [
+        {
+          "blob_sha": "d2bad8b5f1265c731967255b52521752c0e6c636",
+          "label": "docs/c4-family-canonical-measure-2026-11-23.md · lines 60–82",
+          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/docs/c4-family-canonical-measure-2026-11-23.md#L60-L82"
+        },
+        {
+          "blob_sha": "d2bad8b5f1265c731967255b52521752c0e6c636",
+          "label": "docs/c4-family-canonical-measure-2026-11-23.md · lines 188–225",
+          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/docs/c4-family-canonical-measure-2026-11-23.md#L188-L225"
+        },
+        {
+          "blob_sha": "00949adff4b93a9db5a2ecfaae08e2684c5de83d",
+          "label": "proof/PscVerif/PscVerif/C4ParameterFamilyWords.lean · lines 68–69",
+          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/proof/PscVerif/PscVerif/C4ParameterFamilyWords.lean#L68-L69"
+        },
+        {
+          "blob_sha": "309a45188073fa896ec4ac707f1bc7eb96fec363",
+          "label": "proof/PscVerif/PscVerif/C4FamilySymbolicLanguage.lean · lines 70–86",
+          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/proof/PscVerif/PscVerif/C4FamilySymbolicLanguage.lean#L70-L86"
+        },
+        {
+          "blob_sha": "e7112c0f67d0eba4bf95fc69c0c44e1e234ec06e",
+          "label": "Psc.C4FamilyCanonicalSpectrum.pureDiscrete_shift_of_invariant_probability",
+          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean#L45-L53"
+        },
+        {
+          "blob_sha": "e7112c0f67d0eba4bf95fc69c0c44e1e234ec06e",
+          "label": "Psc.C4FamilyCanonicalSpectrum.existsUnique_invariant_probability",
+          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean#L57-L65"
+        }
+      ],
+      "statement": "Let \\(k\\in\\mathbb N\\), \\(k\\ge 2\\), and let \\(\\sigma_k\\) be the substitution on \\(\\{0,1,2\\}\\) given by\n\n\\[\\sigma_k:\\quad 0\\mapsto 1,\\qquad 1\\mapsto 0\\,1^k\\,2,\\qquad 2\\mapsto 001.\\]\n\nLet \\(X_k\\) be its actual two-sided legal word shift (all finite factors are legal), and \\(S:X_k\\to X_k\\) the left shift. There exists a unique \\(S\\)-invariant Borel probability \\(\\mu\\):\n\n\\[\\exists!\\,\\mu\\in\\mathcal P(X_k)\\quad S_*\\mu=\\mu.\\]\n\nFor every such probability the Koopman operator \\(U_Sv=v\\circ S\\) acts on \\(\\mathcal H=L^2(X_k,\\mu;\\mathbb C)\\). Let \\(E_\\mu\\) be its nonzero eigenvectors. Then\n\n\\[\\begin{gathered}E_\\mu=\\{v\\in\\mathcal H:v\\ne0,\\ \\exists\\lambda\\in\\mathbb C,\\ U_Sv=\\lambda v\\},\\\\\\overline{\\operatorname{span}_{\\mathbb C} E_\\mu}=\\mathcal H.\\end{gathered}\\]",
+      "status": "Lean source pinned",
+      "title": "Unique invariant probability and pure discrete spectrum"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-pisot-h4-hull-cohomology",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "archived-lean",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Archived H4 path-alignment continuation; local kernel check reported, governed promotion and exact-head hosted replay are not asserted. Bijective inflation is still a hypothesis.",
+      "sources": [
+        {
+          "blob_sha": "4c27563fd666e4a16cf24e7baaa39e48f4c48bff",
+          "label": "archive/2026-12-05/h4-edge-sums/README.md · lines 12–20",
+          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/archive/2026-12-05/h4-edge-sums/README.md#L12-L20"
+        },
+        {
+          "blob_sha": "4c27563fd666e4a16cf24e7baaa39e48f4c48bff",
+          "label": "archive/2026-12-05/h4-edge-sums/README.md · lines 105–128",
+          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/archive/2026-12-05/h4-edge-sums/README.md#L105-L128"
+        },
+        {
+          "blob_sha": "70403870f6bd14896905dcb1a06a2190158479bf",
+          "label": "Psc.H4Closure.h4",
+          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/archive/2026-12-05/h4-edge-sums/H4Closure.lean#L68-L71"
+        },
+        {
+          "blob_sha": "70403870f6bd14896905dcb1a06a2190158479bf",
+          "label": "Psc.H4Closure.h4_equivariant",
+          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/archive/2026-12-05/h4-edge-sums/H4Closure.lean#L73-L79"
+        }
+      ],
+      "statement": "Let \\(S\\) be the finite-alphabet positive-length substitution of the archived H4 model, with inflation factor \\(\\beta>1\\). Assume placed primitivity at one common level, and that the ordinary-hull inflation \\(I\\) is bijective.\n\nWrite \\(H^1_{\\mathrm{BD}}(S)\\) for the model’s rational Barge–Diamond direct-limit cohomology and \\(\\Omega_S\\) for its actual ordinary legal hull. There is a rational-linear isomorphism\n\n\\[\\Phi:H^1_{\\mathrm{BD}}(S)\\xrightarrow{\\;\\cong\\;}\\check H^1(\\Omega_S;\\mathbb Q)\\]\n\nwhich intertwines the Barge–Diamond stationary endomorphism \\(b\\) (from the bonding map) with the pullback of inflation:\n\n\\[\\forall z\\in H^1_{\\mathrm{BD}}(S),\\qquad \\Phi(bz)= I^*(\\Phi z).\\]",
+      "status": "Archived Lean · not promoted",
+      "title": "Inflation-equivariant rational hull cohomology"
+    },
+    {
+      "freshness": "not checked",
       "id": "C-fujimoto-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -491,6 +584,10 @@
       ],
       "statement": "Conditional mark-error envelope and matched fifths comparisons; 96-case local paper-motif sweep.",
       "status": "theorem",
+      "theorem_ids": [
+        "T-fujimoto-binary-mark-error",
+        "T-fujimoto-matched-fifths"
+      ],
       "title": "Conditional fold-error and calibration bounds"
     },
     {
@@ -544,6 +641,78 @@
     },
     {
       "freshness": "not checked",
+      "id": "T-fujimoto-binary-mark-error",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "fujimoto",
+      "proof_status": "lean",
+      "repository": "larsbx/fujimoto-oragami-theory-research",
+      "scope": "Exact endpoints and bounded additive mark residuals; errors can be correlated or adversarial. This is a mathematical mark-error envelope, not a physical folding, thickness, angular-error, or manufacturing-accuracy claim.",
+      "sources": [
+        {
+          "blob_sha": "3309e225ecfa3ac8da25ebccb6f9ec832dedbce3",
+          "label": "research/manufacturing-calibration.md · lines 5–9",
+          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/research/manufacturing-calibration.md#L5-L9"
+        },
+        {
+          "blob_sha": "1d34dd615205fe3bd5ecaf8926056ebefe9e3bc8",
+          "label": "Fujimoto.Calibration.binary_program_bound",
+          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/FujimotoOrigami/ManufacturingCalibration.lean#L130-L136"
+        }
+      ],
+      "statement": "Let \\(K\\) be a linearly ordered field, and let \\(w\\) be a binary fold program of length \\(N\\). The ideal update is \\(x_{i+1}=(b_i+x_i)/2\\), with exact endpoint \\(b_i\\in\\{0,1\\}\\); the perturbed update is \\(z_{i+1}=(b_i+z_i)/2+\\eta_i\\), in chronological last-fold-first order.\n\nAssume \\(|z_0-x_0|\\le E_0\\) and \\(|\\eta_i|\\le\\varepsilon\\) for every \\(0\\le i<N\\). Then\n\n\\[|z_N-x_N|\\le 2^{-N}E_0+2\\varepsilon\\bigl(1-2^{-N}\\bigr).\\]",
+      "status": "Lean source pinned",
+      "title": "Binary fold-error envelope"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-fujimoto-matched-fifths",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "fujimoto",
+      "proof_status": "lean",
+      "repository": "larsbx/fujimoto-oragami-theory-research",
+      "scope": "Compares the modeled upper envelopes at equal complete crease budgets. A smaller upper envelope does not imply every realized binary run is more accurate than every midpoint run.",
+      "sources": [
+        {
+          "blob_sha": "3309e225ecfa3ac8da25ebccb6f9ec832dedbce3",
+          "label": "research/manufacturing-calibration.md · lines 11–29",
+          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/research/manufacturing-calibration.md#L11-L29"
+        },
+        {
+          "blob_sha": "1d34dd615205fe3bd5ecaf8926056ebefe9e3bc8",
+          "label": "Fujimoto.Calibration.fifths_twelve_difference",
+          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/FujimotoOrigami/ManufacturingCalibration.lean#L219-L221"
+        },
+        {
+          "blob_sha": "1d34dd615205fe3bd5ecaf8926056ebefe9e3bc8",
+          "label": "Fujimoto.Calibration.fifths_matched_blocks",
+          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/FujimotoOrigami/ManufacturingCalibration.lean#L223-L230"
+        },
+        {
+          "blob_sha": "1d34dd615205fe3bd5ecaf8926056ebefe9e3bc8",
+          "label": "Fujimoto.Calibration.fifths_binary_block_trajectory",
+          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/FujimotoOrigami/ManufacturingCalibration.lean#L232-L240"
+        },
+        {
+          "blob_sha": "1d34dd615205fe3bd5ecaf8926056ebefe9e3bc8",
+          "label": "Fujimoto.Calibration.fifths_midpoint_block_trajectory",
+          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/FujimotoOrigami/ManufacturingCalibration.lean#L242-L250"
+        }
+      ],
+      "statement": "Let \\(E_0,\\varepsilon\\ge0\\). Write \\(e_b(j)=|z_b(j)-4/5|\\) and \\(e_m(j)=|z_m(j)-4/5|\\) for the errors of the binary four-fold and midpoint three-fold rounds after \\(j\\) rounds. Suppose both initial errors are at most \\(E_0\\) and, for every round \\(j\\),\n\n\\[\\begin{aligned}e_b(j+1)&\\le\\tfrac1{16}e_b(j)+\\tfrac{15}{8}\\varepsilon,\\\\e_m(j+1)&\\le\\tfrac38 e_m(j)+\\tfrac74\\varepsilon.\\end{aligned}\\]\n\nFor \\(r\\in\\mathbb N\\) complete twelve-fold blocks, define envelopes by the recurrences\n\n\\[\\begin{aligned}B_0=M_0&=E_0,\\\\B_{r+1}&=\\tfrac1{4096}B_r+\\tfrac{4095}{2048}\\varepsilon,\\\\M_{r+1}&=\\tfrac{81}{4096}M_r+\\tfrac{5621}{2048}\\varepsilon.\\end{aligned}\\]\n\nThen \\(e_b(3r)\\le B_r\\), \\(e_m(4r)\\le M_r\\), and \\(B_r\\le M_r\\). In particular the one-block envelope difference is\n\n\\[M_1-B_1=\\tfrac5{256}E_0+\\tfrac{763}{1024}\\varepsilon.\\]",
+      "status": "Lean source pinned",
+      "title": "Matched fifths calibration envelopes"
+    },
+    {
+      "freshness": "not checked",
       "id": "C-traffic-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -572,6 +741,15 @@
       ],
       "statement": "A reusable formal traffic-net model; 26,650 ticks reported in cross-language replay in the roundabout integration.",
       "status": "theorem",
+      "theorem_ids": [
+        "T-traffic-gridlock-criterion",
+        "T-traffic-blocker-cycle",
+        "T-traffic-class-conservation",
+        "T-traffic-free-recurrence",
+        "T-traffic-mixed-torus-gridlock",
+        "T-traffic-roundabout-capacity",
+        "T-traffic-roundabout-frontier"
+      ],
       "title": "Reusable formal traffic-net semantics"
     },
     {
@@ -625,6 +803,237 @@
     },
     {
       "freshness": "not checked",
+      "id": "T-traffic-gridlock-criterion",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "traffic",
+      "proof_status": "lean",
+      "repository": "larsbx/traffic-theory-research",
+      "scope": "The reverse implication needs completeness and positive-period fairness. Fixed configurations in an unfair net are not thereby blocker gridlocks. An empty state is not a nonempty-gridlock population witness.",
+      "sources": [
+        {
+          "blob_sha": "32fe1a3a046e08dfd7a4ad938e6fd99da61f4389",
+          "label": "docs/research/2026-11-24-traffic-nets.md · lines 27–57",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/docs/research/2026-11-24-traffic-nets.md#L27-L57"
+        },
+        {
+          "blob_sha": "6df74e101ca3cab1c1a0057d8421e6131e2faeb1",
+          "label": "BML.Net.stuck_iff",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/formal/lean/BML/Net.lean#L169-L179"
+        },
+        {
+          "blob_sha": "6df74e101ca3cab1c1a0057d8421e6131e2faeb1",
+          "label": "BML.Net.stuck_iff_run_constant",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/formal/lean/BML/Net.lean#L182-L190"
+        }
+      ],
+      "statement": "Let \\(\\mathcal N\\) be a complete traffic net with a fair gate window \\(P\\in\\mathbb N_{>0}\\). Completeness admits every incoming route in the merge order; fairness opens each gate within every window of \\(P\\) ticks. A state \\(s\\) is stuck if every car has an occupied next cell.\n\nWrite \\(F_t\\) for the synchronous tick at time \\(t\\), and \\(R_t(s)\\) for the run from tick zero. For every state \\(s\\) and start tick \\(t\\),\n\n\\[\\begin{aligned}\\operatorname{Stuck}(s)&\\iff \\forall d<P,\\ F_{t+d}(s)=s\\\\&\\iff \\forall u\\in\\mathbb N,\\ R_u(s)=s.\\end{aligned}\\]",
+      "status": "Lean source pinned",
+      "title": "Complete, fair traffic nets: gridlock criterion"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-traffic-blocker-cycle",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "traffic",
+      "proof_status": "lean",
+      "repository": "larsbx/traffic-theory-research",
+      "scope": "The occupied carrier must admit the specified finite list. The empty-state case is vacuous. This is a blocker-cycle witness, not a real-road gridlock prediction.",
+      "sources": [
+        {
+          "blob_sha": "32fe1a3a046e08dfd7a4ad938e6fd99da61f4389",
+          "label": "docs/research/2026-11-24-traffic-nets.md · lines 42–57",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/docs/research/2026-11-24-traffic-nets.md#L42-L57"
+        },
+        {
+          "blob_sha": "6df74e101ca3cab1c1a0057d8421e6131e2faeb1",
+          "label": "BML.Net.stuck_blocker_cycle",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/formal/lean/BML/Net.lean#L218-L223"
+        }
+      ],
+      "statement": "Let \\(s\\) be stuck. Let \\(L\\) be a finite list containing exactly the occupied cells (membership, not multiplicity), and \\(A_s\\) the map taking an occupied cell to its next blocking cell. For each occupied cell \\(p\\),\n\n\\[\\exists i,j\\in\\mathbb N,\\quad i<j\\le |L|,\\qquad A_s^i(p)=A_s^j(p).\\]",
+      "status": "Lean source pinned",
+      "title": "A repeated blocker within the occupied carrier"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-traffic-class-conservation",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "traffic",
+      "proof_status": "lean",
+      "repository": "larsbx/traffic-theory-research",
+      "scope": "Requires route closure, initial validity and a complete duplicate-free enumeration; no conservation claim for open boundaries with exits.",
+      "sources": [
+        {
+          "blob_sha": "32fe1a3a046e08dfd7a4ad938e6fd99da61f4389",
+          "label": "docs/research/2026-11-24-traffic-nets.md · lines 120–132",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/docs/research/2026-11-24-traffic-nets.md#L120-L132"
+        },
+        {
+          "blob_sha": "e567d399c527e36bc27d91a85648062cb6407cb8",
+          "label": "BML.Net.count_run",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/formal/lean/BML/NetCount.lean#L173-L178"
+        }
+      ],
+      "statement": "Let \\(\\mathcal N\\) be a route-closed net: whenever a class can enter a cell, its route continues from that cell. Let \\(s\\) be valid (no car sits at an exit), and enumerate all cells by a finite list \\(C\\) without duplicates.\n\nFor every class \\(k\\) and every tick \\(t\\in\\mathbb N\\), writing \\(s_t=R_t(s)\\),\n\n\\[\\#\\{c\\in C:s_t(c)=k\\}=\\#\\{c\\in C:s(c)=k\\}.\\]",
+      "status": "Lean source pinned",
+      "title": "Per-class vehicle conservation"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-traffic-free-recurrence",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "traffic",
+      "proof_status": "lean",
+      "repository": "larsbx/traffic-theory-research",
+      "scope": "This is a recurrence-backed proof for the abstract net, not a claim that an arbitrary finite run without recurrence establishes freedom.",
+      "sources": [
+        {
+          "blob_sha": "32fe1a3a046e08dfd7a4ad938e6fd99da61f4389",
+          "label": "docs/research/2026-11-24-traffic-nets.md · lines 98–102",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/docs/research/2026-11-24-traffic-nets.md#L98-L102"
+        },
+        {
+          "blob_sha": "32fe1a3a046e08dfd7a4ad938e6fd99da61f4389",
+          "label": "docs/research/2026-11-24-traffic-nets.md · lines 120–132",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/docs/research/2026-11-24-traffic-nets.md#L120-L132"
+        },
+        {
+          "blob_sha": "85a1b8d1bd075a6a3a6fd1750346cac4cce70a31",
+          "label": "BML.Net.free_of_recurrence",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/formal/lean/BML/NetFree.lean#L363-L386"
+        }
+      ],
+      "statement": "Let \\(s_t=R_t(s)\\) in a traffic net with a periodic gate function \\(g(t+P,k,c)=g(t,k,c)\\) for all times, classes and cells. Let \\(T_0,m\\in\\mathbb N\\) with \\(Pm>0\\). If\n\n\\[s_{T_0+Pm}=s_{T_0},\\qquad\\forall t<T_0+Pm,\\ \\operatorname{Undelayed}(t,s_t),\\]\n\nthen the entire run is free: every car with an existing next cell and an open gate moves at every tick.\n\n\\[\\operatorname{Free}(s)\\equiv\\forall t\\in\\mathbb N,\\ \\operatorname{Undelayed}(t,s_t).\\]",
+      "status": "Lean source pinned",
+      "title": "Finite recurrence certificate for free flow"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-traffic-mixed-torus-gridlock",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "traffic",
+      "proof_status": "lean",
+      "repository": "larsbx/traffic-theory-research",
+      "scope": "For the specified toroidal layout and transition rules only. The lower bound and attainment are separate formal statements; nonempty is essential.",
+      "sources": [
+        {
+          "blob_sha": "32fe1a3a046e08dfd7a4ad938e6fd99da61f4389",
+          "label": "docs/research/2026-11-24-traffic-nets.md · lines 73–97",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/docs/research/2026-11-24-traffic-nets.md#L73-L97"
+        },
+        {
+          "blob_sha": "f6af7de1994e061bc9c71689db8c1f24008d3c22",
+          "label": "BML.Net.stuck_carCount_ge_street",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/formal/lean/BML/NetGridlock.lean#L658-L677"
+        },
+        {
+          "blob_sha": "f6af7de1994e061bc9c71689db8c1f24008d3c22",
+          "label": "BML.Net.row_gridlock",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/formal/lean/BML/NetGridlock.lean#L772-L775"
+        },
+        {
+          "blob_sha": "f6af7de1994e061bc9c71689db8c1f24008d3c22",
+          "label": "BML.Net.col_gridlock",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/formal/lean/BML/NetGridlock.lean#L777-L780"
+        }
+      ],
+      "statement": "Let \\(W,H\\in\\mathbb N_{>0}\\) be torus dimensions, \\(\\ell\\in\\{0,1\\}\\) indicate links, and let \\(r_y,c_x\\) count designated roundabouts in row \\(y\\) and column \\(x\\). The net is the mixed torus of the source.\n\nEvery nonempty stuck state contains at least as many cars as some full straight street. Filling any one east row or north column attains its street length. Thus the minimum nonempty stuck population is\n\n\\[\\min\\left\\{\\min_{0\\le y<H}((1+\\ell)W+r_y),\\ \\min_{0\\le x<W}((1+\\ell)H+c_x)\\right\\}.\\]",
+      "status": "Lean source pinned",
+      "title": "Least nonempty gridlock on a mixed torus (MX-G)"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-traffic-roundabout-capacity",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "traffic",
+      "proof_status": "lean",
+      "repository": "larsbx/traffic-theory-research",
+      "scope": "The exact capacity belongs to the specified fully roundabout, link-free torus, not to arbitrary placement, intersections or street networks.",
+      "sources": [
+        {
+          "blob_sha": "32fe1a3a046e08dfd7a4ad938e6fd99da61f4389",
+          "label": "docs/research/2026-11-24-traffic-nets.md · lines 151–163",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/docs/research/2026-11-24-traffic-nets.md#L151-L163"
+        },
+        {
+          "blob_sha": "85e50ef651d71397eaa4153d44f7efc5fcb95e0d",
+          "label": "BML.Net.undelayed_carCount_le",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/formal/lean/BML/NetRoundabout.lean#L137-L144"
+        },
+        {
+          "blob_sha": "85e50ef651d71397eaa4153d44f7efc5fcb95e0d",
+          "label": "BML.Net.free_carCount_le",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/formal/lean/BML/NetRoundabout.lean#L147-L149"
+        },
+        {
+          "blob_sha": "85e50ef651d71397eaa4153d44f7efc5fcb95e0d",
+          "label": "BML.Net.capacity_attained",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/formal/lean/BML/NetRoundabout.lean#L229-L235"
+        }
+      ],
+      "statement": "Let \\(W,H\\in\\mathbb N_{>0}\\). On the \\(W\\times H\\) torus in which every intersection is a roundabout and there are no links, let \\(\\mathcal F_{W,H}\\) be the valid free configurations and \\(n(s)\\) their car count. Then\n\n\\[\\max_{s\\in\\mathcal F_{W,H}} n(s)=WH.\\]\n\nThe upper bound holds even for a valid state undelayed at tick zero; the all-east-quadrant configuration provides equality.",
+      "status": "Lean source pinned",
+      "title": "Exact free-flow capacity of the roundabout torus (RB-C)"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-traffic-roundabout-frontier",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "traffic",
+      "proof_status": "lean",
+      "repository": "larsbx/traffic-theory-research",
+      "scope": "At this catalogue pin, the displayed general-direction theorem is attainment; the reverse mixed-species exclusion is stated for coprime dimensions. Do not infer a general necessity result at this revision.",
+      "sources": [
+        {
+          "blob_sha": "32fe1a3a046e08dfd7a4ad938e6fd99da61f4389",
+          "label": "docs/research/2026-11-24-traffic-nets.md · lines 179–189",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/docs/research/2026-11-24-traffic-nets.md#L179-L189"
+        },
+        {
+          "blob_sha": "3e400cf2b5bdaae1aaf367615ca707d5743f0c2e",
+          "label": "BML.Net.no_mixed_free_of_coprime",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/formal/lean/BML/NetRBF.lean#L20-L27"
+        },
+        {
+          "blob_sha": "3e400cf2b5bdaae1aaf367615ca707d5743f0c2e",
+          "label": "BML.Net.frontier_attained",
+          "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+          "url": "https://github.com/larsbx/traffic-theory-research/blob/24f35bba5851bfc83b75b0ae7df80d60eceab966/formal/lean/BML/NetRBF.lean#L390-L432"
+        }
+      ],
+      "statement": "For the same fully roundabout, link-free torus, put \\(g=\\gcd(W,H)\\) and \\(m=WH/g\\). Given \\(n_E,n_N\\in\\mathbb N\\), attainment holds under\n\n\\[\\left\\lceil\\frac{n_E}{m}\\right\\rceil+\\left\\lceil\\frac{n_N}{m}\\right\\rceil\\le g\\quad\\Longrightarrow\\quad\\exists s\\in\\mathcal F_{W,H}:\\ (n_E(s),n_N(s))=(n_E,n_N).\\]\n\nIf \\(g=1\\), every valid free state has at most one species present:\n\n\\[g=1\\quad\\Longrightarrow\\quad\\forall s\\in\\mathcal F_{W,H},\\ n_E(s)=0\\ \\lor\\ n_N(s)=0.\\]",
+      "status": "Lean source pinned",
+      "title": "Roundabout torus species-frontier attainment and coprime restriction (RB-F)"
+    },
+    {
+      "freshness": "not checked",
       "id": "C-mandelbrot-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -653,6 +1062,7 @@
       ],
       "statement": "An exact degree-seven residual divisor certificate for critical-orbit type (4,1).",
       "status": "finite",
+      "theorem_ids": [],
       "title": "Exact degree-seven critical-orbit certificate"
     },
     {
@@ -716,6 +1126,11 @@
       ],
       "statement": "A projection preserves every exact scope test iff the scope key is constant on its fibers; conditional omission semantics.",
       "status": "theorem",
+      "theorem_ids": [
+        "T-ida-scope-descent",
+        "T-ida-omission-window-erasure",
+        "T-ida-omission-adequacy"
+      ],
       "title": "Fiber criterion for preserving exact scope tests"
     },
     {
@@ -739,6 +1154,111 @@
       "statement": "Complete independent history-to-observation premises and the finite-preorder/dual interpretation counting obligations.",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-ida-scope-descent",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "ida",
+      "proof_status": "lean",
+      "repository": "larsbx/usul-al-fiqh-deontic-circuits",
+      "scope": "The factor is on the supported image, not arbitrary points of U. Equal outputs alone do not justify guarded reuse or grant legal or juristic authority.",
+      "sources": [
+        {
+          "blob_sha": "6f2ee857473f7c3e55813fc90a1ff0741b4d8a05",
+          "label": "docs/research/ida-guarded-context-preservation.md · lines 95–147",
+          "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+          "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/research/ida-guarded-context-preservation.md#L95-L147"
+        },
+        {
+          "blob_sha": "611d6a4e2bc86b0eef551ba73ae0f8f0b1d564f9",
+          "label": "IDAContextDescent.all_scope_tests_iff_key_fiberConstant",
+          "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+          "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/formal/lean/UsulTest/IDAGuardedContext.lean#L71-L79"
+        },
+        {
+          "blob_sha": "611d6a4e2bc86b0eef551ba73ae0f8f0b1d564f9",
+          "label": "IDAContextDescent.guarded_output_descent_criterion",
+          "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+          "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/formal/lean/UsulTest/IDAGuardedContext.lean#L108-L114"
+        },
+        {
+          "blob_sha": "611d6a4e2bc86b0eef551ba73ae0f8f0b1d564f9",
+          "label": "IDAContextDescent.descended_map_unique",
+          "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+          "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/formal/lean/UsulTest/IDAGuardedContext.lean#L56-L63"
+        }
+      ],
+      "statement": "Let \\(X,U,K,V\\) be types, \\(u:X\\to U\\) an abstraction, \\(\\kappa:X\\to K\\) its complete scope key, and \\(J:X\\to V\\) an evaluator. For any output map \\(f\\), define fiber constancy by\n\n\\[\\begin{gathered}\\operatorname{FC}_u(f)\\iff\\forall x,y\\in X,\\\\u(x)=u(y)\\Rightarrow f(x)=f(y).\\end{gathered}\\]\n\nAll exact scope tests are preserved if and only if the key is constant on the fibers:\n\n\\[\\begin{gathered}\\bigl[\\forall q\\in K,\\ \\forall x,y\\in X,\\\\u(x)=u(y)\\Rightarrow(\\kappa(x)=q\\iff\\kappa(y)=q)\\bigr]\\\\\\Longleftrightarrow\\operatorname{FC}_u(\\kappa).\\end{gathered}\\]\n\nAnd there is a unique \\(\\bar F:\\operatorname{im}(u)\\to K\\times V\\) satisfying \\(\\bar F(u(x))=(\\kappa(x),J(x))\\) for every \\(x\\in X\\) if and only if\n\n\\[\\operatorname{FC}_u(\\kappa)\\ \\land\\ \\operatorname{FC}_u(J).\\]",
+      "status": "Lean source pinned",
+      "title": "Exact scope and answer preservation"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-ida-omission-window-erasure",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "ida",
+      "proof_status": "lean",
+      "repository": "larsbx/usul-al-fiqh-deontic-circuits",
+      "scope": "This is an observation/evaluator counterexample; it asserts neither real-world noncompletion nor any juristic ruling.",
+      "sources": [
+        {
+          "blob_sha": "6f2ee857473f7c3e55813fc90a1ff0741b4d8a05",
+          "label": "docs/research/ida-guarded-context-preservation.md · lines 157–186",
+          "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+          "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/research/ida-guarded-context-preservation.md#L157-L186"
+        },
+        {
+          "blob_sha": "2a3e2dd56e84da1ddb7f84126167db3cb073b50a",
+          "label": "IDAPaper.NativeOmission.erased_bounds_equal",
+          "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+          "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/formal/lean/UsulTest/IDAOmissionGuardWitness.lean#L71"
+        },
+        {
+          "blob_sha": "2a3e2dd56e84da1ddb7f84126167db3cb073b50a",
+          "label": "IDAPaper.NativeOmission.observations_differ",
+          "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+          "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/formal/lean/UsulTest/IDAOmissionGuardWitness.lean#L82-L86"
+        },
+        {
+          "blob_sha": "2a3e2dd56e84da1ddb7f84126167db3cb073b50a",
+          "label": "IDAPaper.NativeOmission.no_evaluator_after_erasing_bounds",
+          "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+          "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/formal/lean/UsulTest/IDAOmissionGuardWitness.lean#L90-L102"
+        }
+      ],
+      "statement": "Let \\(s_{10}\\) and \\(s_{20}\\) be the two source-defined well-formed omission scopes for the same repayment action and opportunity identity, with windows \\([0,10)\\) and \\([0,20)\\). Let \\(u\\) erase the window bounds. Evaluate at effective time and recording cutoff both \\(15\\), with no completion reports and no coverage payload.\n\n\\[\\begin{aligned}u(s_{10})&=u(s_{20}),\\\\J(s_{10})&=\\mathtt{coverageMissing},\\\\J(s_{20})&=\\mathtt{pending}.\\end{aligned}\\]\n\nTherefore no function on the erased representation agrees with the native evaluator on every well-formed scope:\n\n\\[\\nexists\\,\\bar J:\\operatorname{WithoutBounds}\\to\\operatorname{Outcome},\\quad J=\\bar J\\circ u\\ \\text{on well-formed scopes}.\\]",
+      "status": "Lean source pinned",
+      "title": "Erasing opportunity bounds loses the native observation"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-ida-omission-adequacy",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "ida",
+      "proof_status": "lean",
+      "repository": "larsbx/usul-al-fiqh-deontic-circuits",
+      "scope": "Exhaustiveness and soundness are independent semantic premises, not consequences of structural coverage or payload authentication. Ledger/adapter provenance and the ACT-04 model correspondence are still open.",
+      "sources": [
+        {
+          "blob_sha": "6f2ee857473f7c3e55813fc90a1ff0741b4d8a05",
+          "label": "docs/research/ida-guarded-context-preservation.md · lines 334–356",
+          "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+          "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/docs/research/ida-guarded-context-preservation.md#L334-L356"
+        },
+        {
+          "blob_sha": "b71d02c445a3bce1cce8936bea06f615faf169b2",
+          "label": "Usul.IDA.Omission.Semantics.covered_no_completion_iff",
+          "revision": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+          "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/blob/6df5be0b5d12bd36a0696a9052fc90b9b08e28e9/formal/lean/Usul/Typing/IDAOmissionSemantics.lean#L149-L159"
+        }
+      ],
+      "statement": "Let \\(h\\) be an independently supplied event history, \\(s\\) an omission scope with half-open opportunity \\([\\ell_s,u_s)\\), \\(t\\) the effective time, \\(c\\) the recording cutoff, \\(\\mathcal R\\) the reports and \\(C\\) the coverage payload. Assume every qualifying event in the full opportunity has a same-event report in \\(\\mathcal R\\) recorded at or after occurrence and by \\(c\\); every matching report represents an event in \\(h\\); and no visible in-scope report has malformed chronology. Also assume \\(u_s\\le t\\) and \\(\\operatorname{Complete}(s,c,C)\\).\n\nHere \\(\\operatorname{Complete}\\) is native structural coverage, not semantic exhaustiveness. Then\n\n\\[\\operatorname{Covered}(s,t,c,\\mathcal R,C)\\iff\\neg\\exists e\\;\\bigl(h(e)\\land\\operatorname{scope}(e)=s\\land\\ell_s\\le\\tau_e<u_s\\bigr).\\]",
+      "status": "Lean source pinned",
+      "title": "Conditional adequacy of covered omission observations"
     },
     {
       "freshness": "not checked",
@@ -770,6 +1290,7 @@
       ],
       "statement": "232 required Lean theorems in the reported acceptance checkpoint; current hosted conformance run passed.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Bounded independent Lean-style checking"
     },
     {
@@ -802,6 +1323,45 @@
       "statement": "Extend the typed substitution and reduction correspondence without equating finite conformance with a full Lean kernel migration.",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-lean-goose-typed-weakening",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "lean-goose",
+      "proof_status": "lean",
+      "repository": "larsbx/Lean-Goose",
+      "scope": "Depends on certification of the environment and the source insertion relation. These are Lean-style checker relations in the project’s fragment, not equivalence to the complete Lean kernel.",
+      "sources": [
+        {
+          "blob_sha": "6608888eeb51db59c0087c745df63fbe6d6a3af1",
+          "label": "docs/context-weakening.md · lines 1–31",
+          "revision": "5e49c7ebb209e9f33e15f818eaeeb161a0743c01",
+          "url": "https://github.com/larsbx/Lean-Goose/blob/5e49c7ebb209e9f33e15f818eaeeb161a0743c01/docs/context-weakening.md#L1-L31"
+        },
+        {
+          "blob_sha": "7c1cc6e9ec3315cecb2785424a63c2df8854e6b7",
+          "label": "GooseContextWeakening.inference_lift",
+          "revision": "5e49c7ebb209e9f33e15f818eaeeb161a0743c01",
+          "url": "https://github.com/larsbx/Lean-Goose/blob/5e49c7ebb209e9f33e15f818eaeeb161a0743c01/formal/lean/ContextWeakening.lean#L250-L256"
+        },
+        {
+          "blob_sha": "7c1cc6e9ec3315cecb2785424a63c2df8854e6b7",
+          "label": "GooseContextWeakening.sort_lift",
+          "revision": "5e49c7ebb209e9f33e15f818eaeeb161a0743c01",
+          "url": "https://github.com/larsbx/Lean-Goose/blob/5e49c7ebb209e9f33e15f818eaeeb161a0743c01/formal/lean/ContextWeakening.lean#L258-L266"
+        },
+        {
+          "blob_sha": "7c1cc6e9ec3315cecb2785424a63c2df8854e6b7",
+          "label": "GooseContextWeakening.ContextInsertion.preserves_valid",
+          "revision": "5e49c7ebb209e9f33e15f818eaeeb161a0743c01",
+          "url": "https://github.com/larsbx/Lean-Goose/blob/5e49c7ebb209e9f33e15f818eaeeb161a0743c01/formal/lean/ContextWeakening.lean#L269-L278"
+        }
+      ],
+      "statement": "Let \\(E\\) be a certified environment and \\(\\operatorname{Insert}_E(k,\\Gamma,\\Gamma')\\) a valid binder insertion at cutoff \\(k\\) in an innermost-first context.\n\nWrite \\(L_k=\\operatorname{lift}(1,k,-)\\). For every expression \\(e\\), type \\(A\\), and sort level \\(u\\), the three implications hold:\n\n\\[\\begin{aligned}\\operatorname{Infers}(E,\\Gamma,e,A)&\\Rightarrow\\operatorname{Infers}(E,\\Gamma',L_ke,L_kA),\\\\\\operatorname{HasSort}(E,\\Gamma,e,u)&\\Rightarrow\\operatorname{HasSort}(E,\\Gamma',L_ke,u),\\\\\\operatorname{Valid}(E,\\Gamma)&\\Rightarrow\\operatorname{Valid}(E,\\Gamma').\\end{aligned}\\]",
+      "status": "Lean source pinned",
+      "title": "Transport under certified binder-context insertion"
     },
     {
       "freshness": "not checked",
@@ -842,6 +1402,7 @@
       ],
       "statement": "Exact finite-field orbit census and certificate contracts; current CI and polyglot gates passed.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Exact orbit census and certificate contracts"
     },
     {
@@ -905,6 +1466,7 @@
       ],
       "statement": "Bidirectional generated-trace and live-trace checks, with explicit mutation controls.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Bidirectional worker-trace validation"
     },
     {
@@ -977,6 +1539,7 @@
       ],
       "statement": "Current exercise-bank and source-archiver workflows passed; teaching material retains its own draft status.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Source-bound curriculum and assessment gates"
     },
     {
@@ -1049,6 +1612,10 @@
       ],
       "statement": "Restricted Quint action-body correspondence: all 11 state fields, 7 blocks and 77 explicit assignments; named formal-link job passed.",
       "status": "artifact",
+      "theorem_ids": [
+        "T-biz-kit-certified-assistant-body",
+        "T-biz-kit-certified-reachable-image"
+      ],
       "title": "Source-bound action and authority correspondence"
     },
     {
@@ -1102,6 +1669,84 @@
     },
     {
       "freshness": "not checked",
+      "id": "T-biz-kit-certified-assistant-body",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "biz-kit",
+      "proof_status": "lean",
+      "repository": "larsbx/biz-kit",
+      "scope": "Closed, syntactically restricted AssistantEffects program with the source-defined person/workspace/task carriers and all eleven fields. This is not full Quint semantics, runtime authority, or release acceptance.",
+      "sources": [
+        {
+          "blob_sha": "dad13e987daad4aa28a1b2f978cbe1a8513433c3",
+          "label": "formal/link/semantic/QUINT-BODIES.md · lines 9–58",
+          "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+          "url": "https://github.com/larsbx/biz-kit/blob/0cd44cfde4157e70a83823679b666056bb3b3d6d/formal/link/semantic/QUINT-BODIES.md#L9-L58"
+        },
+        {
+          "blob_sha": "7590c2821c64ad0c46cd06de3415d54222753dc8",
+          "label": "BizKitQuintAssistantBodyCertified.unique_program",
+          "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+          "url": "https://github.com/larsbx/biz-kit/blob/0cd44cfde4157e70a83823679b666056bb3b3d6d/formal/lean/BizKitQuintAssistantBodyCertified.lean#L39-L42"
+        },
+        {
+          "blob_sha": "7590c2821c64ad0c46cd06de3415d54222753dc8",
+          "label": "BizKitQuintAssistantBodyCertified.certified_action",
+          "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+          "url": "https://github.com/larsbx/biz-kit/blob/0cd44cfde4157e70a83823679b666056bb3b3d6d/formal/lean/BizKitQuintAssistantBodyCertified.lean#L65-L70"
+        },
+        {
+          "blob_sha": "7590c2821c64ad0c46cd06de3415d54222753dc8",
+          "label": "BizKitQuintAssistantBodyCertified.certified_step",
+          "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+          "url": "https://github.com/larsbx/biz-kit/blob/0cd44cfde4157e70a83823679b666056bb3b3d6d/formal/lean/BizKitQuintAssistantBodyCertified.lean#L78-L82"
+        }
+      ],
+      "statement": "Let \\(i\\) be a restricted AssistantEffects source input with a \\(\\operatorname{CertifiedBody}(i)\\) certificate and let checked extraction return \\(p\\). For either boolean policy instance \\(g\\), any reviewed state \\(s\\), action \\(a\\), and extracted integer state \\(z\\), denote the reviewed guard, update and label by \\(G,N_g,L\\); \\(\\iota\\) embeds the labelled natural-counter state.\n\n\\[\\begin{aligned}\\operatorname{runAction}_p(g,\\iota(s),a)=(\\mathrm{true},z)\\quad\\iff\\\\G(s,a)=\\mathrm{true}\\ \\land\\ z=\\iota\\bigl(N_g(s,a),L(s,a)\\bigr).\\end{aligned}\\]\n\nWriting \\(\\to_{p,g}\\) for the extracted labelled step and \\(\\to_g\\) for the reviewed step, for all reviewed states \\(s,t\\),\n\n\\[\\iota(s)\\to_{p,g}\\iota(t)\\iff s\\to_g t.\\]",
+      "status": "Lean source pinned",
+      "title": "Exact extracted action-body correspondence"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-biz-kit-certified-reachable-image",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "biz-kit",
+      "proof_status": "lean",
+      "repository": "larsbx/biz-kit",
+      "scope": "The relation is bidirectional and unbounded over finite histories of the admitted model. It is not correspondence to unrestricted Quint programs, application processes, or real authority-bearing operations.",
+      "sources": [
+        {
+          "blob_sha": "dad13e987daad4aa28a1b2f978cbe1a8513433c3",
+          "label": "formal/link/semantic/QUINT-BODIES.md · lines 60–71",
+          "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+          "url": "https://github.com/larsbx/biz-kit/blob/0cd44cfde4157e70a83823679b666056bb3b3d6d/formal/link/semantic/QUINT-BODIES.md#L60-L71"
+        },
+        {
+          "blob_sha": "7590c2821c64ad0c46cd06de3415d54222753dc8",
+          "label": "BizKitQuintAssistantBodyCertified.certified_int_step",
+          "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+          "url": "https://github.com/larsbx/biz-kit/blob/0cd44cfde4157e70a83823679b666056bb3b3d6d/formal/lean/BizKitQuintAssistantBodyCertified.lean#L86-L97"
+        },
+        {
+          "blob_sha": "7590c2821c64ad0c46cd06de3415d54222753dc8",
+          "label": "BizKitQuintAssistantBodyCertified.certified_reachable",
+          "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+          "url": "https://github.com/larsbx/biz-kit/blob/0cd44cfde4157e70a83823679b666056bb3b3d6d/formal/lean/BizKitQuintAssistantBodyCertified.lean#L99-L103"
+        },
+        {
+          "blob_sha": "7590c2821c64ad0c46cd06de3415d54222753dc8",
+          "label": "BizKitQuintAssistantBodyCertified.certified_nonnegative",
+          "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
+          "url": "https://github.com/larsbx/biz-kit/blob/0cd44cfde4157e70a83823679b666056bb3b3d6d/formal/lean/BizKitQuintAssistantBodyCertified.lean#L105-L109"
+        }
+      ],
+      "statement": "Under the same certified extraction hypotheses, let \\(D\\) be the nonnegative integer-state image of the reviewed natural-counter carrier, with embedding \\(\\iota\\) and inverse decoding \\(d\\) on \\(D\\). For \\(z\\in D\\) and arbitrary integer state \\(z'\\),\n\n\\[z\\to_{p,g}z'\\iff z'\\in D\\ \\land\\ d(z)\\to_g d(z').\\]\n\nFor every integer state \\(z\\), reachability agrees exactly with the image of reviewed reachability:\n\n\\[\\operatorname{Reach}_{p,g}(z)\\iff\\exists s\\;\\bigl(\\operatorname{Reach}_g(s)\\land z=\\iota(s)\\bigr),\\]\n\n\\[\\operatorname{Reach}_{p,g}(z)\\Rightarrow z\\in D.\\]",
+      "status": "Lean source pinned",
+      "title": "Nonnegative-counter closure and reachable-state correspondence"
+    },
+    {
+      "freshness": "not checked",
       "id": "C-estate-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -1130,6 +1775,9 @@
       ],
       "statement": "17 named Lean obligations, 9 deterministic Quint tests and a 1,000-trace bounded simulation contract.",
       "status": "artifact",
+      "theorem_ids": [
+        "T-estate-evidence-authority-invariants"
+      ],
       "title": "Separation of evidence, policy and authority"
     },
     {
@@ -1165,6 +1813,57 @@
     },
     {
       "freshness": "not checked",
+      "id": "T-estate-evidence-authority-invariants",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "estate",
+      "proof_status": "lean",
+      "repository": "larsbx/estate-governance",
+      "scope": "An abstract reachable-state theorem over all finite traces; it does not prove the runtime refines this model, validate SHA-256 or grant real-world authority.",
+      "sources": [
+        {
+          "blob_sha": "6c3e86fef76aecaf8851d11d8b65c796c28418c2",
+          "label": "docs/formalization.md · lines 8–49",
+          "revision": "db13c39df3ebea808ac6378f7326e40bb4e9d94b",
+          "url": "https://github.com/larsbx/estate-governance/blob/db13c39df3ebea808ac6378f7326e40bb4e9d94b/docs/formalization.md#L8-L49"
+        },
+        {
+          "blob_sha": "d451d92e26eef82776bf941cf875dffeba98542b",
+          "label": "EstateFormal.reachable_verified_requires_both",
+          "revision": "db13c39df3ebea808ac6378f7326e40bb4e9d94b",
+          "url": "https://github.com/larsbx/estate-governance/blob/db13c39df3ebea808ac6378f7326e40bb4e9d94b/formal/lean/EstateFormal.lean#L133-L139"
+        },
+        {
+          "blob_sha": "d451d92e26eef82776bf941cf875dffeba98542b",
+          "label": "EstateFormal.reachable_preserves_authority",
+          "revision": "db13c39df3ebea808ac6378f7326e40bb4e9d94b",
+          "url": "https://github.com/larsbx/estate-governance/blob/db13c39df3ebea808ac6378f7326e40bb4e9d94b/formal/lean/EstateFormal.lean#L145-L150"
+        },
+        {
+          "blob_sha": "d451d92e26eef82776bf941cf875dffeba98542b",
+          "label": "EstateFormal.revise_source_invalidates",
+          "revision": "db13c39df3ebea808ac6378f7326e40bb4e9d94b",
+          "url": "https://github.com/larsbx/estate-governance/blob/db13c39df3ebea808ac6378f7326e40bb4e9d94b/formal/lean/EstateFormal.lean#L96-L97"
+        },
+        {
+          "blob_sha": "d451d92e26eef82776bf941cf875dffeba98542b",
+          "label": "EstateFormal.revise_policy_invalidates",
+          "revision": "db13c39df3ebea808ac6378f7326e40bb4e9d94b",
+          "url": "https://github.com/larsbx/estate-governance/blob/db13c39df3ebea808ac6378f7326e40bb4e9d94b/formal/lean/EstateFormal.lean#L99-L100"
+        },
+        {
+          "blob_sha": "d451d92e26eef82776bf941cf875dffeba98542b",
+          "label": "EstateFormal.verification_does_not_grant_authority",
+          "revision": "db13c39df3ebea808ac6378f7326e40bb4e9d94b",
+          "url": "https://github.com/larsbx/estate-governance/blob/db13c39df3ebea808ac6378f7326e40bb4e9d94b/formal/lean/EstateFormal.lean#L153-L158"
+        }
+      ],
+      "statement": "Let \\(s_0\\) be the model’s initial state with domain-authority flag \\(a_0\\) and source/policy identities. For an observation \\(e\\), define current evidence in state \\(s\\) by\n\n\\[\\operatorname{Current}(s,e)\\iff (e.\\mathrm{result}=\\mathrm{passed})\\land(e.\\mathrm{source}=s.\\mathrm{source})\\land(e.\\mathrm{policy}=s.\\mathrm{policy}).\\]\n\nFor every \\(s\\) reachable from \\(s_0\\) under the Lean evidence transitions,\n\n\\[\\begin{aligned}s.\\mathrm{verified}=\\mathrm{true}\\quad&\\Rightarrow\\quad\\operatorname{Current}(s,s.\\mathrm{lean})\\land\\operatorname{Current}(s,s.\\mathrm{quint}),\\\\s.\\mathrm{domainAuthority}&=a_0.\\end{aligned}\\]\n\nAny source or policy revision clears the verification flag. In particular, being verified does not imply that domain authority has been granted.",
+      "status": "Lean source pinned",
+      "title": "Reachable-state evidence safety and authority invariance"
+    },
+    {
+      "freshness": "not checked",
       "id": "C-workflo-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -1184,6 +1883,7 @@
       ],
       "statement": "Static public-page source, host-backed board design and mock-host test harness.",
       "status": "candidate",
+      "theorem_ids": [],
       "title": "Host-backed cooperative task boards"
     },
     {
@@ -1247,6 +1947,7 @@
       ],
       "statement": "In-memory reference accounting and scoped specification checks; broader safety gate not passing.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Bilateral obligation accounting reference"
     },
     {
@@ -1310,6 +2011,7 @@
       ],
       "statement": "Ray address atlas: 357 traced catalogue addresses, 26 displayed components, six exact separator graphs.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Exact ray-address data with numerical placement"
     },
     {
@@ -1400,6 +2102,9 @@
       ],
       "statement": "Two rank-two realizations with identical arithmetic-matroid data have bicycle orders 1 and 5 modulo both 5 and 10.",
       "status": "counterexample",
+      "theorem_ids": [
+        "T-arithmetic-bicycle-realization-counterexample"
+      ],
       "title": "Rank-two counterexample and surjective repair"
     },
     {
@@ -1435,6 +2140,60 @@
     },
     {
       "freshness": "not checked",
+      "id": "T-arithmetic-bicycle-realization-counterexample",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arithmetic-bicycle",
+      "proof_status": "partial-lean",
+      "repository": "larsbx/arithmetic-bicycle-conjecture-research",
+      "scope": "Refutes the unrestricted arithmetic realization-invariance claim, including module isomorphism classes. Both realizations have full-set multiplicity 5, not 1.",
+      "sources": [
+        {
+          "blob_sha": "9f3741741021a0ea4108174961a40a46d09d42e0",
+          "label": "proof/arithmetic-realization-counterexample.md · lines 6–67",
+          "revision": "87737671a039ba610ba3cfda7c91b78c61fbc1d5",
+          "url": "https://github.com/larsbx/arithmetic-bicycle-conjecture-research/blob/87737671a039ba610ba3cfda7c91b78c61fbc1d5/proof/arithmetic-realization-counterexample.md#L6-L67"
+        },
+        {
+          "blob_sha": "9285a90520cb8ac3b52c39499c87b2f040f2be41",
+          "label": "ABC.triBicycle_normal_form",
+          "revision": "87737671a039ba610ba3cfda7c91b78c61fbc1d5",
+          "url": "https://github.com/larsbx/arithmetic-bicycle-conjecture-research/blob/87737671a039ba610ba3cfda7c91b78c61fbc1d5/lean/ABC/Triangular.lean#L48-L59"
+        }
+      ],
+      "statement": "In \\(\\mathbb Z^2\\) with the same two column labels, put\n\n\\[A=\\begin{pmatrix}1&1\\\\0&5\\end{pmatrix},\\qquad A'=\\begin{pmatrix}1&2\\\\0&5\\end{pmatrix}.\\]\n\nBoth are essential, torsion-free realizations with identical labelled arithmetic-matroid rank and multiplicity data. For an integer \\(n\\ge2\\), define the modular bicycle by\n\n\\[\\operatorname{Bic}_n(A)=\\operatorname{im}(A^{\\mathsf T}\\bmod n)\\cap\\ker(A\\bmod n).\\]\n\nThen\n\n\\[\\begin{aligned}\\operatorname{Bic}_5(A)&=0,&\\operatorname{Bic}_5(A')&\\cong\\mathbb Z/5\\mathbb Z,\\\\\\operatorname{Bic}_{10}(A)&=0,&\\operatorname{Bic}_{10}(A')&\\cong\\mathbb Z/5\\mathbb Z.\\end{aligned}\\]\n\nConsequently the corresponding compatible modular bicycle towers are not isomorphic.",
+      "status": "Manuscript proof · partial Lean",
+      "title": "Rank-two arithmetic bicycle counterexample"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-arithmetic-bicycle-surjective-tower",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arithmetic-bicycle",
+      "proof_status": "partial-lean",
+      "repository": "larsbx/arithmetic-bicycle-conjecture-research",
+      "scope": "Essential surjective realizations in the stated free ambient lattices only; comparison maps may depend on the witness. Representation uniqueness itself is prior art.",
+      "sources": [
+        {
+          "blob_sha": "af98263c386f58b61ab1384de68a32476c8380f0",
+          "label": "proof/surjective-realization-invariance.md · lines 16–61",
+          "revision": "87737671a039ba610ba3cfda7c91b78c61fbc1d5",
+          "url": "https://github.com/larsbx/arithmetic-bicycle-conjecture-research/blob/87737671a039ba610ba3cfda7c91b78c61fbc1d5/proof/surjective-realization-invariance.md#L16-L61"
+        },
+        {
+          "blob_sha": "4a357c8b419f40a24b4f6493454f180792cf853e",
+          "label": "ABC.split_transpose_injective",
+          "revision": "87737671a039ba610ba3cfda7c91b78c61fbc1d5",
+          "url": "https://github.com/larsbx/arithmetic-bicycle-conjecture-research/blob/87737671a039ba610ba3cfda7c91b78c61fbc1d5/lean/ABC/SurjectiveThreeEdge.lean#L14-L21"
+        }
+      ],
+      "statement": "Let \\(A,A'\\in\\mathbb Z^{r\\times e}\\) be full-row-rank matrices with \\(A\\mathbb Z^e=A'\\mathbb Z^e=\\mathbb Z^r\\). Assume a prescribed column-label bijection identifies all arithmetic-matroid data (in particular \\(m(\\varnothing)=m(E)=1\\)). Then for some \\(U\\in\\operatorname{GL}_r(\\mathbb Z)\\) and signed permutation matrix \\(S\\) realizing that bijection,\n\n\\[A'=UAS.\\]\n\nPut \\(Q_A=AA^{\\mathsf T}\\) and \\(K_A=\\mathbb Z^r/Q_A\\mathbb Z^r\\). For every \\(n\\ge2\\) the map\n\n\\[\\begin{aligned}\\Phi_{A,n}:\\operatorname{Bic}_n(A)&\\xrightarrow{\\cong}K_A[n],\\\\A^{\\mathsf T}y\\bmod n&\\longmapsto[Q_Ay/n]\\end{aligned}\\]\n\nis an isomorphism of \\(\\mathbb Z/n\\mathbb Z\\)-modules. The same witness \\((U,S)\\) induces the maps \\(b\\mapsto S^{\\mathsf T}b\\), \\([d]\\mapsto[Ud]\\) at every modulus, commuting with these isomorphisms and both reduction and inflation across dividing moduli.",
+      "status": "Manuscript proof · partial Lean",
+      "title": "Surjective arithmetic realization invariance"
+    },
+    {
+      "freshness": "not checked",
       "id": "C-golden-normality-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -1463,6 +2222,9 @@
       ],
       "statement": "For the actual binary zero count z_N, the source proves N ≤ 2z_N² + 6z_N − 1 for N ≥ 2.",
       "status": "theorem",
+      "theorem_ids": [
+        "T-golden-normality-zero-count-bound"
+      ],
       "title": "Lower bounds for actual binary zero counts"
     },
     {
@@ -1507,6 +2269,78 @@
     },
     {
       "freshness": "not checked",
+      "id": "T-golden-normality-zero-count-bound",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "golden-normality",
+      "proof_status": "lean",
+      "repository": "larsbx/golden-ratio-normality-research",
+      "scope": "Unconditional finite-prefix bound on actual digits. This does not establish a zero frequency, all-block convergence, or normality.",
+      "sources": [
+        {
+          "blob_sha": "36d638e4598909cebc71d51e05ec88d4789efc71",
+          "label": "docs/binary-aggregate-carries.md · lines 1–8",
+          "revision": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
+          "url": "https://github.com/larsbx/golden-ratio-normality-research/blob/203ea0ebac97243de4f2ad6f18516be8e7c786e3/docs/binary-aggregate-carries.md#L1-L8"
+        },
+        {
+          "blob_sha": "36d638e4598909cebc71d51e05ec88d4789efc71",
+          "label": "docs/binary-aggregate-carries.md · lines 30–58",
+          "revision": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
+          "url": "https://github.com/larsbx/golden-ratio-normality-research/blob/203ea0ebac97243de4f2ad6f18516be8e7c786e3/docs/binary-aggregate-carries.md#L30-L58"
+        },
+        {
+          "blob_sha": "8804547740ad137dc4cbc2d5c1e8ff948c450987",
+          "label": "GoldenNormality.BinaryComplement.original_zero_count_quadratic_bound",
+          "revision": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
+          "url": "https://github.com/larsbx/golden-ratio-normality-research/blob/203ea0ebac97243de4f2ad6f18516be8e7c786e3/GoldenNormality/BinaryAggregateCarry.lean#L349-L357"
+        }
+      ],
+      "statement": "Let \\(\\varphi=(1+\\sqrt5)/2\\) and let \\(z_N\\) be the number of zeros among the first \\(N\\) fractional binary digits of \\(\\varphi\\), counted from the origin. Then\n\n\\[\\forall N\\in\\mathbb N,\\ N\\ge2\\ \\Longrightarrow\\ N\\le 2z_N^2+6z_N-1.\\]",
+      "status": "Lean source pinned",
+      "title": "Quadratic lower constraint on the actual binary zero count"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-golden-normality-power-orbit-equivalence",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "golden-normality",
+      "proof_status": "lean",
+      "repository": "larsbx/golden-ratio-normality-research",
+      "scope": "This proves equivalence of two exact formulations; neither side of the normality equivalence is proved. All word, tolerance and eventual quantifiers are retained.",
+      "sources": [
+        {
+          "blob_sha": "15a4dd869ae9eaff11b0bb98029bff71b7842b3b",
+          "label": "README.md · lines 1–9",
+          "revision": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
+          "url": "https://github.com/larsbx/golden-ratio-normality-research/blob/203ea0ebac97243de4f2ad6f18516be8e7c786e3/README.md#L1-L9"
+        },
+        {
+          "blob_sha": "15a4dd869ae9eaff11b0bb98029bff71b7842b3b",
+          "label": "README.md · lines 18–34",
+          "revision": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
+          "url": "https://github.com/larsbx/golden-ratio-normality-research/blob/203ea0ebac97243de4f2ad6f18516be8e7c786e3/README.md#L18-L34"
+        },
+        {
+          "blob_sha": "df4751d17f41dfc56fed10e995ecf7f023307fbd",
+          "label": "GoldenNormality/PowerOrbit.lean · lines 87–118",
+          "revision": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
+          "url": "https://github.com/larsbx/golden-ratio-normality-research/blob/203ea0ebac97243de4f2ad6f18516be8e7c786e3/GoldenNormality/PowerOrbit.lean#L87-L118"
+        },
+        {
+          "blob_sha": "df4751d17f41dfc56fed10e995ecf7f023307fbd",
+          "label": "GoldenNormality.BinaryAutomaton.powerOrbitNormality_iff_normalInBase",
+          "revision": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
+          "url": "https://github.com/larsbx/golden-ratio-normality-research/blob/203ea0ebac97243de4f2ad6f18516be8e7c786e3/GoldenNormality/PowerOrbit.lean#L101-L118"
+        }
+      ],
+      "statement": "Let \\(d_n\\) be the source’s total binary automaton output on the Fibonacci-word representation of \\(2^n\\). For a nonempty binary word \\(w\\) of length \\(k\\), let \\(C_w(N)\\) count occurrences of \\(w\\) at the first \\(N\\) starting positions of \\((d_n)\\), including overlaps.\n\nThe golden ratio is normal in base 2 if and only if\n\n\\[\\begin{gathered}\\forall w\\in\\{0,1\\}^+,\\ \\forall T\\in\\mathbb N_{>0},\\ \\exists N_0\\in\\mathbb N_{>0},\\\\\\forall N\\ge N_0,\\qquad T\\,|2^{|w|}C_w(N)-N|\\le N.\\end{gathered}\\]",
+      "status": "Lean source pinned",
+      "title": "Equivalence of binary normality and the power-orbit target"
+    },
+    {
+      "freshness": "not checked",
       "id": "C-pisot-vijayaraghavan-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -1526,6 +2360,9 @@
       ],
       "statement": "Under an expanding ratio limit α > 1 and exponential defect saving γ < 1, a fixed Hankel layer vanishes and α is Pisot.",
       "status": "theorem",
+      "theorem_ids": [
+        "T-pisot-vijayaraghavan-exponential-window"
+      ],
       "title": "Conditional Pisot theorem under exponential defect"
     },
     {
@@ -1561,6 +2398,54 @@
     },
     {
       "freshness": "not checked",
+      "id": "T-pisot-vijayaraghavan-exponential-window",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot-vijayaraghavan",
+      "proof_status": "manuscript",
+      "repository": "larsbx/pisot-vijayaraghavan-problem-research",
+      "scope": "The expansion and exponential-saving hypotheses remain; the least size here is the one guaranteed by the estimate, not a universal optimality claim. The classical PV problem with only vanishing error remains open.",
+      "sources": [
+        {
+          "blob_sha": "02774bdf34e1964c7b4630d80235bb9645b6a9a6",
+          "label": "docs/exponential-window-hankel.md · lines 8–74",
+          "revision": "af65ece7ee09a7d0d2a9847133c9fceae6dfc67c",
+          "url": "https://github.com/larsbx/pisot-vijayaraghavan-problem-research/blob/af65ece7ee09a7d0d2a9847133c9fceae6dfc67c/docs/exponential-window-hankel.md#L8-L74"
+        }
+      ],
+      "statement": "Let \\((a_n)\\) be an integer sequence positive on a tail. Suppose \\(\\alpha>1\\), \\(\\gamma<1\\), and\n\n\\[\\frac{a_{n+1}}{a_n}\\to\\alpha,\\qquad |a_na_{n+2}-a_{n+1}^2|=O(\\alpha^{\\gamma n}).\\]\n\nPut \\(\\rho=\\alpha^{\\gamma-1}\\) and \\(D_k(n)=\\det(a_{n+i+j})_{0\\le i,j<k}\\). There exists \\(\\lambda>0\\) such that\n\n\\[\\begin{aligned}a_n&=\\lambda\\alpha^n+O(\\rho^n),\\\\D_k(n)&=O\\!\\left(\\alpha^{[1-(k-1)(1-\\gamma)]n}\\right)\\quad(k\\ge2).\\end{aligned}\\]\n\nFor \\(k_{\\min}=\\lfloor 1/(1-\\gamma)\\rfloor+2\\), one has \\(D_{k_{\\min}}(n)=0\\) for all sufficiently large \\(n\\). The sequence has a rational constant-coefficient tail recurrence of minimal order \\(r<k_{\\min}\\). Moreover \\(\\alpha\\) is Pisot, its other algebraic conjugates have modulus at most \\(\\rho<1\\), and\n\n\\[[\\mathbb Q(\\alpha):\\mathbb Q]=r\\le\\left\\lfloor\\frac1{1-\\gamma}\\right\\rfloor+1,\\qquad\\lambda\\in\\mathbb Q(\\alpha).\\]",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Exponential-defect window and the Pisot endpoint"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-pisot-vijayaraghavan-defect-converse",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot-vijayaraghavan",
+      "proof_status": "manuscript",
+      "repository": "larsbx/pisot-vijayaraghavan-problem-research",
+      "scope": "Requires a uniform expansion gap b>1, not merely increasing unbounded integers. The conclusion does not establish recurrence or algebraicity.",
+      "sources": [
+        {
+          "blob_sha": "40370a225744f92f0be501eb56e7693ff5541081",
+          "label": "docs/defect-reconstruction.md · lines 8–43",
+          "revision": "af65ece7ee09a7d0d2a9847133c9fceae6dfc67c",
+          "url": "https://github.com/larsbx/pisot-vijayaraghavan-problem-research/blob/af65ece7ee09a7d0d2a9847133c9fceae6dfc67c/docs/defect-reconstruction.md#L8-L43"
+        },
+        {
+          "blob_sha": "40370a225744f92f0be501eb56e7693ff5541081",
+          "label": "docs/defect-reconstruction.md · lines 72–87",
+          "revision": "af65ece7ee09a7d0d2a9847133c9fceae6dfc67c",
+          "url": "https://github.com/larsbx/pisot-vijayaraghavan-problem-research/blob/af65ece7ee09a7d0d2a9847133c9fceae6dfc67c/docs/defect-reconstruction.md#L72-L87"
+        }
+      ],
+      "statement": "Let an integer sequence be positive on a tail with \\(r_n=a_{n+1}/a_n\\ge b>1\\) there. Define\n\n\\[\\delta_n=\\frac{a_na_{n+2}-a_{n+1}^2}{a_n},\\qquad\\eta_n=\\sup_{j\\ge n}|\\delta_j|.\\]\n\nIf \\(\\delta_n\\to0\\), then there are unique \\(\\alpha\\ge b\\) and \\(\\lambda>0\\) satisfying\n\n\\[\\begin{aligned}r_n&\\longrightarrow\\alpha,\\\\a_n&=\\lambda\\alpha^n+e_n,\\\\|e_n|&\\le\\frac{\\eta_n}{(b-1)(\\alpha-1)}\\longrightarrow0.\\end{aligned}\\]\n\nIn particular, \\(a_n\\) is eventually the unique nearest integer to \\(\\lambda\\alpha^n\\).",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Reconstruction from a vanishing normalized defect"
+    },
+    {
+      "freshness": "not checked",
       "id": "C-euler-powers-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -1580,6 +2465,7 @@
       ],
       "statement": "An 80-shard plan covers every positive ordered target height 2 through 320 with independently replayed native-search receipts.",
       "status": "finite",
+      "theorem_ids": [],
       "title": "Certified bounded fifth-power search"
     },
     {
@@ -1634,6 +2520,7 @@
       ],
       "statement": "Independent arithmetic routes compare Brandt matrices, Hecke traces and finite-field point counts on declared instances.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Executable arithmetic–automorphic dictionary"
     },
     {
@@ -1688,6 +2575,10 @@
       ],
       "statement": "Theorem S gives almost-everywhere pure discrete spectrum for the actual sorted Selmer map with four coordinates and a concrete realization.",
       "status": "theorem",
+      "theorem_ids": [
+        "T-s-adic-pisot-selmer-four-spectrum",
+        "T-s-adic-pisot-selmer-four-remainders"
+      ],
       "title": "Four-coordinate Selmer spectral instance"
     },
     {
@@ -1723,6 +2614,54 @@
     },
     {
       "freshness": "not checked",
+      "id": "T-s-adic-pisot-selmer-four-spectrum",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "s-adic-pisot",
+      "proof_status": "manuscript-imports",
+      "repository": "larsbx/s-adic-pisot-conjecture-research",
+      "scope": "Uses the imported BST23 theorem, the rigorously controlled BST21 Pisot condition, and the source periodic-positive-range witness. Not a universal S-adic or all-Selmer-parameter result.",
+      "sources": [
+        {
+          "blob_sha": "31b9969216f2b622614b6f610d9674dce76daba6",
+          "label": "docs/selmer4-pure-discrete-spectrum.md · lines 18–47",
+          "revision": "74a611d4986a7cf4bd462775f35d0288339182f5",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/74a611d4986a7cf4bd462775f35d0288339182f5/docs/selmer4-pure-discrete-spectrum.md#L18-L47"
+        },
+        {
+          "blob_sha": "31b9969216f2b622614b6f610d9674dce76daba6",
+          "label": "docs/selmer4-pure-discrete-spectrum.md · lines 106–130",
+          "revision": "74a611d4986a7cf4bd462775f35d0288339182f5",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/74a611d4986a7cf4bd462775f35d0288339182f5/docs/selmer4-pure-discrete-spectrum.md#L106-L130"
+        }
+      ],
+      "statement": "On the projective chart \\(1\\ge x_1\\ge x_2\\ge x_3\\ge0\\), let \\(T(x)=\\kappa(\\operatorname{ord}(1-x_3,x_1,x_2,x_3))\\) be the sorted Selmer map (descending reordering and projective rescaling). Its absorbing domain is \\(\\Delta_S=\\Delta_a\\cup\\Delta_b\\), where \\(\\Delta_a=\\{2x_3>1\\}\\) and \\(\\Delta_b=\\{2x_3<1\\le x_2+x_3\\}\\), with invariant probability \\(d\\mu_S=c\\,dx_1 dx_2 dx_3/(x_1x_2x_3)\\). Use the faithful substitution realization \\(\\phi(x)=\\sigma_a\\) on \\(\\Delta_a\\) and \\(\\sigma_b\\) on \\(\\Delta_b\\), with\n\n\\[\\begin{aligned}\\sigma_a:&\\ 1\\mapsto2,\\ 2\\mapsto3,\\ 3\\mapsto14,\\ 4\\mapsto1,\\\\\\sigma_b:&\\ 1\\mapsto2,\\ 2\\mapsto3,\\ 3\\mapsto1,\\ 4\\mapsto41.\\end{aligned}\\]\n\nFor \\(\\mu_S\\)-almost every \\(x\\in\\Delta_S\\), the S-adic system \\((X_{\\phi(x)},\\Sigma)\\) is a bounded natural coding of the minimal torus translation\n\n\\[R_x:\\mathbb T^3\\to\\mathbb T^3,\\qquad z\\mapsto z+\\pi'(x).\\]\n\nIn particular \\((X_{\\phi(x)},\\Sigma)\\) has measure-theoretically pure discrete spectrum.",
+      "status": "Manuscript + named imports · no matched Lean",
+      "title": "Pure discrete spectrum for sorted four-coordinate Selmer"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-s-adic-pisot-selmer-four-remainders",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "s-adic-pisot",
+      "proof_status": "manuscript-imports",
+      "repository": "larsbx/s-adic-pisot-conjecture-research",
+      "scope": "Uses the right-proper composite witness and imported BST23 Theorem 3.8. The constants need not be uniform across words or parameters; the cylinder and projected word subtile are distinct constructions.",
+      "sources": [
+        {
+          "blob_sha": "31b9969216f2b622614b6f610d9674dce76daba6",
+          "label": "docs/selmer4-pure-discrete-spectrum.md · lines 132–165",
+          "revision": "74a611d4986a7cf4bd462775f35d0288339182f5",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/74a611d4986a7cf4bd462775f35d0288339182f5/docs/selmer4-pure-discrete-spectrum.md#L132-L165"
+        }
+      ],
+      "statement": "Under the specific mixed-order Selmer realization of Theorem S, for \\(\\mu_S\\)-almost every \\(x\\), the directive sequence is right proper. Let \\(v=i_0\\cdots i_n\\) be any finite word of its language and let \\(F_i\\) be the source letter subtiles, identified on the torus modulo null boundaries. Then the geometric cylinder\n\n\\[C_v=F_{i_0}\\cap R_x^{-1}F_{i_1}\\cap\\cdots\\cap R_x^{-n}F_{i_n}\\]\n\nis a bounded remainder set for \\(R_x\\): there exists \\(B(x,v)<\\infty\\) such that for every \\(N\\in\\mathbb N\\) and Haar-almost every \\(z\\),\n\n\\[\\left|\\sum_{j=0}^{N-1}\\mathbf1_{C_v}(R_x^jz)-N\\,\\lambda(C_v)\\right|\\le B(x,v).\\]\n\nThe corresponding negative projected word subtile \\(-R'_{\\phi(x)}(v)\\) is also a bounded remainder set.",
+      "status": "Manuscript + named imports · no matched Lean",
+      "title": "Bounded remainder sets for all finite language words"
+    },
+    {
+      "freshness": "not checked",
       "id": "C-bulb-ford-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -1751,6 +2690,9 @@
       ],
       "statement": "The source derives ρ = 1 − q²ε + q³(ι − ½)ε² + O(ε³), linking the second-order correction to the parabolic index.",
       "status": "theorem",
+      "theorem_ids": [
+        "T-bulb-ford-satellite-second-coefficient"
+      ],
       "title": "Second-order bulb shape correction"
     },
     {
@@ -1795,6 +2737,33 @@
     },
     {
       "freshness": "not checked",
+      "id": "T-bulb-ford-satellite-second-coefficient",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "bulb-ford",
+      "proof_status": "manuscript-imports",
+      "repository": "larsbx/mandelbrot-bulbs-and-ford-circles-research",
+      "scope": "The finite revision states a coefficient identity of convergent power series. Imported satellite bifurcation results remain hypotheses; independent evaluated checks are quadratic. No universal fitted shape law or priority claim follows.",
+      "sources": [
+        {
+          "blob_sha": "37e3885eb8b771e1db22dc685f9750cad50190c6",
+          "label": "RESEARCH_bulb-ford-correction_finite.md · lines 28–50",
+          "revision": "70e9920a00b553a3e32649b7054cf45ff5fa51d1",
+          "url": "https://github.com/larsbx/mandelbrot-bulbs-and-ford-circles-research/blob/70e9920a00b553a3e32649b7054cf45ff5fa51d1/RESEARCH_bulb-ford-correction_finite.md#L28-L50"
+        },
+        {
+          "blob_sha": "b9135d8994c41f2667a8b6f8a22e5ba37d5c8542",
+          "label": "docs/contributions-audit.md · lines 41–79",
+          "revision": "70e9920a00b553a3e32649b7054cf45ff5fa51d1",
+          "url": "https://github.com/larsbx/mandelbrot-bulbs-and-ford-circles-research/blob/70e9920a00b553a3e32649b7054cf45ff5fa51d1/docs/contributions-audit.md#L41-L79"
+        }
+      ],
+      "statement": "Consider the unicritical satellite-root setting of the source: a hyperbolic component \\(H\\), a satellite of rotation number \\(p/q\\), and the local parent-multiplier coordinate \\(\\lambda=\\lambda_0 e^\\varepsilon\\), where \\(p/q\\) is reduced, \\(\\lambda_0=e^{2\\pi i p/q}\\). Write \\(\\mu=e^{q\\varepsilon}\\), \\(\\rho(\\varepsilon)\\in\\mathbb C\\{\\varepsilon\\}\\) for the satellite multiplier, and \\(\\iota\\) for the holomorphic fixed-point index of the parabolic point of \\(F_0=f_{\\lambda_0}^{q\\,\\operatorname{per}(H)}\\).\n\nUnder the source’s satellite merging and holomorphic contour hypotheses, the Laurent identity for the total index gives the exact coefficients\n\n\\[\\begin{aligned}\\left[\\varepsilon^0\\right]\\rho&=1,\\\\\\left[\\varepsilon^1\\right]\\rho&=-q^2,\\\\\\left[\\varepsilon^2\\right]\\rho&=q^3\\!\\left(\\iota-\\tfrac12\\right).\\end{aligned}\\]\n\nThus in the scaled variable \\(u=q^2\\varepsilon\\), the quadratic coefficient is \\(\\kappa=(\\iota-1/2)/q\\).",
+      "status": "Manuscript + named imports · no matched Lean",
+      "title": "Second-order satellite multiplier identity (P0 + P2)"
+    },
+    {
+      "freshness": "not checked",
       "id": "C-finite-swarm-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -1814,6 +2783,7 @@
       ],
       "statement": "A guarded geometry and dynamics architecture separates integral, ordered rational, and finite-field semantics.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Typed exact-domain swarm dynamics"
     },
     {
@@ -1868,6 +2838,7 @@
       ],
       "statement": "Exact independent counting gives 3,337,213,440 ordinary 14-cycles in Q7 and a positive full-support contribution 880,865,280.",
       "status": "finite",
+      "theorem_ids": [],
       "title": "Corrected ordinary-cycle counts and symbols"
     },
     {
@@ -1922,6 +2893,7 @@
       ],
       "statement": "The working all-length repeated-edge formula counts matchings whose two chord resolutions both connect; length-ten coefficient components have Lean certificates.",
       "status": "candidate",
+      "theorem_ids": [],
       "title": "Two-resolution formula for near-top support"
     },
     {
@@ -1976,6 +2948,9 @@
       ],
       "statement": "For the reported broom family H_t, γ(P4 □ H_t)=2t and the designated unit-block Hall ratio is t−1, unbounded for t ≥ 3.",
       "status": "counterexample",
+      "theorem_ids": [
+        "T-vizing-domination-unit-hall-obstruction"
+      ],
       "title": "Unbounded unit-block Hall obstruction"
     },
     {
@@ -2011,6 +2986,39 @@
     },
     {
       "freshness": "not checked",
+      "id": "T-vizing-domination-unit-hall-obstruction",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "vizing-domination",
+      "proof_status": "manuscript-review",
+      "repository": "larsbx/vizing-domination-conjecture-research",
+      "scope": "The source supplies an explicit argument for all t ≥ 3, with registry review still pending. Refutes the unit-capacity block Hall bound, not capacitated Hall (which attains equality here) and not Vizing’s conjecture.",
+      "sources": [
+        {
+          "blob_sha": "17bf393c368d5794169c86b012ef637d4b8ba937",
+          "label": "docs/audits/support-hall-broom-thread-audit-2026-10-23.md · lines 19–40",
+          "revision": "e8fa14ef6521308d6fd03cf533dde6777d9f81f9",
+          "url": "https://github.com/larsbx/vizing-domination-conjecture-research/blob/e8fa14ef6521308d6fd03cf533dde6777d9f81f9/docs/audits/support-hall-broom-thread-audit-2026-10-23.md#L19-L40"
+        },
+        {
+          "blob_sha": "74b3d89c2da363ff3ce7f0802ea5d395b65cce46",
+          "label": "proof/broom-hall-obstruction.md · lines 1–60",
+          "revision": "e8fa14ef6521308d6fd03cf533dde6777d9f81f9",
+          "url": "https://github.com/larsbx/vizing-domination-conjecture-research/blob/e8fa14ef6521308d6fd03cf533dde6777d9f81f9/proof/broom-hall-obstruction.md#L1-L60"
+        },
+        {
+          "blob_sha": "74b3d89c2da363ff3ce7f0802ea5d395b65cce46",
+          "label": "proof/broom-hall-obstruction.md · lines 96–136",
+          "revision": "e8fa14ef6521308d6fd03cf533dde6777d9f81f9",
+          "url": "https://github.com/larsbx/vizing-domination-conjecture-research/blob/e8fa14ef6521308d6fd03cf533dde6777d9f81f9/proof/broom-hall-obstruction.md#L96-L136"
+        }
+      ],
+      "statement": "For each integer \\(t\\ge3\\), take \\(G=P_4\\) on \\(\\{0,1,2,3\\}\\) and let the broom \\(H_t\\) on \\(\\{0,\\ldots,2t-1\\}\\) have edges \\(0i\\) for \\(1\\le i\\le t\\) and \\(i(t+i)\\) for \\(1\\le i<t\\). With the source factor partitions \\(P_0=\\{0,1,2\\}\\), \\(P_1=\\{3\\}\\), \\(Q_0=\\{0,\\ldots,t\\}\\), \\(Q_i=\\{t+i\\}\\) for \\(1\\le i<t\\), define\n\n\\[\\begin{aligned}D_t={}&\\{(0,0),(2,t)\\}\\\\&\\cup\\{(1,t+i):1\\le i<t\\}\\\\&\\cup\\{(3,i):1\\le i<t\\}.\\end{aligned}\\]\n\nThen \\(D_t\\) is minimum dominating and\n\n\\[\\gamma(P_4\\square H_t)=|D_t|=2t,\\qquad\\gamma(H_t)=t.\\]\n\nThe empty blocks \\(X_t=\\{(1,i):1\\le i<t\\}\\) have exactly the one any-cell witness block \\((1,0)\\). Hence\n\n\\[\\frac{|X_t|}{|N(X_t)|}=t-1,\\qquad |D_t\\cap(P_1\\times Q_0)|=t-1.\\]",
+      "status": "Manuscript argument · review pending",
+      "title": "Unbounded unit-capacity block Hall obstruction"
+    },
+    {
+      "freshness": "not checked",
       "id": "C-cartesian-support-rank-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -2030,6 +3038,7 @@
       ],
       "statement": "The bootstrap enumerates edge partitions for six selected connected graphs, checking actual tuple maps.",
       "status": "candidate",
+      "theorem_ids": [],
       "title": "Checkable coordinate-support witnesses"
     },
     {
@@ -2084,6 +3093,9 @@
       ],
       "statement": "A three-vertex dominating set on P2 □ P4 falsifies the proposed four-vertex projection bound.",
       "status": "counterexample",
+      "theorem_ids": [
+        "T-vizing-support-projection-counterexample"
+      ],
       "title": "Projection-support bound refuted"
     },
     {
@@ -2119,6 +3131,27 @@
     },
     {
       "freshness": "not checked",
+      "id": "T-vizing-support-projection-counterexample",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "vizing-support",
+      "proof_status": "manuscript",
+      "repository": "larsbx/vizing-coordinate-support-research",
+      "scope": "An explicit finite counterexample to the stronger proposed bound, not the ordinary Vizing product inequality; the bounded census is separate evidence.",
+      "sources": [
+        {
+          "blob_sha": "f87318f61f21321cf361656d2981abefa099d734",
+          "label": "docs/first-results.md · lines 3–15",
+          "revision": "192f515accc91fc51e70712b57d9225e8051acd7",
+          "url": "https://github.com/larsbx/vizing-coordinate-support-research/blob/192f515accc91fc51e70712b57d9225e8051acd7/docs/first-results.md#L3-L15"
+        }
+      ],
+      "statement": "For \\(G=P_2\\) and \\(H=P_4\\) with path vertices numbered from zero, the set\n\n\\[D=\\{(0,2),(0,3),(1,0)\\}\\subset V(G\\square H)\\]\n\nis dominating. Its projections satisfy \\(|\\pi_G(D)|=2\\), \\(|\\pi_H(D)|=3\\), and \\(\\gamma(G)=1,\\gamma(H)=2\\). Consequently\n\n\\[|D|=3<\\max\\{\\gamma(G)|\\pi_H(D)|,\\gamma(H)|\\pi_G(D)|\\}=4.\\]\n\nThus the proposed universal projection-support inequality is false.",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Failure of the proposed projection-support inequality"
+    },
+    {
+      "freshness": "not checked",
       "id": "C-hypercube-cycles-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -2147,6 +3180,7 @@
       ],
       "statement": "All 4,096 spanning edge subsets of Q3 are enumerated; the minimum four-cycle counts at 10, 11 and 12 retained edges are 2, 4 and 6.",
       "status": "finite",
+      "theorem_ids": [],
       "title": "Exhaustive edge-deleted cube envelopes"
     },
     {
@@ -2201,6 +3235,7 @@
       ],
       "statement": "The existing source oracle replays all 2,027,025 eight-chord pairings with zero mismatches between its two predicates.",
       "status": "synthesis",
+      "theorem_ids": [],
       "title": "Independent-condition replay of chord bridge"
     },
     {
@@ -2255,6 +3290,7 @@
       ],
       "statement": "The notes organize rational cut–cycle splitting, its integral defect and modular coloring/tension questions into one audited framework.",
       "status": "synthesis",
+      "theorem_ids": [],
       "title": "Integral cut–cycle research synthesis"
     },
     {
@@ -2309,6 +3345,7 @@
       ],
       "statement": "A certified periodic 3/2 approximant has 576 vertices per period and its stars use 21 of the 24 allowed AKN classes.",
       "status": "counterexample",
+      "theorem_ids": [],
       "title": "Exact periodic AKN atlas witness"
     },
     {
@@ -2363,6 +3400,7 @@
       ],
       "statement": "Source-level polynomial coefficient checks and a bounded finite-field ordering-cell reference keep division guards explicit.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Guarded tensor and ordering-cell certificates"
     },
     {
@@ -2417,6 +3455,10 @@
       ],
       "statement": "For the specified connected-tree presentation grammar, F1/F2 generate a subgroup of size at most four and an exact restricted quotient series.",
       "status": "theorem",
+      "theorem_ids": [
+        "T-arborescent-tangles-flip-subgroup",
+        "T-arborescent-tangles-flip-burnside-series"
+      ],
       "title": "Exact restricted elementary-flip quotient"
     },
     {
@@ -2452,6 +3494,60 @@
     },
     {
       "freshness": "not checked",
+      "id": "T-arborescent-tangles-flip-subgroup",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "manuscript",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "This bounds only the specified elementary-flip action on presentations. It is not a bound on fibers of general tangle isotopy or the full move calculus.",
+      "sources": [
+        {
+          "blob_sha": "3efa324038050044b44730acf63466d3da635204",
+          "label": "docs/flip-subgroup-a2-1.md · lines 18–69",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/flip-subgroup-a2-1.md#L18-L69"
+        }
+      ],
+      "statement": "Let \\(\\Gamma\\) be a connected weighted planar tree, with bipartition \\(V_0\\sqcup V_1\\) by distance parity from a root. Reflect both cyclic bond order and sector-weight order at the selected vertices. Let \\(R_i\\) reflect precisely the vertices in \\(V_i\\). Then\n\n\\[R_0^2=R_1^2=1,\\qquad R_0R_1=R_1R_0.\\]\n\nThe move \\(F_1\\) is \\(R_0R_1\\); \\(F_2(v)\\) equals \\(R_i\\) when \\(v\\in V_i\\). Hence\n\n\\[\\begin{gathered}G=\\langle F_1,F_2(v):v\\in V(\\Gamma)\\rangle,\\\\G\\text{ is a quotient of }C_2\\times C_2,\\qquad |G|\\le4.\\end{gathered}\\]",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Elementary flip subgroup of a connected weighted planar tree"
+    },
+    {
+      "freshness": "not checked",
+      "id": "T-arborescent-tangles-flip-burnside-series",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "partial-lean",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "Rooted ordered syntax quotient under the elementary-flip subgroup only. Does not identify unlabelled syntax orbits with full tangle isotopy classes.",
+      "sources": [
+        {
+          "blob_sha": "3efa324038050044b44730acf63466d3da635204",
+          "label": "docs/flip-subgroup-a2-1.md · lines 71–107",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/flip-subgroup-a2-1.md#L71-L107"
+        },
+        {
+          "blob_sha": "4cab04e670a13017917d38f57d1f9e7dbfd947b9",
+          "label": "Arborescent.Syntax.a21_orbits",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/formal/lean/Arborescent/Syntax.lean#L66-L67"
+        },
+        {
+          "blob_sha": "4cab04e670a13017917d38f57d1f9e7dbfd947b9",
+          "label": "Arborescent.Syntax.burnside_integral",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/formal/lean/Arborescent/Syntax.lean#L69-L70"
+        }
+      ],
+      "statement": "In the ordered binary/ternary fork grammar with \\(m\\ge1\\) possible leaf weights, let \\(x\\) count forks. Let \\(F\\) be the unrestricted series, \\(S=F(x^2)\\), and \\(E,O,G\\) count syntax trees fixed by reflection at even, odd, and both depth parities. Then in formal power series,\n\n\\[\\begin{aligned}F&=m+x(F^2+F^3),\\\\S&=F(x^2),\\\\E&=m+xS(1+O),\\\\O&=m+x(E^2+E^3),\\\\G&=m+xS(1+G).\\end{aligned}\\]\n\nThe orbit generating function is algebraic over \\(\\mathbb Q(x)\\) and is exactly\n\n\\[Q(x)=\\frac{F(x)+E(x)+O(x)+G(x)}4.\\]",
+      "status": "Manuscript proof · partial Lean",
+      "title": "Exact fixed-point series for rooted syntax orbits"
+    },
+    {
+      "freshness": "not checked",
       "id": "C-novelty-lab-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -2471,6 +3567,7 @@
       ],
       "statement": "The promotion policy requires a dated prior-art record and human review, and an audit records seven fragile claims withdrawn.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Auditable novelty and falsification ledger"
     },
     {
@@ -2534,6 +3631,7 @@
       ],
       "statement": "The inspected graph manifest records a corpus of 715,790 reports across 425 collections; recorded and inferred chains are distinguished.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Source-linked narration graph and criteria"
     },
     {
@@ -2597,6 +3695,7 @@
       ],
       "statement": "The recorded benchmark validated 245 samples over 35 configurations and compared an optimized bytecode reference with the native Lean kernel.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Bounded concurrent OCaml checking reference"
     },
     {
@@ -2651,6 +3750,7 @@
       ],
       "statement": "A bounded β/ζ conversion reference replays Lean kernel fixtures and caches required ambient depth to skip closed subtrees.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Dependency-free bounded conversion reference"
     },
     {
@@ -2705,6 +3805,9 @@
       ],
       "statement": "The Lean source proves integer-mass conservation and a target-distribution identity for one-token speculative correction.",
       "status": "theorem",
+      "theorem_ids": [
+        "T-llm-kernel-speculative-mass-law"
+      ],
       "title": "Exact speculative-sampling mass identity"
     },
     {
@@ -2740,6 +3843,45 @@
     },
     {
       "freshness": "not checked",
+      "id": "T-llm-kernel-speculative-mass-law",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "llm-kernel",
+      "proof_status": "lean",
+      "repository": "larsbx/llm-kernel-lab",
+      "scope": "Finite one-token mass construction, including zero weights and unequal totals. Uniform ticket selection is an assumption; no verified decoder, random generator, serving performance, or full stochastic implementation is asserted.",
+      "sources": [
+        {
+          "blob_sha": "7dc0091a15d5eb424605ee9b7c148eb6cd048e9f",
+          "label": "lean/SpeculativeSampling.lean · lines 65–90",
+          "revision": "f1cffbdcb7d2730f150186a61f2cf051d18e4a52",
+          "url": "https://github.com/larsbx/llm-kernel-lab/blob/f1cffbdcb7d2730f150186a61f2cf051d18e4a52/lean/SpeculativeSampling.lean#L65-L90"
+        },
+        {
+          "blob_sha": "7dc0091a15d5eb424605ee9b7c148eb6cd048e9f",
+          "label": "lean/SpeculativeSampling.lean · lines 173–189",
+          "revision": "f1cffbdcb7d2730f150186a61f2cf051d18e4a52",
+          "url": "https://github.com/larsbx/llm-kernel-lab/blob/f1cffbdcb7d2730f150186a61f2cf051d18e4a52/lean/SpeculativeSampling.lean#L173-L189"
+        },
+        {
+          "blob_sha": "7dc0091a15d5eb424605ee9b7c148eb6cd048e9f",
+          "label": "lean/SpeculativeSampling.lean · lines 250–261",
+          "revision": "f1cffbdcb7d2730f150186a61f2cf051d18e4a52",
+          "url": "https://github.com/larsbx/llm-kernel-lab/blob/f1cffbdcb7d2730f150186a61f2cf051d18e4a52/lean/SpeculativeSampling.lean#L250-L261"
+        },
+        {
+          "blob_sha": "7dc0091a15d5eb424605ee9b7c148eb6cd048e9f",
+          "label": "SpeculativeSampling.exact_target_distribution",
+          "revision": "f1cffbdcb7d2730f150186a61f2cf051d18e4a52",
+          "url": "https://github.com/larsbx/llm-kernel-lab/blob/f1cffbdcb7d2730f150186a61f2cf051d18e4a52/lean/SpeculativeSampling.lean#L255-L261"
+        }
+      ],
+      "statement": "Let \\((p_i,q_i)_{i=1}^n\\) be a finite list of nonnegative integer target/draft weights with \\(P=\\sum_i p_i>0\\), \\(Q=\\sum_i q_i>0\\). Put \\(D=PQ\\), \\(a_i=\\min(p_iQ,q_iP)\\), \\(r_i=p_iQ-a_i\\), \\(j_i=q_iP-a_i\\), \\(R=\\sum_i r_i\\), and \\(J=\\sum_i j_i\\).\n\nThe finite ticket space has size \\(M\\) and output mass \\(m_i\\) defined by\n\n\\[\\begin{aligned}M&=\\begin{cases}D&R=0,\\\\DR&R>0,\\end{cases}\\\\m_i&=\\begin{cases}a_i&R=0,\\\\a_iR+Jr_i&R>0.\\end{cases}\\end{aligned}\\]\n\nThen the exact integer identities are\n\n\\[M>0,\\qquad\\sum_i m_i=M,\\qquad\\forall i,\\ m_iP=Mp_i.\\]\n\nUnder uniform tickets this gives output probability \\(m_i/M=p_i/P\\).",
+      "status": "Lean source pinned",
+      "title": "Exact target law of finite speculative-correction masses"
+    },
+    {
+      "freshness": "not checked",
       "id": "C-julia-oracles-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -2759,6 +3901,7 @@
       ],
       "statement": "Registry admission separates oracle questions from domain proof, certificate and authorization decisions.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Independent bounded oracle contracts"
     },
     {
@@ -2813,6 +3956,7 @@
       ],
       "statement": "The implemented concept pre-filter normalizes terms, collapses synonym classes, saturates relations and quarantines contradictions before an oracle runs.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Conflict-quarantining semantic pre-filter"
     },
     {
@@ -2867,6 +4011,7 @@
       ],
       "statement": "The recorded program contract registers 14 research programmes and two shared components, with exact-revision review and staged independent adapters.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Source-locked multi-program research workflow"
     },
     {
@@ -2921,6 +4066,7 @@
       ],
       "statement": "Nine self-contained review skill documents replace a shared advisor runtime or generated registry.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Independent domain review guidance"
     },
     {
@@ -2975,6 +4121,7 @@
       ],
       "statement": "The reference design reduces dynamic Tcl definitions to immutable typed manifests, explicit activation and policy-bound effects.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Hash-bound language and effect semantics"
     },
     {
@@ -3038,6 +4185,7 @@
       ],
       "statement": "The source describes the Elixir/Phoenix/Ash implementation of incremental concept entry, interactive graphs and headless MCP access.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Interactive semantic-relationship exploration"
     },
     {
@@ -3092,6 +4240,7 @@
       ],
       "statement": "Item-scoped complete snapshots reconcile accounts and transactions atomically; the recorded validation exercises request-time server rendering without client-side accounting.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Atomic read-only ledger reconciliation"
     },
     {
@@ -3146,6 +4295,7 @@
       ],
       "statement": "The prototype checks declared composition-graph constraints and records failures with proof-bound test fixtures.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Declarative composition constraints"
     },
     {
@@ -3200,6 +4350,7 @@
       ],
       "statement": "The platform separates constitutive artifacts, certified historical events, evidentiary objects and derived projections.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Authority-separated orchestration history"
     },
     {
@@ -3254,6 +4405,7 @@
       ],
       "statement": "Participant declarations, observations, external notices and AI inferences remain distinct; offline intent is not erased by cache expiry.",
       "status": "artifact",
+      "theorem_ids": [],
       "title": "Source-aware declarations and durable offline intent"
     },
     {
@@ -3317,6 +4469,7 @@
       ],
       "statement": "The specification makes quorum meaning a property of a committed policy, not a particular signature primitive or coordinator.",
       "status": "candidate",
+      "theorem_ids": [],
       "title": "Algorithm-independent authorization quorum"
     },
     {
