@@ -83,15 +83,15 @@
     else if(!enabled)tooltip.hidden=true;
   },true);
   document.addEventListener("focusin",e=>{const t=target(e.target);if(enabled&&t)choose(t);},true);
-  let pointerType="mouse";
-  document.addEventListener("pointerdown",e=>{pointerType=e.pointerType;},true);
+  let pointerType="mouse",touchAlreadySelected=false;
+  document.addEventListener("pointerdown",e=>{pointerType=e.pointerType;touchAlreadySelected=selected===target(e.target);},true);
   document.addEventListener("click",e=>{
     if(!enabled||dialog.open)return;
     const t=target(e.target);if(!t)return;
     const control=e.target.closest("a[href],button,input,select,textarea,summary,[role=button]");
     // Actual links/controls remain usable. Mouse/keyboard users select via
     // hover/focus; on touch the first tap selects, the second activates.
-    if(control&&(e.detail===0||pointerType!=="touch"||selected===t)){choose(t);return;}
+    if(control&&(e.detail===0||pointerType!=="touch"||touchAlreadySelected)){choose(t);return;}
     e.preventDefault();e.stopImmediatePropagation();choose(t);
     if(control)hint.textContent="Tap again to follow";
   },true);
@@ -127,7 +127,7 @@
     finally{saving=false;save.disabled=close.disabled=false;reset.disabled=!edits.get(id)||!Object.keys(edits.get(id).changes).length;}
   }
   dialog.addEventListener("cancel",e=>{if(saving)e.preventDefault();});
-  dialog.addEventListener("close",()=>{const element=editing;editing=null;choose(element);if(!pencil.hidden)pencil.focus({preventScroll:true});});
+  dialog.addEventListener("close",()=>{const element=editing;editing=null;choose(matchMedia("(pointer:coarse)").matches?null:element);if(!pencil.hidden)pencil.focus({preventScroll:true});else toggle.focus({preventScroll:true});});
   async function load(){
     try{
       const response=await fetch("/api/elements"+page,{credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"}});
