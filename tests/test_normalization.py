@@ -1,37 +1,35 @@
-"""Check the exact quotient and its source-linked static/standalone guide."""
+"""Check the compact source-linked static and standalone methodology guide."""
 import sys
 from pathlib import Path
-from html.parser import HTMLParser
 import unittest
 
 ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/"scripts"))
-import build,normalization as norm,portfolio_index as idx
+import build,normalization as norm,portfolio_index as idx,pedagogy as ped
 from verify_pedagogy import check
 
 class NormalizationTests(unittest.TestCase):
-    def test_complete_rotation_partition(self):
-        rows=norm.orbit_catalogue()
-        self.assertEqual(tuple((r,len(m)) for r,m in rows),(
-            ("0000",1),("0001",4),("0011",4),("0101",2),("0111",4),("1111",1)))
-        self.assertTrue(norm.check_catalogue(rows))
-        self.assertEqual(sum(len(m) for _,m in rows),16)
-        self.assertEqual("0011".count("1"),"0101".count("1"))
-        self.assertNotIn("0101",dict(rows)["0011"])
-    def test_reject_incomplete_substituted_duplicate_or_noncanonical(self):
-        rows=norm.orbit_catalogue()
-        rep,members=rows[1]
-        for bad in (rows[:-1], rows+(rows[0],), (rows[0],(rep,members[:-1]))+rows[2:],
-                    (rows[0],(rep,members[:-1]+("1111",)))+rows[2:],
-                    (rows[0],(members[-1],members))+rows[2:],
-                    (rows[0],(rep,members+(members[0],)))+rows[2:]):
-            self.assertFalse(norm.check_catalogue(bad))
+    def test_redundant_rotation_example_is_absent(self):
+        data=build.load_catalog();index=idx.load_index()
+        for page in (build.render_normalization(data,index),build.render(data,standalone=True)):
+            for marker in ('Exact example · rotation of four bits','class="normalization-example"',
+                           'data-orbit=','normalization-orbits','Representative 0000, class size'):
+                self.assertNotIn(marker,page)
+        self.assertNotIn('normalization-orbits',ped.topics())
+
+    def test_methodology_and_project_applications_are_retained(self):
+        page=build.render_normalization(build.load_catalog(),idx.load_index())
+        for marker in ('id="normalization-why"','id="normalization-how"','id="normalization-where"',
+                       'Finitize','Normalize','Decide','Certify','Lift only when justified',
+                       'Canonicality:','Methods and certificates','Canonical estate reference'):
+            self.assertIn(marker,page)
+        self.assertEqual(page.count('class="normalization-case"'),10)
     def test_source_bindings_and_routes(self):
         data=build.load_catalog();index=idx.load_index()
         page=build.render_normalization(data,index)
         self.assertEqual((ROOT/"normalization.html").read_text(),page)
         self.assertIn(norm.ESTATE_SOURCE,page)
-        self.assertEqual(page.count('data-orbit='),6)
+        self.assertNotIn('data-orbit=',page)
         check(page)
         self.assertEqual(len(norm.PROJECTS),len(norm.CASES))
         for pid,_,_,_,names in norm.CASES:

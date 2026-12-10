@@ -1,6 +1,5 @@
-"""Source-linked guide to certified finite normalization, with an exact toy quotient."""
+"""Source-linked guide to certified finite normalization."""
 from __future__ import annotations
-from itertools import product
 from html import escape
 import portfolio_index as idx
 import pedagogy as ped
@@ -25,34 +24,6 @@ CASES = (
 )
 PROJECTS = frozenset(c[0] for c in CASES)
 
-def orbit_catalogue():
-    """Enumerate all four-bit strings, choosing the least rotation."""
-    groups = {}
-    for bits in product("01", repeat=4):
-        word = "".join(bits)
-        least = min(word[i:] + word[:i] for i in range(4))
-        groups.setdefault(least, []).append(word)
-    return tuple((rep, tuple(members)) for rep, members in sorted(groups.items()))
-
-def check_catalogue(rows):
-    """Independent finite check using bitwise rotations, not string slicing."""
-    words = {format(n, "04b") for n in range(16)}
-    seen = set()
-    reps = []
-    for rep, members in rows:
-        if not members or rep not in words or set(members) - words or len(members) != len(set(members)):
-            return False
-        n = int(rep, 2)
-        rotations = set()
-        for _ in range(4):
-            rotations.add(format(n, "04b"))
-            n = ((n << 1) & 15) | (n >> 3)
-        if set(members) != rotations or rep != min(rotations) or seen.intersection(members):
-            return False
-        seen.update(members)
-        reps.append(rep)
-    return seen == words and reps == sorted(set(reps))
-
 def esc(value):
     return escape(str(value), quote=True)
 
@@ -75,13 +46,6 @@ def render_section(data, index, *, embedded=False):
           <p class="normalization-limit"><strong>Limit:</strong> {esc(limit)}</p>
           <div class="normalization-sources">{links}</div>
         </li>""")
-    rows = orbit_catalogue()
-    if not check_catalogue(rows):
-        raise ValueError("four-bit rotation catalogue failed independent replay")
-    groups = []
-    for rep, members in rows:
-        chips = "".join(f'<code class="normalization-word{" representative" if w == rep else ""}">{w}</code>' for w in members)
-        groups.append(f'<li class="normalization-orbit" data-orbit="{rep}"><span class="visually-hidden">Representative {rep}, class size {len(members)}; members {", ".join(members)}.</span><div aria-hidden="true">{chips}</div><span class="normalization-size" aria-hidden="true">{len(members)}</span></li>')
     heading = "h2" if embedded else "h1"
     subheading = "h3" if embedded else "h2"
     trail = "" if embedded else '<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html#projects">Index</a><span>/</span><a href="index.html#category-02">02 Evidence policy</a><span>/</span><span id="02.14" aria-current="page">02.14</span></nav>'
@@ -91,11 +55,6 @@ def render_section(data, index, *, embedded=False):
         <span class="kicker">02.14 · Research methodology</span>
         <{heading} id="normalization-title">Certified finite normalization</{heading}>
       </header>
-      <section class="normalization-example" aria-labelledby="normalization-example-title" {ped.describe("normalization-orbits")}>
-        <div class="normalization-example-head"><div><span class="kicker">Exact example · rotation of four bits</span><{subheading} id="normalization-example-title"><span>16</span> states <span aria-hidden="true">→</span><span class="visually-hidden">reduce to</span> <span>6</span> classes</{subheading}></div>{ped.trigger("normalization-orbits")}</div>
-        <ul class="normalization-orbits" aria-label="Complete rotation orbit partition">{''.join(groups)}</ul>
-        <p class="small">Bold = least rotation. All 16 words occur exactly once; class sizes sum to 16. The generated catalogue is replayed independently using bitwise rotations. Here, 0011 and 0101 both have two ones but are not rotations.</p>
-      </section>
       <p class="lede">Remove distinctions that do not matter, without losing the ones that do. Then make the result independently checkable.</p>
       <section class="normalization-section" aria-labelledby="normalization-why">
         <{subheading} id="normalization-why">Why</{subheading}>
@@ -120,7 +79,7 @@ def render_section(data, index, *, embedded=False):
         <details class="note-record normalization-details"><summary>Methods and certificates</summary><div class="note-content">
           <p><strong>Objects:</strong> normal forms, quotients, invariants, matrices, finite automata and antichains.</p>
           <p><strong>Methods:</strong> rewriting, symmetry reduction, state deduplication, exact algebra, SAT and model checking.</p>
-          <p><strong>Canonicality:</strong> N(x) = N(y) exactly when x and y are equivalent; repeating N changes nothing. For the four-bit example the equivalence is rotation, not equal bit count.</p>
+          <p><strong>Canonicality:</strong> N(x) = N(y) exactly when x and y are equivalent; repeating N changes nothing.</p>
           <p><strong>Evidence:</strong> witnesses, contradiction proofs, closure and optimality certificates, inductive invariants and kernel-checked proof terms. Each requires an exact claim, instance and checker.</p>
         </div></details>
       </section>
