@@ -1,0 +1,21 @@
+/* Tiny contextual editing affordance; no layout changes for readers. */
+.ow-editor-toolbar,.ow-editor-pencil,.ow-editor-outline,.ow-editor-note{position:fixed;z-index:2147483000;box-sizing:border-box}
+.ow-editor-toolbar{inset:auto 12px 12px auto;display:flex;align-items:center;gap:4px;padding:4px;background:var(--ow-sheet,#fff);border:1px solid var(--ow-rule,#d9dbe3);border-radius:7px;box-shadow:0 2px 8px #0002}
+.ow-editor-toolbar button,.ow-editor-pencil{display:grid;place-items:center;min-width:30px;height:30px;padding:0 5px;border-radius:5px;border:1px solid var(--ow-rule,#d9dbe3);color:var(--ow-ink,#1c2747);background:var(--ow-kami,#f1cd61);font:700 17px/1 system-ui;cursor:pointer}
+.ow-editor-toggle[aria-pressed=true]{background:var(--ow-crease,#485883);color:#fff}
+.ow-editor-hint{font:.75rem var(--ow-mono,monospace);max-width:150px;color:var(--ow-ink,#1c2747);padding:0 5px}
+.ow-editor-outline{pointer-events:none;border:1px dashed var(--ow-crease,#485883);background:#8894b207;z-index:2147482998}
+.ow-editor-note{max-width:min(270px,calc(100vw - 16px));max-height:130px;overflow:auto;pointer-events:none;padding:7px 10px;background:var(--ow-sheet,#fff);color:var(--ow-ink,#1c2747);border:1px solid var(--ow-rule,#d9dbe3);border-radius:5px;font:400 .85rem/1.4 system-ui;white-space:pre-wrap}
+.ow-editor-toolbar[hidden],.ow-editor-toolbar [hidden],.ow-editor-pencil[hidden],.ow-editor-outline[hidden],.ow-editor-note[hidden]{display:none!important}
+.ow-editor-dialog{width:min(540px,calc(100vw - 24px));max-height:85vh;padding:16px;box-sizing:border-box;overflow:auto;background:var(--ow-sheet,#fff);color:var(--ow-ink,#1c2747);border:1px solid var(--ow-rule,#d9dbe3);border-radius:8px;font:400 1rem/1.45 system-ui;z-index:2147483001}
+.ow-editor-dialog::backdrop{background:#11151f80}
+.ow-editor-dialog h2{margin:0 0 8px;font-family:var(--ow-display,Georgia,serif)}
+.ow-editor-context,.ow-editor-status{font-size:.8rem;overflow-wrap:anywhere;margin:8px 0}
+.ow-editor-form,.ow-editor-fields,.ow-editor-field{display:grid;gap:8px;min-width:0}
+.ow-editor-field{font-size:.85rem;font-weight:500}
+.ow-editor-field :is(input,textarea){width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--ow-rule,#bbb);border-radius:5px;background:var(--ow-sheet,#fff);color:var(--ow-ink,#1c2747);font:400 .94rem/1.4 system-ui;min-width:0}
+.ow-editor-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px}
+.ow-editor-actions button{padding:8px 12px;border:1px solid var(--ow-rule,#bbb);border-radius:5px;background:var(--ow-paper,#f6f6f0);color:var(--ow-ink,#1c2747);font:500 .9rem system-ui;min-height:40px;cursor:pointer}
+.ow-editor-actions .ow-editor-save{background:var(--ow-kami,#f1cd61)}
+.ow-editor-dialog :focus-visible,.ow-editor-pencil:focus-visible,.ow-editor-toolbar :focus-visible{outline:2px solid var(--ow-crease,#485883);outline-offset:2px}
+@media(pointer:coarse){.ow-editor-toolbar button,.ow-editor-pencil{height:40px;min-width:40px}.ow-editor-toolbar{bottom:8px;right:8px}}
