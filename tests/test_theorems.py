@@ -89,7 +89,7 @@ class Theorems(unittest.TestCase):
         self.assertNotIn('T-pisot-h4-hull-cohomology',by['C-pisot-selected']['theorem_ids'])
         self.assertTrue(all(not e['from'].startswith('T-') and not e['to'].startswith('T-') for e in reg['dependencies']))
         self.assertTrue(all('closure not established' in r['status'] for r in by.values() if r['id'].startswith('O-')))
-        home=Document((ROOT/'index.html').read_text()); ids={n.a['id'] for n in home.nodes if 'id' in n.a}
+        home=Document((ROOT/'workspace.html').read_text()); ids={n.a['id'] for n in home.nodes if 'id' in n.a}
         self.assertIn('theorem-register',ids)
         self.assertTrue(set(self.bundle['by_id'])<=ids)
         self.assertEqual(len([n for n in home.nodes if 'data-theorem-statement' in n.a]),len(self.bundle['records']))

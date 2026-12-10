@@ -19,7 +19,7 @@
   const filters = nodes("[data-category-filter]");
   const groups = nodes("[data-index-category]"), areas = nodes("[data-index-area]");
   const other = nodes("[data-index-lookup]");
-  const headerSearch = search || byId("record-search");
+  const headerSearch = byId("workspace-search") || search || byId("record-search");
   let category = "all";
   // Snapshot user-chosen disclosures only when entering filter mode. A reset
   // must not close a category that was open before the query.
@@ -69,9 +69,9 @@
     search.addEventListener("input",applyFilter);
     maturity.addEventListener("change",applyFilter);
     byId("clear-filters").addEventListener("click",resetFilters);
-    const initialQuery=new URLSearchParams(location.search || "").get("q");
+    const initialQuery=new URLSearchParams(location.search || "").get("projectQuery");
     if(initialQuery) search.value=initialQuery.slice(0,200);
-    if(byId("site-search-form")) byId("site-search-form").addEventListener("submit",event=>{
+    if(!byId("workspace-search") && byId("site-search-form")) byId("site-search-form").addEventListener("submit",event=>{
       event.preventDefault(); applyFilter(); byId("projects")?.scrollIntoView({block:"start"});
     });
     applyFilter();

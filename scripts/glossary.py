@@ -242,4 +242,5 @@ def render_section(data, audit, ped, *, standalone=False, embedded=False):
       </details>
       <noscript><p>All definitions are available below; use your browser’s Find command if filters are unavailable.</p></noscript>
       <div class="glossary-terms">{"".join(rows)}</div>
+      <button {ped.describe("glossary-search")} type="button" id="glossary-more" hidden>Show more definitions</button>
     </section>'''

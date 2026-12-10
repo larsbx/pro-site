@@ -61,6 +61,8 @@ class WorkspaceRegisterTests(unittest.TestCase):
         page=(ROOT/"index.html").read_text()
         self.assertIn('<em>I am a mostly unqualified amateur.</em>',page)
         self.assertIn('<p class="subtitle">open workspace</p>',page)
-        for row in reg["records"]:self.assertIn('id="'+row["id"]+'"',page)
+        register=(ROOT/"workspace.html").read_text()
+        for row in reg["records"]:self.assertIn('id="'+row["id"]+'"',register)
+        self.assertNotIn('id="C-pisot-selected"',page)
 
 if __name__=="__main__":unittest.main()

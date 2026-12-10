@@ -6,26 +6,31 @@
   if(!root || !filters) return;
   const by=id=>document.getElementById(id);
   const search=by("glossary-search"),origin=by("glossary-origin"),project=by("glossary-project"),attested=by("glossary-attested");
+  const more=by("glossary-more");
+  let limit=24;
   const terms=Array.from(root.querySelectorAll(".glossary-term"));
   const normalize=s=>String(s||"").normalize("NFKC").toLocaleLowerCase("en").replace(/\s+/gu," ").trim();
   const index=terms.map(el=>({el,search:normalize(el.dataset.search),projects:el.dataset.projects.split(" ")}));
   const known=(select,v)=>Array.from(select.options).some(x=>x.value===v);
   function apply(){
     const query=normalize(search.value).split(" ").filter(Boolean);
-    let visible=0;
+    let visible=0, matched=0;
     for(const t of index){
       const match=query.every(q=>t.search.includes(q)) &&
         (origin.value==="all" || t.el.dataset.origin===origin.value) &&
         (project.value==="all" || t.projects.includes("*") || t.projects.includes(project.value)) &&
         (attested.value==="all" || t.el.dataset.observed===attested.value);
-      t.el.hidden=!match;
-      if(match)visible++;
+      if(match)matched++;
+      const show=match && matched<=limit;
+      t.el.hidden=!show;
+      if(show)visible++;
     }
-    by("glossary-count").textContent=visible+" of "+terms.length+" definitions";
+    by("glossary-count").textContent=matched+" of "+terms.length+" definitions · "+visible+" shown";
+    if(more)more.hidden=visible>=matched;
     by("glossary-empty").hidden=visible!==0;
   }
   function reset(){
-    search.value="";origin.value=project.value=attested.value="all";apply();
+    search.value="";origin.value=project.value=attested.value="all";limit=24;apply();
   }
   function reveal(hash){
     let id;
@@ -33,7 +38,7 @@
     if(!id.startsWith("term-")) return;
     const term=terms.find(n=>n.id===id);
     if(!term)return;
-    if(term.hidden)reset();
+    if(term.hidden){reset();limit=Math.max(limit,terms.indexOf(term)+1);apply();}
     term.open=true;
     term.scrollIntoView?.({block:"start"});
   }
@@ -42,8 +47,10 @@
   if(known(origin,params.get("origin")))origin.value=params.get("origin");
   if(known(attested,params.get("matched")))attested.value=params.get("matched");
   if(params.has("term"))search.value=params.get("term").slice(0,200);
-  search.addEventListener("input",apply);
-  [origin,project,attested].forEach(el=>el.addEventListener("change",apply));
+  const changed=()=>{limit=24;apply();};
+  search.addEventListener("input",changed);
+  [origin,project,attested].forEach(el=>el.addEventListener("change",changed));
+  more?.addEventListener("click",()=>{const prior=terms.filter(t=>!t.hidden).length;limit+=24;apply();terms.filter(t=>!t.hidden)[prior]?.querySelector("summary")?.focus();});
   by("glossary-reset").addEventListener("click",reset);
   filters.hidden=false;
   apply();

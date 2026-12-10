@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib, html, json, re, tomllib
 import theorems as th
+import pedagogy as ped
 import portfolio_index as idx
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -110,11 +111,16 @@ def build(data, snapshot=None):
         seen.add(key)
     return {"version":1,"records":list(records.values()),"dependencies":edges}
 
-def render(data, reg, *, standalone=False):
+def render(data, reg, *, standalone=False, dedicated=False):
     esc=lambda s:html.escape(str(s),quote=True)
     byid={r["id"]:r for r in reg["records"]}
+    projects={p["id"]:p for p in data["projects"]}
+    def title(r):
+        return projects[r["project"]]["title"]+" — next step" if r["id"].startswith("O-") and r["title"]=="Reviewed next step" else r["title"]
+    def attrs(r):
+        return f'class="workspace-row" data-register-row data-kind="{esc(r["kind"])}" data-project="{esc(r["project"])}" data-freshness="{esc(r["freshness"])}" data-search="{esc(" ".join([r["id"],title(r),r["statement"],r["status"],projects[r["project"]]["title"]]))}"' if dedicated else ""
     def link(rid):
-        return f'<a href="#{esc(rid)}">{esc(byid[rid]["title"])} ({esc(rid)})</a>'
+        return f'<a href="#{esc(rid)}">{esc(title(byid[rid]))} ({esc(rid)})</a>'
     def sources(rows):
         return " · ".join(f'<a href="{esc(s["url"])}">{esc(s["label"])}</a>' for s in rows)
     def item(r):
@@ -122,7 +128,7 @@ def render(data, reg, *, standalone=False):
             theorem=th.bundle()["by_id"][r["id"]]
             e=idx.lookup(idx.load_index(),"project",r["project"])[2]
             href=("" if standalone else idx.href_for(e))+"#"+th.anchor(theorem)
-            return (f'<details class="theorem-register-entry" id="{esc(r["id"])}"><summary><strong>{esc(r["title"])}</strong> · {esc(r["project"])} · {esc(r["status"])}</summary>'
+            return (f'<details {attrs(r) if dedicated else 'class="theorem-register-entry"'} id="{esc(r["id"])}"><summary><strong>{esc(title(r))}</strong><span class="register-meta">{esc(projects[r["project"]]["title"])} · {esc(r["status"])} · {esc(r["freshness"])}</span></summary>'
                     f'<p><code>{esc(r["id"])}</code> · {esc(r["freshness"])} · <a href="{esc(href)}">Project record</a></p>'
                     +th.render(theorem,ident="register-"+r["id"],heading="h3")+'</details>')
         incoming=[e for e in reg["dependencies"] if e["to"]==r["id"]]
@@ -134,9 +140,27 @@ def render(data, reg, *, standalone=False):
         if not deps: deps="<p>No explicit dependency edge recorded.</p>"
         related=r.get("theorem_ids",[])
         theorem_links=('<div class="theorem-related"><strong>Mathematical statements:</strong>'+"".join(f'<a href="#{esc(t)}">{esc(byid[t]["title"])}</a>' for t in related)+'</div>') if related else ""
-        return f'<details id="{esc(r["id"])}"><summary><strong>{esc(r["title"])}</strong> · {esc(r["project"])} · {esc(r["status"])}</summary><p><code>{esc(r["id"])}</code> · {esc(r["freshness"])}</p><p>{esc(r["statement"])}</p>{theorem_links}<p>Scope: {esc(r["scope"])}</p><p>{esc(r.get("novelty","No priority claim"))}</p>{deps}<p>Evidence: {sources(r["sources"])}</p></details>'
+        statement=r["statement"]
+        brief=statement if len(statement)<=240 else statement[:237].rsplit(" ",1)[0]+"…"
+        project_url=(("#project-"+r["project"]) if standalone else idx.href_for(idx.lookup(idx.load_index(),"project",r["project"])[2]))
+        preview=(f'<span class="register-preview">{esc(brief)}</span><span class="register-meta">{esc(projects[r["project"]]["title"])} · {esc(r["status"])} · {esc(r["freshness"])} · {len(incoming)} recorded incoming relationships</span>' if dedicated else f' · {esc(r["project"])} · {esc(r["status"])}')
+        return f'<details {attrs(r)} id="{esc(r["id"])}"><summary><strong>{esc(title(r))}</strong>{preview}</summary><p><code>{esc(r["id"])}</code> · {esc(r["freshness"])}</p><p>{esc(r["statement"])}</p>{theorem_links}<p><strong>Scope / acceptance boundary:</strong> {esc(r["scope"])}</p><p><a href="{esc(project_url)}">Project record</a> · <a href="#{esc(r["id"])}">Permalink</a></p><p>{esc(r.get("novelty","No priority claim"))}</p>{deps}<p>Evidence: {sources(r["sources"])}</p></details>'
     sections=[]
-    for kind,title in [("contribution","Contribution register"),("theorem","Theorem register"),("obligation","Proof obligation & next-step register"),("context","Source inputs and assumption sets")]:
+    for kind,heading in [("contribution","Contribution register"),("theorem","Theorem register"),("obligation","Proof obligation & next-step register"),("context","Source inputs and assumption sets")]:
         rows=[r for r in reg["records"] if r["kind"]==kind]
-        sections.append(f'<section id="{kind}-register"><h2>{title} ({len(rows)})</h2>'+('<details open>' if kind=="theorem" else '<details>')+'<summary>Browse records</summary>'+"".join(item(r) for r in rows)+"</details></section>")
+        if dedicated:
+            sections.append(f'<section class="register-section" data-register-section="{kind}" id="{kind}-register"><h2>{heading} ({len(rows)})</h2>'+''.join(item(r) for r in rows)+'</section>')
+        else:
+            sections.append(f'<section id="{kind}-register"><h2>{heading} ({len(rows)})</h2>'+('<details open>' if kind=="theorem" else '<details>')+'<summary>Browse records</summary>'+ "".join(item(r) for r in rows)+"</details></section>")
+    if dedicated:
+        options=''.join(f'<option value="{esc(pid)}">{esc(p["title"])}</option>' for pid,p in projects.items())
+        kindoptions=''.join(f'<option value="{kind}">{label}</option>' for kind,label in [('obligation','Next steps'),('contribution','Contributions'),('theorem','Theorems'),('context','Source inputs / assumptions')])
+        freshoptions=''.join(f'<option>{esc(f)}</option>' for f in sorted({r['freshness'] for r in reg['records']}))
+        return ('<section id="workspace-register" class="workspace-register"><h1>Research registers</h1><p class="small">Source-attributed records. Next steps include engineering and mathematical obligations; no implied proof closure or historical priority.</p>'
+                f'<div {ped.describe("register-search")} class="register-filters" id="register-filters" hidden><label for="register-query">Find a record<input id="register-query" type="search" placeholder="Title, ID or subject"></label>'
+                '<label for="register-kind">Record type<select id="register-kind"><option value="all">All records</option>'+kindoptions+'</select></label>'
+                '<label for="register-project">Project<select id="register-project"><option value="all">All projects</option>'+options+'</select></label>'
+                '<label for="register-freshness">Source freshness<select id="register-freshness"><option value="all">All states</option>'+freshoptions+'</select></label>'
+                f'<div class="ped-inline"><button type="button" id="register-reset">Reset</button>{ped.trigger("register-search")}</div></div><p role="status" id="register-count" aria-live="polite" hidden></p>'
+                +''.join(sections)+f'<button {ped.describe("register-search")} id="register-more" type="button" hidden>Show more records</button></section>')
     return '<section id="workspace-register"><details><summary><strong>Workspace registers</strong></summary><p>Reviewed catalogue entries and upstream-reported records. A next step is not necessarily a mathematical proof obligation. The theorem register displays scoped statements; Lean evidence and its limits are available on demand. Incoming edges retain upstream relationship types; only declared prerequisites or implicative edges indicate dependencies, not established proofs. Novelty and closure require independent review.</p><p><a href="#contribution-register">Contributions</a> · <a href="#theorem-register">Theorems</a> · <a href="#obligation-register">Obligations</a></p>'+"".join(sections)+"</details></section>"

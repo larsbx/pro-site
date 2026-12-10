@@ -86,7 +86,7 @@ def main():
                 verify_popup(page,record,keyboard=(i%2==0),close=('outside' if i==0 else 'button' if i%2 else 'Escape'));cases+=1
             # The same theorem is a stable first-class register entry.
             result=catalog['by_id']['T-pisot-family-spectrum']
-            page.goto(base+'/index.html#C-pisot-selected',wait_until='load')
+            page.goto(base+'/workspace.html#C-pisot-selected',wait_until='load')
             link=page.locator('#C-pisot-selected a[href="#'+result['id']+'"]')
             link.click(); page.wait_for_function("() => location.hash.startsWith('#T-')")
             page.locator('#'+result['id']+'[open]').wait_for()

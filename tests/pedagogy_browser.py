@@ -149,6 +149,8 @@ def main():
             desktop=ctx(viewport={"width":1440,"height":900})
             page=desktop.new_page()
             page.goto(base+"/index.html")
+            page.locator("#labs-view>summary").click()
+            page.locator("#directory-view>summary").click()
             expect(page.locator("html")).to_have_class(re.compile(r"\bped-help-ready\b"))
             for name in ("substitution","field-orbit","evidence-gate"):
                 page.locator("#demo-"+name+">summary").click()
@@ -207,6 +209,8 @@ def main():
                 expect(a.locator(".atlas-gates")).to_contain_text("Not emitted")
                 no_overflow(page)
                 if route=="21.14":
+                    page.locator(".atlas-snapshot-more > summary").click()
+                    coverage(page,seen)
                     a.get_by_label("Circle scope",exact=True).select_option("g:1")
                     a.locator('[data-ped-help="atlas-circle"]').click()
                     assert page.evaluate("""()=>{
@@ -215,6 +219,10 @@ def main():
                     }"""),"Leave both linked atlas views visible at desktop width"
                     page.screenshot(path=str(args.out/"atlas-help-desktop.png"))
                     page.keyboard.press("Escape")
+            page.goto(base+"/normalization.html")
+            coverage(page,seen);no_overflow(page)
+            page.goto(base+"/workspace.html")
+            coverage(page,seen);no_overflow(page)
             page.goto(base+"/glossary.html")
             page.locator(".glossary-audit > summary").click()
             expect(page.locator('[data-ped-help="glossary-data"]')).to_be_visible()
@@ -266,6 +274,7 @@ def main():
                     ("demos/guided/gridlock-city.html","city-camera"),
                 ):
                     mp.goto(base+"/"+route)
+                    if key=="register-groups": mp.locator("#directory-view>summary").click()
                     no_overflow(mp);help_target_sizes(mp,44)
                     check_help(mp,mp.locator('[data-ped-help="'+key+'"]:visible').first,key,method="tap",dismiss="button")
                 mobile.close()
