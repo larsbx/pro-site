@@ -11,6 +11,43 @@
     if (value !== undefined) el.textContent = value;
     return el;
   };
+  // The OW mark is a playful, gesture-triggered sound. Serve the tiny local
+  // clip on normal pages; the embedded copy keeps the one-file review offline.
+  const brand=typeof Audio==="function"?document.querySelector(".site-header .brand"):null;
+  if(brand){
+    const inlineOW="data:audio/mpeg;base64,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zGakpsyqrWidqHae/LZFP3p6/h3/+6uu1FHHiEOQw1icZxIM3EksXv/zoMT1T2wWqd+cwSA1WjVPEpdHZVXjO5TelMtoP/////////////8Ybn3/l/XfrWJ+ITkYjF53L1uKTcvdmccKliUPRJyom+0WdGNUL+1XZlj6vzBVEXUtd8tuuAYCAhVWBgISGAhR+GAgEDR4sHAaBoqCo87EobEp2Co8FToiPSpYGlHpY8Ij3yp1GCo8Nfp5Y8WwaUDX4KrO1nf9/ESg7nv5U6VVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DE4xQQSnG/wwAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==";
+    const src=document.currentScript?.src;
+    const sound=new Audio(src?new URL("ow.mp3",src).href:inlineOW);
+    sound.preload="auto";
+    let pending=null;
+    function playOW(event){
+      if(event.type==="auxclick"&&event.button!==1)return;
+      if(event.defaultPrevented)return;
+      if(pending){pending.cancel();pending=null;}
+      const destination=new URL(brand.href,location.href);
+      const samePage=destination.origin===location.origin&&destination.pathname===location.pathname&&destination.search===location.search;
+      const ordinary=event.type==="click"&&event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey&&!brand.target&&!brand.hasAttribute("download");
+      let go=()=>{};
+      if(ordinary&&!samePage){
+        event.preventDefault();
+        let timer;
+        const cancel=()=>{clearTimeout(timer);sound.removeEventListener("ended",go);sound.removeEventListener("error",go);};
+        go=()=>{if(pending?.cancel!==cancel)return;cancel();pending=null;location.assign(destination.href);};
+        pending={cancel};
+        sound.addEventListener("ended",go,{once:true});
+        sound.addEventListener("error",go,{once:true});
+        // Never trap a user on the page if audio is blocked or unavailable.
+        timer=setTimeout(go,900);
+      }
+      try{
+        sound.pause();sound.currentTime=0;
+        const playback=sound.play();
+        if(playback?.catch)playback.catch(go);
+      }catch(_){go();}
+    }
+    brand.addEventListener("click",playOW);
+    brand.addEventListener("auxclick",playOW);
+  }
   if (!M) return;
   nodes("[data-enhance]").forEach(el => { el.hidden = false; });
 
