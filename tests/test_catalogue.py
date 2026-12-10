@@ -201,7 +201,7 @@ class CatalogueTests(unittest.TestCase):
 
     def test_compact_default_copy(self):
         # Bound the first reading surface, not the available research detail.
-        # Six short spotlight links plus nine collapsed subject groups;
+        # Four short spotlight links plus nine collapsed subject groups;
         # all evidence prose and the 35 new records remain disclosed on demand.
         # Permit ten additional words for the new profile and register navigation.
         self.assertLessEqual(VisibleCopy().count((ROOT/"index.html").read_text()),460)
@@ -221,7 +221,8 @@ class CatalogueTests(unittest.TestCase):
             article=home[start:home.index("</article>",start)]
             page=(ROOT/"records"/(record["id"]+".html")).read_text()
             start=page.index('<article class="record-document"')
-            lead=page[start:page.index("<h1>",start)]
+            lead=page[page.index('id="project-visuals"',start):page.index('id="project-result"',start)]
+            self.assertLess(page.index("<h1>",start),page.index('id="project-visuals"',start))
             ds=build.project_visual_ids(p)
             if ds:
                 count+=1
@@ -311,9 +312,10 @@ class CatalogueTests(unittest.TestCase):
             self.assertTrue({s["url"] for s in p["sources"]}<=set(page.hrefs))
         all_pages[ROOT/"glossary.html"]=Markup().parse((ROOT/"glossary.html").read_text())
         allowed.update(s["url"] for s in glossary.load()["sources"].values() if "url" in s)
+        all_pages[ROOT/"workspace.html"]=Markup().parse((ROOT/"workspace.html").read_text())
         all_pages[ROOT/"normalization.html"]=Markup().parse((ROOT/"normalization.html").read_text())
         allowed.add(norm.ESTATE_SOURCE)
-        self.assertEqual(len(all_pages),len(self.data["projects"])+3)
+        self.assertEqual(len(all_pages),len(self.data["projects"])+4)
         for path,page in all_pages.items():
             self.assertEqual(len(page.ids),len(set(page.ids)),path)
             self.assertEqual(page.headings.count("h1"),1,path)

@@ -18,9 +18,10 @@ function harness({query="",hash=""}={}){
     addEventListener(type,cb){this.events[type]=cb;}
     fire(type){this.events[type]?.();}
     scrollIntoView(){this.scrolled=true;}
+    querySelector(){return {focus(){}};}
   }
   function add(id,dataset){const e=new E(id,dataset);nodes.set(id,e);return e;}
-  for(const k of ["glossary","glossary-filters","glossary-search","glossary-origin","glossary-project","glossary-attested","glossary-count","glossary-empty","glossary-reset"])add(k);
+  for(const k of ["glossary","glossary-filters","glossary-search","glossary-origin","glossary-project","glossary-attested","glossary-count","glossary-empty","glossary-reset","glossary-more"])add(k);
   for(const k of ["origin","project","attested"]){
     const id="glossary-"+k,e=nodes.get(id);
     e.value="all";e.options=doc.querySelector("#"+id).querySelectorAll("option").map(o=>({value:o.getAttribute("value")}));
@@ -64,7 +65,8 @@ test("origin, context and observation filters compose; reset and empty result wo
   h.get("search").value="no-such-definition-xyz";h.get("search").fire("input");
   assert.equal(h.visible().length,0);assert.equal(h.get("empty").hidden,false);
   h.get("reset").fire("click");
-  assert.equal(h.visible().length,registry.entries.length);assert.equal(h.get("empty").hidden,true);
+  assert.equal(h.visible().length,24);assert.equal(h.get("empty").hidden,true);
+  h.get("more").fire("click");assert.equal(h.visible().length,48);
 });
 test("aliases are case insensitive, term fragments reveal hidden targets, project links set context",()=>{
   const h=harness({query:"?project=traffic&term=C1",hash:"#term-mandelbrot-c1"});
@@ -80,5 +82,5 @@ test("aliases are case insensitive, term fragments reveal hidden targets, projec
 });
 test("invalid filter requests or malformed fragments are harmless",()=>{
   const h=harness({query:"?origin=invalid&project=invalid&matched=invalid",hash:"#%AA"});
-  assert.equal(h.visible().length,registry.entries.length);
+  assert.equal(h.visible().length,24);
 });

@@ -19,6 +19,7 @@ index=idx.validate_index(idx.load_index(),data)
 pages=ROOT/"src/generated/pages"
 (pages/"records").mkdir(parents=True,exist_ok=True)
 (pages/"index.html").write_text(build.render(data,astro=True),encoding="utf-8")
+(pages/"workspace.html").write_text(build.render_workspace(data,index),encoding="utf-8")
 (pages/"glossary.html").write_text(build.render_glossary(data,index),encoding="utf-8")
 (pages/"normalization.html").write_text(build.render_normalization(data,index),encoding="utf-8")
 for _,_,e in idx.entries(index):

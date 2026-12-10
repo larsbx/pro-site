@@ -139,7 +139,7 @@ test("verification gate controls retain stale and refused outcomes",()=>{
 });
 
 test("number lookup, auxiliary records, cross-page query and slash search",()=>{
-  const r=rig("?q=11.11");
+  const r=rig("?projectQuery=11.11");
   assert.equal(r.get("result-count").textContent,"1 of "+data.projects.length+" projects");
   assert.equal(r.get("project-pisot").hidden,false);
   assert.equal(r.cards.filter(c=>!c.hidden).length,1);
@@ -153,11 +153,11 @@ test("number lookup, auxiliary records, cross-page query and slash search",()=>{
   assert.equal(r.get("project-pisot").hidden,false);
   assert.equal(r.get("project-pisot").detail,null);
   r.document.fire("keydown",{key:"/",target:{}});
-  assert.equal(r.get("project-search").focused,true);
+  assert.equal(r.get("workspace-search").focused,true);
   r.change("project-search","21.11");
   assert.equal(r.get("project-lean-goose").hidden,false);
-  r.get("site-search-form").fire("submit");
-  assert.equal(r.get("projects").scrolled,true);
+  // Global submit belongs to workspace-ux.js; browser acceptance covers it.
+  assert.equal(r.get("project-lean-goose").hidden,false);
 });
 
 test("compact index retains deep keyword lookup and opens auxiliary records",()=>{

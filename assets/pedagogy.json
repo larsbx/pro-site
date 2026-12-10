@@ -1,8 +1,8 @@
 {
   "register-search": {
     "title": "Find by ID or keyword",
-    "what": "Search the numbered register by an exact ID (such as 44.13) or words; Find shows the results, and / focuses search.",
-    "why": "Permanent IDs let you revisit work; matching subject groups expand automatically."
+    "what": "Search all public workspace records by exact ID (such as 44.13) or words. Results appear as you type; / focuses global search. Local filters narrow the current register.",
+    "why": "Permanent IDs let you revisit work. Search results distinguish projects, research records, labs and glossary terms; local filters preserve the source evidence."
   },
   "register-discipline": {
     "title": "Discipline filter",

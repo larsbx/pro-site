@@ -29,10 +29,11 @@ def set_range(page, selector, value):
     page.locator(selector).evaluate("(element, val) => { element.value = String(val); element.dispatchEvent(new Event('input',{bubbles:true})); element.dispatchEvent(new Event('change',{bubbles:true})); }",value)
 
 def check_catalogue(page):
+    if not page.locator("#directory-view").evaluate("e=>e.open"): page.locator("#directory-view>summary").click()
     expect(page.locator("#result-count")).to_have_text(f"{N} of {N} projects")
     assert page.locator(".project-card:not([hidden])").count()==N
     assert page.locator(".project-card:visible").count()<N
-    expect(page.locator("#contributions .contribution-link:visible")).to_have_count(6)
+    expect(page.locator("#contributions .contribution-link:visible")).to_have_count(4)
     page.locator(".more-contributions>summary").click()
     expect(page.locator("#contributions .contribution-link:visible")).to_have_count(12)
     page.locator(".more-contributions>summary").click()
@@ -86,6 +87,7 @@ def check_catalogue(page):
     page.locator("#clear-filters").click()
 
 def check_demos(page):
+    if not page.locator("#labs-view").evaluate("e=>e.open"): page.locator("#labs-view>summary").click()
     for selector in ("#demo-substitution","#demo-field-orbit","#demo-evidence-gate"):
         if not page.locator(selector).evaluate("e => e.open"):
             page.locator(selector+" > summary").click()
@@ -164,6 +166,7 @@ def main():
             expect(page.get_by_role("heading",level=1)).to_have_text("Lars Bendixen")
             assert_width(page,"desktop")
             page.screenshot(path=str(output/"desktop.png"))
+            page.locator("#directory-view>summary").click()
             page.locator("#projects").scroll_into_view_if_needed()
             page.screenshot(path=str(output/"catalogue.png"))
             check_catalogue(page)
@@ -172,6 +175,7 @@ def main():
             expect(page.locator(".record-document .project-limit")).to_contain_text("essential surjective realizations")
             assert "blob/" in page.locator(".project-result .evidence-links a").first.get_attribute("href")
             page.go_back()
+            if not page.locator("#directory-view").evaluate("e=>e.open"): page.locator("#directory-view>summary").click()
             assert page.locator(".project-card.has-visual").count()==8
             expect(page.locator("#project-pisot .entry-visual")).to_be_visible()
             page.locator("#project-pisot .entry-visual").click()
@@ -185,11 +189,11 @@ def main():
             assert "blob/" in page.locator(".source-list a").first.get_attribute("href")
             expect(page.locator(".breadcrumbs")).to_contain_text("11.11")
             assert_width(page,"numbered record")
-            page.locator("#record-search").fill("21.11")
-            page.locator("#site-search-form button[type=submit]").click()
-            expect(page.locator("#project-lean-goose")).to_be_visible()
-            expect(page.locator("#result-count")).to_have_text(f"1 of {N} projects")
-            page.locator("#clear-filters").click()
+            page.locator("#workspace-search").fill("21.11")
+            page.locator("#workspace-search-list a").first.click()
+            expect(page.locator(".record-document#project-lean-goose")).to_be_visible()
+            page.goto(origin+"/index.html")
+            page.locator("#labs-view>summary").click()
             page.locator("#lab").scroll_into_view_if_needed()
             check_demos(page)
             page.locator("#demo-substitution").screenshot(path=str(output/"substitution.png"))
@@ -198,6 +202,7 @@ def main():
                 page.set_viewport_size({"width":w,"height":h})
                 page.goto(origin+"/index.html")
                 assert_width(page,f"portfolio {w}px")
+                page.locator("#directory-view>summary").click()
                 page.locator("#category-17>summary").click()
                 expect(page.locator("#project-arborescent-tangles")).to_be_visible()
                 assert_width(page,f"expanded subject group {w}px")
@@ -208,6 +213,7 @@ def main():
                 assert_width(page,f"expanded project {w}px")
             page.set_viewport_size({"width":1280,"height":900})
             page.goto((ROOT/"index.html").as_uri())
+            page.locator("#directory-view>summary").click()
             expect(page.locator("#project-search")).to_be_visible()
             check_demos(page)
             print("Portfolio: HTTP and local file; 1440, 768, 390, 320px; filters, keyboard links and demos passed.")
@@ -244,6 +250,7 @@ def main():
             page=nojs.new_page()
             page.goto(origin+"/index.html")
             assert page.locator(".project-card:visible").count()<N
+            page.locator("#directory-view>summary").click()
             for summary in page.locator(".directory-disclosure>summary").all():summary.click()
             assert page.locator(".project-card:visible").count()==N
             assert not page.locator("#project-search").is_visible()
