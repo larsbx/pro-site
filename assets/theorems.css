@@ -70,3 +70,11 @@
 .lean-dialog {border-color:var(--ow-rule);border-radius:var(--ow-panel-radius)}
 .lean-dialog::backdrop {background:#11151f80}
 .lean-dialog-header button {border-color:var(--ow-rule)}
+
+/* A compact local table of contents for the featured PSC statements. */
+.psc-featured { min-width:0; padding:14px 0; border-block:1px solid var(--line); }
+.psc-featured h3 { margin:0 0 8px; font-size:1rem; }
+.psc-featured ol { margin:0; padding-inline-start:1.6rem; display:grid; gap:7px; }
+.psc-featured li { min-width:0; overflow-wrap:anywhere; }
+.theorem-motivation,.theorem-mechanism { margin:0; line-height:1.55; font-size:.91rem; }
+.theorem-statement[data-featured-rank] { border-left-width:4px; }

@@ -92,11 +92,11 @@ class CatalogueTests(unittest.TestCase):
         mutations=[
             lambda d:d["projects"][0].update(visibility="private"),
             lambda d:d["projects"][0]["sources"][0].update(url="https://example.com/private"),
-            lambda d:d["projects"][0]["sources"][0].update(url=d["projects"][0]["sources"][0]["url"].replace(d["projects"][0]["revision"],"main")),
+            lambda d:d["projects"][0]["sources"][0].update(url=d["projects"][0]["sources"][0]["url"].replace(d["projects"][0]["sources"][0]["revision"],"main")),
             lambda d:d["projects"][0]["sources"][0].update(url=d["projects"][0]["sources"][0]["url"].replace(d["projects"][0]["repo"],"larsbx/other-repository")),
             lambda d:d["projects"][0]["claims"][0].update(sources=["unknown-id"]),
             lambda d:d["projects"][0].update(highlight_sources=[]),
-            lambda d:d["projects"][0]["sources"][-2].pop("state"),
+            lambda d:next(s for s in d["projects"][0]["sources"] if s["id"]=="h4-run").pop("state"),
             lambda d:d["projects"][1].update(id=d["projects"][0]["id"]),
             lambda d:d["projects"][0].update(overview=["Too short"]),
             lambda d:d["projects"][0].update(revision="main"),

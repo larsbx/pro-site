@@ -51,6 +51,19 @@ def build(data, snapshot=None):
         related=[r["id"] for r in by_project[pid] if r["claim_title"] in claim_titles]
         add(dict(base,id="C-"+pid+"-selected",kind="contribution",title=c["title"],statement=p["highlight"],scope=p["scope_note"],status=c["kind"],novelty="Priority not established",theorem_ids=related,sources=[s[x] for x in c["sources"]]))
         add(dict(base,id="O-"+pid+"-next",kind="obligation",title="Reviewed next step",statement=p["next"],scope=p["boundary"],status="reviewed next step — closure not established",sources=[x for x in p["sources"] if "blob_sha" in x]))
+        if pid=="pisot":
+            for meta in mathematics["psc"].values():
+                theorem=mathematics["by_id"][meta["theorem_id"]]
+                record=dict(base,id=meta["id"],kind="contribution",title=theorem["title"],
+                            statement=meta["summary"],scope=theorem["scope"],
+                            status=th.STATUSES[theorem["proof_status"]][0],novelty="Candidate contribution; priority not established",
+                            theorem_ids=[theorem["id"]],sources=th.source_rows(theorem,mathematics["sources"]),
+                            featured_rank=meta["featured_rank"])
+                if record["id"]=="C-pisot-selected":
+                    # Preserve the existing selected contribution ID, scope, and historical sources.
+                    records[record["id"]].update(featured_rank=meta["featured_rank"])
+                else:
+                    add(record)
         for theorem in by_project[pid]:
             # Reviewed statements are not inferred implication edges or
             # status promotions from an upstream manifest.

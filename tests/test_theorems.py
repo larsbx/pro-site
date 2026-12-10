@@ -37,10 +37,10 @@ class Theorems(unittest.TestCase):
     def test_all_reviewed_theorem_claims_have_actual_statements(self):
         expected={(p['id'],c['title']) for p in self.data['projects'] for c in p['claims'] if c['kind']=='theorem'}
         self.assertEqual({(r['project'],r['claim_title']) for r in self.bundle['records']},expected)
-        self.assertEqual(len(expected),20)
-        self.assertEqual(len(self.bundle['records']),32)
+        self.assertEqual(len(expected),34)
+        self.assertEqual(len(self.bundle['records']),46)
         self.assertEqual(Counter(r['proof_status'] for r in self.bundle['records']),{
-            'lean':20,'archived-lean':1,'partial-lean':3,'manuscript':4,'manuscript-imports':3,'manuscript-review':1})
+            'lean':21,'archived-lean':2,'partial-lean':8,'manuscript':4,'manuscript-imports':6,'manuscript-review':1,'computer-assisted':4})
         for r in self.bundle['records']:
             self.assertTrue(any('display' in b for b in r['statement']))
             self.assertTrue(r['scope'] and r['formalization_note'])
@@ -50,6 +50,33 @@ class Theorems(unittest.TestCase):
         self.assertIn('neither side',eq['scope'])
         self.assertEqual(self.bundle['by_id']['T-pisot-h4-hull-cohomology']['proof_status'],'archived-lean')
         self.assertEqual(self.bundle['by_id']['T-arithmetic-bicycle-surjective-tower']['proof_status'],'partial-lean')
+
+    def test_psc_register_featured_and_evidence_boundaries(self):
+        entries=list(self.bundle['psc'].values())
+        self.assertEqual(len(entries),16)
+        self.assertEqual([e['featured_rank'] for e in entries],list(range(1,9))+[0]*8)
+        by={r['id']:r for r in wr.build(self.data)['records']}
+        for e in entries:
+            self.assertEqual(by[e['id']]['theorem_ids'],[e['theorem_id']])
+            self.assertEqual(by[e['id']]['featured_rank'],e['featured_rank'])
+        page=Document((ROOT/'records'/'11.11.html').read_text())
+        cards=[n for n in page.nodes if n.a.get('data-theorem-statement')]
+        self.assertEqual([n.a.get('data-featured-rank') for n in cards],
+                         [str(i) for i in range(1,9)]+[None]*8)
+        for node in cards:
+            children=list(descendants(node))
+            order=[n.a.get('class') for n in children]
+            self.assertLess(order.index('theorem-motivation'),order.index('theorem-math'))
+            self.assertLess(order.index('theorem-math'),order.index('theorem-mechanism'))
+        for r in self.bundle['records']:
+            if r['project']=='pisot' and r['proof_status'] in ('computer-assisted','manuscript-imports'):
+                self.assertFalse(r['lean'])
+        for change in ('duplicate','rank','missing'):
+            payload={'version':1,'records':copy.deepcopy(entries)}
+            if change=='duplicate':payload['records'][1]['id']=payload['records'][0]['id']
+            elif change=='rank':payload['records'][1]['featured_rank']=1
+            else:payload['records'].pop()
+            with self.assertRaises(ValueError):th.psc_contributions(self.bundle['records'],payload)
 
     def test_mathml_coverage_and_exact_annotations(self):
         self.assertEqual(set(self.bundle['math']),th.expressions(self.bundle['records']))
@@ -95,16 +122,18 @@ class Theorems(unittest.TestCase):
         self.assertEqual(len([n for n in home.nodes if 'data-theorem-statement' in n.a]),len(self.bundle['records']))
 
     def test_reject_omission_substitution_stale_or_fabricated_proofs(self):
+        family=lambda c:next(r for r in c['records'] if r['id']=='T-pisot-family-spectrum')
+        archived=lambda c:next(r for r in c['records'] if r['id']=='T-pisot-h4-hull-cohomology')
         mutations=[
             lambda c,s,m:c['records'].pop(0),
             lambda c,s,m:c['records'].append(copy.deepcopy(c['records'][0])),
             lambda c,s,m:c['records'][0].update(claim_title='Not a source claim'),
             lambda c,s,m:next(iter(s['sources'].values())).update(revision='a'*40),
             lambda c,s,m:next(iter(s['sources'].values())).update(raw='fabricated theorem'),
-            lambda c,s,m:c['records'][0]['lean'][0].update(name='Psc.Fabricated'),
-            lambda c,s,m:c['records'][0]['lean'][0].update(end_line=46),
-            lambda c,s,m:c['records'][0].update(lean=[]),
-            lambda c,s,m:c['records'][1].update(proof_status='lean'),
+            lambda c,s,m:family(c)['lean'][0].update(name='Psc.Fabricated'),
+            lambda c,s,m:family(c)['lean'][0].update(end_line=46),
+            lambda c,s,m:family(c).update(lean=[]),
+            lambda c,s,m:archived(c).update(proof_status='lean'),
             lambda c,s,m:next(r for r in c['records'] if r['proof_status']=='partial-lean').update(proof_status='lean'),
             lambda c,s,m:c['records'][0]['statement'][1].update(display='0=1'),
             lambda c,s,m:m['expressions'].pop(),

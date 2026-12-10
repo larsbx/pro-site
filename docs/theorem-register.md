@@ -139,3 +139,13 @@ new lexical glossary audit; existing project terminology and the new help
 topics retain the earlier lexical audit contract. Source snapshots, original
 visuals, noindex policy, and source-only publication boundary are retained.
 This work updates the existing review branch, not the live Site or main.
+
+## PSC expansion (December 10, 2026)
+
+The [PSC contribution register](psc-contributions.md) extends the initial
+coverage by 14 statements; 46 total statements now cover 34 catalogue
+theorem claims. The two existing PSC statement identities remain. The
+additional `computer-assisted` status explicitly distinguishes an exact
+finite or parametric certificate from a matched Lean declaration. The
+source validator accepts pinned LaTeX manuscripts as mathematical evidence
+as well as Markdown and Lean.

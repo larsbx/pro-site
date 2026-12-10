@@ -379,3 +379,10 @@ npm run check:theorems
 npm run render:theorems
 python3 scripts/build.py
 ```
+
+### PSC contributions (11.11)
+
+The Pisot record contains sixteen research contributions, eight featured
+first, with motivation, precise statements, proof ideas and source-pinned
+Lean evidence on demand. See [PSC contribution register](docs/psc-contributions.md)
+for the distinct mathematical and formalization scopes.
