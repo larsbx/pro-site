@@ -34,7 +34,7 @@
   }
   function reveal(hash){
     let id;
-    try{id=decodeURIComponent(hash.replace(/^#/,""));}catch{return;}
+    try{id=decodeURIComponent(hash.replace(/^#/,"").split("?")[0]);}catch{return;}
     if(!id.startsWith("term-")) return;
     const term=terms.find(n=>n.id===id);
     if(!term)return;
@@ -42,7 +42,12 @@
     term.open=true;
     term.scrollIntoView?.({block:"start"});
   }
-  const params=new URLSearchParams(location.search);
+  function combinedParams(){
+    const p=new URLSearchParams(location.search),hash=location.hash,at=hash.indexOf("?");
+    if(at>=0)for(const [key,value] of new URLSearchParams(hash.slice(at+1)))p.set(key,value);
+    return p;
+  }
+  const params=combinedParams();
   if(known(project,params.get("project")))project.value=params.get("project");
   if(known(origin,params.get("origin")))origin.value=params.get("origin");
   if(known(attested,params.get("matched")))attested.value=params.get("matched");
@@ -54,7 +59,11 @@
   by("glossary-reset").addEventListener("click",reset);
   filters.hidden=false;
   apply();
-  window.addEventListener("hashchange",()=>reveal(location.hash));
+  window.addEventListener("hashchange",()=>{
+    const state=combinedParams();
+    if(location.hash.startsWith("#glossary?")&&known(project,state.get("project"))){reset();project.value=state.get("project");apply();}
+    reveal(location.hash);
+  });
   document.addEventListener("click",event=>{
     const link=event.target.closest?.("a[data-glossary-context]");
     if(link){

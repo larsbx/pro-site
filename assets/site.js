@@ -114,7 +114,7 @@
     applyFilter();
     function revealLinkedProject(hash) {
       let id;
-      try { id=decodeURIComponent(hash.replace(/^#/,"")); } catch { return; }
+      try { id=decodeURIComponent(hash.replace(/^#/,"").split("?")[0]); } catch { return; }
       const target=cards.find(el=>el.id===id || el.dataset.decimalId===id);
       if(target) {
         if(target.hidden) resetFilters();
@@ -135,7 +135,7 @@
   // Auxiliary record links open their native disclosure, including direct URLs.
   function revealDisclosure(hash) {
     let id;
-    try { id=decodeURIComponent(hash.replace(/^#/,"")); } catch { return; }
+    try { id=decodeURIComponent(hash.replace(/^#/,"").split("?")[0]); } catch { return; }
     const target=byId(id);
     let detail=target?.closest?.("details");
     while(detail) {

@@ -326,7 +326,7 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
       <aside class="boundary"{jpart("limits")}><{h}>Limits</{h}><p>{boundary}</p></aside>
       <aside class="next"{jpart("next")}><{h}>Next</{h}><p>{next_step}</p></aside>
       <ul class="tags" aria-label="Methods">{tags}</ul>"""
-    glossary_href="#glossary" if standalone else prefix+"glossary.html?project="+p["id"]
+    glossary_href="#glossary" if standalone else prefix+"glossary.html#glossary?project="+p["id"]
     context=f' data-glossary-context="{esc(p["id"])}"' if standalone else ""
     method_link=(f'<p class="glossary-record-link"><a href="{("#normalization" if standalone else prefix+"normalization.html")}">02.14 · Normalization methodology</a></p>' if p["id"] in norm.PROJECTS else "")
     theorem_section=th.section(p["id"],heading=h,child_heading=ch)
@@ -746,7 +746,7 @@ def render_record(data,index,entry,*,astro=False):
       <header class="record-document-header">
         <h1>{esc(p["title"])}</h1>
         <div class="record-status">{badge(p["maturity"],mats)}</div>
-        <nav class="record-jumps" aria-label="Project shortcuts">{'<a href="#project-visuals">Explore</a>' if project_visual_ids(p) else ''}<a href="#project-result">Results</a><a href="../workspace.html?project={esc(p['id'])}#obligation-register">Next steps</a></nav>
+        <nav class="record-jumps" aria-label="Project shortcuts">{'<a href="#project-visuals">Explore</a>' if project_visual_ids(p) else ''}<a href="#project-result">Results</a><a href="../workspace.html#obligation-register?project={esc(p['id'])}">Next steps</a></nav>
       </header>
       <div id="project-visuals"{(' data-journal-key="'+esc(e["id"])+':visuals"') if project_visual_ids(p) else ''}>{record_visuals(p,astro=astro)}</div>
       {case_body(p,data,prefix="../",full=True)}
