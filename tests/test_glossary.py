@@ -88,7 +88,7 @@ class Glossary(unittest.TestCase):
             definitions=[n for n in shell.nodes if n.a.get("class")=="ped-term"]
             self.assertEqual([n.a["data-term-id"] for n in definitions],[e["id"] for e in related])
             for node,e in zip(definitions,related):
-                self.assertTrue(node.ancestors("hidden"))
+                self.assertTrue(any("inline-pedagogy" in p.classes for p in node.parents()))
                 self.assertIn(e["definition"],node.text())
                 self.assertIn(e["portfolio_use"],node.text())
                 self.assertNotIn("open",node.a)

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "repository": "larsbx/isnad-graph-lab",
+  "revision": "177cb21fed3edc8f16fe9802ae1faf624923c4b3",
+  "corpus_url": "https://github.com/larsbx/isnad-graph-lab/blob/177cb21fed3edc8f16fe9802ae1faf624923c4b3/data/graph/manifest.json",
+  "adaptation": "Remove remote font requests; add document metadata and return navigation. Embedded payload, rendering JavaScript, local style and credits are unchanged.",
+  "surfaces": [
+    {
+      "id": "isnad-atlas",
+      "title": "Isnad Atlas",
+      "path": "demos/isnad-atlas.html",
+      "description": "Explore six meaning groups as per-companion transmission trees, with common links and transmission modes. The graph does not establish report authenticity.",
+      "source_url": "https://github.com/larsbx/isnad-graph-lab/blob/177cb21fed3edc8f16fe9802ae1faf624923c4b3/src/isnad_graph/atlas.py",
+      "template_url": "https://github.com/larsbx/isnad-graph-lab/blob/177cb21fed3edc8f16fe9802ae1faf624923c4b3/src/isnad_graph/templates/atlas.html",
+      "original_sha256": "206193dbe7ea1d8bde0de6c59e73a0438b1a96ed394f628e0e74b27778310cf4",
+      "embedded_sha256": "fa38d1a42677a0ed9cb0d8556c70ac548f7b3acba276dbdfacfa717a84637e05",
+      "sha256": "ac7fa745d61c59952d0f7ab64870a5c7de9c144758a6f6a2759bbb8c18033931"
+    },
+    {
+      "id": "isnad-chronicle",
+      "title": "Isnad Chronicle",
+      "path": "demos/isnad-chronicle.html",
+      "description": "Explore seven centuries of dated transmission, home-city flows, geography and 300 narrator lifelines. Homes are not attested hearing locations; feasible phases are not established events.",
+      "source_url": "https://github.com/larsbx/isnad-graph-lab/blob/177cb21fed3edc8f16fe9802ae1faf624923c4b3/src/isnad_graph/chronicle.py",
+      "template_url": "https://github.com/larsbx/isnad-graph-lab/blob/177cb21fed3edc8f16fe9802ae1faf624923c4b3/src/isnad_graph/templates/chronicle.html",
+      "original_sha256": "08e38c16413c14f54eddd5a37f55d8089ddae3c4b4628a6e22de64b457823e65",
+      "embedded_sha256": "b0f8bd1d138c067816afc69c0872e59da80d10a49175972cde97ea4a54ab9bee",
+      "sha256": "734c47b2f142f12055effcdcf873f3ff25aebe153dc5218e24b036d6531ba3e7"
+    }
+  ]
+}

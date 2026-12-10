@@ -14,18 +14,15 @@ The public-repository inventory was reviewed on **9 December 2026**. Each record
 
 ## Open the workspace
 
-Open **index.html** in a browser from an extracted copy of this directory.
-The portfolio, three inline experiments and both included Fujimoto laboratories
-run using local files. The external evidence/source links are optional
-user navigation only.
-
-For a local HTTP preview (not a deployment):
+The canonical site is a reading workspace: one contents page, Mathematics and Pedagogy, with one destination per subject. Results, scope, verification and experiments belong on the relevant subject page. The root-level legacy HTML is retained as an archival generated fallback, not as the current navigation.
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+npm ci
+npm run build
+npm run preview
 ```
 
-Visit `http://127.0.0.1:8000/`. Stop the server when finished.
+For deployment to Sites, build the Worker artifact with `node scripts/build_blog_worker.mjs` after the static checks. The reading renderer lives in `scripts/reading_site.py`; run `python3 scripts/verify_reading_site.py dist` before packaging. The catalogue and pinned theorem source data remain authoritative.
 
 ## Update the content and rebuild
 
@@ -46,10 +43,9 @@ python3 scripts/build.py --check          # reject drift
 python3 scripts/build.py --preview /tmp/portfolio-preview.html
 ```
 
-The contribution register **01.14** features twelve selected results and artifacts,
-with six visible by default. Contribution kind is independent of evidence
-maturity; a source-pinned result is not a claim of historical priority.
-Every project has a contribution-led summary and source-linked limits.
+Contributions belong to the individual numbered project records. The research
+register **01.14** provides navigational references rather than a homepage
+showcase. A source-pinned result is not a claim of historical priority.
 
 `data/repository-coverage.json` reconciles all 59 public repositories reviewed:
 49 substantive project records, six empty repositories, two placeholders,
@@ -379,6 +375,16 @@ npm run check:theorems
 npm run render:theorems
 python3 scripts/build.py
 ```
+
+### Unified index
+
+The homepage is the canonical, open numbered index. Its 63 active entries
+(retired 01.11 and 01.12 remain compatibility anchors) combine the workspace guides, research, software, cooperative infrastructure
+and labs in numeric order. Each visible row contains only its ID and title;
+data and experiment rows use native disclosures to keep their existing
+anchors, local controls and evidence on demand. Detailed project pages share
+the same numbered contents tree. No contribution statements, duplicate lab
+showcase or second homepage contents tree is introduced.
 
 ### PSC contributions (11.11)
 

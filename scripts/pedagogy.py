@@ -21,49 +21,40 @@ def describe(key):
     return f'data-ped-topic="{key}" aria-describedby="ped-desc-{key}"'
 
 def trigger(key):
-    name = esc(topics()[key]["title"])
-    return (f'<button type="button" class="ped-help-trigger" data-ped-help="{key}" '
-            f'aria-label="About {name}" aria-haspopup="dialog" aria-controls="ped-help-dialog" '
-            'aria-expanded="false"><span class="ped-help-glyph" aria-hidden="true">?</span></button>')
+    # A noninteractive marker retains topic coverage for explanatory labels
+    # whose control is described elsewhere. No help button or overlay.
+    return f'<span hidden {describe(key)}></span>'
 
 def inline(key, content, *, cls="ped-inline"):
     """The trigger is a sibling, never nested in a label or another control."""
     return f'<span class="{cls}">{content}{trigger(key)}</span>'
 
 def page_keys(body, extra=()):
-    keys=set(extra)|set(re.findall(r'data-ped-(?:topic|help)="([a-z0-9-]+)"',body))
+    keys=set(extra)|set(re.findall(r'aria-describedby="ped-desc-([a-z0-9-]+)"',body)) - set(re.findall(r'id="ped-desc-([a-z0-9-]+)"',body))
     for marker in re.findall(r'<!--ASTRO_ISLAND:(torus|bml|wake|atlas)-->',body):
         keys.update(k for k in topics() if k.startswith(marker+"-"))
         if marker=="bml": keys.add("poster-gridlock-city")
     return keys
 
-def shell(keys=None):
-    # Referencing a directly hidden element with aria-describedby provides
-    # an accessible description without adding any permanent visible prose.
+def shell(keys=None, *, scope="", heading="Explanations and terminology"):
+    """Native inline reading section, not a modal or floating interface."""
     parts = []
-    definitions = []
+    prefix = "ped-desc-" + (scope + "--" if scope else "")
     for key,t in topics().items():
         if keys is not None and key not in keys: continue
         assert re.fullmatch(r"[a-z0-9-]+", key)
-        parts.append(f'<span id="ped-desc-{key}" data-ped-title="{esc(t["title"])}"><span data-ped-what>{esc(t["what"])}</span> <span data-ped-why>{esc(t["why"])}</span></span>')
         terms=glossary.help_definitions(key,t)
-        if terms: definitions.append(f'<div id="ped-terms-{key}">{terms}</div>')
-    return ("<div id=\"ped-help-descriptions\" hidden>"+"\n".join(parts)+"</div>"
-            '<div id="ped-term-descriptions" hidden>' + "".join(definitions) + "</div>"
-            '<dialog id="ped-help-dialog" class="ped-help-dialog" aria-modal="true" '
-            'aria-labelledby="ped-help-title" aria-describedby="ped-help-what ped-help-why">'
-            '<div class="ped-help-head"><h2 id="ped-help-title"></h2>'
-            '<button class="ped-help-close" type="button" aria-label="Close explanation" autofocus>×</button></div>'
-            '<div class="ped-help-copy"><p><strong>What it is</strong><span id="ped-help-what"></span></p>'
-            '<p><strong>Why it matters</strong><span id="ped-help-why"></span></p></div>'
-            '<details id="ped-help-terms" class="ped-help-terms" hidden><summary id="ped-terms-heading">Related terms</summary>'
-            '<div id="ped-help-term-list"></div></details></dialog>')
+        # Related definitions remain directly below their motivation.
+        definitions=(f'<div class="ped-related-terms">{terms}</div>' if terms else "")
+        parts.append(f'<section class="ped-note" data-ped-note="{key}"><h4>{esc(t["title"])}</h4><p id="{prefix}{key}" data-ped-title="{esc(t["title"])}"><span data-ped-what>{esc(t["what"])}</span> <span data-ped-why>{esc(t["why"])}</span></p>{definitions}</section>')
+    if not parts: return ""
+    return '<details class="inline-pedagogy"><summary>'+esc(heading)+'</summary><div class="inline-pedagogy-body">'+"".join(parts)+"</div></details>"
 
 def inline_css():
     return "<style>\n"+(ROOT/"assets/pedagogy.css").read_text()+"\n</style>"
 
 def inline_script():
-    return "<script>\n"+(ROOT/"assets/pedagogy.js").read_text()+"\n</script>"
+    return ""
 
 if __name__ == "__main__":
     import sys

@@ -412,7 +412,9 @@
           }
         },
         "highlight": {
-          "$ref": "#/$defs/text"
+          "$ref": "#/$defs/text",
+          "maxLength": 280,
+          "description": "One concise, complete sentence stating the central source-bound result, artifact or unresolved question, shown before supporting detail."
         },
         "scope_note": {
           "$ref": "#/$defs/text"

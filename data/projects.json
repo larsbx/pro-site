@@ -105,7 +105,7 @@
         "A substitution replaces each letter by a finite word. The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling.",
         "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
       ],
-      "highlight": "Repository-proved pure discrete complex L² spectrum for the literal family, k ≥ 2, for every shift-invariant Borel probability.",
+      "highlight": "For every integer k ≥ 2, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability.",
       "scope_note": "Family-specific theorem; the general conjecture remains open.",
       "highlight_sources": [
         "family",
@@ -491,7 +491,7 @@
         "The research formalizes constructions from Shuzo Fujimoto's folding work in Lean and Mathlib: division, contraction methods, exact rational reachability, polygon geometry and local twist-fold conditions. The arithmetic and geometry have distinct hypotheses.",
         "A manufacturing calibration model tracks additive mark residuals through finite fold sequences. The paper-motif lab compares nonstructural 7-, 9-, 12- and 30-sided specimens; its source-bound local witness is not a motion simulation or proof of global folding."
       ],
-      "highlight": "Conditional mark-error envelope and matched fifths comparisons; 96-case local paper-motif sweep.",
+      "highlight": "In the exact-endpoint model, after N binary half-folds the mark error is at most 2⁻ᴺ E₀ + 2ε(1 − 2⁻ᴺ), where E₀ bounds initial error and ε bounds each residual.",
       "scope_note": "Modeled and local results only; not a physical or continuous-folding proof.",
       "highlight_sources": [
         "calibration",
@@ -636,7 +636,7 @@
         "Traffic cellular automata give a finite setting for distinguishing existence of jams, universal movement properties and probability of eventual gridlock. A general net abstraction represents routes, gates and merge order across several models.",
         "The work combines Lean theorems about conservation, blocker cycles and finite recurrence certificates with exact Python-to-Lean trace comparisons. More difficult asymptotic probability and density questions remain separate."
       ],
-      "highlight": "A reusable formal traffic-net model; 26,650 ticks reported in cross-language replay in the roundabout integration.",
+      "highlight": "In a complete traffic net with fair gates, a state is permanently gridlocked exactly when every car has an occupied next cell.",
       "scope_note": "Finite model and scoped proofs; no general density or real-road conclusion.",
       "highlight_sources": [
         "net",
@@ -789,7 +789,7 @@
         "The project starts from the quadratic family z ↦ z² + c with marked critical point zero. Finite algebra, rational enclosures, divisor multisets and symbolic addresses serve as exact typed observations of that family rather than alternative definitions of the Mandelbrot set.",
         "A worked example separates points of exact critical-orbit type (4,1) from earlier collisions by factorwise integer polynomial checks. Finite facts, analytic imports and the remaining generic fiber frontier are explicitly distinguished."
       ],
-      "highlight": "An exact degree-seven residual divisor certificate for critical-orbit type (4,1).",
+      "highlight": "The degree-seven residual factor of the critical-orbit equation supplies seven distinct algebraic roots of exact preperiod four and period one.",
       "scope_note": "Finite algebraic certificate; the analytic fiber frontier is open.",
       "highlight_sources": [
         "bridge",
@@ -881,7 +881,7 @@
         "This formal research programme develops typed acts, omissions and affective targets, premise contexts, evidence-bearing transport and distinctions between conditional model semantics and authority.",
         "The context-abstraction work studies exactly when an answer and its application scope survive information loss. It separates type correctness, answer equality, conditional truth and current admission instead of treating them as the same relation."
       ],
-      "highlight": "A projection preserves every exact scope test iff the scope key is constant on its fibers; conditional omission semantics.",
+      "highlight": "A projection preserves every exact scope test if and only if the scope key is constant on each of its fibers.",
       "scope_note": "Conditional formal results; some broader gates did not pass.",
       "highlight_sources": [
         "scope",
@@ -996,7 +996,7 @@
         "The reference implements a stated fragment of expression checking: numeric sorts, de Bruijn variables, dependent products and functions, typed lets and transparent monomorphic definitions. The comparison aims at exact observed outcomes and stored-binding preservation, not a replacement for Lean's kernel.",
         "The recent context-weakening proof transports exact inference and sort judgments through dependent binder insertions. Finite runtime/model replays complement the formal results; they do not turn the whole checker into a proven refinement."
       ],
-      "highlight": "232 required Lean theorems in the reported acceptance checkpoint; current hosted conformance run passed.",
+      "highlight": "For the bounded expression-checking fragment, inserting a valid binder context preserves lifted inference, sort levels and context validity under a certified environment.",
       "scope_note": "Bounded checker fragment, not Lean kernel equivalence or authority.",
       "highlight_sources": [
         "pr9",
@@ -1100,7 +1100,7 @@
         "The library supplies exact integers, rationals, matrices, polynomial and finite-field operations, automata, graphs and substitution primitives. Its consumers include exact dynamics and substitution research.",
         "A finite computation may verify its own record, refuse an invalid input or stay inconclusive when capped. It must not silently become an analytic or unbounded theorem."
       ],
-      "highlight": "Exact finite-field orbit census and certificate contracts; current CI and polyglot gates passed.",
+      "highlight": "For quadratic iteration over prime fields, the orbit census computes exact tail and period lengths when a repeat is found before the observation cap and provides a replay predicate.",
       "scope_note": "Exact finite computations, not automatic theorem proofs.",
       "highlight_sources": [
         "orbit",
@@ -1209,7 +1209,7 @@
         "The supervisor serializes events and keeps a functional state core separate from its worker/monitor shell. Model-generated paths drive the real implementation, and real contained-worker traces replay in Quint. Refusal probes and mutants check that the validation can fail.",
         "The work is a practical example of model-based testing and structured failure recovery, with limits stated rather than hidden."
       ],
-      "highlight": "Bidirectional generated-trace and live-trace checks, with explicit mutation controls.",
+      "highlight": "The worker-pool reference checks both generated model traces and live actor traces against the same transition contract, including refused steps.",
       "scope_note": "Tested traces, not a proof of all-interleaving recovery.",
       "highlight_sources": [
         "design",
@@ -1297,7 +1297,7 @@
         "SchoolOps organizes learning from outcomes through units, lessons and assessments, with stable IDs and readiness rules. It separates draft material from reviewed material and keeps individual learner records outside the public repository.",
         "Seeded exercise-bank tooling and fictional worked examples support repeatable authoring and assessment review. The Grade 5 reasoning pilot explores evidence lineage, diagnostic trees and conflicting observations; no student performance is inferred."
       ],
-      "highlight": "Current exercise-bank and source-archiver workflows passed; teaching material retains its own draft status.",
+      "highlight": "The curriculum model requires explicit outcomes, prerequisites and assessment evidence before a scope-specific teaching-readiness decision.",
       "scope_note": "Verified authoring tooling does not approve teaching material.",
       "highlight_sources": [
         "exercise-ci",
@@ -1431,7 +1431,7 @@
         "The public Elixir umbrella brings together reusable business-domain cores and host applications. Its stated ethos is Authority, Autonomy and Access for each business; Truth, Transparency and Trust across relationships. The portfolio describes the public architecture, not private operations or customer information.",
         "Formal module induction connects a contract with a model, real-code replay, negative controls, CI and a Lean twin. The current restricted action-body certificate binds a particular AssistantEffects model to checked syntax and typed denotations, while retaining independent runtime and model-checking gates."
       ],
-      "highlight": "Restricted Quint action-body correspondence: all 11 state fields, 7 blocks and 77 explicit assignments; named formal-link job passed.",
+      "highlight": "The restricted Quint action-body certificate checks enablement and complete labelled post-state equality for the closed two-person, two-workspace, two-task model.",
       "scope_note": "Restricted model certificate; other platform gates remain open.",
       "highlight_sources": [
         "bodies",
@@ -1561,7 +1561,7 @@
         "The v3 contract requires source-bound Lean and Quint formalization for declared obligations while leaving implementation language choices open. Static audits, executed proof/model checks and reviewed adoption are distinct states.",
         "Its evidence lifecycle formalizes how replacing a verification observation or revising source/policy invalidates a prior verification flag. The model deliberately never grants domain authority."
       ],
-      "highlight": "17 named Lean obligations, 9 deterministic Quint tests and a 1,000-trace bounded simulation contract.",
+      "highlight": "In the formal evidence model, verification requires current passed source and policy observations and cannot change domain authority.",
       "scope_note": "Evidence freshness is formalized; domain authority is not granted.",
       "highlight_sources": [
         "formal",
@@ -1668,7 +1668,7 @@
         "The public website explains the producer-cooperative concept for businesses; the associated board projects host tasks into table and kanban views. The browser code is designed to defer lifecycle choices and admission to the host, not treat a status field as independent authority.",
         "The project is useful as a practical frontend example of provenance: it vendors shared browser modules with commit and digest metadata, and its described tests include drift checks and a mock-host browser path."
       ],
-      "highlight": "Static public-page source, host-backed board design and mock-host test harness.",
+      "highlight": "The proposed cooperative board uses the task host as its source of record instead of maintaining an independent task lifecycle.",
       "scope_note": "Public source prototype; no exact-head hosted run was returned.",
       "highlight_sources": [
         "readme"
@@ -1735,7 +1735,7 @@
         "The public project explores how independent peers can record accepted obligations and replay evidence without treating a signature as proof of physical fulfillment. Its reference accounting component checks exact integer double-entry invariants, independently for each currency.",
         "The project intentionally separates protocol evidence, custody claims, legal authority and external execution. It is included as research infrastructure, not as an available financial service."
       ],
-      "highlight": "In-memory reference accounting and scoped specification checks; broader safety gate not passing.",
+      "highlight": "The in-memory obligation reference checks per-currency debit/credit balance, bounded nonnegative balances and idempotent replay without representing real settlement.",
       "scope_note": "Experimental, non-operational reference model; formal gate did not pass.",
       "highlight_sources": [
         "ledger",
@@ -1840,7 +1840,7 @@
       "maturity": "prototype",
       "featured": false,
       "deck": "Source-bound mathematical visualization: Mandelbrot wake cycles, ray-address atlases and Rauzy torus evidence.",
-      "highlight": "Ray address atlas: 357 traced catalogue addresses, 26 displayed components, six exact separator graphs.",
+      "highlight": "The ray atlas renders 357 exact catalogue addresses and 26 components numerically rather than certifying their analytic locations.",
       "highlight_sources": [
         "atlas",
         "atlas-build"
@@ -1991,7 +1991,7 @@
         "Modular cut–cycle intersections of integer representations.",
         "The program compares full compatible modular towers, including composite moduli, rather than treating them as a single field-valued shadow."
       ],
-      "highlight": "Two rank-two realizations with identical arithmetic-matroid data have bicycle orders 1 and 5 modulo both 5 and 10.",
+      "highlight": "Two rank-two integer realizations with identical labeled arithmetic-matroid data have bicycle orders one and five modulo both five and ten.",
       "scope_note": "The original realization-invariance conjecture is refuted; the repaired theorem requires essential surjective realizations.",
       "highlight_sources": [
         "counterexample"
@@ -2067,7 +2067,7 @@
         "Exact digit and carry identities for integer-base normality of the golden ratio.",
         "The signed complementary carry recurrence connects finite exact word counts to the quantified normality target; the earlier Fibonacci-input automaton is attributed prior art."
       ],
-      "highlight": "For the actual binary zero count z_N, the source proves N ≤ 2z_N² + 6z_N − 1 for N ≥ 2.",
+      "highlight": "The number z_N of zeros among the first N fractional binary digits of the golden ratio satisfies N ≤ 2z_N² + 6z_N − 1 for N ≥ 2.",
       "scope_note": "A square-root-scale lower bound is not a limiting frequency or an all-block normality theorem.",
       "highlight_sources": [
         "carry",
@@ -2153,7 +2153,7 @@
         "Hankel determinants and exact nearest-integer recurrence reductions.",
         "The proof uses a fixed-size contiguous Hankel bridge and an integral tail recurrence, not an uncontrolled inference from leading determinants."
       ],
-      "highlight": "Under an expanding ratio limit α > 1 and exponential defect saving γ < 1, a fixed Hankel layer vanishes and α is Pisot.",
+      "highlight": "If an eventually positive integer sequence has ratios tending to α > 1 and adjacent two-by-two determinant defects bounded by a strictly smaller exponential rate than αⁿ, then α is Pisot.",
       "scope_note": "The ratio-limit and exponential-saving hypotheses remain; the classical problem with merely vanishing approximation error is open.",
       "highlight_sources": [
         "window"
@@ -2228,7 +2228,7 @@
         "Exact search for new primitive fifth-power identities.",
         "Native arbitrary-precision arithmetic, independent Python enumeration and Lean plan/receipt checks distinguish actual coverage from a proposed plan."
       ],
-      "highlight": "An 80-shard plan covers every positive ordered target height 2 through 320 with independently replayed native-search receipts.",
+      "highlight": "The recorded 80-shard search covers all positive ordered fifth-power targets of height 2 through 320 with native transcripts independently replayed against an exact Python map.",
       "scope_note": "Finite positive-solution coverage, not a new identity, an infinitude theorem or a compiler-correctness proof.",
       "highlight_sources": [
         "coverage"
@@ -2303,7 +2303,7 @@
         "Exact small-instance computations of the Langlands correspondence.",
         "The dossier separates computed equalities, Lean structural proofs and literature assumptions across three entry points."
       ],
-      "highlight": "Independent arithmetic routes compare Brandt matrices, Hecke traces and finite-field point counts on declared instances.",
+      "highlight": "The finite-instance dossier computes Brandt matrices by independent routes and checks Eichler trace formulas on specified primes and indices.",
       "scope_note": "The deep correspondence theorems are imported; the lab explicitly claims no new case of the Langlands conjectures.",
       "highlight_sources": [
         "dossier"
@@ -2378,7 +2378,7 @@
         "Directive substitutions and exact continued-fraction spectral certificates.",
         "The authored addition is the explicit realization and witness for the unaccelerated map; the known acceleration result is not appropriated."
       ],
-      "highlight": "Theorem S gives almost-everywhere pure discrete spectrum for the actual sorted Selmer map with four coordinates and a concrete realization.",
+      "highlight": "The faithful substitution realization of the specified four-coordinate sorted Selmer map has pure discrete spectrum for almost every parameter under its invariant probability.",
       "scope_note": "Uses the imported Pisot-condition and periodic-point theorems with all their hypotheses; the general S-adic conjecture remains open.",
       "highlight_sources": [
         "selmer"
@@ -2454,7 +2454,7 @@
         "Exact coefficients and scoped numerical tests of satellite-bulb geometry.",
         "The dated contributions audit distinguishes candidate new statements, known results, certificates and fits; it records that absence of found prior art is not priority."
       ],
-      "highlight": "The source derives ρ = 1 − q²ε + q³(ι − ½)ε² + O(ε³), linking the second-order correction to the parabolic index.",
+      "highlight": "Under the satellite-merging and holomorphic contour hypotheses, the quadratic satellite-multiplier coefficient in the stated local coordinate is q³(ι − 1/2), where q is the rotation denominator and ι the parabolic index.",
       "scope_note": "The identity and its normalization are source-bound; fitted modular-inverse trends and universal component claims remain separate.",
       "highlight_sources": [
         "audit",
@@ -2540,7 +2540,7 @@
         "Rational and modular models of alignment and collective motion.",
         "The reference kernels make domain-specific ordering, division, geometry and orbit questions explicit; reusable arithmetic remains owned by the shared kernel."
       ],
-      "highlight": "A guarded geometry and dynamics architecture separates integral, ordered rational, and finite-field semantics.",
+      "highlight": "The swarm reference separates integral, ordered-rational and finite-field dynamics so that each arithmetic domain has its own explicit geometric guards.",
       "scope_note": "Finite cycles or rational alignment models are not classical flocking or convergence theorems.",
       "highlight_sources": [
         "domains"
@@ -2616,7 +2616,7 @@
         "Invariant-specific differential calculus for graph Cartesian products.",
         "The graph-ring framework fixes ordinary noninduced cycles, centered augmentation and support normalization. Classical Cartesian product structure is prior art."
       ],
-      "highlight": "Exact independent counting gives 3,337,213,440 ordinary 14-cycles in Q7 and a positive full-support contribution 880,865,280.",
+      "highlight": "Independent exact counts give 3,337,213,440 ordinary 14-cycles in the seven-dimensional cube, with 880,865,280 using all seven coordinates.",
       "scope_note": "The corrected finite count is not proof of every cycle-symbol formula; the general derivation and literature review remain separate.",
       "highlight_sources": [
         "c14"
@@ -2691,7 +2691,7 @@
         "Exact factor-motif formulas for ordinary even cycles.",
         "The method isolates collisions in the folded distinguished coordinate, then compares exact finite word counts with graph and matching oracles."
       ],
-      "highlight": "The working all-length repeated-edge formula counts matchings whose two chord resolutions both connect; length-ten coefficient components have Lean certificates.",
+      "highlight": "The candidate all-length repeated-edge coefficient counts matchings for which both chord resolutions are connected.",
       "scope_note": "The matching-count translation and full graph-motif assembly remain working; no general accepted theorem or priority claim.",
       "highlight_sources": [
         "resolution"
@@ -2766,7 +2766,7 @@
         "Cartesian domination, exact witness identities and bounded search.",
         "The source also preserves the incomplete historical census and explicit unresolved search outcomes instead of claiming exhaustive corpus acceptance."
       ],
-      "highlight": "For the reported broom family H_t, γ(P4 □ H_t)=2t and the designated unit-block Hall ratio is t−1, unbounded for t ≥ 3.",
+      "highlight": "For the broom family H_t with t ≥ 3, the designated unit-capacity block Hall ratio for a minimum dominating set of the product with P4 is t−1 and hence unbounded.",
       "scope_note": "Refutes the proposed unit-capacity block Hall bound, not Vizing’s conjecture or capacitated alternatives.",
       "highlight_sources": [
         "broom"
@@ -2841,7 +2841,7 @@
         "Coordinate-use rank of injective graph embeddings.",
         "The checker requires injectivity, one-coordinate edge changes and nonconstant use of every coordinate."
       ],
-      "highlight": "The bootstrap enumerates edge partitions for six selected connected graphs, checking actual tuple maps.",
+      "highlight": "The bootstrap checks actual tuple embeddings for six connected graphs, but completeness of the edge-partition reduction remains open.",
       "scope_note": "Observed maxima remain bounded witnesses; the general completeness reduction and additivity conjecture are open.",
       "highlight_sources": [
         "first"
@@ -2915,7 +2915,7 @@
         "Projection and overlap inequalities for domination witnesses.",
         "The exact test exhausts dominating subsets of the declared small path products and retains witnesses instead of treating cycle counts as domination facts."
       ],
-      "highlight": "A three-vertex dominating set on P2 □ P4 falsifies the proposed four-vertex projection bound.",
+      "highlight": "A three-vertex dominating set of the Cartesian product of paths on two and four vertices refutes the proposed projection-support lower bound of four.",
       "scope_note": "A finite counterexample to the proposed stronger inequality, not to the usual Vizing product bound.",
       "highlight_sources": [
         "first"
@@ -2991,7 +2991,7 @@
         "Support-stratified ordinary cycle counts in edge-deleted cubes.",
         "The implementation uses selected edge subsets inducing connected degree-two subgraphs, an independent convention from vertex traversal enumeration."
       ],
-      "highlight": "All 4,096 spanning edge subsets of Q3 are enumerated; the minimum four-cycle counts at 10, 11 and 12 retained edges are 2, 4 and 6.",
+      "highlight": "Exhaustive enumeration of all 4,096 spanning edge subsets of the three-dimensional cube gives minimum four-cycle counts of two, four and six at ten, eleven and twelve retained edges respectively.",
       "scope_note": "An exhaustive Q3 envelope only; no uniform-dimensional supersaturation theorem.",
       "highlight_sources": [
         "first",
@@ -3067,7 +3067,7 @@
         "Connected chord enumerations and exact cycle-symbol normalization.",
         "The project retains one theorem authority for the component-and-gap bridge and records the separate prior-art and normalization audit."
       ],
-      "highlight": "The existing source oracle replays all 2,027,025 eight-chord pairings with zero mismatches between its two predicates.",
+      "highlight": "The recorded replay found no mismatches between the two tested predicates across all 2,027,025 eight-chord pairings.",
       "scope_note": "A replay of existing implementations and known enumeration, not an independent new all-length proof or novelty claim.",
       "highlight_sources": [
         "first"
@@ -3141,7 +3141,7 @@
         "A common arithmetic viewpoint on cut lattices, tensions and coloring.",
         "The audit corrects index multiplicities, finite versus tropical Jacobians, and tree boundary cases before stating new research questions."
       ],
-      "highlight": "The notes organize rational cut–cycle splitting, its integral defect and modular coloring/tension questions into one audited framework.",
+      "highlight": "The audited graph-lattice framework distinguishes rational cut–cycle splitting, its integral finite defect and the resulting modular obstruction questions.",
       "scope_note": "Core graph-lattice results are established background; no coloring or Hadwiger conjecture is solved.",
       "highlight_sources": [
         "ecosystem"
@@ -3216,7 +3216,7 @@
         "Exact local tiling certificates and higher-dimensional matching-rule questions.",
         "Local incidence and volume certificates are separated from common-shift feasibility and conditional global patch-language bridges."
       ],
-      "highlight": "A certified periodic 3/2 approximant has 576 vertices per period and its stars use 21 of the 24 allowed AKN classes.",
+      "highlight": "A certified periodic 3/2 approximant uses only allowed AKN undecorated vertex stars, so those local stars alone do not force aperiodicity.",
       "scope_note": "The undecorated vertex atlas does not enforce the intended aperiodic hull; no concrete global decorated matching rule is proved.",
       "highlight_sources": [
         "periodic"
@@ -3291,7 +3291,7 @@
         "Exact split algebra, rational trigonometry and finite tensor geometry.",
         "The project separates standard split-Cayley identities from proposed higher-rank, Coxeter-cell and cohomology bridges."
       ],
-      "highlight": "Source-level polynomial coefficient checks and a bounded finite-field ordering-cell reference keep division guards explicit.",
+      "highlight": "The split-algebra coefficient identities retain the required non-null guards and sign conventions rather than relying on numerical samples.",
       "scope_note": "The algebra identities do not establish a new classification, cryptographic guarantee or general training theorem.",
       "highlight_sources": [
         "split"
@@ -3366,7 +3366,7 @@
         "Weighted planar-tree presentations and the limits of Catalan enumeration.",
         "The contribution translates sourced elementary moves with ordered sectors and counts their action on a finite branching grammar."
       ],
-      "highlight": "For the specified connected-tree presentation grammar, F1/F2 generate a subgroup of size at most four and an exact restricted quotient series.",
+      "highlight": "For connected weighted planar-tree presentations, elementary flips generate a group of at most four elements through reflections of the two bipartition classes.",
       "scope_note": "Presentation orbits are not general tangle isotopy classes or a complete topological normal form.",
       "highlight_sources": [
         "flips"
@@ -3441,7 +3441,7 @@
         "Calibration-first mathematical discovery and independent review.",
         "Exact hypotheses, falsification controls, reviewed proof boundaries and content-addressed records separate discovery from promotion."
       ],
-      "highlight": "The promotion policy requires a dated prior-art record and human review, and an audit records seven fragile claims withdrawn.",
+      "highlight": "The review policy requires dated nearest-prior-art evidence and independent review before any candidate may be promoted to a novelty claim.",
       "scope_note": "A literature-cleared candidate or passing test is not a novel theorem; priority is not self-certified.",
       "highlight_sources": [
         "policy"
@@ -3517,7 +3517,7 @@
         "Reproducible corpus graph and symbolic narration-criteria models.",
         "The graph preserves source pins, transmission annotations and inference abstention; classical criteria require reviewed report-specific findings beyond the graph."
       ],
-      "highlight": "The inspected graph manifest records a corpus of 715,790 reports across 425 collections; recorded and inferred chains are distinguished.",
+      "highlight": "The source-pinned graph manifest covers 715,790 reports across 425 collections and distinguishes recorded chains from inferred ones.",
       "scope_note": "A bounded data corpus and conditional graph/criteria checks, not a comprehensive account of hadith authenticity or a religious ruling.",
       "highlight_sources": [
         "manifest",
@@ -3603,7 +3603,7 @@
         "A bounded OCaml reference for a fragment of Lean expression checking.",
         "Independent definitions are checked over immutable environments with bounded worker groups and deterministic transactional merging."
       ],
-      "highlight": "The recorded benchmark validated 245 samples over 35 configurations and compared an optimized bytecode reference with the native Lean kernel.",
+      "highlight": "The bounded benchmark compares the OCaml checking reference with pinned Lean results, validating 245 samples across 35 configurations.",
       "scope_note": "The checked fragment is not a general Lean kernel and has no theorem-acceptance authority.",
       "highlight_sources": [
         "benchmark"
@@ -3678,7 +3678,7 @@
         "Rust expression syntax and capture-avoiding substitution compared with Lean.",
         "The API erases binder names, retains binder depth, and compares scoped syntax/closed typing through the pinned oracle fragment."
       ],
-      "highlight": "A bounded β/ζ conversion reference replays Lean kernel fixtures and caches required ambient depth to skip closed subtrees.",
+      "highlight": "The bounded Rust conversion reference implements capture-avoiding beta and zeta rules for its supported Lean expression fragment.",
       "scope_note": "Fixture correspondence and synthetic timings do not certify a complete Lean kernel or theorem admission.",
       "highlight_sources": [
         "contract"
@@ -3753,7 +3753,7 @@
         "Kernel-gated proof generation and exact sampling primitives.",
         "Proof candidates and exact arithmetic acceptance are separated from model outputs; the reference decoder and Lean proof have explicit conformance boundaries."
       ],
-      "highlight": "The Lean source proves integer-mass conservation and a target-distribution identity for one-token speculative correction.",
+      "highlight": "For nonnegative integer target and draft weights with positive totals, the finite one-token correction construction reproduces the target distribution under uniform tickets.",
       "scope_note": "Conditional on uniform tickets and the stated finite construction; no verified decoder, RNG, model-serving speedup or theorem-generation guarantee.",
       "highlight_sources": [
         "mass"
@@ -3828,7 +3828,7 @@
         "Reusable non-authoritative exact and numerical comparison tools.",
         "Bindings retain the domain claim, authoritative checker and boundary; exact cycle/gain comparisons keep independent algorithms distinct."
       ],
-      "highlight": "Registry admission separates oracle questions from domain proof, certificate and authorization decisions.",
+      "highlight": "An admitted independent oracle returns agreement, disagreement, inconclusiveness or error without acquiring authority to accept a proof or effect.",
       "scope_note": "An agrees/disagrees verdict is evidence only; the Growth Bridge loop-gain integration is a scaffold, not a theorem.",
       "highlight_sources": [
         "boundary"
@@ -3903,7 +3903,7 @@
         "Executable Haskell semantic contracts and advisory model comparison.",
         "Registered normative semantic contracts and independent advisory comparisons have distinct questions and authority boundaries."
       ],
-      "highlight": "The implemented concept pre-filter normalizes terms, collapses synonym classes, saturates relations and quarantines contradictions before an oracle runs.",
+      "highlight": "The concept pre-filter normalizes terms and saturates selected relations while quarantining contradictory equivalence classes rather than choosing a side.",
       "scope_note": "Admission is not truth of semantic relations, mathematical proof or operational authority.",
       "highlight_sources": [
         "filter"
@@ -3978,7 +3978,7 @@
         "Consolidated research workflows without silent transfer of theorem authority.",
         "Each programme records hypotheses, immutable source evidence, independent comparison, counterexamples and the next reproducible obligation separately."
       ],
-      "highlight": "The recorded program contract registers 14 research programmes and two shared components, with exact-revision review and staged independent adapters.",
+      "highlight": "The research-estate contract coordinates 14 programmes and two shared components through exact-revision review and staged independent adapters without transferring theorem authority.",
       "scope_note": "A source-bound coordination system; imported history and a passing workflow do not promote a claim.",
       "highlight_sources": [
         "contract"
@@ -4053,7 +4053,7 @@
         "Reusable review procedures for technical and research decisions.",
         "Research hygiene binds each claim to evidence, assumptions and scope; technical and ethical review skills remain independently usable."
       ],
-      "highlight": "Nine self-contained review skill documents replace a shared advisor runtime or generated registry.",
+      "highlight": "The review framework places domain-specific guidance in nine self-contained skill documents rather than a shared model-specific advisor runtime.",
       "scope_note": "Authored guidance, not empirical proof that every review is correct or a certified compliance service.",
       "highlight_sources": [
         "guide"
@@ -4128,7 +4128,7 @@
         "Capability-scoped canonical application semantics and effect lifecycles.",
         "Lean proof notes model information-flow decisions with idealized plaintext semantics; separate cryptographic mechanisms and implementation refinement remain out of scope."
       ],
-      "highlight": "The reference design reduces dynamic Tcl definitions to immutable typed manifests, explicit activation and policy-bound effects.",
+      "highlight": "The language reference binds authoritative execution to an installed immutable typed manifest and explicit runtime activation.",
       "scope_note": "Versioned reference kernel; full conformance and cryptographic private-computation security are not established.",
       "highlight_sources": [
         "spec"
@@ -4214,7 +4214,7 @@
         "Terminal and headless interfaces for inspecting semantic relations.",
         "The interface separates relation analysis, graph state and independently modeled validation behavior."
       ],
-      "highlight": "The source describes the Elixir/Phoenix/Ash implementation of incremental concept entry, interactive graphs and headless MCP access.",
+      "highlight": "The implemented semantic graph interface provides incremental concept entry and relationship exploration through both terminal and headless access.",
       "scope_note": "Model-generated relations are hypotheses, not verified facts; the later concept pre-filter has its own oracle repository.",
       "highlight_sources": [
         "status"
@@ -4290,7 +4290,7 @@
         "Server-rendered single-owner financial dashboard source.",
         "The design refuses malformed snapshots, preserves historical rows, and distinguishes removed account identity from duplicate transaction inference."
       ],
-      "highlight": "Item-scoped complete snapshots reconcile accounts and transactions atomically; the recorded validation exercises request-time server rendering without client-side accounting.",
+      "highlight": "A complete unfiltered and validated Item snapshot reconciles account identities and transaction pages in a single commit, refusing malformed or failed input.",
       "scope_note": "Source and isolated validation only; no account data, live financial connection or financial advice is shown.",
       "highlight_sources": [
         "contract"
@@ -4366,7 +4366,7 @@
         "Design-time review of typed cryptographic composition graphs.",
         "Graph expansion, checking, and test provenance are separate; threshold contract declarations cannot enable an effect or substitute for cryptographic verification."
       ],
-      "highlight": "The prototype checks declared composition-graph constraints and records failures with proof-bound test fixtures.",
+      "highlight": "The design-time checker evaluates declared constraints on typed cryptographic composition graphs without treating a passing graph as a security proof.",
       "scope_note": "A necessary-condition design checker, not proof of protocol security or an operational cryptographic implementation.",
       "highlight_sources": [
         "checker"
@@ -4441,7 +4441,7 @@
         "Versioned task hierarchy and guarded orchestration transitions.",
         "The task-control architecture retains stable task identity and explicit authority. Migration preserves historical evidence rather than fabricating prior consent."
       ],
-      "highlight": "The platform separates constitutive artifacts, certified historical events, evidentiary objects and derived projections.",
+      "highlight": "The control-plane architecture separates constitutive rules, certified historical events, evidence and rebuildable projections so that projections cannot become authority.",
       "scope_note": "Distinct from the Spruce-goose worker-runtime research; retirement and platform cutover remain gated.",
       "highlight_sources": [
         "planes"
@@ -4517,7 +4517,7 @@
         "Role-aware field-client and operations interface architecture.",
         "The client consumes typed platform contracts while the server authority belongs to Biz-kit; delivery and admission order are distinguished."
       ],
-      "highlight": "Participant declarations, observations, external notices and AI inferences remain distinct; offline intent is not erased by cache expiry.",
+      "highlight": "The field-client contract keeps participant declarations, observations, external notices and AI inferences distinct so AI inference cannot overwrite a participant declaration.",
       "scope_note": "Public source and design/test boundaries only; no live deployment, private operational data or migration acceptance.",
       "highlight_sources": [
         "four"
@@ -4603,7 +4603,7 @@
         "Versioned authorization and long-term signature-evidence semantics.",
         "The design keeps one canonical authorization statement and signer eligibility separate from optional cryptographic aggregation or migration."
       ],
-      "highlight": "The specification makes quorum meaning a property of a committed policy, not a particular signature primitive or coordinator.",
+      "highlight": "The proposed signature policy defines eligible authorization coalitions independently of signature order, aggregation method or cryptographic primitive.",
       "scope_note": "Specification baseline only; no production cryptography, executed interoperability vectors or secure implementation claimed.",
       "highlight_sources": [
         "spec"

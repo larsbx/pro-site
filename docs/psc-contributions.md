@@ -3,8 +3,9 @@
 The Pisot project record (11.11) now collects the 16 selected results in
 one reading sequence. Each starts with motivation, gives the precise
 mathematical statement in LaTeX, then explains the proof idea and its
-scope. The first eight are the editorial priorities; the homepage has
-one short entrance to this section, rather than duplicating the index.
+scope. The first eight are the editorial priorities. All sixteen statements and
+evidence pop-ups live in one Contributions section on 11.11; the research
+register and search link directly to it, with no homepage showcase.
 
 The selection concerns extractable research contributions, not established
 historical priority. In particular the two-obstruction theorem is an

@@ -11,7 +11,10 @@ const env={ASSETS:{async fetch(r){
   const content=await readFile(path);
   return new Response(content);
 }}};
-assert.match(await (await worker.fetch(new Request("https://workspace.test/"),env)).text(),/Open Workspace/);
+const home=await (await worker.fetch(new Request("https://workspace.test/"),env)).text();
+assert.match(home,/>Mathematics<\/h1>/);
+assert.match(home,/>Pedagogy<\/h1>/);
+assert.doesNotMatch(home,/id="(?:welcome|visual-labs|workspace-register)"/);
 assert.match(await (await worker.fetch(new Request("https://workspace.test/assets/journal.js"),env)).text(),/Publish changes/);
 assert.equal((await worker.fetch(new Request("https://workspace.test/api/blog"),env)).status,503);
 assert.equal((await worker.fetch(new Request("https://workspace.test/api/elements/index.html"),env)).status,503);
@@ -19,7 +22,9 @@ assert.equal((await worker.fetch(new Request("https://workspace.test/api/blog",{
 assert.equal((await readdir("dist/client/records")).length,49);
 console.log("Worker routing, assets and fail-closed blog API verified.");
 const manifests=await readdir("dist/client/assets/editor-manifests");
-assert.equal(manifests.length,56);
+assert.equal(manifests.length,67);
+assert.ok(manifests.includes("metadata.html.json"));
+assert.ok(manifests.includes("lab-41.11.html.json"));
 let elements=0;
 for(const file of manifests){
   const m=JSON.parse(await readFile(join("dist/client/assets/editor-manifests",file),"utf8"));
@@ -37,6 +42,11 @@ for(const file of manifests){
 }
 for(const file of ["fold-lab.html","gridlock-city.html","mechanical-metamaterials.html"]){
   assert.deepEqual(await readFile("dist/client/demos/"+file),await readFile("demos/"+file));
+}
+for(const name of ["isnad-atlas","isnad-chronicle"]){
+  const response=await worker.fetch(new Request("https://workspace.test/demos/"+name),env);
+  assert.equal(response.status,200);
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()),await readFile("demos/"+name+".html"));
 }
 assert.ok(elements>1000);
 console.log("Hosted editor manifest, identities, evidence locks and verbatim upstream demos:",elements,"elements.");

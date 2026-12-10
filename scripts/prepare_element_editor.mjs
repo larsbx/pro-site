@@ -20,7 +20,7 @@ const protectedNode=e=>["ASTRO-ISLAND","MATH","SVG","CANVAS","IFRAME","PRE"].inc
 export async function prepareEditor(root){
   const paths=[];
   async function files(dir,relative=""){for(const f of await readdir(dir,{withFileTypes:true})){const rel=relative+"/"+f.name;if(f.isDirectory())await files(join(dir,f.name),rel);else if(pageName(rel))paths.push(rel);}}
-  await files(root);const pageSet=new Set(paths);await mkdir(join(root,"assets/editor-manifests"),{recursive:true});
+  await files(root);const pageSet=new Set([...paths,"/demos/isnad-atlas.html","/demos/isnad-chronicle.html"]);await mkdir(join(root,"assets/editor-manifests"),{recursive:true});
   let total=0;
   for(const page of paths.sort()){
     const file=join(root,page),html=await readFile(file,"utf8"),doc=parse(html,{comment:true,blockTextElements:{script:true,style:true,pre:true,noscript:true,textarea:true}}),body=doc.querySelector("body");

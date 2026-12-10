@@ -12,9 +12,9 @@ import pedagogy as ped, pedagogy_labs, verify_pedagogy as verify
 class Pedagogy(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.home=(ROOT/"index.html").read_text()
+        cls.home=(ROOT/"lab-41.11.html").read_text()
     def test_descriptions_and_trigger_coverage_on_static_pages(self):
-        for path in [ROOT/"index.html",ROOT/"glossary.html",ROOT/"normalization.html",ROOT/"workspace.html",*sorted((ROOT/"records").glob("*.html"))]:
+        for path in [ROOT/"metadata.html",*ROOT.glob("lab-*.html"),ROOT/"glossary.html",ROOT/"normalization.html",ROOT/"workspace.html",*sorted((ROOT/"records").glob("*.html"))]:
             with self.subTest(path=path.name):
                 a,b,keys=verify.check(path.read_text())
                 self.assertGreater(a,0);self.assertGreater(b,0)
@@ -24,13 +24,11 @@ class Pedagogy(unittest.TestCase):
     def test_omitted_or_substituted_help_is_refused(self):
         h=self.home
         cases=[
-            h.replace(ped.trigger("sigma-k"),""),
-            h.replace('id="ped-desc-sigma-k"','id="bad-desc-sigma-k"'),
-            h.replace('aria-describedby="ped-desc-sigma-k"','aria-describedby="ped-desc-sigma-steps"'),
-            h.replace(ped.trigger("sigma-k"),"<label>"+ped.trigger("sigma-k")+"</label>"),
-            h.replace(ped.describe("sigma-k"),''),
+            h.replace('id="ped-desc-substitution--sigma-k"','id="bad-desc-sigma-k"'),
+            h.replace('aria-describedby="ped-desc-substitution--sigma-k"','aria-describedby="ped-desc-substitution--sigma-steps"'),
             h.replace(ped.esc(ped.topics()["sigma-k"]["why"]),"A new proof of PSC."),
-            h.replace('<details id="ped-help-terms"', '<details open id="ped-help-terms"'),
+            h.replace('<body id="top">','<body id="top"><dialog id="ped-help-dialog"></dialog>'),
+            h.replace('<body id="top">','<body id="top"><button data-ped-help="sigma-k">?</button>'),
         ]
         for i,html in enumerate(cases):
             with self.subTest(mutation=i):
@@ -51,7 +49,7 @@ class Pedagogy(unittest.TestCase):
             self.assertEqual(guided,(ROOT/record["guided"]).read_bytes())
         self.assertEqual((ROOT/"data/pedagogy-lab-provenance.json").read_bytes(),outputs[ROOT/"data/pedagogy-lab-provenance.json"])
     def test_visible_shell_stays_compact_and_local(self):
-        self.assertIn('hidden>',ped.shell({"sigma-k"}))
+        self.assertIn('<details class="inline-pedagogy">',ped.shell({"sigma-k"}))
         self.assertIn('id="ped-desc-sigma-k"',ped.shell({"sigma-k"}))
         self.assertNotIn('id="ped-desc-sigma-steps"',ped.shell({"sigma-k"}))
         self.assertEqual(ped.page_keys('<!--ASTRO_ISLAND:atlas-->'),{k for k in ped.topics() if k.startswith("atlas-")})

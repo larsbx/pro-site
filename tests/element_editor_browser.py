@@ -38,7 +38,7 @@ def main():
                 owner=True;page.reload();expect(toggle).to_be_visible();toggle.click();(brand.tap() if w<500 else brand.hover());(pencil.tap() if w<500 else pencil.click())
                 dialog.get_by_role('button',name='Restore original').click();expect(brand).to_have_text(old)
                 page.reload();expect(toggle).to_be_visible();toggle.click()
-                link=page.locator('.header-links a').first;href=link.get_attribute('href')
+                link=page.locator('.site-header .brand');href=link.get_attribute('href')
                 (link.tap() if w<500 else link.hover());(pencil.tap() if w<500 else pencil.click());expect(dialog.get_by_label('Link destination')).to_be_visible(timeout=3000);dialog.get_by_label('Link destination').fill('/index.html#lab')
                 dialog.get_by_role('button',name='Save changes').click();expect(link).to_have_attribute('href','/index.html#lab')
                 page.reload();expect(link).to_have_attribute('href','/index.html#lab');expect(toggle).to_be_visible();toggle.click()

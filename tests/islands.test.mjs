@@ -50,33 +50,28 @@ test("all public island source identities and digest pins hold",()=>{
   assert.equal(createHash("sha1").update(Buffer.from("blob "+b.length+"\0")).update(b).digest("hex"),r.git_blob);
  }
 });
-test("Astro routes retain the three prior islands and add the separate ray atlas",()=>{
+test("Astro retains four islands on three canonical subject pages, with no duplicate atlas",()=>{
  const h=read("../src/generated/pages/index.html").toString();
- assert.equal([...h.matchAll(/ASTRO_ISLAND:/g)].length,3);
- for(const [id,name] of [["11.11","torus"],["11.12","bml"],["11.13","wake"],["21.14","wake"]]){
+ assert.equal([...h.matchAll(/ASTRO_ISLAND:/g)].length,0);
+ for(const [id,name] of [["11.11","torus"],["11.12","bml"],["11.13","wake"],["11.13","atlas"]]){
    const r=read("../src/generated/pages/records/"+id+".html").toString();
-   assert.ok(r.indexOf("ASTRO_ISLAND:"+name)>0&&r.indexOf("ASTRO_ISLAND:"+name)>r.indexOf("<h1>"));
+   assert.equal((r.match(new RegExp("ASTRO_ISLAND:"+name,"g"))||[]).length,1);
+   assert.ok(r.indexOf("ASTRO_ISLAND:"+name)>r.indexOf("<h1>"));
  }
- for(const id of ["11.13","21.14"]){
-  const r=read("../src/generated/pages/records/"+id+".html").toString();
-  assert.equal((r.match(/ASTRO_ISLAND:atlas/g)||[]).length,1);
-  assert.ok(r.indexOf("ASTRO_ISLAND:atlas")>r.indexOf("<h1>"));
- }
- assert.ok(h.includes('id="demo-mandelbrot-atlas"') && h.includes('data-visual-id="mandelbrot-atlas"'));
+ const alias=read("../src/generated/pages/records/21.14.html").toString();
+ assert.ok(!alias.includes("ASTRO_ISLAND:")&&alias.includes("11.13.html"));
  const layout=read("../src/layouts/PortfolioPage.astro").toString();
  assert.equal([...layout.matchAll(/client:load/g)].length,4);
 });
 
-test("Astro homepage has one live torus and no duplicate static lab thumbnail",()=>{
+test("The contents links the PSC subject once, never its experiment as a separate entry",()=>{
  const live=read("../src/generated/pages/index.html").toString();
- const lab=live.match(/<details [^>]*id="demo-upstream-orbit">([\s\S]*?)<\/details>/);
- assert.ok(lab,"numbered torus lab is retained");
- assert.ok(lab[1].includes("Open torus"));
- assert.ok(!lab[1].includes("lab-thumb")&&!lab[1].includes("<svg"));
- assert.equal((live.match(/ASTRO_ISLAND:torus/g)||[]).length,1);
- const fallback=read("../index.html").toString();
- const staticLab=fallback.match(/<details [^>]*id="demo-upstream-orbit">([\s\S]*?)<\/details>/);
- assert.ok(staticLab?.[1].includes("lab-thumb"),"no-JS static catalogue retains the thumbnail");
+ assert.equal((live.match(/href="records\/11\.11\.html"/g)||[]).length,1);
+ assert.ok(!live.includes("lab-44.11.html")&&!live.includes("<details")&&!live.includes("<svg")&&!live.includes("ASTRO_ISLAND:"));
+ const lab=read("../src/generated/pages/lab-44.11.html").toString();
+ assert.ok(lab.includes("records/11.11.html")&&!lab.includes("ASTRO_ISLAND:"));
+ const record=read("../src/generated/pages/records/11.11.html").toString();
+ assert.equal((record.match(/ASTRO_ISLAND:torus/g)||[]).length,1);
 });
 
 test("the BML island hosts Gridlock City on request only, from the digest-pinned local lab",()=>{
