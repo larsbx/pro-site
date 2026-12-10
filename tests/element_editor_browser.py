@@ -29,24 +29,30 @@ def main():
                 page.goto(base+'index.html');toggle=page.get_by_role('button',name='Edit site',exact=True);expect(toggle).to_be_visible();toggle.click()
                 brand=page.locator('.brand strong');old=brand.inner_text()
                 assert brand.get_attribute('data-ow-element')
-                (brand.tap() if w<500 else brand.click());pencil=page.get_by_role('button',name='Edit selected element');expect(pencil).to_be_visible();pencil.click()
+                (brand.tap() if w<500 else brand.hover());pencil=page.get_by_role('button',name='Edit selected element');expect(pencil).to_be_visible();pencil.click()
                 dialog=page.get_by_role('dialog',name='Edit element');expect(dialog).to_be_visible()
                 dialog.get_by_label('Text segment 1').fill('Workspace edited <literal>')
                 dialog.get_by_role('button',name='Save changes').click();expect(brand).to_have_text('Workspace edited <literal>')
                 page.reload();expect(brand).to_have_text('Workspace edited <literal>');owner=False
                 page.reload();expect(brand).to_have_text('Workspace edited <literal>');expect(toggle).not_to_be_visible()
-                owner=True;page.reload();expect(toggle).to_be_visible();toggle.click();brand.click();pencil.click()
+                owner=True;page.reload();expect(toggle).to_be_visible();toggle.click();(brand.tap() if w<500 else brand.hover());pencil.click()
                 dialog.get_by_role('button',name='Restore original').click();expect(brand).to_have_text(old)
                 link=page.locator('.header-links a').first;href=link.get_attribute('href')
-                link.click();pencil.click();dialog.get_by_label('Link destination').fill('/index.html#lab')
+                (link.tap() if w<500 else link.hover());pencil.click();dialog.get_by_label('Link destination').fill('/index.html#lab')
                 dialog.get_by_role('button',name='Save changes').click();expect(link).to_have_attribute('href','/index.html#lab')
-                link.click();pencil.click();dialog.get_by_role('button',name='Restore original').click();expect(link).to_have_attribute('href',href)
+                if w<500:
+                    page.locator('main h1').tap();link.tap()
+                else:link.hover()
+                pencil.click();dialog.get_by_role('button',name='Restore original').click();expect(link).to_have_attribute('href',href)
                 image=page.locator('img[data-ow-fields*="src"]:visible').first
                 if image.count():
-                    source=image.get_attribute('src');image.click();pencil.click()
+                    source=image.get_attribute('src');(image.tap() if w<500 else image.hover());pencil.click()
                     dialog.get_by_label('Image URL').fill('/assets/favicon.svg')
                     dialog.get_by_role('button',name='Save changes').click();expect(image).to_have_attribute('src','/assets/favicon.svg')
-                    image.click();pencil.click();dialog.get_by_role('button',name='Restore original').click();expect(image).to_have_attribute('src',source)
+                    if w<500:
+                        page.locator('main h1').tap();image.tap()
+                    else:image.hover()
+                    pencil.click();dialog.get_by_role('button',name='Restore original').click();expect(image).to_have_attribute('src',source)
                 # Actual proof markup is protected and may receive only an annotation.
                 page.goto(base+'records/11.11.html');expect(toggle).to_be_visible();toggle.click()
                 proof=page.locator('[data-theorem-statement][data-ow-protected]:visible').first

@@ -5,13 +5,25 @@
   const normalize = s => String(s || "").normalize("NFKD").toLowerCase().replace(/\s+/g, " ").trim();
   const rows = globalThis.WorkspaceSearchIndex || [];
   const input = by("workspace-search"), panel = by("workspace-search-results"), count = by("workspace-search-count"), list = by("workspace-search-list");
-  const params = () => new URLSearchParams(location.search);
+  const hosted = document.documentElement?.hasAttribute?.("data-ow-hosted") || false;
+  const fragment = () => {
+    const value=location.hash.slice(1),i=value.indexOf("?");
+    return {anchor:i<0?value:value.slice(0,i),state:new URLSearchParams(i<0?"":value.slice(i+1))};
+  };
+  const params = () => {
+    const result=new URLSearchParams(location.search);
+    for(const [key,value] of fragment().state)result.set(key,value);
+    return result;
+  };
   const updateUrl = (values, removeHash = false) => {
     // file:// navigation is supported too; never require writable history.
     try {
       const url = new URL(location.href);
-      for (const [key, value] of Object.entries(values)) value ? url.searchParams.set(key, value) : url.searchParams.delete(key);
-      if (removeHash) url.hash = "";
+      const state=params(),anchor=removeHash?"":fragment().anchor;
+      for (const [key, value] of Object.entries(values)) value ? state.set(key, value) : state.delete(key);
+      url.search="";
+      const suffix=state.toString();
+      url.hash=anchor+(suffix?"?"+suffix:"");
       history.replaceState(null, "", url);
     } catch (_) {}
   };
@@ -21,7 +33,13 @@
     if (cls) node.className = cls;
     return node;
   };
-  const prefix = /\/records\/[^/]+\.html$/.test(location.pathname) ? "../" : "";
+  const prefix = /\/records\/[^/]+$/.test(location.pathname) ? "../" : "";
+  const hrefFor = href => {
+    if(href.startsWith("#"))return href;
+    if(!hosted)return prefix+href;
+    const split=href.indexOf("#"),path=split<0?href:href.slice(0,split),hash=split<0?"":href.slice(split);
+    return (path==="index.html"?"/":"/"+path.replace(/\.html$/,""))+hash;
+  };
   if (input && panel && list && count) {
     const index = rows.map(r => ({...r, idText: normalize(r.id), titleText: normalize(r.title),
       searchText: normalize([r.id,r.title,r.project,r.kind,r.keywords].join(" "))}));
@@ -49,7 +67,7 @@
         const ul = make("ul");
         for (const r of group) {
           const li=make("li"), a=make("a");
-          a.href=(r.href.startsWith("#")?"":prefix)+r.href;
+          a.href=hrefFor(r.href);
           a.append(make("strong",r.title),make("span",[r.id,r.project].filter(Boolean).join(" · "),"search-meta"));
           li.append(a); ul.append(li);
         }
@@ -72,9 +90,9 @@
   }
 
   // Old public hashes continue resolving after the full registers move off the homepage.
-  const hash = () => {try{return decodeURIComponent(location.hash.slice(1));}catch{return "";}};
+  const hash = () => {try{return decodeURIComponent(fragment().anchor);}catch{return "";}};
   const registerId = id => rows.some(r=>r.id===id && r.href.startsWith("workspace.html#")) || /^(contribution|theorem|obligation|context)-register$/.test(id);
-  function legacy(){const id=hash();if(id && !by(id) && registerId(id)) location.replace(prefix+"workspace.html#"+encodeURIComponent(id));}
+  function legacy(){const id=hash();if(id && !by(id) && registerId(id)) location.replace(hrefFor("workspace.html#"+encodeURIComponent(id)));}
   legacy();addEventListener("hashchange",legacy);
 
   const filters = by("register-filters");
@@ -103,7 +121,10 @@
       choose(kind,target.dataset.kind);choose(project,target.dataset.project);choose(fresh,"all");query.value="";
       limit=registerRows.length;apply({sync:false});target.open=true;
     } else if(target.matches("[data-register-section]")) {
-      choose(kind,target.dataset.registerSection);limit=16;apply({sync:false});
+      choose(kind,target.dataset.registerSection);
+      const state=fragment().state;
+      if(state.has("project")){choose(project,state.get("project"));choose(fresh,"all");query.value="";}
+      limit=16;apply({sync:false});
     } else return false;
     requestAnimationFrame(()=>target.scrollIntoView({block:"start"}));return true;
   }

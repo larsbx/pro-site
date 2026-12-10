@@ -1,7 +1,8 @@
 /* Owner presentation editor. Source, proof payloads and executable markup remain unchanged. */
 (() => {
   "use strict";
-  const page=location.pathname==="/" ? "/index.html" : location.pathname;
+  const path=location.pathname.replace(/\/$/,"");
+  const page=!path?"/index.html":path.endsWith(".html")?path:path+".html";
   const selector="[data-ow-element]";
   if(!document.querySelector(selector))return;
   const ui="data-ow-editor-ui",make=(name,text,cls)=>{const el=document.createElement(name);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el;};
@@ -41,7 +42,7 @@
   const toggle=button("✎","Edit site",()=>setMode(!enabled),"ow-editor-toggle");
   toggle.setAttribute("aria-pressed","false");
   const parent=button("↑","Select parent element",()=>{if(selected)choose(selected.parentElement?.closest(selector));},"ow-editor-parent");parent.hidden=true;
-  const hint=make("span","Select an element","ow-editor-hint");hint.hidden=true;
+  const hint=make("span","Point or tap, then pencil","ow-editor-hint");hint.hidden=true;
   const next=button("›","Select next element",()=>step(1),"ow-editor-step");
   const prev=button("‹","Select previous element",()=>step(-1),"ow-editor-step");next.hidden=prev.hidden=true;
   toolbar.append(hint,prev,next,parent,toggle);toolbar.hidden=true;document.body.append(toolbar);
@@ -65,7 +66,7 @@
   }
   function choose(e){
     selected=enabled&&visible(e)?e:null;
-    hint.textContent=selected?"<"+selected.tagName.toLowerCase()+">":"Select an element";
+    hint.textContent=selected?"<"+selected.tagName.toLowerCase()+">":"Point or tap, then pencil";
     parent.disabled=!selected?.parentElement?.closest(selector);position();
   }
   function position(){
@@ -82,7 +83,18 @@
     else if(!enabled)tooltip.hidden=true;
   },true);
   document.addEventListener("focusin",e=>{const t=target(e.target);if(enabled&&t)choose(t);},true);
-  document.addEventListener("click",e=>{if(!enabled||dialog.open)return;const t=target(e.target);if(t){e.preventDefault();e.stopImmediatePropagation();choose(t);}},true);
+  let pointerType="mouse";
+  document.addEventListener("pointerdown",e=>{pointerType=e.pointerType;},true);
+  document.addEventListener("click",e=>{
+    if(!enabled||dialog.open)return;
+    const t=target(e.target);if(!t)return;
+    const control=e.target.closest("a[href],button,input,select,textarea,summary,[role=button]");
+    // Actual links/controls remain usable. Mouse/keyboard users select via
+    // hover/focus; on touch the first tap selects, the second activates.
+    if(control&&(e.detail===0||pointerType!=="touch"||selected===t)){choose(t);return;}
+    e.preventDefault();e.stopImmediatePropagation();choose(t);
+    if(control)hint.textContent="Tap again to follow";
+  },true);
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&enabled&&!dialog.open){setMode(false);toggle.focus();}},true);
   window.addEventListener("scroll",position,true);window.addEventListener("resize",position);
   const labels={annotation:"Owner note (optional)",href:"Link destination",src:"Image URL",alt:"Image description",title:"Title / tooltip","aria-label":"Accessible label",placeholder:"Placeholder"};
@@ -115,7 +127,7 @@
     finally{saving=false;save.disabled=close.disabled=false;reset.disabled=!edits.get(id)||!Object.keys(edits.get(id).changes).length;}
   }
   dialog.addEventListener("cancel",e=>{if(saving)e.preventDefault();});
-  dialog.addEventListener("close",()=>{editing=null;position();if(!pencil.hidden)pencil.focus({preventScroll:true});});
+  dialog.addEventListener("close",()=>{const element=editing;editing=null;choose(element);if(!pencil.hidden)pencil.focus({preventScroll:true});});
   async function load(){
     try{
       const response=await fetch("/api/elements"+page,{credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"}});

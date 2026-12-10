@@ -328,7 +328,7 @@ class CatalogueTests(unittest.TestCase):
                 self.assertTrue(target.is_relative_to(ROOT) and target.is_file(),(path,link))
                 if u.fragment:
                     self.assertIn(target,all_pages,(path,link))
-                    self.assertIn(u.fragment,all_pages[target].ids,(path,link))
+                    self.assertIn(u.fragment.split("?",1)[0],all_pages[target].ids,(path,link))
 
     def test_reused_labs(self):
         records=json.loads((ROOT/"data/demo-provenance.json").read_text())["demos"]
