@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "C-pisot-higher-determinant-spectrum",
+      "theorem_id": "T-pisot-higher-determinant-spectrum",
+      "featured_rank": 1,
+      "motivation": "Nonunit incidence introduces finite-place information; a whole parameter domain needs actual coincidence witnesses, not Euclidean pictures.",
+      "mechanism": "Three-band Lean termination combines with finite and bivariate certificates; the published balanced-pair criterion supplies the tiling-spectrum implication.",
+      "summary": "The literal two-parameter family has pure discrete tiling-flow spectrum for every k ≥ r ≥ 4."
+    },
+    {
+      "id": "C-pisot-nonunit-rank-two",
+      "theorem_id": "T-pisot-nonunit-rank-two",
+      "featured_rank": 2,
+      "motivation": "If spectral failure has exactly two points per typical realization fibre, can a nonunit determinant support it?",
+      "mechanism": "The archived proof constructs the rank-two Twin and EventualRange witnesses and contradicts their simultaneous existence via the rectangle-origin theorem.",
+      "summary": "Under actual ternary hull and PisotData hypotheses, rank two forces absolute determinant one."
+    },
+    {
+      "id": "C-pisot-selected",
+      "theorem_id": "T-pisot-family-spectrum",
+      "featured_rank": 3,
+      "motivation": "Does the literal determinant-two family have discrete spectral behavior for every invariant probability, not just a chosen measure?",
+      "mechanism": "The solenoid has Haar-conull singleton fibres; measure identification and the return-map transfer give the symbolic endpoint.",
+      "summary": "Every invariant Borel probability on the literal family shift is unique and has pure discrete spectrum for k ≥ 2."
+    },
+    {
+      "id": "C-pisot-leading-defect",
+      "theorem_id": "T-pisot-leading-defect",
+      "featured_rank": 4,
+      "motivation": "Ordinary letter counts cannot distinguish balanced words. Their first differing ordered scattered-subword count can carry spectral information.",
+      "mechanism": "Common lower-degree equality cancels all cross-block and repeated-source terms; signed child multiplicities record orientation.",
+      "summary": "The first nonzero scattered-subword defect intertwines the signed child matrix and a tensor power of the incidence matrix."
+    },
+    {
+      "id": "C-pisot-cohomological-rank-two",
+      "theorem_id": "T-pisot-cohomological-rank-two",
+      "featured_rank": 5,
+      "motivation": "First cohomology can obstruct the geometry of a two-sheeted factor even when simple prefix counts do not.",
+      "mechanism": "A free twin involution gives an odd circle-valued function; the eigenfunction-class argument at minimal cohomology dimension contradicts that oddness.",
+      "summary": "For a ternary PIP substitution with first rational Čech cohomology of dimension three, coincidence rank is not two."
+    },
+    {
+      "id": "C-pisot-two-obstruction-completion",
+      "theorem_id": "T-pisot-two-obstruction-completion",
+      "featured_rank": 6,
+      "motivation": "The general conjecture should be attacked at its genuinely remaining gaps, rather than assuming balanced-pair finiteness.",
+      "mechanism": "A finite bad overlap graph must contain an aligned obstruction or a strict cycle; the aligned template reduction passes to the square.",
+      "summary": "Universal aligned coincidence A1′ and universal boundary hitting BH suffice for ternary seed productivity."
+    },
+    {
+      "id": "C-pisot-finite-pisot-census",
+      "theorem_id": "T-pisot-finite-pisot-census",
+      "featured_rank": 7,
+      "motivation": "Can an exact finite decision method settle an entire bounded domain, rather than test a sample?",
+      "mechanism": "A finite box contains the cycles; complete coincidence reachability plus the published spectral implications proves the result separately for each specimen.",
+      "summary": "All 145,806 PIP ternary substitutions in the union of two bounded word-length domains have pure discrete spectrum."
+    },
+    {
+      "id": "C-pisot-h4-hull-cohomology",
+      "theorem_id": "T-pisot-h4-hull-cohomology",
+      "featured_rank": 8,
+      "motivation": "To use cohomological obstructions, the finite graph must describe the actual ordinary tiling space, not merely an abstract model.",
+      "mechanism": "A literal path sum compares the bonding maps and transports cohomology with inflation equivariance.",
+      "summary": "The archived H4 theorem identifies ordinary-hull Čech cohomology with the graph direct limit, equivariantly under inflation."
+    },
+    {
+      "id": "C-pisot-class-d-boundary",
+      "theorem_id": "T-pisot-class-d-boundary",
+      "featured_rank": 0,
+      "motivation": "A zero displacement is a useful intermediate target even if the two tile letters differ.",
+      "mechanism": "Exact symbolic tails and finite prefixes assemble both signs into complete canonical seed-graph coverage.",
+      "summary": "Every canonical swap-seed overlap in determinant-two Class D reaches integral offset zero."
+    },
+    {
+      "id": "C-pisot-minus-class-a",
+      "theorem_id": "T-pisot-minus-class-a",
+      "featured_rank": 0,
+      "motivation": "Can every overlap in the seed graph make progress despite recurrent cycles?",
+      "mechanism": "Constant and alternating chambers have different escape recurrences. Entry brings sources into a central region; explicit exits handle the periodic states.",
+      "summary": "The minus-Class-A parameter cover yields actual boundary-hitting paths for all canonical swap-seed overlaps."
+    },
+    {
+      "id": "C-pisot-plus-class-a",
+      "theorem_id": "T-pisot-plus-class-a",
+      "featured_rank": 0,
+      "motivation": "A family calculation is useful only if its paths retain the original letter occurrences.",
+      "mechanism": "Construct the positive length row, drive sources to a central y/y packet, classify the bounded alternating recurrence, and exit to typed zero.",
+      "summary": "Every strict integral typed source in the upper chamber reaches y/y zero for n ≥ 7; 70 smaller members have complete seed certificates."
+    },
+    {
+      "id": "C-pisot-class-b-sectors",
+      "theorem_id": "T-pisot-class-b-sectors",
+      "featured_rank": 0,
+      "motivation": "The exact overlap graph can stay constant across infinitely many parameter values even while the words grow.",
+      "mechanism": "Rational root brackets and exact sign certificates verify whole cones and their finite boundary cases.",
+      "summary": "Every canonical swap-seed overlap reaches zero in the certified Class B sectors."
+    },
+    {
+      "id": "C-pisot-class-c-regions",
+      "theorem_id": "T-pisot-class-c-regions",
+      "featured_rank": 0,
+      "motivation": "A finite list of gap values can still describe infinitely many substitutions; each requires a uniform argument in the remaining parameter.",
+      "mechanism": "The exact line checker proves a symbolic tail and checks each finite prefix with literal child occurrences.",
+      "summary": "All primitive irreducible Pisot Class C members with gaps 1–5 have canonical seed-domain boundary hitting."
+    },
+    {
+      "id": "C-pisot-pds-necessary-conditions",
+      "theorem_id": "T-pisot-pds-necessary-conditions",
+      "featured_rank": 0,
+      "motivation": "Balanced-pair finiteness is not merely an algorithmic convenience: does pure discreteness force it?",
+      "mechanism": "Periodic vertex coincidence and the finite overlap-depth argument give balanced-pair finiteness; aligned coincidence supplies termination for all swap seeds.",
+      "summary": "Pure discrete tiling spectrum forces repository G1 and coincidence termination from every swap seed."
+    },
+    {
+      "id": "C-pisot-matrix-adic-overlap",
+      "theorem_id": "T-pisot-matrix-adic-overlap",
+      "featured_rank": 0,
+      "motivation": "Euclidean overlap area alone can miss finite-place obstructions for nonunit substitutions.",
+      "mechanism": "Build the finite integer carrier using physical and stable bounds, retain all matrix residues and occurrences, then use a strict positive subinvariant vector.",
+      "summary": "All 36 distinct-letter lifted overlaps are null in a twelve-source determinant-two class."
+    },
+    {
+      "id": "C-pisot-occurrence-path-lift",
+      "theorem_id": "T-pisot-occurrence-path-lift",
+      "featured_rank": 0,
+      "motivation": "Matching affine labels is insufficient if two transitions refer to incompatible occurrences in substituted words.",
+      "mechanism": "Lift each interior step into an actual marked child, retain the selected marks, and compose only at identical marked targets.",
+      "summary": "Finite interior packet paths lift to coherent actual marked child paths, with diagonal targets giving literal coincidences."
+    }
+  ]
+}

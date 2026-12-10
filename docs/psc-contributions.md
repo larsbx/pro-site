@@ -1,0 +1,54 @@
+# Sixteen PSC candidate contributions
+
+The Pisot project record (11.11) now collects the 16 selected results in
+one reading sequence. Each starts with motivation, gives the precise
+mathematical statement in LaTeX, then explains the proof idea and its
+scope. The first eight are the editorial priorities; the homepage has
+one short entrance to this section, rather than duplicating the index.
+
+The selection concerns extractable research contributions, not established
+historical priority. In particular the two-obstruction theorem is an
+implication with still-open universally quantified premises; the nonunit
+rank-two theorem is archived and retains its actual realization hypotheses.
+The finite census is not an unrestricted theorem. The H3 result retains
+its imported geometric and cohomological results (odd determinant is
+already covered by Barge). The higher-determinant theorem uses published
+spectral criteria and distinct parameter-region evidence. None of these
+statements asserts the general PSC.
+
+## Canonical content and evidence
+
+- `data/psc-contributions.json`: sixteen stable association IDs, eight
+  explicit feature ranks, a one-sentence result, motivation and proof idea.
+- `data/theorems.json`: sixteen PSC mathematical statements, reusing
+  the existing family and H4 IDs; 14 additional theorem IDs.
+- `data/upstream/theorem-sources.json`: pinned original source bytes,
+  including mathematical manuscript excerpts, not an executable proof bank.
+  PSC main was reviewed at `25d3a971170cb02af32b1b82df157fd46a979ce2`.
+  The six prior PSC theorem blobs are byte-identical at that revision;
+  their original project source pins and historical receipts remain.
+- `data/workspace-register.json`: sixteen contributions linked to their
+  theorem entries (the original selected contribution ID is reused).
+  These are navigation associations, not proof dependencies.
+
+The 16 evidence buttons have distinct statuses:
+
+| Evidence | Count |
+| --- | ---: |
+| Matching mainline Lean declarations | 2 |
+| Archived matching Lean declarations | 2 |
+| Related Lean components, not end-to-end proofs | 5 |
+| Exact computer-assisted certificates; no matching Lean included | 4 |
+| Written mathematics with named imports; no matching Lean included | 3 |
+
+All excerpts are verbatim from the pinned source, with names and physical
+line ranges. All 16 have a Lean-evidence disclosure, including the honest
+absence of a matching declaration when applicable. No new upstream Lean
+build, mathematical proof, independent human validation or priority review
+is claimed. The statements and visible proof ideas are reviewed
+transcriptions, not automatic transformations of Lean syntax.
+
+The generator validates the record bijection, ranks, source links,
+matching/related roles and compiled MathML. Regression tests inspect the
+ordering, links, negative controls and exact excerpts; the browser suite
+also checks all 16 evidence pop-ups on the PSC page.

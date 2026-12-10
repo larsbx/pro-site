@@ -363,7 +363,8 @@
   ],
   "records": [
     {
-      "freshness": "not checked",
+      "featured_rank": 3,
+      "freshness": "reviewed revision",
       "id": "C-pisot-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -398,7 +399,7 @@
       "title": "Pure discrete spectrum for a literal substitution family"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-pisot-next",
       "kind": "obligation",
       "project": "pisot",
@@ -449,6 +450,150 @@
           "note": "Diagnostic display; the upstream viewer may load external libraries.",
           "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
           "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/docs/rauzy-torus-leaf.html"
+        },
+        {
+          "blob_sha": "d2bad8b5f1265c731967255b52521752c0e6c636",
+          "id": "family-reviewed",
+          "kind": "proof",
+          "label": "Canonical invariant probability",
+          "note": "Identical source blob at reviewed PSC main; prior pin retained.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-family-canonical-measure-2026-11-23.md"
+        },
+        {
+          "blob_sha": "4c27563fd666e4a16cf24e7baaa39e48f4c48bff",
+          "id": "h4-reviewed",
+          "kind": "proof",
+          "label": "H4 exact path-aligned comparison",
+          "note": "Identical source blob at reviewed PSC main; prior pin retained.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-05/h4-edge-sums/README.md"
+        },
+        {
+          "blob_sha": "b804de90fc2e8aa17b1debe9504a642a0a34869b",
+          "id": "psc-higher-determinant-spectrum",
+          "kind": "proof",
+          "label": "Pure discrete tiling spectrum at higher determinant",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/bh-three-band-spectral-transfer-2026-11-27.md"
+        },
+        {
+          "blob_sha": "24a79e983726d50b16224f7f9ba4cd5c4f4734c7",
+          "id": "psc-class-d-boundary",
+          "kind": "proof",
+          "label": "Complete Class D boundary hitting",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-d-assembly-audit-2026-10-21.md"
+        },
+        {
+          "blob_sha": "40a7c037316c72a5b61562485edc3739bf288906",
+          "id": "psc-minus-class-a",
+          "kind": "proof",
+          "label": "Minus Class A canonical-seed completion",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/README.md"
+        },
+        {
+          "blob_sha": "a27b96ece190da8fcf421e609862bbd98d8cc805",
+          "id": "psc-plus-class-a",
+          "kind": "proof",
+          "label": "Upper plus Class A actual-source completion",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-a-plus-upper-central-completion-2026-11-23.md"
+        },
+        {
+          "blob_sha": "4434ba2e8c99c5c601a543a4f2f04a4768bcc161",
+          "id": "psc-class-b-sectors",
+          "kind": "proof",
+          "label": "Class B boundary-hitting sectors",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/p1b-symbolic-cone-2026-10-08.md"
+        },
+        {
+          "blob_sha": "d2dad0536664fab43197fe42b18c0d1d804bf009",
+          "id": "psc-class-c-regions",
+          "kind": "proof",
+          "label": "Class C low-gap boundary hitting",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/claim-status-and-source-map-2026-09-13.md"
+        },
+        {
+          "blob_sha": "c23b08d758225979279f133c698fa0f4bad7d631",
+          "id": "psc-nonunit-rank-two",
+          "kind": "proof",
+          "label": "Nonunit coincidence-rank-two exclusion",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md"
+        },
+        {
+          "blob_sha": "453c70fc19de16d543253b05f0a2528436e492a4",
+          "id": "psc-cohomological-rank-two",
+          "kind": "proof",
+          "label": "Cohomological obstruction to rank two",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-rank-two-wall-2026-11-16.md"
+        },
+        {
+          "blob_sha": "c47f691e361f2e69854c8bb2228cba6a1196ddaa",
+          "id": "psc-two-obstruction-completion",
+          "kind": "proof",
+          "label": "Two-obstruction completion",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/direct-attack-frontier-2026-10-23.md"
+        },
+        {
+          "blob_sha": "6df8e044919e864f34290b9bbb37b4f9b4e0f019",
+          "id": "psc-pds-necessary-conditions",
+          "kind": "proof",
+          "label": "Necessary balanced-pair conditions for discrete spectrum",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/formal-productivity-reduction-2026-10-04.md"
+        },
+        {
+          "blob_sha": "c776855ccf5ce7826e60a571ba462ba389d90c25",
+          "id": "psc-leading-defect",
+          "kind": "proof",
+          "label": "Signed leading-defect intertwiner",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-lowest-defect-intertwiner.md"
+        },
+        {
+          "blob_sha": "527803156c87afb24e729b4a46ba8729d0336a47",
+          "id": "psc-finite-pisot-census",
+          "kind": "proof",
+          "label": "Certified bounded ternary spectral census",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/audit-theorem-omega-2026-10-08.md"
+        },
+        {
+          "blob_sha": "9f80b7dfacd600dbadf2689eae7f3b2d14976767",
+          "id": "psc-matrix-adic-overlap",
+          "kind": "proof",
+          "label": "Exact lifted overlap nullity for twelve nonunit sources",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-finite-overlap-carrier-2026-11-05.md"
+        },
+        {
+          "blob_sha": "109b0c69242362eee4ca54880ab68b229927daaa",
+          "id": "psc-occurrence-path-lift",
+          "kind": "proof",
+          "label": "Finite occurrence path lifting",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence.",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-occurrence-transport-2026-11-10.md"
         }
       ],
       "statement": "Extend the original-occurrence completion and spectral-transfer arguments while retaining nonunit and actual-hull hypotheses.",
@@ -456,7 +601,649 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "featured_rank": 1,
+      "freshness": "reviewed revision",
+      "id": "C-pisot-higher-determinant-spectrum",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Tiling real action only. Older parameter regions are executable canonical-seed certificates; no full-domain Lean spectral endpoint or priority claim.",
+      "sources": [
+        {
+          "blob_sha": "b804de90fc2e8aa17b1debe9504a642a0a34869b",
+          "label": "docs/bh-three-band-spectral-transfer-2026-11-27.md · lines 11–34",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/bh-three-band-spectral-transfer-2026-11-27.md#L11-L34"
+        },
+        {
+          "blob_sha": "95da674bc6d89034858a25fddd0e59aca539f12a",
+          "label": "Psc.BHThreeBandBPA.all_blocks_full_factor_coincidence",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/BHThreeBandBPA.lean#L42-L51"
+        }
+      ],
+      "statement": "The literal two-parameter family has pure discrete tiling-flow spectrum for every k ≥ r ≥ 4.",
+      "status": "Manuscript proof · partial Lean",
+      "theorem_ids": [
+        "T-pisot-higher-determinant-spectrum"
+      ],
+      "title": "Pure discrete tiling spectrum at higher determinant"
+    },
+    {
+      "featured_rank": 2,
+      "freshness": "reviewed revision",
+      "id": "C-pisot-nonunit-rank-two",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Archived actual nonunit exclusion at its explicit data, recognition and primitivity hypotheses. Higher ranks, units, universal C4 and PSC remain open; no governed promotion.",
+      "sources": [
+        {
+          "blob_sha": "c23b08d758225979279f133c698fa0f4bad7d631",
+          "label": "docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md · lines 5–12",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md#L5-L12"
+        },
+        {
+          "blob_sha": "f68c01d04b961bf6e87a4071b618a55ee26035a2",
+          "label": "archive/2026-12-08/c4-rank-two-assembly/C4RankTwoNonunitAssembly.lean · lines 30–39",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-08/c4-rank-two-assembly/C4RankTwoNonunitAssembly.lean#L30-L39"
+        },
+        {
+          "blob_sha": "c7d17981ff2bb632bd9586409790cd64c56a6131",
+          "label": "proof/PscVerif/PscVerif/PeriodicPartnerRealization.lean · lines 143–155",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/PeriodicPartnerRealization.lean#L143-L155"
+        },
+        {
+          "blob_sha": "42a8a3427b478675f14e735ac683c1147b2d4d27",
+          "label": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean · lines 99–108",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean#L99-L108"
+        },
+        {
+          "blob_sha": "46567fa35b2b794db0c67afe81fb1660bef1167a",
+          "label": "Psc.C4RankTwoNonunitExclusion.not_rankTwo_of_nonunit",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-08/c4-nonunit-exclusion/C4RankTwoNonunitExclusion.lean#L47-L57"
+        },
+        {
+          "blob_sha": "46567fa35b2b794db0c67afe81fb1660bef1167a",
+          "label": "Psc.C4RankTwoNonunitExclusion.rankTwo_absDet_eq_one",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-08/c4-nonunit-exclusion/C4RankTwoNonunitExclusion.lean#L63-L76"
+        }
+      ],
+      "statement": "Under actual ternary hull and PisotData hypotheses, rank two forces absolute determinant one.",
+      "status": "Archived Lean · not promoted",
+      "theorem_ids": [
+        "T-pisot-nonunit-rank-two"
+      ],
+      "title": "Nonunit coincidence-rank-two exclusion"
+    },
+    {
+      "featured_rank": 4,
+      "freshness": "reviewed revision",
+      "id": "C-pisot-leading-defect",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "General written identity at the first nonzero degree or common lower-degree vanishing. The Lean excerpt is degree five, not the general arbitrary-degree formalization or universal C4.",
+      "sources": [
+        {
+          "blob_sha": "c776855ccf5ce7826e60a571ba462ba389d90c25",
+          "label": "docs/c4-lowest-defect-intertwiner.md · lines 7–82",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-lowest-defect-intertwiner.md#L7-L82"
+        },
+        {
+          "blob_sha": "c23b08d758225979279f133c698fa0f4bad7d631",
+          "label": "docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md · lines 20–32",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md#L20-L32"
+        },
+        {
+          "blob_sha": "b0d6874911d3c59ba603ba3651d57b0c93b4d218",
+          "label": "Psc.Degree5Transport.intertwine",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/Degree5Transport.lean#L45-L49"
+        }
+      ],
+      "statement": "The first nonzero scattered-subword defect intertwines the signed child matrix and a tensor power of the incidence matrix.",
+      "status": "Manuscript proof · partial Lean",
+      "theorem_ids": [
+        "T-pisot-leading-defect"
+      ],
+      "title": "Signed leading-defect intertwiner"
+    },
+    {
+      "featured_rank": 5,
+      "freshness": "reviewed revision",
+      "id": "C-pisot-cohomological-rank-two",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Every determinant under those imports. Odd determinant is already covered by Barge (2015), Theorem 22; the even determinant extension is a written argument. No unconditional unit-rank-two exclusion.",
+      "sources": [
+        {
+          "blob_sha": "453c70fc19de16d543253b05f0a2528436e492a4",
+          "label": "docs/c4-rank-two-wall-2026-11-16.md · lines 809–835",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-rank-two-wall-2026-11-16.md#L809-L835"
+        }
+      ],
+      "statement": "For a ternary PIP substitution with first rational Čech cohomology of dimension three, coincidence rank is not two.",
+      "status": "Manuscript + named imports · no matched Lean",
+      "theorem_ids": [
+        "T-pisot-cohomological-rank-two"
+      ],
+      "title": "Cohomological obstruction to rank two"
+    },
+    {
+      "featured_rank": 6,
+      "freshness": "reviewed revision",
+      "id": "C-pisot-two-obstruction-completion",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Conditional implication with published density-to-spectrum import. Both universal premises remain open. The quantifier over all substitutions (including squares) is essential.",
+      "sources": [
+        {
+          "blob_sha": "c47f691e361f2e69854c8bb2228cba6a1196ddaa",
+          "label": "docs/direct-attack-frontier-2026-10-23.md · lines 37–58",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/direct-attack-frontier-2026-10-23.md#L37-L58"
+        },
+        {
+          "blob_sha": "34e4351cabb847ae7dc8f0441a5b5978afe50132",
+          "label": "docs/p1a-template-collapse-2026-10-05.md · lines 85–99",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/p1a-template-collapse-2026-10-05.md#L85-L99"
+        },
+        {
+          "blob_sha": "d5a8510e884d8d68a978c55cb0e7f6e2bb62b1ea",
+          "label": "docs/quantifier-transfer-audit-2026-11-09.md · lines 415–420",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/quantifier-transfer-audit-2026-11-09.md#L415-L420"
+        },
+        {
+          "blob_sha": "3ec5c2254e9c3e18615b7b9c0b8a12d1662f9795",
+          "label": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex · lines 129–185",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/manuscripts/PSC_balanced_pair_state_2026-09-13.tex#L129-L185"
+        }
+      ],
+      "statement": "Universal aligned coincidence A1′ and universal boundary hitting BH suffice for ternary seed productivity.",
+      "status": "Manuscript + named imports · no matched Lean",
+      "theorem_ids": [
+        "T-pisot-two-obstruction-completion"
+      ],
+      "title": "Two-obstruction completion"
+    },
+    {
+      "featured_rank": 7,
+      "freshness": "reviewed revision",
+      "id": "C-pisot-finite-pisot-census",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Finite exhaustive domain, not the unrestricted ternary conjecture. Count and certificate are separate; no newly replayed whole census.",
+      "sources": [
+        {
+          "blob_sha": "527803156c87afb24e729b4a46ba8729d0336a47",
+          "label": "docs/audit-theorem-omega-2026-10-08.md · lines 112–117",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/audit-theorem-omega-2026-10-08.md#L112-L117"
+        },
+        {
+          "blob_sha": "527803156c87afb24e729b4a46ba8729d0336a47",
+          "label": "docs/audit-theorem-omega-2026-10-08.md · lines 155–165",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/audit-theorem-omega-2026-10-08.md#L155-L165"
+        },
+        {
+          "blob_sha": "e034b4b8eaedec789914a3c8b48bd14e02226fd9",
+          "label": "docs/pds-certificate-from-the-box-automaton-2026-10-07.md · lines 210–242",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/pds-certificate-from-the-box-automaton-2026-10-07.md#L210-L242"
+        }
+      ],
+      "statement": "All 145,806 PIP ternary substitutions in the union of two bounded word-length domains have pure discrete spectrum.",
+      "status": "Exact computer-assisted certificate",
+      "theorem_ids": [
+        "T-pisot-finite-pisot-census"
+      ],
+      "title": "Certified bounded ternary spectral census"
+    },
+    {
+      "featured_rank": 8,
+      "freshness": "reviewed revision",
+      "id": "C-pisot-h4-hull-cohomology",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Archived H4 path-alignment continuation; local kernel check reported, governed promotion and exact-head hosted replay are not asserted. Bijective inflation is still a hypothesis.",
+      "sources": [
+        {
+          "blob_sha": "4c27563fd666e4a16cf24e7baaa39e48f4c48bff",
+          "label": "archive/2026-12-05/h4-edge-sums/README.md · lines 12–20",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-05/h4-edge-sums/README.md#L12-L20"
+        },
+        {
+          "blob_sha": "4c27563fd666e4a16cf24e7baaa39e48f4c48bff",
+          "label": "archive/2026-12-05/h4-edge-sums/README.md · lines 105–128",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-05/h4-edge-sums/README.md#L105-L128"
+        },
+        {
+          "blob_sha": "70403870f6bd14896905dcb1a06a2190158479bf",
+          "label": "Psc.H4Closure.h4",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-05/h4-edge-sums/H4Closure.lean#L68-L71"
+        },
+        {
+          "blob_sha": "70403870f6bd14896905dcb1a06a2190158479bf",
+          "label": "Psc.H4Closure.h4_equivariant",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-05/h4-edge-sums/H4Closure.lean#L73-L79"
+        }
+      ],
+      "statement": "The archived H4 theorem identifies ordinary-hull Čech cohomology with the graph direct limit, equivariantly under inflation.",
+      "status": "Archived Lean · not promoted",
+      "theorem_ids": [
+        "T-pisot-h4-hull-cohomology"
+      ],
+      "title": "Inflation-equivariant rational hull cohomology"
+    },
+    {
+      "featured_rank": 0,
+      "freshness": "reviewed revision",
+      "id": "C-pisot-class-d-boundary",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Zero displacement is not necessarily equal-letter coincidence. Canonical seed scope only; not all realized overlaps.",
+      "sources": [
+        {
+          "blob_sha": "24a79e983726d50b16224f7f9ba4cd5c4f4734c7",
+          "label": "docs/class-d-assembly-audit-2026-10-21.md · lines 3–39",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-d-assembly-audit-2026-10-21.md#L3-L39"
+        },
+        {
+          "blob_sha": "24a79e983726d50b16224f7f9ba4cd5c4f4734c7",
+          "label": "docs/class-d-assembly-audit-2026-10-21.md · lines 53–93",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-d-assembly-audit-2026-10-21.md#L53-L93"
+        }
+      ],
+      "statement": "Every canonical swap-seed overlap in determinant-two Class D reaches integral offset zero.",
+      "status": "Exact computer-assisted certificate",
+      "theorem_ids": [
+        "T-pisot-class-d-boundary"
+      ],
+      "title": "Complete Class D boundary hitting"
+    },
+    {
+      "featured_rank": 0,
+      "freshness": "reviewed revision",
+      "id": "C-pisot-minus-class-a",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "The broader seed cover does not make every parameter an all-strict-source theorem; six upper small members have finite S18 scope. No universal BH or full-family spectral result is inferred.",
+      "sources": [
+        {
+          "blob_sha": "40a7c037316c72a5b61562485edc3739bf288906",
+          "label": "README.md · lines 126–126",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/README.md#L126"
+        },
+        {
+          "blob_sha": "7253043079d68806174a21a238789634f32eab70",
+          "label": "docs/class-a-central-entry-2026-11-14.md · lines 10–24",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-a-central-entry-2026-11-14.md#L10-L24"
+        },
+        {
+          "blob_sha": "01fade1aeeea1ba2ed86599754d5942d6d0abfe2",
+          "label": "docs/class-a-minus-constant-entry-2026-11-14.md · lines 19–35",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-a-minus-constant-entry-2026-11-14.md#L19-L35"
+        },
+        {
+          "blob_sha": "e78ee4c759d2d5d672df4cd300ae2ca7e6b1a8bf",
+          "label": "Psc.ClassAMinusPrefixAssembly.ordered_path_zero_original_prefixes",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/ClassAMinusPrefixAssembly.lean#L246-L257"
+        }
+      ],
+      "statement": "The minus-Class-A parameter cover yields actual boundary-hitting paths for all canonical swap-seed overlaps.",
+      "status": "Manuscript proof · partial Lean",
+      "theorem_ids": [
+        "T-pisot-minus-class-a"
+      ],
+      "title": "Minus Class A canonical-seed completion"
+    },
+    {
+      "featured_rank": 0,
+      "freshness": "reviewed revision",
+      "id": "C-pisot-plus-class-a",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "All-source quantifier only for n ≥ 7. The 70 small cases have finite seed-graph scope, not all-strict-source coverage.",
+      "sources": [
+        {
+          "blob_sha": "a27b96ece190da8fcf421e609862bbd98d8cc805",
+          "label": "docs/class-a-plus-upper-central-completion-2026-11-23.md · lines 12–33",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-a-plus-upper-central-completion-2026-11-23.md#L12-L33"
+        },
+        {
+          "blob_sha": "a27b96ece190da8fcf421e609862bbd98d8cc805",
+          "label": "docs/class-a-plus-upper-central-completion-2026-11-23.md · lines 39–70",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-a-plus-upper-central-completion-2026-11-23.md#L39-L70"
+        },
+        {
+          "blob_sha": "74558687f8882edfa0aacfe6e8828b74032a32f1",
+          "label": "docs/class-a-plus-upper-small-members-2026-11-20.md · lines 12–35",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-a-plus-upper-small-members-2026-11-20.md#L12-L35"
+        },
+        {
+          "blob_sha": "f2014a9469c1f85bc557975edf4b8610b01bf26a",
+          "label": "Psc.ClassAPlusUpperCentralCompletion.exists_root_all_source_completion",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/ClassAPlusUpperCentralCompletion.lean#L229-L255"
+        }
+      ],
+      "statement": "Every strict integral typed source in the upper chamber reaches y/y zero for n ≥ 7; 70 smaller members have complete seed certificates.",
+      "status": "Manuscript proof · partial Lean",
+      "theorem_ids": [
+        "T-pisot-plus-class-a"
+      ],
+      "title": "Upper plus Class A actual-source completion"
+    },
+    {
+      "featured_rank": 0,
+      "freshness": "reviewed revision",
+      "id": "C-pisot-class-b-sectors",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Governed result is boundary hitting in the specified sectors, not the top layer or universal BH. No spectral corollary is asserted here.",
+      "sources": [
+        {
+          "blob_sha": "4434ba2e8c99c5c601a543a4f2f04a4768bcc161",
+          "label": "docs/p1b-symbolic-cone-2026-10-08.md · lines 17–25",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/p1b-symbolic-cone-2026-10-08.md#L17-L25"
+        },
+        {
+          "blob_sha": "4434ba2e8c99c5c601a543a4f2f04a4768bcc161",
+          "label": "docs/p1b-symbolic-cone-2026-10-08.md · lines 137–165",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/p1b-symbolic-cone-2026-10-08.md#L137-L165"
+        },
+        {
+          "blob_sha": "d2dad0536664fab43197fe42b18c0d1d804bf009",
+          "label": "docs/claim-status-and-source-map-2026-09-13.md · lines 84–84",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/claim-status-and-source-map-2026-09-13.md#L84"
+        }
+      ],
+      "statement": "Every canonical swap-seed overlap reaches zero in the certified Class B sectors.",
+      "status": "Exact computer-assisted certificate",
+      "theorem_ids": [
+        "T-pisot-class-b-sectors"
+      ],
+      "title": "Class B boundary-hitting sectors"
+    },
+    {
+      "featured_rank": 0,
+      "freshness": "reviewed revision",
+      "id": "C-pisot-class-c-regions",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Whole PIP domains of the low-gap lines, not all Class C; additional parameter-region work is not consolidated here.",
+      "sources": [
+        {
+          "blob_sha": "d2dad0536664fab43197fe42b18c0d1d804bf009",
+          "label": "docs/claim-status-and-source-map-2026-09-13.md · lines 83–83",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/claim-status-and-source-map-2026-09-13.md#L83"
+        },
+        {
+          "blob_sha": "4c1de9043f229d3bc0b91d90e2ad3f5e908de00c",
+          "label": "docs/issue139-gap5-2026-10-23.md · lines 45–70",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/issue139-gap5-2026-10-23.md#L45-L70"
+        }
+      ],
+      "statement": "All primitive irreducible Pisot Class C members with gaps 1–5 have canonical seed-domain boundary hitting.",
+      "status": "Exact computer-assisted certificate",
+      "theorem_ids": [
+        "T-pisot-class-c-regions"
+      ],
+      "title": "Class C low-gap boundary hitting"
+    },
+    {
+      "featured_rank": 0,
+      "freshness": "reviewed revision",
+      "id": "C-pisot-pds-necessary-conditions",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Written implications from PDS, not unconditional finiteness or PSC. The cited periodic-pair and published fibre results are imported at their stated scopes.",
+      "sources": [
+        {
+          "blob_sha": "6df8e044919e864f34290b9bbb37b4f9b4e0f019",
+          "label": "docs/formal-productivity-reduction-2026-10-04.md · lines 3–16",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/formal-productivity-reduction-2026-10-04.md#L3-L16"
+        },
+        {
+          "blob_sha": "bb9ac1edd95ba34fcd2f455d16acb025ebb22824",
+          "label": "docs/p1b-vertex-coincidence-box-2026-10-02.md · lines 198–231",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/p1b-vertex-coincidence-box-2026-10-02.md#L198-L231"
+        },
+        {
+          "blob_sha": "d2dad0536664fab43197fe42b18c0d1d804bf009",
+          "label": "docs/claim-status-and-source-map-2026-09-13.md · lines 126–126",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/claim-status-and-source-map-2026-09-13.md#L126"
+        },
+        {
+          "blob_sha": "3ec5c2254e9c3e18615b7b9c0b8a12d1662f9795",
+          "label": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex · lines 558–576",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/manuscripts/PSC_balanced_pair_state_2026-09-13.tex#L558-L576"
+        }
+      ],
+      "statement": "Pure discrete tiling spectrum forces repository G1 and coincidence termination from every swap seed.",
+      "status": "Manuscript + named imports · no matched Lean",
+      "theorem_ids": [
+        "T-pisot-pds-necessary-conditions"
+      ],
+      "title": "Necessary balanced-pair conditions for discrete spectrum"
+    },
+    {
+      "featured_rank": 0,
+      "freshness": "reviewed revision",
+      "id": "C-pisot-matrix-adic-overlap",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Twelve literal sources and their 36 distinct-letter roots; uses written geometric measure inputs and exact finite certificates. Null measure does not imply empty sets or arbitrary C4 extraction.",
+      "sources": [
+        {
+          "blob_sha": "9f80b7dfacd600dbadf2689eae7f3b2d14976767",
+          "label": "docs/c4-finite-overlap-carrier-2026-11-05.md · lines 312–329",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-finite-overlap-carrier-2026-11-05.md#L312-L329"
+        },
+        {
+          "blob_sha": "9f80b7dfacd600dbadf2689eae7f3b2d14976767",
+          "label": "docs/c4-finite-overlap-carrier-2026-11-05.md · lines 451–473",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-finite-overlap-carrier-2026-11-05.md#L451-L473"
+        },
+        {
+          "blob_sha": "9f80b7dfacd600dbadf2689eae7f3b2d14976767",
+          "label": "docs/c4-finite-overlap-carrier-2026-11-05.md · lines 218–261",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-finite-overlap-carrier-2026-11-05.md#L218-L261"
+        },
+        {
+          "blob_sha": "9b176992b3a78b4b927b380ef040da6e8ae06c4d",
+          "label": "PscVerif.OverlapContraction.zero_of_subinvariant",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/OverlapContraction.lean#L71-L99"
+        }
+      ],
+      "statement": "All 36 distinct-letter lifted overlaps are null in a twelve-source determinant-two class.",
+      "status": "Manuscript proof · partial Lean",
+      "theorem_ids": [
+        "T-pisot-matrix-adic-overlap"
+      ],
+      "title": "Exact lifted overlap nullity for twelve nonunit sources"
+    },
+    {
+      "featured_rank": 0,
+      "freshness": "reviewed revision",
+      "id": "C-pisot-occurrence-path-lift",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Lifts a supplied path; does not force a successful path to exist or preserve an arbitrary separately prescribed transcript.",
+      "sources": [
+        {
+          "blob_sha": "109b0c69242362eee4ca54880ab68b229927daaa",
+          "label": "docs/c4-occurrence-transport-2026-11-10.md · lines 155–188",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-occurrence-transport-2026-11-10.md#L155-L188"
+        },
+        {
+          "blob_sha": "e2b1606b9da19690a085971ef77d64733ebe6dcc",
+          "label": "Psc.OccurrenceTransport.packet_path_lift",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/OccurrenceTransport.lean#L490-L504"
+        },
+        {
+          "blob_sha": "e2b1606b9da19690a085971ef77d64733ebe6dcc",
+          "label": "Psc.OccurrenceTransport.packet_path_literal_target",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/OccurrenceTransport.lean#L537-L546"
+        }
+      ],
+      "statement": "Finite interior packet paths lift to coherent actual marked child paths, with diagonal targets giving literal coincidences.",
+      "status": "Lean source pinned",
+      "theorem_ids": [
+        "T-pisot-occurrence-path-lift"
+      ],
+      "title": "Finite occurrence path lifting"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-pisot-higher-determinant-spectrum",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "partial-lean",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Tiling real action only. Older parameter regions are executable canonical-seed certificates; no full-domain Lean spectral endpoint or priority claim.",
+      "sources": [
+        {
+          "blob_sha": "b804de90fc2e8aa17b1debe9504a642a0a34869b",
+          "label": "docs/bh-three-band-spectral-transfer-2026-11-27.md · lines 11–34",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/bh-three-band-spectral-transfer-2026-11-27.md#L11-L34"
+        },
+        {
+          "blob_sha": "95da674bc6d89034858a25fddd0e59aca539f12a",
+          "label": "Psc.BHThreeBandBPA.all_blocks_full_factor_coincidence",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/BHThreeBandBPA.lean#L42-L51"
+        }
+      ],
+      "statement": "For integers \\(r\\ge4\\) and \\(k\\ge r\\), let \\(\\sigma_{k,r}\\) be the substitution\n\n\\[0\\mapsto 1,\\qquad 1\\mapsto 0\\,1^k2,\\qquad 2\\mapsto 0^r1.\\]\n\nThe balanced-pair algorithm on the seed \\((01,10)\\) terminates with coincidence. The tiling flow with positive Perron tile lengths has pure discrete spectrum. Moreover, on the three bands\n\n\\[r\\ge12,\\qquad r\\le k\\le r+2,\\]\n\nthe balanced-pair algorithm terminates with coincidence for every fixed irreducible balanced seed.",
+      "status": "Manuscript proof · partial Lean",
+      "title": "Pure discrete tiling spectrum at higher determinant"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-pisot-nonunit-rank-two",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "archived-lean",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Archived actual nonunit exclusion at its explicit data, recognition and primitivity hypotheses. Higher ranks, units, universal C4 and PSC remain open; no governed promotion.",
+      "sources": [
+        {
+          "blob_sha": "c23b08d758225979279f133c698fa0f4bad7d631",
+          "label": "docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md · lines 5–12",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md#L5-L12"
+        },
+        {
+          "blob_sha": "f68c01d04b961bf6e87a4071b618a55ee26035a2",
+          "label": "archive/2026-12-08/c4-rank-two-assembly/C4RankTwoNonunitAssembly.lean · lines 30–39",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-08/c4-rank-two-assembly/C4RankTwoNonunitAssembly.lean#L30-L39"
+        },
+        {
+          "blob_sha": "c7d17981ff2bb632bd9586409790cd64c56a6131",
+          "label": "proof/PscVerif/PscVerif/PeriodicPartnerRealization.lean · lines 143–155",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/PeriodicPartnerRealization.lean#L143-L155"
+        },
+        {
+          "blob_sha": "42a8a3427b478675f14e735ac683c1147b2d4d27",
+          "label": "proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean · lines 99–108",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean#L99-L108"
+        },
+        {
+          "blob_sha": "46567fa35b2b794db0c67afe81fb1660bef1167a",
+          "label": "Psc.C4RankTwoNonunitExclusion.not_rankTwo_of_nonunit",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-08/c4-nonunit-exclusion/C4RankTwoNonunitExclusion.lean#L47-L57"
+        },
+        {
+          "blob_sha": "46567fa35b2b794db0c67afe81fb1660bef1167a",
+          "label": "Psc.C4RankTwoNonunitExclusion.rankTwo_absDet_eq_one",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-08/c4-nonunit-exclusion/C4RankTwoNonunitExclusion.lean#L63-L76"
+        }
+      ],
+      "statement": "Let \\(S\\) be a ternary positive-length substitution with length row \\(\\ell\\), literal incidence \\(M\\), and expansion \\(\\beta>1\\). Assume bijective ordinary-hull inflation, a common supertile level at which every letter appears in every letter image, and irreducibility of \\(\\chi_M\\) over \\(\\mathbb Q\\). The PisotData input consists of a normalized right eigenvector \\(u\\) and a uniform contraction bound on the kernel of the length row:\n\n\\[Mu=\\beta u,\\quad \\ell u=1,\\qquad \\|M^n v\\|\\le C\\rho^n\\|v\\|\\ (\\ell v=0,\\ n\\ge0),\\]\n\nfor constants \\(C\\ge0\\) and \\(0\\le\\rho<1\\). Let \\(\\pi\\) be the actual complete ordinary-hull realization determined by these data.\n\nCoincidence rank two relative to \\(\\pi\\) means that every fibre over its image has a pair of mutually non-proximal tilings, but no family of three that are pairwise non-proximal. Write this predicate as \\(\\operatorname{RankTwo}(S,\\pi)\\). Then\n\n\\[|\\det M|>1\\ \\Longrightarrow\\ \\neg\\operatorname{RankTwo}(S,\\pi),\\]\n\nand under the same assumptions,\n\n\\[\\operatorname{RankTwo}(S,\\pi)\\ \\Longrightarrow\\ |\\det M|=1.\\]",
+      "status": "Archived Lean · not promoted",
+      "title": "Nonunit coincidence-rank-two exclusion"
+    },
+    {
+      "freshness": "reviewed revision",
       "id": "T-pisot-family-spectrum",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -468,38 +1255,38 @@
         {
           "blob_sha": "d2bad8b5f1265c731967255b52521752c0e6c636",
           "label": "docs/c4-family-canonical-measure-2026-11-23.md · lines 60–82",
-          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/docs/c4-family-canonical-measure-2026-11-23.md#L60-L82"
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-family-canonical-measure-2026-11-23.md#L60-L82"
         },
         {
           "blob_sha": "d2bad8b5f1265c731967255b52521752c0e6c636",
           "label": "docs/c4-family-canonical-measure-2026-11-23.md · lines 188–225",
-          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/docs/c4-family-canonical-measure-2026-11-23.md#L188-L225"
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-family-canonical-measure-2026-11-23.md#L188-L225"
         },
         {
           "blob_sha": "00949adff4b93a9db5a2ecfaae08e2684c5de83d",
           "label": "proof/PscVerif/PscVerif/C4ParameterFamilyWords.lean · lines 68–69",
-          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/proof/PscVerif/PscVerif/C4ParameterFamilyWords.lean#L68-L69"
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/C4ParameterFamilyWords.lean#L68-L69"
         },
         {
           "blob_sha": "309a45188073fa896ec4ac707f1bc7eb96fec363",
           "label": "proof/PscVerif/PscVerif/C4FamilySymbolicLanguage.lean · lines 70–86",
-          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/proof/PscVerif/PscVerif/C4FamilySymbolicLanguage.lean#L70-L86"
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/C4FamilySymbolicLanguage.lean#L70-L86"
         },
         {
           "blob_sha": "e7112c0f67d0eba4bf95fc69c0c44e1e234ec06e",
           "label": "Psc.C4FamilyCanonicalSpectrum.pureDiscrete_shift_of_invariant_probability",
-          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean#L45-L53"
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean#L45-L53"
         },
         {
           "blob_sha": "e7112c0f67d0eba4bf95fc69c0c44e1e234ec06e",
           "label": "Psc.C4FamilyCanonicalSpectrum.existsUnique_invariant_probability",
-          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean#L57-L65"
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean#L57-L65"
         }
       ],
       "statement": "Let \\(k\\in\\mathbb N\\), \\(k\\ge 2\\), and let \\(\\sigma_k\\) be the substitution on \\(\\{0,1,2\\}\\) given by\n\n\\[\\sigma_k:\\quad 0\\mapsto 1,\\qquad 1\\mapsto 0\\,1^k\\,2,\\qquad 2\\mapsto 001.\\]\n\nLet \\(X_k\\) be its actual two-sided legal word shift (all finite factors are legal), and \\(S:X_k\\to X_k\\) the left shift. There exists a unique \\(S\\)-invariant Borel probability \\(\\mu\\):\n\n\\[\\exists!\\,\\mu\\in\\mathcal P(X_k)\\quad S_*\\mu=\\mu.\\]\n\nFor every such probability the Koopman operator \\(U_Sv=v\\circ S\\) acts on \\(\\mathcal H=L^2(X_k,\\mu;\\mathbb C)\\). Let \\(E_\\mu\\) be its nonzero eigenvectors. Then\n\n\\[\\begin{gathered}E_\\mu=\\{v\\in\\mathcal H:v\\ne0,\\ \\exists\\lambda\\in\\mathbb C,\\ U_Sv=\\lambda v\\},\\\\\\overline{\\operatorname{span}_{\\mathbb C} E_\\mu}=\\mathcal H.\\end{gathered}\\]",
@@ -507,7 +1294,133 @@
       "title": "Unique invariant probability and pure discrete spectrum"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
+      "id": "T-pisot-leading-defect",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "partial-lean",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "General written identity at the first nonzero degree or common lower-degree vanishing. The Lean excerpt is degree five, not the general arbitrary-degree formalization or universal C4.",
+      "sources": [
+        {
+          "blob_sha": "c776855ccf5ce7826e60a571ba462ba389d90c25",
+          "label": "docs/c4-lowest-defect-intertwiner.md · lines 7–82",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-lowest-defect-intertwiner.md#L7-L82"
+        },
+        {
+          "blob_sha": "c23b08d758225979279f133c698fa0f4bad7d631",
+          "label": "docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md · lines 20–32",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md#L20-L32"
+        },
+        {
+          "blob_sha": "b0d6874911d3c59ba603ba3651d57b0c93b4d218",
+          "label": "Psc.Degree5Transport.intertwine",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/Degree5Transport.lean#L45-L49"
+        }
+      ],
+      "statement": "Let \\(A\\) be a finite alphabet, \\(\\sigma\\) a substitution with incidence matrix \\(M\\), and \\(C\\) a finite strict balanced-pair component closed under its literal balanced-child factorizations. For \\(T=(u,v)\\in C\\), let \\(N_j(w)\\) count all ordered length-\\(j\\) scattered subwords of \\(w\\), and set \\(K_j(T)=N_j(u)-N_j(v)\\).\n\nAssume \\(K_j(T)=0\\) for every \\(T\\in C\\) and every \\(j<r\\). In the oriented representative basis let \\(Q_r\\) have defect columns \\(K_r(T)\\), and let \\(S\\) count actual child occurrences with their orientation signs. Then\n\n\\[Q_rS=M^{\\otimes r}Q_r.\\]",
+      "status": "Manuscript proof · partial Lean",
+      "title": "Signed leading-defect intertwiner"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-pisot-cohomological-rank-two",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "manuscript-imports",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Every determinant under those imports. Odd determinant is already covered by Barge (2015), Theorem 22; the even determinant extension is a written argument. No unconditional unit-rank-two exclusion.",
+      "sources": [
+        {
+          "blob_sha": "453c70fc19de16d543253b05f0a2528436e492a4",
+          "label": "docs/c4-rank-two-wall-2026-11-16.md · lines 809–835",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-rank-two-wall-2026-11-16.md#L809-L835"
+        }
+      ],
+      "statement": "Let \\(\\sigma\\) be primitive irreducible Pisot on three letters, with ordinary substitution tiling hull \\(\\Omega_\\sigma\\). Under the named geometric and cohomological imports of Theorem H3,\n\n\\[\\dim_{\\mathbb Q}\\check H^1(\\Omega_\\sigma;\\mathbb Q)=3\\ \\Longrightarrow\\ \\operatorname{cr}(\\sigma)\\ne2.\\]",
+      "status": "Manuscript + named imports · no matched Lean",
+      "title": "Cohomological obstruction to rank two"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-pisot-two-obstruction-completion",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "manuscript-imports",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Conditional implication with published density-to-spectrum import. Both universal premises remain open. The quantifier over all substitutions (including squares) is essential.",
+      "sources": [
+        {
+          "blob_sha": "c47f691e361f2e69854c8bb2228cba6a1196ddaa",
+          "label": "docs/direct-attack-frontier-2026-10-23.md · lines 37–58",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/direct-attack-frontier-2026-10-23.md#L37-L58"
+        },
+        {
+          "blob_sha": "34e4351cabb847ae7dc8f0441a5b5978afe50132",
+          "label": "docs/p1a-template-collapse-2026-10-05.md · lines 85–99",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/p1a-template-collapse-2026-10-05.md#L85-L99"
+        },
+        {
+          "blob_sha": "d5a8510e884d8d68a978c55cb0e7f6e2bb62b1ea",
+          "label": "docs/quantifier-transfer-audit-2026-11-09.md · lines 415–420",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/quantifier-transfer-audit-2026-11-09.md#L415-L420"
+        },
+        {
+          "blob_sha": "3ec5c2254e9c3e18615b7b9c0b8a12d1662f9795",
+          "label": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex · lines 129–185",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/manuscripts/PSC_balanced_pair_state_2026-09-13.tex#L129-L185"
+        }
+      ],
+      "statement": "Let \\(\\mathcal S\\) denote all ternary primitive irreducible Pisot substitutions. Two letters eventually coincide if some iterated images contain the same letter after prefixes with equal Parikh vectors. Write \\(A_1\\prime(\\sigma)\\) for the assertion that a first-letter-fixed residual hub pair, in the presence of an eventually coincident complementary pair, eventually coincides. Write \\(BH(\\sigma)\\) for the assertion that every cyclic vertex of the finite seed-patch overlap graph has an occurrence-compatible descendant of integral offset zero.\n\nIf both assertions hold for every \\(\\sigma\\in\\mathcal S\\), then every vertex of the corresponding seed-patch overlap graph has a coincidence descendant. Write \\(\\mathrm{PDS}(\\sigma)\\) for pure discrete spectrum of its tiling flow. In particular,\n\n\\[\\bigl(\\forall\\sigma\\in\\mathcal S,\\ A_1\\prime(\\sigma)\\land BH(\\sigma)\\bigr)\\ \\Longrightarrow\\ \\forall\\sigma\\in\\mathcal S,\\ \\mathrm{PDS}(\\sigma).\\]",
+      "status": "Manuscript + named imports · no matched Lean",
+      "title": "Two-obstruction completion"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-pisot-finite-pisot-census",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "computer-assisted",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Finite exhaustive domain, not the unrestricted ternary conjecture. Count and certificate are separate; no newly replayed whole census.",
+      "sources": [
+        {
+          "blob_sha": "527803156c87afb24e729b4a46ba8729d0336a47",
+          "label": "docs/audit-theorem-omega-2026-10-08.md · lines 112–117",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/audit-theorem-omega-2026-10-08.md#L112-L117"
+        },
+        {
+          "blob_sha": "527803156c87afb24e729b4a46ba8729d0336a47",
+          "label": "docs/audit-theorem-omega-2026-10-08.md · lines 155–165",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/audit-theorem-omega-2026-10-08.md#L155-L165"
+        },
+        {
+          "blob_sha": "e034b4b8eaedec789914a3c8b48bd14e02226fd9",
+          "label": "docs/pds-certificate-from-the-box-automaton-2026-10-07.md · lines 210–242",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/pds-certificate-from-the-box-automaton-2026-10-07.md#L210-L242"
+        }
+      ],
+      "statement": "Let \\(A=\\{0,1,2\\}\\) and \\(\\mathcal D\\) be the set of primitive irreducible Pisot substitutions on \\(A\\) satisfying either of the two bounds\n\n\\[\\max_{a\\in A}|\\sigma(a)|\\le4\\quad\\text{or}\\quad\\sum_{a\\in A}|\\sigma(a)|\\le8.\\]\n\nThe exact census and the box-automaton spectral certificate give\n\n\\[|\\mathcal D|=135990+24486-14670=145806,\\]\n\nand every \\(\\sigma\\in\\mathcal D\\) has pure discrete tiling and symbolic spectrum.",
+      "status": "Exact computer-assisted certificate",
+      "title": "Certified bounded ternary spectral census"
+    },
+    {
+      "freshness": "reviewed revision",
       "id": "T-pisot-h4-hull-cohomology",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -519,31 +1432,307 @@
         {
           "blob_sha": "4c27563fd666e4a16cf24e7baaa39e48f4c48bff",
           "label": "archive/2026-12-05/h4-edge-sums/README.md · lines 12–20",
-          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/archive/2026-12-05/h4-edge-sums/README.md#L12-L20"
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-05/h4-edge-sums/README.md#L12-L20"
         },
         {
           "blob_sha": "4c27563fd666e4a16cf24e7baaa39e48f4c48bff",
           "label": "archive/2026-12-05/h4-edge-sums/README.md · lines 105–128",
-          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/archive/2026-12-05/h4-edge-sums/README.md#L105-L128"
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-05/h4-edge-sums/README.md#L105-L128"
         },
         {
           "blob_sha": "70403870f6bd14896905dcb1a06a2190158479bf",
           "label": "Psc.H4Closure.h4",
-          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/archive/2026-12-05/h4-edge-sums/H4Closure.lean#L68-L71"
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-05/h4-edge-sums/H4Closure.lean#L68-L71"
         },
         {
           "blob_sha": "70403870f6bd14896905dcb1a06a2190158479bf",
           "label": "Psc.H4Closure.h4_equivariant",
-          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/archive/2026-12-05/h4-edge-sums/H4Closure.lean#L73-L79"
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-05/h4-edge-sums/H4Closure.lean#L73-L79"
         }
       ],
       "statement": "Let \\(S\\) be the finite-alphabet positive-length substitution of the archived H4 model, with inflation factor \\(\\beta>1\\). Assume placed primitivity at one common level, and that the ordinary-hull inflation \\(I\\) is bijective.\n\nWrite \\(H^1_{\\mathrm{BD}}(S)\\) for the model’s rational Barge–Diamond direct-limit cohomology and \\(\\Omega_S\\) for its actual ordinary legal hull. There is a rational-linear isomorphism\n\n\\[\\Phi:H^1_{\\mathrm{BD}}(S)\\xrightarrow{\\;\\cong\\;}\\check H^1(\\Omega_S;\\mathbb Q)\\]\n\nwhich intertwines the Barge–Diamond stationary endomorphism \\(b\\) (from the bonding map) with the pullback of inflation:\n\n\\[\\forall z\\in H^1_{\\mathrm{BD}}(S),\\qquad \\Phi(bz)= I^*(\\Phi z).\\]",
       "status": "Archived Lean · not promoted",
       "title": "Inflation-equivariant rational hull cohomology"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-pisot-class-d-boundary",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "computer-assisted",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Zero displacement is not necessarily equal-letter coincidence. Canonical seed scope only; not all realized overlaps.",
+      "sources": [
+        {
+          "blob_sha": "24a79e983726d50b16224f7f9ba4cd5c4f4734c7",
+          "label": "docs/class-d-assembly-audit-2026-10-21.md · lines 3–39",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-d-assembly-audit-2026-10-21.md#L3-L39"
+        },
+        {
+          "blob_sha": "24a79e983726d50b16224f7f9ba4cd5c4f4734c7",
+          "label": "docs/class-d-assembly-audit-2026-10-21.md · lines 53–93",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-d-assembly-audit-2026-10-21.md#L53-L93"
+        }
+      ],
+      "statement": "Let \\(p,q,r\\) be nonnegative integers, \\(p-q\\in\\{-1,1\\}\\), and assume the substitution\n\n\\[x\\mapsto xy^pc,\\qquad c\\mapsto cy^qx,\\qquad y\\mapsto cy^rc\\]\n\nis primitive irreducible Pisot (PIP) in the determinant-two Class D normal form. Let \\(G_\\sigma\\) be its canonical all-swap-seed strict overlap graph, and write \\(w(v)\\in\\mathbb Z^3\\) for the bottom-minus-top integral offset at a vertex. Then\n\n\\[\\forall v\\in V(G_\\sigma)\\;\\exists u\\in V(G_\\sigma):\\quad v\\leadsto u,\\quad w(u)=0.\\]",
+      "status": "Exact computer-assisted certificate",
+      "title": "Complete Class D boundary hitting"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-pisot-minus-class-a",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "partial-lean",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "The broader seed cover does not make every parameter an all-strict-source theorem; six upper small members have finite S18 scope. No universal BH or full-family spectral result is inferred.",
+      "sources": [
+        {
+          "blob_sha": "40a7c037316c72a5b61562485edc3739bf288906",
+          "label": "README.md · lines 126–126",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/README.md#L126"
+        },
+        {
+          "blob_sha": "7253043079d68806174a21a238789634f32eab70",
+          "label": "docs/class-a-central-entry-2026-11-14.md · lines 10–24",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-a-central-entry-2026-11-14.md#L10-L24"
+        },
+        {
+          "blob_sha": "01fade1aeeea1ba2ed86599754d5942d6d0abfe2",
+          "label": "docs/class-a-minus-constant-entry-2026-11-14.md · lines 19–35",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-a-minus-constant-entry-2026-11-14.md#L19-L35"
+        },
+        {
+          "blob_sha": "e78ee4c759d2d5d672df4cd300ae2ca7e6b1a8bf",
+          "label": "Psc.ClassAMinusPrefixAssembly.ordered_path_zero_original_prefixes",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/ClassAMinusPrefixAssembly.lean#L246-L257"
+        }
+      ],
+      "statement": "Let \\(n,d\\in\\mathbb Z\\) satisfy \\(n\\ge1\\), \\(1\\le d\\le2n-1\\), and assume the literal substitution is PIP:\n\n\\[x\\mapsto xy^{n+d}x,\\quad c\\mapsto cy^nx,\\quad y\\mapsto xy^{n-1}c.\\]\n\nFor every vertex \\(v\\) of the canonical swap-seed overlap graph there is a finite actual ordered strict-child path to a vertex \\(u\\) with integral offset zero. In the all-strict-source upper chamber \\(n\\ge6,\\ n+2\\le d\\le2n-1\\), that path reaches a typed coincidence and retains original proper prefixes \\(P,Q\\):\n\n\\[w(u)=0,\\qquad M^m w(v)=P-Q.\\]",
+      "status": "Manuscript proof · partial Lean",
+      "title": "Minus Class A canonical-seed completion"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-pisot-plus-class-a",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "partial-lean",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "All-source quantifier only for n ≥ 7. The 70 small cases have finite seed-graph scope, not all-strict-source coverage.",
+      "sources": [
+        {
+          "blob_sha": "a27b96ece190da8fcf421e609862bbd98d8cc805",
+          "label": "docs/class-a-plus-upper-central-completion-2026-11-23.md · lines 12–33",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-a-plus-upper-central-completion-2026-11-23.md#L12-L33"
+        },
+        {
+          "blob_sha": "a27b96ece190da8fcf421e609862bbd98d8cc805",
+          "label": "docs/class-a-plus-upper-central-completion-2026-11-23.md · lines 39–70",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-a-plus-upper-central-completion-2026-11-23.md#L39-L70"
+        },
+        {
+          "blob_sha": "74558687f8882edfa0aacfe6e8828b74032a32f1",
+          "label": "docs/class-a-plus-upper-small-members-2026-11-20.md · lines 12–35",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-a-plus-upper-small-members-2026-11-20.md#L12-L35"
+        },
+        {
+          "blob_sha": "f2014a9469c1f85bc557975edf4b8610b01bf26a",
+          "label": "Psc.ClassAPlusUpperCentralCompletion.exists_root_all_source_completion",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/ClassAPlusUpperCentralCompletion.lean#L229-L255"
+        }
+      ],
+      "statement": "Let \\(n\\ge7\\), \\(n+5\\le d\\le 2n+11\\) be integers and define\n\n\\[x\\mapsto xy^{n+d}x,\\quad c\\mapsto cy^nx,\\quad y\\mapsto xy^{n+1}c.\\]\n\nThere is a root \\(\\beta\\in(n+4,n+6)\\) and a positive normalized length row given by\n\n\\[\\begin{gathered}\\beta^3-(n+4)\\beta^2+(n+5-d)\\beta-2=0,\\\\L_x=\\beta-n-2+\\beta^{-1},\\quad L_c=1-\\beta^{-1},\\quad L_y=1.\\end{gathered}\\]\n\nThe length row satisfies \\(L M=\\beta L\\), where \\(M\\) is the literal incidence matrix. Every typed source \\((a,b,w)\\) with \\(w\\in\\mathbb Z^3\\) and \\(-L_b<L\\cdot w<L_a\\) has a finite strict path through actual ordered child occurrences to\n\n\\[(y,y,0).\\]\n\nFor the remaining upper pairs \\(0\\le n\\le6,\\ n+5\\le d\\le2n+11\\), the same hitting conclusion holds from every vertex of the canonical swap-seed graph.",
+      "status": "Manuscript proof · partial Lean",
+      "title": "Upper plus Class A actual-source completion"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-pisot-class-b-sectors",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "computer-assisted",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Governed result is boundary hitting in the specified sectors, not the top layer or universal BH. No spectral corollary is asserted here.",
+      "sources": [
+        {
+          "blob_sha": "4434ba2e8c99c5c601a543a4f2f04a4768bcc161",
+          "label": "docs/p1b-symbolic-cone-2026-10-08.md · lines 17–25",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/p1b-symbolic-cone-2026-10-08.md#L17-L25"
+        },
+        {
+          "blob_sha": "4434ba2e8c99c5c601a543a4f2f04a4768bcc161",
+          "label": "docs/p1b-symbolic-cone-2026-10-08.md · lines 137–165",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/p1b-symbolic-cone-2026-10-08.md#L137-L165"
+        },
+        {
+          "blob_sha": "d2dad0536664fab43197fe42b18c0d1d804bf009",
+          "label": "docs/claim-status-and-source-map-2026-09-13.md · lines 84–84",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/claim-status-and-source-map-2026-09-13.md#L84"
+        }
+      ],
+      "statement": "Let \\(\\sigma\\) be a PIP substitution in determinant-two Class B with nonnegative parameters \\(p,q,r\\), \\(q<p\\):\n\n\\[x\\mapsto xy^px,\\quad c\\mapsto cy^qx,\\quad y\\mapsto cy^rx.\\]\n\nAssume either of the following two parameter conditions:\n\n\\[\\begin{aligned}r=q+1,&\\quad p\\le\\max(2q+13,(5q+10)/2),\\\\r=q-1,&\\quad p\\le\\max(2q+7,(5q-5)/2).\\end{aligned}\\]\n\nFor every vertex \\(v\\) reachable from any canonical swap seed there is an actual child path to an offset-zero vertex:\n\n\\[\\forall v\\;\\exists u:\\quad v\\leadsto u,\\quad w(u)=0.\\]",
+      "status": "Exact computer-assisted certificate",
+      "title": "Class B boundary-hitting sectors"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-pisot-class-c-regions",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "computer-assisted",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Whole PIP domains of the low-gap lines, not all Class C; additional parameter-region work is not consolidated here.",
+      "sources": [
+        {
+          "blob_sha": "d2dad0536664fab43197fe42b18c0d1d804bf009",
+          "label": "docs/claim-status-and-source-map-2026-09-13.md · lines 83–83",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/claim-status-and-source-map-2026-09-13.md#L83"
+        },
+        {
+          "blob_sha": "4c1de9043f229d3bc0b91d90e2ad3f5e908de00c",
+          "label": "docs/issue139-gap5-2026-10-23.md · lines 45–70",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/issue139-gap5-2026-10-23.md#L45-L70"
+        }
+      ],
+      "statement": "Let \\(n,d\\) be integers with \\(n\\ge0\\) and \\(1\\le d\\le5\\), let \\(\\epsilon\\in\\{-1,1\\}\\), and assume the exponents below are nonnegative and the substitution is PIP:\n\n\\[x\\mapsto xy^{n+d}x,\\quad c\\mapsto cy^nx,\\quad y\\mapsto cy^{n-d+\\epsilon}c.\\]\n\nFor every vertex \\(v\\) in its canonical swap-seed graph there is a finite strict original-occurrence path to some vertex \\(u\\) with zero integral offset:\n\n\\[v\\leadsto u,\\qquad w(u)=0.\\]",
+      "status": "Exact computer-assisted certificate",
+      "title": "Class C low-gap boundary hitting"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-pisot-pds-necessary-conditions",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "manuscript-imports",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Written implications from PDS, not unconditional finiteness or PSC. The cited periodic-pair and published fibre results are imported at their stated scopes.",
+      "sources": [
+        {
+          "blob_sha": "6df8e044919e864f34290b9bbb37b4f9b4e0f019",
+          "label": "docs/formal-productivity-reduction-2026-10-04.md · lines 3–16",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/formal-productivity-reduction-2026-10-04.md#L3-L16"
+        },
+        {
+          "blob_sha": "bb9ac1edd95ba34fcd2f455d16acb025ebb22824",
+          "label": "docs/p1b-vertex-coincidence-box-2026-10-02.md · lines 198–231",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/p1b-vertex-coincidence-box-2026-10-02.md#L198-L231"
+        },
+        {
+          "blob_sha": "d2dad0536664fab43197fe42b18c0d1d804bf009",
+          "label": "docs/claim-status-and-source-map-2026-09-13.md · lines 126–126",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/claim-status-and-source-map-2026-09-13.md#L126"
+        },
+        {
+          "blob_sha": "3ec5c2254e9c3e18615b7b9c0b8a12d1662f9795",
+          "label": "manuscripts/PSC_balanced_pair_state_2026-09-13.tex · lines 558–576",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/manuscripts/PSC_balanced_pair_state_2026-09-13.tex#L558-L576"
+        }
+      ],
+      "statement": "Let \\(\\sigma\\) be a primitive irreducible Pisot substitution on three letters. Let \\(B_\\sigma\\) be the union of irreducible balanced factors reached from all canonical swap seeds, including seeds not themselves legal factors. Then pure discrete spectrum of the tiling action implies\n\n\\[|B_\\sigma|<\\infty,\\]\n\nand every irreducible balanced factor from every distinct-letter swap seed has a descendant that is a singleton coincidence.",
+      "status": "Manuscript + named imports · no matched Lean",
+      "title": "Necessary balanced-pair conditions for discrete spectrum"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-pisot-matrix-adic-overlap",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "partial-lean",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Twelve literal sources and their 36 distinct-letter roots; uses written geometric measure inputs and exact finite certificates. Null measure does not imply empty sets or arbitrary C4 extraction.",
+      "sources": [
+        {
+          "blob_sha": "9f80b7dfacd600dbadf2689eae7f3b2d14976767",
+          "label": "docs/c4-finite-overlap-carrier-2026-11-05.md · lines 312–329",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-finite-overlap-carrier-2026-11-05.md#L312-L329"
+        },
+        {
+          "blob_sha": "9f80b7dfacd600dbadf2689eae7f3b2d14976767",
+          "label": "docs/c4-finite-overlap-carrier-2026-11-05.md · lines 451–473",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-finite-overlap-carrier-2026-11-05.md#L451-L473"
+        },
+        {
+          "blob_sha": "9f80b7dfacd600dbadf2689eae7f3b2d14976767",
+          "label": "docs/c4-finite-overlap-carrier-2026-11-05.md · lines 218–261",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-finite-overlap-carrier-2026-11-05.md#L218-L261"
+        },
+        {
+          "blob_sha": "9b176992b3a78b4b927b380ef040da6e8ae06c4d",
+          "label": "PscVerif.OverlapContraction.zero_of_subinvariant",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/OverlapContraction.lean#L71-L99"
+        }
+      ],
+      "statement": "Consider the twelve substitutions on \\(\\{0,1,2\\}\\) given by\n\n\\[\\sigma(0)=11,\\quad \\sigma(1)\\in\\operatorname{Perm}(012),\\quad\\sigma(2)\\in\\{01,10\\}.\\]\n\nLet \\(K_a\\) be the compact lifted subtile in the stable-factor and matrix-adic representation of the finite-carrier note, and let \\(\\mu\\) be the corresponding normalized product Haar measure, with the tile equations and scaling of Theorem F3. The exact complete occurrence graph certificates imply\n\n\\[\\forall a<b,\\qquad \\mu(K_a\\cap K_b)=0.\\]",
+      "status": "Manuscript proof · partial Lean",
+      "title": "Exact lifted overlap nullity for twelve nonunit sources"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-pisot-occurrence-path-lift",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "lean",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Lifts a supplied path; does not force a successful path to exist or preserve an arbitrary separately prescribed transcript.",
+      "sources": [
+        {
+          "blob_sha": "109b0c69242362eee4ca54880ab68b229927daaa",
+          "label": "docs/c4-occurrence-transport-2026-11-10.md · lines 155–188",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-occurrence-transport-2026-11-10.md#L155-L188"
+        },
+        {
+          "blob_sha": "e2b1606b9da19690a085971ef77d64733ebe6dcc",
+          "label": "Psc.OccurrenceTransport.packet_path_lift",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/OccurrenceTransport.lean#L490-L504"
+        },
+        {
+          "blob_sha": "e2b1606b9da19690a085971ef77d64733ebe6dcc",
+          "label": "Psc.OccurrenceTransport.packet_path_literal_target",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/OccurrenceTransport.lean#L537-L546"
+        }
+      ],
+      "statement": "Let \\(\\sigma\\) be a substitution on three letters with a positive length row. Let \\(m\\) be a marked irreducible balanced pair, \\(p(m)\\) its packet and \\(q\\) a target packet. Write \\(\\leadsto_{\\mathrm{int}}\\) for the reflexive-transitive closure of genuine affine digit steps with strict target intersection, and \\(\\leadsto_{\\mathrm{addr}}\\) for the corresponding actual addressed path. Then\n\n\\[p(m)\\leadsto_{\\mathrm{int}}q\\ \\Longrightarrow\\ \\exists n:\\ m\\leadsto_{\\mathrm{addr}}n,\\ p(n)=q,\\]\n\nwhere \\(n\\) remains an irreducible balanced realization. If \\(q\\) has equal selected letters and zero integral residual, there is an actual literal child path from the source balanced pair to coincidence.",
+      "status": "Lean source pinned",
+      "title": "Finite occurrence path lifting"
     },
     {
       "freshness": "not checked",

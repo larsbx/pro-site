@@ -2,6 +2,120 @@
   "version": 1,
   "records": [
     {
+      "id": "T-pisot-higher-determinant-spectrum",
+      "project": "pisot",
+      "claim_title": "Pure discrete tiling spectrum at higher determinant",
+      "title": "Pure discrete tiling spectrum at higher determinant",
+      "label": "Theorem",
+      "proof_status": "partial-lean",
+      "statement": [
+        {
+          "text": "For integers \\(r\\ge4\\) and \\(k\\ge r\\), let \\(\\sigma_{k,r}\\) be the substitution"
+        },
+        {
+          "display": "0\\mapsto 1,\\qquad 1\\mapsto 0\\,1^k2,\\qquad 2\\mapsto 0^r1."
+        },
+        {
+          "text": "The balanced-pair algorithm on the seed \\((01,10)\\) terminates with coincidence. The tiling flow with positive Perron tile lengths has pure discrete spectrum. Moreover, on the three bands"
+        },
+        {
+          "display": "r\\ge12,\\qquad r\\le k\\le r+2,"
+        },
+        {
+          "text": "the balanced-pair algorithm terminates with coincidence for every fixed irreducible balanced seed."
+        }
+      ],
+      "scope": "Tiling real action only. Older parameter regions are executable canonical-seed certificates; no full-domain Lean spectral endpoint or priority claim.",
+      "evidence": [
+        {
+          "source": "pisot:docs/bh-three-band-spectral-transfer-2026-11-27.md",
+          "start_line": 11,
+          "end_line": 34
+        }
+      ],
+      "lean": [
+        {
+          "source": "pisot:proof/PscVerif/PscVerif/BHThreeBandBPA.lean",
+          "start_line": 42,
+          "end_line": 51,
+          "name": "Psc.BHThreeBandBPA.all_blocks_full_factor_coincidence",
+          "role": "related"
+        }
+      ],
+      "formalization_note": "Lean proves full-factor termination on the three bands. The full parameter assembly and application of the published spectral theorem are written mathematics, not the displayed spectral result in Lean."
+    },
+    {
+      "id": "T-pisot-nonunit-rank-two",
+      "project": "pisot",
+      "claim_title": "Nonunit coincidence-rank-two exclusion",
+      "title": "Nonunit coincidence-rank-two exclusion",
+      "label": "Theorem",
+      "proof_status": "archived-lean",
+      "statement": [
+        {
+          "text": "Let \\(S\\) be a ternary positive-length substitution with length row \\(\\ell\\), literal incidence \\(M\\), and expansion \\(\\beta>1\\). Assume bijective ordinary-hull inflation, a common supertile level at which every letter appears in every letter image, and irreducibility of \\(\\chi_M\\) over \\(\\mathbb Q\\). The PisotData input consists of a normalized right eigenvector \\(u\\) and a uniform contraction bound on the kernel of the length row:"
+        },
+        {
+          "display": "Mu=\\beta u,\\quad \\ell u=1,\\qquad \\|M^n v\\|\\le C\\rho^n\\|v\\|\\ (\\ell v=0,\\ n\\ge0),"
+        },
+        {
+          "text": "for constants \\(C\\ge0\\) and \\(0\\le\\rho<1\\). Let \\(\\pi\\) be the actual complete ordinary-hull realization determined by these data."
+        },
+        {
+          "text": "Coincidence rank two relative to \\(\\pi\\) means that every fibre over its image has a pair of mutually non-proximal tilings, but no family of three that are pairwise non-proximal. Write this predicate as \\(\\operatorname{RankTwo}(S,\\pi)\\). Then"
+        },
+        {
+          "display": "|\\det M|>1\\ \\Longrightarrow\\ \\neg\\operatorname{RankTwo}(S,\\pi),"
+        },
+        {
+          "text": "and under the same assumptions,"
+        },
+        {
+          "display": "\\operatorname{RankTwo}(S,\\pi)\\ \\Longrightarrow\\ |\\det M|=1."
+        }
+      ],
+      "scope": "Archived actual nonunit exclusion at its explicit data, recognition and primitivity hypotheses. Higher ranks, units, universal C4 and PSC remain open; no governed promotion.",
+      "evidence": [
+        {
+          "source": "pisot:docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md",
+          "start_line": 5,
+          "end_line": 12
+        },
+        {
+          "source": "pisot:archive/2026-12-08/c4-rank-two-assembly/C4RankTwoNonunitAssembly.lean",
+          "start_line": 30,
+          "end_line": 39
+        },
+        {
+          "source": "pisot:proof/PscVerif/PscVerif/PeriodicPartnerRealization.lean",
+          "start_line": 143,
+          "end_line": 155
+        },
+        {
+          "source": "pisot:proof/PscVerif/PscVerif/CoincidenceRankFoundations.lean",
+          "start_line": 99,
+          "end_line": 108
+        }
+      ],
+      "lean": [
+        {
+          "source": "pisot:archive/2026-12-08/c4-nonunit-exclusion/C4RankTwoNonunitExclusion.lean",
+          "start_line": 47,
+          "end_line": 57,
+          "name": "Psc.C4RankTwoNonunitExclusion.not_rankTwo_of_nonunit",
+          "role": "formalization"
+        },
+        {
+          "source": "pisot:archive/2026-12-08/c4-nonunit-exclusion/C4RankTwoNonunitExclusion.lean",
+          "start_line": 63,
+          "end_line": 76,
+          "name": "Psc.C4RankTwoNonunitExclusion.rankTwo_absDet_eq_one",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The archived endpoints use the actual realization relative to its hull uniformity. Local receipts reuse exact predecessor objects; no fresh combined isolated replay or hosted pass is claimed."
+    },
+    {
       "id": "T-pisot-family-spectrum",
       "project": "pisot",
       "claim_title": "A family-specific spectral theorem",
@@ -70,6 +184,163 @@
       "formalization_note": "The source proves uniqueness for arbitrary invariant Borel probabilities and transports the earlier spectral endpoint through measure equality. The catalogue cites a historical isolated Lean gate; this site update checks source bytes, not a new Lean replay."
     },
     {
+      "id": "T-pisot-leading-defect",
+      "project": "pisot",
+      "claim_title": "Signed leading-defect intertwiner",
+      "title": "Signed leading-defect intertwiner",
+      "label": "Theorem",
+      "proof_status": "partial-lean",
+      "statement": [
+        {
+          "text": "Let \\(A\\) be a finite alphabet, \\(\\sigma\\) a substitution with incidence matrix \\(M\\), and \\(C\\) a finite strict balanced-pair component closed under its literal balanced-child factorizations. For \\(T=(u,v)\\in C\\), let \\(N_j(w)\\) count all ordered length-\\(j\\) scattered subwords of \\(w\\), and set \\(K_j(T)=N_j(u)-N_j(v)\\)."
+        },
+        {
+          "text": "Assume \\(K_j(T)=0\\) for every \\(T\\in C\\) and every \\(j<r\\). In the oriented representative basis let \\(Q_r\\) have defect columns \\(K_r(T)\\), and let \\(S\\) count actual child occurrences with their orientation signs. Then"
+        },
+        {
+          "display": "Q_rS=M^{\\otimes r}Q_r."
+        }
+      ],
+      "scope": "General written identity at the first nonzero degree or common lower-degree vanishing. The Lean excerpt is degree five, not the general arbitrary-degree formalization or universal C4.",
+      "evidence": [
+        {
+          "source": "pisot:docs/c4-lowest-defect-intertwiner.md",
+          "start_line": 7,
+          "end_line": 82
+        },
+        {
+          "source": "pisot:docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md",
+          "start_line": 20,
+          "end_line": 32
+        }
+      ],
+      "lean": [
+        {
+          "source": "pisot:proof/PscVerif/PscVerif/Degree5Transport.lean",
+          "start_line": 45,
+          "end_line": 49,
+          "name": "Psc.Degree5Transport.intertwine",
+          "role": "related"
+        }
+      ],
+      "formalization_note": "The degree-five endpoint proves the actual signed quotient identity under Equiv4; arbitrary-degree written argument and its literal binding are distinct."
+    },
+    {
+      "id": "T-pisot-cohomological-rank-two",
+      "project": "pisot",
+      "claim_title": "Cohomological obstruction to rank two",
+      "title": "Cohomological obstruction to rank two",
+      "label": "Theorem",
+      "proof_status": "manuscript-imports",
+      "statement": [
+        {
+          "text": "Let \\(\\sigma\\) be primitive irreducible Pisot on three letters, with ordinary substitution tiling hull \\(\\Omega_\\sigma\\). Under the named geometric and cohomological imports of Theorem H3,"
+        },
+        {
+          "display": "\\dim_{\\mathbb Q}\\check H^1(\\Omega_\\sigma;\\mathbb Q)=3\\ \\Longrightarrow\\ \\operatorname{cr}(\\sigma)\\ne2."
+        }
+      ],
+      "scope": "Every determinant under those imports. Odd determinant is already covered by Barge (2015), Theorem 22; the even determinant extension is a written argument. No unconditional unit-rank-two exclusion.",
+      "evidence": [
+        {
+          "source": "pisot:docs/c4-rank-two-wall-2026-11-16.md",
+          "start_line": 809,
+          "end_line": 835
+        }
+      ],
+      "lean": [],
+      "formalization_note": "No matching Lean endpoint for this exact H3 implication was located. The separate H4 theorem formalizes a cohomology identification, not this rank exclusion."
+    },
+    {
+      "id": "T-pisot-two-obstruction-completion",
+      "project": "pisot",
+      "claim_title": "Two-obstruction completion",
+      "title": "Two-obstruction completion",
+      "label": "Theorem",
+      "proof_status": "manuscript-imports",
+      "statement": [
+        {
+          "text": "Let \\(\\mathcal S\\) denote all ternary primitive irreducible Pisot substitutions. Two letters eventually coincide if some iterated images contain the same letter after prefixes with equal Parikh vectors. Write \\(A_1\\prime(\\sigma)\\) for the assertion that a first-letter-fixed residual hub pair, in the presence of an eventually coincident complementary pair, eventually coincides. Write \\(BH(\\sigma)\\) for the assertion that every cyclic vertex of the finite seed-patch overlap graph has an occurrence-compatible descendant of integral offset zero."
+        },
+        {
+          "text": "If both assertions hold for every \\(\\sigma\\in\\mathcal S\\), then every vertex of the corresponding seed-patch overlap graph has a coincidence descendant. Write \\(\\mathrm{PDS}(\\sigma)\\) for pure discrete spectrum of its tiling flow. In particular,"
+        },
+        {
+          "display": "\\bigl(\\forall\\sigma\\in\\mathcal S,\\ A_1\\prime(\\sigma)\\land BH(\\sigma)\\bigr)\\ \\Longrightarrow\\ \\forall\\sigma\\in\\mathcal S,\\ \\mathrm{PDS}(\\sigma)."
+        }
+      ],
+      "scope": "Conditional implication with published density-to-spectrum import. Both universal premises remain open. The quantifier over all substitutions (including squares) is essential.",
+      "evidence": [
+        {
+          "source": "pisot:docs/direct-attack-frontier-2026-10-23.md",
+          "start_line": 37,
+          "end_line": 58
+        },
+        {
+          "source": "pisot:docs/p1a-template-collapse-2026-10-05.md",
+          "start_line": 85,
+          "end_line": 99
+        },
+        {
+          "source": "pisot:docs/quantifier-transfer-audit-2026-11-09.md",
+          "start_line": 415,
+          "end_line": 420
+        },
+        {
+          "source": "pisot:manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
+          "start_line": 129,
+          "end_line": 185
+        }
+      ],
+      "lean": [],
+      "formalization_note": "The manuscript proves the conditional assembly. Existing Lean sublemmas do not establish the universal A1′ or BH premises or the whole implication."
+    },
+    {
+      "id": "T-pisot-finite-pisot-census",
+      "project": "pisot",
+      "claim_title": "Certified bounded ternary spectral census",
+      "title": "Certified bounded ternary spectral census",
+      "label": "Theorem",
+      "proof_status": "computer-assisted",
+      "statement": [
+        {
+          "text": "Let \\(A=\\{0,1,2\\}\\) and \\(\\mathcal D\\) be the set of primitive irreducible Pisot substitutions on \\(A\\) satisfying either of the two bounds"
+        },
+        {
+          "display": "\\max_{a\\in A}|\\sigma(a)|\\le4\\quad\\text{or}\\quad\\sum_{a\\in A}|\\sigma(a)|\\le8."
+        },
+        {
+          "text": "The exact census and the box-automaton spectral certificate give"
+        },
+        {
+          "display": "|\\mathcal D|=135990+24486-14670=145806,"
+        },
+        {
+          "text": "and every \\(\\sigma\\in\\mathcal D\\) has pure discrete tiling and symbolic spectrum."
+        }
+      ],
+      "scope": "Finite exhaustive domain, not the unrestricted ternary conjecture. Count and certificate are separate; no newly replayed whole census.",
+      "evidence": [
+        {
+          "source": "pisot:docs/audit-theorem-omega-2026-10-08.md",
+          "start_line": 112,
+          "end_line": 117
+        },
+        {
+          "source": "pisot:docs/audit-theorem-omega-2026-10-08.md",
+          "start_line": 155,
+          "end_line": 165
+        },
+        {
+          "source": "pisot:docs/pds-certificate-from-the-box-automaton-2026-10-07.md",
+          "start_line": 210,
+          "end_line": 242
+        }
+      ],
+      "lean": [],
+      "formalization_note": "Source reports all thirteen box jobs green and zero nonproductive specimens. It uses exact Mojo certificates plus written and imported mathematics, not an end-to-end Lean census."
+    },
+    {
       "id": "T-pisot-h4-hull-cohomology",
       "project": "pisot",
       "claim_title": "H4 topology continuation",
@@ -123,6 +394,375 @@
         }
       ],
       "formalization_note": "The source chooses the small collar internally and uses the constructed path binding. The two displayed declarations are archived continuation code, not a promoted theorem inventory entry."
+    },
+    {
+      "id": "T-pisot-class-d-boundary",
+      "project": "pisot",
+      "claim_title": "Complete Class D boundary hitting",
+      "title": "Complete Class D boundary hitting",
+      "label": "Theorem",
+      "proof_status": "computer-assisted",
+      "statement": [
+        {
+          "text": "Let \\(p,q,r\\) be nonnegative integers, \\(p-q\\in\\{-1,1\\}\\), and assume the substitution"
+        },
+        {
+          "display": "x\\mapsto xy^pc,\\qquad c\\mapsto cy^qx,\\qquad y\\mapsto cy^rc"
+        },
+        {
+          "text": "is primitive irreducible Pisot (PIP) in the determinant-two Class D normal form. Let \\(G_\\sigma\\) be its canonical all-swap-seed strict overlap graph, and write \\(w(v)\\in\\mathbb Z^3\\) for the bottom-minus-top integral offset at a vertex. Then"
+        },
+        {
+          "display": "\\forall v\\in V(G_\\sigma)\\;\\exists u\\in V(G_\\sigma):\\quad v\\leadsto u,\\quad w(u)=0."
+        }
+      ],
+      "scope": "Zero displacement is not necessarily equal-letter coincidence. Canonical seed scope only; not all realized overlaps.",
+      "evidence": [
+        {
+          "source": "pisot:docs/class-d-assembly-audit-2026-10-21.md",
+          "start_line": 3,
+          "end_line": 39
+        },
+        {
+          "source": "pisot:docs/class-d-assembly-audit-2026-10-21.md",
+          "start_line": 53,
+          "end_line": 93
+        }
+      ],
+      "lean": [],
+      "formalization_note": "Accepted exact native certificates and CI are recorded in the assembly audit. No matching end-to-end Lean theorem was located."
+    },
+    {
+      "id": "T-pisot-minus-class-a",
+      "project": "pisot",
+      "claim_title": "Minus Class A canonical-seed completion",
+      "title": "Minus Class A canonical-seed completion",
+      "label": "Theorem",
+      "proof_status": "partial-lean",
+      "statement": [
+        {
+          "text": "Let \\(n,d\\in\\mathbb Z\\) satisfy \\(n\\ge1\\), \\(1\\le d\\le2n-1\\), and assume the literal substitution is PIP:"
+        },
+        {
+          "display": "x\\mapsto xy^{n+d}x,\\quad c\\mapsto cy^nx,\\quad y\\mapsto xy^{n-1}c."
+        },
+        {
+          "text": "For every vertex \\(v\\) of the canonical swap-seed overlap graph there is a finite actual ordered strict-child path to a vertex \\(u\\) with integral offset zero. In the all-strict-source upper chamber \\(n\\ge6,\\ n+2\\le d\\le2n-1\\), that path reaches a typed coincidence and retains original proper prefixes \\(P,Q\\):"
+        },
+        {
+          "display": "w(u)=0,\\qquad M^m w(v)=P-Q."
+        }
+      ],
+      "scope": "The broader seed cover does not make every parameter an all-strict-source theorem; six upper small members have finite S18 scope. No universal BH or full-family spectral result is inferred.",
+      "evidence": [
+        {
+          "source": "pisot:README.md",
+          "start_line": 126,
+          "end_line": 126
+        },
+        {
+          "source": "pisot:docs/class-a-central-entry-2026-11-14.md",
+          "start_line": 10,
+          "end_line": 24
+        },
+        {
+          "source": "pisot:docs/class-a-minus-constant-entry-2026-11-14.md",
+          "start_line": 19,
+          "end_line": 35
+        }
+      ],
+      "lean": [
+        {
+          "source": "pisot:proof/PscVerif/PscVerif/ClassAMinusPrefixAssembly.lean",
+          "start_line": 246,
+          "end_line": 257,
+          "name": "Psc.ClassAMinusPrefixAssembly.ordered_path_zero_original_prefixes",
+          "role": "related"
+        }
+      ],
+      "formalization_note": "The displayed Lean excerpt authenticates supplied ordered paths and their original prefix identity; geometric entry and full parameter assembly are not end-to-end Lean."
+    },
+    {
+      "id": "T-pisot-plus-class-a",
+      "project": "pisot",
+      "claim_title": "Upper plus Class A actual-source completion",
+      "title": "Upper plus Class A actual-source completion",
+      "label": "Theorem",
+      "proof_status": "partial-lean",
+      "statement": [
+        {
+          "text": "Let \\(n\\ge7\\), \\(n+5\\le d\\le 2n+11\\) be integers and define"
+        },
+        {
+          "display": "x\\mapsto xy^{n+d}x,\\quad c\\mapsto cy^nx,\\quad y\\mapsto xy^{n+1}c."
+        },
+        {
+          "text": "There is a root \\(\\beta\\in(n+4,n+6)\\) and a positive normalized length row given by"
+        },
+        {
+          "display": "\\begin{gathered}\\beta^3-(n+4)\\beta^2+(n+5-d)\\beta-2=0,\\\\L_x=\\beta-n-2+\\beta^{-1},\\quad L_c=1-\\beta^{-1},\\quad L_y=1.\\end{gathered}"
+        },
+        {
+          "text": "The length row satisfies \\(L M=\\beta L\\), where \\(M\\) is the literal incidence matrix. Every typed source \\((a,b,w)\\) with \\(w\\in\\mathbb Z^3\\) and \\(-L_b<L\\cdot w<L_a\\) has a finite strict path through actual ordered child occurrences to"
+        },
+        {
+          "display": "(y,y,0)."
+        },
+        {
+          "text": "For the remaining upper pairs \\(0\\le n\\le6,\\ n+5\\le d\\le2n+11\\), the same hitting conclusion holds from every vertex of the canonical swap-seed graph."
+        }
+      ],
+      "scope": "All-source quantifier only for n ≥ 7. The 70 small cases have finite seed-graph scope, not all-strict-source coverage.",
+      "evidence": [
+        {
+          "source": "pisot:docs/class-a-plus-upper-central-completion-2026-11-23.md",
+          "start_line": 12,
+          "end_line": 33
+        },
+        {
+          "source": "pisot:docs/class-a-plus-upper-central-completion-2026-11-23.md",
+          "start_line": 39,
+          "end_line": 70
+        },
+        {
+          "source": "pisot:docs/class-a-plus-upper-small-members-2026-11-20.md",
+          "start_line": 12,
+          "end_line": 35
+        }
+      ],
+      "lean": [
+        {
+          "source": "pisot:proof/PscVerif/PscVerif/ClassAPlusUpperCentralCompletion.lean",
+          "start_line": 229,
+          "end_line": 255,
+          "name": "Psc.ClassAPlusUpperCentralCompletion.exists_root_all_source_completion",
+          "role": "related"
+        }
+      ],
+      "formalization_note": "The verbatim Lean endpoint proves the all-source upper chamber for n ≥ 7. The smaller-member conclusion comes from separate exact certificates, not this declaration."
+    },
+    {
+      "id": "T-pisot-class-b-sectors",
+      "project": "pisot",
+      "claim_title": "Class B boundary-hitting sectors",
+      "title": "Class B boundary-hitting sectors",
+      "label": "Theorem",
+      "proof_status": "computer-assisted",
+      "statement": [
+        {
+          "text": "Let \\(\\sigma\\) be a PIP substitution in determinant-two Class B with nonnegative parameters \\(p,q,r\\), \\(q<p\\):"
+        },
+        {
+          "display": "x\\mapsto xy^px,\\quad c\\mapsto cy^qx,\\quad y\\mapsto cy^rx."
+        },
+        {
+          "text": "Assume either of the following two parameter conditions:"
+        },
+        {
+          "display": "\\begin{aligned}r=q+1,&\\quad p\\le\\max(2q+13,(5q+10)/2),\\\\r=q-1,&\\quad p\\le\\max(2q+7,(5q-5)/2).\\end{aligned}"
+        },
+        {
+          "text": "For every vertex \\(v\\) reachable from any canonical swap seed there is an actual child path to an offset-zero vertex:"
+        },
+        {
+          "display": "\\forall v\\;\\exists u:\\quad v\\leadsto u,\\quad w(u)=0."
+        }
+      ],
+      "scope": "Governed result is boundary hitting in the specified sectors, not the top layer or universal BH. No spectral corollary is asserted here.",
+      "evidence": [
+        {
+          "source": "pisot:docs/p1b-symbolic-cone-2026-10-08.md",
+          "start_line": 17,
+          "end_line": 25
+        },
+        {
+          "source": "pisot:docs/p1b-symbolic-cone-2026-10-08.md",
+          "start_line": 137,
+          "end_line": 165
+        },
+        {
+          "source": "pisot:docs/claim-status-and-source-map-2026-09-13.md",
+          "start_line": 84,
+          "end_line": 84
+        }
+      ],
+      "lean": [],
+      "formalization_note": "The hosted repaired cone replay is the certificate of record; no matching global Lean declaration located."
+    },
+    {
+      "id": "T-pisot-class-c-regions",
+      "project": "pisot",
+      "claim_title": "Class C low-gap boundary hitting",
+      "title": "Class C low-gap boundary hitting",
+      "label": "Theorem",
+      "proof_status": "computer-assisted",
+      "statement": [
+        {
+          "text": "Let \\(n,d\\) be integers with \\(n\\ge0\\) and \\(1\\le d\\le5\\), let \\(\\epsilon\\in\\{-1,1\\}\\), and assume the exponents below are nonnegative and the substitution is PIP:"
+        },
+        {
+          "display": "x\\mapsto xy^{n+d}x,\\quad c\\mapsto cy^nx,\\quad y\\mapsto cy^{n-d+\\epsilon}c."
+        },
+        {
+          "text": "For every vertex \\(v\\) in its canonical swap-seed graph there is a finite strict original-occurrence path to some vertex \\(u\\) with zero integral offset:"
+        },
+        {
+          "display": "v\\leadsto u,\\qquad w(u)=0."
+        }
+      ],
+      "scope": "Whole PIP domains of the low-gap lines, not all Class C; additional parameter-region work is not consolidated here.",
+      "evidence": [
+        {
+          "source": "pisot:docs/claim-status-and-source-map-2026-09-13.md",
+          "start_line": 83,
+          "end_line": 83
+        },
+        {
+          "source": "pisot:docs/issue139-gap5-2026-10-23.md",
+          "start_line": 45,
+          "end_line": 70
+        }
+      ],
+      "lean": [],
+      "formalization_note": "Gaps 1–5 are governed computer-assisted results. The gap-five note gives an example of the exact line certificate; no matching end-to-end Lean proof located."
+    },
+    {
+      "id": "T-pisot-pds-necessary-conditions",
+      "project": "pisot",
+      "claim_title": "Necessary balanced-pair conditions for discrete spectrum",
+      "title": "Necessary balanced-pair conditions for discrete spectrum",
+      "label": "Theorem",
+      "proof_status": "manuscript-imports",
+      "statement": [
+        {
+          "text": "Let \\(\\sigma\\) be a primitive irreducible Pisot substitution on three letters. Let \\(B_\\sigma\\) be the union of irreducible balanced factors reached from all canonical swap seeds, including seeds not themselves legal factors. Then pure discrete spectrum of the tiling action implies"
+        },
+        {
+          "display": "|B_\\sigma|<\\infty,"
+        },
+        {
+          "text": "and every irreducible balanced factor from every distinct-letter swap seed has a descendant that is a singleton coincidence."
+        }
+      ],
+      "scope": "Written implications from PDS, not unconditional finiteness or PSC. The cited periodic-pair and published fibre results are imported at their stated scopes.",
+      "evidence": [
+        {
+          "source": "pisot:docs/formal-productivity-reduction-2026-10-04.md",
+          "start_line": 3,
+          "end_line": 16
+        },
+        {
+          "source": "pisot:docs/p1b-vertex-coincidence-box-2026-10-02.md",
+          "start_line": 198,
+          "end_line": 231
+        },
+        {
+          "source": "pisot:docs/claim-status-and-source-map-2026-09-13.md",
+          "start_line": 126,
+          "end_line": 126
+        },
+        {
+          "source": "pisot:manuscripts/PSC_balanced_pair_state_2026-09-13.tex",
+          "start_line": 558,
+          "end_line": 576
+        }
+      ],
+      "lean": [],
+      "formalization_note": "The cited mathematical proof or certificate is provided; no matching Lean declaration has been identified for the complete statement."
+    },
+    {
+      "id": "T-pisot-matrix-adic-overlap",
+      "project": "pisot",
+      "claim_title": "Exact lifted overlap nullity for twelve nonunit sources",
+      "title": "Exact lifted overlap nullity for twelve nonunit sources",
+      "label": "Theorem",
+      "proof_status": "partial-lean",
+      "statement": [
+        {
+          "text": "Consider the twelve substitutions on \\(\\{0,1,2\\}\\) given by"
+        },
+        {
+          "display": "\\sigma(0)=11,\\quad \\sigma(1)\\in\\operatorname{Perm}(012),\\quad\\sigma(2)\\in\\{01,10\\}."
+        },
+        {
+          "text": "Let \\(K_a\\) be the compact lifted subtile in the stable-factor and matrix-adic representation of the finite-carrier note, and let \\(\\mu\\) be the corresponding normalized product Haar measure, with the tile equations and scaling of Theorem F3. The exact complete occurrence graph certificates imply"
+        },
+        {
+          "display": "\\forall a<b,\\qquad \\mu(K_a\\cap K_b)=0."
+        }
+      ],
+      "scope": "Twelve literal sources and their 36 distinct-letter roots; uses written geometric measure inputs and exact finite certificates. Null measure does not imply empty sets or arbitrary C4 extraction.",
+      "evidence": [
+        {
+          "source": "pisot:docs/c4-finite-overlap-carrier-2026-11-05.md",
+          "start_line": 312,
+          "end_line": 329
+        },
+        {
+          "source": "pisot:docs/c4-finite-overlap-carrier-2026-11-05.md",
+          "start_line": 451,
+          "end_line": 473
+        },
+        {
+          "source": "pisot:docs/c4-finite-overlap-carrier-2026-11-05.md",
+          "start_line": 218,
+          "end_line": 261
+        }
+      ],
+      "lean": [
+        {
+          "source": "pisot:proof/PscVerif/PscVerif/OverlapContraction.lean",
+          "start_line": 71,
+          "end_line": 99,
+          "name": "PscVerif.OverlapContraction.zero_of_subinvariant",
+          "role": "related"
+        }
+      ],
+      "formalization_note": "The Lean declaration checks the finite weighted maximum argument given recurrence and strict subinvariance; it is not the authentic geometric tile equation or a full serialized 12-source binding."
+    },
+    {
+      "id": "T-pisot-occurrence-path-lift",
+      "project": "pisot",
+      "claim_title": "Finite occurrence path lifting",
+      "title": "Finite occurrence path lifting",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(\\sigma\\) be a substitution on three letters with a positive length row. Let \\(m\\) be a marked irreducible balanced pair, \\(p(m)\\) its packet and \\(q\\) a target packet. Write \\(\\leadsto_{\\mathrm{int}}\\) for the reflexive-transitive closure of genuine affine digit steps with strict target intersection, and \\(\\leadsto_{\\mathrm{addr}}\\) for the corresponding actual addressed path. Then"
+        },
+        {
+          "display": "p(m)\\leadsto_{\\mathrm{int}}q\\ \\Longrightarrow\\ \\exists n:\\ m\\leadsto_{\\mathrm{addr}}n,\\ p(n)=q,"
+        },
+        {
+          "text": "where \\(n\\) remains an irreducible balanced realization. If \\(q\\) has equal selected letters and zero integral residual, there is an actual literal child path from the source balanced pair to coincidence."
+        }
+      ],
+      "scope": "Lifts a supplied path; does not force a successful path to exist or preserve an arbitrary separately prescribed transcript.",
+      "evidence": [
+        {
+          "source": "pisot:docs/c4-occurrence-transport-2026-11-10.md",
+          "start_line": 155,
+          "end_line": 188
+        }
+      ],
+      "lean": [
+        {
+          "source": "pisot:proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+          "start_line": 490,
+          "end_line": 504,
+          "name": "Psc.OccurrenceTransport.packet_path_lift",
+          "role": "formalization"
+        },
+        {
+          "source": "pisot:proof/PscVerif/PscVerif/OccurrenceTransport.lean",
+          "start_line": 537,
+          "end_line": 546,
+          "name": "Psc.OccurrenceTransport.packet_path_literal_target",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The two Lean declarations lift supplied reachability and derive coincidence from a diagonal packet. No additional search or existence claim."
     },
     {
       "id": "T-fujimoto-binary-mark-error",

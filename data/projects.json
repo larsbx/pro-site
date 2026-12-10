@@ -98,7 +98,7 @@
       "maturity": "formal",
       "repo": "larsbx/pisot-substitution-conjecture-research",
       "visibility": "public",
-      "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+      "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
       "featured": true,
       "deck": "Exact symbolic and geometric methods for the spectral behavior of substitution systems, with particular attention to non-unimodular families.",
       "overview": [
@@ -118,7 +118,8 @@
           "text": "The canonical-measure proof identifies every invariant Borel probability on the actual two-sided legal shift with wordMeasure, then transports the eigenvector-span result. This is the stated family, not the general conjecture.",
           "sources": [
             "family",
-            "family-receipt"
+            "family-receipt",
+            "family-reviewed"
           ]
         },
         {
@@ -136,7 +137,120 @@
           "text": "The current source describes a locally kernel-checked path-sum comparison and inflation-equivariant identification, retaining placed primitivity, expansion and bijective inflation. The preceding H4 hosted replay passed; the continuation remains outside governed promotion.",
           "sources": [
             "h4",
-            "h4-run"
+            "h4-run",
+            "h4-reviewed"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Pure discrete tiling spectrum at higher determinant",
+          "text": "The literal two-parameter family has pure discrete tiling-flow spectrum for every k ≥ r ≥ 4.",
+          "sources": [
+            "psc-higher-determinant-spectrum"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Complete Class D boundary hitting",
+          "text": "Every canonical swap-seed overlap in determinant-two Class D reaches integral offset zero.",
+          "sources": [
+            "psc-class-d-boundary"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Minus Class A canonical-seed completion",
+          "text": "The minus-Class-A parameter cover yields actual boundary-hitting paths for all canonical swap-seed overlaps.",
+          "sources": [
+            "psc-minus-class-a"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Upper plus Class A actual-source completion",
+          "text": "Every strict integral typed source in the upper chamber reaches y/y zero for n ≥ 7; 70 smaller members have complete seed certificates.",
+          "sources": [
+            "psc-plus-class-a"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Class B boundary-hitting sectors",
+          "text": "Every canonical swap-seed overlap reaches zero in the certified Class B sectors.",
+          "sources": [
+            "psc-class-b-sectors"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Class C low-gap boundary hitting",
+          "text": "All primitive irreducible Pisot Class C members with gaps 1–5 have canonical seed-domain boundary hitting.",
+          "sources": [
+            "psc-class-c-regions"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Nonunit coincidence-rank-two exclusion",
+          "text": "Under actual ternary hull and PisotData hypotheses, rank two forces absolute determinant one.",
+          "sources": [
+            "psc-nonunit-rank-two"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Cohomological obstruction to rank two",
+          "text": "For a ternary PIP substitution with first rational Čech cohomology of dimension three, coincidence rank is not two.",
+          "sources": [
+            "psc-cohomological-rank-two"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Two-obstruction completion",
+          "text": "Universal aligned coincidence A1′ and universal boundary hitting BH suffice for ternary seed productivity.",
+          "sources": [
+            "psc-two-obstruction-completion"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Necessary balanced-pair conditions for discrete spectrum",
+          "text": "Pure discrete tiling spectrum forces repository G1 and coincidence termination from every swap seed.",
+          "sources": [
+            "psc-pds-necessary-conditions"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Signed leading-defect intertwiner",
+          "text": "The first nonzero scattered-subword defect intertwines the signed child matrix and a tensor power of the incidence matrix.",
+          "sources": [
+            "psc-leading-defect"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Certified bounded ternary spectral census",
+          "text": "All 145,806 PIP ternary substitutions in the union of two bounded word-length domains have pure discrete spectrum.",
+          "sources": [
+            "psc-finite-pisot-census"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Exact lifted overlap nullity for twelve nonunit sources",
+          "text": "All 36 distinct-letter lifted overlaps are null in a twelve-source determinant-two class.",
+          "sources": [
+            "psc-matrix-adic-overlap"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Finite occurrence path lifting",
+          "text": "Finite interior packet paths lift to coherent actual marked child paths, with diagonal targets giving literal coincidences.",
+          "sources": [
+            "psc-occurrence-path-lift"
           ]
         }
       ],
@@ -202,6 +316,150 @@
           "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
           "note": "Diagnostic display; the upstream viewer may load external libraries.",
           "blob_sha": "dd9be53791389182cae850f4f248db32d56df72a"
+        },
+        {
+          "id": "family-reviewed",
+          "label": "Canonical invariant probability",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-family-canonical-measure-2026-11-23.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "note": "Identical source blob at reviewed PSC main; prior pin retained.",
+          "blob_sha": "d2bad8b5f1265c731967255b52521752c0e6c636"
+        },
+        {
+          "id": "h4-reviewed",
+          "label": "H4 exact path-aligned comparison",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/archive/2026-12-05/h4-edge-sums/README.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "note": "Identical source blob at reviewed PSC main; prior pin retained.",
+          "blob_sha": "4c27563fd666e4a16cf24e7baaa39e48f4c48bff"
+        },
+        {
+          "id": "psc-higher-determinant-spectrum",
+          "label": "Pure discrete tiling spectrum at higher determinant",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/bh-three-band-spectral-transfer-2026-11-27.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "blob_sha": "b804de90fc2e8aa17b1debe9504a642a0a34869b",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence."
+        },
+        {
+          "id": "psc-class-d-boundary",
+          "label": "Complete Class D boundary hitting",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-d-assembly-audit-2026-10-21.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "blob_sha": "24a79e983726d50b16224f7f9ba4cd5c4f4734c7",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence."
+        },
+        {
+          "id": "psc-minus-class-a",
+          "label": "Minus Class A canonical-seed completion",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/README.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "blob_sha": "40a7c037316c72a5b61562485edc3739bf288906",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence."
+        },
+        {
+          "id": "psc-plus-class-a",
+          "label": "Upper plus Class A actual-source completion",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/class-a-plus-upper-central-completion-2026-11-23.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "blob_sha": "a27b96ece190da8fcf421e609862bbd98d8cc805",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence."
+        },
+        {
+          "id": "psc-class-b-sectors",
+          "label": "Class B boundary-hitting sectors",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/p1b-symbolic-cone-2026-10-08.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "blob_sha": "4434ba2e8c99c5c601a543a4f2f04a4768bcc161",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence."
+        },
+        {
+          "id": "psc-class-c-regions",
+          "label": "Class C low-gap boundary hitting",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/claim-status-and-source-map-2026-09-13.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "blob_sha": "d2dad0536664fab43197fe42b18c0d1d804bf009",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence."
+        },
+        {
+          "id": "psc-nonunit-rank-two",
+          "label": "Nonunit coincidence-rank-two exclusion",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "blob_sha": "c23b08d758225979279f133c698fa0f4bad7d631",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence."
+        },
+        {
+          "id": "psc-cohomological-rank-two",
+          "label": "Cohomological obstruction to rank two",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-rank-two-wall-2026-11-16.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "blob_sha": "453c70fc19de16d543253b05f0a2528436e492a4",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence."
+        },
+        {
+          "id": "psc-two-obstruction-completion",
+          "label": "Two-obstruction completion",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/direct-attack-frontier-2026-10-23.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "blob_sha": "c47f691e361f2e69854c8bb2228cba6a1196ddaa",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence."
+        },
+        {
+          "id": "psc-pds-necessary-conditions",
+          "label": "Necessary balanced-pair conditions for discrete spectrum",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/formal-productivity-reduction-2026-10-04.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "blob_sha": "6df8e044919e864f34290b9bbb37b4f9b4e0f019",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence."
+        },
+        {
+          "id": "psc-leading-defect",
+          "label": "Signed leading-defect intertwiner",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-lowest-defect-intertwiner.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "blob_sha": "c776855ccf5ce7826e60a571ba462ba389d90c25",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence."
+        },
+        {
+          "id": "psc-finite-pisot-census",
+          "label": "Certified bounded ternary spectral census",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/audit-theorem-omega-2026-10-08.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "blob_sha": "527803156c87afb24e729b4a46ba8729d0336a47",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence."
+        },
+        {
+          "id": "psc-matrix-adic-overlap",
+          "label": "Exact lifted overlap nullity for twelve nonunit sources",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-finite-overlap-carrier-2026-11-05.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "blob_sha": "9f80b7dfacd600dbadf2689eae7f3b2d14976767",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence."
+        },
+        {
+          "id": "psc-occurrence-path-lift",
+          "label": "Finite occurrence path lifting",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-occurrence-transport-2026-11-10.md",
+          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+          "blob_sha": "109b0c69242362eee4ca54880ab68b229927daaa",
+          "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence."
         }
       ],
       "demos": [

@@ -644,6 +644,7 @@ def contribution_section(data,index,*,standalone=False):
       <div class="contributions-heading"><div class="ped-inline"><h2 id="contributions-title">Selected contributions</h2>{ped.trigger("register-contributions")}</div><a href="#projects">Full index</a></div>
       <p class="small">Source-bound results and artifacts; no claim of priority.</p>
       <ul class="contribution-grid">{first}</ul>
+      <p class="small"><a href="{"" if standalone else esc(idx.href_for(idx.lookup(index,'project','pisot')[2]))}#psc-contributions">Pisot: eight featured results and all sixteen contributions</a></p>
       <details class="more-contributions"><summary {ped.describe("register-contributions")}>More contributions</summary><ul class="contribution-grid">{rest}</ul></details>
     </section>"""
 
