@@ -7,7 +7,9 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 INDEX=ROOT/"data/decimal-index.json"
 DEMO_TARGETS={"substitution","field-orbit","evidence-gate","fold-lab","paper-motifs","upstream-orbit","bml","gridlock-city","mandelbrot-wake","mandelbrot-atlas"}
-SECTION_TARGETS={"welcome","projects","approach","evidence","metadata","glossary","contributions","normalization"}
+# Retired section numbers 01.13 and 02.11 must never be reassigned.
+RETIRED_IDS={"01.13","02.11"}
+SECTION_TARGETS={"welcome","projects","metadata","glossary","contributions","normalization"}
 AREA_DISCIPLINE={"10":"research","20":"software","30":"cooperative"}
 
 def load_index():
@@ -46,7 +48,7 @@ def validate_index(index,data):
             need(1<=len(records)<=89 and [e["id"] for e in records]==sorted(e["id"] for e in records),"record order or count")
             for e in records:
                 rid=e["id"];kind=e["kind"];target=e["target"]
-                need(bool(re.fullmatch(r"[0-9]{2}\.[0-9]{2}",rid)) and rid.startswith(cid+".") and int(rid[-2:])>=11 and rid not in seen_entry,f"invalid or duplicate permanent ID {rid}")
+                need(bool(re.fullmatch(r"[0-9]{2}\.[0-9]{2}",rid)) and rid.startswith(cid+".") and int(rid[-2:])>=11 and rid not in seen_entry and rid not in RETIRED_IDS,f"invalid or duplicate permanent ID {rid}")
                 seen_entry.add(rid)
                 need(kind in targets and target not in targets[kind],f"duplicate or unknown target {target}")
                 targets[kind].add(target)

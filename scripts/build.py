@@ -591,30 +591,17 @@ def document(data,index,body,*,current=None,standalone=False):
 </html>
 """.splitlines())+"\n"
 
-def evidence_and_approach(data,index,*,standalone=False):
+def notes_section(data,index,*,standalone=False):
     projects=data["projects"];profile=data["profile"]
-    mats={x["id"]:x for x in data["maturities"]}
     source_count=sum(len(p["sources"]) for p in projects)
     reviewed=len(validate_coverage(data)["entries"])
-    snap=date.fromisoformat(profile["snapshot"])
-    date_long=str(snap.day)+snap.strftime(" %B %Y")
-    maturity_list="".join(f'<li>{badge(m["id"],mats)}<p>{esc(m["description"])}</p></li>' for m in data["maturities"])
     link=lambda path: data_uri(ROOT/path) if standalone else path
     return f"""
     <section class="reading-section notes-section" aria-labelledby="notes-title">
       <div class="area-heading"><span class="area-code">00–09</span><h2 id="notes-title">Notes</h2></div>
-      <details id="approach" class="note-record"><summary><code id="01.13">01.13</code><span>Approach</span></summary>
-        <div class="note-content"><ul class="principle-list">
-          <li>State assumptions and scope.</li>
-          <li>Separate proofs, tests and observations.</li>
-          <li>Preserve independent business authority and reviewable evidence. {outside(next(p for p in projects if p['id']=='biz-kit')['sources'][0]['url'],'Biz-kit principles')}</li>
-        </ul><p class="small">Numbering inspired by {outside(index["inspiration"]["url"],"Johnny.Decimal")}.</p></div>
-      </details>
       <span id="category-02" class="anchor-alias"></span>
-      <details id="evidence" class="note-record"><summary><code id="02.11">02.11</code><span>Maturity</span></summary>
-        <div class="note-content"><p>Public inventory review: {esc(date_long)}. Each record has its own inspected revision; earlier pins are retained. Upstream suites were not fully rerun. Labels describe scope, not rank.</p>
-          <ul class="maturity-list" aria-label="Evidence maturity definitions">{maturity_list}</ul></div>
-      </details>
+      <span id="approach" class="anchor-alias"></span><span id="01.13" class="anchor-alias"></span>
+      <span id="evidence" class="anchor-alias"></span><span id="02.11" class="anchor-alias"></span>
       <details id="metadata" class="note-record"><summary><code id="02.12">02.12</code><span>Data</span></summary>
         <div class="note-content">
           <div class="ped-inline"><p>{len(projects)} projects from {reviewed} public repositories · {sum(len(p["claims"]) for p in projects)} claims · {source_count} sources</p>{ped.trigger("register-data")}</div>
@@ -677,7 +664,13 @@ def render(data, *, standalone=False, astro=False, live_review=False):
     register_url="" if standalone else "workspace.html"
     reg=workspace.build(data)
     counts={kind:sum(r["kind"]==kind for r in reg["records"]) for kind in ("contribution","theorem","obligation")}
-    featured_visual=lead_visual("substitution", "#demo-substitution", caption=True)
+    visual_choices=(("upstream-orbit","pisot"),("bml","traffic"),("mandelbrot-wake","mandelbrot"),("mandelbrot-atlas","math-vizops"))
+    def feature(d,pid):
+        entry=idx.lookup(index,"project",pid)[2]
+        href=idx.href_for(entry,standalone=standalone)
+        if not standalone: href+="#project-visuals"
+        return lead_visual(d,href,caption=True)
+    featured_visuals="".join(feature(d,pid) for d,pid in visual_choices)
     register_nav="".join(f'<a href="{register_url}#{kind}-register"><strong>{counts[kind]}</strong><span>{label}</span></a>' for kind,label in (("contribution","Contributions"),("theorem","Theorems"),("obligation","Next steps")))
     body=f"""
     <section class="welcome" id="welcome" aria-labelledby="hero-title">
@@ -688,7 +681,7 @@ def render(data, *, standalone=False, astro=False, live_review=False):
       <nav class="workspace-quicklinks" aria-label="Research registers">{register_nav}</nav>
       <a class="normalization-home-link" href="{'#normalization' if standalone else 'normalization.html'}" aria-label="Research method · Certified finite normalization">Normalization methodology</a>
     </section>
-    <section class="workspace-feature" aria-label="Featured experiment">{featured_visual}<div><h2>Explore the substitution</h2><p class="small">Exact finite words · PSC</p><a href="#demo-substitution">Open the lab</a></div></section>
+    <section class="workspace-feature visual-gallery" id="visual-labs" aria-labelledby="visual-labs-title"><div class="visual-gallery-head"><h2 id="visual-labs-title">Visual labs</h2><a href="#lab">All experiments</a></div><div class="visual-gallery-grid">{featured_visuals}</div></section>
     {contribution_section(data,index,standalone=standalone)}
     {workspace.render(data,reg,standalone=True) if standalone else '<p class="register-route" id="workspace-register"><a href="workspace.html">Browse all research registers</a></p>'}
     <details class="workspace-view" id="directory-view" {"open" if standalone else ""}><summary><strong>Project index</strong><span>{len(projects)} projects</span></summary>
@@ -696,7 +689,7 @@ def render(data, *, standalone=False, astro=False, live_review=False):
       <span id="work" class="anchor-alias"></span><span id="01.12" class="anchor-alias"></span><h2 id="projects-title" class="visually-hidden">Index</h2>
       <div class="filters" data-enhance hidden><label class="directory-search-label" for="project-search">Filter project index<input {ped.describe("register-search")} id="project-search" type="search" placeholder="Project name or number" autocomplete="off"></label><div class="category-buttons" role="group" aria-label="Project discipline">{category_buttons}{ped.trigger("register-discipline")}</div>
         <div class="filter-fields"><span class="ped-inline"><label class="field-label" for="maturity-filter"><span class="visually-hidden">Maturity</span><select id="maturity-filter" {ped.describe("register-maturity")}><option value="all">All maturities</option>{maturity_options}</select></label>{ped.trigger("register-maturity")}</span><span class="ped-action"><button {ped.describe("register-reset")} class="clear-button" id="clear-filters" type="button">Reset</button>{ped.trigger("register-reset")}</span></div></div>
-      <div class="results-bar"><strong id="result-count" aria-live="polite">{len(projects)} of {len(projects)} projects</strong><div class="ped-inline"><a href="#evidence">Maturity</a>{ped.trigger("register-groups")}</div></div>
+      <div class="results-bar"><strong id="result-count" aria-live="polite">{len(projects)} of {len(projects)} projects</strong><div class="ped-inline">{ped.trigger("register-groups")}</div></div>
       <div id="other-record-results" class="other-results" hidden><h3>Matches</h3><ul>{"".join(other)}</ul></div>
       <div class="no-results" id="no-projects" hidden>No matches.</div>
       {"".join(groups)}
@@ -705,7 +698,7 @@ def render(data, *, standalone=False, astro=False, live_review=False):
     <details class="workspace-view" id="labs-view" {"open" if standalone else ""}><summary><strong>Exploratory labs</strong><span>Experiments and atlases</span></summary>
     {lab_section(projects,standalone=standalone,astro=astro,live_review=live_review)}
     </details>
-    {evidence_and_approach(data,index,standalone=standalone)}
+    {notes_section(data,index,standalone=standalone)}
     """
     body=re.sub(r'<a (?=[^>]*\bdownload=")',lambda _:f'<a {ped.describe("register-data")} ',body)
     if standalone:

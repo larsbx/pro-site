@@ -64,7 +64,7 @@ test("Astro routes retain the three prior islands and add the separate ray atlas
  }
  assert.ok(h.includes('id="demo-mandelbrot-atlas"') && h.includes('data-visual-id="mandelbrot-atlas"'));
  const layout=read("../src/layouts/PortfolioPage.astro").toString();
- assert.equal([...layout.matchAll(/client:visible/g)].length,4);
+ assert.equal([...layout.matchAll(/client:load/g)].length,4);
 });
 
 test("Astro homepage has one live torus and no duplicate static lab thumbnail",()=>{

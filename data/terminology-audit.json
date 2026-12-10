@@ -3,7 +3,7 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "63cc812c613d09f0b553eb43efe5e3e80ce3457856583267203affcbf703dfbe",
+  "corpus_sha256": "950dec9776295c39349e712f0e1a93becb23ee6e9e4a93f38ae0ab3d2883d654",
   "glossary_sha256": "13b6c44e931360caaa1e3e598c545d99b3c0108c73ecdd2f8c564f6c0143c83f",
   "scope": "Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
@@ -11,7 +11,7 @@
     "projects": 49,
     "demos": 10,
     "help_topics": 144,
-    "source_units": 2189,
+    "source_units": 2185,
     "entries": 291,
     "observed": 275,
     "background": 16,
@@ -2600,8 +2600,8 @@
       ]
     },
     "domain-authority": {
-      "units": 56,
-      "occurrences": 57,
+      "units": 55,
+      "occurrences": 56,
       "projects": [
         "biz-kit",
         "chord-diagram-symbols",
@@ -3121,8 +3121,8 @@
       ]
     },
     "finite-certificate": {
-      "units": 63,
-      "occurrences": 64,
+      "units": 62,
+      "occurrences": 63,
       "projects": [
         "biz-kit",
         "bulb-ford",
@@ -4628,8 +4628,8 @@
       ]
     },
     "maturity": {
-      "units": 13,
-      "occurrences": 13,
+      "units": 12,
+      "occurrences": 12,
       "projects": [
         "crypto-composer",
         "fujimoto",

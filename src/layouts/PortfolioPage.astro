@@ -24,10 +24,10 @@ parts.push({html:body.slice(pos)});
   <head><Fragment set:html={head}/></head>
   <body id="top">
     {parts.map(part => "html" in part ? <Fragment set:html={part.html}/> :
-      part.island==="torus" ? <div class="island-lead" data-live-demo="torus"><TorusIsland client:visible={{rootMargin:"150px"}}/></div> :
-      part.island==="bml" ? <div class="island-lead" data-live-demo="bml"><BmlIsland client:visible={{rootMargin:"150px"}}/></div> :
-      part.island==="atlas" ? <div class="island-lead" data-live-demo="atlas"><AtlasIsland client:visible={{rootMargin:"150px"}}/></div> :
-      <div class="island-lead" data-live-demo="wake"><WakeIsland client:visible={{rootMargin:"150px"}}/></div>
+      part.island==="torus" ? <div class="island-lead" data-live-demo="torus"><TorusIsland client:load/></div> :
+      part.island==="bml" ? <div class="island-lead" data-live-demo="bml"><BmlIsland client:load/></div> :
+      part.island==="atlas" ? <div class="island-lead" data-live-demo="atlas"><AtlasIsland client:load/></div> :
+      <div class="island-lead" data-live-demo="wake"><WakeIsland client:load/></div>
     )}
   </body>
 </html>

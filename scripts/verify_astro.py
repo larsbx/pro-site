@@ -24,7 +24,7 @@ def check(path,n):
     assert len(p.islands)==n,(path,len(p.islands),n)
     assert len(p.ids)==len(set(p.ids)),path
     for i in p.islands:
-        assert i.get("client")=="visible",i
+        assert i.get("client")=="load",i
         for key in ("component-url","renderer-url"):
             v=i[key];assert v.startswith("/_astro/") and (DIST/v.lstrip("/")).is_file(),v
     for v in p.resources:
@@ -75,4 +75,4 @@ bundle="".join(p.read_text(errors="replace") for p in chunks)
 assert "WebGLRenderer" in bundle or "THREE.WebGLRenderer" in bundle
 assert "scaleLinear" in bundle or "tickFormat" in bundle
 assert "cdn.jsdelivr.net/npm/three" not in bundle and "cdn.jsdelivr.net/npm/d3" not in bundle
-print(f"Astro output verified: {len(records)+4} pages, 9 visible-hydrated islands, {len(chunks)} local JS chunks.")
+print(f"Astro output verified: {len(records)+4} pages, 9 load-hydrated islands, {len(chunks)} local JS chunks.")
