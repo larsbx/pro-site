@@ -1,0 +1,51 @@
+name: Synchronize workspace register
+on:
+  schedule:
+    - cron: '23 12 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch public source records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/verify_theorem_sources.py
+          python3 scripts/sync_workspace.py
+      - run: python3 scripts/build.py
+      - run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - run: python3 scripts/build.py --check
+      - name: Prepare reviewable synchronization patch
+        run: git diff --binary > workspace-sync.patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workspace-sync
+          path: |
+            workspace-sync.patch
+            data/upstream/register-snapshot.json
+            data/workspace-register.json
+      - name: Open review pull request when the snapshot changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then exit 0; fi
+          branch="workspace-sync/run-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          gh auth setup-git
+          git switch -c "$branch"
+          git add data/upstream/register-snapshot.json data/workspace-register.json index.html
+          git commit -m "Refresh source-backed workspace register"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "Refresh workspace register" --body "Automated public-source snapshot. Review source changes and evidence boundaries before merging. No proof replay or deployment."

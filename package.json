@@ -10,14 +10,17 @@
     "preview": "astro preview",
     "test": "node --test tests/*.test.js tests/*.test.mjs",
     "develop": "python3 scripts/prepare_astro.py && astro dev",
-    "pretest": "python3 scripts/prepare_astro.py"
+    "pretest": "python3 scripts/prepare_astro.py",
+    "render:theorems": "node scripts/render_theorem_math.mjs",
+    "check:theorems": "node scripts/render_theorem_math.mjs --check"
   },
   "dependencies": {
-    "astro": "7.4.14",
     "@astrojs/preact": "6.1.6",
-    "preact": "10.26.9",
-    "three": "0.170.0",
+    "astro": "7.4.14",
     "d3": "7.9.0",
-    "preact-render-to-string": "6.7.0"
+    "katex": "0.19.1",
+    "preact": "10.26.9",
+    "preact-render-to-string": "6.7.0",
+    "three": "0.170.0"
   }
 }

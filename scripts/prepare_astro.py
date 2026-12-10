@@ -8,6 +8,9 @@ import build,portfolio_index as idx
 import atlas_gallery
 
 ROOT=Path(__file__).resolve().parent.parent
+# Reproduce the pinned TeX compiler output before staging HTML. The separate
+# static Python builder consumes the already-reviewed MathML without Node.
+subprocess.run(["node",str(ROOT/"scripts/render_theorem_math.mjs"),"--check"],cwd=ROOT,check=True)
 subprocess.run([sys.executable,str(ROOT/"scripts/prepare_islands.py")],cwd=ROOT,check=True)
 # The compact standalone version remains a separately usable static fallback.
 subprocess.run([sys.executable,str(ROOT/"scripts/build.py")],cwd=ROOT,check=True)

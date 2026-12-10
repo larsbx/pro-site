@@ -26,6 +26,8 @@ import glossary as gl
 import normalization as norm
 import audit_terminology as terminology
 import atlas_gallery
+import workspace_register as workspace
+import theorems as th
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "data/projects.json"
@@ -147,6 +149,7 @@ def validate(data, *, check_files=True):
             require(sha256(path.read_bytes()).hexdigest() == d["vendored_sha256"], f"vendored lab drift: {path}")
     if check_files:
         visuals()
+        th.validate(data)
     return data
 
 def validate_coverage(data, coverage=None):
@@ -192,6 +195,7 @@ def search_text(p):
     return " ".join([p["id"],p["repo"],p["title"],p["contribution"]["title"],CONTRIBUTION_KINDS[p["contribution"]["kind"]],p["deck"],p["highlight"],p["scope_note"],
         p["boundary"],p["next"],*p["stack"],*p["overview"],
         *(c["title"]+" "+c["text"] for c in p["claims"]),
+        *(r["title"]+" "+" ".join(d["name"] for d in r["lean"]) for r in th.for_project(p["id"])),
         *(r["label"]+" "+r["note"] for r in p["sources"])])
 
 @lru_cache(maxsize=1)
@@ -289,8 +293,10 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
     claims=[]
     for c in p["claims"]:
         links="".join(outside(src[s]["url"],src[s]["label"]) for s in c["sources"])
+        mathematical=th.for_claim(p["id"],c["title"]) if c["kind"]=="theorem" else []
+        statements="".join(f'<a href="#{esc(th.anchor(r))}">{esc(r["title"])} (statement)</a>' for r in mathematical)
         claims.append(f"""<li><span class="claim-kind">{esc(kinds[c['kind']]['label'])}</span>
-            <{ch}>{linked(c['title'])}</{ch}><p>{linked(c['text'])}</p><div class="evidence-links" aria-label="Supporting sources">{links}</div></li>""")
+            <{ch}>{linked(c['title'])}</{ch}><p>{linked(c['text'])}</p>{('<div class="evidence-links" aria-label="Mathematical statements">'+statements+'</div>') if statements else ''}<div class="evidence-links" aria-label="Supporting sources">{links}</div></li>""")
     boundary=linked(p["boundary"]);next_step=linked(p["next"])
     tags="".join("<li>"+linked(t)+"</li>" for t in p["stack"])
     source_entries=[]
@@ -319,9 +325,11 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
     glossary_href="#glossary" if standalone else prefix+"glossary.html?project="+p["id"]
     context=f' data-glossary-context="{esc(p["id"])}"' if standalone else ""
     method_link=(f'<p class="glossary-record-link"><a href="{("#normalization" if standalone else prefix+"normalization.html")}">02.14 · Normalization methodology</a></p>' if p["id"] in norm.PROJECTS else "")
+    theorem_section=th.section(p["id"],heading=h,child_heading=ch)
+    theorem_section=("\n      "+theorem_section) if theorem_section else ""
     return f"""<div class="case-content">
       <div class="project-result"><span class="contribution-kind">{esc(CONTRIBUTION_KINDS[contribution["kind"]])}</span><{h} class="contribution-title">{linked(contribution["title"])}</{h}><strong>{highlight}</strong><div class="evidence-links">{result_sources}</div></div>
-      <p class="project-limit"><strong>Scope:</strong> {scope_note}</p>
+      <p class="project-limit"><strong>Scope:</strong> {scope_note}</p>{theorem_section}
       <p class="glossary-record-link"><a href="{esc(glossary_href)}"{context}>Project terminology</a></p>
       {method_link}
       {demo_block}
@@ -514,17 +522,25 @@ def document(data,index,body,*,current=None,standalone=False):
     glossary_href="#glossary" if standalone else prefix+"glossary.html"
     search_id="project-search" if current is None else "record-search"
     action="#projects" if standalone else prefix+"index.html#projects"
-    title=profile["name"]+" — Research register" if current is None else current["id"]+" "+idx.title_for(current,data)+" | "+profile["name"]
+    title=profile["name"]+" — open workspace" if current is None else current["id"]+" "+idx.title_for(current,data)+" | "+profile["name"]
     has_glossary='id="glossary-filters"' in body
+    has_theorems='data-theorem-statement=' in body
+    theorem_dialog="\n"+th.dialog_shell() if has_theorems else ""
     if standalone:
         style="<style>\n"+(ROOT/"assets/styles.css").read_text()+"\n</style>"+ped.inline_css()+"<style>\n"+(ROOT/"assets/glossary.css").read_text()+"\n</style>"
         script="<script>\n"+(ROOT/"assets/models.js").read_text()+"\n</script>\n<script>\n"+(ROOT/"assets/site.js").read_text()+"\n</script>"+ped.inline_script()
         if has_glossary: script+="<script>\n"+(ROOT/"assets/glossary.js").read_text()+"\n</script>"
+        if has_theorems:
+            style+="<style>\n"+(ROOT/"assets/theorems.css").read_text()+"\n</style>"
+            script+="<script>\n"+(ROOT/"assets/theorems.js").read_text()+"\n</script>"
         metadata=data_uri(CATALOG)
     else:
         style=f'<link rel="stylesheet" href="{prefix}assets/styles.css"><link rel="stylesheet" href="{prefix}assets/pedagogy.css"><link rel="stylesheet" href="{prefix}assets/glossary.css"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">'
         script=f'<script defer src="{prefix}assets/models.js"></script><script defer src="{prefix}assets/site.js"></script><script defer src="{prefix}assets/pedagogy.js"></script>'
         if has_glossary: script+=f'<script defer src="{prefix}assets/glossary.js"></script>'
+        if has_theorems:
+            style+=f'<link rel="stylesheet" href="{prefix}assets/theorems.css">'
+            script+=f'<script defer src="{prefix}assets/theorems.js"></script>'
         metadata=prefix+"data/projects.json"
     tree=nav_tree(index,data,prefix=prefix,current=current,standalone=standalone)
     return "\n".join(line.rstrip() for line in f"""<!doctype html>
@@ -533,12 +549,12 @@ def document(data,index,body,*,current=None,standalone=False):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="{esc(profile['description'])}">
+<meta name="description" content="{esc(profile['bio'] if current is None else profile['description'])}">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f5f7f3">
 <meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(profile['description'])}">
+<meta property="og:description" content="{esc(profile['bio'] if current is None else profile['description'])}">
 <meta property="og:type" content="website">
 <title>{esc(title)}</title>
 {style}
@@ -564,7 +580,7 @@ def document(data,index,body,*,current=None,standalone=False):
   <main class="document" id="main">{body}</main>
 </div>
 <footer class="site-footer"><div class="footer-inner"><span>Inventory reviewed {esc(snap)} · Private preview</span><nav aria-label="Footer"><a href="{esc(home)}">Top</a><span class="ped-inline"><a {ped.describe("register-data")} href="{esc(metadata)}" download="projects.json">Data</a>{ped.trigger("register-data")}</span></nav></div></footer>
-{ped.shell(ped.page_keys(body, extra=("register-search","register-data")))}
+{ped.shell(ped.page_keys(body, extra=("register-search","register-data")))}{theorem_dialog}
 {script}
 </body>
 </html>
@@ -657,10 +673,13 @@ def render(data, *, standalone=False, astro=False, live_review=False):
     <section class="welcome" id="welcome" aria-labelledby="hero-title">
       <span id="area-00" class="anchor-alias"></span><span id="category-01" class="anchor-alias"></span><span id="01.11" class="anchor-alias"></span>
       <h1 id="hero-title">{esc(p["name"])}</h1>
-      <p class="subtitle">Mathematics · Software · Cooperative systems</p>
+      <p class="subtitle">{esc(p["headline"])}</p>
+      <p><em>{esc(p["bio"])}</em></p>
+      <p><a href="#contribution-register">Contributions</a> · <a href="#theorem-register">Theorems</a> · <a href="#obligation-register">Proof obligations</a></p>
       <a class="normalization-home-link" href="{'#normalization' if standalone else 'normalization.html'}" aria-label="Research method · Certified finite normalization">Normalization methodology</a>
     </section>
     {contribution_section(data,index,standalone=standalone)}
+    {workspace.render(data,workspace.build(data),standalone=standalone)}
     <section class="directory" id="projects" aria-labelledby="projects-title">
       <span id="work" class="anchor-alias"></span><span id="01.12" class="anchor-alias"></span><h2 id="projects-title" class="visually-hidden">Index</h2>
       <div class="filters" data-enhance hidden><div class="category-buttons" role="group" aria-label="Project discipline">{category_buttons}{ped.trigger("register-discipline")}</div>
@@ -742,6 +761,7 @@ def main():
     products={ROOT/"index.html":render(data),ROOT/"data/project-index.csv":render_csv(data),ROOT/"data/record-index.csv":render_register_csv(data,index)}
     products[ROOT/"glossary.html"]=render_glossary(data,index)
     products[ROOT/"normalization.html"]=render_normalization(data,index)
+    products[ROOT/"data/workspace-register.json"]=workspace.canonical(workspace.build(data))
     products.update(terminology.products())
     records=ROOT/"records"
     for _,_,entry in idx.entries(index):

@@ -24,7 +24,8 @@
         "snapshot",
         "portfolio_base",
         "headline",
-        "description"
+        "description",
+        "bio"
       ],
       "additionalProperties": false,
       "properties": {
@@ -45,6 +46,9 @@
           "$ref": "#/$defs/text"
         },
         "description": {
+          "$ref": "#/$defs/text"
+        },
+        "bio": {
           "$ref": "#/$defs/text"
         }
       }

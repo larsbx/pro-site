@@ -738,5 +738,15 @@
     "title": "Lifting a finite result",
     "what": "A separate theorem or explicit implication relates all relevant original cases to the finite regime and preserves the claim.",
     "why": "A checked finite catalogue can be complete within its bounds while the original general problem remains open."
+  },
+  "theorem-statement": {
+    "title": "Mathematical statement",
+    "what": "The typeset hypotheses, quantified variables and conclusion of a specific result. Long equations can be scrolled within their own area.",
+    "why": "The precise scope determines how a result may be used, separately from the informal summary, its proof and its historical verification evidence."
+  },
+  "theorem-lean": {
+    "title": "Lean formalization and evidence",
+    "what": "Open the recorded Lean declarations and proof bodies, or an explicit explanation of missing or only related formalization. Source links show the exact revision and lines. Close or press Escape to return.",
+    "why": "Readable mathematics and formal source are complementary. A pinned source excerpt is not a new kernel replay, and a related lemma is not a proof of a broader theorem."
   }
 }

@@ -1,0 +1,1511 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "T-pisot-family-spectrum",
+      "project": "pisot",
+      "claim_title": "A family-specific spectral theorem",
+      "title": "Unique invariant probability and pure discrete spectrum",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(k\\in\\mathbb N\\), \\(k\\ge 2\\), and let \\(\\sigma_k\\) be the substitution on \\(\\{0,1,2\\}\\) given by"
+        },
+        {
+          "display": "\\sigma_k:\\quad 0\\mapsto 1,\\qquad 1\\mapsto 0\\,1^k\\,2,\\qquad 2\\mapsto 001."
+        },
+        {
+          "text": "Let \\(X_k\\) be its actual two-sided legal word shift (all finite factors are legal), and \\(S:X_k\\to X_k\\) the left shift. There exists a unique \\(S\\)-invariant Borel probability \\(\\mu\\):"
+        },
+        {
+          "display": "\\exists!\\,\\mu\\in\\mathcal P(X_k)\\quad S_*\\mu=\\mu."
+        },
+        {
+          "text": "For every such probability the Koopman operator \\(U_Sv=v\\circ S\\) acts on \\(\\mathcal H=L^2(X_k,\\mu;\\mathbb C)\\). Let \\(E_\\mu\\) be its nonzero eigenvectors. Then"
+        },
+        {
+          "display": "\\begin{gathered}E_\\mu=\\{v\\in\\mathcal H:v\\ne0,\\ \\exists\\lambda\\in\\mathbb C,\\ U_Sv=\\lambda v\\},\\\\\\overline{\\operatorname{span}_{\\mathbb C} E_\\mu}=\\mathcal H.\\end{gathered}"
+        }
+      ],
+      "scope": "Literal family only, with k ≥ 2. This is not the general Pisot substitution conjecture, not a result for k = 1, and not a claim of independent human review.",
+      "evidence": [
+        {
+          "source": "pisot:docs/c4-family-canonical-measure-2026-11-23.md",
+          "start_line": 60,
+          "end_line": 82
+        },
+        {
+          "source": "pisot:docs/c4-family-canonical-measure-2026-11-23.md",
+          "start_line": 188,
+          "end_line": 225
+        },
+        {
+          "source": "pisot:proof/PscVerif/PscVerif/C4ParameterFamilyWords.lean",
+          "start_line": 68,
+          "end_line": 69
+        },
+        {
+          "source": "pisot:proof/PscVerif/PscVerif/C4FamilySymbolicLanguage.lean",
+          "start_line": 70,
+          "end_line": 86
+        }
+      ],
+      "lean": [
+        {
+          "source": "pisot:proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean",
+          "start_line": 45,
+          "end_line": 53,
+          "name": "Psc.C4FamilyCanonicalSpectrum.pureDiscrete_shift_of_invariant_probability",
+          "role": "formalization"
+        },
+        {
+          "source": "pisot:proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean",
+          "start_line": 57,
+          "end_line": 65,
+          "name": "Psc.C4FamilyCanonicalSpectrum.existsUnique_invariant_probability",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The source proves uniqueness for arbitrary invariant Borel probabilities and transports the earlier spectral endpoint through measure equality. The catalogue cites a historical isolated Lean gate; this site update checks source bytes, not a new Lean replay."
+    },
+    {
+      "id": "T-pisot-h4-hull-cohomology",
+      "project": "pisot",
+      "claim_title": "H4 topology continuation",
+      "title": "Inflation-equivariant rational hull cohomology",
+      "label": "Theorem (continuation)",
+      "proof_status": "archived-lean",
+      "statement": [
+        {
+          "text": "Let \\(S\\) be the finite-alphabet positive-length substitution of the archived H4 model, with inflation factor \\(\\beta>1\\). Assume placed primitivity at one common level, and that the ordinary-hull inflation \\(I\\) is bijective."
+        },
+        {
+          "text": "Write \\(H^1_{\\mathrm{BD}}(S)\\) for the model’s rational Barge–Diamond direct-limit cohomology and \\(\\Omega_S\\) for its actual ordinary legal hull. There is a rational-linear isomorphism"
+        },
+        {
+          "display": "\\Phi:H^1_{\\mathrm{BD}}(S)\\xrightarrow{\\;\\cong\\;}\\check H^1(\\Omega_S;\\mathbb Q)"
+        },
+        {
+          "text": "which intertwines the Barge–Diamond stationary endomorphism \\(b\\) (from the bonding map) with the pullback of inflation:"
+        },
+        {
+          "display": "\\forall z\\in H^1_{\\mathrm{BD}}(S),\\qquad \\Phi(bz)= I^*(\\Phi z)."
+        }
+      ],
+      "scope": "Archived H4 path-alignment continuation; local kernel check reported, governed promotion and exact-head hosted replay are not asserted. Bijective inflation is still a hypothesis.",
+      "evidence": [
+        {
+          "source": "pisot:archive/2026-12-05/h4-edge-sums/README.md",
+          "start_line": 12,
+          "end_line": 20
+        },
+        {
+          "source": "pisot:archive/2026-12-05/h4-edge-sums/README.md",
+          "start_line": 105,
+          "end_line": 128
+        }
+      ],
+      "lean": [
+        {
+          "source": "pisot:archive/2026-12-05/h4-edge-sums/H4Closure.lean",
+          "start_line": 68,
+          "end_line": 71,
+          "name": "Psc.H4Closure.h4",
+          "role": "formalization"
+        },
+        {
+          "source": "pisot:archive/2026-12-05/h4-edge-sums/H4Closure.lean",
+          "start_line": 73,
+          "end_line": 79,
+          "name": "Psc.H4Closure.h4_equivariant",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The source chooses the small collar internally and uses the constructed path binding. The two displayed declarations are archived continuation code, not a promoted theorem inventory entry."
+    },
+    {
+      "id": "T-fujimoto-binary-mark-error",
+      "project": "fujimoto",
+      "claim_title": "Exact modeled calibration",
+      "title": "Binary fold-error envelope",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(K\\) be a linearly ordered field, and let \\(w\\) be a binary fold program of length \\(N\\). The ideal update is \\(x_{i+1}=(b_i+x_i)/2\\), with exact endpoint \\(b_i\\in\\{0,1\\}\\); the perturbed update is \\(z_{i+1}=(b_i+z_i)/2+\\eta_i\\), in chronological last-fold-first order."
+        },
+        {
+          "text": "Assume \\(|z_0-x_0|\\le E_0\\) and \\(|\\eta_i|\\le\\varepsilon\\) for every \\(0\\le i<N\\). Then"
+        },
+        {
+          "display": "|z_N-x_N|\\le 2^{-N}E_0+2\\varepsilon\\bigl(1-2^{-N}\\bigr)."
+        }
+      ],
+      "scope": "Exact endpoints and bounded additive mark residuals; errors can be correlated or adversarial. This is a mathematical mark-error envelope, not a physical folding, thickness, angular-error, or manufacturing-accuracy claim.",
+      "evidence": [
+        {
+          "source": "fujimoto:research/manufacturing-calibration.md",
+          "start_line": 5,
+          "end_line": 9
+        }
+      ],
+      "lean": [
+        {
+          "source": "fujimoto:FujimotoOrigami/ManufacturingCalibration.lean",
+          "start_line": 130,
+          "end_line": 136,
+          "name": "Fujimoto.Calibration.binary_program_bound",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "Lean is generic in the ordered field K and the literal Fold.step/BinaryFolds.run program. No newly executed Lean check is claimed here."
+    },
+    {
+      "id": "T-fujimoto-matched-fifths",
+      "project": "fujimoto",
+      "claim_title": "Exact modeled calibration",
+      "title": "Matched fifths calibration envelopes",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(E_0,\\varepsilon\\ge0\\). Write \\(e_b(j)=|z_b(j)-4/5|\\) and \\(e_m(j)=|z_m(j)-4/5|\\) for the errors of the binary four-fold and midpoint three-fold rounds after \\(j\\) rounds. Suppose both initial errors are at most \\(E_0\\) and, for every round \\(j\\),"
+        },
+        {
+          "display": "\\begin{aligned}e_b(j+1)&\\le\\tfrac1{16}e_b(j)+\\tfrac{15}{8}\\varepsilon,\\\\e_m(j+1)&\\le\\tfrac38 e_m(j)+\\tfrac74\\varepsilon.\\end{aligned}"
+        },
+        {
+          "text": "For \\(r\\in\\mathbb N\\) complete twelve-fold blocks, define envelopes by the recurrences"
+        },
+        {
+          "display": "\\begin{aligned}B_0=M_0&=E_0,\\\\B_{r+1}&=\\tfrac1{4096}B_r+\\tfrac{4095}{2048}\\varepsilon,\\\\M_{r+1}&=\\tfrac{81}{4096}M_r+\\tfrac{5621}{2048}\\varepsilon.\\end{aligned}"
+        },
+        {
+          "text": "Then \\(e_b(3r)\\le B_r\\), \\(e_m(4r)\\le M_r\\), and \\(B_r\\le M_r\\). In particular the one-block envelope difference is"
+        },
+        {
+          "display": "M_1-B_1=\\tfrac5{256}E_0+\\tfrac{763}{1024}\\varepsilon."
+        }
+      ],
+      "scope": "Compares the modeled upper envelopes at equal complete crease budgets. A smaller upper envelope does not imply every realized binary run is more accurate than every midpoint run.",
+      "evidence": [
+        {
+          "source": "fujimoto:research/manufacturing-calibration.md",
+          "start_line": 11,
+          "end_line": 29
+        }
+      ],
+      "lean": [
+        {
+          "source": "fujimoto:FujimotoOrigami/ManufacturingCalibration.lean",
+          "start_line": 219,
+          "end_line": 221,
+          "name": "Fujimoto.Calibration.fifths_twelve_difference",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/ManufacturingCalibration.lean",
+          "start_line": 223,
+          "end_line": 230,
+          "name": "Fujimoto.Calibration.fifths_matched_blocks",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/ManufacturingCalibration.lean",
+          "start_line": 232,
+          "end_line": 240,
+          "name": "Fujimoto.Calibration.fifths_binary_block_trajectory",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/ManufacturingCalibration.lean",
+          "start_line": 242,
+          "end_line": 250,
+          "name": "Fujimoto.Calibration.fifths_midpoint_block_trajectory",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The per-round error hypotheses, recurrence bounds and comparison are separate Lean endpoints; no physical residual has been measured by this site update."
+    },
+    {
+      "id": "T-traffic-gridlock-criterion",
+      "project": "traffic",
+      "claim_title": "Shared net invariants",
+      "title": "Complete, fair traffic nets: gridlock criterion",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(\\mathcal N\\) be a complete traffic net with a fair gate window \\(P\\in\\mathbb N_{>0}\\). Completeness admits every incoming route in the merge order; fairness opens each gate within every window of \\(P\\) ticks. A state \\(s\\) is stuck if every car has an occupied next cell."
+        },
+        {
+          "text": "Write \\(F_t\\) for the synchronous tick at time \\(t\\), and \\(R_t(s)\\) for the run from tick zero. For every state \\(s\\) and start tick \\(t\\),"
+        },
+        {
+          "display": "\\begin{aligned}\\operatorname{Stuck}(s)&\\iff \\forall d<P,\\ F_{t+d}(s)=s\\\\&\\iff \\forall u\\in\\mathbb N,\\ R_u(s)=s.\\end{aligned}"
+        }
+      ],
+      "scope": "The reverse implication needs completeness and positive-period fairness. Fixed configurations in an unfair net are not thereby blocker gridlocks. An empty state is not a nonempty-gridlock population witness.",
+      "evidence": [
+        {
+          "source": "traffic:docs/research/2026-11-24-traffic-nets.md",
+          "start_line": 27,
+          "end_line": 57
+        }
+      ],
+      "lean": [
+        {
+          "source": "traffic:formal/lean/BML/Net.lean",
+          "start_line": 169,
+          "end_line": 179,
+          "name": "BML.Net.stuck_iff",
+          "role": "formalization"
+        },
+        {
+          "source": "traffic:formal/lean/BML/Net.lean",
+          "start_line": 182,
+          "end_line": 190,
+          "name": "BML.Net.stuck_iff_run_constant",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "Both equivalences are exact source declarations of the abstract net, separate from implementation replays."
+    },
+    {
+      "id": "T-traffic-blocker-cycle",
+      "project": "traffic",
+      "claim_title": "Shared net invariants",
+      "title": "A repeated blocker within the occupied carrier",
+      "label": "Lemma",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(s\\) be stuck. Let \\(L\\) be a finite list containing exactly the occupied cells (membership, not multiplicity), and \\(A_s\\) the map taking an occupied cell to its next blocking cell. For each occupied cell \\(p\\),"
+        },
+        {
+          "display": "\\exists i,j\\in\\mathbb N,\\quad i<j\\le |L|,\\qquad A_s^i(p)=A_s^j(p)."
+        }
+      ],
+      "scope": "The occupied carrier must admit the specified finite list. The empty-state case is vacuous. This is a blocker-cycle witness, not a real-road gridlock prediction.",
+      "evidence": [
+        {
+          "source": "traffic:docs/research/2026-11-24-traffic-nets.md",
+          "start_line": 42,
+          "end_line": 57
+        }
+      ],
+      "lean": [
+        {
+          "source": "traffic:formal/lean/BML/Net.lean",
+          "start_line": 218,
+          "end_line": 223,
+          "name": "BML.Net.stuck_blocker_cycle",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The endpoint invokes the independently proved finite closed-orbit repetition lemma."
+    },
+    {
+      "id": "T-traffic-class-conservation",
+      "project": "traffic",
+      "claim_title": "Shared net invariants",
+      "title": "Per-class vehicle conservation",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(\\mathcal N\\) be a route-closed net: whenever a class can enter a cell, its route continues from that cell. Let \\(s\\) be valid (no car sits at an exit), and enumerate all cells by a finite list \\(C\\) without duplicates."
+        },
+        {
+          "text": "For every class \\(k\\) and every tick \\(t\\in\\mathbb N\\), writing \\(s_t=R_t(s)\\),"
+        },
+        {
+          "display": "\\#\\{c\\in C:s_t(c)=k\\}=\\#\\{c\\in C:s(c)=k\\}."
+        }
+      ],
+      "scope": "Requires route closure, initial validity and a complete duplicate-free enumeration; no conservation claim for open boundaries with exits.",
+      "evidence": [
+        {
+          "source": "traffic:docs/research/2026-11-24-traffic-nets.md",
+          "start_line": 120,
+          "end_line": 132
+        }
+      ],
+      "lean": [
+        {
+          "source": "traffic:formal/lean/BML/NetCount.lean",
+          "start_line": 173,
+          "end_line": 178,
+          "name": "BML.Net.count_run",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The proof inducts over arbitrary ticks; the Python replay remains separate finite implementation evidence."
+    },
+    {
+      "id": "T-traffic-free-recurrence",
+      "project": "traffic",
+      "claim_title": "Shared net invariants",
+      "title": "Finite recurrence certificate for free flow",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(s_t=R_t(s)\\) in a traffic net with a periodic gate function \\(g(t+P,k,c)=g(t,k,c)\\) for all times, classes and cells. Let \\(T_0,m\\in\\mathbb N\\) with \\(Pm>0\\). If"
+        },
+        {
+          "display": "s_{T_0+Pm}=s_{T_0},\\qquad\\forall t<T_0+Pm,\\ \\operatorname{Undelayed}(t,s_t),"
+        },
+        {
+          "text": "then the entire run is free: every car with an existing next cell and an open gate moves at every tick."
+        },
+        {
+          "display": "\\operatorname{Free}(s)\\equiv\\forall t\\in\\mathbb N,\\ \\operatorname{Undelayed}(t,s_t)."
+        }
+      ],
+      "scope": "This is a recurrence-backed proof for the abstract net, not a claim that an arbitrary finite run without recurrence establishes freedom.",
+      "evidence": [
+        {
+          "source": "traffic:docs/research/2026-11-24-traffic-nets.md",
+          "start_line": 98,
+          "end_line": 102
+        },
+        {
+          "source": "traffic:docs/research/2026-11-24-traffic-nets.md",
+          "start_line": 120,
+          "end_line": 132
+        }
+      ],
+      "lean": [
+        {
+          "source": "traffic:formal/lean/BML/NetFree.lean",
+          "start_line": 363,
+          "end_line": 386,
+          "name": "BML.Net.free_of_recurrence",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The gate-aligned recurrence and positive cycle length are explicit premises."
+    },
+    {
+      "id": "T-traffic-mixed-torus-gridlock",
+      "project": "traffic",
+      "claim_title": "Shared net invariants",
+      "title": "Least nonempty gridlock on a mixed torus (MX-G)",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(W,H\\in\\mathbb N_{>0}\\) be torus dimensions, \\(\\ell\\in\\{0,1\\}\\) indicate links, and let \\(r_y,c_x\\) count designated roundabouts in row \\(y\\) and column \\(x\\). The net is the mixed torus of the source."
+        },
+        {
+          "text": "Every nonempty stuck state contains at least as many cars as some full straight street. Filling any one east row or north column attains its street length. Thus the minimum nonempty stuck population is"
+        },
+        {
+          "display": "\\min\\left\\{\\min_{0\\le y<H}((1+\\ell)W+r_y),\\ \\min_{0\\le x<W}((1+\\ell)H+c_x)\\right\\}."
+        }
+      ],
+      "scope": "For the specified toroidal layout and transition rules only. The lower bound and attainment are separate formal statements; nonempty is essential.",
+      "evidence": [
+        {
+          "source": "traffic:docs/research/2026-11-24-traffic-nets.md",
+          "start_line": 73,
+          "end_line": 97
+        }
+      ],
+      "lean": [
+        {
+          "source": "traffic:formal/lean/BML/NetGridlock.lean",
+          "start_line": 658,
+          "end_line": 677,
+          "name": "BML.Net.stuck_carCount_ge_street",
+          "role": "formalization"
+        },
+        {
+          "source": "traffic:formal/lean/BML/NetGridlock.lean",
+          "start_line": 772,
+          "end_line": 775,
+          "name": "BML.Net.row_gridlock",
+          "role": "formalization"
+        },
+        {
+          "source": "traffic:formal/lean/BML/NetGridlock.lean",
+          "start_line": 777,
+          "end_line": 780,
+          "name": "BML.Net.col_gridlock",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The displayed minimum combines the source lower bound and row/column witnesses, with the source street-length formulas."
+    },
+    {
+      "id": "T-traffic-roundabout-capacity",
+      "project": "traffic",
+      "claim_title": "Shared net invariants",
+      "title": "Exact free-flow capacity of the roundabout torus (RB-C)",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(W,H\\in\\mathbb N_{>0}\\). On the \\(W\\times H\\) torus in which every intersection is a roundabout and there are no links, let \\(\\mathcal F_{W,H}\\) be the valid free configurations and \\(n(s)\\) their car count. Then"
+        },
+        {
+          "display": "\\max_{s\\in\\mathcal F_{W,H}} n(s)=WH."
+        },
+        {
+          "text": "The upper bound holds even for a valid state undelayed at tick zero; the all-east-quadrant configuration provides equality."
+        }
+      ],
+      "scope": "The exact capacity belongs to the specified fully roundabout, link-free torus, not to arbitrary placement, intersections or street networks.",
+      "evidence": [
+        {
+          "source": "traffic:docs/research/2026-11-24-traffic-nets.md",
+          "start_line": 151,
+          "end_line": 163
+        }
+      ],
+      "lean": [
+        {
+          "source": "traffic:formal/lean/BML/NetRoundabout.lean",
+          "start_line": 137,
+          "end_line": 144,
+          "name": "BML.Net.undelayed_carCount_le",
+          "role": "formalization"
+        },
+        {
+          "source": "traffic:formal/lean/BML/NetRoundabout.lean",
+          "start_line": 147,
+          "end_line": 149,
+          "name": "BML.Net.free_carCount_le",
+          "role": "formalization"
+        },
+        {
+          "source": "traffic:formal/lean/BML/NetRoundabout.lean",
+          "start_line": 229,
+          "end_line": 235,
+          "name": "BML.Net.capacity_attained",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The upper bound and attaining witness are both present in the pinned Lean module."
+    },
+    {
+      "id": "T-traffic-roundabout-frontier",
+      "project": "traffic",
+      "claim_title": "Shared net invariants",
+      "title": "Roundabout torus species-frontier attainment and coprime restriction (RB-F)",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "For the same fully roundabout, link-free torus, put \\(g=\\gcd(W,H)\\) and \\(m=WH/g\\). Given \\(n_E,n_N\\in\\mathbb N\\), attainment holds under"
+        },
+        {
+          "display": "\\left\\lceil\\frac{n_E}{m}\\right\\rceil+\\left\\lceil\\frac{n_N}{m}\\right\\rceil\\le g\\quad\\Longrightarrow\\quad\\exists s\\in\\mathcal F_{W,H}:\\ (n_E(s),n_N(s))=(n_E,n_N)."
+        },
+        {
+          "text": "If \\(g=1\\), every valid free state has at most one species present:"
+        },
+        {
+          "display": "g=1\\quad\\Longrightarrow\\quad\\forall s\\in\\mathcal F_{W,H},\\ n_E(s)=0\\ \\lor\\ n_N(s)=0."
+        }
+      ],
+      "scope": "At this catalogue pin, the displayed general-direction theorem is attainment; the reverse mixed-species exclusion is stated for coprime dimensions. Do not infer a general necessity result at this revision.",
+      "evidence": [
+        {
+          "source": "traffic:docs/research/2026-11-24-traffic-nets.md",
+          "start_line": 179,
+          "end_line": 189
+        }
+      ],
+      "lean": [
+        {
+          "source": "traffic:formal/lean/BML/NetRBF.lean",
+          "start_line": 20,
+          "end_line": 27,
+          "name": "BML.Net.no_mixed_free_of_coprime",
+          "role": "formalization"
+        },
+        {
+          "source": "traffic:formal/lean/BML/NetRBF.lean",
+          "start_line": 390,
+          "end_line": 432,
+          "name": "BML.Net.frontier_attained",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The Lean source implements integer ceiling division on positive m and trims diagonal witnesses. No later result is silently substituted for this reviewed pin."
+    },
+    {
+      "id": "T-ida-scope-descent",
+      "project": "ida",
+      "claim_title": "Scope and information loss",
+      "title": "Exact scope and answer preservation",
+      "label": "Theorem 1",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(X,U,K,V\\) be types, \\(u:X\\to U\\) an abstraction, \\(\\kappa:X\\to K\\) its complete scope key, and \\(J:X\\to V\\) an evaluator. For any output map \\(f\\), define fiber constancy by"
+        },
+        {
+          "display": "\\begin{gathered}\\operatorname{FC}_u(f)\\iff\\forall x,y\\in X,\\\\u(x)=u(y)\\Rightarrow f(x)=f(y).\\end{gathered}"
+        },
+        {
+          "text": "All exact scope tests are preserved if and only if the key is constant on the fibers:"
+        },
+        {
+          "display": "\\begin{gathered}\\bigl[\\forall q\\in K,\\ \\forall x,y\\in X,\\\\u(x)=u(y)\\Rightarrow(\\kappa(x)=q\\iff\\kappa(y)=q)\\bigr]\\\\\\Longleftrightarrow\\operatorname{FC}_u(\\kappa).\\end{gathered}"
+        },
+        {
+          "text": "And there is a unique \\(\\bar F:\\operatorname{im}(u)\\to K\\times V\\) satisfying \\(\\bar F(u(x))=(\\kappa(x),J(x))\\) for every \\(x\\in X\\) if and only if"
+        },
+        {
+          "display": "\\operatorname{FC}_u(\\kappa)\\ \\land\\ \\operatorname{FC}_u(J)."
+        }
+      ],
+      "scope": "The factor is on the supported image, not arbitrary points of U. Equal outputs alone do not justify guarded reuse or grant legal or juristic authority.",
+      "evidence": [
+        {
+          "source": "ida:docs/research/ida-guarded-context-preservation.md",
+          "start_line": 95,
+          "end_line": 147
+        }
+      ],
+      "lean": [
+        {
+          "source": "ida:formal/lean/UsulTest/IDAGuardedContext.lean",
+          "start_line": 71,
+          "end_line": 79,
+          "name": "IDAContextDescent.all_scope_tests_iff_key_fiberConstant",
+          "role": "formalization"
+        },
+        {
+          "source": "ida:formal/lean/UsulTest/IDAGuardedContext.lean",
+          "start_line": 108,
+          "end_line": 114,
+          "name": "IDAContextDescent.guarded_output_descent_criterion",
+          "role": "formalization"
+        },
+        {
+          "source": "ida:formal/lean/UsulTest/IDAGuardedContext.lean",
+          "start_line": 56,
+          "end_line": 63,
+          "name": "IDAContextDescent.descended_map_unique",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The generic proof is exact equality reasoning plus the image factorization; the manuscript records classical choice for the representative construction."
+    },
+    {
+      "id": "T-ida-omission-window-erasure",
+      "project": "ida",
+      "claim_title": "Scope and information loss",
+      "title": "Erasing opportunity bounds loses the native observation",
+      "label": "Counterexample",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(s_{10}\\) and \\(s_{20}\\) be the two source-defined well-formed omission scopes for the same repayment action and opportunity identity, with windows \\([0,10)\\) and \\([0,20)\\). Let \\(u\\) erase the window bounds. Evaluate at effective time and recording cutoff both \\(15\\), with no completion reports and no coverage payload."
+        },
+        {
+          "display": "\\begin{aligned}u(s_{10})&=u(s_{20}),\\\\J(s_{10})&=\\mathtt{coverageMissing},\\\\J(s_{20})&=\\mathtt{pending}.\\end{aligned}"
+        },
+        {
+          "text": "Therefore no function on the erased representation agrees with the native evaluator on every well-formed scope:"
+        },
+        {
+          "display": "\\nexists\\,\\bar J:\\operatorname{WithoutBounds}\\to\\operatorname{Outcome},\\quad J=\\bar J\\circ u\\ \\text{on well-formed scopes}."
+        }
+      ],
+      "scope": "This is an observation/evaluator counterexample; it asserts neither real-world noncompletion nor any juristic ruling.",
+      "evidence": [
+        {
+          "source": "ida:docs/research/ida-guarded-context-preservation.md",
+          "start_line": 157,
+          "end_line": 186
+        }
+      ],
+      "lean": [
+        {
+          "source": "ida:formal/lean/UsulTest/IDAOmissionGuardWitness.lean",
+          "start_line": 71,
+          "end_line": 71,
+          "name": "IDAPaper.NativeOmission.erased_bounds_equal",
+          "role": "formalization"
+        },
+        {
+          "source": "ida:formal/lean/UsulTest/IDAOmissionGuardWitness.lean",
+          "start_line": 82,
+          "end_line": 86,
+          "name": "IDAPaper.NativeOmission.observations_differ",
+          "role": "formalization"
+        },
+        {
+          "source": "ida:formal/lean/UsulTest/IDAOmissionGuardWitness.lean",
+          "start_line": 90,
+          "end_line": 102,
+          "name": "IDAPaper.NativeOmission.no_evaluator_after_erasing_bounds",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The declarations use the native omission types and evaluator; the two time windows and empty inputs are source-defined, not invented examples."
+    },
+    {
+      "id": "T-ida-omission-adequacy",
+      "project": "ida",
+      "claim_title": "Scope and information loss",
+      "title": "Conditional adequacy of covered omission observations",
+      "label": "Theorem 4",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(h\\) be an independently supplied event history, \\(s\\) an omission scope with half-open opportunity \\([\\ell_s,u_s)\\), \\(t\\) the effective time, \\(c\\) the recording cutoff, \\(\\mathcal R\\) the reports and \\(C\\) the coverage payload. Assume every qualifying event in the full opportunity has a same-event report in \\(\\mathcal R\\) recorded at or after occurrence and by \\(c\\); every matching report represents an event in \\(h\\); and no visible in-scope report has malformed chronology. Also assume \\(u_s\\le t\\) and \\(\\operatorname{Complete}(s,c,C)\\)."
+        },
+        {
+          "text": "Here \\(\\operatorname{Complete}\\) is native structural coverage, not semantic exhaustiveness. Then"
+        },
+        {
+          "display": "\\operatorname{Covered}(s,t,c,\\mathcal R,C)\\iff\\neg\\exists e\\;\\bigl(h(e)\\land\\operatorname{scope}(e)=s\\land\\ell_s\\le\\tau_e<u_s\\bigr)."
+        }
+      ],
+      "scope": "Exhaustiveness and soundness are independent semantic premises, not consequences of structural coverage or payload authentication. Ledger/adapter provenance and the ACT-04 model correspondence are still open.",
+      "evidence": [
+        {
+          "source": "ida:docs/research/ida-guarded-context-preservation.md",
+          "start_line": 334,
+          "end_line": 356
+        }
+      ],
+      "lean": [
+        {
+          "source": "ida:formal/lean/Usul/Typing/IDAOmissionSemantics.lean",
+          "start_line": 149,
+          "end_line": 159,
+          "name": "Usul.IDA.Omission.Semantics.covered_no_completion_iff",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The cited declaration quantifies over arbitrary supplied histories and report lists; the site does not establish those premises for an actual ledger."
+    },
+    {
+      "id": "T-lean-goose-typed-weakening",
+      "project": "lean-goose",
+      "claim_title": "Typed binder weakening",
+      "title": "Transport under certified binder-context insertion",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(E\\) be a certified environment and \\(\\operatorname{Insert}_E(k,\\Gamma,\\Gamma')\\) a valid binder insertion at cutoff \\(k\\) in an innermost-first context."
+        },
+        {
+          "text": "Write \\(L_k=\\operatorname{lift}(1,k,-)\\). For every expression \\(e\\), type \\(A\\), and sort level \\(u\\), the three implications hold:"
+        },
+        {
+          "display": "\\begin{aligned}\\operatorname{Infers}(E,\\Gamma,e,A)&\\Rightarrow\\operatorname{Infers}(E,\\Gamma',L_ke,L_kA),\\\\\\operatorname{HasSort}(E,\\Gamma,e,u)&\\Rightarrow\\operatorname{HasSort}(E,\\Gamma',L_ke,u),\\\\\\operatorname{Valid}(E,\\Gamma)&\\Rightarrow\\operatorname{Valid}(E,\\Gamma').\\end{aligned}"
+        }
+      ],
+      "scope": "Depends on certification of the environment and the source insertion relation. These are Lean-style checker relations in the project’s fragment, not equivalence to the complete Lean kernel.",
+      "evidence": [
+        {
+          "source": "lean-goose:docs/context-weakening.md",
+          "start_line": 1,
+          "end_line": 31
+        }
+      ],
+      "lean": [
+        {
+          "source": "lean-goose:formal/lean/ContextWeakening.lean",
+          "start_line": 250,
+          "end_line": 256,
+          "name": "GooseContextWeakening.inference_lift",
+          "role": "formalization"
+        },
+        {
+          "source": "lean-goose:formal/lean/ContextWeakening.lean",
+          "start_line": 258,
+          "end_line": 266,
+          "name": "GooseContextWeakening.sort_lift",
+          "role": "formalization"
+        },
+        {
+          "source": "lean-goose:formal/lean/ContextWeakening.lean",
+          "start_line": 269,
+          "end_line": 278,
+          "name": "GooseContextWeakening.ContextInsertion.preserves_valid",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The source preserves the literal lifted type, sort level, and context validity; the historical axiom and finite replay receipts have distinct scopes."
+    },
+    {
+      "id": "T-biz-kit-certified-assistant-body",
+      "project": "biz-kit",
+      "claim_title": "Source-bound restricted semantics",
+      "title": "Exact extracted action-body correspondence",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(i\\) be a restricted AssistantEffects source input with a \\(\\operatorname{CertifiedBody}(i)\\) certificate and let checked extraction return \\(p\\). For either boolean policy instance \\(g\\), any reviewed state \\(s\\), action \\(a\\), and extracted integer state \\(z\\), denote the reviewed guard, update and label by \\(G,N_g,L\\); \\(\\iota\\) embeds the labelled natural-counter state."
+        },
+        {
+          "display": "\\begin{aligned}\\operatorname{runAction}_p(g,\\iota(s),a)=(\\mathrm{true},z)\\quad\\iff\\\\G(s,a)=\\mathrm{true}\\ \\land\\ z=\\iota\\bigl(N_g(s,a),L(s,a)\\bigr).\\end{aligned}"
+        },
+        {
+          "text": "Writing \\(\\to_{p,g}\\) for the extracted labelled step and \\(\\to_g\\) for the reviewed step, for all reviewed states \\(s,t\\),"
+        },
+        {
+          "display": "\\iota(s)\\to_{p,g}\\iota(t)\\iff s\\to_g t."
+        }
+      ],
+      "scope": "Closed, syntactically restricted AssistantEffects program with the source-defined person/workspace/task carriers and all eleven fields. This is not full Quint semantics, runtime authority, or release acceptance.",
+      "evidence": [
+        {
+          "source": "biz-kit:formal/link/semantic/QUINT-BODIES.md",
+          "start_line": 9,
+          "end_line": 58
+        }
+      ],
+      "lean": [
+        {
+          "source": "biz-kit:formal/lean/BizKitQuintAssistantBodyCertified.lean",
+          "start_line": 39,
+          "end_line": 42,
+          "name": "BizKitQuintAssistantBodyCertified.unique_program",
+          "role": "formalization"
+        },
+        {
+          "source": "biz-kit:formal/lean/BizKitQuintAssistantBodyCertified.lean",
+          "start_line": 65,
+          "end_line": 70,
+          "name": "BizKitQuintAssistantBodyCertified.certified_action",
+          "role": "formalization"
+        },
+        {
+          "source": "biz-kit:formal/lean/BizKitQuintAssistantBodyCertified.lean",
+          "start_line": 78,
+          "end_line": 82,
+          "name": "BizKitQuintAssistantBodyCertified.certified_step",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The certificate binds exact checked extraction to the reviewed program; equality is of enablement, complete labelled post-state and the induced step relation."
+    },
+    {
+      "id": "T-biz-kit-certified-reachable-image",
+      "project": "biz-kit",
+      "claim_title": "Source-bound restricted semantics",
+      "title": "Nonnegative-counter closure and reachable-state correspondence",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Under the same certified extraction hypotheses, let \\(D\\) be the nonnegative integer-state image of the reviewed natural-counter carrier, with embedding \\(\\iota\\) and inverse decoding \\(d\\) on \\(D\\). For \\(z\\in D\\) and arbitrary integer state \\(z'\\),"
+        },
+        {
+          "display": "z\\to_{p,g}z'\\iff z'\\in D\\ \\land\\ d(z)\\to_g d(z')."
+        },
+        {
+          "text": "For every integer state \\(z\\), reachability agrees exactly with the image of reviewed reachability:"
+        },
+        {
+          "display": "\\operatorname{Reach}_{p,g}(z)\\iff\\exists s\\;\\bigl(\\operatorname{Reach}_g(s)\\land z=\\iota(s)\\bigr),"
+        },
+        {
+          "display": "\\operatorname{Reach}_{p,g}(z)\\Rightarrow z\\in D."
+        }
+      ],
+      "scope": "The relation is bidirectional and unbounded over finite histories of the admitted model. It is not correspondence to unrestricted Quint programs, application processes, or real authority-bearing operations.",
+      "evidence": [
+        {
+          "source": "biz-kit:formal/link/semantic/QUINT-BODIES.md",
+          "start_line": 60,
+          "end_line": 71
+        }
+      ],
+      "lean": [
+        {
+          "source": "biz-kit:formal/lean/BizKitQuintAssistantBodyCertified.lean",
+          "start_line": 86,
+          "end_line": 97,
+          "name": "BizKitQuintAssistantBodyCertified.certified_int_step",
+          "role": "formalization"
+        },
+        {
+          "source": "biz-kit:formal/lean/BizKitQuintAssistantBodyCertified.lean",
+          "start_line": 99,
+          "end_line": 103,
+          "name": "BizKitQuintAssistantBodyCertified.certified_reachable",
+          "role": "formalization"
+        },
+        {
+          "source": "biz-kit:formal/lean/BizKitQuintAssistantBodyCertified.lean",
+          "start_line": 105,
+          "end_line": 109,
+          "name": "BizKitQuintAssistantBodyCertified.certified_nonnegative",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The source identifies the image via nonnegative counters, not via a finite cutoff."
+    },
+    {
+      "id": "T-estate-evidence-authority-invariants",
+      "project": "estate",
+      "claim_title": "Evidence freshness and authority",
+      "title": "Reachable-state evidence safety and authority invariance",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(s_0\\) be the model’s initial state with domain-authority flag \\(a_0\\) and source/policy identities. For an observation \\(e\\), define current evidence in state \\(s\\) by"
+        },
+        {
+          "display": "\\operatorname{Current}(s,e)\\iff (e.\\mathrm{result}=\\mathrm{passed})\\land(e.\\mathrm{source}=s.\\mathrm{source})\\land(e.\\mathrm{policy}=s.\\mathrm{policy})."
+        },
+        {
+          "text": "For every \\(s\\) reachable from \\(s_0\\) under the Lean evidence transitions,"
+        },
+        {
+          "display": "\\begin{aligned}s.\\mathrm{verified}=\\mathrm{true}\\quad&\\Rightarrow\\quad\\operatorname{Current}(s,s.\\mathrm{lean})\\land\\operatorname{Current}(s,s.\\mathrm{quint}),\\\\s.\\mathrm{domainAuthority}&=a_0.\\end{aligned}"
+        },
+        {
+          "text": "Any source or policy revision clears the verification flag. In particular, being verified does not imply that domain authority has been granted."
+        }
+      ],
+      "scope": "An abstract reachable-state theorem over all finite traces; it does not prove the runtime refines this model, validate SHA-256 or grant real-world authority.",
+      "evidence": [
+        {
+          "source": "estate:docs/formalization.md",
+          "start_line": 8,
+          "end_line": 49
+        }
+      ],
+      "lean": [
+        {
+          "source": "estate:formal/lean/EstateFormal.lean",
+          "start_line": 133,
+          "end_line": 139,
+          "name": "EstateFormal.reachable_verified_requires_both",
+          "role": "formalization"
+        },
+        {
+          "source": "estate:formal/lean/EstateFormal.lean",
+          "start_line": 145,
+          "end_line": 150,
+          "name": "EstateFormal.reachable_preserves_authority",
+          "role": "formalization"
+        },
+        {
+          "source": "estate:formal/lean/EstateFormal.lean",
+          "start_line": 96,
+          "end_line": 97,
+          "name": "EstateFormal.revise_source_invalidates",
+          "role": "formalization"
+        },
+        {
+          "source": "estate:formal/lean/EstateFormal.lean",
+          "start_line": 99,
+          "end_line": 100,
+          "name": "EstateFormal.revise_policy_invalidates",
+          "role": "formalization"
+        },
+        {
+          "source": "estate:formal/lean/EstateFormal.lean",
+          "start_line": 153,
+          "end_line": 158,
+          "name": "EstateFormal.verification_does_not_grant_authority",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The pinned manuscript records the separate axiom audit; this presentation does not rerun Lean or Quint."
+    },
+    {
+      "id": "T-arithmetic-bicycle-realization-counterexample",
+      "project": "arithmetic-bicycle",
+      "claim_title": "Realization invariance fails",
+      "title": "Rank-two arithmetic bicycle counterexample",
+      "label": "Counterexample",
+      "proof_status": "partial-lean",
+      "statement": [
+        {
+          "text": "In \\(\\mathbb Z^2\\) with the same two column labels, put"
+        },
+        {
+          "display": "A=\\begin{pmatrix}1&1\\\\0&5\\end{pmatrix},\\qquad A'=\\begin{pmatrix}1&2\\\\0&5\\end{pmatrix}."
+        },
+        {
+          "text": "Both are essential, torsion-free realizations with identical labelled arithmetic-matroid rank and multiplicity data. For an integer \\(n\\ge2\\), define the modular bicycle by"
+        },
+        {
+          "display": "\\operatorname{Bic}_n(A)=\\operatorname{im}(A^{\\mathsf T}\\bmod n)\\cap\\ker(A\\bmod n)."
+        },
+        {
+          "text": "Then"
+        },
+        {
+          "display": "\\begin{aligned}\\operatorname{Bic}_5(A)&=0,&\\operatorname{Bic}_5(A')&\\cong\\mathbb Z/5\\mathbb Z,\\\\\\operatorname{Bic}_{10}(A)&=0,&\\operatorname{Bic}_{10}(A')&\\cong\\mathbb Z/5\\mathbb Z.\\end{aligned}"
+        },
+        {
+          "text": "Consequently the corresponding compatible modular bicycle towers are not isomorphic."
+        }
+      ],
+      "scope": "Refutes the unrestricted arithmetic realization-invariance claim, including module isomorphism classes. Both realizations have full-set multiplicity 5, not 1.",
+      "evidence": [
+        {
+          "source": "arithmetic-bicycle:proof/arithmetic-realization-counterexample.md",
+          "start_line": 6,
+          "end_line": 67
+        }
+      ],
+      "lean": [
+        {
+          "source": "arithmetic-bicycle:lean/ABC/Triangular.lean",
+          "start_line": 48,
+          "end_line": 59,
+          "name": "ABC.triBicycle_normal_form",
+          "role": "related"
+        }
+      ],
+      "formalization_note": "The pinned manuscript supplies the full counterexample argument. This related Lean lemma normalizes the triangular cut/cycle congruences; it does not itself prove the two module isomorphism types or identical arithmetic data."
+    },
+    {
+      "id": "T-arithmetic-bicycle-surjective-tower",
+      "project": "arithmetic-bicycle",
+      "claim_title": "Corrected domain",
+      "title": "Surjective arithmetic realization invariance",
+      "label": "Theorem",
+      "proof_status": "partial-lean",
+      "statement": [
+        {
+          "text": "Let \\(A,A'\\in\\mathbb Z^{r\\times e}\\) be full-row-rank matrices with \\(A\\mathbb Z^e=A'\\mathbb Z^e=\\mathbb Z^r\\). Assume a prescribed column-label bijection identifies all arithmetic-matroid data (in particular \\(m(\\varnothing)=m(E)=1\\)). Then for some \\(U\\in\\operatorname{GL}_r(\\mathbb Z)\\) and signed permutation matrix \\(S\\) realizing that bijection,"
+        },
+        {
+          "display": "A'=UAS."
+        },
+        {
+          "text": "Put \\(Q_A=AA^{\\mathsf T}\\) and \\(K_A=\\mathbb Z^r/Q_A\\mathbb Z^r\\). For every \\(n\\ge2\\) the map"
+        },
+        {
+          "display": "\\begin{aligned}\\Phi_{A,n}:\\operatorname{Bic}_n(A)&\\xrightarrow{\\cong}K_A[n],\\\\A^{\\mathsf T}y\\bmod n&\\longmapsto[Q_Ay/n]\\end{aligned}"
+        },
+        {
+          "text": "is an isomorphism of \\(\\mathbb Z/n\\mathbb Z\\)-modules. The same witness \\((U,S)\\) induces the maps \\(b\\mapsto S^{\\mathsf T}b\\), \\([d]\\mapsto[Ud]\\) at every modulus, commuting with these isomorphisms and both reduction and inflation across dividing moduli."
+        }
+      ],
+      "scope": "Essential surjective realizations in the stated free ambient lattices only; comparison maps may depend on the witness. Representation uniqueness itself is prior art.",
+      "evidence": [
+        {
+          "source": "arithmetic-bicycle:proof/surjective-realization-invariance.md",
+          "start_line": 16,
+          "end_line": 61
+        }
+      ],
+      "lean": [
+        {
+          "source": "arithmetic-bicycle:lean/ABC/SurjectiveThreeEdge.lean",
+          "start_line": 14,
+          "end_line": 21,
+          "name": "ABC.split_transpose_injective",
+          "role": "related"
+        }
+      ],
+      "formalization_note": "The full arbitrary-rank, arbitrary-modulus theorem is proved in the manuscript. The pinned Lean code covers related small-matrix ring lemmas, not the coherent tower theorem."
+    },
+    {
+      "id": "T-golden-normality-zero-count-bound",
+      "project": "golden-normality",
+      "claim_title": "Actual zero-count estimate",
+      "title": "Quadratic lower constraint on the actual binary zero count",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(\\varphi=(1+\\sqrt5)/2\\) and let \\(z_N\\) be the number of zeros among the first \\(N\\) fractional binary digits of \\(\\varphi\\), counted from the origin. Then"
+        },
+        {
+          "display": "\\forall N\\in\\mathbb N,\\ N\\ge2\\ \\Longrightarrow\\ N\\le 2z_N^2+6z_N-1."
+        }
+      ],
+      "scope": "Unconditional finite-prefix bound on actual digits. This does not establish a zero frequency, all-block convergence, or normality.",
+      "evidence": [
+        {
+          "source": "golden-normality:docs/binary-aggregate-carries.md",
+          "start_line": 1,
+          "end_line": 8
+        },
+        {
+          "source": "golden-normality:docs/binary-aggregate-carries.md",
+          "start_line": 30,
+          "end_line": 58
+        }
+      ],
+      "lean": [
+        {
+          "source": "golden-normality:GoldenNormality/BinaryAggregateCarry.lean",
+          "start_line": 349,
+          "end_line": 357,
+          "name": "GoldenNormality.BinaryComplement.original_zero_count_quadratic_bound",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The endpoint counts mathematical occurrences in the actual real-number digit definition, not merely a computed digit prefix."
+    },
+    {
+      "id": "T-golden-normality-power-orbit-equivalence",
+      "project": "golden-normality",
+      "claim_title": "Exact target and limits",
+      "title": "Equivalence of binary normality and the power-orbit target",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(d_n\\) be the source’s total binary automaton output on the Fibonacci-word representation of \\(2^n\\). For a nonempty binary word \\(w\\) of length \\(k\\), let \\(C_w(N)\\) count occurrences of \\(w\\) at the first \\(N\\) starting positions of \\((d_n)\\), including overlaps."
+        },
+        {
+          "text": "The golden ratio is normal in base 2 if and only if"
+        },
+        {
+          "display": "\\begin{gathered}\\forall w\\in\\{0,1\\}^+,\\ \\forall T\\in\\mathbb N_{>0},\\ \\exists N_0\\in\\mathbb N_{>0},\\\\\\forall N\\ge N_0,\\qquad T\\,|2^{|w|}C_w(N)-N|\\le N.\\end{gathered}"
+        }
+      ],
+      "scope": "This proves equivalence of two exact formulations; neither side of the normality equivalence is proved. All word, tolerance and eventual quantifiers are retained.",
+      "evidence": [
+        {
+          "source": "golden-normality:README.md",
+          "start_line": 1,
+          "end_line": 9
+        },
+        {
+          "source": "golden-normality:README.md",
+          "start_line": 18,
+          "end_line": 34
+        },
+        {
+          "source": "golden-normality:GoldenNormality/PowerOrbit.lean",
+          "start_line": 87,
+          "end_line": 118
+        }
+      ],
+      "lean": [
+        {
+          "source": "golden-normality:GoldenNormality/PowerOrbit.lean",
+          "start_line": 101,
+          "end_line": 118,
+          "name": "GoldenNormality.BinaryAutomaton.powerOrbitNormality_iff_normalInBase",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "PowerOrbitNormality is explicitly defined as an open target in the source; the theorem proves its equivalence, not the target."
+    },
+    {
+      "id": "T-pisot-vijayaraghavan-exponential-window",
+      "project": "pisot-vijayaraghavan",
+      "claim_title": "Exponential-window theorem",
+      "title": "Exponential-defect window and the Pisot endpoint",
+      "label": "Theorem",
+      "proof_status": "manuscript",
+      "statement": [
+        {
+          "text": "Let \\((a_n)\\) be an integer sequence positive on a tail. Suppose \\(\\alpha>1\\), \\(\\gamma<1\\), and"
+        },
+        {
+          "display": "\\frac{a_{n+1}}{a_n}\\to\\alpha,\\qquad |a_na_{n+2}-a_{n+1}^2|=O(\\alpha^{\\gamma n})."
+        },
+        {
+          "text": "Put \\(\\rho=\\alpha^{\\gamma-1}\\) and \\(D_k(n)=\\det(a_{n+i+j})_{0\\le i,j<k}\\). There exists \\(\\lambda>0\\) such that"
+        },
+        {
+          "display": "\\begin{aligned}a_n&=\\lambda\\alpha^n+O(\\rho^n),\\\\D_k(n)&=O\\!\\left(\\alpha^{[1-(k-1)(1-\\gamma)]n}\\right)\\quad(k\\ge2).\\end{aligned}"
+        },
+        {
+          "text": "For \\(k_{\\min}=\\lfloor 1/(1-\\gamma)\\rfloor+2\\), one has \\(D_{k_{\\min}}(n)=0\\) for all sufficiently large \\(n\\). The sequence has a rational constant-coefficient tail recurrence of minimal order \\(r<k_{\\min}\\). Moreover \\(\\alpha\\) is Pisot, its other algebraic conjugates have modulus at most \\(\\rho<1\\), and"
+        },
+        {
+          "display": "[\\mathbb Q(\\alpha):\\mathbb Q]=r\\le\\left\\lfloor\\frac1{1-\\gamma}\\right\\rfloor+1,\\qquad\\lambda\\in\\mathbb Q(\\alpha)."
+        }
+      ],
+      "scope": "The expansion and exponential-saving hypotheses remain; the least size here is the one guaranteed by the estimate, not a universal optimality claim. The classical PV problem with only vanishing error remains open.",
+      "evidence": [
+        {
+          "source": "pisot-vijayaraghavan:docs/exponential-window-hankel.md",
+          "start_line": 8,
+          "end_line": 74
+        }
+      ],
+      "lean": [],
+      "formalization_note": "The pinned manuscript gives the mathematical proof and finite regressions; no corresponding Lean declaration was located in the reviewed source tree."
+    },
+    {
+      "id": "T-pisot-vijayaraghavan-defect-converse",
+      "project": "pisot-vijayaraghavan",
+      "claim_title": "Reconstruction boundary",
+      "title": "Reconstruction from a vanishing normalized defect",
+      "label": "Theorem",
+      "proof_status": "manuscript",
+      "statement": [
+        {
+          "text": "Let an integer sequence be positive on a tail with \\(r_n=a_{n+1}/a_n\\ge b>1\\) there. Define"
+        },
+        {
+          "display": "\\delta_n=\\frac{a_na_{n+2}-a_{n+1}^2}{a_n},\\qquad\\eta_n=\\sup_{j\\ge n}|\\delta_j|."
+        },
+        {
+          "text": "If \\(\\delta_n\\to0\\), then there are unique \\(\\alpha\\ge b\\) and \\(\\lambda>0\\) satisfying"
+        },
+        {
+          "display": "\\begin{aligned}r_n&\\longrightarrow\\alpha,\\\\a_n&=\\lambda\\alpha^n+e_n,\\\\|e_n|&\\le\\frac{\\eta_n}{(b-1)(\\alpha-1)}\\longrightarrow0.\\end{aligned}"
+        },
+        {
+          "text": "In particular, \\(a_n\\) is eventually the unique nearest integer to \\(\\lambda\\alpha^n\\)."
+        }
+      ],
+      "scope": "Requires a uniform expansion gap b>1, not merely increasing unbounded integers. The conclusion does not establish recurrence or algebraicity.",
+      "evidence": [
+        {
+          "source": "pisot-vijayaraghavan:docs/defect-reconstruction.md",
+          "start_line": 8,
+          "end_line": 43
+        },
+        {
+          "source": "pisot-vijayaraghavan:docs/defect-reconstruction.md",
+          "start_line": 72,
+          "end_line": 87
+        }
+      ],
+      "lean": [],
+      "formalization_note": "Manuscript proof; no corresponding Lean declaration was located at the reviewed revision."
+    },
+    {
+      "id": "T-s-adic-pisot-selmer-four-spectrum",
+      "project": "s-adic-pisot",
+      "claim_title": "Concrete Selmer realization",
+      "title": "Pure discrete spectrum for sorted four-coordinate Selmer",
+      "label": "Theorem S",
+      "proof_status": "manuscript-imports",
+      "statement": [
+        {
+          "text": "On the projective chart \\(1\\ge x_1\\ge x_2\\ge x_3\\ge0\\), let \\(T(x)=\\kappa(\\operatorname{ord}(1-x_3,x_1,x_2,x_3))\\) be the sorted Selmer map (descending reordering and projective rescaling). Its absorbing domain is \\(\\Delta_S=\\Delta_a\\cup\\Delta_b\\), where \\(\\Delta_a=\\{2x_3>1\\}\\) and \\(\\Delta_b=\\{2x_3<1\\le x_2+x_3\\}\\), with invariant probability \\(d\\mu_S=c\\,dx_1 dx_2 dx_3/(x_1x_2x_3)\\). Use the faithful substitution realization \\(\\phi(x)=\\sigma_a\\) on \\(\\Delta_a\\) and \\(\\sigma_b\\) on \\(\\Delta_b\\), with"
+        },
+        {
+          "display": "\\begin{aligned}\\sigma_a:&\\ 1\\mapsto2,\\ 2\\mapsto3,\\ 3\\mapsto14,\\ 4\\mapsto1,\\\\\\sigma_b:&\\ 1\\mapsto2,\\ 2\\mapsto3,\\ 3\\mapsto1,\\ 4\\mapsto41.\\end{aligned}"
+        },
+        {
+          "text": "For \\(\\mu_S\\)-almost every \\(x\\in\\Delta_S\\), the S-adic system \\((X_{\\phi(x)},\\Sigma)\\) is a bounded natural coding of the minimal torus translation"
+        },
+        {
+          "display": "R_x:\\mathbb T^3\\to\\mathbb T^3,\\qquad z\\mapsto z+\\pi'(x)."
+        },
+        {
+          "text": "In particular \\((X_{\\phi(x)},\\Sigma)\\) has measure-theoretically pure discrete spectrum."
+        }
+      ],
+      "scope": "Uses the imported BST23 theorem, the rigorously controlled BST21 Pisot condition, and the source periodic-positive-range witness. Not a universal S-adic or all-Selmer-parameter result.",
+      "evidence": [
+        {
+          "source": "s-adic-pisot:docs/selmer4-pure-discrete-spectrum.md",
+          "start_line": 18,
+          "end_line": 47
+        },
+        {
+          "source": "s-adic-pisot:docs/selmer4-pure-discrete-spectrum.md",
+          "start_line": 106,
+          "end_line": 130
+        }
+      ],
+      "lean": [],
+      "formalization_note": "The source theorem is an application of named imported results and explicit witnesses. No matching Lean formalization was located at this revision."
+    },
+    {
+      "id": "T-s-adic-pisot-selmer-four-remainders",
+      "project": "s-adic-pisot",
+      "claim_title": "Concrete Selmer realization",
+      "title": "Bounded remainder sets for all finite language words",
+      "label": "Corollary S′",
+      "proof_status": "manuscript-imports",
+      "statement": [
+        {
+          "text": "Under the specific mixed-order Selmer realization of Theorem S, for \\(\\mu_S\\)-almost every \\(x\\), the directive sequence is right proper. Let \\(v=i_0\\cdots i_n\\) be any finite word of its language and let \\(F_i\\) be the source letter subtiles, identified on the torus modulo null boundaries. Then the geometric cylinder"
+        },
+        {
+          "display": "C_v=F_{i_0}\\cap R_x^{-1}F_{i_1}\\cap\\cdots\\cap R_x^{-n}F_{i_n}"
+        },
+        {
+          "text": "is a bounded remainder set for \\(R_x\\): there exists \\(B(x,v)<\\infty\\) such that for every \\(N\\in\\mathbb N\\) and Haar-almost every \\(z\\),"
+        },
+        {
+          "display": "\\left|\\sum_{j=0}^{N-1}\\mathbf1_{C_v}(R_x^jz)-N\\,\\lambda(C_v)\\right|\\le B(x,v)."
+        },
+        {
+          "text": "The corresponding negative projected word subtile \\(-R'_{\\phi(x)}(v)\\) is also a bounded remainder set."
+        }
+      ],
+      "scope": "Uses the right-proper composite witness and imported BST23 Theorem 3.8. The constants need not be uniform across words or parameters; the cylinder and projected word subtile are distinct constructions.",
+      "evidence": [
+        {
+          "source": "s-adic-pisot:docs/selmer4-pure-discrete-spectrum.md",
+          "start_line": 132,
+          "end_line": 165
+        }
+      ],
+      "lean": [],
+      "formalization_note": "The repository’s finite properness witness is not by itself a proof of the measure-theoretic corollary. No matching Lean endpoint was located."
+    },
+    {
+      "id": "T-bulb-ford-satellite-second-coefficient",
+      "project": "bulb-ford",
+      "claim_title": "Second-order identity",
+      "title": "Second-order satellite multiplier identity (P0 + P2)",
+      "label": "Theorem",
+      "proof_status": "manuscript-imports",
+      "statement": [
+        {
+          "text": "Consider the unicritical satellite-root setting of the source: a hyperbolic component \\(H\\), a satellite of rotation number \\(p/q\\), and the local parent-multiplier coordinate \\(\\lambda=\\lambda_0 e^\\varepsilon\\), where \\(p/q\\) is reduced, \\(\\lambda_0=e^{2\\pi i p/q}\\). Write \\(\\mu=e^{q\\varepsilon}\\), \\(\\rho(\\varepsilon)\\in\\mathbb C\\{\\varepsilon\\}\\) for the satellite multiplier, and \\(\\iota\\) for the holomorphic fixed-point index of the parabolic point of \\(F_0=f_{\\lambda_0}^{q\\,\\operatorname{per}(H)}\\)."
+        },
+        {
+          "text": "Under the source’s satellite merging and holomorphic contour hypotheses, the Laurent identity for the total index gives the exact coefficients"
+        },
+        {
+          "display": "\\begin{aligned}\\left[\\varepsilon^0\\right]\\rho&=1,\\\\\\left[\\varepsilon^1\\right]\\rho&=-q^2,\\\\\\left[\\varepsilon^2\\right]\\rho&=q^3\\!\\left(\\iota-\\tfrac12\\right).\\end{aligned}"
+        },
+        {
+          "text": "Thus in the scaled variable \\(u=q^2\\varepsilon\\), the quadratic coefficient is \\(\\kappa=(\\iota-1/2)/q\\)."
+        }
+      ],
+      "scope": "The finite revision states a coefficient identity of convergent power series. Imported satellite bifurcation results remain hypotheses; independent evaluated checks are quadratic. No universal fitted shape law or priority claim follows.",
+      "evidence": [
+        {
+          "source": "bulb-ford:RESEARCH_bulb-ford-correction_finite.md",
+          "start_line": 28,
+          "end_line": 50
+        },
+        {
+          "source": "bulb-ford:docs/contributions-audit.md",
+          "start_line": 41,
+          "end_line": 79
+        }
+      ],
+      "lean": [],
+      "formalization_note": "The source contains an analytic Laurent-coefficient proof with named imports; the finite exact/numerical checks do not replace it. No matching Lean formalization was located."
+    },
+    {
+      "id": "T-vizing-domination-unit-hall-obstruction",
+      "project": "vizing-domination",
+      "claim_title": "Scoped obstruction",
+      "title": "Unbounded unit-capacity block Hall obstruction",
+      "label": "Proposition",
+      "proof_status": "manuscript-review",
+      "statement": [
+        {
+          "text": "For each integer \\(t\\ge3\\), take \\(G=P_4\\) on \\(\\{0,1,2,3\\}\\) and let the broom \\(H_t\\) on \\(\\{0,\\ldots,2t-1\\}\\) have edges \\(0i\\) for \\(1\\le i\\le t\\) and \\(i(t+i)\\) for \\(1\\le i<t\\). With the source factor partitions \\(P_0=\\{0,1,2\\}\\), \\(P_1=\\{3\\}\\), \\(Q_0=\\{0,\\ldots,t\\}\\), \\(Q_i=\\{t+i\\}\\) for \\(1\\le i<t\\), define"
+        },
+        {
+          "display": "\\begin{aligned}D_t={}&\\{(0,0),(2,t)\\}\\\\&\\cup\\{(1,t+i):1\\le i<t\\}\\\\&\\cup\\{(3,i):1\\le i<t\\}.\\end{aligned}"
+        },
+        {
+          "text": "Then \\(D_t\\) is minimum dominating and"
+        },
+        {
+          "display": "\\gamma(P_4\\square H_t)=|D_t|=2t,\\qquad\\gamma(H_t)=t."
+        },
+        {
+          "text": "The empty blocks \\(X_t=\\{(1,i):1\\le i<t\\}\\) have exactly the one any-cell witness block \\((1,0)\\). Hence"
+        },
+        {
+          "display": "\\frac{|X_t|}{|N(X_t)|}=t-1,\\qquad |D_t\\cap(P_1\\times Q_0)|=t-1."
+        }
+      ],
+      "scope": "The source supplies an explicit argument for all t ≥ 3, with registry review still pending. Refutes the unit-capacity block Hall bound, not capacitated Hall (which attains equality here) and not Vizing’s conjecture.",
+      "evidence": [
+        {
+          "source": "vizing-domination:docs/audits/support-hall-broom-thread-audit-2026-10-23.md",
+          "start_line": 19,
+          "end_line": 40
+        },
+        {
+          "source": "vizing-domination:proof/broom-hall-obstruction.md",
+          "start_line": 1,
+          "end_line": 60
+        },
+        {
+          "source": "vizing-domination:proof/broom-hall-obstruction.md",
+          "start_line": 96,
+          "end_line": 136
+        }
+      ],
+      "lean": [],
+      "formalization_note": "Analytic broom argument in the pinned manuscript; the oracle is a non-authoritative finite regression. No matching Lean proof was located, and the manuscript itself records pending review."
+    },
+    {
+      "id": "T-vizing-support-projection-counterexample",
+      "project": "vizing-support",
+      "claim_title": "Counterexample",
+      "title": "Failure of the proposed projection-support inequality",
+      "label": "Counterexample",
+      "proof_status": "manuscript",
+      "statement": [
+        {
+          "text": "For \\(G=P_2\\) and \\(H=P_4\\) with path vertices numbered from zero, the set"
+        },
+        {
+          "display": "D=\\{(0,2),(0,3),(1,0)\\}\\subset V(G\\square H)"
+        },
+        {
+          "text": "is dominating. Its projections satisfy \\(|\\pi_G(D)|=2\\), \\(|\\pi_H(D)|=3\\), and \\(\\gamma(G)=1,\\gamma(H)=2\\). Consequently"
+        },
+        {
+          "display": "|D|=3<\\max\\{\\gamma(G)|\\pi_H(D)|,\\gamma(H)|\\pi_G(D)|\\}=4."
+        },
+        {
+          "text": "Thus the proposed universal projection-support inequality is false."
+        }
+      ],
+      "scope": "An explicit finite counterexample to the stronger proposed bound, not the ordinary Vizing product inequality; the bounded census is separate evidence.",
+      "evidence": [
+        {
+          "source": "vizing-support:docs/first-results.md",
+          "start_line": 3,
+          "end_line": 15
+        }
+      ],
+      "lean": [],
+      "formalization_note": "Direct domination argument and repository finite receipt; no matching Lean formalization was located."
+    },
+    {
+      "id": "T-arborescent-tangles-flip-subgroup",
+      "project": "arborescent-tangles",
+      "claim_title": "Elementary-flip quotient",
+      "title": "Elementary flip subgroup of a connected weighted planar tree",
+      "label": "Theorem A2.1",
+      "proof_status": "manuscript",
+      "statement": [
+        {
+          "text": "Let \\(\\Gamma\\) be a connected weighted planar tree, with bipartition \\(V_0\\sqcup V_1\\) by distance parity from a root. Reflect both cyclic bond order and sector-weight order at the selected vertices. Let \\(R_i\\) reflect precisely the vertices in \\(V_i\\). Then"
+        },
+        {
+          "display": "R_0^2=R_1^2=1,\\qquad R_0R_1=R_1R_0."
+        },
+        {
+          "text": "The move \\(F_1\\) is \\(R_0R_1\\); \\(F_2(v)\\) equals \\(R_i\\) when \\(v\\in V_i\\). Hence"
+        },
+        {
+          "display": "\\begin{gathered}G=\\langle F_1,F_2(v):v\\in V(\\Gamma)\\rangle,\\\\G\\text{ is a quotient of }C_2\\times C_2,\\qquad |G|\\le4.\\end{gathered}"
+        }
+      ],
+      "scope": "This bounds only the specified elementary-flip action on presentations. It is not a bound on fibers of general tangle isotopy or the full move calculus.",
+      "evidence": [
+        {
+          "source": "arborescent-tangles:docs/flip-subgroup-a2-1.md",
+          "start_line": 18,
+          "end_line": 69
+        }
+      ],
+      "lean": [],
+      "formalization_note": "The group-action proof is in the manuscript. The existing Lean syntax checks do not formalize the geometric move action of this theorem."
+    },
+    {
+      "id": "T-arborescent-tangles-flip-burnside-series",
+      "project": "arborescent-tangles",
+      "claim_title": "Elementary-flip quotient",
+      "title": "Exact fixed-point series for rooted syntax orbits",
+      "label": "Theorem A2.2",
+      "proof_status": "partial-lean",
+      "statement": [
+        {
+          "text": "In the ordered binary/ternary fork grammar with \\(m\\ge1\\) possible leaf weights, let \\(x\\) count forks. Let \\(F\\) be the unrestricted series, \\(S=F(x^2)\\), and \\(E,O,G\\) count syntax trees fixed by reflection at even, odd, and both depth parities. Then in formal power series,"
+        },
+        {
+          "display": "\\begin{aligned}F&=m+x(F^2+F^3),\\\\S&=F(x^2),\\\\E&=m+xS(1+O),\\\\O&=m+x(E^2+E^3),\\\\G&=m+xS(1+G).\\end{aligned}"
+        },
+        {
+          "text": "The orbit generating function is algebraic over \\(\\mathbb Q(x)\\) and is exactly"
+        },
+        {
+          "display": "Q(x)=\\frac{F(x)+E(x)+O(x)+G(x)}4."
+        }
+      ],
+      "scope": "Rooted ordered syntax quotient under the elementary-flip subgroup only. Does not identify unlabelled syntax orbits with full tangle isotopy classes.",
+      "evidence": [
+        {
+          "source": "arborescent-tangles:docs/flip-subgroup-a2-1.md",
+          "start_line": 71,
+          "end_line": 107
+        }
+      ],
+      "lean": [
+        {
+          "source": "arborescent-tangles:formal/lean/Arborescent/Syntax.lean",
+          "start_line": 66,
+          "end_line": 67,
+          "name": "Arborescent.Syntax.a21_orbits",
+          "role": "related"
+        },
+        {
+          "source": "arborescent-tangles:formal/lean/Arborescent/Syntax.lean",
+          "start_line": 69,
+          "end_line": 70,
+          "name": "Arborescent.Syntax.burnside_integral",
+          "role": "related"
+        }
+      ],
+      "formalization_note": "The manuscript supplies the general fixed-point/Burnside argument; the pinned Lean lemmas check finite coefficient instances (m=2 through size 5 and integrality over the stated bounded domain), not the general algebraic-series theorem."
+    },
+    {
+      "id": "T-llm-kernel-speculative-mass-law",
+      "project": "llm-kernel",
+      "claim_title": "Finite correction identity",
+      "title": "Exact target law of finite speculative-correction masses",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\((p_i,q_i)_{i=1}^n\\) be a finite list of nonnegative integer target/draft weights with \\(P=\\sum_i p_i>0\\), \\(Q=\\sum_i q_i>0\\). Put \\(D=PQ\\), \\(a_i=\\min(p_iQ,q_iP)\\), \\(r_i=p_iQ-a_i\\), \\(j_i=q_iP-a_i\\), \\(R=\\sum_i r_i\\), and \\(J=\\sum_i j_i\\)."
+        },
+        {
+          "text": "The finite ticket space has size \\(M\\) and output mass \\(m_i\\) defined by"
+        },
+        {
+          "display": "\\begin{aligned}M&=\\begin{cases}D&R=0,\\\\DR&R>0,\\end{cases}\\\\m_i&=\\begin{cases}a_i&R=0,\\\\a_iR+Jr_i&R>0.\\end{cases}\\end{aligned}"
+        },
+        {
+          "text": "Then the exact integer identities are"
+        },
+        {
+          "display": "M>0,\\qquad\\sum_i m_i=M,\\qquad\\forall i,\\ m_iP=Mp_i."
+        },
+        {
+          "text": "Under uniform tickets this gives output probability \\(m_i/M=p_i/P\\)."
+        }
+      ],
+      "scope": "Finite one-token mass construction, including zero weights and unequal totals. Uniform ticket selection is an assumption; no verified decoder, random generator, serving performance, or full stochastic implementation is asserted.",
+      "evidence": [
+        {
+          "source": "llm-kernel:lean/SpeculativeSampling.lean",
+          "start_line": 65,
+          "end_line": 90
+        },
+        {
+          "source": "llm-kernel:lean/SpeculativeSampling.lean",
+          "start_line": 173,
+          "end_line": 189
+        },
+        {
+          "source": "llm-kernel:lean/SpeculativeSampling.lean",
+          "start_line": 250,
+          "end_line": 261
+        }
+      ],
+      "lean": [
+        {
+          "source": "llm-kernel:lean/SpeculativeSampling.lean",
+          "start_line": 255,
+          "end_line": 261,
+          "name": "SpeculativeSampling.exact_target_distribution",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The Lean theorem states the integer-law contract without rational division; probability interpretation assumes uniform sampling from the specified ticket space."
+    }
+  ]
+}
