@@ -30,7 +30,7 @@ export async function editHandler(request,env){
   if(!["GET","POST"].includes(request.method))return error("Method not allowed",405);
   if(request.method==="POST"&&(!owner||request.headers.get("origin")!==url.origin||request.headers.get("content-type")?.split(";")[0].trim().toLowerCase()!=="application/json"))return error("Owner sign-in and same-origin JSON required",403);
   let d;try{if(request.method==="POST")d=await readJSON(request);}catch{return error("Invalid JSON",400);}
-  const page=pageName(request.method==="POST"?d?.page:url.searchParams.get("page"));
+  const page=pageName(request.method==="POST"?d?.page:url.pathname.startsWith("/api/elements/")?url.pathname.slice("/api/elements".length):null);
   if(!page)return error("Invalid page",400);
   if(!env.BLOG_DB)return error("Editor storage unavailable",503);
   try{

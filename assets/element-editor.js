@@ -118,7 +118,7 @@
   dialog.addEventListener("close",()=>{editing=null;position();if(!pencil.hidden)pencil.focus({preventScroll:true});});
   async function load(){
     try{
-      const response=await fetch("/api/elements?page="+encodeURIComponent(page),{credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"}});
+      const response=await fetch("/api/elements"+page,{credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"}});
       if(!response.ok)return;
       const data=await response.json();if(!Array.isArray(data.edits)||typeof data.owner!=="boolean")return;
       for(const row of data.edits)edits.set(row.id,row);
