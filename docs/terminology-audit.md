@@ -8,7 +8,7 @@ Portfolio records (including evidence/source prose), index/demo descriptions, ma
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-2231 source units across 49 projects, 10 demonstrations and 145 original help topics. 291 glossary entries: 275 uniquely matched, 16 supporting/background.
+2189 source units across 49 projects, 10 demonstrations and 144 original help topics. 291 glossary entries: 275 uniquely matched, 16 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
@@ -240,5 +240,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `fde47b32ecc7c65d2ae28253b1f6018d81f2567734790c2f9772fa1e5c0251f7`
+Corpus digest: `e91b8a7c0a73f9b358b72d8908e11edcf283edfc14e5165698a934f862f03e77`
 Glossary digest: `13b6c44e931360caaa1e3e598c545d99b3c0108c73ecdd2f8c564f6c0143c83f`

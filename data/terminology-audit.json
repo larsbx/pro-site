@@ -3,15 +3,15 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "fde47b32ecc7c65d2ae28253b1f6018d81f2567734790c2f9772fa1e5c0251f7",
+  "corpus_sha256": "e91b8a7c0a73f9b358b72d8908e11edcf283edfc14e5165698a934f862f03e77",
   "glossary_sha256": "13b6c44e931360caaa1e3e598c545d99b3c0108c73ecdd2f8c564f6c0143c83f",
   "scope": "Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
   "counts": {
     "projects": 49,
     "demos": 10,
-    "help_topics": 145,
-    "source_units": 2231,
+    "help_topics": 144,
+    "source_units": 2189,
     "entries": 291,
     "observed": 275,
     "background": 16,
@@ -1422,7 +1422,7 @@
           "excerpt": "The documented packages provide finite arithmetic, exact matrix operations, polynomials, finite graph/automata tools and orbit replay. Python reference implementations are explicitly subordinate where they overlap Mojo."
         },
         {
-          "unit": "normalization/guide/77",
+          "unit": "normalization/guide/38",
           "surface": "finite automata",
           "excerpt": "normal forms, quotients, invariants, matrices, finite automata and antichains."
         }
@@ -1770,7 +1770,7 @@
           "excerpt": "The pinned AssistantEffects action-body certificate checks the restricted helper/action language, explicit assignments, enablement and complete labelled post-state equality in the specified carrier/model. The earlier selection-boundary certificate is retained as a separate layer."
         },
         {
-          "unit": "normalization/guide/61",
+          "unit": "normalization/guide/22",
           "surface": "carrier",
           "excerpt": "Declare the carrier, cutoff or abstraction."
         }
@@ -2375,8 +2375,8 @@
       ]
     },
     "cycle": {
-      "units": 48,
-      "occurrences": 53,
+      "units": 47,
+      "occurrences": 52,
       "projects": [
         "arithmetic-bicycle",
         "chord-diagram-symbols",
@@ -4621,7 +4621,7 @@
           "excerpt": "Exact finite words, letter counts and incidence matrices."
         },
         {
-          "unit": "normalization/guide/77",
+          "unit": "normalization/guide/38",
           "surface": "matrices",
           "excerpt": "normal forms, quotients, invariants, matrices, finite automata and antichains."
         }
@@ -5182,8 +5182,8 @@
       ]
     },
     "orbit": {
-      "units": 80,
-      "occurrences": 89,
+      "units": 79,
+      "occurrences": 88,
       "projects": [
         "finite-kernels",
         "mandelbrot",
@@ -6062,7 +6062,7 @@
           "excerpt": "The checker supports a bounded fragment. General universes, inductives, recursors, quotients, proof irrelevance and other Lean kernel behavior are out of scope; general substitution and β-subject reduction still require typing up to conversion. No theorem or declaration admission authority."
         },
         {
-          "unit": "normalization/guide/77",
+          "unit": "normalization/guide/38",
           "surface": "quotients",
           "excerpt": "normal forms, quotients, invariants, matrices, finite automata and antichains."
         }
@@ -6645,7 +6645,7 @@
           "excerpt": "The merged global twist SAT exploration is explicitly numerical and exploratory. A positive local gluing result or an explored layer ordering does not establish whole-sheet continuous rigid folding."
         },
         {
-          "unit": "normalization/guide/79",
+          "unit": "normalization/guide/40",
           "surface": "SAT",
           "excerpt": "rewriting, symmetry reduction, state deduplication, exact algebra, SAT and model checking."
         }
