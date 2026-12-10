@@ -1,6 +1,6 @@
-# Contextual journal
+# Contextual blog
 
-Journal buttons open writing attached to the stable section or research-record ID, independently of pedagogical help and formal evidence. The same ID shares writing across the workspace and record pages. Project subparts, glossary entries, and guided lab benches have their own IDs where present.
+The lowercase `blog` buttons open writing attached to the stable section or research-record ID, independently of pedagogical help and formal evidence. The same ID shares writing across the workspace and record pages. Project subparts, glossary entries, and guided lab benches have their own IDs where present.
 
 - Published posts, comments and notes are reviewed source records in `data/journal.json`. No content is fabricated.
 - Drafts can be written, revised, deleted and exported from the popup. They are stored in this browser's local storage (or temporarily in memory if unavailable). They are not authenticated, synced, encrypted, or published automatically. Do not treat browser-local drafts as a secure store.

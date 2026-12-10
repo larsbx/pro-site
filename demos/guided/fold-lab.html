@@ -932,7 +932,7 @@ body[data-mode] .window > button.close{min-width:var(--ped-target);min-height:va
   const targets=new Map(bundle.targets.map(t=>[t.key,t]));
   const storageKey="ow-journal-drafts-v1";
   const key=/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,159}$/;
-  const kinds={post:"Blog post",comment:"Comment",note:"Note"};
+  const kinds={post:"blog post",comment:"Comment",note:"Note"};
   const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
   const btn=(text,fn,cls)=>{const n=make("button",text,cls);n.type="button";n.addEventListener("click",fn);return n;};
   const valid=d=>d&&typeof d.id==="string"&&key.test(d.id)&&typeof d.target==="string"&&key.test(d.target)&&Object.hasOwn(kinds,d.kind)&&typeof d.title==="string"&&d.title.trim()&&d.title.length<=160&&typeof d.body==="string"&&d.body.trim()&&d.body.length<=30000&&typeof d.created_at==="string"&&Number.isFinite(Date.parse(d.created_at));
@@ -945,8 +945,8 @@ body[data-mode] .window > button.close{min-width:var(--ped-target);min-height:va
   let active=null, opener=null, editing=null;
   const triggers=[];
   const dialog=make("dialog",undefined,"ow-journal-dialog");dialog.id="ow-journal-dialog";dialog.setAttribute("aria-labelledby","ow-journal-title");dialog.setAttribute("aria-modal","true");
-  const header=make("header",undefined,"ow-journal-head"), heading=make("h2","Journal");heading.id="ow-journal-title";
-  const close=btn("Close",closeJournal);close.setAttribute("aria-label","Close journal");
+  const header=make("header",undefined,"ow-journal-head"), heading=make("h2","blog");heading.id="ow-journal-title";
+  const close=btn("Close",closeJournal);close.setAttribute("aria-label","Close blog");
   header.append(heading,close);
   const body=make("div",undefined,"ow-journal-body"), context=make("p",undefined,"ow-journal-context"), status=make("p",undefined,"ow-journal-status");
   status.setAttribute("role","status");
@@ -980,7 +980,7 @@ body[data-mode] .window > button.close{min-width:var(--ped-target);min-height:va
   function exportDrafts(){
     const data={schema_version:1,entries:drafts};
     const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+"\n"],{type:"application/json"}));
-    const a=make("a");a.href=url;a.download="open-workspace-journal-drafts.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    const a=make("a");a.href=url;a.download="open-workspace-blog-drafts.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
   }
   function formOpen(d){
     editing=d;kind.value=d?.kind||"note";title.value=d?.title||"";text.value=d?.body||"";
@@ -1001,7 +1001,7 @@ body[data-mode] .window > button.close{min-width:var(--ped-target);min-height:va
   function refresh(){
     if(!active)return;
     const pub=bundle.entries.filter(e=>e.target===active.key),priv=drafts.filter(e=>e.target===active.key);
-    heading.textContent="Journal";context.textContent=active.title+" · "+active.key;
+    heading.textContent="blog";context.textContent=active.title+" · "+active.key;
     status.textContent=storageOK?"Drafts are stored in this browser only. They are not published or synced.":"Browser storage is unavailable; drafts may disappear on reload. Export to keep them.";
     published.replaceChildren(make("h3","Published writing"),...(pub.length?pub.map(e=>entry(e,false)):[make("p","No published posts, comments or notes yet.","ow-journal-empty")]));
     local.replaceChildren(make("h3","Your drafts on this device"),...(priv.length?priv.map(e=>entry(e,true)):[make("p","No local drafts for this section.","ow-journal-empty")]));
@@ -1010,8 +1010,8 @@ body[data-mode] .window > button.close{min-width:var(--ped-target);min-height:va
   function updateCounts(){
     for(const {node,target} of triggers){
       const pub=bundle.entries.filter(e=>e.target===target.key).length,priv=drafts.filter(e=>e.target===target.key).length;
-      node.textContent="Journal"+(pub+priv?" ("+(pub+priv)+")":"");
-      node.setAttribute("aria-label","Journal for "+target.title+(pub+priv?", "+(pub+priv)+" entries":""));
+      node.textContent="blog"+(pub+priv?" ("+(pub+priv)+")":"");
+      node.setAttribute("aria-label","blog for "+target.title+(pub+priv?", "+(pub+priv)+" entries":""));
     }
   }
   function open(t,b){
@@ -1028,7 +1028,7 @@ body[data-mode] .window > button.close{min-width:var(--ped-target);min-height:va
   function mount(el,t){
     if(!el||el.closest("#ow-journal-dialog")||(!bundle.lab&&!el.closest("main")))return;
     if(attached.has(el))return;attached.set(el,t.key);
-    const n=btn("Journal",()=>open(t,n),"ow-journal-trigger");
+    const n=btn("blog",()=>open(t,n),"ow-journal-trigger");
     n.dataset.journalOpen=t.key;n.setAttribute("aria-haspopup","dialog");n.setAttribute("aria-controls",dialog.id);n.setAttribute("aria-expanded","false");
     triggers.push({node:n,target:t});
     if(el.matches("details")){

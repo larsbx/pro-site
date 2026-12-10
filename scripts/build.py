@@ -616,7 +616,7 @@ def notes_section(data,index,*,standalone=False):
           <div class="ped-inline"><p>{len(projects)} projects from {reviewed} public repositories · {sum(len(p["claims"]) for p in projects)} claims · {source_count} sources</p>{ped.trigger("register-data")}</div>
           <ul class="metadata-links" {ped.describe("register-data")}>
             <li><a href="{esc(link('data/projects.json'))}" download="projects.json">Projects (JSON)</a></li>
-            <li><a href="{esc(link('data/journal.json'))}" download="journal.json">Published journal (JSON)</a></li>
+            <li><a href="{esc(link('data/journal.json'))}" download="journal.json">Published blog (JSON)</a></li>
             <li><a href="{esc(link('data/projects.schema.json'))}" download="projects.schema.json">Project schema (JSON)</a></li>
             <li><a href="{esc(link('data/repository-coverage.json'))}" download="repository-coverage.json">Repository coverage (JSON)</a></li>
             <li><a href="{esc(link('data/decimal-index.json'))}" download="decimal-index.json">Index (JSON)</a></li>
