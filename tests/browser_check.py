@@ -30,61 +30,20 @@ def set_range(page, selector, value):
 
 def check_catalogue(page):
     if not page.locator("#directory-view").evaluate("e=>e.open"): page.locator("#directory-view>summary").click()
-    expect(page.locator("#result-count")).to_have_text(f"{N} of {N} projects")
-    assert page.locator(".project-card:not([hidden])").count()==N
-    assert page.locator(".project-card:visible").count()<N
+    expect(page.locator("#projects .index-entry:visible")).to_have_count(N)
+    expect(page.locator("#projects .index-entry-link:visible")).to_have_count(N)
+    expect(page.locator("#projects img,#projects svg,#projects input,#projects select,#projects button")).to_have_count(0)
     expect(page.locator("#contributions .contribution-link:visible")).to_have_count(4)
     page.locator(".more-contributions>summary").click()
     expect(page.locator("#contributions .contribution-link:visible")).to_have_count(12)
     page.locator(".more-contributions>summary").click()
-    group=page.locator("#category-14")
-    expect(group).not_to_have_attribute("open","")
-    group.locator("summary").press("Enter")
-    expect(page.locator("#project-arithmetic-bicycle")).to_be_visible()
-    for cat in ("research","software","cooperative"):
-        page.locator(f'[data-category-filter="{cat}"]').click()
-        count=sum(p["category"]==cat for p in DATA["projects"])
-        expect(page.locator("#result-count")).to_have_text(f"{count} of {N} projects")
-        assert page.locator(".project-card:visible").count()==count
-    page.locator("#clear-filters").click()
-    for maturity in ("formal","finite","tested","prototype","draft"):
-        page.locator("#maturity-filter").select_option(maturity)
-        count=sum(p["maturity"]==maturity for p in DATA["projects"])
-        expect(page.locator("#result-count")).to_have_text(f"{count} of {N} projects")
-    page.locator("#clear-filters").click()
-    page.locator("#project-search").fill("fujimoto")
-    expect(page.locator("#result-count")).to_have_text(f"1 of {N} projects")
-    assert page.locator("#project-fujimoto").is_visible()
-    page.locator("#project-search").fill("17.13")
-    expect(page.locator("#project-arborescent-tangles")).to_be_visible()
-    expect(page.locator("#result-count")).to_have_text(f"1 of {N} projects")
-    page.locator("#clear-filters").click()
-    expect(group).to_have_attribute("open","")
-    expect(page.locator("#category-17")).not_to_have_attribute("open","")
-    group.locator("summary").click()
-    page.locator("#project-search").fill("zzzz-not-a-project")
-    expect(page.locator("#no-projects")).to_be_visible()
-    page.locator("#clear-filters").click()
-    expect(page.locator("#no-projects")).not_to_be_visible()
-    # Direct anchors still reveal compact records hidden by filters.
-    page.locator('[data-category-filter="cooperative"]').click()
     page.evaluate("location.hash = 'project-pisot'")
     expect(page.locator("#project-pisot")).to_be_visible()
-    expect(page.locator("#result-count")).to_have_text(f"{N} of {N} projects")
-    page.locator("#project-search").fill("11.11")
-    expect(page.locator("#result-count")).to_have_text(f"1 of {N} projects")
-    expect(page.locator("#project-pisot")).to_be_visible()
-    page.locator("#project-search").fill("01.14")
-    expect(page.locator("#other-record-results a:visible")).to_have_text("01.14 Selected contributions")
-    page.locator("#project-search").fill("41.11")
-    expect(page.locator("#other-record-results")).to_be_visible()
-    # The register keeps hidden auxiliary links mounted. Query the visible
-    # exact-ID result, not the first hidden entry in document order.
-    expect(page.locator("#other-record-results a:visible")).to_have_text("41.11 Literal substitution explorer")
-    page.locator("#project-search").fill("44.13")
-    expect(page.locator("#other-record-results a:visible")).to_have_text("44.13 Ray address atlas")
-    expect(page.locator("#no-projects")).not_to_be_visible()
-    page.locator("#clear-filters").click()
+    for query in ("11.11","fujimoto","17.13","01.14","41.11","44.13"):
+        page.locator("#workspace-search").fill(query)
+        expect(page.locator("#workspace-search-list a").first).to_be_visible()
+    page.locator("#workspace-search-close").click()
+
 
 def check_demos(page):
     if not page.locator("#labs-view").evaluate("e=>e.open"): page.locator("#labs-view>summary").click()
@@ -176,9 +135,9 @@ def main():
             assert "blob/" in page.locator(".project-result .evidence-links a").first.get_attribute("href")
             page.go_back()
             if not page.locator("#directory-view").evaluate("e=>e.open"): page.locator("#directory-view>summary").click()
-            assert page.locator(".project-card.has-visual").count()==8
-            expect(page.locator("#project-pisot .entry-visual")).to_be_visible()
-            page.locator("#project-pisot .entry-visual").click()
+            assert page.locator("#projects .project-card.has-visual").count()==0
+            expect(page.locator("#project-pisot .index-entry-link")).to_be_visible()
+            page.locator("#project-pisot .index-entry-link").click()
             expect(page.get_by_role("heading",level=1)).to_have_text("Pisot substitution conjecture")
             expect(page.locator('.record-visuals [data-visual-id="upstream-orbit"] .preview-art')).to_be_visible()
             expect(page.locator(".record-document .claims")).not_to_be_visible()
@@ -203,20 +162,19 @@ def main():
                 page.goto(origin+"/index.html")
                 assert_width(page,f"portfolio {w}px")
                 page.locator("#directory-view>summary").click()
-                page.locator("#category-17>summary").click()
                 expect(page.locator("#project-arborescent-tangles")).to_be_visible()
                 assert_width(page,f"expanded subject group {w}px")
-                expect(page.locator("#project-search")).to_be_visible()
+                expect(page.locator("#workspace-search")).to_be_visible()
                 if w==390: page.screenshot(path=str(output/"mobile.png"))
-                page.locator("#project-biz-kit .record-summary h3 a").click()
+                page.locator("#project-biz-kit .index-entry-link").click()
                 page.locator(".evidence-details > summary").click()
                 assert_width(page,f"expanded project {w}px")
             page.set_viewport_size({"width":1280,"height":900})
             page.goto((ROOT/"index.html").as_uri())
             page.locator("#directory-view>summary").click()
-            expect(page.locator("#project-search")).to_be_visible()
+            expect(page.locator("#workspace-search")).to_be_visible()
             check_demos(page)
-            print("Portfolio: HTTP and local file; 1440, 768, 390, 320px; filters, keyboard links and demos passed.")
+            print("Portfolio: HTTP and local file; 1440, 768, 390, 320px; numbered links, global search and demos passed.")
             if args.preview:
                 page.goto(args.preview.resolve().as_uri())
                 expect(page.locator("#result-count")).to_have_text(f"{N} of {N} projects")
@@ -253,8 +211,8 @@ def main():
             page.locator("#directory-view>summary").click()
             for summary in page.locator(".directory-disclosure>summary").all():summary.click()
             assert page.locator(".project-card:visible").count()==N
-            assert not page.locator("#project-search").is_visible()
-            page.locator("#project-pisot .record-summary h3 a").click()
+            assert page.locator("#project-search").count()==0
+            page.locator("#project-pisot .index-entry-link").click()
             page.locator(".evidence-details > summary").click()
             expect(page.locator("#project-pisot .claims")).to_be_visible()
             assert_width(page,"no JavaScript")

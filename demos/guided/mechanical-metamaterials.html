@@ -1222,7 +1222,7 @@ body[data-mode] .window > button.close{min-width:var(--ped-target);min-height:va
   dialog.addEventListener("click",e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeJournal();});
   const attached=new WeakMap();
   function mount(el,t){
-    if(!el||el.closest("#ow-journal-dialog")||(!bundle.lab&&!el.closest("main")))return;
+    if(!el||el.closest("#directory-view:has(.index-entry)")||el.closest("#ow-journal-dialog")||(!bundle.lab&&!el.closest("main")))return;
     if(attached.has(el))return;attached.set(el,t.key);
     const n=btn("blog",()=>open(t,n),"ow-journal-trigger");
     n.dataset.journalOpen=t.key;n.setAttribute("aria-haspopup","dialog");n.setAttribute("aria-controls",dialog.id);n.setAttribute("aria-expanded","false");

@@ -346,6 +346,9 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
 def card(p, entry, data, *, standalone=False, astro=False, live_review=False):
     mat={x["id"]:x for x in data["maturities"]}
     href=idx.href_for(entry,standalone=standalone)
+    if not standalone:
+        # The index is navigation, not a second rendering of a record.
+        return f'<article class="project-card index-entry" id="project-{esc(p["id"])}" data-decimal-id="{esc(entry["id"])}"><a class="index-entry-link" id="{esc(entry["id"])}" href="{esc(href)}"><code>{esc(entry["id"])}</code><span>{esc(p["title"])}</span></a></article>'
     inline=f'<details class="case-study"><summary>Evidence</summary>{case_body(p,data,standalone=True)}</details>' if standalone else ""
     ds=project_visual_ids(p)
     live=astro and (p["id"] in {"pisot","traffic","mandelbrot"} or (live_review and p["id"]=="math-vizops"))
@@ -660,7 +663,7 @@ def render(data, *, standalone=False, astro=False, live_review=False):
         for cat in a["categories"]:
             rows="".join(card(by_id[e["target"]],e,data,standalone=standalone,astro=astro,live_review=live_review) for e in cat["entries"])
             cid=esc(cat["id"])
-            if cid in EXPANDED_CATEGORIES:
+            if standalone and cid in EXPANDED_CATEGORIES:
                 cats.append(f'<details class="directory-category directory-disclosure" id="category-{cid}" data-index-category="{cid}" data-collapsible="true"><summary {ped.describe("register-groups")}><code>{cid}</code><strong>{esc(cat["title"])}</strong><span class="directory-count">{len(cat["entries"])}</span></summary><div class="project-grid">{rows}</div></details>')
             else:
                 cats.append(f'<div class="directory-category" id="category-{cid}" data-index-category="{cid}"><h3 class="category-heading"><code>{cid}</code>{esc(cat["title"])}</h3><div class="project-grid">{rows}</div></div>')
@@ -682,6 +685,13 @@ def render(data, *, standalone=False, astro=False, live_review=False):
         return lead_visual(d,href,caption=True)
     featured_visuals="".join(feature(d,pid) for d,pid in visual_choices)
     register_nav="".join(f'<a href="{register_url}#{kind}-register"><strong>{counts[kind]}</strong><span>{label}</span></a>' for kind,label in (("contribution","Contributions"),("theorem","Theorems"),("obligation","Next steps")))
+    index_controls=f"""
+      <div class="filters" data-enhance hidden><label class="directory-search-label" for="project-search">Filter project index<input {ped.describe("register-search")} id="project-search" type="search" placeholder="Project name or number" autocomplete="off"></label><div class="category-buttons" role="group" aria-label="Project discipline">{category_buttons}{ped.trigger("register-discipline")}</div>
+        <div class="filter-fields"><span class="ped-inline"><label class="field-label" for="maturity-filter"><span class="visually-hidden">Maturity</span><select id="maturity-filter" {ped.describe("register-maturity")}><option value="all">All maturities</option>{maturity_options}</select></label>{ped.trigger("register-maturity")}</span><span class="ped-action"><button {ped.describe("register-reset")} class="clear-button" id="clear-filters" type="button">Reset</button>{ped.trigger("register-reset")}</span></div></div>
+      <div class="results-bar"><strong id="result-count" aria-live="polite">{len(projects)} of {len(projects)} projects</strong><div class="ped-inline">{ped.trigger("register-groups")}</div></div>
+      <div id="other-record-results" class="other-results" hidden><h3>Matches</h3><ul>{"".join(other)}</ul></div>
+      <div class="no-results" id="no-projects" hidden>No matches.</div>""" if standalone else ""
+    atlas_feature=atlas_gallery.index_strip(idx.href_for(idx.lookup(index,"project","math-vizops")[2],standalone=standalone),standalone=standalone) if not standalone else ""
     body=f"""
     <section class="welcome" id="welcome" aria-labelledby="hero-title">
       <span id="area-00" class="anchor-alias"></span><span id="category-01" class="anchor-alias"></span><span id="01.11" class="anchor-alias"></span>
@@ -691,17 +701,13 @@ def render(data, *, standalone=False, astro=False, live_review=False):
       <nav class="workspace-quicklinks" aria-label="Research registers">{register_nav}</nav>
       <a class="normalization-home-link" href="{'#normalization' if standalone else 'normalization.html'}" aria-label="Research method · Certified finite normalization">Normalization methodology</a>
     </section>
-    <section class="workspace-feature visual-gallery" id="visual-labs" aria-labelledby="visual-labs-title"><div class="visual-gallery-head"><h2 id="visual-labs-title">Visual labs</h2><a href="#lab">All experiments</a></div><div class="visual-gallery-grid">{featured_visuals}</div></section>
+    <section class="workspace-feature visual-gallery" id="visual-labs" aria-labelledby="visual-labs-title"><div class="visual-gallery-head"><h2 id="visual-labs-title">Visual labs</h2><a href="#lab">All experiments</a></div><div class="visual-gallery-grid">{featured_visuals}</div>{atlas_feature}</section>
     {contribution_section(data,index,standalone=standalone)}
     {workspace.render(data,reg,standalone=True) if standalone else '<p class="register-route" id="workspace-register"><a href="workspace.html">Browse all research registers</a></p>'}
-    <details class="workspace-view" id="directory-view" {"open" if standalone else ""}><summary><strong>Project index</strong><span>{len(projects)} projects</span></summary>
+    <details class="workspace-view" id="directory-view" {"open" if standalone else ""}><summary><strong>Index</strong></summary>
     <section class="directory" id="projects" aria-labelledby="projects-title">
       <span id="work" class="anchor-alias"></span><span id="01.12" class="anchor-alias"></span><h2 id="projects-title" class="visually-hidden">Index</h2>
-      <div class="filters" data-enhance hidden><label class="directory-search-label" for="project-search">Filter project index<input {ped.describe("register-search")} id="project-search" type="search" placeholder="Project name or number" autocomplete="off"></label><div class="category-buttons" role="group" aria-label="Project discipline">{category_buttons}{ped.trigger("register-discipline")}</div>
-        <div class="filter-fields"><span class="ped-inline"><label class="field-label" for="maturity-filter"><span class="visually-hidden">Maturity</span><select id="maturity-filter" {ped.describe("register-maturity")}><option value="all">All maturities</option>{maturity_options}</select></label>{ped.trigger("register-maturity")}</span><span class="ped-action"><button {ped.describe("register-reset")} class="clear-button" id="clear-filters" type="button">Reset</button>{ped.trigger("register-reset")}</span></div></div>
-      <div class="results-bar"><strong id="result-count" aria-live="polite">{len(projects)} of {len(projects)} projects</strong><div class="ped-inline">{ped.trigger("register-groups")}</div></div>
-      <div id="other-record-results" class="other-results" hidden><h3>Matches</h3><ul>{"".join(other)}</ul></div>
-      <div class="no-results" id="no-projects" hidden>No matches.</div>
+      {index_controls}
       {"".join(groups)}
     </section>
     </details>

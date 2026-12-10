@@ -63,6 +63,8 @@ def main():
                 page.keyboard.press('Escape')
                 page.goto(base+'index.html')
                 page.locator('#directory-view>summary').click()
+                expect(page.locator('#projects .ow-journal-trigger')).to_have_count(0)
+                page.locator('#project-pisot .index-entry-link').click()
                 home=page.locator('[data-journal-open="11.11"]');expect(home).to_have_text('blog (2)')
                 home.click();expect(dialog).to_contain_text('Revised observation');page.keyboard.press('Escape')
                 page.goto(base+'workspace.html#O-pisot-next')

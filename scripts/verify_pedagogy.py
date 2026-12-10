@@ -129,6 +129,11 @@ def main():
         assert all('id="ped-desc-'+k+'"' in text for k in ped.topics() if k.startswith("atlas-"))
     assert 'id="ped-desc-poster-gridlock-city"' in (dist/"records/11.12.html").read_text()
     guided_keys={r["topic"] for recipe in pedagogy_labs.RECIPES.values() for r in recipe}
-    assert described|guided_keys==set(ped.topics()),"Unused or missing topic"
+    # The single-file review retains its filters, unlike the linked index.
+    import build
+    standalone=build.render(build.load_catalog(),standalone=True)
+    check(standalone)
+    standalone_keys={n.a["id"][len("ped-desc-"):] for n in Document(standalone).nodes if n.a.get("id","").startswith("ped-desc-")}
+    assert described|guided_keys|standalone_keys==set(ped.topics()),"Unused or missing topic"
     print(f"Pedagogy SSR verified: {len(paths)} pages, {total[0]} help triggers, {total[1]} described targets, {len(keys)} rendered topics; 3 locally guided derivatives match.")
 if __name__=="__main__":main()

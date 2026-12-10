@@ -9,7 +9,7 @@
     "assets/fold-theme.css": "7695456b2f919d77fe92ff5c0db3a12e3213ec21ec1dd2b90727da2dcad8b6ef",
     "assets/guided-theme.css": "0883e1b5347241174a8c56d71c5fbbfac8cc0f27d8002357dcccfe8cc9d38b46",
     "assets/journal.css": "c8d2884d476730cb7aa6abb3b4749e239aac4f4e977fce9d2832b833ab93aa87",
-    "assets/journal.js": "bd6aafc1d17b970cd664c709934defee1469a38577fe4ee2fbd84940b1accf74",
+    "assets/journal.js": "7d72b14ae0e2038e5f028adadb7b72731e265d1cabda7e4749d3866b5c915f38",
     "data/journal.json": "406e9052d7c5782d0e70febbe2a12d5a9e72046854bdac2684c4c7909900ddc3",
     "scripts/journal.py": "365808755d97a6ec75c79455ee8ab5f260016f3d3510c37f6b18856e1965f9cf",
     "scripts/pedagogy.py": "db3590252ca6df306796f4201bd40e8b8ac7678ea765f5efd5b4115913969e9d",
@@ -23,7 +23,7 @@
       "original": "demos/fold-lab.html",
       "original_sha256": "88b53e4cda9c0655efdb3b3588f10a369f1b1047a7fccd834bb84073243cd93d",
       "guided": "demos/guided/fold-lab.html",
-      "guided_sha256": "22b76c638956372b8c40a960cd08d07f3c1f7eca3eee62c87f004db4dfefffa6",
+      "guided_sha256": "bff16dcf9195dfa110c0b4d662beab07e102fad4d3d2541663d7cfbc93a52ae6",
       "topics": [
         "fold-chain",
         "fold-chain-input",
@@ -40,7 +40,7 @@
       "original": "demos/mechanical-metamaterials.html",
       "original_sha256": "09deba95c965c3820d96e24ab01714a0348358a1046e13094c73420ff0ebcb2a",
       "guided": "demos/guided/mechanical-metamaterials.html",
-      "guided_sha256": "c761e279c42bf0702425e42145124bfbc092aef621d8bd81421de0a2b7ae2df4",
+      "guided_sha256": "3867f1e1c73c8c9a8addd03ab6091d96e9b9d9a5eb0848f67c2e7c3978d494b9",
       "topics": [
         "motif-compare",
         "motif-comparison",
@@ -62,7 +62,7 @@
       "original": "demos/gridlock-city.html",
       "original_sha256": "3b97941328ae194f459ff52f88e019aadf9e63e96e3afa075e1de42f63f4acd8",
       "guided": "demos/guided/gridlock-city.html",
-      "guided_sha256": "83b01fc32dd540433f15a48a01e9b2362ef437438fc62172f22b858dc19fca19",
+      "guided_sha256": "ea177a726b623582a3bf03b205e68a9f1d8e142a288a8c277ae6ccc852ca8d95",
       "topics": [
         "city-actions",
         "city-camera",
