@@ -128,10 +128,11 @@ class SnapshotTests(unittest.TestCase):
         record=idx.lookup(index,"project","math-vizops")[2]
         home=build.render(catalog,astro=True)
         entry=home.split('id="project-math-vizops"',1)[1].split("</article>",1)[0]
-        self.assertEqual(entry.count("data-atlas-snapshot="),3)
-        self.assertLess(entry.index("data-atlas-snapshot="),entry.index('class="record-entry"'))
+        self.assertEqual(entry.count("data-atlas-snapshot="),0)
+        gallery=home.split('id="visual-labs"',1)[1].split('id="contributions"',1)[0]
+        self.assertEqual(gallery.count("data-atlas-snapshot="),3)
         for id in self.m["featured"][:3]:
-            self.assertIn('data-atlas-snapshot="'+id+'"',entry)
+            self.assertIn('data-atlas-snapshot="'+id+'"',gallery)
         page=build.render_record(catalog,index,record,astro=True)
         self.assertEqual(page.count("data-atlas-snapshot="),29)
         self.assertLess(page.index('id="atlas-structures"'),page.index("<!--ASTRO_ISLAND:atlas-->"))

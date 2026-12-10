@@ -264,7 +264,6 @@ def main():
                 for route,key in (
                     ("index.html","register-search"),
                     ("index.html","register-contributions"),
-                    ("index.html","register-groups"),
                     ("records/11.11.html","torus-camera"),
                     ("records/11.12.html","bml-density"),
                     ("records/11.13.html","wake-cycle"),
@@ -274,7 +273,6 @@ def main():
                     ("demos/guided/gridlock-city.html","city-camera"),
                 ):
                     mp.goto(base+"/"+route)
-                    if key=="register-groups": mp.locator("#directory-view>summary").click()
                     no_overflow(mp);help_target_sizes(mp,44)
                     check_help(mp,mp.locator('[data-ped-help="'+key+'"]:visible').first,key,method="tap",dismiss="button")
                 mobile.close()

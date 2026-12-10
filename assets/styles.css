@@ -701,3 +701,15 @@ button:not(.ped-help-trigger),input:not([type=range]):not([type=checkbox]),selec
 .visual-caption {background:var(--surface);color:var(--accent)}
 .register-filters input,.register-filters select {font-family:var(--font)}
 input::placeholder {color:var(--muted)}
+
+/* A numbered index is a navigation list; research content lives in its record. */
+#projects:has(.index-entry) .directory-area {gap:8px;padding:12px 0 4px}
+#projects:has(.index-entry) .area-heading {margin-bottom:0}
+#projects:has(.index-entry) .directory-category {padding:0}
+#projects:has(.index-entry) .category-heading {margin:6px 0 2px}
+#projects .index-entry {padding:0;border:0}
+#projects .index-entry-link {display:grid;grid-template-columns:7ch minmax(0,1fr);align-items:baseline;gap:10px;padding:6px 0;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+#projects .index-entry-link code {color:var(--muted);font-size:.875rem}
+#projects .index-entry-link:hover span,#projects .index-entry-link:focus-visible span {text-decoration:underline}
+.visual-gallery > .atlas-showcase {margin-top:12px}
+@media(max-width:480px){#projects .index-entry-link {min-height:44px;align-content:center;gap:8px}}

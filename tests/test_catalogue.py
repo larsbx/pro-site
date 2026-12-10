@@ -186,6 +186,25 @@ class CatalogueTests(unittest.TestCase):
         text=(ROOT/"index.html").read_text()
         self.assertNotIn('class="case-study"',text)
 
+    def test_index_is_numbered_navigation_only(self):
+        from verify_pedagogy import Document
+        for astro in (False,True):
+            doc=Document(build.render(self.data,astro=astro))
+            section=next(n for n in doc.nodes if n.a.get("id")=="projects")
+            members=[n for n in doc.nodes if section in list(n.parents())]
+            entries=[n for n in members if "index-entry" in n.classes]
+            self.assertEqual(len(entries),len(self.data["projects"]))
+            for p in self.data["projects"]:
+                entry=idx.lookup(self.index,"project",p["id"])[2]
+                node=next(n for n in entries if n.a["id"]=="project-"+p["id"])
+                self.assertEqual(len(node.children),1)
+                link=node.children[0]
+                self.assertEqual(link.tag,"a")
+                self.assertEqual(link.a["id"],entry["id"])
+                self.assertEqual(link.a["href"],"records/"+entry["id"]+".html")
+                self.assertEqual(link.text(),entry["id"]+p["title"])
+            self.assertFalse(any(n.tag in {"img","svg","input","select","button","astro-island"} for n in members))
+
     def test_standalone_structure(self):
         standalone=build.render(self.data,standalone=True)
         site=Markup().parse(standalone)
@@ -226,8 +245,8 @@ class CatalogueTests(unittest.TestCase):
             ds=build.project_visual_ids(p)
             if ds:
                 count+=1
-                self.assertLess(article.index('class="entry-visual"'),article.index('class="record-entry"'))
-                self.assertIn('data-visual-id="'+ds[0]+'" href="records/'+record["id"]+'.html"',article)
+                self.assertNotIn('class="entry-visual"',article)
+                self.assertIn('href="records/'+record["id"]+'.html"',article)
                 self.assertEqual(lead.count('class="entry-visual"'),len(ds))
                 for d in ds:
                     self.assertIn('data-visual-id="'+d+'"',lead)
