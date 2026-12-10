@@ -44,6 +44,7 @@ npm ci
 npm test
 python -m unittest discover -s tests -p 'test_*.py'
 npm run build
+node scripts/build_help_preview.mjs
 python scripts/verify_astro.py
 python scripts/verify_pedagogy.py
 python scripts/build.py --check
