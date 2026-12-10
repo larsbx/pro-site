@@ -47,7 +47,7 @@ function rig(initialSearch="",initialHash="") {
   const areas=["10","20","30"].map(a=>new Node("area-"+a,{dataset:{indexArea:a}}));
   const other=entries.filter(e=>e.kind!=="project").map(e=>new Node("",{dataset:{decimalId:e.id,searchText:e.id+" "+e.title+" "+e.description}}));
   const projectLinks=cards.flatMap(c=>[new Node("",{attrs:{href:"#"+c.id}}),new Node("",{attrs:{href:"#"+c.dataset.decimalId}})]).concat(groups.map(g=>new Node("",{attrs:{href:"#"+g.id}})));
-  for(const e of entries.filter(e=>e.kind==="demo"||["approach","evidence","metadata"].includes(e.target))) {
+  for(const e of entries.filter(e=>e.kind==="demo"||["metadata"].includes(e.target))) {
     const disclosure=get(e.kind==="demo"?"demo-"+e.target:e.target);
     disclosure.isDetails=true;
     get(e.id).detailsParent=disclosure;
@@ -166,6 +166,6 @@ test("compact index retains deep keyword lookup and opens auxiliary records",()=
   r.change("project-search","nonnegative unbounded counters");
   assert.equal(r.cards.filter(c=>!c.hidden).length,1);
   assert.equal(r.get("project-biz-kit").hidden,false);
-  r.projectLinks.find(l=>l.attrs.href==="#evidence").fire("click");
-  assert.equal(r.get("evidence").open,true);
+  r.projectLinks.find(l=>l.attrs.href==="#metadata").fire("click");
+  assert.equal(r.get("metadata").open,true);
 });

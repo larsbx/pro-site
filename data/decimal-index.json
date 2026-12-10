@@ -8,7 +8,7 @@
     {
       "id": "00",
       "title": "Portfolio & evidence",
-      "description": "Orientation, approach and how to interpret the evidence.",
+      "description": "Orientation, project index, contributions and research resources.",
       "categories": [
         {
           "id": "01",
@@ -29,13 +29,6 @@
               "description": "Browse and search the numbered public project records."
             },
             {
-              "id": "01.13",
-              "kind": "section",
-              "target": "approach",
-              "title": "Approach",
-              "description": "Explicit definitions, reproducibility and independent authority."
-            },
-            {
               "id": "01.14",
               "kind": "section",
               "target": "contributions",
@@ -48,13 +41,6 @@
           "id": "02",
           "title": "Evidence policy",
           "entries": [
-            {
-              "id": "02.11",
-              "kind": "section",
-              "target": "evidence",
-              "title": "Research maturity",
-              "description": "Interpret formal results, finite certificates, tests, prototypes and drafts."
-            },
             {
               "id": "02.12",
               "kind": "section",

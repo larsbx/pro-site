@@ -269,7 +269,7 @@ python3 tests/pedagogy_browser.py
 
 Open `review/portfolio-pedagogy-preview.html` locally for a single-file
 interactive review with all four scientific islands and the three guided
-labs. The real Astro home retains its three visible-hydrated live islands;
+labs. The real Astro home retains its three load-hydrated live islands;
 both existing atlas record routes remain. To inspect the full routed build
 without a deployment, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory dist`.
 The review embeds local data and software; optional source links are not

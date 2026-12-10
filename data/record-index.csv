@@ -1,9 +1,7 @@
 id,area,category,kind,title,target,relative_url,description
 01.11,00–09 Portfolio & evidence,01 Portfolio guide,section,Welcome,welcome,#welcome,Who I am and how to navigate the research register.
 01.12,00–09 Portfolio & evidence,01 Portfolio guide,section,Master index,projects,#projects,Browse and search the numbered public project records.
-01.13,00–09 Portfolio & evidence,01 Portfolio guide,section,Approach,approach,#approach,"Explicit definitions, reproducibility and independent authority."
 01.14,00–09 Portfolio & evidence,01 Portfolio guide,section,Selected contributions,contributions,#contributions,"Source-bound project contributions, separating results, counterexamples, finite evidence, synthesis and research artifacts."
-02.11,00–09 Portfolio & evidence,02 Evidence policy,section,Research maturity,evidence,#evidence,"Interpret formal results, finite certificates, tests, prototypes and drafts."
 02.12,00–09 Portfolio & evidence,02 Evidence policy,section,Download the register,metadata,#metadata,"Machine-readable data, permanent IDs, pinned source identities and schemas."
 02.13,00–09 Portfolio & evidence,02 Evidence policy,section,Glossary & terminology,glossary,glossary.html,"Definitions, local meanings, origin classification and terminology audit."
 02.14,00–09 Portfolio & evidence,02 Evidence policy,section,Certified finite normalization,normalization,normalization.html,"Why finite normalization matters, how certificates work, and where the methodology appears in the portfolio."
