@@ -14,3 +14,7 @@ dist/
 .torus-review/
 .torus-bundle-*/
 review/
+# Owner state is private and must never be committed.
+owner/owner-state.json
+owner/owner-state.json.tmp
+owner/.env

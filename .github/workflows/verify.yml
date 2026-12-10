@@ -28,3 +28,15 @@ jobs:
       - run: python3 scripts/verify_pedagogy.py
       - run: python3 scripts/build.py --check
       - run: node scripts/visual_previews.js --check
+      - name: Verify owner service
+        working-directory: owner
+        run: |
+          npm ci
+          npm test
+      - name: Install browser verification dependencies
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Verify real passkey ceremony in virtual authenticator
+        working-directory: owner
+        run: python3 test/browser_check.py
