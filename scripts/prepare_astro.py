@@ -30,7 +30,7 @@ public=ROOT/".astro-public"
 for dir in ("assets","data","demos"):
     (public/dir).mkdir(parents=True,exist_ok=True)
     for f in (ROOT/dir).iterdir():
-        if f.is_file() and f.suffix in {".js",".css",".svg",".json",".csv",".html"} and f.name!="package.json":
+        if f.is_file() and f.suffix in {".js",".css",".svg",".json",".csv",".html",".mp3"} and f.name!="package.json":
             shutil.copyfile(f,public/dir/f.name)
 # Stage the exact manifest-bound picture inventory. Never copy arbitrary
 # nested files from the repository or its source vendors into the Site.
