@@ -567,7 +567,7 @@ def document(data,index,body,*,current=None,standalone=False):
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="{esc(home)}"><span class="brand-mark" aria-hidden="true">LB</span><span><strong>{esc(profile["name"])}</strong></span></a>
+    <a class="brand" href="{esc(home)}"><span class="brand-mark" aria-hidden="true">OW</span><span><strong>Open Workspace</strong></span></a>
     <nav class="header-links" aria-label="Primary links"><a href="{esc(index_href)}">Index</a><a href="{esc(register_href)}">Registers</a><a href="{esc(lab_href)}">Labs</a><a href="{esc(glossary_href)}">Glossary</a></nav>
     <form class="site-search" id="site-search-form" role="search" action="{esc(action)}" method="get" data-enhance hidden>
       <label class="visually-hidden" for="{search_id}">Search workspace by ID or keyword</label>
