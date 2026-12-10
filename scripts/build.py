@@ -28,6 +28,7 @@ import audit_terminology as terminology
 import atlas_gallery
 import workspace_register as workspace
 import workspace_search as uxsearch
+import journal
 import theorems as th
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -309,6 +310,8 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
         <div class="source-meta"><span>{esc(kind_display[source["kind"]])}</span><code title="{esc(source["revision"])}">{esc(source["revision"][:12])}</code>{blob}{state}</div>
         <p class="source-note">{linked(source["note"])}</p></li>""")
     index=idx.load_index()
+    journal_id=idx.lookup(index,"project",p["id"])[2]["id"]
+    def jpart(part):return f' data-journal-key="{esc(journal_id+":"+part)}"'
     demos=[]
     for d in p["demos"]:
         if full and d in project_visual_ids(p): continue  # Already linked by the lead visual.
@@ -318,10 +321,10 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
     demo_block=f'<div class="lab-links" aria-label="Related demonstrations">{"".join(demos)}</div>' if demos else ""
     contribution=p["contribution"]
     result_sources="".join(outside(src[s]["url"],"Source" if len(contribution["sources"])==1 else f"Source {i+1}") for i,s in enumerate(contribution["sources"]))
-    details=f"""<{h}>Overview</{h}><div class="case-copy">{overview}</div>
+    details=f"""<{h}{jpart("overview")}>Overview</{h}><div class="case-copy">{overview}</div>
       <{h}>Evidence</{h}><ol class="claims">{''.join(claims)}</ol>
-      <aside class="boundary"><{h}>Limits</{h}><p>{boundary}</p></aside>
-      <aside class="next"><{h}>Next</{h}><p>{next_step}</p></aside>
+      <aside class="boundary"{jpart("limits")}><{h}>Limits</{h}><p>{boundary}</p></aside>
+      <aside class="next"{jpart("next")}><{h}>Next</{h}><p>{next_step}</p></aside>
       <ul class="tags" aria-label="Methods">{tags}</ul>"""
     glossary_href="#glossary" if standalone else prefix+"glossary.html?project="+p["id"]
     context=f' data-glossary-context="{esc(p["id"])}"' if standalone else ""
@@ -329,14 +332,14 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
     theorem_section=th.section(p["id"],heading=h,child_heading=ch)
     theorem_section=("\n      "+theorem_section) if theorem_section else ""
     return f"""<div class="case-content">
-      <div class="project-result"{' id="project-result"' if full else ''}><span class="contribution-kind">{esc(CONTRIBUTION_KINDS[contribution["kind"]])}</span><{h} class="contribution-title">{linked(contribution["title"])}</{h}><strong>{highlight}</strong><div class="evidence-links">{result_sources}</div></div>
+      <div class="project-result"{' id="project-result"' if full else ''}{jpart("result")}><span class="contribution-kind">{esc(CONTRIBUTION_KINDS[contribution["kind"]])}</span><{h} class="contribution-title">{linked(contribution["title"])}</{h}><strong>{highlight}</strong><div class="evidence-links">{result_sources}</div></div>
       <p class="project-limit"><strong>Scope:</strong> {scope_note}</p>{theorem_section}
       <p class="glossary-record-link"><a href="{esc(glossary_href)}"{context}>Project terminology</a></p>
       {method_link}
       {demo_block}
       <div class="card-source-foot">{outside('https://github.com/'+p['repo'],'Repository')}<code title="Inspected public {esc(p['source_branch'])}: {esc(p['revision'])}">{esc(p['revision'][:8])}</code></div>
-      <details class="sources-details evidence-details"><summary>Evidence ({len(p["claims"])})</summary><div class="case-content evidence-content">{details}</div></details>
-      <details class="sources-details"><summary>Sources ({len(p["sources"])})</summary><ul class="source-list">{''.join(source_entries)}</ul></details>
+      <details class="sources-details evidence-details"{jpart("evidence")}><summary>Evidence ({len(p["claims"])})</summary><div class="case-content evidence-content">{details}</div></details>
+      <details class="sources-details"{jpart("sources")}><summary>Sources ({len(p["sources"])})</summary><ul class="source-list">{''.join(source_entries)}</ul></details>
     </div>"""
 
 
@@ -546,6 +549,12 @@ def document(data,index,body,*,current=None,standalone=False):
             script+=f'<script defer src="{prefix}assets/theorems.js"></script>'
         metadata=prefix+"data/projects.json"
         script+=f'<script defer src="{prefix}assets/workspace-search-index.js"></script><script defer src="{prefix}assets/workspace-ux.js"></script>'
+    if standalone:
+        style+="<style>"+(ROOT/"assets/journal.css").read_text()+"</style>"
+        script+="<script>"+journal.script(data,index)+(ROOT/"assets/journal.js").read_text()+"</script>"
+    else:
+        style+=f'<link rel="stylesheet" href="{prefix}assets/journal.css">'
+        script+=f'<script defer src="{prefix}assets/journal-index.js"></script><script defer src="{prefix}assets/journal.js"></script>'
     tree=nav_tree(index,data,prefix=prefix,current=current,standalone=standalone)
     return "\n".join(line.rstrip() for line in f"""<!doctype html>
 <!-- Generated by scripts/build.py. Public evidence snapshot {esc(profile['snapshot'])}. -->
@@ -597,7 +606,7 @@ def notes_section(data,index,*,standalone=False):
     reviewed=len(validate_coverage(data)["entries"])
     link=lambda path: data_uri(ROOT/path) if standalone else path
     return f"""
-    <section class="reading-section notes-section" aria-labelledby="notes-title">
+    <section class="reading-section notes-section" id="workspace-notes" aria-labelledby="notes-title">
       <div class="area-heading"><span class="area-code">00–09</span><h2 id="notes-title">Notes</h2></div>
       <span id="category-02" class="anchor-alias"></span>
       <span id="approach" class="anchor-alias"></span><span id="01.13" class="anchor-alias"></span>
@@ -607,6 +616,7 @@ def notes_section(data,index,*,standalone=False):
           <div class="ped-inline"><p>{len(projects)} projects from {reviewed} public repositories · {sum(len(p["claims"]) for p in projects)} claims · {source_count} sources</p>{ped.trigger("register-data")}</div>
           <ul class="metadata-links" {ped.describe("register-data")}>
             <li><a href="{esc(link('data/projects.json'))}" download="projects.json">Projects (JSON)</a></li>
+            <li><a href="{esc(link('data/journal.json'))}" download="journal.json">Published journal (JSON)</a></li>
             <li><a href="{esc(link('data/projects.schema.json'))}" download="projects.schema.json">Project schema (JSON)</a></li>
             <li><a href="{esc(link('data/repository-coverage.json'))}" download="repository-coverage.json">Repository coverage (JSON)</a></li>
             <li><a href="{esc(link('data/decimal-index.json'))}" download="decimal-index.json">Index (JSON)</a></li>
@@ -738,7 +748,7 @@ def render_record(data,index,entry,*,astro=False):
         <div class="record-status">{badge(p["maturity"],mats)}</div>
         <nav class="record-jumps" aria-label="Project shortcuts">{'<a href="#project-visuals">Explore</a>' if project_visual_ids(p) else ''}<a href="#project-result">Results</a><a href="../workspace.html?project={esc(p['id'])}#obligation-register">Next steps</a></nav>
       </header>
-      <div id="project-visuals">{record_visuals(p,astro=astro)}</div>
+      <div id="project-visuals"{(' data-journal-key="'+esc(e["id"])+':visuals"') if project_visual_ids(p) else ''}>{record_visuals(p,astro=astro)}</div>
       {case_body(p,data,prefix="../",full=True)}
     </article>
     <nav class="record-neighbors" aria-label="Adjacent records">{"".join(siblings)}</nav>"""
@@ -774,6 +784,7 @@ def main():
     products={ROOT/"index.html":render(data),ROOT/"data/project-index.csv":render_csv(data),ROOT/"data/record-index.csv":render_register_csv(data,index)}
     products[ROOT/"workspace.html"]=render_workspace(data,index)
     products[ROOT/"assets/workspace-search-index.js"]=uxsearch.script(data,index)
+    products[ROOT/"assets/journal-index.js"]=journal.script(data,index)
     products[ROOT/"glossary.html"]=render_glossary(data,index)
     products[ROOT/"normalization.html"]=render_normalization(data,index)
     products[ROOT/"data/workspace-register.json"]=workspace.canonical(workspace.build(data))
