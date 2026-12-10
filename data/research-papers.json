@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "papers": [
+    {
+      "id": "psc-determinant-two",
+      "project": "pisot",
+      "theorem_id": "T-pisot-family-spectrum",
+      "title": "Pure Discrete Spectrum for a Determinant-Two Family of Pisot Substitutions",
+      "author": "Lars Bendixen",
+      "date": "2026-12-10",
+      "status": "manuscript-review-pending",
+      "pages": 17,
+      "source_revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
+      "files": [
+        {
+          "kind": "pdf",
+          "path": "papers/psc/PSC-determinant-two.pdf",
+          "sha256": "02a4e69d1ecca1342e5354b6ceded55d680948d552cedc826d7bf9cdb5b20d7c"
+        },
+        {
+          "kind": "latex",
+          "path": "papers/psc/PSC-determinant-two.tex",
+          "sha256": "b8bd8bd6ffdf92328649e99308189f4d40712d76af5595dd7dc69a9f9233a432"
+        },
+        {
+          "kind": "replay",
+          "path": "papers/psc/PSC-certificate-replay.py",
+          "sha256": "cbcf92f6940bfc264efabf8dad6c28a0a50576b6973cb1fced16c27a02ddfd04"
+        }
+      ]
+    }
+  ]
+}

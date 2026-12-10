@@ -6,6 +6,7 @@ import subprocess
 import sys
 import build,portfolio_index as idx
 import atlas_gallery
+import research_papers
 
 ROOT=Path(__file__).resolve().parent.parent
 # Reproduce the pinned TeX compiler output before staging HTML. The separate
@@ -32,6 +33,8 @@ for dir in ("assets","data","demos"):
     for f in (ROOT/dir).iterdir():
         if f.is_file() and f.suffix in {".js",".css",".svg",".json",".csv",".html",".mp3"} and f.name!="package.json":
             shutil.copyfile(f,public/dir/f.name)
+# Explicit byte-bound public research manuscript assets.
+research_papers.stage(public)
 # Stage the exact manifest-bound picture inventory. Never copy arbitrary
 # nested files from the repository or its source vendors into the Site.
 gallery=atlas_gallery.manifest()

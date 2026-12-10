@@ -78,3 +78,7 @@
 .psc-featured li { min-width:0; overflow-wrap:anywhere; }
 .theorem-motivation,.theorem-mechanism { margin:0; line-height:1.55; font-size:.91rem; }
 .theorem-statement[data-featured-rank] { border-left-width:4px; }
+
+/* One document reference, under its own proof-ladder result. */
+.research-paper {margin:0 0 1rem;padding:0.3rem 0.8rem;border-left:2px solid var(--line);min-width:0;overflow-wrap:anywhere}
+.research-paper p {margin:0.25rem 0;line-height:1.45}

@@ -329,7 +329,7 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
     glossary_href="#glossary" if standalone else prefix+"glossary.html#glossary?project="+p["id"]
     context=f' data-glossary-context="{esc(p["id"])}"' if standalone else ""
     method_link=(f'<p class="glossary-record-link"><a href="{("#normalization" if standalone else prefix+"normalization.html")}">02.14 · Normalization methodology</a></p>' if p["id"] in norm.PROJECTS else "")
-    theorem_section=th.section(p["id"],heading=h,child_heading=ch)
+    theorem_section=th.section(p["id"],heading=h,child_heading=ch,paper_prefix=prefix if full and not standalone else None)
     theorem_section=("\n      "+theorem_section) if theorem_section else ""
     return f"""<div class="case-content">
       <div class="project-result"{' id="project-result"' if full else ''}{jpart("result")}><span class="contribution-kind">{esc(CONTRIBUTION_KINDS[contribution["kind"]])}</span><{h} class="contribution-title">{linked(contribution["title"])}</{h}><strong>{highlight}</strong><div class="evidence-links">{result_sources}</div></div>
