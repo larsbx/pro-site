@@ -529,7 +529,7 @@ def document(data,index,body,*,current=None,standalone=False):
     has_theorems='data-theorem-statement=' in body
     theorem_dialog="\n"+th.dialog_shell() if has_theorems else ""
     if standalone:
-        style="<style>\n"+(ROOT/"assets/styles.css").read_text()+"\n</style>"+ped.inline_css()+"<style>\n"+(ROOT/"assets/glossary.css").read_text()+"\n</style>"
+        style="<style>\n"+(ROOT/"assets/fold-theme.css").read_text()+"\n</style><style>\n"+(ROOT/"assets/styles.css").read_text()+"\n</style>"+ped.inline_css()+"<style>\n"+(ROOT/"assets/glossary.css").read_text()+"\n</style>"
         script="<script>\n"+(ROOT/"assets/models.js").read_text()+"\n</script>\n<script>\n"+(ROOT/"assets/site.js").read_text()+"\n</script>"+ped.inline_script()
         if has_glossary: script+="<script>\n"+(ROOT/"assets/glossary.js").read_text()+"\n</script>"
         if has_theorems:
@@ -538,7 +538,7 @@ def document(data,index,body,*,current=None,standalone=False):
         metadata=data_uri(CATALOG)
         script+="<script>"+uxsearch.script(data,index,standalone=True)+"</script><script>"+(ROOT/"assets/workspace-ux.js").read_text()+"</script>"
     else:
-        style=f'<link rel="stylesheet" href="{prefix}assets/styles.css"><link rel="stylesheet" href="{prefix}assets/pedagogy.css"><link rel="stylesheet" href="{prefix}assets/glossary.css"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">'
+        style=f'<link rel="stylesheet" href="{prefix}assets/fold-theme.css"><link rel="stylesheet" href="{prefix}assets/styles.css"><link rel="stylesheet" href="{prefix}assets/pedagogy.css"><link rel="stylesheet" href="{prefix}assets/glossary.css"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">'
         script=f'<script defer src="{prefix}assets/models.js"></script><script defer src="{prefix}assets/site.js"></script><script defer src="{prefix}assets/pedagogy.js"></script>'
         if has_glossary: script+=f'<script defer src="{prefix}assets/glossary.js"></script>'
         if has_theorems:
@@ -556,7 +556,7 @@ def document(data,index,body,*,current=None,standalone=False):
 <meta name="description" content="{esc(profile['bio'] if current is None else profile['description'])}">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f5f7f3">
+<meta name="theme-color" content="#f5f5f0">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(profile['bio'] if current is None else profile['description'])}">
 <meta property="og:type" content="website">

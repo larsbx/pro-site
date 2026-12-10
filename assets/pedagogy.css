@@ -1,6 +1,6 @@
 /* Local, shared help: all content is hidden until requested. The 18px glyph
    has its own generous hit target. Never rely on hover or a browser title. */
-:root{--ped-help-ink:#315e4f;--ped-help-focus:#126359;--ped-help-surface:#fff;--ped-help-line:#b7cbbb;--ped-help-copy:#263d34;--ped-help-muted:#506b5d;--ped-target:32px}
+:root{--ped-help-ink:var(--ow-link,#485883);--ped-help-focus:var(--ow-crease,#5d6c9e);--ped-help-surface:var(--ow-sheet,#fffffb);--ped-help-line:var(--ow-rule,#d9dbe3);--ped-help-copy:var(--ow-ink,#1c2747);--ped-help-muted:var(--ow-muted,#56607d);--ped-target:32px}
 button.ped-help-trigger{display:none!important}
 html.ped-help-ready button.ped-help-trigger{
   display:inline-grid!important;place-items:center;flex:none;position:relative;
@@ -20,7 +20,7 @@ button.ped-help-trigger:focus-visible,.ped-help-close:focus-visible{
   outline:2px solid var(--ped-help-focus)!important;outline-offset:2px!important
 }
 @media(hover:hover) and (pointer:fine){
-  button.ped-help-trigger:hover .ped-help-glyph{border-color:var(--ped-help-focus);background:#e8f0e9}
+  button.ped-help-trigger:hover .ped-help-glyph{border-color:var(--ped-help-focus);background:var(--ow-kami-soft,#f6e7a6)}
 }
 .ped-inline,.ped-action,.ped-field,.ped-label-row{display:flex;align-items:center;gap:3px;min-width:0;max-width:100%}
 .ped-action{display:inline-flex;flex-wrap:nowrap}
@@ -33,7 +33,7 @@ button.ped-help-trigger:focus-visible,.ped-help-close:focus-visible{
 .ped-visual>button.ped-help-trigger,.ped-disclosure>button.ped-help-trigger,.ped-corner>button.ped-help-trigger{
   position:absolute!important;z-index:2;inset-block-start:2px;inset-inline-end:2px
 }
-.ped-visual>button.ped-help-trigger .ped-help-glyph{background:#fff}
+.ped-visual>button.ped-help-trigger .ped-help-glyph{background:var(--ped-help-surface)}
 .ped-disclosure,.ped-corner{position:relative;min-width:0}
 html.ped-help-ready .ped-disclosure>details>summary{padding-inline-end:calc(var(--ped-target) + 6px)}
 html.ped-help-ready .ped-corner{padding-inline-end:calc(var(--ped-target) + 4px)}
@@ -47,11 +47,11 @@ html.ped-help-ready .ped-corner{padding-inline-end:calc(var(--ped-target) + 4px)
   width:min(340px,calc(100% - 24px));max-width:calc(100% - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);
   overflow:auto;overscroll-behavior:contain;padding:14px;border:1px solid var(--ped-help-line);
   border-radius:9px;background:var(--ped-help-surface);color:var(--ped-help-copy);
-  box-shadow:0 10px 28px #143b3029;line-height:1.5;text-align:start;
+  box-shadow:0 10px 28px #11151f29;line-height:1.5;text-align:start;
   font:400 15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  color-scheme:light
+  color-scheme:light dark
 }
-.ped-help-dialog::backdrop{background:#172b221b}
+.ped-help-dialog::backdrop{background:#11151f1b}
 .ped-help-dialog .ped-help-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin-bottom:10px;position:sticky;top:0;z-index:1;background:var(--ped-help-surface)}
 .ped-help-dialog #ped-help-title{margin:0;min-width:0;overflow-wrap:anywhere;font:700 17px/1.3 system-ui,sans-serif;color:var(--ped-help-copy)}
 .ped-help-dialog .ped-help-close{
@@ -71,7 +71,7 @@ html.ped-help-ready .ped-corner{padding-inline-end:calc(var(--ped-target) + 4px)
 .ped-help-dialog .ped-help-terms{border-top:1px solid var(--ped-help-line);margin-top:12px}
 .ped-help-dialog .ped-help-terms>summary{min-height:var(--ped-target);padding:7px 0;font:680 13px/1.5 system-ui,sans-serif;color:var(--ped-help-ink);cursor:pointer;overflow-wrap:anywhere}
 .ped-help-dialog .ped-help-terms>summary:focus-visible{outline:2px solid var(--ped-help-focus);outline-offset:2px}
-.ped-help-dialog .ped-term{border-bottom:1px solid #dde5df;min-width:0}
+.ped-help-dialog .ped-term{border-bottom:1px solid var(--ped-help-line);min-width:0}
 .ped-help-dialog .ped-term summary{color:var(--ped-help-ink);font:650 14px/1.4 system-ui,sans-serif;padding:9px 0;min-height:44px;overflow-wrap:anywhere;cursor:pointer}
 .ped-help-dialog .ped-term summary span{display:block;padding-inline-start:13px;font:400 12px/1.5 system-ui,sans-serif;color:var(--ped-help-muted)}
 .ped-help-dialog .ped-term>div{padding:2px 5px 12px 13px}

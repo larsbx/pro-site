@@ -24,12 +24,13 @@ if(scripts.length!==1||styles.length!==1||assets.length!==2||scripts[0].imports.
 const js=scripts[0].code.replace(/<\/script/gi,"<\\/script");
 const css=String(styles[0].source).replace(/<\/style/gi,"<\\/style");
 const helpShell=execFileSync("python3",[root+"/scripts/pedagogy.py","atlas-"],{encoding:"utf8"});
+const themeCss=readFileSync(root+"/assets/fold-theme.css","utf8");
 const helpCss=readFileSync(root+"/assets/pedagogy.css","utf8");
 const helpJs=readFileSync(root+"/assets/pedagogy.js","utf8").replace(/<\/script/gi,"<\\/script");
 const poster=readFileSync(root+"/src/generated/atlas-poster.svg","utf8");
 const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Ray address atlas | Lars Bendixen</title><style>'+
-'*{box-sizing:border-box}body{margin:0;background:#f8faf7;color:#24362f;font:1rem/1.42 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}'+
-'a{color:#126359}main{max-width:920px;margin:0 auto;padding:20px clamp(10px,3vw,25px) 30px;min-width:0}svg{display:block;max-width:100%;height:auto}button,input,select{font:inherit}p,h2,h3{margin:0}'+css+helpCss+
+'*{box-sizing:border-box}:root{color-scheme:light dark}body{margin:0;background:var(--ow-paper);color:var(--ow-ink);font:1rem/1.55 var(--ow-body)}'+
+'a{color:var(--ow-link)}main{max-width:920px;margin:0 auto;padding:20px clamp(10px,3vw,25px) 30px;min-width:0}svg{display:block;max-width:100%;height:auto}button,input,select{font:inherit}p,h2,h3{margin:0}h2,h3{font-family:var(--ow-display)}'+themeCss+css+helpCss+
 '</style></head><body><main id="atlas-preview-root"><h2>Ray address atlas</h2>'+poster+'<p>Archived numerical placement and exact separator graph. Enable JavaScript to inspect the source rows.</p></main>'+helpShell+'<script>'+helpJs+'</script><script>'+js+'</script></body></html>';
 mkdirSync(dirname(target),{recursive:true});
 writeFileSync(target,html);

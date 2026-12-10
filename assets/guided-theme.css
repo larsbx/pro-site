@@ -1,0 +1,56 @@
+/* Presentation-only layer on guided imported labs. Original model HTML,
+   scripts and scientific drawing palettes remain byte-pinned. */
+:root:has(#focus-drawing),:root:has(.cab) {color-scheme:light dark}
+:root:has(#focus-drawing) {
+ --ink:var(--ow-ink);--muted:var(--ow-muted);--paper:var(--ow-paper);
+ --card:var(--ow-sheet);--line:var(--ow-rule);--accent:var(--ow-link);--soft:var(--ow-soft);
+ --warn:var(--ow-explore);--bad:var(--ow-point);
+}
+:root:has(#focus-drawing) body {font-family:var(--ow-body);background:var(--ow-paper)}
+:root:has(#focus-drawing) header {background:var(--ow-paper);color:var(--ow-ink);border-bottom:1px solid var(--ow-rule)}
+:root:has(#focus-drawing) header p,:root:has(#focus-drawing) header .eyebrow {color:var(--ow-muted)}
+:root:has(#focus-drawing) header .status {color:var(--ow-ok);border-color:var(--ow-ok);font-family:var(--ow-mono)}
+:root:has(#focus-drawing) h1,:root:has(#focus-drawing) h2,:root:has(#focus-drawing) h3 {font-family:var(--ow-display);letter-spacing:0}
+:root:has(#focus-drawing) .panel {border-radius:var(--ow-panel-radius)}
+:root:has(#focus-drawing) :is(button,select) {background:var(--ow-sheet);color:var(--ow-ink);border-color:var(--ow-rule);border-radius:var(--ow-control-radius)}
+:root:has(#focus-drawing) :is(button.primary,.motif[aria-pressed="true"]) {background:var(--ow-kami-soft);color:var(--ow-ink);border-color:var(--ow-ink)}
+:root:has(#focus-drawing) :is(button,input,select,a):focus-visible {outline-color:var(--ow-crease)}
+:root:has(#focus-drawing) input {accent-color:var(--ow-crease)}
+:root:has(#focus-drawing) .metric-box,:root:has(#focus-drawing) .research article {background:var(--ow-soft)}
+:root:has(#focus-drawing) .metric-box .value,:root:has(#focus-drawing) output {font-family:var(--ow-mono)}
+:root:has(#focus-drawing) .motif svg,:root:has(#focus-drawing) .canvas-area {background:var(--ow-plot-paper)}
+:root:has(#focus-drawing) th {background:var(--ow-soft);color:var(--ow-muted)}
+:root:has(#focus-drawing) th,:root:has(#focus-drawing) td {border-color:var(--ow-rule)}
+:root:has(#focus-drawing) :is(.tag,.note) {background:var(--ow-warn-soft);color:var(--ow-explore);border-color:var(--ow-explore)}
+:root:has(#focus-drawing) :is(.tag.ok,.note.ok) {background:var(--ow-ok-soft);color:var(--ow-ok);border-color:var(--ow-ok)}
+:root:has(#focus-drawing) :is(.tag.fail,.note.fail) {background:var(--ow-error-soft);color:var(--ow-point);border-color:var(--ow-point)}
+:root:has(#focus-drawing) td.pass {color:var(--ow-ok)}
+:root:has(#focus-drawing) td.fail {color:var(--ow-point)}
+:root:has(#focus-drawing) a {color:var(--ow-link)}
+
+/* City retains its actual arcade map and vehicle colors; only surrounding
+   controls, notebook panels, status readouts and typography are themed. */
+:root:has(.cab) {
+ --void:var(--ow-paper);--panel:var(--ow-sheet);--ink:var(--ow-ink);--dim:var(--ow-muted);
+}
+:root:has(.cab) body {font-family:var(--ow-body)}
+:root:has(.cab) h1 {font:700 clamp(30px,5vw,46px)/1.1 var(--ow-display);color:var(--ow-ink);letter-spacing:0;text-shadow:none}
+:root:has(.cab) h1 small {font:12px/1.5 var(--ow-mono);color:var(--ow-muted);letter-spacing:.06em}
+:root:has(.cab) :is(button,select,input) {font:14px/1.35 var(--ow-body)}
+:root:has(.cab) :is(button,select,input[type=number],input[type=text]) {background:var(--ow-sheet);border:1px solid var(--ow-rule);color:var(--ow-ink);border-radius:var(--ow-control-radius)}
+:root:has(.cab) button:hover {background:var(--ow-soft);color:var(--ow-ink);border-color:var(--ow-crease)}
+:root:has(.cab) body[data-mode="city"] [data-mode="city"],:root:has(.cab) body[data-mode="lab"] [data-mode="lab"] {background:var(--ow-kami-soft);color:var(--ow-ink);border-color:var(--ow-ink)}
+:root:has(.cab) #stage {background:#050510;border:1px solid var(--ow-rule);border-radius:var(--ow-panel-radius)}
+:root:has(.cab) :is(.panel,.window,.stats) {border:1px solid var(--ow-rule);border-radius:var(--ow-panel-radius);background:var(--ow-sheet)}
+:root:has(.cab) .stats {gap:1px;background:var(--ow-rule);overflow:hidden;font-family:var(--ow-mono)}
+:root:has(.cab) .stats b {font:600 17px var(--ow-mono)}
+:root:has(.cab) .stats div[data-alert="true"] b {color:var(--ow-point)}
+:root:has(.cab) :is(.panel h2,.window h3) {font:700 21px/1.3 var(--ow-display);color:var(--ow-ink);letter-spacing:0}
+:root:has(.cab) :is(.bar-ctl,.row output,dl.readout dt,kbd,#place) {font-family:var(--ow-mono);color:var(--ow-muted)}
+:root:has(.cab) :is(.bar-ctl output,.row output,dl.readout b) {color:var(--ow-link)}
+:root:has(.cab) #find-msg {color:var(--ow-explore)}
+:root:has(.cab) input {accent-color:var(--ow-crease)}
+:root:has(.cab) :is(button,select,input):focus-visible {outline-color:var(--ow-crease)}
+:root:has(.cab) footer {border-top:1px solid var(--ow-rule)}
+:root:has(.cab) a {color:var(--ow-link)}
+:root:has(.cab) .ped-help-glyph,:root:has(.cab) .ped-help-dialog .ped-help-glyph {background:var(--ped-help-surface);color:var(--ped-help-ink);border-color:var(--ped-help-line)}

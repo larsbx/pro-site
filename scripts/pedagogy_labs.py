@@ -70,11 +70,10 @@ LAB_CSS="""/* Generated guide layout, not model CSS. */
 .ped-help-ready .heading-row .ped-help-trigger{margin-inline-start:auto!important}
 .ped-help-ready .view-switch{flex-wrap:wrap}
 .ped-help-ready .ped-help-line{min-height:var(--ped-target)}
-/* The dark arcade's diagrams keep their original theme; the help card is a
-   readable light surface consistent with the rest of the portfolio. */
-body[data-mode] .ped-help-glyph{background:#10102b;color:#e8e6ff;border-color:#9896c8}
-body[data-mode] .ped-help-dialog .ped-help-glyph{background:#fff;color:#315e4f}
-body[data-mode] .ped-help-trigger:focus-visible{outline-color:#ffd23f!important}
+/* The arcade map retains its source colors; guide surfaces use notebook tokens. */
+body[data-mode] .ped-help-glyph{background:var(--ped-help-surface);color:var(--ped-help-ink);border-color:var(--ped-help-line)}
+body[data-mode] .ped-help-dialog .ped-help-glyph{background:var(--ped-help-surface);color:var(--ped-help-ink)}
+body[data-mode] .ped-help-trigger:focus-visible{outline-color:var(--ow-crease)!important}
 body[data-mode] .row + .ped-help-line{margin-block:-9px -6px}
 /* The source's evidence windows have a floating sticky Close control.
    Give the heading/help its own formatting context so the targets do not
@@ -94,7 +93,7 @@ def sha(content):
 def products():
     existing=json.loads((ROOT/"data/demo-provenance.json").read_text())["demos"]
     out={}
-    receipt={"schema_version":1,"adaptation":"Presentation-only pedagogical help and embedded terminology; original scripts and model bytes retained.","original_manifest":"data/demo-provenance.json","component_inputs":{p:sha((ROOT/p).read_bytes()) for p in ("assets/pedagogy.json","assets/pedagogy.js","assets/pedagogy.css","scripts/pedagogy.py","scripts/pedagogy_labs.py","scripts/glossary.py","data/glossary.json","data/help-glossary.json")},"demos":[]}
+    receipt={"schema_version":1,"adaptation":"Presentation-only notebook theme, pedagogical help and embedded terminology; original scripts and model bytes retained.","original_manifest":"data/demo-provenance.json","component_inputs":{p:sha((ROOT/p).read_bytes()) for p in ("assets/pedagogy.json","assets/pedagogy.js","assets/pedagogy.css","assets/fold-theme.css","assets/guided-theme.css","scripts/pedagogy.py","scripts/pedagogy_labs.py","scripts/glossary.py","data/glossary.json","data/help-glossary.json")},"demos":[]}
     for original in existing:
         source=ROOT/original["path"]
         raw=source.read_bytes()
@@ -104,7 +103,9 @@ def products():
         # Inline only local, authored help code. The pinned lab scripts run
         # unchanged, then the recipe decorates their public document.
         recipe_json=json.dumps(recipe,ensure_ascii=False).replace("<","\\u003c")
+        theme=(ROOT/"assets/fold-theme.css").read_text()+(ROOT/"assets/guided-theme.css").read_text()
         injection=("\n<!-- Generated pedagogical presentation; original lab retained separately. -->\n"+
+            "<style>"+theme+"</style>"+
             ped.inline_css()+"<style>"+LAB_CSS+"</style>"+ped.shell(keys)+ped.inline_script()+
             "<script>window.PortfolioPedagogy?.decorate("+recipe_json+");</script>\n").encode()
         assert raw.count(b"</body>")==1,source
