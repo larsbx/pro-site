@@ -9,7 +9,7 @@ const owner={"oai-authenticated-user-id":"authenticated","oai-authenticated-user
 test("persistent element overlays require owner, exact manifest and current revision",async()=>{
   const sql=new DatabaseSync(":memory:");sql.exec(readFileSync(new URL("../drizzle/0001_element_edits.sql",import.meta.url),"utf8"));
   const env={BLOG_OWNER_EMAIL:"owner@example.test",BLOG_DB:{prepare(query){const p=sql.prepare(query);return {bind(...args){return {async all(){return {results:p.all(...args)}},async first(){return p.get(...args)||null},async run(){return {meta:p.run(...args)}}}}}}},ASSETS:{async fetch(r){return new URL(r.url).pathname===manifestPath(page)?Response.json({page,elements}):new Response("missing",{status:404});}}};
-  const request=(method,headers={},body)=>editHandler(new Request(host+"/api/elements"+(method==="GET"?"?page="+encodeURIComponent(page):""),{method,headers:{...(method==="POST"?{origin:host,"content-type":"application/json"}:{}),...headers},body:body===undefined?undefined:JSON.stringify(body)}),env);
+  const request=(method,headers={},body)=>editHandler(new Request(host+"/api/elements"+(method==="GET"?page:""),{method,headers:{...(method==="POST"?{origin:host,"content-type":"application/json"}:{}),...headers},body:body===undefined?undefined:JSON.stringify(body)}),env);
   const entry={page,id,baseline:base,revision:0,changes:{"text:0":"New display",href:"https://example.test/"}};
   assert.equal((await request("POST",{},entry)).status,403);
   assert.equal((await request("POST",{...owner,origin:"https://different.test"},entry)).status,403);

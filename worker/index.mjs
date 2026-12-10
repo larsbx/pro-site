@@ -5,7 +5,7 @@ const blog=createBlogHandler(source);
 export default {async fetch(request,env){
   const url=new URL(request.url);
   if(url.pathname==="/api/blog")return blog(request,env);
-  if(url.pathname==="/api/elements")return editHandler(request,env);
+  if(url.pathname==="/api/elements"||url.pathname.startsWith("/api/elements/"))return editHandler(request,env);
   if(url.pathname==="/data/journal.json"&&request.method==="GET"){
     const response=await blog(request,env);
     if(!response.ok)return response;

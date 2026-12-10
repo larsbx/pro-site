@@ -14,6 +14,7 @@ const env={ASSETS:{async fetch(r){
 assert.match(await (await worker.fetch(new Request("https://workspace.test/"),env)).text(),/Open Workspace/);
 assert.match(await (await worker.fetch(new Request("https://workspace.test/assets/journal.js"),env)).text(),/Publish changes/);
 assert.equal((await worker.fetch(new Request("https://workspace.test/api/blog"),env)).status,503);
+assert.equal((await worker.fetch(new Request("https://workspace.test/api/elements/index.html"),env)).status,503);
 assert.equal((await worker.fetch(new Request("https://workspace.test/api/blog",{method:"POST"}),env)).status,403);
 assert.equal((await readdir("dist/client/records")).length,49);
 console.log("Worker routing, assets and fail-closed blog API verified.");
