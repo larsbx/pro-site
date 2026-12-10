@@ -554,11 +554,6 @@
     "what": "Download the authored definitions and source registry, a tabular catalogue, or the reproducible audit with examples.",
     "why": "You can inspect classifications and evidence independently instead of treating the glossary as proof or a claim of historical origin."
   },
-  "register-contributions": {
-    "title": "Selected contributions",
-    "what": "Short entry points to pinned project results, counterexamples, finite evidence and implemented artifacts.",
-    "why": "The labels distinguish what was achieved from maturity or priority; open each record for its evidence and limits."
-  },
   "register-groups": {
     "title": "Subject groups",
     "what": "Open a numbered category to see more projects; active searches and filters also open matching categories.",
@@ -741,7 +736,7 @@
   },
   "theorem-lean": {
     "title": "Lean formalization and evidence",
-    "what": "Open the recorded Lean declarations and proof bodies, or an explicit explanation of missing or only related formalization. Source links show the exact revision and lines. Close or press Escape to return.",
+    "what": "Open the recorded Lean declarations and proof bodies, or an explicit explanation of missing or only related formalization. Source links show the exact revision and lines. Expand the inline evidence below the theorem; collapse it when finished.",
     "why": "Readable mathematics and formal source are complementary. A pinned source excerpt is not a new kernel replay, and a related lemma is not a proof of a broader theorem."
   }
 }

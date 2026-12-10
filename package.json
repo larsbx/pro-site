@@ -12,7 +12,8 @@
     "develop": "python3 scripts/prepare_astro.py && astro dev",
     "pretest": "python3 scripts/prepare_astro.py",
     "render:theorems": "node scripts/render_theorem_math.mjs",
-    "check:theorems": "node scripts/render_theorem_math.mjs --check"
+    "check:theorems": "node scripts/render_theorem_math.mjs --check",
+    "dev": "python3 scripts/prepare_astro.py && astro dev --ignore-lock"
   },
   "dependencies": {
     "@astrojs/preact": "6.1.6",

@@ -1,0 +1,6 @@
+---
+import { readFileSync } from "node:fs";
+import PortfolioPage from "../layouts/PortfolioPage.astro";
+const html=readFileSync(process.cwd()+"/src/generated/pages/metadata.html","utf8");
+---
+<PortfolioPage html={html}/>

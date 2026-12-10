@@ -8,12 +8,12 @@ Portfolio records (including evidence/source prose), index/demo descriptions, ma
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-2245 source units across 49 projects, 10 demonstrations and 144 original help topics. 291 glossary entries: 275 uniquely matched, 16 supporting/background.
+2234 source units across 49 projects, 10 demonstrations and 143 original help topics. 291 glossary entries: 273 uniquely matched, 18 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
 | Established field term | 156 | 145 |
-| Project-specialized use | 56 | 54 |
+| Project-specialized use | 56 | 52 |
 | Project-defined label | 59 | 57 |
 | External tool / standard | 20 | 19 |
 | Needs review | 0 | 0 |
@@ -30,7 +30,7 @@ Counts are distinct matched entries per project context; a shared entry can occu
 | mandelbrot | 46 | 13 | 16 | 3 | 0 | 78 |
 | ida | 12 | 4 | 5 | 3 | 0 | 24 |
 | lean-goose | 20 | 5 | 0 | 5 | 0 | 30 |
-| finite-kernels | 20 | 11 | 2 | 3 | 0 | 36 |
+| finite-kernels | 20 | 10 | 2 | 3 | 0 | 35 |
 | spruce-goose | 11 | 5 | 1 | 3 | 0 | 20 |
 | school-ops | 7 | 4 | 3 | 1 | 0 | 15 |
 | biz-kit | 13 | 9 | 6 | 4 | 0 | 32 |
@@ -52,24 +52,24 @@ Counts are distinct matched entries per project context; a shared entry can occu
 | cartesian-support-rank | 4 | 1 | 0 | 0 | 0 | 5 |
 | vizing-support | 4 | 2 | 0 | 0 | 0 | 6 |
 | hypercube-cycles | 3 | 1 | 0 | 0 | 0 | 4 |
-| chord-diagram-symbols | 3 | 3 | 0 | 0 | 0 | 6 |
+| chord-diagram-symbols | 3 | 2 | 0 | 0 | 0 | 5 |
 | z-spine | 3 | 1 | 1 | 0 | 0 | 5 |
-| tiling | 4 | 1 | 1 | 0 | 0 | 6 |
+| tiling | 3 | 1 | 1 | 0 | 0 | 5 |
 | tensor-multiplication | 2 | 2 | 0 | 0 | 0 | 4 |
-| arborescent-tangles | 1 | 3 | 0 | 1 | 0 | 5 |
+| arborescent-tangles | 1 | 1 | 0 | 1 | 0 | 3 |
 | novelty-lab | 2 | 1 | 0 | 1 | 0 | 4 |
 | isnad-graph | 4 | 0 | 0 | 2 | 0 | 6 |
-| lean-ocaml | 2 | 3 | 0 | 1 | 0 | 6 |
+| lean-ocaml | 3 | 3 | 0 | 1 | 0 | 7 |
 | lean-rust | 5 | 2 | 0 | 1 | 0 | 8 |
 | llm-kernel | 2 | 3 | 1 | 2 | 0 | 8 |
-| julia-oracles | 3 | 5 | 0 | 1 | 0 | 9 |
+| julia-oracles | 3 | 4 | 0 | 1 | 0 | 8 |
 | semantic-oracle | 1 | 3 | 0 | 0 | 0 | 4 |
 | math-homelab | 4 | 3 | 0 | 1 | 0 | 8 |
 | objective-review | 1 | 3 | 0 | 0 | 0 | 4 |
 | tclmesh | 4 | 2 | 0 | 2 | 0 | 8 |
 | tui-story | 3 | 1 | 0 | 0 | 0 | 4 |
 | the-bridge | 0 | 1 | 0 | 1 | 0 | 2 |
-| crypto-composer | 3 | 1 | 1 | 1 | 0 | 6 |
+| crypto-composer | 3 | 1 | 0 | 1 | 0 | 5 |
 | sprucegoose-platform | 1 | 4 | 0 | 0 | 0 | 5 |
 | dispatch-client | 2 | 2 | 0 | 0 | 0 | 4 |
 | senad-multisig | 0 | 4 | 0 | 0 | 0 | 4 |
@@ -123,7 +123,7 @@ These are local label/notation/contract entries, not a claim that the underlying
 - **tclmesh**: No uniquely matched project-defined entry in this corpus.
 - **tui-story**: No uniquely matched project-defined entry in this corpus.
 - **the-bridge**: No uniquely matched project-defined entry in this corpus.
-- **crypto-composer**: Evidence maturity (portfolio labels)
+- **crypto-composer**: No uniquely matched project-defined entry in this corpus.
 - **sprucegoose-platform**: No uniquely matched project-defined entry in this corpus.
 - **dispatch-client**: No uniquely matched project-defined entry in this corpus.
 - **senad-multisig**: No uniquely matched project-defined entry in this corpus.
@@ -192,17 +192,17 @@ These are local label/notation/contract entries, not a claim that the underlying
 | LLM | 1 | Large language model; the bounded sampling and checking project title. | project/llm-kernel/title |
 | LOAD | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/30 |
 | MAP | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/79 |
-| MCP | 3 | Model Context Protocol, software interface designation in the graph project; distinct from mathematical proofs. | project/tui-story/highlight |
+| MCP | 2 | Model Context Protocol, software interface designation in the graph project; distinct from mathematical proofs. | project/tui-story/stack/4 |
 | MEASURE | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/27 |
 | NEW | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/25 |
 | ON | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/3 |
-| P2 | 3 | Contextual notation: quadratic coefficient label in bulb-Ford, two-vertex path in Vizing-support. No shared sense asserted. | project/bulb-ford/source/audit/note |
-| P4 | 3 | Path graph on four vertices in the graph-product domination examples. | project/vizing-domination/highlight |
+| P2 | 2 | Contextual notation: quadratic coefficient label in bulb-Ford, two-vertex path in Vizing-support. No shared sense asserted. | project/bulb-ford/source/audit/note |
+| P4 | 2 | Path graph on four vertices in the graph-product domination examples. | project/vizing-domination/highlight |
 | PAUSE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/11 |
 | PIP | 2 | Primitive irreducible Pisot substitution, with the incidence characteristic polynomial irreducible and its dominant eigenvalue Pisot. | project/pisot/claim/11/text |
 | PLACE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/167 |
-| Q3 | 5 | Three-dimensional hypercube graph, in the edge-subset enumeration. | project/hypercube-cycles/highlight |
-| Q7 | 2 | Seven-dimensional hypercube graph, in the exact cycle-count correction. | project/graph-product-ring/highlight |
+| Q3 | 4 | Three-dimensional hypercube graph, in the edge-subset enumeration. | project/hypercube-cycles/scope_note |
+| Q7 | 1 | Seven-dimensional hypercube graph, in the exact cycle-count correction. | project/graph-product-ring/claim/1/text |
 | Q8 | 1 | Eight-dimensional hypercube graph, in the chord-pairing replay boundary. | project/chord-diagram-symbols/claim/1/text |
 | R6124 | 1 | Journal page/article locator in a citation; not a theorem or model label. | imported/demos/gridlock-city.html/185 |
 | README | 1 | Repository readme filename; supporting source identity, not mathematical terminology. | project/workflo/claim/1/text |
@@ -244,5 +244,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `e096091fe480ac673d56906002550085378e0295638f682418d838fc3f099b95`
+Corpus digest: `4db18bdd173731498ddeef2847daf9fefa79fc50b8f8dfa2e8dd7a612f3afe49`
 Glossary digest: `13b6c44e931360caaa1e3e598c545d99b3c0108c73ecdd2f8c564f6c0143c83f`

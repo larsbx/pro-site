@@ -6,6 +6,9 @@ import subprocess
 import sys
 import build,portfolio_index as idx
 import atlas_gallery
+import research_papers
+import reading_site
+import isnad_surfaces
 
 ROOT=Path(__file__).resolve().parent.parent
 # Reproduce the pinned TeX compiler output before staging HTML. The separate
@@ -17,21 +20,21 @@ subprocess.run([sys.executable,str(ROOT/"scripts/build.py")],cwd=ROOT,check=True
 data=build.validate(build.load_catalog())
 index=idx.validate_index(idx.load_index(),data)
 pages=ROOT/"src/generated/pages"
-(pages/"records").mkdir(parents=True,exist_ok=True)
-(pages/"index.html").write_text(build.render(data,astro=True),encoding="utf-8")
-(pages/"workspace.html").write_text(build.render_workspace(data,index),encoding="utf-8")
-(pages/"glossary.html").write_text(build.render_glossary(data,index),encoding="utf-8")
-(pages/"normalization.html").write_text(build.render_normalization(data,index),encoding="utf-8")
-for _,_,e in idx.entries(index):
-    if e["kind"]=="project":
-        (pages/"records"/(e["id"]+".html")).write_text(build.render_record(data,index,e,astro=True),encoding="utf-8")
 public=ROOT/".astro-public"
+# Do not retain obsolete generated routes or public excerpts between builds.
+for generated in (pages,public):
+    if generated.exists():shutil.rmtree(generated)
+pages.mkdir(parents=True);public.mkdir(parents=True)
+isnad_surfaces.verify(ROOT)
+reading_site.write_pages(data,index,pages,public)
 # Only the known public-facing assets, no vendor, workspace or private data.
 for dir in ("assets","data","demos"):
     (public/dir).mkdir(parents=True,exist_ok=True)
     for f in (ROOT/dir).iterdir():
         if f.is_file() and f.suffix in {".js",".css",".svg",".json",".csv",".html",".mp3"} and f.name!="package.json":
             shutil.copyfile(f,public/dir/f.name)
+# Explicit byte-bound public research manuscript assets.
+research_papers.stage(public)
 # Stage the exact manifest-bound picture inventory. Never copy arbitrary
 # nested files from the repository or its source vendors into the Site.
 gallery=atlas_gallery.manifest()

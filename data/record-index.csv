@@ -1,8 +1,6 @@
 id,area,category,kind,title,target,relative_url,description
-01.11,00–09 Portfolio & evidence,01 Portfolio guide,section,Welcome,welcome,#welcome,Who I am and how to navigate the research register.
-01.12,00–09 Portfolio & evidence,01 Portfolio guide,section,Master index,projects,#projects,Browse and search the numbered public project records.
-01.14,00–09 Portfolio & evidence,01 Portfolio guide,section,Selected contributions,contributions,#contributions,"Source-bound project contributions, separating results, counterexamples, finite evidence, synthesis and research artifacts."
-02.12,00–09 Portfolio & evidence,02 Evidence policy,section,Download the register,metadata,#metadata,"Machine-readable data, permanent IDs, pinned source identities and schemas."
+01.14,00–09 Portfolio & evidence,01 Portfolio guide,section,Contribution index,contributions,workspace.html#contribution-register,Find source-bound contributions by repository; read the results in their project records.
+02.12,00–09 Portfolio & evidence,02 Evidence policy,section,Download the register,metadata,metadata.html#metadata,"Machine-readable data, permanent IDs, pinned source identities and schemas."
 02.13,00–09 Portfolio & evidence,02 Evidence policy,section,Glossary & terminology,glossary,glossary.html,"Definitions, local meanings, origin classification and terminology audit."
 02.14,00–09 Portfolio & evidence,02 Evidence policy,section,Certified finite normalization,normalization,normalization.html,"Why finite normalization matters, how certificates work, and where the methodology appears in the portfolio."
 11.11,10–19 Mathematical research,11 Discrete dynamics,project,Pisot substitution conjecture,pisot,records/11.11.html,"Exact symbolic and geometric methods for the spectral behavior of substitution systems, with particular attention to non-unimodular families."
@@ -54,13 +52,13 @@ id,area,category,kind,title,target,relative_url,description
 33.11,30–39 Cooperative infrastructure,33 Operational and authorization platforms,project,SpruceGoose control plane,sprucegoose-platform,records/33.11.html,Versioned task hierarchy and guarded orchestration transitions.
 33.12,30–39 Cooperative infrastructure,33 Operational and authorization platforms,project,Dispatch field platform,dispatch-client,records/33.12.html,Role-aware field-client and operations interface architecture.
 33.13,30–39 Cooperative infrastructure,33 Operational and authorization platforms,project,Senad+ multisignature design,senad-multisig,records/33.13.html,Versioned authorization and long-term signature-evidence semantics.
-41.11,40–49 Interactive laboratory,41 Exact dynamics,demo,Literal substitution explorer,substitution,#demo-substitution,"Exact finite words, letter counts and incidence matrices."
-41.12,40–49 Interactive laboratory,41 Exact dynamics,demo,Prime-field orbit notebook,field-orbit,#demo-field-orbit,Exact preperiods and cycles over selectable small prime fields.
-41.13,40–49 Interactive laboratory,41 Exact dynamics,demo,BML traffic torus,bml,#demo-bml,Classic and train rules on a finite periodic traffic grid.
-41.14,40–49 Interactive laboratory,41 Exact dynamics,demo,Gridlock City,gridlock-city,#demo-gridlock-city,BML traffic rules and traffic laws on six real OpenStreetMap street windows.
-42.11,40–49 Interactive laboratory,42 Evidence rules,demo,Evidence lifecycle,evidence-gate,#demo-evidence-gate,Synthetic source and policy identities; verification and invalidation.
-43.11,40–49 Interactive laboratory,43 Paper geometry,demo,Fujimoto fold laboratory,fold-lab,#demo-fold-lab,Reused local folding constructions and convergence experiments.
-43.12,40–49 Interactive laboratory,43 Paper geometry,demo,Paper-motif parameter lab,paper-motifs,#demo-paper-motifs,Reused nonstructural paper-motif explorer and printable specimens.
-44.11,40–49 Interactive laboratory,44 Diagnostic views,demo,Pisot torus-leaf viewer,upstream-orbit,#demo-upstream-orbit,Linked original diagnostic viewer; not a spectral certificate.
-44.12,40–49 Interactive laboratory,44 Diagnostic views,demo,Mandelbrot wake viewer,mandelbrot-wake,#demo-mandelbrot-wake,Exact wake fractions from Math-vizops with a numerical display.
-44.13,40–49 Interactive laboratory,44 Diagnostic views,demo,Ray address atlas,mandelbrot-atlas,#demo-mandelbrot-atlas,"Linked parameter plane, emitted separator graphs and finite incidence rows; numerical placement only."
+41.11,40–49 Interactive laboratory,41 Exact dynamics,demo,Literal substitution explorer,substitution,lab-41.11.html#demo-substitution,"Exact finite words, letter counts and incidence matrices."
+41.12,40–49 Interactive laboratory,41 Exact dynamics,demo,Prime-field orbit notebook,field-orbit,lab-41.12.html#demo-field-orbit,Exact preperiods and cycles over selectable small prime fields.
+41.13,40–49 Interactive laboratory,41 Exact dynamics,demo,BML traffic torus,bml,lab-41.13.html#demo-bml,Classic and train rules on a finite periodic traffic grid.
+41.14,40–49 Interactive laboratory,41 Exact dynamics,demo,Gridlock City,gridlock-city,lab-41.14.html#demo-gridlock-city,BML traffic rules and traffic laws on six real OpenStreetMap street windows.
+42.11,40–49 Interactive laboratory,42 Evidence rules,demo,Evidence lifecycle,evidence-gate,lab-42.11.html#demo-evidence-gate,Synthetic source and policy identities; verification and invalidation.
+43.11,40–49 Interactive laboratory,43 Paper geometry,demo,Fujimoto fold laboratory,fold-lab,lab-43.11.html#demo-fold-lab,Reused local folding constructions and convergence experiments.
+43.12,40–49 Interactive laboratory,43 Paper geometry,demo,Paper-motif parameter lab,paper-motifs,lab-43.12.html#demo-paper-motifs,Reused nonstructural paper-motif explorer and printable specimens.
+44.11,40–49 Interactive laboratory,44 Diagnostic views,demo,Pisot torus-leaf viewer,upstream-orbit,lab-44.11.html#demo-upstream-orbit,Linked original diagnostic viewer; not a spectral certificate.
+44.12,40–49 Interactive laboratory,44 Diagnostic views,demo,Mandelbrot wake viewer,mandelbrot-wake,lab-44.12.html#demo-mandelbrot-wake,Exact wake fractions from Math-vizops with a numerical display.
+44.13,40–49 Interactive laboratory,44 Diagnostic views,demo,Ray address atlas,mandelbrot-atlas,lab-44.13.html#demo-mandelbrot-atlas,"Linked parameter plane, emitted separator graphs and finite incidence rows; numerical placement only."

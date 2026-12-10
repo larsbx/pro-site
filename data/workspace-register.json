@@ -391,7 +391,7 @@
           "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/evidence/c4-canonical-measure-2026-11-23/README.md"
         }
       ],
-      "statement": "Repository-proved pure discrete complex L² spectrum for the literal family, k ≥ 2, for every shift-invariant Borel probability.",
+      "statement": "For every integer k ≥ 2, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability.",
       "status": "theorem",
       "theorem_ids": [
         "T-pisot-family-spectrum"
@@ -1771,7 +1771,7 @@
           "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/actions/runs/47800040339"
         }
       ],
-      "statement": "Conditional mark-error envelope and matched fifths comparisons; 96-case local paper-motif sweep.",
+      "statement": "In the exact-endpoint model, after N binary half-folds the mark error is at most 2⁻ᴺ E₀ + 2ε(1 − 2⁻ᴺ), where E₀ bounds initial error and ε bounds each residual.",
       "status": "theorem",
       "theorem_ids": [
         "T-fujimoto-binary-mark-error",
@@ -1928,7 +1928,7 @@
           "url": "https://github.com/larsbx/traffic-theory-research/pull/65"
         }
       ],
-      "statement": "A reusable formal traffic-net model; 26,650 ticks reported in cross-language replay in the roundabout integration.",
+      "statement": "In a complete traffic net with fair gates, a state is permanently gridlocked exactly when every car has an occupied next cell.",
       "status": "theorem",
       "theorem_ids": [
         "T-traffic-gridlock-criterion",
@@ -2249,7 +2249,7 @@
           "url": "https://github.com/larsbx/finite-mandelbrot-research/actions/runs/39968956649"
         }
       ],
-      "statement": "An exact degree-seven residual divisor certificate for critical-orbit type (4,1).",
+      "statement": "The degree-seven residual factor of the critical-orbit equation supplies seven distinct algebraic roots of exact preperiod four and period one.",
       "status": "finite",
       "theorem_ids": [],
       "title": "Exact degree-seven critical-orbit certificate"
@@ -2313,7 +2313,7 @@
           "url": "https://github.com/larsbx/usul-al-fiqh-deontic-circuits/actions/runs/47008562117"
         }
       ],
-      "statement": "A projection preserves every exact scope test iff the scope key is constant on its fibers; conditional omission semantics.",
+      "statement": "A projection preserves every exact scope test if and only if the scope key is constant on each of its fibers.",
       "status": "theorem",
       "theorem_ids": [
         "T-ida-scope-descent",
@@ -2477,7 +2477,7 @@
           "url": "https://github.com/larsbx/Lean-Goose/actions/runs/45297098246"
         }
       ],
-      "statement": "232 required Lean theorems in the reported acceptance checkpoint; current hosted conformance run passed.",
+      "statement": "For the bounded expression-checking fragment, inserting a valid binder context preserves lifted inference, sort levels and context validity under a certified environment.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Bounded independent Lean-style checking"
@@ -2589,7 +2589,7 @@
           "url": "https://github.com/larsbx/finite-math-kernels/actions/runs/46126782747"
         }
       ],
-      "statement": "Exact finite-field orbit census and certificate contracts; current CI and polyglot gates passed.",
+      "statement": "For quadratic iteration over prime fields, the orbit census computes exact tail and period lengths when a repeat is found before the observation cap and provides a replay predicate.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Exact orbit census and certificate contracts"
@@ -2653,7 +2653,7 @@
           "url": "https://github.com/larsbx/spruce-goose/actions/runs/47500125784"
         }
       ],
-      "statement": "Bidirectional generated-trace and live-trace checks, with explicit mutation controls.",
+      "statement": "The worker-pool reference checks both generated model traces and live actor traces against the same transition contract, including refused steps.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Bidirectional worker-trace validation"
@@ -2726,7 +2726,7 @@
           "url": "https://github.com/larsbx/school-ops/blob/8568f308ce9317aa4e4df692bcb35332fa117512/docs/curriculum-model.md"
         }
       ],
-      "statement": "Current exercise-bank and source-archiver workflows passed; teaching material retains its own draft status.",
+      "statement": "The curriculum model requires explicit outcomes, prerequisites and assessment evidence before a scope-specific teaching-readiness decision.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Source-bound curriculum and assessment gates"
@@ -2799,7 +2799,7 @@
           "url": "https://github.com/larsbx/biz-kit/actions/runs/47811527172"
         }
       ],
-      "statement": "Restricted Quint action-body correspondence: all 11 state fields, 7 blocks and 77 explicit assignments; named formal-link job passed.",
+      "statement": "The restricted Quint action-body certificate checks enablement and complete labelled post-state equality for the closed two-person, two-workspace, two-task model.",
       "status": "artifact",
       "theorem_ids": [
         "T-biz-kit-certified-assistant-body",
@@ -2962,7 +2962,7 @@
           "url": "https://github.com/larsbx/estate-governance/actions/runs/46054945681"
         }
       ],
-      "statement": "17 named Lean obligations, 9 deterministic Quint tests and a 1,000-trace bounded simulation contract.",
+      "statement": "In the formal evidence model, verification requires current passed source and policy observations and cannot change domain authority.",
       "status": "artifact",
       "theorem_ids": [
         "T-estate-evidence-authority-invariants"
@@ -3070,7 +3070,7 @@
           "url": "https://github.com/larsbx/workflo-co-op/blob/45f0ed85303213fc40bcac4c057a1dcd60670d4a/README.md"
         }
       ],
-      "statement": "Static public-page source, host-backed board design and mock-host test harness.",
+      "statement": "The proposed cooperative board uses the task host as its source of record instead of maintaining an independent task lifecycle.",
       "status": "candidate",
       "theorem_ids": [],
       "title": "Host-backed cooperative task boards"
@@ -3134,7 +3134,7 @@
           "url": "https://github.com/larsbx/hawala-core/actions/runs/47811559884"
         }
       ],
-      "statement": "In-memory reference accounting and scoped specification checks; broader safety gate not passing.",
+      "statement": "The in-memory obligation reference checks per-currency debit/credit balance, bounded nonnegative balances and idempotent replay without representing real settlement.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Bilateral obligation accounting reference"
@@ -3198,7 +3198,7 @@
           "url": "https://github.com/larsbx/math-vizops/actions/runs/39678854719"
         }
       ],
-      "statement": "Ray address atlas: 357 traced catalogue addresses, 26 displayed components, six exact separator graphs.",
+      "statement": "The ray atlas renders 357 exact catalogue addresses and 26 components numerically rather than certifying their analytic locations.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Exact ray-address data with numerical placement"
@@ -3289,7 +3289,7 @@
           "url": "https://github.com/larsbx/arithmetic-bicycle-conjecture-research/blob/87737671a039ba610ba3cfda7c91b78c61fbc1d5/proof/arithmetic-realization-counterexample.md"
         }
       ],
-      "statement": "Two rank-two realizations with identical arithmetic-matroid data have bicycle orders 1 and 5 modulo both 5 and 10.",
+      "statement": "Two rank-two integer realizations with identical labeled arithmetic-matroid data have bicycle orders one and five modulo both five and ten.",
       "status": "counterexample",
       "theorem_ids": [
         "T-arithmetic-bicycle-realization-counterexample"
@@ -3409,7 +3409,7 @@
           "url": "https://github.com/larsbx/golden-ratio-normality-research/blob/203ea0ebac97243de4f2ad6f18516be8e7c786e3/GoldenNormality/BinaryAggregateCarry.lean"
         }
       ],
-      "statement": "For the actual binary zero count z_N, the source proves N ≤ 2z_N² + 6z_N − 1 for N ≥ 2.",
+      "statement": "The number z_N of zeros among the first N fractional binary digits of the golden ratio satisfies N ≤ 2z_N² + 6z_N − 1 for N ≥ 2.",
       "status": "theorem",
       "theorem_ids": [
         "T-golden-normality-zero-count-bound"
@@ -3547,7 +3547,7 @@
           "url": "https://github.com/larsbx/pisot-vijayaraghavan-problem-research/blob/af65ece7ee09a7d0d2a9847133c9fceae6dfc67c/docs/exponential-window-hankel.md"
         }
       ],
-      "statement": "Under an expanding ratio limit α > 1 and exponential defect saving γ < 1, a fixed Hankel layer vanishes and α is Pisot.",
+      "statement": "If an eventually positive integer sequence has ratios tending to α > 1 and adjacent two-by-two determinant defects bounded by a strictly smaller exponential rate than αⁿ, then α is Pisot.",
       "status": "theorem",
       "theorem_ids": [
         "T-pisot-vijayaraghavan-exponential-window"
@@ -3652,7 +3652,7 @@
           "url": "https://github.com/larsbx/euler-powers-research/blob/375cd3b09644e423395da2a7df66cf2fe7e6268d/docs/BIGZ_B320_COMPLETE.md"
         }
       ],
-      "statement": "An 80-shard plan covers every positive ordered target height 2 through 320 with independently replayed native-search receipts.",
+      "statement": "The recorded 80-shard search covers all positive ordered fifth-power targets of height 2 through 320 with native transcripts independently replayed against an exact Python map.",
       "status": "finite",
       "theorem_ids": [],
       "title": "Certified bounded fifth-power search"
@@ -3707,7 +3707,7 @@
           "url": "https://github.com/larsbx/langlands-lab/blob/9cec0d30a87a2489a53bef663d734087435c8f49/docs/dossier.md"
         }
       ],
-      "statement": "Independent arithmetic routes compare Brandt matrices, Hecke traces and finite-field point counts on declared instances.",
+      "statement": "The finite-instance dossier computes Brandt matrices by independent routes and checks Eichler trace formulas on specified primes and indices.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Executable arithmetic–automorphic dictionary"
@@ -3762,7 +3762,7 @@
           "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/74a611d4986a7cf4bd462775f35d0288339182f5/docs/selmer4-pure-discrete-spectrum.md"
         }
       ],
-      "statement": "Theorem S gives almost-everywhere pure discrete spectrum for the actual sorted Selmer map with four coordinates and a concrete realization.",
+      "statement": "The faithful substitution realization of the specified four-coordinate sorted Selmer map has pure discrete spectrum for almost every parameter under its invariant probability.",
       "status": "theorem",
       "theorem_ids": [
         "T-s-adic-pisot-selmer-four-spectrum",
@@ -3877,7 +3877,7 @@
           "url": "https://github.com/larsbx/mandelbrot-bulbs-and-ford-circles-research/blob/70e9920a00b553a3e32649b7054cf45ff5fa51d1/RESEARCH_bulb-ford-correction_finite.md"
         }
       ],
-      "statement": "The source derives ρ = 1 − q²ε + q³(ι − ½)ε² + O(ε³), linking the second-order correction to the parabolic index.",
+      "statement": "Under the satellite-merging and holomorphic contour hypotheses, the quadratic satellite-multiplier coefficient in the stated local coordinate is q³(ι − 1/2), where q is the rotation denominator and ι the parabolic index.",
       "status": "theorem",
       "theorem_ids": [
         "T-bulb-ford-satellite-second-coefficient"
@@ -3970,7 +3970,7 @@
           "url": "https://github.com/larsbx/finite-swarm-dynamics/blob/a81e00e5b567ee7b56b1fe0ac9a4011deb892136/docs/EXACT_ARITHMETIC_DOMAINS.md"
         }
       ],
-      "statement": "A guarded geometry and dynamics architecture separates integral, ordered rational, and finite-field semantics.",
+      "statement": "The swarm reference separates integral, ordered-rational and finite-field dynamics so that each arithmetic domain has its own explicit geometric guards.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Typed exact-domain swarm dynamics"
@@ -4025,7 +4025,7 @@
           "url": "https://github.com/larsbx/graph-product-ring-research/blob/b5653ffad57b53d92dd85aed8769f3994caa6ab8/docs/research/c14-exact-cubes.md"
         }
       ],
-      "statement": "Exact independent counting gives 3,337,213,440 ordinary 14-cycles in Q7 and a positive full-support contribution 880,865,280.",
+      "statement": "Independent exact counts give 3,337,213,440 ordinary 14-cycles in the seven-dimensional cube, with 880,865,280 using all seven coordinates.",
       "status": "finite",
       "theorem_ids": [],
       "title": "Corrected ordinary-cycle counts and symbols"
@@ -4080,7 +4080,7 @@
           "url": "https://github.com/larsbx/even-cycle-calculus-research/blob/265a4cfd4f52f12930a4943ec33c6312952ffa76/proof/repeated-edge-resolutions.md"
         }
       ],
-      "statement": "The working all-length repeated-edge formula counts matchings whose two chord resolutions both connect; length-ten coefficient components have Lean certificates.",
+      "statement": "The candidate all-length repeated-edge coefficient counts matchings for which both chord resolutions are connected.",
       "status": "candidate",
       "theorem_ids": [],
       "title": "Two-resolution formula for near-top support"
@@ -4135,7 +4135,7 @@
           "url": "https://github.com/larsbx/vizing-domination-conjecture-research/blob/e8fa14ef6521308d6fd03cf533dde6777d9f81f9/docs/audits/support-hall-broom-thread-audit-2026-10-23.md"
         }
       ],
-      "statement": "For the reported broom family H_t, γ(P4 □ H_t)=2t and the designated unit-block Hall ratio is t−1, unbounded for t ≥ 3.",
+      "statement": "For the broom family H_t with t ≥ 3, the designated unit-capacity block Hall ratio for a minimum dominating set of the product with P4 is t−1 and hence unbounded.",
       "status": "counterexample",
       "theorem_ids": [
         "T-vizing-domination-unit-hall-obstruction"
@@ -4225,7 +4225,7 @@
           "url": "https://github.com/larsbx/cartesian-support-rank-research/blob/59f28e51b061a0bba527787db7c97e40a0f7db0c/docs/first-results.md"
         }
       ],
-      "statement": "The bootstrap enumerates edge partitions for six selected connected graphs, checking actual tuple maps.",
+      "statement": "The bootstrap checks actual tuple embeddings for six connected graphs, but completeness of the edge-partition reduction remains open.",
       "status": "candidate",
       "theorem_ids": [],
       "title": "Checkable coordinate-support witnesses"
@@ -4280,7 +4280,7 @@
           "url": "https://github.com/larsbx/vizing-coordinate-support-research/blob/192f515accc91fc51e70712b57d9225e8051acd7/docs/first-results.md"
         }
       ],
-      "statement": "A three-vertex dominating set on P2 □ P4 falsifies the proposed four-vertex projection bound.",
+      "statement": "A three-vertex dominating set of the Cartesian product of paths on two and four vertices refutes the proposed projection-support lower bound of four.",
       "status": "counterexample",
       "theorem_ids": [
         "T-vizing-support-projection-counterexample"
@@ -4367,7 +4367,7 @@
           "url": "https://github.com/larsbx/hypercube-cycle-extremal-research/blob/c20cf1244f597a6f4a896ddf3f61da7c91fe05b3/conformance/first.json"
         }
       ],
-      "statement": "All 4,096 spanning edge subsets of Q3 are enumerated; the minimum four-cycle counts at 10, 11 and 12 retained edges are 2, 4 and 6.",
+      "statement": "Exhaustive enumeration of all 4,096 spanning edge subsets of the three-dimensional cube gives minimum four-cycle counts of two, four and six at ten, eleven and twelve retained edges respectively.",
       "status": "finite",
       "theorem_ids": [],
       "title": "Exhaustive edge-deleted cube envelopes"
@@ -4422,7 +4422,7 @@
           "url": "https://github.com/larsbx/chord-diagram-symbols-research/blob/1391205162672cbdcc0a9db0ff839c16a685c140/docs/first-results.md"
         }
       ],
-      "statement": "The existing source oracle replays all 2,027,025 eight-chord pairings with zero mismatches between its two predicates.",
+      "statement": "The recorded replay found no mismatches between the two tested predicates across all 2,027,025 eight-chord pairings.",
       "status": "synthesis",
       "theorem_ids": [],
       "title": "Independent-condition replay of chord bridge"
@@ -4477,7 +4477,7 @@
           "url": "https://github.com/larsbx/Z-spine-research/blob/30a1abc08a592f1fdb95b02b854a748101e17bba/docs/z-spine-theorem-ecosystem.md"
         }
       ],
-      "statement": "The notes organize rational cut–cycle splitting, its integral defect and modular coloring/tension questions into one audited framework.",
+      "statement": "The audited graph-lattice framework distinguishes rational cut–cycle splitting, its integral finite defect and the resulting modular obstruction questions.",
       "status": "synthesis",
       "theorem_ids": [],
       "title": "Integral cut–cycle research synthesis"
@@ -4532,7 +4532,7 @@
           "url": "https://github.com/larsbx/tiling-theory-research/blob/5f7dadb3b6cd98b3128aec8cda9d1e6d107c1c7d/docs/research/akn-vertex-atlas-periodic-approximant.md"
         }
       ],
-      "statement": "A certified periodic 3/2 approximant has 576 vertices per period and its stars use 21 of the 24 allowed AKN classes.",
+      "statement": "A certified periodic 3/2 approximant uses only allowed AKN undecorated vertex stars, so those local stars alone do not force aperiodicity.",
       "status": "counterexample",
       "theorem_ids": [],
       "title": "Exact periodic AKN atlas witness"
@@ -4587,7 +4587,7 @@
           "url": "https://github.com/larsbx/tensor-multiplication-research/blob/75954173758bf48fcb29ce43439f2bdd7b711081/research/split-cayley-rt-foundations.md"
         }
       ],
-      "statement": "Source-level polynomial coefficient checks and a bounded finite-field ordering-cell reference keep division guards explicit.",
+      "statement": "The split-algebra coefficient identities retain the required non-null guards and sign conventions rather than relying on numerical samples.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Guarded tensor and ordering-cell certificates"
@@ -4642,7 +4642,7 @@
           "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/flip-subgroup-a2-1.md"
         }
       ],
-      "statement": "For the specified connected-tree presentation grammar, F1/F2 generate a subgroup of size at most four and an exact restricted quotient series.",
+      "statement": "For connected weighted planar-tree presentations, elementary flips generate a group of at most four elements through reflections of the two bipartition classes.",
       "status": "theorem",
       "theorem_ids": [
         "T-arborescent-tangles-flip-subgroup",
@@ -4754,7 +4754,7 @@
           "url": "https://github.com/larsbx/novelty-lab/blob/f4e1fd884ec8541bf6a622a07e2a51dcbaacbea4/docs/calibration.md"
         }
       ],
-      "statement": "The promotion policy requires a dated prior-art record and human review, and an audit records seven fragile claims withdrawn.",
+      "statement": "The review policy requires dated nearest-prior-art evidence and independent review before any candidate may be promoted to a novelty claim.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Auditable novelty and falsification ledger"
@@ -4818,7 +4818,7 @@
           "url": "https://github.com/larsbx/isnad-graph-lab/blob/177cb21fed3edc8f16fe9802ae1faf624923c4b3/README.md"
         }
       ],
-      "statement": "The inspected graph manifest records a corpus of 715,790 reports across 425 collections; recorded and inferred chains are distinguished.",
+      "statement": "The source-pinned graph manifest covers 715,790 reports across 425 collections and distinguishes recorded chains from inferred ones.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Source-linked narration graph and criteria"
@@ -4882,7 +4882,7 @@
           "url": "https://github.com/larsbx/Lean-OCaml/blob/90039393fcbfa12b72be07cd8e79e63510671e83/docs/bytecode-optimization.md"
         }
       ],
-      "statement": "The recorded benchmark validated 245 samples over 35 configurations and compared an optimized bytecode reference with the native Lean kernel.",
+      "statement": "The bounded benchmark compares the OCaml checking reference with pinned Lean results, validating 245 samples across 35 configurations.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Bounded concurrent OCaml checking reference"
@@ -4937,7 +4937,7 @@
           "url": "https://github.com/larsbx/lean-rust/blob/f689769cb1ab3c5bb6f6d24377594e5b64233fbe/docs/kernel-correspondence.md"
         }
       ],
-      "statement": "A bounded β/ζ conversion reference replays Lean kernel fixtures and caches required ambient depth to skip closed subtrees.",
+      "statement": "The bounded Rust conversion reference implements capture-avoiding beta and zeta rules for its supported Lean expression fragment.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Dependency-free bounded conversion reference"
@@ -4992,7 +4992,7 @@
           "url": "https://github.com/larsbx/llm-kernel-lab/blob/f1cffbdcb7d2730f150186a61f2cf051d18e4a52/lean/SpeculativeSampling.lean"
         }
       ],
-      "statement": "The Lean source proves integer-mass conservation and a target-distribution identity for one-token speculative correction.",
+      "statement": "For nonnegative integer target and draft weights with positive totals, the finite one-token correction construction reproduces the target distribution under uniform tickets.",
       "status": "theorem",
       "theorem_ids": [
         "T-llm-kernel-speculative-mass-law"
@@ -5088,7 +5088,7 @@
           "url": "https://github.com/larsbx/julia-oracle-lab/blob/8796ea665b7699d37998e79ac6e718a104a348cf/docs/AUTHORITY_BOUNDARY.md"
         }
       ],
-      "statement": "Registry admission separates oracle questions from domain proof, certificate and authorization decisions.",
+      "statement": "An admitted independent oracle returns agreement, disagreement, inconclusiveness or error without acquiring authority to accept a proof or effect.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Independent bounded oracle contracts"
@@ -5143,7 +5143,7 @@
           "url": "https://github.com/larsbx/semantic-categorical-oracle/blob/96c6af37408cb0c3d1fda32f26d3519ae22e5a45/docs/concept-prefilter.md"
         }
       ],
-      "statement": "The implemented concept pre-filter normalizes terms, collapses synonym classes, saturates relations and quarantines contradictions before an oracle runs.",
+      "statement": "The concept pre-filter normalizes terms and saturates selected relations while quarantining contradictory equivalence classes rather than choosing a side.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Conflict-quarantining semantic pre-filter"
@@ -5198,7 +5198,7 @@
           "url": "https://github.com/larsbx/my-math-homelab/blob/ebd3259d4a1f385dd8e48dbceed46c4491c0d825/docs/research/math-estate-programme.md"
         }
       ],
-      "statement": "The recorded program contract registers 14 research programmes and two shared components, with exact-revision review and staged independent adapters.",
+      "statement": "The research-estate contract coordinates 14 programmes and two shared components through exact-revision review and staged independent adapters without transferring theorem authority.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Source-locked multi-program research workflow"
@@ -5253,7 +5253,7 @@
           "url": "https://github.com/larsbx/objective-review-metasytem/blob/1f3523ae33643630a4e91b3e804e2401c8f4ab32/README.md"
         }
       ],
-      "statement": "Nine self-contained review skill documents replace a shared advisor runtime or generated registry.",
+      "statement": "The review framework places domain-specific guidance in nine self-contained skill documents rather than a shared model-specific advisor runtime.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Independent domain review guidance"
@@ -5308,7 +5308,7 @@
           "url": "https://github.com/larsbx/tclmesh/blob/067dd6c1908de4dc4212707873860ac5361b527c/docs/spec-v1.md"
         }
       ],
-      "statement": "The reference design reduces dynamic Tcl definitions to immutable typed manifests, explicit activation and policy-bound effects.",
+      "statement": "The language reference binds authoritative execution to an installed immutable typed manifest and explicit runtime activation.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Hash-bound language and effect semantics"
@@ -5372,7 +5372,7 @@
           "url": "https://github.com/larsbx/tui-story/blob/2161f5de022d9db59551dac2f1f32f758b5e6ff3/docs/project/ELIXIR_IMPLEMENTATION_STATUS.md"
         }
       ],
-      "statement": "The source describes the Elixir/Phoenix/Ash implementation of incremental concept entry, interactive graphs and headless MCP access.",
+      "statement": "The implemented semantic graph interface provides incremental concept entry and relationship exploration through both terminal and headless access.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Interactive semantic-relationship exploration"
@@ -5427,7 +5427,7 @@
           "url": "https://github.com/larsbx/the-bridge/blob/173af0b6138ca29b741a529d4e27394f730c950a/README.md"
         }
       ],
-      "statement": "Item-scoped complete snapshots reconcile accounts and transactions atomically; the recorded validation exercises request-time server rendering without client-side accounting.",
+      "statement": "A complete unfiltered and validated Item snapshot reconciles account identities and transaction pages in a single commit, refusing malformed or failed input.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Atomic read-only ledger reconciliation"
@@ -5482,7 +5482,7 @@
           "url": "https://github.com/larsbx/crypto-composer/blob/65eec11468a701efb0b33a5606cf20efefb552b6/README.md"
         }
       ],
-      "statement": "The prototype checks declared composition-graph constraints and records failures with proof-bound test fixtures.",
+      "statement": "The design-time checker evaluates declared constraints on typed cryptographic composition graphs without treating a passing graph as a security proof.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Declarative composition constraints"
@@ -5537,7 +5537,7 @@
           "url": "https://github.com/larsbx/sprucegoose/blob/beb513dc8186d4c246383cf7d9c381eea6c849ad/docs/authority-planes.md"
         }
       ],
-      "statement": "The platform separates constitutive artifacts, certified historical events, evidentiary objects and derived projections.",
+      "statement": "The control-plane architecture separates constitutive rules, certified historical events, evidence and rebuildable projections so that projections cannot become authority.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Authority-separated orchestration history"
@@ -5592,7 +5592,7 @@
           "url": "https://github.com/larsbx/d-patch/blob/60f14d2a2c4358385147dbb68ec50fa64ee1aaeb/README.md"
         }
       ],
-      "statement": "Participant declarations, observations, external notices and AI inferences remain distinct; offline intent is not erased by cache expiry.",
+      "statement": "The field-client contract keeps participant declarations, observations, external notices and AI inferences distinct so AI inference cannot overwrite a participant declaration.",
       "status": "artifact",
       "theorem_ids": [],
       "title": "Source-aware declarations and durable offline intent"
@@ -5656,7 +5656,7 @@
           "url": "https://github.com/larsbx/senad-multisig/blob/5f92a3297f0478a0fda6100ec51f3340ed71ab8a/docs/SPEC.md"
         }
       ],
-      "statement": "The specification makes quorum meaning a property of a committed policy, not a particular signature primitive or coordinator.",
+      "statement": "The proposed signature policy defines eligible authorization coalitions independently of signature order, aggregation method or cryptographic primitive.",
       "status": "candidate",
       "theorem_ids": [],
       "title": "Algorithm-independent authorization quorum"

@@ -1,0 +1,25 @@
+/* Visual engines retain their local component styles. These declarations
+   support captions, snapshot grids and the two original finite explorers. */
+.experiments,.experiment,.island-lead,.live-island{min-width:0;max-width:100%}
+.live-island{margin:1rem 0}
+.atlas-feature-gallery,.atlas-showcase,.atlas-snapshot-group{min-width:0}
+.atlas-snapshot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.atlas-snapshot-card{margin:0;min-width:0}
+.atlas-snapshot-image,.atlas-snapshot-card .entry-visual{display:block}
+.atlas-snapshot-pixels{width:100%;height:auto;display:block}
+.atlas-snapshot-card figcaption{font-size:.86rem;line-height:1.4}
+.atlas-snapshot-group{margin:1rem 0}
+.atlas-gallery-head,.atlas-gallery-foot{margin:.6rem 0}
+.atlas-snapshot-more summary{cursor:pointer}
+.lab-record .lab-card,.lab-record .lab-content,.lab-record .lab-controls{min-width:0;max-width:100%}
+.lab-record .lab-control{display:grid;gap:.25rem;margin:.7rem 0}
+.lab-record input[type=range]{width:100%;accent-color:var(--reading-link)}
+.lab-record button,.lab-record select{font:inherit;padding:.4rem .8rem;border:1px solid var(--line);background:white;color:var(--reading-ink)}
+.lab-record .tile{display:inline-block;padding:.08rem .3rem;border:1px solid var(--line);margin:.08rem;font-family:monospace}
+.lab-record .demo-metrics{display:flex;flex-wrap:wrap;gap:1.4rem}
+.lab-record .metric{display:flex;flex-direction:column}
+.lab-record .matrix{overflow:auto}
+.lab-record .inline-pedagogy summary{font-weight:650}
+.lab-record .ped-note{margin:1rem 0}
+.lab-record svg{max-width:100%;height:auto}
+@media(max-width:600px){.atlas-snapshot-grid{grid-template-columns:1fr}}

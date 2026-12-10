@@ -3,18 +3,18 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "e096091fe480ac673d56906002550085378e0295638f682418d838fc3f099b95",
+  "corpus_sha256": "4db18bdd173731498ddeef2847daf9fefa79fc50b8f8dfa2e8dd7a612f3afe49",
   "glossary_sha256": "13b6c44e931360caaa1e3e598c545d99b3c0108c73ecdd2f8c564f6c0143c83f",
   "scope": "Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
   "counts": {
     "projects": 49,
     "demos": 10,
-    "help_topics": 144,
-    "source_units": 2245,
+    "help_topics": 143,
+    "source_units": 2234,
     "entries": 291,
-    "observed": 275,
-    "background": 16,
+    "observed": 273,
+    "background": 18,
     "entries_by_origin": {
       "external": 20,
       "field": 156,
@@ -25,7 +25,7 @@
       "external": 19,
       "field": 145,
       "project": 57,
-      "specialized": 54
+      "specialized": 52
     },
     "ambiguous_units": 0,
     "review_candidates": 69,
@@ -71,7 +71,7 @@
       "external": 3,
       "field": 20,
       "project": 2,
-      "specialized": 11
+      "specialized": 10
     },
     "spruce-goose": {
       "external": 3,
@@ -183,7 +183,7 @@
     },
     "chord-diagram-symbols": {
       "field": 3,
-      "specialized": 3
+      "specialized": 2
     },
     "z-spine": {
       "field": 3,
@@ -191,7 +191,7 @@
       "specialized": 1
     },
     "tiling": {
-      "field": 4,
+      "field": 3,
       "project": 1,
       "specialized": 1
     },
@@ -202,7 +202,7 @@
     "arborescent-tangles": {
       "external": 1,
       "field": 1,
-      "specialized": 3
+      "specialized": 1
     },
     "novelty-lab": {
       "external": 1,
@@ -215,7 +215,7 @@
     },
     "lean-ocaml": {
       "external": 1,
-      "field": 2,
+      "field": 3,
       "specialized": 3
     },
     "lean-rust": {
@@ -232,7 +232,7 @@
     "julia-oracles": {
       "external": 1,
       "field": 3,
-      "specialized": 5
+      "specialized": 4
     },
     "semantic-oracle": {
       "field": 1,
@@ -263,7 +263,6 @@
     "crypto-composer": {
       "external": 1,
       "field": 3,
-      "project": 1,
       "specialized": 1
     },
     "sprucegoose-platform": {
@@ -592,7 +591,6 @@
       "finite-state",
       "finite-vs-unbounded",
       "frontier-polyglot",
-      "gate",
       "graph",
       "invariant",
       "lean",
@@ -935,7 +933,6 @@
       "domain-authority",
       "finite-search",
       "graph",
-      "oracle",
       "proof"
     ],
     "z-spine": [
@@ -949,7 +946,6 @@
       "akn-atlas",
       "counterexample",
       "finite-certificate",
-      "graph",
       "proof",
       "witness"
     ],
@@ -960,8 +956,6 @@
       "proof"
     ],
     "arborescent-tangles": [
-      "elementary-flip-f1",
-      "elementary-flip-f2",
       "finite-search",
       "lean",
       "soundness-completeness"
@@ -986,7 +980,8 @@
       "kernel-check",
       "lean",
       "proof",
-      "source-bound"
+      "source-bound",
+      "vendoring"
     ],
     "lean-rust": [
       "admission",
@@ -1013,7 +1008,6 @@
       "cycle",
       "domain-authority",
       "exact-arithmetic",
-      "finite-certificate",
       "mojo-tool",
       "numerical",
       "oracle",
@@ -1064,7 +1058,6 @@
     "crypto-composer": [
       "gate",
       "graph",
-      "maturity",
       "proof",
       "provenance",
       "serialization"
@@ -1132,8 +1125,8 @@
       "examples": [
         {
           "unit": "project/biz-kit/highlight",
-          "surface": "action-body",
-          "excerpt": "Restricted Quint action-body correspondence: all 11 state fields, 7 blocks and 77 explicit assignments; named formal-link job passed."
+          "surface": "action-body certificate",
+          "excerpt": "The restricted Quint action-body certificate checks enablement and complete labelled post-state equality for the closed two-person, two-workspace, two-task model."
         },
         {
           "unit": "project/biz-kit/overview/2",
@@ -1153,8 +1146,8 @@
       ]
     },
     "actor": {
-      "units": 5,
-      "occurrences": 6,
+      "units": 6,
+      "occurrences": 8,
       "projects": [
         "spruce-goose"
       ],
@@ -1165,6 +1158,11 @@
           "excerpt": "A supervised worker-pool experiment whose actual actor traces are checked against a separate Quint transition model in both directions."
         },
         {
+          "unit": "project/spruce-goose/highlight",
+          "surface": "worker-pool",
+          "excerpt": "The worker-pool reference checks both generated model traces and live actor traces against the same transition contract, including refused steps."
+        },
+        {
           "unit": "project/spruce-goose/overview/1",
           "surface": "supervisor",
           "excerpt": "The supervisor serializes events and keeps a functional state core separate from its worker/monitor shell. Model-generated paths drive the real implementation, and real contained-worker traces replay in Quint. Refusal probes and mutants check that the validation can fail."
@@ -1173,25 +1171,20 @@
           "unit": "project/spruce-goose/stack/3",
           "surface": "Actor supervision",
           "excerpt": "Actor supervision"
-        },
-        {
-          "unit": "project/spruce-goose/source/design/label",
-          "surface": "Supervisor",
-          "excerpt": "Supervisor design and assumptions"
         }
       ]
     },
     "actual-binary-zero-count": {
       "units": 2,
-      "occurrences": 3,
+      "occurrences": 2,
       "projects": [
         "golden-normality"
       ],
       "examples": [
         {
           "unit": "project/golden-normality/highlight",
-          "surface": "actual binary zero count",
-          "excerpt": "For the actual binary zero count z_N, the source proves N ≤ 2z_N² + 6z_N − 1 for N ≥ 2."
+          "surface": "z_N",
+          "excerpt": "The number z_N of zeros among the first N fractional binary digits of the golden ratio satisfies N ≤ 2z_N² + 6z_N − 1 for N ≥ 2."
         },
         {
           "unit": "project/golden-normality/contribution",
@@ -1201,8 +1194,8 @@
       ]
     },
     "admission": {
-      "units": 23,
-      "occurrences": 23,
+      "units": 24,
+      "occurrences": 24,
       "projects": [
         "biz-kit",
         "dispatch-client",
@@ -1232,14 +1225,14 @@
           "excerpt": "Contextual admission and reconstruction"
         },
         {
+          "unit": "project/spruce-goose/highlight",
+          "surface": "refused",
+          "excerpt": "The worker-pool reference checks both generated model traces and live actor traces against the same transition contract, including refused steps."
+        },
+        {
           "unit": "project/spruce-goose/claim/1/text",
           "surface": "refused",
           "excerpt": "The implementation compares accepted/refused steps and complete state observations on generated paths, then checks live runs against the separate model. The partition and accounting conditions are asserted at steps."
-        },
-        {
-          "unit": "project/workflo/overview/1",
-          "surface": "admission",
-          "excerpt": "The public website explains the producer-cooperative concept for businesses; the associated board projects host tasks into table and kanban views. The browser code is designed to defer lifecycle choices and admission to the host, not treat a status field as independent authority."
         }
       ]
     },
@@ -1252,8 +1245,8 @@
       "examples": [
         {
           "unit": "project/tiling/highlight",
-          "surface": "AKN classes",
-          "excerpt": "A certified periodic 3/2 approximant has 576 vertices per period and its stars use 21 of the 24 allowed AKN classes."
+          "surface": "AKN",
+          "excerpt": "A certified periodic 3/2 approximant uses only allowed AKN undecorated vertex stars, so those local stars alone do not force aperiodicity."
         },
         {
           "unit": "project/tiling/contribution",
@@ -1293,8 +1286,8 @@
       ]
     },
     "assessment": {
-      "units": 7,
-      "occurrences": 7,
+      "units": 8,
+      "occurrences": 8,
       "projects": [
         "school-ops"
       ],
@@ -1305,6 +1298,11 @@
           "excerpt": "A source-controlled curriculum and assessment authoring system, with reproducible practice forms, explicit prerequisites and reviewable readiness criteria."
         },
         {
+          "unit": "project/school-ops/highlight",
+          "surface": "assessment evidence",
+          "excerpt": "The curriculum model requires explicit outcomes, prerequisites and assessment evidence before a scope-specific teaching-readiness decision."
+        },
+        {
           "unit": "project/school-ops/boundary",
           "surface": "learner attainment",
           "excerpt": "No learner names, scores, accommodations, answer keys or actual assignment records are included in this portfolio. Test success does not approve a course, validate pedagogical efficacy or establish learner attainment."
@@ -1313,11 +1311,6 @@
           "unit": "project/school-ops/next",
           "surface": "assessment equivalence",
           "excerpt": "Keep draft pilots distinct from reviewed instruction; validate assessment equivalence and readiness before teaching."
-        },
-        {
-          "unit": "project/school-ops/contribution",
-          "surface": "assessment",
-          "excerpt": "Source-bound curriculum and assessment gates"
         }
       ]
     },
@@ -1372,7 +1365,7 @@
     },
     "attestation": {
       "units": 10,
-      "occurrences": 10,
+      "occurrences": 11,
       "projects": [
         "biz-kit",
         "estate",
@@ -1422,7 +1415,7 @@
           "excerpt": "The documented packages provide finite arithmetic, exact matrix operations, polynomials, finite graph/automata tools and orbit replay. Python reference implementations are explicitly subordinate where they overlap Mojo."
         },
         {
-          "unit": "normalization/guide/38",
+          "unit": "normalization/guide/34",
           "surface": "finite automata",
           "excerpt": "normal forms, quotients, invariants, matrices, finite automata and antichains."
         }
@@ -1525,12 +1518,17 @@
       ]
     },
     "binder": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "lean-goose"
       ],
       "examples": [
+        {
+          "unit": "project/lean-goose/highlight",
+          "surface": "binder context",
+          "excerpt": "For the bounded expression-checking fragment, inserting a valid binder context preserves lifted inference, sort levels and context validity under a certified environment."
+        },
         {
           "unit": "project/lean-goose/overview/2",
           "surface": "dependent binder",
@@ -1665,8 +1663,8 @@
       ]
     },
     "bounded-model": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 5,
+      "occurrences": 5,
       "projects": [
         "biz-kit",
         "estate",
@@ -1684,14 +1682,14 @@
           "excerpt": "Businesses retain decision authority and choose partners; records carry evidence and explain commitments. The public module-induction standard distinguishes a decision, implementation contract, bounded model, linked replay and the scoped Lean theorem."
         },
         {
-          "unit": "project/estate/highlight",
-          "surface": "bounded simulation",
-          "excerpt": "17 named Lean obligations, 9 deterministic Quint tests and a 1,000-trace bounded simulation contract."
-        },
-        {
           "unit": "project/estate/claim/2/title",
           "surface": "Bounded model checks",
           "excerpt": "Bounded model checks"
+        },
+        {
+          "unit": "project/estate/claim/2/text",
+          "surface": "bounded simulation",
+          "excerpt": "The formal scope declares nine deterministic tests plus 1,000 seeded traces of at most 40 transitions; a designated incorrect transition must violate the invariant. A bounded simulation is not an unbounded proof."
         }
       ]
     },
@@ -1726,7 +1724,7 @@
     },
     "broom-hall-family": {
       "units": 1,
-      "occurrences": 2,
+      "occurrences": 1,
       "projects": [
         "vizing-domination"
       ],
@@ -1734,7 +1732,7 @@
         {
           "unit": "project/vizing-domination/highlight",
           "surface": "broom family H_t",
-          "excerpt": "For the reported broom family H_t, γ(P4 □ H_t)=2t and the designated unit-block Hall ratio is t−1, unbounded for t ≥ 3."
+          "excerpt": "For the broom family H_t with t ≥ 3, the designated unit-capacity block Hall ratio for a minimum dominating set of the product with P4 is t−1 and hence unbounded."
         }
       ]
     },
@@ -1770,7 +1768,7 @@
           "excerpt": "The pinned AssistantEffects action-body certificate checks the restricted helper/action language, explicit assignments, enablement and complete labelled post-state equality in the specified carrier/model. The earlier selection-boundary certificate is retained as a separate layer."
         },
         {
-          "unit": "normalization/guide/22",
+          "unit": "normalization/guide/20",
           "surface": "carrier",
           "excerpt": "Declare the carrier, cutoff or abstraction."
         }
@@ -1844,8 +1842,8 @@
       ]
     },
     "ci": {
-      "units": 44,
-      "occurrences": 46,
+      "units": 41,
+      "occurrences": 43,
       "projects": [
         "biz-kit",
         "estate",
@@ -1953,8 +1951,8 @@
       ]
     },
     "conformance": {
-      "units": 31,
-      "occurrences": 32,
+      "units": 28,
+      "occurrences": 29,
       "projects": [
         "biz-kit",
         "estate",
@@ -1980,14 +1978,14 @@
           "excerpt": "BML fixture correspondence"
         },
         {
-          "unit": "project/lean-goose/highlight",
-          "surface": "conformance",
-          "excerpt": "232 required Lean theorems in the reported acceptance checkpoint; current hosted conformance run passed."
-        },
-        {
           "unit": "project/lean-goose/next",
           "surface": "correspondence",
           "excerpt": "Extend the typed substitution and reduction correspondence without equating finite conformance with a full Lean kernel migration."
+        },
+        {
+          "unit": "project/lean-goose/claim/3/title",
+          "surface": "conformance",
+          "excerpt": "Hosted conformance"
         }
       ]
     },
@@ -2023,17 +2021,12 @@
       ]
     },
     "convergent-fold": {
-      "units": 9,
-      "occurrences": 11,
+      "units": 8,
+      "occurrences": 10,
       "projects": [
         "fujimoto"
       ],
       "examples": [
-        {
-          "unit": "project/fujimoto/highlight",
-          "surface": "fifths",
-          "excerpt": "Conditional mark-error envelope and matched fifths comparisons; 96-case local paper-motif sweep."
-        },
         {
           "unit": "help/fold-convergence-input/what",
           "surface": "thirds",
@@ -2048,6 +2041,11 @@
           "unit": "imported/demos/fold-lab.html/42",
           "surface": "Convergent method",
           "excerpt": "Convergent method"
+        },
+        {
+          "unit": "imported/demos/fold-lab.html/45",
+          "surface": "thirds",
+          "excerpt": "Guess a point by eye, then fold the two ends of the strip onto each other's marks in turn. No crease is ever measured, yet the marks settle onto exact thirds or fifths. Each round multiplies the error by a fixed ratio."
         }
       ]
     },
@@ -2066,8 +2064,8 @@
       ]
     },
     "cooperative": {
-      "units": 9,
-      "occurrences": 9,
+      "units": 10,
+      "occurrences": 10,
       "projects": [
         "biz-kit",
         "workflo"
@@ -2111,8 +2109,8 @@
       ]
     },
     "counterexample": {
-      "units": 16,
-      "occurrences": 16,
+      "units": 14,
+      "occurrences": 14,
       "projects": [
         "arithmetic-bicycle",
         "biz-kit",
@@ -2258,12 +2256,17 @@
       ]
     },
     "critical-point": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "mandelbrot"
       ],
       "examples": [
+        {
+          "unit": "project/mandelbrot/highlight",
+          "surface": "critical-orbit",
+          "excerpt": "The degree-seven residual factor of the critical-orbit equation supplies seven distinct algebraic roots of exact preperiod four and period one."
+        },
         {
           "unit": "project/mandelbrot/contribution",
           "surface": "critical-orbit",
@@ -2277,18 +2280,13 @@
       ]
     },
     "critical-type": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "mandelbrot",
         "math-vizops"
       ],
       "examples": [
-        {
-          "unit": "project/mandelbrot/highlight",
-          "surface": "critical-orbit type",
-          "excerpt": "An exact degree-seven residual divisor certificate for critical-orbit type (4,1)."
-        },
         {
           "unit": "project/mandelbrot/overview/2",
           "surface": "critical-orbit type",
@@ -2303,6 +2301,11 @@
           "unit": "project/mandelbrot/source/bridge/note",
           "surface": "exact type",
           "excerpt": "Factorwise exact type and characteristic-zero boundary."
+        },
+        {
+          "unit": "help/atlas-gates/what",
+          "surface": "critical type",
+          "excerpt": "Krawczyk tests contraction; exclusions count forbidden collisions; ray → critical type records the offset. Replay, theorem import, certificate emission and C1 are separate flags."
         }
       ]
     },
@@ -2337,8 +2340,8 @@
       ]
     },
     "curriculum": {
-      "units": 7,
-      "occurrences": 13,
+      "units": 8,
+      "occurrences": 16,
       "projects": [
         "school-ops"
       ],
@@ -2349,6 +2352,11 @@
           "excerpt": "A source-controlled curriculum and assessment authoring system, with reproducible practice forms, explicit prerequisites and reviewable readiness criteria."
         },
         {
+          "unit": "project/school-ops/highlight",
+          "surface": "curriculum",
+          "excerpt": "The curriculum model requires explicit outcomes, prerequisites and assessment evidence before a scope-specific teaching-readiness decision."
+        },
+        {
           "unit": "project/school-ops/contribution",
           "surface": "curriculum",
           "excerpt": "Source-bound curriculum and assessment gates"
@@ -2357,11 +2365,6 @@
           "unit": "project/school-ops/overview/1",
           "surface": "outcomes",
           "excerpt": "SchoolOps organizes learning from outcomes through units, lessons and assessments, with stable IDs and readiness rules. It separates draft material from reviewed material and keeps individual learner records outside the public repository."
-        },
-        {
-          "unit": "project/school-ops/stack/2",
-          "surface": "Curriculum",
-          "excerpt": "Curriculum tooling"
         }
       ]
     },
@@ -2620,8 +2623,8 @@
       ]
     },
     "domain-authority": {
-      "units": 55,
-      "occurrences": 56,
+      "units": 59,
+      "occurrences": 60,
       "projects": [
         "biz-kit",
         "chord-diagram-symbols",
@@ -2664,12 +2667,17 @@
       ]
     },
     "double-entry": {
-      "units": 3,
-      "occurrences": 5,
+      "units": 4,
+      "occurrences": 8,
       "projects": [
         "hawala"
       ],
       "examples": [
+        {
+          "unit": "project/hawala/highlight",
+          "surface": "per-currency",
+          "excerpt": "The in-memory obligation reference checks per-currency debit/credit balance, bounded nonnegative balances and idempotent replay without representing real settlement."
+        },
         {
           "unit": "project/hawala/overview/1",
           "surface": "double-entry",
@@ -2746,34 +2754,6 @@
         }
       ]
     },
-    "elementary-flip-f1": {
-      "units": 1,
-      "occurrences": 1,
-      "projects": [
-        "arborescent-tangles"
-      ],
-      "examples": [
-        {
-          "unit": "project/arborescent-tangles/highlight",
-          "surface": "F1",
-          "excerpt": "For the specified connected-tree presentation grammar, F1/F2 generate a subgroup of size at most four and an exact restricted quotient series."
-        }
-      ]
-    },
-    "elementary-flip-f2": {
-      "units": 1,
-      "occurrences": 1,
-      "projects": [
-        "arborescent-tangles"
-      ],
-      "examples": [
-        {
-          "unit": "project/arborescent-tangles/highlight",
-          "surface": "F2",
-          "excerpt": "For the specified connected-tree presentation grammar, F1/F2 generate a subgroup of size at most four and an exact restricted quotient series."
-        }
-      ]
-    },
     "elixir-tool": {
       "units": 2,
       "occurrences": 3,
@@ -2838,12 +2818,17 @@
       ]
     },
     "enablement": {
-      "units": 2,
-      "occurrences": 3,
+      "units": 3,
+      "occurrences": 5,
       "projects": [
         "biz-kit"
       ],
       "examples": [
+        {
+          "unit": "project/biz-kit/highlight",
+          "surface": "enablement",
+          "excerpt": "The restricted Quint action-body certificate checks enablement and complete labelled post-state equality for the closed two-person, two-workspace, two-task model."
+        },
         {
           "unit": "project/biz-kit/claim/2/text",
           "surface": "enablement",
@@ -2857,17 +2842,12 @@
       ]
     },
     "error-bound": {
-      "units": 4,
-      "occurrences": 5,
+      "units": 3,
+      "occurrences": 4,
       "projects": [
         "fujimoto"
       ],
       "examples": [
-        {
-          "unit": "project/fujimoto/highlight",
-          "surface": "error envelope",
-          "excerpt": "Conditional mark-error envelope and matched fifths comparisons; 96-case local paper-motif sweep."
-        },
         {
           "unit": "project/fujimoto/claim/1/text",
           "surface": "error envelope",
@@ -3049,12 +3029,17 @@
       ]
     },
     "factor-divisor": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "mandelbrot"
       ],
       "examples": [
+        {
+          "unit": "project/mandelbrot/highlight",
+          "surface": "residual factor",
+          "excerpt": "The degree-seven residual factor of the critical-orbit equation supplies seven distinct algebraic roots of exact preperiod four and period one."
+        },
         {
           "unit": "project/mandelbrot/boundary",
           "surface": "algebraic divisor",
@@ -3069,11 +3054,6 @@
           "unit": "project/mandelbrot/overview/2",
           "surface": "factorwise",
           "excerpt": "A worked example separates points of exact critical-orbit type (4,1) from earlier collisions by factorwise integer polynomial checks. Finite facts, analytic imports and the remaining generic fiber frontier are explicitly distinguished."
-        },
-        {
-          "unit": "project/mandelbrot/claim/1/text",
-          "surface": "residual factor",
-          "excerpt": "For A₄,₁(C) = Q₅(C) − Q₄(C), the residual factor F₇ supplies seven distinct algebraic roots of exact type (4,1). Integer division establishes membership; mod-5 witnesses certify squarefreeness and collision exclusions within the stated horizon."
         }
       ]
     },
@@ -3141,8 +3121,8 @@
       ]
     },
     "finite-certificate": {
-      "units": 63,
-      "occurrences": 64,
+      "units": 59,
+      "occurrences": 60,
       "projects": [
         "biz-kit",
         "bulb-ford",
@@ -3151,7 +3131,6 @@
         "even-cycle-calculus",
         "finite-kernels",
         "fujimoto",
-        "julia-oracles",
         "mandelbrot",
         "math-homelab",
         "math-vizops",
@@ -3199,8 +3178,8 @@
         },
         {
           "unit": "project/finite-kernels/highlight",
-          "surface": "finite-field",
-          "excerpt": "Exact finite-field orbit census and certificate contracts; current CI and polyglot gates passed."
+          "surface": "prime fields",
+          "excerpt": "For quadratic iteration over prime fields, the orbit census computes exact tail and period lengths when a repeat is found before the observation cap and provides a replay predicate."
         },
         {
           "unit": "project/finite-kernels/overview/1",
@@ -3422,8 +3401,8 @@
       ]
     },
     "formal-verification": {
-      "units": 13,
-      "occurrences": 13,
+      "units": 14,
+      "occurrences": 14,
       "projects": [
         "estate",
         "euler-powers",
@@ -3448,9 +3427,9 @@
           "excerpt": "Formalization pipeline"
         },
         {
-          "unit": "project/estate/overview/1",
-          "surface": "formalization",
-          "excerpt": "The v3 contract requires source-bound Lean and Quint formalization for declared obligations while leaving implementation language choices open. Static audits, executed proof/model checks and reviewed adoption are distinct states."
+          "unit": "project/estate/highlight",
+          "surface": "formal evidence",
+          "excerpt": "In the formal evidence model, verification requires current passed source and policy observations and cannot change domain authority."
         }
       ]
     },
@@ -3517,13 +3496,12 @@
       ]
     },
     "gate": {
-      "units": 44,
-      "occurrences": 44,
+      "units": 41,
+      "occurrences": 41,
       "projects": [
         "biz-kit",
         "crypto-composer",
         "estate",
-        "finite-kernels",
         "hawala",
         "ida",
         "lean-goose",
@@ -3560,9 +3538,9 @@
           "excerpt": "Current continuation and remaining promotion boundary."
         },
         {
-          "unit": "project/traffic/overview/1",
+          "unit": "project/traffic/highlight",
           "surface": "gates",
-          "excerpt": "Traffic cellular automata give a finite setting for distinguishing existence of jams, universal movement properties and probability of eventual gridlock. A general net abstraction represents routes, gates and merge order across several models."
+          "excerpt": "In a complete traffic net with fair gates, a state is permanently gridlocked exactly when every car has an occupied next cell."
         }
       ]
     },
@@ -3611,8 +3589,8 @@
       ]
     },
     "git-object": {
-      "units": 20,
-      "occurrences": 20,
+      "units": 21,
+      "occurrences": 21,
       "projects": [
         "fujimoto",
         "isnad-graph",
@@ -3676,8 +3654,8 @@
       ]
     },
     "graph": {
-      "units": 74,
-      "occurrences": 75,
+      "units": 75,
+      "occurrences": 77,
       "projects": [
         "cartesian-support-rank",
         "chord-diagram-symbols",
@@ -3691,7 +3669,6 @@
         "mandelbrot",
         "math-vizops",
         "pisot",
-        "tiling",
         "traffic",
         "tui-story",
         "vizing-domination",
@@ -3722,8 +3699,8 @@
       ]
     },
     "gridlock": {
-      "units": 20,
-      "occurrences": 25,
+      "units": 21,
+      "occurrences": 26,
       "projects": [
         "traffic"
       ],
@@ -3734,6 +3711,11 @@
           "excerpt": "A shared discrete traffic-net semantics for signalized grids, roundabouts, blocking, free flow and protected queues."
         },
         {
+          "unit": "project/traffic/highlight",
+          "surface": "gridlocked",
+          "excerpt": "In a complete traffic net with fair gates, a state is permanently gridlocked exactly when every car has an occupied next cell."
+        },
+        {
           "unit": "project/traffic/boundary",
           "surface": "jamming",
           "excerpt": "The general mixed-species frontier upper bound was still a written argument at the cited roundabout integration. Finite torus extremal results and bounded replay do not resolve a fixed-positive-density jamming threshold or real road performance."
@@ -3742,11 +3724,6 @@
           "unit": "project/traffic/overview/1",
           "surface": "gridlock",
           "excerpt": "Traffic cellular automata give a finite setting for distinguishing existence of jams, universal movement properties and probability of eventual gridlock. A general net abstraction represents routes, gates and merge order across several models."
-        },
-        {
-          "unit": "project/traffic/claim/1/text",
-          "surface": "gridlock criterion",
-          "excerpt": "The net model proves the gridlock criterion, a blocker cycle in every gridlock, per-class conservation and a finite free-flow recurrence criterion. The roundabout integration proves capacity WH, gridlock population results and the coprime frontier case."
         }
       ]
     },
@@ -3892,8 +3869,8 @@
       ]
     },
     "hawala-protocol": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 5,
+      "occurrences": 5,
       "projects": [
         "hawala"
       ],
@@ -3904,11 +3881,6 @@
           "excerpt": "Hawala-core"
         },
         {
-          "unit": "project/hawala/highlight",
-          "surface": "reference accounting",
-          "excerpt": "In-memory reference accounting and scoped specification checks; broader safety gate not passing."
-        },
-        {
           "unit": "project/hawala/overview/1",
           "surface": "reference accounting",
           "excerpt": "The public project explores how independent peers can record accepted obligations and replay evidence without treating a signature as proof of physical fulfillment. Its reference accounting component checks exact integer double-entry invariants, independently for each currency."
@@ -3917,6 +3889,11 @@
           "unit": "project/hawala/overview/2",
           "surface": "protocol evidence",
           "excerpt": "The project intentionally separates protocol evidence, custody claims, legal authority and external execution. It is included as research infrastructure, not as an available financial service."
+        },
+        {
+          "unit": "project/hawala/claim/1/title",
+          "surface": "reference accounting",
+          "excerpt": "Exact reference accounting"
         }
       ]
     },
@@ -3978,12 +3955,17 @@
       ]
     },
     "idempotent": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "hawala"
       ],
       "examples": [
+        {
+          "unit": "project/hawala/highlight",
+          "surface": "idempotent replay",
+          "excerpt": "The in-memory obligation reference checks per-currency debit/credit balance, bounded nonnegative balances and idempotent replay without representing real settlement."
+        },
         {
           "unit": "project/hawala/claim/1/text",
           "surface": "idempotent replay",
@@ -4157,15 +4139,15 @@
     },
     "invariant-probability": {
       "units": 2,
-      "occurrences": 3,
+      "occurrences": 2,
       "projects": [
         "pisot"
       ],
       "examples": [
         {
           "unit": "project/pisot/highlight",
-          "surface": "shift-invariant",
-          "excerpt": "Repository-proved pure discrete complex L² spectrum for the literal family, k ≥ 2, for every shift-invariant Borel probability."
+          "surface": "invariant Borel probability",
+          "excerpt": "For every integer k ≥ 2, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability."
         },
         {
           "unit": "project/pisot/claim/1/text",
@@ -4239,8 +4221,8 @@
       ]
     },
     "kernel-check": {
-      "units": 12,
-      "occurrences": 12,
+      "units": 10,
+      "occurrences": 10,
       "projects": [
         "lean-goose",
         "lean-ocaml",
@@ -4428,8 +4410,8 @@
       ]
     },
     "lean": {
-      "units": 73,
-      "occurrences": 75,
+      "units": 71,
+      "occurrences": 73,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -4479,17 +4461,12 @@
       ]
     },
     "literal-family": {
-      "units": 8,
-      "occurrences": 9,
+      "units": 7,
+      "occurrences": 8,
       "projects": [
         "pisot"
       ],
       "examples": [
-        {
-          "unit": "project/pisot/highlight",
-          "surface": "literal family",
-          "excerpt": "Repository-proved pure discrete complex L² spectrum for the literal family, k ≥ 2, for every shift-invariant Borel probability."
-        },
         {
           "unit": "project/pisot/contribution",
           "surface": "literal substitution",
@@ -4504,6 +4481,11 @@
           "unit": "index/41.11/title",
           "surface": "Literal substitution",
           "excerpt": "Literal substitution explorer"
+        },
+        {
+          "unit": "help/poster-substitution/title",
+          "surface": "Literal substitution",
+          "excerpt": "Literal substitution"
         }
       ]
     },
@@ -4653,21 +4635,15 @@
       ]
     },
     "maturity": {
-      "units": 12,
-      "occurrences": 12,
+      "units": 9,
+      "occurrences": 9,
       "projects": [
-        "crypto-composer",
         "fujimoto",
         "hawala",
         "school-ops",
         "workflo"
       ],
       "examples": [
-        {
-          "unit": "project/school-ops/highlight",
-          "surface": "draft status",
-          "excerpt": "Current exercise-bank and source-archiver workflows passed; teaching material retains its own draft status."
-        },
         {
           "unit": "project/school-ops/source/readme/note",
           "surface": "draft status",
@@ -4682,6 +4658,11 @@
           "unit": "project/workflo/scope_note",
           "surface": "prototype",
           "excerpt": "Public source prototype; no exact-head hosted run was returned."
+        },
+        {
+          "unit": "project/hawala/source/readme/note",
+          "surface": "prototype",
+          "excerpt": "Public prototype and non-deployment disclaimer."
         }
       ]
     },
@@ -4802,7 +4783,7 @@
         {
           "unit": "project/arithmetic-bicycle/highlight",
           "surface": "bicycle orders",
-          "excerpt": "Two rank-two realizations with identical arithmetic-matroid data have bicycle orders 1 and 5 modulo both 5 and 10."
+          "excerpt": "Two rank-two integer realizations with identical labeled arithmetic-matroid data have bicycle orders one and five modulo both five and ten."
         },
         {
           "unit": "project/arithmetic-bicycle/scope_note",
@@ -4950,18 +4931,13 @@
       ]
     },
     "mutation-testing": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "dispatch-client",
         "spruce-goose"
       ],
       "examples": [
-        {
-          "unit": "project/spruce-goose/highlight",
-          "surface": "mutation controls",
-          "excerpt": "Bidirectional generated-trace and live-trace checks, with explicit mutation controls."
-        },
         {
           "unit": "project/spruce-goose/overview/1",
           "surface": "mutants",
@@ -5068,8 +5044,8 @@
       ]
     },
     "numerical": {
-      "units": 78,
-      "occurrences": 85,
+      "units": 79,
+      "occurrences": 86,
       "projects": [
         "bulb-ford",
         "fujimoto",
@@ -5181,10 +5157,9 @@
       ]
     },
     "oracle": {
-      "units": 16,
-      "occurrences": 16,
+      "units": 14,
+      "occurrences": 14,
       "projects": [
-        "chord-diagram-symbols",
         "even-cycle-calculus",
         "finite-kernels",
         "hawala",
@@ -5234,7 +5209,7 @@
         {
           "unit": "project/finite-kernels/highlight",
           "surface": "orbit",
-          "excerpt": "Exact finite-field orbit census and certificate contracts; current CI and polyglot gates passed."
+          "excerpt": "For quadratic iteration over prime fields, the orbit census computes exact tail and period lengths when a repeat is found before the observation cap and provides a replay predicate."
         },
         {
           "unit": "project/finite-kernels/contribution",
@@ -5481,7 +5456,7 @@
         {
           "unit": "project/pisot-vijayaraghavan/highlight",
           "surface": "Pisot",
-          "excerpt": "Under an expanding ratio limit α > 1 and exponential defect saving γ < 1, a fixed Hankel layer vanishes and α is Pisot."
+          "excerpt": "If an eventually positive integer sequence has ratios tending to α > 1 and adjacent two-by-two determinant defects bounded by a strictly smaller exponential rate than αⁿ, then α is Pisot."
         },
         {
           "unit": "project/pisot-vijayaraghavan/contribution",
@@ -5584,12 +5559,17 @@
       ]
     },
     "polynomial-root": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "mandelbrot"
       ],
       "examples": [
+        {
+          "unit": "project/mandelbrot/highlight",
+          "surface": "algebraic roots",
+          "excerpt": "The degree-seven residual factor of the critical-orbit equation supplies seven distinct algebraic roots of exact preperiod four and period one."
+        },
         {
           "unit": "project/mandelbrot/claim/1/text",
           "surface": "algebraic roots",
@@ -5653,14 +5633,19 @@
       ]
     },
     "preperiod": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 5,
+      "occurrences": 5,
       "projects": [
         "finite-kernels",
         "mandelbrot",
         "math-vizops"
       ],
       "examples": [
+        {
+          "unit": "project/mandelbrot/highlight",
+          "surface": "preperiod",
+          "excerpt": "The degree-seven residual factor of the critical-orbit equation supplies seven distinct algebraic roots of exact preperiod four and period one."
+        },
         {
           "unit": "project/finite-kernels/source/orbit/note",
           "surface": "μ/λ",
@@ -5675,11 +5660,6 @@
           "unit": "help/atlas-source-row/what",
           "surface": "preperiod",
           "excerpt": "Choose a catalogue address (preperiod, period under doubling), component, tuning or exclusion row; the plane, circle and inspector link by source identity."
-        },
-        {
-          "unit": "help/atlas-scope/what",
-          "surface": "preperiod",
-          "excerpt": "Show only the selected fractions or one emitted graph for a specified (preperiod, period), modulus and separator prefix."
         }
       ]
     },
@@ -5741,8 +5721,8 @@
       ]
     },
     "proof": {
-      "units": 192,
-      "occurrences": 216,
+      "units": 190,
+      "occurrences": 215,
       "projects": [
         "arithmetic-bicycle",
         "biz-kit",
@@ -5785,11 +5765,6 @@
       ],
       "examples": [
         {
-          "unit": "project/pisot/highlight",
-          "surface": "proved",
-          "excerpt": "Repository-proved pure discrete complex L² spectrum for the literal family, k ≥ 2, for every shift-invariant Borel probability."
-        },
-        {
           "unit": "project/pisot/scope_note",
           "surface": "theorem",
           "excerpt": "Family-specific theorem; the general conjecture remains open."
@@ -5803,6 +5778,11 @@
           "unit": "project/pisot/claim/1/text",
           "surface": "proof",
           "excerpt": "The canonical-measure proof identifies every invariant Borel probability on the actual two-sided legal shift with wordMeasure, then transports the eigenvector-span result. This is the stated family, not the general conjecture."
+        },
+        {
+          "unit": "project/pisot/source/family/note",
+          "surface": "Theorem",
+          "excerpt": "Theorem scope and construction."
         }
       ]
     },
@@ -5937,17 +5917,12 @@
       ]
     },
     "pv-defect-window": {
-      "units": 4,
-      "occurrences": 5,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "pisot-vijayaraghavan"
       ],
       "examples": [
-        {
-          "unit": "project/pisot-vijayaraghavan/highlight",
-          "surface": "exponential defect",
-          "excerpt": "Under an expanding ratio limit α > 1 and exponential defect saving γ < 1, a fixed Hankel layer vanishes and α is Pisot."
-        },
         {
           "unit": "project/pisot-vijayaraghavan/contribution",
           "surface": "exponential defect",
@@ -5966,8 +5941,8 @@
       ]
     },
     "python-tool": {
-      "units": 21,
-      "occurrences": 22,
+      "units": 22,
+      "occurrences": 23,
       "projects": [
         "estate",
         "euler-powers",
@@ -6005,8 +5980,8 @@
       ]
     },
     "quadratic": {
-      "units": 4,
-      "occurrences": 5,
+      "units": 5,
+      "occurrences": 6,
       "projects": [
         "finite-kernels",
         "mandelbrot"
@@ -6018,6 +5993,11 @@
           "excerpt": "The project starts from the quadratic family z ↦ z² + c with marked critical point zero. Finite algebra, rational enclosures, divisor multisets and symbolic addresses serve as exact typed observations of that family rather than alternative definitions of the Mandelbrot set."
         },
         {
+          "unit": "project/finite-kernels/highlight",
+          "surface": "quadratic iteration",
+          "excerpt": "For quadratic iteration over prime fields, the orbit census computes exact tail and period lengths when a repeat is found before the observation cap and provides a replay predicate."
+        },
+        {
           "unit": "project/finite-kernels/claim/2/text",
           "surface": "x² + c",
           "excerpt": "The orbit-census contract computes exact tail and period records for x ↦ x² + c over prime fields, with a capped observation boundary and a canonical Mojo replay predicate."
@@ -6026,11 +6006,6 @@
           "unit": "help/poster-field-orbit/what",
           "surface": "x² + c",
           "excerpt": "The diagram shows residues visited by x ↦ x² + c modulo a prime, distinguishing the tail and eventual cycle."
-        },
-        {
-          "unit": "help/orbit-c/what",
-          "surface": "x² + c",
-          "excerpt": "Change the additive constant in x ↦ x² + c (mod p)."
         }
       ]
     },
@@ -6064,8 +6039,8 @@
       ]
     },
     "quint-tool": {
-      "units": 22,
-      "occurrences": 22,
+      "units": 21,
+      "occurrences": 21,
       "projects": [
         "biz-kit",
         "estate",
@@ -6112,7 +6087,7 @@
           "excerpt": "The checker supports a bounded fragment. General universes, inductives, recursors, quotients, proof irrelevance and other Lean kernel behavior are out of scope; general substitution and β-subject reduction still require typing up to conversion. No theorem or declaration admission authority."
         },
         {
-          "unit": "normalization/guide/38",
+          "unit": "normalization/guide/34",
           "surface": "quotients",
           "excerpt": "normal forms, quotients, invariants, matrices, finite automata and antichains."
         }
@@ -6264,8 +6239,8 @@
         },
         {
           "unit": "project/math-vizops/highlight",
-          "surface": "Ray address atlas",
-          "excerpt": "Ray address atlas: 357 traced catalogue addresses, 26 displayed components, six exact separator graphs."
+          "surface": "ray atlas",
+          "excerpt": "The ray atlas renders 357 exact catalogue addresses and 26 components numerically rather than certifying their analytic locations."
         },
         {
           "unit": "project/math-vizops/overview/1",
@@ -6320,8 +6295,8 @@
       ]
     },
     "readiness": {
-      "units": 7,
-      "occurrences": 8,
+      "units": 8,
+      "occurrences": 9,
       "projects": [
         "school-ops"
       ],
@@ -6332,6 +6307,11 @@
           "excerpt": "A source-controlled curriculum and assessment authoring system, with reproducible practice forms, explicit prerequisites and reviewable readiness criteria."
         },
         {
+          "unit": "project/school-ops/highlight",
+          "surface": "readiness",
+          "excerpt": "The curriculum model requires explicit outcomes, prerequisites and assessment evidence before a scope-specific teaching-readiness decision."
+        },
+        {
           "unit": "project/school-ops/next",
           "surface": "reviewed instruction",
           "excerpt": "Keep draft pilots distinct from reviewed instruction; validate assessment equivalence and readiness before teaching."
@@ -6340,17 +6320,12 @@
           "unit": "project/school-ops/overview/1",
           "surface": "readiness",
           "excerpt": "SchoolOps organizes learning from outcomes through units, lessons and assessments, with stable IDs and readiness rules. It separates draft material from reviewed material and keeps individual learner records outside the public repository."
-        },
-        {
-          "unit": "project/school-ops/claim/1/text",
-          "surface": "readiness",
-          "excerpt": "The structured curriculum model requires outcomes, assessment evidence, prerequisites and scope-specific readiness. Authoring tests and reproducible forms support reviewers, rather than attesting teaching outcomes."
         }
       ]
     },
     "receipt": {
-      "units": 14,
-      "occurrences": 14,
+      "units": 13,
+      "occurrences": 13,
       "projects": [
         "biz-kit",
         "estate",
@@ -6374,14 +6349,14 @@
           "excerpt": "Separates the historical receipt from integration verification."
         },
         {
-          "unit": "project/euler-powers/highlight",
-          "surface": "receipts",
-          "excerpt": "An 80-shard plan covers every positive ordered target height 2 through 320 with independently replayed native-search receipts."
-        },
-        {
           "unit": "project/euler-powers/overview/2",
           "surface": "receipt",
           "excerpt": "Native arbitrary-precision arithmetic, independent Python enumeration and Lean plan/receipt checks distinguish actual coverage from a proposed plan."
+        },
+        {
+          "unit": "project/vizing-domination/claim/2/text",
+          "surface": "receipts",
+          "excerpt": "The authoritative 491-entry historical census is unavailable in the inspected source; selected search receipts do not settle the full strict square-surplus target."
         }
       ]
     },
@@ -6601,8 +6576,8 @@
       ]
     },
     "roundabout": {
-      "units": 5,
-      "occurrences": 9,
+      "units": 4,
+      "occurrences": 8,
       "projects": [
         "traffic"
       ],
@@ -6613,11 +6588,6 @@
           "excerpt": "A shared discrete traffic-net semantics for signalized grids, roundabouts, blocking, free flow and protected queues."
         },
         {
-          "unit": "project/traffic/highlight",
-          "surface": "roundabout",
-          "excerpt": "A reusable formal traffic-net model; 26,650 ticks reported in cross-language replay in the roundabout integration."
-        },
-        {
           "unit": "project/traffic/boundary",
           "surface": "mixed-species",
           "excerpt": "The general mixed-species frontier upper bound was still a written argument at the cited roundabout integration. Finite torus extremal results and bounded replay do not resolve a fixed-positive-density jamming threshold or real road performance."
@@ -6626,6 +6596,11 @@
           "unit": "project/traffic/claim/1/text",
           "surface": "roundabout",
           "excerpt": "The net model proves the gridlock criterion, a blocker cycle in every gridlock, per-class conservation and a finite free-flow recurrence criterion. The roundabout integration proves capacity WH, gridlock population results and the coprime frontier case."
+        },
+        {
+          "unit": "project/traffic/source/roundabout/label",
+          "surface": "Roundabout",
+          "excerpt": "Roundabout and mixed-grid integration"
         }
       ]
     },
@@ -6695,7 +6670,7 @@
           "excerpt": "The merged global twist SAT exploration is explicitly numerical and exploratory. A positive local gluing result or an explored layer ordering does not establish whole-sheet continuous rigid folding."
         },
         {
-          "unit": "normalization/guide/40",
+          "unit": "normalization/guide/36",
           "surface": "SAT",
           "excerpt": "rewriting, symmetry reduction, state deduplication, exact algebra, SAT and model checking."
         }
@@ -6716,7 +6691,7 @@
         {
           "unit": "project/ida/highlight",
           "surface": "exact scope",
-          "excerpt": "A projection preserves every exact scope test iff the scope key is constant on its fibers; conditional omission semantics."
+          "excerpt": "A projection preserves every exact scope test if and only if the scope key is constant on each of its fibers."
         },
         {
           "unit": "project/ida/contribution",
@@ -6794,8 +6769,8 @@
       ]
     },
     "seeded-form": {
-      "units": 7,
-      "occurrences": 7,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "school-ops"
       ],
@@ -6806,11 +6781,6 @@
           "excerpt": "A source-controlled curriculum and assessment authoring system, with reproducible practice forms, explicit prerequisites and reviewable readiness criteria."
         },
         {
-          "unit": "project/school-ops/highlight",
-          "surface": "exercise-bank",
-          "excerpt": "Current exercise-bank and source-archiver workflows passed; teaching material retains its own draft status."
-        },
-        {
           "unit": "project/school-ops/overview/2",
           "surface": "exercise-bank",
           "excerpt": "Seeded exercise-bank tooling and fictional worked examples support repeatable authoring and assessment review. The Grade 5 reasoning pilot explores evidence lineage, diagnostic trees and conflicting observations; no student performance is inferred."
@@ -6819,6 +6789,11 @@
           "unit": "project/school-ops/stack/3",
           "surface": "Seeded forms",
           "excerpt": "Seeded forms"
+        },
+        {
+          "unit": "project/school-ops/claim/3/text",
+          "surface": "Exercise bank",
+          "excerpt": "The Exercise bank and Source archiver workflows passed at inspected main."
         }
       ]
     },
@@ -6901,18 +6876,13 @@
       ]
     },
     "separator-graph": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "mandelbrot",
         "math-vizops"
       ],
       "examples": [
-        {
-          "unit": "project/math-vizops/highlight",
-          "surface": "separator graphs",
-          "excerpt": "Ray address atlas: 357 traced catalogue addresses, 26 displayed components, six exact separator graphs."
-        },
         {
           "unit": "index/44.13/description",
           "surface": "separator graphs",
@@ -6964,8 +6934,8 @@
       ]
     },
     "settlement": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "biz-kit",
         "hawala"
@@ -6980,6 +6950,11 @@
           "unit": "project/hawala/deck",
           "surface": "settlement attestations",
           "excerpt": "An experimental protocol and reference-model investigation of peer identity, bilateral obligation evidence and separate settlement attestations."
+        },
+        {
+          "unit": "project/hawala/highlight",
+          "surface": "settlement",
+          "excerpt": "The in-memory obligation reference checks per-currency debit/credit balance, bounded nonnegative balances and idempotent replay without representing real settlement."
         },
         {
           "unit": "project/hawala/boundary",
@@ -7061,13 +7036,18 @@
       ]
     },
     "soundness-completeness": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "arborescent-tangles",
         "cartesian-support-rank"
       ],
       "examples": [
+        {
+          "unit": "project/cartesian-support-rank/highlight",
+          "surface": "completeness",
+          "excerpt": "The bootstrap checks actual tuple embeddings for six connected graphs, but completeness of the edge-partition reduction remains open."
+        },
         {
           "unit": "project/cartesian-support-rank/scope_note",
           "surface": "completeness",
@@ -7082,11 +7062,6 @@
           "unit": "project/cartesian-support-rank/next",
           "surface": "completeness",
           "excerpt": "Prove edge-partition completeness before claiming product additivity."
-        },
-        {
-          "unit": "project/cartesian-support-rank/source/first/note",
-          "surface": "completeness",
-          "excerpt": "Six graphs, explicit checked witnesses and completeness caveat."
         }
       ]
     },
@@ -7163,7 +7138,7 @@
     },
     "spectrum": {
       "units": 10,
-      "occurrences": 11,
+      "occurrences": 10,
       "projects": [
         "pisot"
       ],
@@ -7175,8 +7150,8 @@
         },
         {
           "unit": "project/pisot/highlight",
-          "surface": "pure discrete",
-          "excerpt": "Repository-proved pure discrete complex L² spectrum for the literal family, k ≥ 2, for every shift-invariant Borel probability."
+          "surface": "pure discrete spectrum",
+          "excerpt": "For every integer k ≥ 2, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability."
         },
         {
           "unit": "project/pisot/contribution",
@@ -7191,17 +7166,12 @@
       ]
     },
     "speculative-mass": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "llm-kernel"
       ],
       "examples": [
-        {
-          "unit": "project/llm-kernel/highlight",
-          "surface": "target-distribution identity",
-          "excerpt": "The Lean source proves integer-mass conservation and a target-distribution identity for one-token speculative correction."
-        },
         {
           "unit": "project/llm-kernel/contribution",
           "surface": "speculative-sampling mass identity",
@@ -7261,12 +7231,17 @@
       ]
     },
     "stored-binding": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "lean-goose"
       ],
       "examples": [
+        {
+          "unit": "project/lean-goose/highlight",
+          "surface": "certified environment",
+          "excerpt": "For the bounded expression-checking fragment, inserting a valid binder context preserves lifted inference, sort levels and context validity under a certified environment."
+        },
         {
           "unit": "project/lean-goose/overview/1",
           "surface": "stored-binding",
@@ -7280,12 +7255,17 @@
       ]
     },
     "subshift": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "pisot"
       ],
       "examples": [
+        {
+          "unit": "project/pisot/highlight",
+          "surface": "two-sided legal shift",
+          "excerpt": "For every integer k ≥ 2, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability."
+        },
         {
           "unit": "project/pisot/claim/1/text",
           "surface": "two-sided legal shift",
@@ -7294,8 +7274,8 @@
       ]
     },
     "substitution-word": {
-      "units": 15,
-      "occurrences": 15,
+      "units": 16,
+      "occurrences": 16,
       "projects": [
         "pisot"
       ],
@@ -7306,6 +7286,11 @@
           "excerpt": "Exact symbolic and geometric methods for the spectral behavior of substitution systems, with particular attention to non-unimodular families."
         },
         {
+          "unit": "project/pisot/highlight",
+          "surface": "substitution",
+          "excerpt": "For every integer k ≥ 2, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability."
+        },
+        {
           "unit": "project/pisot/overview/1",
           "surface": "substitution",
           "excerpt": "A substitution replaces each letter by a finite word. The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from "
@@ -7314,11 +7299,6 @@
           "unit": "project/pisot/stack/4",
           "surface": "Substitution dynamics",
           "excerpt": "Substitution dynamics"
-        },
-        {
-          "unit": "project/pisot/claim/11/text",
-          "surface": "substitution",
-          "excerpt": "For a ternary PIP substitution with first rational Čech cohomology of dimension three, coincidence rank is not two."
         }
       ]
     },
@@ -7397,17 +7377,12 @@
       ]
     },
     "sweep": {
-      "units": 10,
-      "occurrences": 11,
+      "units": 9,
+      "occurrences": 9,
       "projects": [
         "fujimoto"
       ],
       "examples": [
-        {
-          "unit": "project/fujimoto/highlight",
-          "surface": "96-case",
-          "excerpt": "Conditional mark-error envelope and matched fifths comparisons; 96-case local paper-motif sweep."
-        },
         {
           "unit": "project/fujimoto/claim/2/title",
           "surface": "Finite sweep",
@@ -7422,6 +7397,11 @@
           "unit": "project/fujimoto/source/sweep/label",
           "surface": "sweep",
           "excerpt": "Paper-motif sweep 01"
+        },
+        {
+          "unit": "project/fujimoto/source/sweep/note",
+          "surface": "96-case",
+          "excerpt": "96-case scope, local witness, and experiment protocol."
         }
       ]
     },
@@ -7467,8 +7447,8 @@
         },
         {
           "unit": "project/workflo/highlight",
-          "surface": "host-backed",
-          "excerpt": "Static public-page source, host-backed board design and mock-host test harness."
+          "surface": "task host",
+          "excerpt": "The proposed cooperative board uses the task host as its source of record instead of maintaining an independent task lifecycle."
         },
         {
           "unit": "project/workflo/next",
@@ -7514,17 +7494,12 @@
       ]
     },
     "tick": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "traffic"
       ],
       "examples": [
-        {
-          "unit": "project/traffic/highlight",
-          "surface": "ticks",
-          "excerpt": "A reusable formal traffic-net model; 26,650 ticks reported in cross-language replay in the roundabout integration."
-        },
         {
           "unit": "project/traffic/claim/2/text",
           "surface": "ticks",
@@ -7641,8 +7616,8 @@
       ]
     },
     "trace": {
-      "units": 39,
-      "occurrences": 41,
+      "units": 38,
+      "occurrences": 40,
       "projects": [
         "biz-kit",
         "estate",
@@ -7749,8 +7724,8 @@
         },
         {
           "unit": "project/traffic/highlight",
-          "surface": "traffic-net",
-          "excerpt": "A reusable formal traffic-net model; 26,650 ticks reported in cross-language replay in the roundabout integration."
+          "surface": "traffic net",
+          "excerpt": "In a complete traffic net with fair gates, a state is permanently gridlocked exactly when every car has an occupied next cell."
         },
         {
           "unit": "project/traffic/contribution",
@@ -7910,8 +7885,8 @@
       ]
     },
     "type-theory": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "ida",
         "lean-goose"
@@ -7921,6 +7896,11 @@
           "unit": "project/ida/overview/2",
           "surface": "type correctness",
           "excerpt": "The context-abstraction work studies exactly when an answer and its application scope survive information loss. It separates type correctness, answer equality, conditional truth and current admission instead of treating them as the same relation."
+        },
+        {
+          "unit": "project/lean-goose/highlight",
+          "surface": "inference",
+          "excerpt": "For the bounded expression-checking fragment, inserting a valid binder context preserves lifted inference, sort levels and context validity under a certified environment."
         },
         {
           "unit": "project/lean-goose/overview/2",
@@ -7979,17 +7959,12 @@
       ]
     },
     "typed-target": {
-      "units": 3,
-      "occurrences": 5,
+      "units": 2,
+      "occurrences": 4,
       "projects": [
         "ida"
       ],
       "examples": [
-        {
-          "unit": "project/ida/highlight",
-          "surface": "omission",
-          "excerpt": "A projection preserves every exact scope test iff the scope key is constant on its fibers; conditional omission semantics."
-        },
         {
           "unit": "project/ida/overview/1",
           "surface": "typed acts",
@@ -8022,13 +7997,14 @@
       ]
     },
     "vendoring": {
-      "units": 18,
-      "occurrences": 18,
+      "units": 19,
+      "occurrences": 19,
       "projects": [
         "biz-kit",
         "fujimoto",
         "isnad-graph",
         "lean-goose",
+        "lean-ocaml",
         "lean-rust",
         "mandelbrot",
         "math-vizops",
@@ -8254,15 +8230,15 @@
       "examples": [
         {
           "unit": "project/dispatch-client/highlight",
-          "excerpt": "Participant declarations, observations, external notices and AI inferences remain distinct; offline intent is not erased by cache expiry."
+          "excerpt": "The field-client contract keeps participant declarations, observations, external notices and AI inferences distinct so AI inference cannot overwrite a participant declaration."
+        },
+        {
+          "unit": "project/dispatch-client/highlight",
+          "excerpt": "The field-client contract keeps participant declarations, observations, external notices and AI inferences distinct so AI inference cannot overwrite a participant declaration."
         },
         {
           "unit": "project/dispatch-client/claim/1/text",
           "excerpt": "An AI inference cannot overwrite a participant declaration; visible facts state source and freshness."
-        },
-        {
-          "unit": "project/dispatch-client/source/four/note",
-          "excerpt": "Participant authority, observations and AI boundary."
         }
       ]
     },
@@ -8597,13 +8573,9 @@
       ]
     },
     "MCP": {
-      "units": 3,
+      "units": 2,
       "disposition": "Model Context Protocol, software interface designation in the graph project; distinct from mathematical proofs.",
       "examples": [
-        {
-          "unit": "project/tui-story/highlight",
-          "excerpt": "The source describes the Elixir/Phoenix/Ash implementation of incremental concept entry, interactive graphs and headless MCP access."
-        },
         {
           "unit": "project/tui-story/stack/4",
           "excerpt": "MCP"
@@ -8657,16 +8629,12 @@
       ]
     },
     "P2": {
-      "units": 3,
+      "units": 2,
       "disposition": "Contextual notation: quadratic coefficient label in bulb-Ford, two-vertex path in Vizing-support. No shared sense asserted.",
       "examples": [
         {
           "unit": "project/bulb-ford/source/audit/note",
           "excerpt": "P2 independent re-derivation, scoped novelty search and numerical boundaries."
-        },
-        {
-          "unit": "project/vizing-support/highlight",
-          "excerpt": "A three-vertex dominating set on P2 □ P4 falsifies the proposed four-vertex projection bound."
         },
         {
           "unit": "project/vizing-support/claim/1/text",
@@ -8675,16 +8643,12 @@
       ]
     },
     "P4": {
-      "units": 3,
+      "units": 2,
       "disposition": "Path graph on four vertices in the graph-product domination examples.",
       "examples": [
         {
           "unit": "project/vizing-domination/highlight",
-          "excerpt": "For the reported broom family H_t, γ(P4 □ H_t)=2t and the designated unit-block Hall ratio is t−1, unbounded for t ≥ 3."
-        },
-        {
-          "unit": "project/vizing-support/highlight",
-          "excerpt": "A three-vertex dominating set on P2 □ P4 falsifies the proposed four-vertex projection bound."
+          "excerpt": "For the broom family H_t with t ≥ 3, the designated unit-capacity block Hall ratio for a minimum dominating set of the product with P4 is t−1 and hence unbounded."
         },
         {
           "unit": "project/vizing-support/claim/1/text",
@@ -8727,13 +8691,9 @@
       ]
     },
     "Q3": {
-      "units": 5,
+      "units": 4,
       "disposition": "Three-dimensional hypercube graph, in the edge-subset enumeration.",
       "examples": [
-        {
-          "unit": "project/hypercube-cycles/highlight",
-          "excerpt": "All 4,096 spanning edge subsets of Q3 are enumerated; the minimum four-cycle counts at 10, 11 and 12 retained edges are 2, 4 and 6."
-        },
         {
           "unit": "project/hypercube-cycles/scope_note",
           "excerpt": "An exhaustive Q3 envelope only; no uniform-dimensional supersaturation theorem."
@@ -8741,17 +8701,17 @@
         {
           "unit": "project/hypercube-cycles/boundary",
           "excerpt": "An exhaustive Q3 envelope only; no uniform-dimensional supersaturation theorem."
+        },
+        {
+          "unit": "project/hypercube-cycles/claim/1/text",
+          "excerpt": "The full Q3 counts are 6 four-cycles, 16 six-cycles and 6 eight-cycles; every edge-deleted spanning subgraph is covered."
         }
       ]
     },
     "Q7": {
-      "units": 2,
+      "units": 1,
       "disposition": "Seven-dimensional hypercube graph, in the exact cycle-count correction.",
       "examples": [
-        {
-          "unit": "project/graph-product-ring/highlight",
-          "excerpt": "Exact independent counting gives 3,337,213,440 ordinary 14-cycles in Q7 and a positive full-support contribution 880,865,280."
-        },
         {
           "unit": "project/graph-product-ring/claim/1/text",
           "excerpt": "The finite record rejects the old Q7 count and resulting negative seventh support coefficient under the stated cycle convention."

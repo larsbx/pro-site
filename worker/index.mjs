@@ -15,5 +15,10 @@ export default {async fetch(request,env){
   if(request.method!=="GET"&&request.method!=="HEAD")return new Response("Method not allowed",{status:405});
   if(!env.ASSETS)return new Response("Site assets unavailable",{status:503});
   if(url.pathname==="/"){url.pathname="/index.html";return env.ASSETS.fetch(new Request(url,request));}
+  // Keep source-pinned standalone visualizations byte-identical; resolve the canonical URLs to their static HTML.
+  if (url.pathname === "/demos/isnad-atlas" || url.pathname === "/demos/isnad-chronicle") {
+    url.pathname += ".html";
+    return env.ASSETS.fetch(new Request(url,request));
+  }
   return env.ASSETS.fetch(request);
 }};

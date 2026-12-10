@@ -7,9 +7,9 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 INDEX=ROOT/"data/decimal-index.json"
 DEMO_TARGETS={"substitution","field-orbit","evidence-gate","fold-lab","paper-motifs","upstream-orbit","bml","gridlock-city","mandelbrot-wake","mandelbrot-atlas"}
-# Retired section numbers 01.13 and 02.11 must never be reassigned.
-RETIRED_IDS={"01.13","02.11"}
-SECTION_TARGETS={"welcome","projects","metadata","glossary","contributions","normalization"}
+# Retired section numbers must never be reassigned.
+RETIRED_IDS={"01.11","01.12","01.13","02.11"}
+SECTION_TARGETS={"metadata","glossary","contributions","normalization"}
 AREA_DISCIPLINE={"10":"research","20":"software","30":"cooperative"}
 
 def load_index():
@@ -77,8 +77,14 @@ def anchor_for(entry):
     return ("project-" if kind=="project" else "demo-" if kind=="demo" else "")+target
 
 def href_for(entry,*,prefix="",standalone=False,home=True):
+    if entry["target"]=="contributions":
+        return "#contribution-register" if standalone else prefix+"workspace.html#contribution-register"
     if entry["target"] in {"glossary","normalization"}:
         return "#"+entry["target"] if standalone else prefix+entry["target"]+".html"
+    if not standalone and entry["target"]=="metadata":
+        return prefix+"metadata.html#metadata"
+    if not standalone and entry["kind"]=="demo":
+        return prefix+"lab-"+entry["id"]+".html#"+anchor_for(entry)
     if entry["kind"]=="project" and not standalone:
         return prefix+"records/"+entry["id"]+".html"
     return ("" if home or standalone else prefix+"index.html")+"#"+anchor_for(entry)

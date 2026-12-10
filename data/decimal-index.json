@@ -8,32 +8,18 @@
     {
       "id": "00",
       "title": "Portfolio & evidence",
-      "description": "Orientation, project index, contributions and research resources.",
+      "description": "Project index, contributions and research resources.",
       "categories": [
         {
           "id": "01",
           "title": "Portfolio guide",
           "entries": [
             {
-              "id": "01.11",
-              "kind": "section",
-              "target": "welcome",
-              "title": "Welcome",
-              "description": "Who I am and how to navigate the research register."
-            },
-            {
-              "id": "01.12",
-              "kind": "section",
-              "target": "projects",
-              "title": "Master index",
-              "description": "Browse and search the numbered public project records."
-            },
-            {
               "id": "01.14",
               "kind": "section",
               "target": "contributions",
-              "title": "Selected contributions",
-              "description": "Source-bound project contributions, separating results, counterexamples, finite evidence, synthesis and research artifacts."
+              "title": "Contribution index",
+              "description": "Find source-bound contributions by repository; read the results in their project records."
             }
           ]
         },

@@ -1,0 +1,9 @@
+---
+import { readFileSync, readdirSync } from "node:fs";
+import PortfolioPage from "../layouts/PortfolioPage.astro";
+export function getStaticPaths() {
+  return readdirSync(process.cwd()+"/src/generated/pages").filter(f=>/^lab-[0-9]+\.[0-9]+\.html$/.test(f)).map(f=>({params:{lab:f.slice(0,-5)}}));
+}
+const html=readFileSync(process.cwd()+"/src/generated/pages/"+Astro.params.lab+".html","utf8");
+---
+<PortfolioPage html={html}/>

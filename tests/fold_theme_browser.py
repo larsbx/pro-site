@@ -34,7 +34,10 @@ def main():
                         assert colors[:2]==[paper,ink],(path,mode,colors)
                         assert 'Shippori Mincho' in colors[2],(path,colors)
                         if path=='index.html':
-                            expect(page.locator('#visual-labs .entry-visual:visible')).to_have_count(4)
+                            expect(page.locator('#lab .lab-disclosure')).to_have_count(10)
+                            page.locator('#lab').scroll_into_view_if_needed()
+                            page.locator('#demo-upstream-orbit summary').click()
+                            expect(page.locator('#demo-upstream-orbit .lab-thumb')).to_be_visible()
                             expect(page.locator('.brand-mark')).to_have_text('OW')
                             page.locator('#workspace-search').fill('O-pisot-next')
                             expect(page.locator('#workspace-search-list a').first).to_have_attribute('href','workspace.html#O-pisot-next')
