@@ -351,3 +351,13 @@ The expanded 49-project register, 12 selected contributions, atlas gallery
 and normalization guide were reconciled from the verified hosted portfolio
 version 13 in December 2026. Hosting configuration, local runtime state and
 deployment archives are intentionally outside this public source repository.
+
+## Optional owner authoring studio
+
+The independent `owner/` service adds passkey-only owner access to a
+private copy of the static build, element selection, revisioned private text
+overlays and annotations, and a configurable handoff to a separately
+authenticated terminal workspace. The public Astro site stays read-only.
+See [owner service configuration and limits](owner/README.md). No owner
+credential, deployment, remote command service or live terminal has been
+provisioned in this repository.
