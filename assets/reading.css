@@ -1,0 +1,67 @@
+/* Open Workspace: document typography, not dashboards or nested cards. */
+:root{--reading-paper:#f8f8f4;--reading-ink:#202923;--reading-muted:#59645b;--reading-link:#235b42;--line:#d6dbd3;--paper:var(--reading-paper);--ink:var(--reading-ink);--ink-deep:var(--reading-ink);--muted:var(--reading-muted);--accent:var(--reading-link);--surface:#fff;--soft:#edf1eb;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--reading-ink);background:var(--reading-paper);font-size:16px}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--reading-paper);color:var(--reading-ink);line-height:1.6}
+a{color:var(--reading-link);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:.075em;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:.13em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--reading-link);outline-offset:3px}
+.reading-main{max-width:900px;margin-inline:auto;padding:3.25rem 1.75rem 5rem;min-width:0}
+.contents-main{max-width:690px;padding-top:2rem}
+h1,h2,h3,h4{font-weight:650;letter-spacing:-.025em;line-height:1.28;color:var(--reading-ink)}
+h1{font-size:clamp(2.1rem,5vw,2.9rem);margin:0 0 1.7rem}
+h2{font-size:1.43rem;margin:2.6rem 0 .85rem}
+h3{font-size:1.15rem;margin:1.65rem 0 .65rem}
+h4{font-size:1.05rem;margin:1.4rem 0 .55rem}
+p{margin:.65em 0 1em}
+.contents-discipline{margin:0 0 2rem}
+.contents-discipline>h1{font-size:1.5rem;padding-bottom:.35rem;border-bottom:1px solid var(--line);margin:0 0 .8rem}
+.contents-group{margin:.9rem 0 1.15rem}
+.contents-group h2{font-size:1rem;margin:0 0 .15rem;letter-spacing:0;color:var(--reading-muted)}
+.contents-main ul{list-style:none;margin:0;padding:0}
+.contents-group ul{padding-inline-start:1rem}
+.contents-main li{margin:0;min-width:0}
+.contents-main li a{display:inline-block;padding:.26rem 0;font-size:1.02rem;font-weight:450;line-height:1.5}
+.return-nav{font-size:.9rem;margin-bottom:1.8rem}
+.subject-header h1{margin-bottom:.9rem}
+.main-result{font-size:1.16rem;font-weight:550;line-height:1.55;max-width:72ch;margin-bottom:1.6rem}
+.subject-main article>section{margin-block:1.6rem 2rem}
+.subject-main .context h2{margin-top:0}
+.proof-route{margin-top:2.2rem}
+.proof-route>h3{font-size:1.2rem;border-bottom:1px solid var(--line);padding-bottom:.5rem}
+.reading-theorem{min-width:0;margin:1.8rem 0 2.4rem}
+.reading-theorem h3,.reading-theorem h4{margin:0 0 .6rem}
+.statement{font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;margin:1rem 0 1.15rem;min-width:0}
+.theorem-label{font-weight:bold;font-style:normal;font-size:1.02rem;margin-bottom:.35rem}
+.statement-prose{margin:.6rem 0;line-height:1.65}
+.equation{max-width:100%;overflow-x:auto;padding:.6rem 0;overscroll-behavior-inline:contain}
+.equation math{margin-inline:auto;min-width:max-content;display:block;font-size:1.04em}
+.statement-prose math{font-size:1em}
+.motivation,.proof-idea{margin:.65rem 0 1rem}
+.scope,.verification,.source-line{font-size:.91rem;color:var(--reading-muted);line-height:1.55}
+.scope{margin:.65rem 0}
+.source-line{overflow-wrap:anywhere}
+.source-line a{color:var(--reading-link)}
+.research-paper{margin:-1.1rem 0 2.1rem;padding-left:.8rem;border-left:2px solid var(--line)}
+.research-paper p{margin:.35rem 0}
+.small,.muted,small{font-size:.88rem;color:var(--reading-muted)}
+.project-source{border-top:1px solid var(--line);padding-top:1rem}
+.claim{margin:1.5rem 0}
+.claim h3{margin-bottom:.3rem}
+dl{margin:1rem 0}
+dl>div{margin:1rem 0}
+dt{font-weight:650;margin:0 0 .2rem}
+dd{margin:0 0 .5rem}
+.reading-list{padding-left:1.4rem}
+.reading-list li{margin:.5rem 0}
+.experiment{margin:1.5rem 0 2.5rem;min-width:0}
+.experiment-notes{margin:1.25rem 0 0;font-size:.9rem;line-height:1.5}
+.experiment-notes h4{font-size:.94rem;color:var(--reading-muted)}
+.control-note{margin:.7rem 0}
+.control-note dt{font-size:.88rem}
+.control-note dd{font-size:.88rem;color:var(--reading-muted)}
+[hidden]{display:none!important}
+code,pre{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.9em;overflow-wrap:anywhere}
+img,svg,canvas,iframe{max-width:100%}
+@media(max-width:600px){.reading-main{padding:1.75rem 1.1rem 3.5rem}.contents-main{padding-top:2rem}.contents-main li a{padding:.42rem 0;min-height:40px}.subject-header h1{font-size:1.9rem}.main-result{font-size:1.07rem}.reading-theorem{margin:1.6rem 0 2rem}.equation{font-size:.92rem}}
+@media print{.reading-main{max-width:none;padding:0}.return-nav,.experiments{display:none}body{background:#fff}a{color:#111}}

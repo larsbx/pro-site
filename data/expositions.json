@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "psc",
+      "title": "Pisot substitutions: from words to spectrum",
+      "project": "pisot",
+      "description": "Start with finite words and reach the arithmetic, geometric and dynamical questions behind the Pisot substitution conjecture.",
+      "audience": "A reader comfortable with strings and elementary algebra; no prior substitution dynamics is required.",
+      "topics": [
+        {
+          "id": "substitution",
+          "title": "How can a short rule create an infinite pattern?",
+          "lead": "Start with two letters, a and b. Replace a by ab and b by a. Apply the rule simultaneously to each letter and keep their order.",
+          "definition": "An alphabet is a finite set of symbols. A word is a finite sequence of symbols. A substitution assigns a nonempty word to each symbol and extends to words by concatenation.",
+          "formula": "σ(a) = ab,   σ(b) = a",
+          "figure": "fibonacci",
+          "question": "Predict σ⁵(a) before revealing it.",
+          "answer": "abaababaabaab. Every occurrence is replaced once; no extra rule is needed.",
+          "theorems": []
+        },
+        {
+          "id": "counts",
+          "title": "Why count letters before studying their order?",
+          "lead": "The words abaab and baaab have the same counts, even though their arrangements differ. A matrix lets us compute all future counts without expanding the words.",
+          "definition": "The Parikh vector p(w) records the number of occurrences of each letter in w. The incidence matrix M has entry Mᵢⱼ equal to the number of i's in σ(j). Multiplying by M updates a Parikh vector.",
+          "formula": "p(abaab) = (3, 2)ᵀ;  p(σ(w)) = M p(w)",
+          "figure": "matrix",
+          "question": "What are the counts after substituting abaab?",
+          "answer": "(5, 3)ᵀ, obtained by multiplying M by (3, 2)ᵀ.",
+          "theorems": []
+        },
+        {
+          "id": "pisot",
+          "title": "What is special about a Pisot substitution?",
+          "lead": "Some substitution directions grow while others shrink. The Fibonacci matrix has an expanding eigenvalue β and a contracting conjugate β′.",
+          "definition": "An eigenvalue is the factor by which a matrix scales a nonzero eigenvector. Primitivity means some power of M has every entry positive. Irreducibility means its characteristic polynomial is irreducible over ℚ. An algebraic integer is a root of a monic integer polynomial; its conjugates are the roots of its minimal polynomial. A Pisot number β is such an integer, greater than 1, with every other conjugate of modulus less than 1. PIP means primitive, irreducible and Pisot.",
+          "formula": "β = (1 + √5)/2;  β′ = −1/β;  β² = β + 1",
+          "figure": "eigenvalues",
+          "question": "Why can M be primitive even though it has a zero entry?",
+          "answer": "For the Fibonacci rule, M² is strictly positive. Every letter then appears in both images.",
+          "theorems": []
+        },
+        {
+          "id": "shift",
+          "title": "How does a finite rule define a dynamical system?",
+          "lead": "Look at a window of an indefinitely long sequence. Move the origin one letter at a time; every new window is another observation of the same sequence.",
+          "definition": "The language is the set of finite factors of iterated images. The legal shift Xσ consists of all two-sided sequences whose finite factors are legal. The shift S moves the origin by one symbol.",
+          "formula": "(Sx)ᵢ = xᵢ₊₁",
+          "figure": "language",
+          "question": "Is a factor a contiguous substring or an arbitrary subsequence?",
+          "answer": "A factor is contiguous. We will use scattered subsequences for a different purpose later.",
+          "theorems": [
+            "family-spectrum"
+          ]
+        },
+        {
+          "id": "tiling",
+          "title": "Why give the letters different lengths?",
+          "lead": "A word can also describe a line of tiles. Choose lengths so that expanding a tile and subdividing it by σ gives exactly the original substitution rule.",
+          "definition": "A positive length row ℓ satisfies ℓM = βℓ. A tiling hull is the space of legal two-sided tilings with all translations; its inflation expands by β and subdivides each tile. Recognizability allows one to recover the preceding inflation level when the relevant hypotheses hold.",
+          "formula": "ℓ(a) = β,  ℓ(b) = 1;  ℓ(ab) = β + 1 = β²",
+          "figure": "tiling",
+          "question": "Why does b, whose image is a, expand by the same factor?",
+          "answer": "Its image has length β = β·1.",
+          "theorems": [
+            "higher-determinant-spectrum"
+          ]
+        },
+        {
+          "id": "spectrum",
+          "title": "What does pure discrete spectrum mean?",
+          "lead": "Sampling the letter at the origin gives a measurable observable. If sampling probabilities stay the same as the origin moves, the probability is invariant.",
+          "definition": "For an invariant probability μ, a square-integrable observable has finite mean squared magnitude. An eigenfunction f is a nonzero square-integrable observable satisfying f ∘ S = λf. Pure discrete spectrum means that the eigenfunctions span all of L²(Xσ, μ) after taking closure: the measurable dynamics are described by a complete set of such rhythms.",
+          "formula": "μ(S⁻¹E) = μ(E);  Uₛf = f ∘ S = λf",
+          "figure": "frequency",
+          "question": "Can pure discrete spectrum hold if a word is not periodic?",
+          "answer": "Yes. A nonperiodic coding of a compact-group translation can still have pure discrete spectrum.",
+          "theorems": [
+            "family-spectrum",
+            "higher-determinant-spectrum"
+          ]
+        },
+        {
+          "id": "arithmetic-geometry",
+          "title": "Why do nonunit cases need extra coordinates?",
+          "lead": "An integral map with determinant ±1 is invertible on the full integer lattice. With absolute determinant greater than one, residues distinguish points that real contracting geometry alone can identify.",
+          "definition": "The stable geometric factor projects prefix counts into contracting directions; Rauzy subtiles encode letters in that representation. The matrix-adic completion records compatible residues modulo Mⁿℤᵈ. In a nonunit lifted representation, both types of coordinates matter.",
+          "formula": "[ℤᵈ : Mℤᵈ] = |det M|",
+          "figure": "residues",
+          "question": "Does an intersection of subtiles with measure zero have to be empty?",
+          "answer": "No. It can contain points while carrying no measure. This is a measure statement, not an emptiness statement.",
+          "theorems": [
+            "matrix-adic-overlap"
+          ]
+        },
+        {
+          "id": "balanced",
+          "title": "How can we isolate a disagreement in order?",
+          "lead": "Compare ab and ba. Equal counts imply equal total tile lengths even though their internal orders disagree.",
+          "definition": "A balanced pair (u,v) satisfies p(u)=p(v). It is irreducible when no shorter nonempty prefix pair is balanced. Substitute and split at matching prefix counts to obtain irreducible balanced factors. An aligned singleton (a,a) is a coincidence.",
+          "formula": "(ab, ba) ↦ (aba, aab) = (a,a) · (ba,ab)",
+          "figure": "balanced",
+          "question": "Is (aab, aba) balanced?",
+          "answer": "Yes. Its first letters already form a singleton coincidence, so the pair is reducible.",
+          "theorems": [
+            "pds-necessary-conditions"
+          ]
+        },
+        {
+          "id": "overlap",
+          "title": "What does an exact overlap state remember?",
+          "lead": "Place a tile a at the origin and a tile b at displacement ℓ·w. Their interiors must meet for a strict overlap.",
+          "definition": "A typed overlap (a,b,w) has an integral bottom-minus-top offset w. It is strict when −ℓ(b) < ℓ·w < ℓ(a). After choosing actual child occurrences with preceding prefixes P and Q, the offset becomes Mw + p(Q) − p(P). Boundary hitting asks for an admitted path to w=0.",
+          "formula": "w′ = Mw + p(Q) − p(P)",
+          "figure": "overlap",
+          "question": "Does w=0 imply coincidence?",
+          "answer": "No. The tile starts align, but a typed coincidence also requires equal labels.",
+          "theorems": [
+            "class-d-boundary",
+            "plus-class-a",
+            "two-obstruction-completion"
+          ]
+        },
+        {
+          "id": "certificates",
+          "title": "Why does a graph proof need literal occurrences?",
+          "lead": "Following a graph route is useful only if each step describes a possible child occurrence and each successive edge composes coherently.",
+          "definition": "A finite overlap or balanced-pair graph records reachable states and admissible child transitions. A packet compresses a marked balanced pair; occurrence lifting turns a supplied admissible packet path into an actual marked path. Finiteness of reached factors and existence of a coincidence descendant are separate requirements.",
+          "formula": "",
+          "figure": "graph",
+          "question": "Can a finite graph have a cycle and nevertheless offer a path to coincidence?",
+          "answer": "Yes. The Fibonacci pair graph has two cycling non-singletons, each with a singleton coincidence child.",
+          "theorems": [
+            "occurrence-path-lift",
+            "pds-necessary-conditions"
+          ]
+        },
+        {
+          "id": "defect",
+          "title": "How can we recover order lost by counting?",
+          "lead": "The words ab and ba agree at degree one. Their length-two scattered subsequences differ, so a higher-order count detects the order.",
+          "definition": "Let Nⱼ(w) record the number of each ordered length-j scattered subword. The defect Kⱼ(u,v) is their difference. On a finite strict component closed under literal child factorizations, with common lower-degree vanishing, the leading defect obeys the signed intertwining identity. Qᵣ contains defect columns, S counts oriented child occurrences and M⊗ʳ acts at every ordered position.",
+          "formula": "K₁ = 0;  K₂ = (0, 1, −1, 0) in order aa, ab, ba, bb;  QᵣS = M⊗ʳQᵣ",
+          "figure": "defect",
+          "question": "What happens to a defect if we reverse the order of the pair (u,v)?",
+          "answer": "The defect changes sign, so the child occurrence count must retain orientation.",
+          "theorems": [
+            "leading-defect"
+          ]
+        },
+        {
+          "id": "rank",
+          "title": "How do global obstructions measure ambiguity?",
+          "lead": "Several tilings can have the same compact-group realization. A fibre collects all tilings with a shared image.",
+          "definition": "Two tilings are proximal when common translations can make them arbitrarily close. Under the project's actual-hull definition, rank two requires a mutually nonproximal pair in each fibre, and no triple of pairwise nonproximal tilings. It measures persistent ambiguity, not raw fibre size.",
+          "formula": "",
+          "figure": "fibre",
+          "question": "Does excluding rank two exclude all possible spectral obstructions?",
+          "answer": "No. A general exclusion of unit rank two and higher ranks remains open. The archived nonunit result retains its actual realization hypotheses.",
+          "theorems": [
+            "nonunit-rank-two"
+          ]
+        },
+        {
+          "id": "cohomology",
+          "title": "What can topology tell us about tilings?",
+          "lead": "A finite graph records tiles and adjacent configurations. A cycle is a closed route; refining the graph by inflation lets us study which loop measurements survive.",
+          "definition": "Barge–Diamond cohomology uses a direct limit of rational graph cohomology under the bonding map. The H4 correspondence identifies that model with Čech cohomology of the actual hull under placed primitivity and bijective inflation, respecting inflation. H3 imposes a distinct rank obstruction under its named geometric and cohomological imports.",
+          "formula": "Φ(bz) = I*(Φz)",
+          "figure": "loop",
+          "question": "Why does a graph model need a correspondence theorem?",
+          "answer": "A finite graph is a model. We need proof that its direct limit measures the actual legal hull, with the claimed map on cohomology.",
+          "theorems": [
+            "h4-hull-cohomology",
+            "cohomological-rank-two"
+          ]
+        },
+        {
+          "id": "frontier",
+          "title": "Which questions remain open?",
+          "lead": "The general Pisot substitution conjecture asks whether primitive irreducible Pisot structure forces pure discrete spectrum. The PSC project studies separate ways to close the gap.",
+          "definition": "Given an eventually coincident pair {a,b}, let c be the third letter. A1′ asks whether a residual pair {x,c}, x ∈ {a,b}, eventually coincides when σ(x) starts with x and σ(c) starts with c. Eventually coincident letters share a letter in iterated images after prefixes with equal Parikh vectors. BH asks for an occurrence-compatible path from every cyclic seed-patch overlap vertex to integral offset zero.",
+          "formula": "Universal A1′ and universal BH ⇒ ternary pure discrete tiling spectrum",
+          "figure": "",
+          "question": "Why is the universal scope essential?",
+          "answer": "The conditional assembly uses all ternary PIP substitutions, including squares. Neither universal premise is established.",
+          "theorems": [
+            "two-obstruction-completion",
+            "family-spectrum",
+            "higher-determinant-spectrum",
+            "finite-pisot-census"
+          ]
+        },
+        {
+          "id": "parameter-domains",
+          "title": "What do parameter classes and finite certificates establish?",
+          "lead": "The project groups determinant-two substitutions into Classes A, B, C and D to study actual boundary-hitting paths. These labels refer to particular normal forms and their parameter constraints.",
+          "definition": "A parameter-family theorem has an explicit quantified domain, while a finite census verifies a particular bounded set. A boundary-hitting certificate proves a path to integral offset zero within its stated source domain. It does not automatically prove equal-letter coincidence or a spectral theorem. The finite ternary census covers the union of the two displayed length bounds.",
+          "formula": "maxₐ |σ(a)| ≤ 4   or   Σₐ |σ(a)| ≤ 8",
+          "figure": "",
+          "question": "If every member of a bounded census has pure discrete spectrum, is the unrestricted conjecture proved?",
+          "answer": "No. The census is exhaustive only in its stated finite domain of 145,806 substitutions. The unlimited ternary family remains open.",
+          "theorems": [
+            "class-d-boundary",
+            "minus-class-a",
+            "plus-class-a",
+            "class-b-sectors",
+            "class-c-regions",
+            "finite-pisot-census"
+          ]
+        }
+      ]
+    }
+  ]
+}

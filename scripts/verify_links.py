@@ -29,9 +29,10 @@ def audit(root,hosted=False):
             if anchor and dest in pages and anchor not in pages[dest].ids:errors.append((path,href,'missing anchor'))
             if u.query:errors.append((path,href,'network query on site navigation'))
             if state and 'project' in parse_qs(state):counts['project-filter']+=1
-            if hosted and path not in ('/demos/fold-lab.html','/demos/gridlock-city.html','/demos/mechanical-metamaterials.html') and not href.startswith('#') and u.path.endswith('.html') and dest in pages:errors.append((path,href,'redirect-prone page link'))
+            if hosted and path not in ('/demos/fold-lab.html','/demos/gridlock-city.html','/demos/mechanical-metamaterials.html','/demos/isnad-atlas.html','/demos/isnad-chronicle.html') and not href.startswith('#') and u.path.endswith('.html') and dest in pages:errors.append((path,href,'redirect-prone page link'))
     assert not errors,f'{len(errors)} link errors: {errors[:15]}'
-    assert counts['project-filter']==98,counts
+    reading='contents-main' in (root/'index.html').read_text()
+    assert counts['project-filter']==(0 if reading else 98),counts
     print(f'Link audit ({len(pages)} pages): {counts["local"]} local links, {counts["external"]} external references, {counts["project-filter"]} project-context links; no missing local destinations.')
     return counts
 if __name__=='__main__':

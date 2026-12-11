@@ -41,7 +41,7 @@ const end=doc.lastIndexOf("</body>");
 if(end<0)throw Error("Missing review body");
 doc=doc.slice(0,end)+"\n<!-- Library license notices\n"+notices.join("\n\n").replaceAll("-->","-- >")+"\n-->\n"+doc.slice(end);
 const parsed=parse(doc);
-if(parsed.querySelectorAll("[data-review-island]").length!==4||parsed.querySelectorAll("script").length!==9)
+if(parsed.querySelectorAll("[data-review-island]").length!==4||parsed.querySelectorAll("script").length!==parse(html).querySelectorAll("script").length+1)
   throw Error("Malformed standalone review document");
 if(parsed.querySelectorAll('script[src],link[rel=stylesheet]').length)throw Error("Review has an external asset");
 for(const tag of parsed.querySelectorAll("script"))new Script(tag.rawText);

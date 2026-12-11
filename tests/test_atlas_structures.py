@@ -127,22 +127,23 @@ class SnapshotTests(unittest.TestCase):
         catalog=build.load_catalog();index=idx.load_index()
         record=idx.lookup(index,"project","math-vizops")[2]
         home=build.render(catalog,astro=True)
-        entry=home.split('id="project-math-vizops"',1)[1].split("</article>",1)[0]
-        self.assertEqual(entry.count("data-atlas-snapshot="),3)
-        self.assertLess(entry.index("data-atlas-snapshot="),entry.index('class="record-entry"'))
+        entry=home.split('id="project-math-vizops"',1)[1].split("</li>",1)[0]
+        self.assertEqual(entry.count("data-atlas-snapshot="),0)
+        gallery=build.render_lab(catalog,index,idx.lookup(index,"demo","mandelbrot-atlas")[2])
+        self.assertEqual(gallery.count("data-atlas-snapshot="),3)
         for id in self.m["featured"][:3]:
-            self.assertIn('data-atlas-snapshot="'+id+'"',entry)
+            self.assertIn('data-atlas-snapshot="'+id+'"',gallery)
         page=build.render_record(catalog,index,record,astro=True)
         self.assertEqual(page.count("data-atlas-snapshot="),29)
         self.assertLess(page.index('id="atlas-structures"'),page.index("<!--ASTRO_ISLAND:atlas-->"))
         self.assertEqual(page.count("<!--ASTRO_ISLAND:atlas-->"),1)
         self.assertEqual(page.count("<!--ASTRO_ISLAND:wake-->"),1)
-        self.assertIn('data-ped-help="atlas-snapshot-gallery"',page)
+        self.assertIn('data-ped-note="atlas-snapshot-gallery"',page)
         self.assertIn('../data/atlas-snapshots.json',page)
         for r in self.by_id.values():
             self.assertIn('id="atlas-snapshot-'+r["id"]+'"',page)
             self.assertIn('src="../'+r["image"]+'"',page)
-            self.assertIn('data-ped-help="'+r["topic"]+'"',page)
+            self.assertIn('data-ped-note="'+r["topic"]+'"',page)
         # The static counterpart contains every image and accessible help
         # before the compact existing archive/wake posters.
         static=build.render_record(catalog,index,record)

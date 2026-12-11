@@ -58,6 +58,16 @@ def require(condition, message):
     if not condition:
         raise ValueError(message)
 
+def one_sentence(value):
+    """Mechanical editorial guard, not a grammatical or mathematical proof."""
+    return (isinstance(value, str) and value == value.strip()
+            and 6 <= len(value.split()) <= 45
+            and len(value) <= 280
+            and value[0].isupper()
+            and value.endswith(".")
+            and not re.search(r"[.!?]\s+", value[:-1])
+            and "\n" not in value)
+
 def load_catalog():
     return json.loads(CATALOG.read_text(encoding="utf-8"))
 
@@ -93,6 +103,7 @@ def validate(data, *, check_files=True):
             featured.append(p["category"])
         for field in ("title","deck","highlight","scope_note","boundary","next"):
             require(isinstance(p[field], str) and p[field].strip(), f"missing {field}: {pid}")
+        require(one_sentence(p["highlight"]), f"main result must be one concise sentence: {pid}")
         require(len(p["overview"]) >= 2 and all(isinstance(v,str) and v.strip() for v in p["overview"]), f"substantive overview: {pid}")
         require(p["stack"] and len(set(p["stack"])) == len(p["stack"]), f"empty/duplicate tags: {pid}")
         require(set(p["demos"]) <= DEMO_IDS, f"unknown demo: {pid}")
@@ -190,7 +201,7 @@ def outside(url, label, cls=""):
 def badge(id, maturities):
     return f'<span class="badge badge--{esc(id)}">{esc(maturities[id]["label"])}</span>'
 
-AREA_LABELS = {"00":"Notes", "10":"Research", "20":"Software",
+AREA_LABELS = {"00":"Workspace", "10":"Research", "20":"Software",
                "30":"Cooperative infrastructure", "40":"Labs"}
 
 def search_text(p):
@@ -260,6 +271,9 @@ def island_marker(d):
     return '<!--ASTRO_ISLAND:'+LIVE_MARKERS[d]+'-->'
 
 def record_visuals(p,*,astro=False):
+    if p["id"]=="isnad-graph":
+        import isnad_surfaces
+        return '<details class="evidence-details"><summary>Isnad Atlas and Chronicle</summary>'+isnad_surfaces.links(prefix="../")+'</details>'
     links=[];live=[]
     for d in project_visual_ids(p):
         # Both Mandelbrot records retain the wake island and can inspect the
@@ -268,7 +282,7 @@ def record_visuals(p,*,astro=False):
                       (d in {"mandelbrot-wake","mandelbrot-atlas"} and
                        p["id"] in {"mandelbrot","math-vizops"})):
             live.append(island_marker(d));continue
-        href={"paper-motifs":"../demos/guided/mechanical-metamaterials.html","fold-lab":"../demos/guided/fold-lab.html"}.get(d,"../index.html#demo-"+d)
+        href={"paper-motifs":"../demos/guided/mechanical-metamaterials.html","fold-lab":"../demos/guided/fold-lab.html"}.get(d,idx.href_for(idx.lookup(idx.load_index(),"demo",d)[2],prefix="../"))
         links.append(lead_visual(d,href,caption=True))
     gallery=atlas_gallery.record_gallery() if p["id"]=="math-vizops" else ""
     return gallery+"".join(live)+('<div class="record-visuals" aria-label="Demonstrations">'+"".join(links)+'</div>' if links else "")
@@ -291,9 +305,9 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
     ch = "h3" if full else "h4"
     seen=set()
     linked=lambda value: gl.text_links(value,p["id"],seen,prefix=prefix,standalone=standalone)
-    entry_intro=linked(p["overview"][0])
     highlight=linked(p["highlight"]);scope_note=linked(p["scope_note"])
-    overview="".join("<p>"+linked(value)+"</p>" for value in p["overview"][1:])
+    result_sentence=f'<p class="main-result" data-main-result>{highlight}</p>' if not full else ""
+    overview="".join("<p>"+linked(value)+"</p>" for value in p["overview"])
     claims=[]
     for c in p["claims"]:
         links="".join(outside(src[s]["url"],src[s]["label"]) for s in c["sources"])
@@ -318,7 +332,7 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
     for d in p["demos"]:
         if full and d in project_visual_ids(p): continue  # Already linked by the lead visual.
         a,c,e=idx.lookup(index,"demo",d)
-        href=(prefix+"index.html" if prefix else "")+"#demo-"+d
+        href=idx.href_for(e,prefix=prefix,standalone=standalone)
         demos.append(f'<a href="{esc(href)}"><code>{esc(e["id"])}</code> {esc(e["title"])}</a>')
     demo_block=f'<div class="lab-links" aria-label="Related demonstrations">{"".join(demos)}</div>' if demos else ""
     contribution=p["contribution"]
@@ -331,12 +345,17 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
     glossary_href="#glossary" if standalone else prefix+"glossary.html#glossary?project="+p["id"]
     context=f' data-glossary-context="{esc(p["id"])}"' if standalone else ""
     method_link=(f'<p class="glossary-record-link"><a href="{("#normalization" if standalone else prefix+"normalization.html")}">02.14 · Normalization methodology</a></p>' if p["id"] in norm.PROJECTS else "")
-    theorem_section=th.section(p["id"],heading=h,child_heading=ch)
+    theorem_section=th.section(p["id"],heading=h,child_heading=ch,paper_prefix=prefix if full and not standalone else None)
     theorem_section=("\n      "+theorem_section) if theorem_section else ""
+    if p["id"]=="pisot":
+        # The sixteen statements are the only contribution section. The main
+        # result remains in the record header, and evidence remains on demand.
+        result_block=f'<div{" id=\"project-result\"" if full else ""}{jpart("result")}>{result_sentence}<p class="project-limit"><strong>Scope of the main result:</strong> {scope_note}</p>{theorem_section}</div>'
+    else:
+        result_block=f"""<div class="project-result"{' id="project-result"' if full else ''}{jpart("result")}><span class="contribution-kind">{esc(CONTRIBUTION_KINDS[contribution["kind"]])}</span><{h} class="contribution-title">{linked(contribution["title"])}</{h}>{result_sentence}<div class="evidence-links">{result_sources}</div></div>
+      <p class="project-limit"><strong>Scope:</strong> {scope_note}</p>{theorem_section}"""
     return f"""<div class="case-content">
-      <p class="project-intro">{entry_intro}</p>
-      <div class="project-result"{' id="project-result"' if full else ''}{jpart("result")}><span class="contribution-kind">{esc(CONTRIBUTION_KINDS[contribution["kind"]])}</span><{h} class="contribution-title">{linked(contribution["title"])}</{h}><strong>{highlight}</strong><div class="evidence-links">{result_sources}</div></div>
-      <p class="project-limit"><strong>Scope:</strong> {scope_note}</p>{theorem_section}
+      {result_block}
       <p class="glossary-record-link"><a href="{esc(glossary_href)}"{context}>Project terminology</a></p>
       {method_link}
       {demo_block}
@@ -349,6 +368,9 @@ def case_body(p, data, *, prefix="", full=False, standalone=False):
 def card(p, entry, data, *, standalone=False, astro=False, live_review=False):
     mat={x["id"]:x for x in data["maturities"]}
     href=idx.href_for(entry,standalone=standalone)
+    if not standalone:
+        # The index is navigation, not a second rendering of a record.
+        return f'<article class="project-card index-entry" id="project-{esc(p["id"])}" data-index-record="project" data-decimal-id="{esc(entry["id"])}"><a class="index-entry-link" id="{esc(entry["id"])}" href="{esc(href)}"><code>{esc(entry["id"])}</code><span>{esc(p["title"])}</span></a></article>'
     inline=f'<details class="case-study"><summary>Evidence</summary>{case_body(p,data,standalone=True)}</details>' if standalone else ""
     ds=project_visual_ids(p)
     live=astro and (p["id"] in {"pisot","traffic","mandelbrot"} or (live_review and p["id"]=="math-vizops"))
@@ -381,7 +403,7 @@ def field_orbit(p,c,x):
 def metric(value, label, id):
     return f'<div class="metric"><strong id="{esc(id)}">{esc(value)}</strong><span>{esc(label)}</span></div>'
 
-def lab_section(projects, *, standalone=False, astro=False, live_review=False):
+def lab_section(projects, *, standalone=False, astro=False, live_review=False, indexed=False):
     index=idx.load_index()
     lab_id=lambda d: esc(idx.lookup(index,"demo",d)[2]["id"])
     psc = next(p for p in projects if p["id"]=="pisot")
@@ -390,6 +412,10 @@ def lab_section(projects, *, standalone=False, astro=False, live_review=False):
     fujimoto = next(p for p in projects if p["id"]=="fujimoto")
     def url(p,s):
         return next(v["url"] for v in p["sources"] if v["id"]==s)
+    def lab_record(pid):
+        href=idx.href_for(idx.lookup(index,"project",pid)[2],standalone=standalone)
+        return href if standalone else href+"#project-visuals"
+    atlas_feature=atlas_gallery.index_strip(idx.href_for(idx.lookup(index,"project","math-vizops")[2])) if not standalone else ""
     word = sigma_word(3,3,"1")
     prefix = word[:144]
     tiles = "".join(f'<span class="tile tile-{ch}">{ch}</span>' for ch in prefix)
@@ -408,7 +434,7 @@ def lab_section(projects, *, standalone=False, astro=False, live_review=False):
     output = f"""
     <section class="section lab-section" id="lab" aria-labelledby="lab-title">
       <div class="container">
-        <div class="area-heading"><span class="area-code" id="area-40">40–49</span><h2 id="lab-title">Labs</h2></div>
+        <div class="area-heading" id="visual-labs"><span class="area-code" id="area-40">40–49</span><h2 id="lab-title">Labs</h2></div>
         <noscript><p class="noscript">Enable JavaScript to adjust parameters.</p></noscript>
         <div class="lab-grid">
           <div class="lab-category" id="category-41"><code>41</code> Exact dynamics</div>
@@ -453,7 +479,7 @@ def lab_section(projects, *, standalone=False, astro=False, live_review=False):
             <div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','finite-kernels')[2],standalone=standalone)}">Research</a>{outside(url(finite,"orbit"),"Orbit contract")}</div>
           </article></details>
           <details class="lab-disclosure" id="demo-gridlock-city"><summary><code id="{lab_id('gridlock-city')}">{lab_id('gridlock-city')}</code><span>Gridlock City</span></summary><div class="note-content"><div class="lab-links"><a href="{esc(city_target)}" target="_blank" rel="noopener noreferrer">Open lab</a>{outside(city_source,"Source")}</div><p class="small">BML rules and traffic laws on six real OpenStreetMap street windows. A finite simulation, not a road prediction.</p></div></details>
-          <details class="lab-disclosure has-visual" id="demo-bml"><summary>{lab_thumb('bml')}<code id="{lab_id('bml')}">{lab_id('bml')}</code><span>BML traffic torus</span></summary><div class="note-content"><div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','traffic')[2],standalone=standalone)}">Open BML</a>{outside(url(next(p for p in projects if p["id"]=="traffic"),"bml-sim"),"Source")}</div></div></details>
+          <details class="lab-disclosure has-visual" id="demo-bml"><summary>{lab_thumb('bml')}<code id="{lab_id('bml')}">{lab_id('bml')}</code><span>BML traffic torus</span></summary><div class="note-content"><div class="lab-links"><a href="{lab_record('traffic')}">Open BML</a>{outside(url(next(p for p in projects if p["id"]=="traffic"),"bml-sim"),"Source")}</div></div></details>
           <div class="lab-category" id="category-42"><code>42</code> Evidence rules</div>
           <details class="lab-disclosure has-visual live-visual" id="demo-evidence-gate"><summary>{lab_thumb('evidence-gate')}<code id="{lab_id('evidence-gate')}">{lab_id('evidence-gate')}</code><span id="gate-title">Evidence lifecycle</span></summary>
           <article class="lab-card gate-card" aria-labelledby="gate-title">
@@ -484,20 +510,60 @@ def lab_section(projects, *, standalone=False, astro=False, live_review=False):
           <details class="lab-disclosure has-visual" id="demo-fold-lab"><summary>{lab_thumb('fold-lab')}<code id="{lab_id('fold-lab')}">{lab_id('fold-lab')}</code><span>Fujimoto fold laboratory</span></summary><div class="note-content"><div class="lab-links"><a href="{esc(fold_target)}" target="_blank" rel="noopener noreferrer">Open lab</a>{outside(url(fujimoto,"fold-lab"),"Original source")}</div><p class="small">Mathematical fold programs, not physical measurements.</p></div></details>
           <details class="lab-disclosure has-visual" id="demo-paper-motifs"><summary>{lab_thumb('paper-motifs')}<code id="{lab_id('paper-motifs')}">{lab_id('paper-motifs')}</code><span>Paper-motif parameter lab</span></summary><div class="note-content"><div class="lab-links"><a href="{esc(paper_target)}" target="_blank" rel="noopener noreferrer">Open lab</a>{outside(url(fujimoto,"paper-lab"),"Original source")}</div><p class="small">7-, 9-, 12- and 30-sided local gluing. No structural or continuous-folding claim.</p></div></details>
           <div class="lab-category" id="category-44"><code>44</code> Diagnostic views</div>
-          <details class="lab-disclosure{'' if astro else ' has-visual'}" id="demo-upstream-orbit"><summary>{'' if astro else lab_thumb('upstream-orbit')}<code id="{lab_id('upstream-orbit')}">{lab_id('upstream-orbit')}</code><span>Pisot torus-leaf viewer</span></summary><div class="note-content"><div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','pisot')[2],standalone=standalone)}">Open torus</a>{outside(url(psc,"viewer"),"Source")}</div><p class="small">Diagnostic only.</p></div></details>
-          <details class="lab-disclosure has-visual" id="demo-mandelbrot-wake"><summary>{lab_thumb('mandelbrot-wake')}<code id="{lab_id('mandelbrot-wake')}">{lab_id('mandelbrot-wake')}</code><span>Mandelbrot wake viewer</span></summary><div class="note-content"><div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','math-vizops')[2],standalone=standalone)}">Open wake</a>{outside(url(next(p for p in projects if p["id"]=="math-vizops"),"wake-view"),"Source")}</div><p class="small">Exact fractions; numerical backdrop.</p></div></details>
-          <details class="lab-disclosure has-visual" id="demo-mandelbrot-atlas"><summary>{lab_thumb('mandelbrot-atlas')}<code id="{lab_id('mandelbrot-atlas')}">{lab_id('mandelbrot-atlas')}</code><span>Ray address atlas</span></summary><div class="note-content"><div class="lab-links"><a href="{idx.href_for(idx.lookup(index,'project','math-vizops')[2],standalone=standalone)}">Open atlas</a>{outside(url(next(p for p in projects if p["id"]=="math-vizops"),"atlas-build"),"Archived build")}</div><p class="small">Exact rows; numerical placement.</p></div></details>
+          <details class="lab-disclosure has-visual" id="demo-upstream-orbit"><summary>{lab_thumb('upstream-orbit')}<code id="{lab_id('upstream-orbit')}">{lab_id('upstream-orbit')}</code><span>Pisot torus-leaf viewer</span></summary><div class="note-content"><div class="lab-links"><a href="{lab_record('pisot')}">Open torus</a>{outside(url(psc,"viewer"),"Source")}</div><p class="small">Diagnostic only.</p></div></details>
+          <details class="lab-disclosure has-visual" id="demo-mandelbrot-wake"><summary>{lab_thumb('mandelbrot-wake')}<code id="{lab_id('mandelbrot-wake')}">{lab_id('mandelbrot-wake')}</code><span>Mandelbrot wake viewer</span></summary><div class="note-content"><div class="lab-links"><a href="{lab_record('math-vizops')}">Open wake</a>{outside(url(next(p for p in projects if p["id"]=="math-vizops"),"wake-view"),"Source")}</div><p class="small">Exact fractions; numerical backdrop.</p></div></details>
+          <details class="lab-disclosure has-visual" id="demo-mandelbrot-atlas"><summary>{lab_thumb('mandelbrot-atlas')}<code id="{lab_id('mandelbrot-atlas')}">{lab_id('mandelbrot-atlas')}</code><span>Ray address atlas</span></summary><div class="note-content"><div class="lab-links"><a href="{lab_record('math-vizops')}">Open atlas</a>{outside(url(next(p for p in projects if p["id"]=="math-vizops"),"atlas-build"),"Archived build")}</div><p class="small">Exact rows; numerical placement.</p>{atlas_feature}</div></details>
           <p class="lab-foot"><a href="{esc(data_uri(PROVENANCE) if standalone else 'data/demo-provenance.json')}">Lab provenance</a></p>
         </div>
       </div>
     </section>"""
+    if indexed:
+        # Use the same numbered area/category hierarchy as the project index.
+        # Keep the original lab IDs and inline controls; reveal them only when opened.
+        output=output.replace('class="section lab-section"', 'class="directory-area lab-section indexed-labs" data-index-area="40"')
+        output=output.replace('<div class="area-heading" id="visual-labs">', '<span id="labs-view" class="anchor-alias"></span><div class="area-heading" id="visual-labs">')
+        output=re.sub(r'<div class="lab-category" id="category-(\d+)">(.*?)</div>', lambda m: f'<h3 class="lab-category category-heading" id="category-{m[1]}">{m[2]}</h3>',output)
+        # Preserve canonical numeric order, including the two traffic labs.
+        a=re.search(r'<details class="lab-disclosure" id="demo-gridlock-city">.*?</details>',output,re.S)
+        b=re.search(r'<details class="lab-disclosure has-visual" id="demo-bml">.*?</details>',output,re.S)
+        if a and b and a.start()<b.start():
+            output=output[:a.start()]+b.group(0)+output[a.end():b.start()]+a.group(0)+output[b.end():]
     # The lab generator has a flat list of native lab disclosures. The
     # wrapper reserves the summary's help target without nesting buttons.
     def with_help(match):
         before,d,summary,content=match.groups()
         key="poster-"+d
-        return f'<div class="ped-disclosure">{before}<summary {ped.describe(key)}>{summary}</summary>{content}</details>{ped.trigger(key)}</div>'
-    return re.sub(r'(<details class="lab-disclosure[^"]*" id="demo-([a-z-]+)">)<summary>(.*?)</summary>(.*?)</details>',with_help,output,flags=re.S)
+        if indexed:
+            thumb=lab_thumb(d) if d in visuals() or d in LIVE_MARKERS else ""
+            if thumb and thumb in summary:
+                summary=summary.replace(thumb,"",1)
+                # The expanded inline labs already contain their own live
+                # preview; other labs retain their source-derived poster.
+                if d not in {"substitution","field-orbit","evidence-gate"}:
+                    content='<div class="lab-index-preview">'+thumb+'</div>'+content
+            before=before.replace(" has-visual","").replace(" live-visual","").replace('class="lab-disclosure"', 'class="lab-disclosure index-entry"')
+            before=before[:-1]+f' data-index-record="lab" data-decimal-id="{lab_id(d)}">'
+        markup=f'{before}<summary {ped.describe(key)}>{summary}</summary>{content}'
+        keys=ped.page_keys(markup)
+        if indexed:
+            markup=markup.replace('aria-describedby="ped-desc-',f'aria-describedby="ped-desc-{d}--')
+            return f'<div class="ped-disclosure">{markup}{ped.shell(keys,scope=d)}</details></div>'
+        return f'<div class="ped-disclosure">{markup}</details></div>'
+    # Match the complete lab, including nested evidence/atlas disclosures.
+    pattern=r'(<details class="lab-disclosure[^"]*" id="demo-([a-z-]+)">)<summary>(.*?)</summary>'
+    for m in reversed(list(re.finditer(pattern,output,re.S))):
+        depth=1
+        for token in re.finditer(r'</?details\b[^>]*>',output[m.end():],re.S):
+            depth+=-1 if token.group().startswith("</") else 1
+            if depth==0:
+                end=m.end()+token.end()
+                class Match:
+                    def groups(self):
+                        return (*m.groups(),output[m.end():m.end()+token.start()])
+                output=output[:m.start()]+with_help(Match())+output[end:]
+                break
+        else: raise ValueError("Unclosed lab disclosure")
+    return output
 
 def data_uri(path, mime="application/json"):
     return "data:"+mime+";base64,"+base64.b64encode(path.read_bytes()).decode("ascii")
@@ -521,36 +587,34 @@ def nav_tree(index,data,*,prefix="",current=None,standalone=False):
 
 def document(data,index,body,*,current=None,standalone=False):
     profile=data["profile"]
-    snap=date.fromisoformat(profile["snapshot"]).strftime("%d %b %Y")
     prefix="../" if current and current["kind"]=="project" else ""
     home="#top" if current is None else prefix+"index.html"
-    index_href="#projects" if current is None else prefix+"index.html#projects"
-    lab_href="#lab" if current is None else prefix+"index.html#lab"
-    glossary_href="#glossary" if standalone else prefix+"glossary.html"
     search_id="workspace-search"
     action="#projects" if standalone else prefix+"index.html"
     title=profile["name"]+" — open workspace" if current is None else current["id"]+" "+idx.title_for(current,data)+" | "+profile["name"]
-    register_href="#workspace-register" if standalone else prefix+"workspace.html"
     has_glossary='id="glossary-filters"' in body
     has_theorems='data-theorem-statement=' in body
-    theorem_dialog="\n"+th.dialog_shell() if has_theorems else ""
+    toc=current is None and not standalone
+    keys=ped.page_keys(body, extra=() if toc else ("register-search",))
+    notes=ped.shell(keys)
+    if current and current["kind"]=="project" and "</article>" in body:
+        start, end=body.rsplit("</article>",1)
+        body=start+notes+"</article>"+end
+    else:
+        body+=notes
     if standalone:
         style="<style>\n"+(ROOT/"assets/fold-theme.css").read_text()+"\n</style><style>\n"+(ROOT/"assets/styles.css").read_text()+"\n</style>"+ped.inline_css()+"<style>\n"+(ROOT/"assets/glossary.css").read_text()+"\n</style>"
-        script="<script>\n"+(ROOT/"assets/models.js").read_text()+"\n</script>\n<script>\n"+(ROOT/"assets/site.js").read_text()+"\n</script>"+ped.inline_script()
+        script="<script>\n"+(ROOT/"assets/models.js").read_text()+"\n</script>\n<script>\n"+(ROOT/"assets/site.js").read_text()+"\n</script>"
         if has_glossary: script+="<script>\n"+(ROOT/"assets/glossary.js").read_text()+"\n</script>"
         if has_theorems:
             style+="<style>\n"+(ROOT/"assets/theorems.css").read_text()+"\n</style>"
-            script+="<script>\n"+(ROOT/"assets/theorems.js").read_text()+"\n</script>"
-        metadata=data_uri(CATALOG)
         script+="<script>"+uxsearch.script(data,index,standalone=True)+"</script><script>"+(ROOT/"assets/workspace-ux.js").read_text()+"</script>"
     else:
         style=f'<link rel="stylesheet" href="{prefix}assets/fold-theme.css"><link rel="stylesheet" href="{prefix}assets/styles.css"><link rel="stylesheet" href="{prefix}assets/pedagogy.css"><link rel="stylesheet" href="{prefix}assets/glossary.css"><link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">'
-        script=f'<script defer src="{prefix}assets/models.js"></script><script defer src="{prefix}assets/site.js"></script><script defer src="{prefix}assets/pedagogy.js"></script>'
+        script=f'<script defer src="{prefix}assets/models.js"></script><script defer src="{prefix}assets/site.js"></script>'
         if has_glossary: script+=f'<script defer src="{prefix}assets/glossary.js"></script>'
         if has_theorems:
             style+=f'<link rel="stylesheet" href="{prefix}assets/theorems.css">'
-            script+=f'<script defer src="{prefix}assets/theorems.js"></script>'
-        metadata=prefix+"data/projects.json"
         script+=f'<script defer src="{prefix}assets/workspace-search-index.js"></script><script defer src="{prefix}assets/workspace-ux.js"></script>'
     if standalone:
         style+="<style>"+(ROOT/"assets/journal.css").read_text()+"</style>"
@@ -558,8 +622,11 @@ def document(data,index,body,*,current=None,standalone=False):
     else:
         style+=f'<link rel="stylesheet" href="{prefix}assets/journal.css">'
         script+=f'<script defer src="{prefix}assets/journal-index.js"></script><script defer src="{prefix}assets/journal.js"></script>'
-    tree=nav_tree(index,data,prefix=prefix,current=current,standalone=standalone)
-    return "\n".join(line.rstrip() for line in f"""<!doctype html>
+    # The home table is the only rendered directory. Record pages return to
+    # it via the brand and breadcrumb, rather than embedding another copy.
+    master=True
+    sidebar=""
+    html="\n".join(line.rstrip() for line in f"""<!doctype html>
 <!-- Generated by scripts/build.py. Public evidence snapshot {esc(profile['snapshot'])}. -->
 <html lang="en">
 <head>
@@ -580,35 +647,33 @@ def document(data,index,body,*,current=None,standalone=False):
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="{esc(home)}"><span class="brand-mark" aria-hidden="true">OW</span><span><strong>Open Workspace</strong></span></a>
-    <nav class="header-links" aria-label="Primary links"><a href="{esc(index_href)}">Index</a><a href="{esc(register_href)}">Registers</a><a href="{esc(lab_href)}">Labs</a><a href="{esc(glossary_href)}">Glossary</a></nav>
     <form class="site-search" id="site-search-form" role="search" action="{esc(action)}" method="get" data-enhance hidden>
       <label class="visually-hidden" for="{search_id}">Search workspace by ID or keyword</label>
-      <input {ped.describe("register-search")} type="search" id="{search_id}" name="q" placeholder="Search workspace" autocomplete="off">
-      <button {ped.describe("register-search")} type="submit">Find</button><kbd title="Press slash to focus search">/</kbd>{ped.trigger("register-search")}
+      <input {ped.describe("register-search")} type="search" id="{search_id}" name="q" placeholder="Search" autocomplete="off">
+      <button {ped.describe("register-search")} type="submit">Find</button>{ped.trigger("register-search")}
     </form>
   </div>
   <section {ped.describe("register-search")} id="workspace-search-results" class="workspace-search-results" aria-label="Workspace search results" hidden><div class="search-results-head"><strong id="workspace-search-count" role="status" aria-live="polite"></strong><button type="button" id="workspace-search-close">Clear search</button></div><div id="workspace-search-list"></div></section>
 </header>
-<div class="doc-shell">
-  <aside class="desktop-index">
-    {tree}
-  </aside>
-  <details class="mobile-index"><summary>Contents</summary>{tree}</details>
+<div class="doc-shell{" index-shell" if master else ""}">
+  {sidebar}
   <main class="document" id="main">{body}</main>
 </div>
-<footer class="site-footer"><div class="footer-inner"><span>Inventory reviewed {esc(snap)}</span><nav aria-label="Footer"><a href="{esc(home)}">Top</a>{outside(profile["github"],"GitHub")}<span class="ped-inline"><a {ped.describe("register-data")} href="{esc(metadata)}" download="projects.json">Data</a>{ped.trigger("register-data")}</span></nav></div></footer>
-{ped.shell(ped.page_keys(body, extra=("register-search","register-data")))}{theorem_dialog}
 {script}
 </body>
 </html>
 """.splitlines())+"\n"
+    if toc:
+        html=re.sub(r'<header class="site-header">.*?</header>',"",html,flags=re.S)
+        html=re.sub(r'<script defer src="assets/journal(?:-index)?\.js"></script>',"",html)
+    return html
 
-def notes_section(data,index,*,standalone=False):
+def notes_section(data,index,*,standalone=False,indexed=False):
     projects=data["projects"];profile=data["profile"]
     source_count=sum(len(p["sources"]) for p in projects)
     reviewed=len(validate_coverage(data)["entries"])
     link=lambda path: data_uri(ROOT/path) if standalone else path
-    return f"""
+    markup=f"""
     <section class="reading-section notes-section" id="workspace-notes" aria-labelledby="notes-title">
       <div class="area-heading"><span class="area-code">00–09</span><h2 id="notes-title">Notes</h2></div>
       <span id="category-02" class="anchor-alias"></span>
@@ -633,38 +698,81 @@ def notes_section(data,index,*,standalone=False):
       <a class="glossary-entry-link" href="{'#normalization' if standalone else 'normalization.html'}"><code id="02.14">02.14</code> Certified finite normalization</a>
     </section>"""
 
+    if indexed:
+        panel=markup[markup.index('<details id="metadata"'):markup.index('</details>',markup.index('<details id="metadata"'))+len('</details>')]
+        panel=panel.replace('class="note-record"', 'class="note-record index-entry" data-index-record="section" data-decimal-id="02.12"')
+        panel=panel.replace('<span>Data</span>', '<span>Download the register</span>')
+        return '<span id="workspace-notes" class="anchor-alias"></span><span id="approach" class="anchor-alias"></span><span id="01.13" class="anchor-alias"></span><span id="evidence" class="anchor-alias"></span><span id="02.11" class="anchor-alias"></span>'+panel
+    return markup
 
-def contribution_section(data,index,*,standalone=False):
-    """Short, source-bound entry points, not an independent priority ranking."""
-    selected=sorted((p for p in data["projects"] if p["contribution"]["spotlight"]),key=lambda p:p["contribution"]["spotlight"])
-    def tile(p):
-        entry=idx.lookup(index,"project",p["id"])[2]
-        c=p["contribution"]
-        return f'<li><a class="contribution-link" {ped.describe("register-contributions")} href="{esc(idx.href_for(entry,standalone=standalone))}"><span class="contribution-kind">{esc(CONTRIBUTION_KINDS[c["kind"]])}</span><strong>{esc(c["title"])}</strong><span class="contribution-project"><code>{esc(entry["id"])}</code> {esc(p["title"])}</span></a></li>'
-    first="".join(map(tile,selected[:4])); rest="".join(map(tile,selected[4:]))
-    return f"""<section class="contributions" id="contributions" aria-labelledby="contributions-title">
-      <span id="01.14" class="anchor-alias"></span>
-      <div class="contributions-heading"><div class="ped-inline"><h2 id="contributions-title">Selected contributions</h2>{ped.trigger("register-contributions")}</div><a href="#projects">Full index</a></div>
-      <p class="small">Source-bound results and artifacts; no claim of priority.</p>
-      <ul class="contribution-grid">{first}</ul>
-      <p class="small"><a href="{"" if standalone else esc(idx.href_for(idx.lookup(index,'project','pisot')[2]))}#psc-contributions">Pisot: eight featured results and all sixteen contributions</a></p>
-      <details class="more-contributions"><summary {ped.describe("register-contributions")}>More contributions</summary><ul class="contribution-grid">{rest}</ul></details>
-    </section>"""
+def render_toc(data,index):
+    # Retain retired/deep link anchors; do not render the secondary
+    # contribution register as an entry in the central table.
+    aliases=("welcome","01.11","work","workspace-register","01.12","01.13","02.11","approach","evidence","contributions","01.14","category-01","workspace-notes","labs-view","visual-labs","lab")
+    groups=[]
+    for a in index["areas"]:
+        cats=[]
+        for cat in a["categories"]:
+            rows=[]
+            for e in cat["entries"]:
+                if e["target"]=="contributions": continue
+                ident=idx.anchor_for(e)
+                if e["kind"]=="section" and ident=="metadata": title="Download the register"
+                else: title=idx.title_for(e,data)
+                rows.append(f'<li class="index-entry" id="{esc(ident)}" data-index-record="{esc(e["kind"])}" data-decimal-id="{esc(e["id"])}"><a class="index-entry-link" id="{esc(e["id"])}" href="{esc(idx.href_for(e))}"><code>{esc(e["id"])}</code><span>{esc(title)}</span></a></li>')
+            if rows:
+                cid=esc(cat["id"])
+                cats.append(f'<section class="toc-category" id="category-{cid}"><h3><code>{cid}</code> {esc(cat["title"])}</h3><ul>{"".join(rows)}</ul></section>')
+        if cats:
+            groups.append(f'<section class="toc-area" id="area-{esc(a["id"])}"><h2><code>{esc(idx.span(a))}</code> {esc(AREA_LABELS[a["id"]])}</h2>{"".join(cats)}</section>')
+    body='<nav id="projects" class="table-of-contents" aria-labelledby="projects-title"><h1 id="projects-title">Table of contents</h1>'+''.join(f'<span id="{esc(a)}" class="anchor-alias"></span>' for a in aliases)+''.join(groups)+'</nav>'
+    return document(data,index,body)
 
+def render_lab(data,index,entry):
+    d=entry["target"]
+    markup=lab_section(data["projects"],indexed=True)
+    m=re.search(r'<details[^>]*id="demo-'+re.escape(d)+r'"[^>]*><summary[^>]*>.*?</summary>',markup,re.S)
+    assert m, d
+    depth=1
+    for token in re.finditer(r'</?details\b[^>]*>',markup[m.end():],re.S):
+        depth+=-1 if token.group().startswith("</") else 1
+        if depth==0:
+            content=markup[m.end():m.end()+token.start()]
+            break
+    else: raise ValueError("Unclosed lab: "+d)
+    content=re.sub(r'aria-labelledby="(?:sigma|orbit|gate)-title"',f'aria-labelledby="{entry["id"]}"',content)
+    # The existing scoped pedagogical notes stay alongside the live model.
+    body=f'<article class="lab-record" id="demo-{esc(d)}"><h1 id="{esc(entry["id"])}">{esc(entry["id"])} · {esc(idx.title_for(entry,data))}</h1>{content}<p class="lab-foot"><a href="data/demo-provenance.json">Lab provenance</a></p></article>'
+    return document(data,index,body,current=entry)
+
+def render_metadata(data,index):
+    entry=idx.lookup(index,"section","metadata")[2]
+    markup=notes_section(data,index,indexed=True)
+    markup=markup.replace('<details id="metadata"', '<details open id="metadata"')
+    return document(data,index,'<section><h1>02.12 · Download the register</h1>'+markup+'</section>',current=entry)
 
 def render(data, *, standalone=False, astro=False, live_review=False):
     index=idx.validate_index(idx.load_index(),data)
+    if not standalone: return render_toc(data,index)
     p=data["profile"]; projects=data["projects"]; by_id={q["id"]:q for q in projects}
     category_buttons=f'<button {ped.describe("register-discipline")} type="button" data-category-filter="all" aria-pressed="true">All</button>'+"".join(f'<button {ped.describe("register-discipline")} type="button" data-category-filter="{esc(cat["id"])}" aria-pressed="false">{esc(cat["short"])}</button>' for cat in data["categories"])
     maturity_options="".join(f'<option value="{esc(m["id"])}">{esc(m["label"])}</option>' for m in data["maturities"])
     groups=[]
+    def index_row(e):
+        if e["target"]=="metadata":
+            return notes_section(data,index,indexed=True)
+        href=idx.href_for(e)
+        return f'<article class="index-entry guide-entry" data-index-record="section" data-decimal-id="{esc(e["id"])}"><a class="index-entry-link" id="{esc(e["id"])}" href="{esc(href)}"><code>{esc(e["id"])}</code><span>{esc(idx.title_for(e,data))}</span></a></article>'
     for a in index["areas"]:
-        if a["id"] not in idx.AREA_DISCIPLINE: continue
+        if a["id"]=="40" and not standalone:
+            groups.append(lab_section(projects,astro=astro,indexed=True))
+            continue
+        if a["id"] not in idx.AREA_DISCIPLINE and (standalone or a["id"]!="00"): continue
         cats=[]
         for cat in a["categories"]:
-            rows="".join(card(by_id[e["target"]],e,data,standalone=standalone,astro=astro,live_review=live_review) for e in cat["entries"])
+            rows="".join(card(by_id[e["target"]],e,data,standalone=standalone,astro=astro,live_review=live_review) if e["kind"]=="project" else index_row(e) for e in cat["entries"])
             cid=esc(cat["id"])
-            if cid in EXPANDED_CATEGORIES:
+            if standalone and cid in EXPANDED_CATEGORIES:
                 cats.append(f'<details class="directory-category directory-disclosure" id="category-{cid}" data-index-category="{cid}" data-collapsible="true"><summary {ped.describe("register-groups")}><code>{cid}</code><strong>{esc(cat["title"])}</strong><span class="directory-count">{len(cat["entries"])}</span></summary><div class="project-grid">{rows}</div></details>')
             else:
                 cats.append(f'<div class="directory-category" id="category-{cid}" data-index-category="{cid}"><h3 class="category-heading"><code>{cid}</code>{esc(cat["title"])}</h3><div class="project-grid">{rows}</div></div>')
@@ -675,44 +783,23 @@ def render(data, *, standalone=False, astro=False, live_review=False):
         title=idx.title_for(e,data);desc=idx.description_for(e,data)
         search_text=" ".join([e["id"],a["title"],c["title"],title,desc])
         other.append(f'<li data-index-lookup data-decimal-id="{esc(e["id"])}" data-search-text="{esc(search_text)}" hidden><a href="{esc(idx.href_for(e,standalone=standalone))}"><code>{esc(e["id"])}</code> {esc(title)}</a></li>')
-    register_url="" if standalone else "workspace.html"
     reg=workspace.build(data)
-    counts={kind:sum(r["kind"]==kind for r in reg["records"]) for kind in ("contribution","theorem","obligation")}
-    visual_choices=(("upstream-orbit","pisot"),("bml","traffic"),("mandelbrot-wake","mandelbrot"),("mandelbrot-atlas","math-vizops"))
-    def feature(d,pid):
-        entry=idx.lookup(index,"project",pid)[2]
-        href=idx.href_for(entry,standalone=standalone)
-        if not standalone: href+="#project-visuals"
-        return lead_visual(d,href,caption=True)
-    featured_visuals="".join(feature(d,pid) for d,pid in visual_choices)
-    register_nav="".join(f'<a href="{register_url}#{kind}-register"><strong>{counts[kind]}</strong><span>{label}</span></a>' for kind,label in (("contribution","Contributions"),("theorem","Theorems"),("obligation","Next steps")))
-    body=f"""
-    <section class="welcome" id="welcome" aria-labelledby="hero-title">
-      <span id="area-00" class="anchor-alias"></span><span id="category-01" class="anchor-alias"></span><span id="01.11" class="anchor-alias"></span>
-      <h1 id="hero-title">{esc(p["name"])}</h1>
-      <p class="subtitle">{esc(p["headline"])}</p>
-      <p><em>{esc(p["bio"])}</em></p>
-      <nav class="workspace-quicklinks" aria-label="Research registers">{register_nav}</nav>
-      <a class="normalization-home-link" href="{'#normalization' if standalone else 'normalization.html'}" aria-label="Research method · Certified finite normalization">Normalization methodology</a>
-    </section>
-    <section class="workspace-feature visual-gallery" id="visual-labs" aria-labelledby="visual-labs-title"><div class="visual-gallery-head"><h2 id="visual-labs-title">Visual labs</h2><a href="#lab">All experiments</a></div><div class="visual-gallery-grid">{featured_visuals}</div></section>
-    {contribution_section(data,index,standalone=standalone)}
-    {workspace.render(data,reg,standalone=True) if standalone else '<p class="register-route" id="workspace-register"><a href="workspace.html">Browse all research registers</a></p>'}
-    <details class="workspace-view" id="directory-view" {"open" if standalone else ""}><summary><strong>Project index</strong><span>{len(projects)} projects</span></summary>
-    <section class="directory" id="projects" aria-labelledby="projects-title">
-      <span id="work" class="anchor-alias"></span><span id="01.12" class="anchor-alias"></span><h2 id="projects-title" class="visually-hidden">Index</h2>
+    index_controls=f"""
       <div class="filters" data-enhance hidden><label class="directory-search-label" for="project-search">Filter project index<input {ped.describe("register-search")} id="project-search" type="search" placeholder="Project name or number" autocomplete="off"></label><div class="category-buttons" role="group" aria-label="Project discipline">{category_buttons}{ped.trigger("register-discipline")}</div>
         <div class="filter-fields"><span class="ped-inline"><label class="field-label" for="maturity-filter"><span class="visually-hidden">Maturity</span><select id="maturity-filter" {ped.describe("register-maturity")}><option value="all">All maturities</option>{maturity_options}</select></label>{ped.trigger("register-maturity")}</span><span class="ped-action"><button {ped.describe("register-reset")} class="clear-button" id="clear-filters" type="button">Reset</button>{ped.trigger("register-reset")}</span></div></div>
       <div class="results-bar"><strong id="result-count" aria-live="polite">{len(projects)} of {len(projects)} projects</strong><div class="ped-inline">{ped.trigger("register-groups")}</div></div>
       <div id="other-record-results" class="other-results" hidden><h3>Matches</h3><ul>{"".join(other)}</ul></div>
-      <div class="no-results" id="no-projects" hidden>No matches.</div>
+      <div class="no-results" id="no-projects" hidden>No matches.</div>""" if standalone else ""
+    body=f"""
+    <details class="workspace-view unified-index" id="directory-view" open><summary><h1 id="projects-title">Index</h1></summary>
+    <section class="directory" id="projects" aria-labelledby="projects-title">
+      <span id="welcome" class="anchor-alias"></span><span id="01.11" class="anchor-alias"></span><span id="work" class="anchor-alias"></span>{'<span id="area-00" class="anchor-alias"></span><span id="category-01" class="anchor-alias"></span>' if standalone else '<span id="workspace-register" class="anchor-alias"></span>'}<span id="01.12" class="anchor-alias"></span>{'<span id="01.14" class="anchor-alias"></span>' if standalone else ''}<span id="contributions" class="anchor-alias"></span>
+      {index_controls}
       {"".join(groups)}
     </section>
     </details>
-    <details class="workspace-view" id="labs-view" {"open" if standalone else ""}><summary><strong>Exploratory labs</strong><span>Experiments and atlases</span></summary>
-    {lab_section(projects,standalone=standalone,astro=astro,live_review=live_review)}
-    </details>
-    {notes_section(data,index,standalone=standalone)}
+    {workspace.render(data,reg,standalone=True) if standalone else ""}
+    {('<details class="workspace-view" id="labs-view" open><summary><strong>Labs</strong></summary>'+lab_section(projects,standalone=True,astro=astro,live_review=live_review)+'</details>'+notes_section(data,index,standalone=True)) if standalone else ''}
     """
     body=re.sub(r'<a (?=[^>]*\bdownload=")',lambda _:f'<a {ped.describe("register-data")} ',body)
     if standalone:
@@ -749,8 +836,9 @@ def render_record(data,index,entry,*,astro=False):
     <article class="record-document" id="project-{esc(p['id'])}">
       <header class="record-document-header">
         <h1>{esc(p["title"])}</h1>
+        <p class="main-result" data-main-result>{gl.text_links(p["highlight"],p["id"],set(),prefix="../")}</p>
         <div class="record-status">{badge(p["maturity"],mats)}</div>
-        <nav class="record-jumps" aria-label="Project shortcuts">{'<a href="#project-visuals">Explore</a>' if project_visual_ids(p) else ''}<a href="#project-result">Results</a><a href="../workspace.html#obligation-register?project={esc(p['id'])}">Next steps</a></nav>
+        <nav class="record-jumps" aria-label="Project shortcuts">{'<a href="#project-visuals">Explore</a>' if project_visual_ids(p) else ''}<a href="#project-result">{"Contributions" if p["id"]=="pisot" else "Results"}</a><a href="../workspace.html#obligation-register?project={esc(p['id'])}">Next steps</a></nav>
       </header>
       <div id="project-visuals"{(' data-journal-key="'+esc(e["id"])+':visuals"') if project_visual_ids(p) else ''}>{record_visuals(p,astro=astro)}</div>
       {case_body(p,data,prefix="../",full=True)}
@@ -788,6 +876,9 @@ def main():
     index=idx.validate_index(idx.load_index(),data)
     products={ROOT/"index.html":render(data),ROOT/"data/project-index.csv":render_csv(data),ROOT/"data/record-index.csv":render_register_csv(data,index)}
     products[ROOT/"workspace.html"]=render_workspace(data,index)
+    products[ROOT/"metadata.html"]=render_metadata(data,index)
+    for _,_,entry in idx.entries(index):
+        if entry["kind"]=="demo": products[ROOT/("lab-"+entry["id"]+".html")]=render_lab(data,index,entry)
     products[ROOT/"assets/workspace-search-index.js"]=uxsearch.script(data,index)
     products[ROOT/"assets/journal-index.js"]=journal.script(data,index)
     products[ROOT/"glossary.html"]=render_glossary(data,index)

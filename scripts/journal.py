@@ -35,10 +35,12 @@ def targets(data,index):
         if e["kind"]=="project":
             for part,label in PROJECT_PARTS.items():
                 add(e["id"]+":"+part,idx.title_for(e,data)+" · "+label)
+    add("01.11","Retired welcome (legacy notes)",["welcome"])
+    add("01.12","Retired master index (legacy notes)",["projects"])
     for key,title,id_ in [
-        ("section:visual-labs","Visual labs","visual-labs"),
+        ("section:visual-labs","Labs · visual notes","visual-labs"),
         ("section:notes","Research resources","workspace-notes"),
-        ("section:labs","Exploratory labs","lab"),
+        ("section:labs","Labs","lab"),
         ("section:registers","Research registers","workspace-register"),
         ("section:contributions","Contribution register","contribution-register"),
         ("section:theorems","Theorem register","theorem-register"),

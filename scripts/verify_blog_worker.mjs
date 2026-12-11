@@ -11,7 +11,13 @@ const env={ASSETS:{async fetch(r){
   const content=await readFile(path);
   return new Response(content);
 }}};
-assert.match(await (await worker.fetch(new Request("https://workspace.test/"),env)).text(),/Open Workspace/);
+const index=await (await worker.fetch(new Request("https://workspace.test/"),env)).text();
+assert.deepEqual([...index.matchAll(/<h1\b[^>]*>([^<]*)<\/h1>/g)].map(m=>m[1]),["Expositions","Formalized Islamic Sciences","Mathematics","Pedagogy"]);
+assert.match(index, /aria-label="Index"/);
+const exposition=await (await worker.fetch(new Request("https://workspace.test/expositions/psc"),env)).text();
+assert.match(exposition,/Pisot substitutions: from words to spectrum/);
+assert.equal((exposition.match(/class="exposition-topic"/g)||[]).length,15);
+assert.match(index,/href="\/expositions\/psc"/);
 assert.match(await (await worker.fetch(new Request("https://workspace.test/assets/journal.js"),env)).text(),/Publish changes/);
 assert.equal((await worker.fetch(new Request("https://workspace.test/api/blog"),env)).status,503);
 assert.equal((await worker.fetch(new Request("https://workspace.test/api/elements/index.html"),env)).status,503);
@@ -19,7 +25,10 @@ assert.equal((await worker.fetch(new Request("https://workspace.test/api/blog",{
 assert.equal((await readdir("dist/client/records")).length,49);
 console.log("Worker routing, assets and fail-closed blog API verified.");
 const manifests=await readdir("dist/client/assets/editor-manifests");
-assert.equal(manifests.length,56);
+assert.equal(manifests.length,68);
+assert.ok(manifests.includes("expositions--psc.html.json"));
+assert.ok(manifests.includes("metadata.html.json"));
+assert.ok(manifests.includes("lab-41.11.html.json"));
 let elements=0;
 for(const file of manifests){
   const m=JSON.parse(await readFile(join("dist/client/assets/editor-manifests",file),"utf8"));

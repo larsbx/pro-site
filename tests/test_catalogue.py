@@ -12,6 +12,7 @@ ROOT=Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/"scripts"))
 import build
 import glossary
+import isnad_surfaces
 import normalization as norm
 import portfolio_index as idx
 import html
@@ -96,6 +97,9 @@ class CatalogueTests(unittest.TestCase):
             lambda d:d["projects"][0]["sources"][0].update(url=d["projects"][0]["sources"][0]["url"].replace(d["projects"][0]["repo"],"larsbx/other-repository")),
             lambda d:d["projects"][0]["claims"][0].update(sources=["unknown-id"]),
             lambda d:d["projects"][0].update(highlight_sources=[]),
+            lambda d:d["projects"][0].update(highlight="A fragment without a conclusion"),
+            lambda d:d["projects"][0].update(highlight="The first result is stated. A second result is also stated."),
+            lambda d:d["projects"][0].update(highlight="Result."),
             lambda d:next(s for s in d["projects"][0]["sources"] if s["id"]=="h4-run").pop("state"),
             lambda d:d["projects"][1].update(id=d["projects"][0]["id"]),
             lambda d:d["projects"][0].update(overview=["Too short"]),
@@ -122,12 +126,11 @@ class CatalogueTests(unittest.TestCase):
                          {"retained-reviewed-pin":14,"new-default-branch-review":35})
         selected=sorted((p for p in self.data["projects"] if p["contribution"]["spotlight"]),key=lambda p:p["contribution"]["spotlight"])
         self.assertEqual([p["contribution"]["spotlight"] for p in selected],list(range(1,13)))
-        markup=build.contribution_section(self.data,self.index)
-        self.assertEqual(markup.count('class="contribution-link"'),12)
-        for p in selected:
-            record=idx.lookup(self.index,"project",p["id"])[2]
-            self.assertIn('href="records/'+record["id"]+'.html"',markup)
-            self.assertIn(html.escape(p["contribution"]["title"]),markup)
+        markup=build.render(self.data)
+        self.assertNotIn('class="contribution-link"',markup)
+        self.assertNotIn('id="contributions-title"',markup)
+        self.assertIn('id="contributions" class="anchor-alias"',markup)
+        self.assertEqual(idx.href_for(idx.lookup(self.index,"section","contributions")[2]),"workspace.html#contribution-register")
         for fn in (lambda d:d["entries"].append(copy.deepcopy(d["entries"][0])),
                    lambda d:d["entries"][0].update(visibility="private"),
                    lambda d:next(r for r in d["entries"] if r["decision"]=="included").update(revision="a"*40),
@@ -137,6 +140,38 @@ class CatalogueTests(unittest.TestCase):
         for p in self.data["projects"]:
             self.assertEqual(p["contribution"]["sources"],p["highlight_sources"])
             if p["repo"]=="larsbx/objective-review-metasytem":self.assertEqual(p["source_branch"],"dev")
+
+    def test_one_labs_section_and_stable_entries(self):
+        home=build.render(self.data,astro=True)
+        self.assertEqual(home.count('id="area-40"'),1)
+        self.assertNotIn('<details',home)
+        for d in idx.DEMO_TARGETS:
+            e=idx.lookup(self.index,"demo",d)[2]
+            self.assertEqual(home.count('id="demo-'+d+'"'),1,d)
+            self.assertIn('href="'+idx.href_for(e)+'"',home)
+            page=build.render_lab(self.data,self.index,e)
+            self.assertEqual(page.count('class="lab-record"'),1)
+            self.assertIn('id="demo-'+d+'"',page)
+            self.assertFalse(any('id="demo-'+other+'"' in page for other in idx.DEMO_TARGETS-{d}))
+        for d in build.LIVE_MARKERS:
+            page=build.render_lab(self.data,self.index,idx.lookup(self.index,"demo",d)[2])
+            self.assertIn('data-visual-id="'+d+'"',page)
+
+    def test_minimal_shared_header_and_no_footer(self):
+        from verify_pedagogy import Document
+        pages=[ROOT/"workspace.html",ROOT/"glossary.html",ROOT/"normalization.html",ROOT/"metadata.html",*ROOT.glob("lab-*.html"),*(ROOT/"records").glob("*.html")]
+        for page in pages:
+            doc=Document(page.read_text())
+            headers=[n for n in doc.nodes if "site-header" in n.classes]
+            self.assertEqual(len(headers),1,page)
+            self.assertFalse(any("desktop-index" in n.classes or "mobile-index" in n.classes for n in doc.nodes),page)
+            inside=[n for n in doc.nodes if headers[0] in list(n.parents())]
+            links=[n for n in inside if n.tag=="a"]
+            self.assertEqual(len(links),1,page)
+            self.assertIn("brand",links[0].classes)
+            self.assertEqual(links[0].text(),"OWOpen Workspace")
+            self.assertEqual(sum(n.a.get("id")=="workspace-search" for n in inside),1)
+            self.assertFalse(any(n.tag=="footer" or "header-links" in n.classes for n in doc.nodes),page)
 
     def test_generated_drift(self):
         self.assertEqual((ROOT/"index.html").read_text(),build.render(self.data))
@@ -159,6 +194,8 @@ class CatalogueTests(unittest.TestCase):
         self.assertTrue(set(site.labels)<=set(site.ids))
         allowed={"https://github.com/larsbx",self.index["inspiration"]["url"]}
         allowed.update(src["url"] for row in build.workspace.build(self.data)["records"] for src in row["sources"])
+        isnad_surfaces.verify(ROOT)
+        allowed.update(row["source_url"] for row in json.loads((ROOT/isnad_surfaces.MANIFEST).read_text())["surfaces"])
         for p in self.data["projects"]:
             allowed.add("https://github.com/"+p["repo"])
             allowed.update(s["url"] for s in p["sources"])
@@ -185,6 +222,57 @@ class CatalogueTests(unittest.TestCase):
         # The index links out to canonical evidence rather than duplicating it.
         text=(ROOT/"index.html").read_text()
         self.assertNotIn('class="case-study"',text)
+
+    def test_index_is_numbered_navigation_only(self):
+        from verify_pedagogy import Document
+        want=[e for _,_,e in idx.entries(self.index) if e["target"]!="contributions"]
+        for astro in (False,True):
+            doc=Document(build.render(self.data,astro=astro))
+            section=next(n for n in doc.nodes if n.a.get("id")=="projects")
+            members=[n for n in doc.nodes if section in list(n.parents())]
+            entries=[n for n in members if "data-index-record" in n.a]
+            self.assertEqual([n.a["data-decimal-id"] for n in entries],[e["id"] for e in want])
+            for node,e in zip(entries,want):
+                first=node.children[0]
+                self.assertEqual(first.tag,"a")
+                self.assertEqual(first.text(),e["id"]+idx.title_for(e,self.data),e["id"])
+                self.assertFalse(any(n.tag in {"img","svg","input","select","button","astro-island"} for n in doc.nodes if first in list(n.parents())),e["id"])
+                if e["kind"]=="project":
+                    self.assertEqual(first.a["href"],"records/"+e["id"]+".html")
+                if e["kind"]=="demo":
+                    self.assertEqual(node.tag,"li")
+                    self.assertEqual(first.a["href"],idx.href_for(e))
+            self.assertFalse(any(n.tag in {"details","dialog","svg","img","input","select","button","header","footer"} for n in doc.nodes))
+            self.assertEqual(len({n.children[0].a["href"] for n in entries}),len(entries))
+            # No secondary directory is rendered.
+            self.assertFalse(any("desktop-index" in n.classes for n in doc.nodes))
+
+    def test_every_entry_leads_with_one_source_bound_main_sentence(self):
+        from verify_pedagogy import Document
+        register={r["id"]:r for r in build.workspace.build(self.data)["records"]}
+        standalone=Document(build.render(self.data,standalone=True))
+        standalone_results=[n for n in standalone.nodes if "data-main-result" in n.a]
+        self.assertEqual(len(standalone_results),len(self.data["projects"]))
+        for p in self.data["projects"]:
+            with self.subTest(project=p["id"]):
+                entry=idx.lookup(self.index,"project",p["id"])[2]
+                self.assertTrue(build.one_sentence(p["highlight"]))
+                contribution=register["C-"+p["id"]+"-selected"]
+                self.assertEqual(contribution["statement"],p["highlight"])
+                self.assertEqual([r["id"] for r in contribution["sources"]],p["highlight_sources"])
+                for astro in (False,True):
+                    doc=Document(build.render_record(self.data,self.index,entry,astro=astro))
+                    results=[n for n in doc.nodes if "data-main-result" in n.a]
+                    self.assertEqual(len(results),1)
+                    main=results[0]
+                    self.assertEqual(main.text(),p["highlight"])
+                    self.assertEqual(main.tag,"p")
+                    self.assertIn("record-document-header",main.parent.classes)
+                    self.assertLess(doc.nodes.index(main),next(i for i,n in enumerate(doc.nodes) if n.a.get("id")=="project-visuals"))
+                    self.assertLess(doc.nodes.index(main),next(i for i,n in enumerate(doc.nodes) if n.a.get("id")=="project-result"))
+                own=[n for n in standalone_results if any(a.a.get("id")=="project-"+p["id"] for a in n.parents())]
+                self.assertEqual([n.text() for n in own],[p["highlight"]])
+        self.assertEqual(len({p["highlight"] for p in self.data["projects"]}),len(self.data["projects"]))
 
     def test_standalone_structure(self):
         standalone=build.render(self.data,standalone=True)
@@ -218,7 +306,7 @@ class CatalogueTests(unittest.TestCase):
         for p in self.data["projects"]:
             record=idx.lookup(self.index,"project",p["id"])[2]
             start=home.index('id="project-'+p["id"]+'"')
-            article=home[start:home.index("</article>",start)]
+            article=home[start:home.index("</li>",start)]
             page=(ROOT/"records"/(record["id"]+".html")).read_text()
             start=page.index('<article class="record-document"')
             lead=page[page.index('id="project-visuals"',start):page.index('id="project-result"',start)]
@@ -226,8 +314,8 @@ class CatalogueTests(unittest.TestCase):
             ds=build.project_visual_ids(p)
             if ds:
                 count+=1
-                self.assertLess(article.index('class="entry-visual"'),article.index('class="record-entry"'))
-                self.assertIn('data-visual-id="'+ds[0]+'" href="records/'+record["id"]+'.html"',article)
+                self.assertNotIn('class="entry-visual"',article)
+                self.assertIn('href="records/'+record["id"]+'.html"',article)
                 self.assertEqual(lead.count('class="entry-visual"'),len(ds))
                 for d in ds:
                     self.assertIn('data-visual-id="'+d+'"',lead)
@@ -237,15 +325,12 @@ class CatalogueTests(unittest.TestCase):
                 self.assertNotIn('class="entry-visual"',lead)
         self.assertEqual(count,8)
         for d,v in visual_data.items():
-            a=home.index('id="demo-'+d+'"')
-            summary=home[a:home.index("</summary>",a)]
-            self.assertIn(v["svg"],summary)
-            self.assertLess(summary.index('class="lab-thumb"'),summary.index("<code"))
-        # The source-derived lead graphics are derived from the actual lab inputs.
+            page=build.render_lab(self.data,self.index,idx.lookup(self.index,"demo",d)[2])
+            if d not in {"substitution","field-orbit","evidence-gate"}:
+                self.assertIn(v["svg"],page)
         for d in build.LIVE_MARKERS:
-            pos=home.index('id="demo-'+d+'"')
-            summary=home[pos:home.index("</summary>",pos)]
-            self.assertIn(build.get_visual(d)["svg"],summary)
+            page=build.render_lab(self.data,self.index,idx.lookup(self.index,"demo",d)[2])
+            self.assertIn(build.get_visual(d)["svg"],page)
 
     def test_index_complete_and_stable(self):
         records=list(idx.entries(self.index))
@@ -292,6 +377,8 @@ class CatalogueTests(unittest.TestCase):
         all_pages={home:Markup().parse(home.read_text())}
         allowed={"https://github.com/larsbx",self.index["inspiration"]["url"]}
         allowed.update(src["url"] for row in build.workspace.build(self.data)["records"] for src in row["sources"])
+        isnad_surfaces.verify(ROOT)
+        allowed.update(row["source_url"] for row in json.loads((ROOT/isnad_surfaces.MANIFEST).read_text())["surfaces"])
         for p in self.data["projects"]:
             allowed.add("https://github.com/"+p["repo"])
             allowed.update(s["url"] for s in p["sources"])
@@ -315,7 +402,9 @@ class CatalogueTests(unittest.TestCase):
         all_pages[ROOT/"workspace.html"]=Markup().parse((ROOT/"workspace.html").read_text())
         all_pages[ROOT/"normalization.html"]=Markup().parse((ROOT/"normalization.html").read_text())
         allowed.add(norm.ESTATE_SOURCE)
-        self.assertEqual(len(all_pages),len(self.data["projects"])+4)
+        for path in [ROOT/"metadata.html",*ROOT.glob("lab-*.html")]:
+            all_pages[path]=Markup().parse(path.read_text())
+        self.assertEqual(len(all_pages),len(self.data["projects"])+15)
         for path,page in all_pages.items():
             self.assertEqual(len(page.ids),len(set(page.ids)),path)
             self.assertEqual(page.headings.count("h1"),1,path)

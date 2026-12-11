@@ -71,11 +71,6 @@
 .lean-dialog::backdrop {background:#11151f80}
 .lean-dialog-header button {border-color:var(--ow-rule)}
 
-/* Informal preview and explanation frame the exact statement, never replace it. */
-.theorem-lead,.theorem-idea { margin:0; font-size:.94rem; line-height:1.6; overflow-wrap:anywhere; }
-.theorem-lead { color:var(--ink-deep); }
-.theorem-idea { color:var(--muted); }
-.theorem-idea strong { color:var(--ink-deep); }
 /* A compact local table of contents for the featured PSC statements. */
 .psc-featured { min-width:0; padding:14px 0; border-block:1px solid var(--line); }
 .psc-featured h3 { margin:0 0 8px; font-size:1rem; }
@@ -83,3 +78,10 @@
 .psc-featured li { min-width:0; overflow-wrap:anywhere; }
 .theorem-motivation,.theorem-mechanism { margin:0; line-height:1.55; font-size:.91rem; }
 .theorem-statement[data-featured-rank] { border-left-width:4px; }
+.proof-route { display: grid; gap: 14px; min-width: 0; }
+.proof-route > h3, .proof-route > h4 { margin: .8rem 0 0; border-bottom: 1px solid var(--line); padding-bottom: .45rem; }
+.theorem-header h5, .theorem-header h6 { margin: 0; font-size: 1.06rem; line-height: 1.45; }
+
+/* One document reference, under its own proof-ladder result. */
+.research-paper {margin:0 0 1rem;padding:0.3rem 0.8rem;border-left:2px solid var(--line);min-width:0;overflow-wrap:anywhere}
+.research-paper p {margin:0.25rem 0;line-height:1.45}

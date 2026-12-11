@@ -8,7 +8,11 @@ const path = require("node:path");
 const vm = require("node:vm");
 const M = require("../assets/models.js");
 const root = path.resolve(__dirname, "..");
-const html = fs.readFileSync(path.join(root,"index.html"),"utf8");
+// The production index is intentionally navigation-only. Exercise the
+// interactive offline review, where these controls remain part of the UI.
+const html = require("node:child_process").execFileSync("python3", ["-c",
+  "import sys; sys.path.insert(0, 'scripts'); import build; print(build.render(build.load_catalog(), standalone=True))"],
+  {cwd:root,encoding:"utf8",maxBuffer:20*1024*1024});
 const data = JSON.parse(fs.readFileSync(path.join(root,"data/projects.json"),"utf8"));
 const index=JSON.parse(fs.readFileSync(path.join(root,"data/decimal-index.json"),"utf8"));
 const entries=index.areas.flatMap(a=>a.categories.flatMap(c=>c.entries));

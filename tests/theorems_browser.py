@@ -87,12 +87,11 @@ def main():
             # The same theorem is a stable first-class register entry.
             result=catalog['by_id']['T-pisot-family-spectrum']
             page.goto(base+'/workspace.html#C-pisot-selected',wait_until='load')
-            link=page.locator('#C-pisot-selected a[href="#'+result['id']+'"]')
-            link.click(); page.wait_for_function("() => location.hash.startsWith('#T-')")
-            page.locator('#'+result['id']+'[open]').wait_for()
-            verify_popup(page,result,home=True,close='button');cases+=1
+            link=page.locator('#C-pisot-selected a[href="records/11.11.html#theorem-'+result['id']+'"]')
+            link.click(); page.wait_for_function("() => location.hash.startsWith('#theorem-T-')")
+            verify_popup(page,result,close='button');cases+=1
             # Existing help remains usable independently of the Lean modal.
-            help_button=card(page,result,home=True).locator('button[data-ped-help="theorem-statement"]')
+            help_button=card(page,result).locator('button[data-ped-help="theorem-statement"]')
             help_button.click();page.locator('#ped-help-dialog[open]').wait_for();page.keyboard.press('Escape')
             page.locator('#ped-help-dialog').wait_for(state='hidden')
             desktop.close()
