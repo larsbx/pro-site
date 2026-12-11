@@ -143,7 +143,7 @@ test("every static imported visual and control is covered by a unique recipe anc
   const all=new Set();
   for(const name of ["fold-lab","mechanical-metamaterials","gridlock-city"]){
     const guided=read("../demos/guided/"+name+".html");
-    const match=guided.match(/window\.PortfolioPedagogy\?\.decorate\((.+)\);<\/script>/);
+    const match=guided.match(/\}\)\((\[\{.+\}\])\);<\/script>/);
     assert.ok(match,name);
     const rules=JSON.parse(match[1]),doc=parse(guided),covered=new Set();
     for(const r of rules){

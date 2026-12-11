@@ -77,3 +77,14 @@ html.ped-help-ready .ped-corner{padding-inline-end:calc(var(--ped-target) + 4px)
 .ped-help-dialog .ped-term>div{padding:2px 5px 12px 13px}
 .ped-help-dialog .ped-term p{margin:0 0 7px;color:var(--ped-help-copy);font:400 14px/1.55 system-ui,sans-serif;max-width:none;overflow-wrap:anywhere}
 .ped-help-dialog .ped-term summary:focus-visible{outline:2px solid var(--ped-help-focus);outline-offset:2px}
+
+/* Context stays in the indexed document, never above it. */
+.inline-pedagogy { margin: 1rem 0; border-top: 1px solid var(--line, #d5d3ca); padding: .75rem 0; min-width: 0; }
+.inline-pedagogy > summary { cursor: pointer; font-weight: 650; color: var(--ink-deep, inherit); }
+.inline-pedagogy-body { display: grid; gap: 1rem; padding: .7rem 0; }
+.ped-note { min-width: 0; }
+.ped-note h4 { margin: 0 0 .35rem; font-size: 1rem; }
+.ped-note p { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
+.ped-related-terms { margin-top: .35rem; }
+.ped-related-terms details { margin: .2rem 0; }
+.ped-disclosure, .ped-visual { min-width: 0; }

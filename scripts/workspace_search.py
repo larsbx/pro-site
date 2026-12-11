@@ -21,8 +21,12 @@ def entries(data,index,*,standalone=False):
         title=f"{p['title']}: {r['statement']}" if r['id'].startswith('O-') and r['title']=='Reviewed next step' else r['title']
         # Keep indexed summaries concise; exact statements stay in the canonical register.
         title=title if len(title)<=160 else title[:157]+'…'
+        href=('' if standalone else 'workspace.html')+'#'+r['id']
+        if r['project']=='pisot' and (r['kind']=='theorem' or (r['kind']=='contribution' and r.get('theorem_ids'))):
+            tid=r['id'] if r['kind']=='theorem' else r['theorem_ids'][0]
+            href=('' if standalone else idx.href_for(idx.lookup(index,'project','pisot')[2]))+'#theorem-'+tid
         add(r['id'],title,{'contribution':'Contribution','theorem':'Theorem','obligation':'Next step / obligation','context':'Source context'}[r['kind']],
-            ('' if standalone else 'workspace.html')+'#'+r['id'], ' '.join([r['statement'],r['status'],r['repository']]),p['title'])
+            href, ' '.join([r['statement'],r['status'],r['repository']]),p['title'])
     for e in gl.load()['entries']:
         add('term-'+e['id'],e['term'],'Glossary',('' if standalone else 'glossary.html')+'#term-'+e['id'],
             ' '.join([*e['aliases'],e['domain'],e['definition']]))

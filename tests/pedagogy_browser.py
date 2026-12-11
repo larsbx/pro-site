@@ -149,8 +149,8 @@ def main():
             desktop=ctx(viewport={"width":1440,"height":900})
             page=desktop.new_page()
             page.goto(base+"/index.html")
-            page.locator("#labs-view>summary").click()
-            page.locator("#directory-view>summary").click()
+            page.locator("#lab").scroll_into_view_if_needed()
+            page.locator("#projects").scroll_into_view_if_needed()
             expect(page.locator("html")).to_have_class(re.compile(r"\bped-help-ready\b"))
             for name in ("substitution","field-orbit","evidence-gate"):
                 page.locator("#demo-"+name+">summary").click()
@@ -263,8 +263,6 @@ def main():
                 glossary_in_help(mp,b)
                 for route,key in (
                     ("index.html","register-search"),
-                    ("index.html","register-contributions"),
-                    ("index.html","register-groups"),
                     ("records/11.11.html","torus-camera"),
                     ("records/11.12.html","bml-density"),
                     ("records/11.13.html","wake-cycle"),
@@ -274,7 +272,6 @@ def main():
                     ("demos/guided/gridlock-city.html","city-camera"),
                 ):
                     mp.goto(base+"/"+route)
-                    if key=="register-groups": mp.locator("#directory-view>summary").click()
                     no_overflow(mp);help_target_sizes(mp,44)
                     check_help(mp,mp.locator('[data-ped-help="'+key+'"]:visible').first,key,method="tap",dismiss="button")
                 mobile.close()
@@ -295,7 +292,7 @@ def main():
             offline=local.new_page()
             offline.goto(args.preview.resolve().as_uri())
             expect(offline.locator("html")).to_have_class(re.compile(r"\bped-help-ready\b"))
-            for key in ("register-contributions","register-groups"):
+            for key in ("register-groups",):
                 check_help(offline,offline.locator('[data-ped-help="'+key+'"]:visible').first,key)
             mount=offline.locator('[data-review-island="atlas"]');mount.scroll_into_view_if_needed()
             expect(mount.locator(".atlas-island")).to_be_visible()

@@ -1,7 +1,7 @@
 import {isOwner} from "./blog.mjs";
 const json=(x,status=200)=>Response.json(x,{status,headers:{"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"}});
 const error=(message,status)=>json({error:message},status);
-export const pageName=p=>typeof p==="string"&&/^\/(?:index|workspace|glossary|normalization|records\/\d{2}\.\d{2}|demos\/guided\/[a-z0-9-]+)\.html$/.test(p)?p:null;
+export const pageName=p=>typeof p==="string"&&/^\/(?:index|workspace|glossary|normalization|metadata|lab-\d{2}\.\d{2}|records\/\d{2}\.\d{2}|expositions\/[a-z0-9-]+|demos\/guided\/[a-z0-9-]+)\.html$/.test(p)?p:null;
 export const manifestPath=p=>"/assets/editor-manifests/"+p.slice(1).replaceAll("/","--")+".json";
 const hex=(x,n)=>typeof x==="string"&&x.length===n&&/^[0-9a-f]+$/.test(x);
 const own=(obj,key)=>Object.hasOwn(obj,key);

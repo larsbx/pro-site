@@ -109,8 +109,8 @@ def products():
         journal_assets="<style>"+(ROOT/"assets/journal.css").read_text()+"</style><script>"+journal.guided_script(lab)+(ROOT/"assets/journal.js").read_text()+"</script>"
         injection= ("\n<!-- Generated pedagogical presentation; original lab retained separately. -->\n"+
             "<style>"+theme+"</style>"+
-            ped.inline_css()+"<style>"+LAB_CSS+"</style>"+ped.shell(keys)+ped.inline_script()+journal_assets+
-            "<script>window.PortfolioPedagogy?.decorate("+recipe_json+");</script>\n").encode()
+            ped.inline_css()+"<style>"+LAB_CSS+"</style>"+ped.shell(keys)+journal_assets+
+            "<script>(function(recipe){for(const r of recipe){const apply=()=>{for(const n of document.querySelectorAll(r.targets)){n.dataset.pedTopic=r.topic;n.setAttribute('aria-describedby',[...new Set(((n.getAttribute('aria-describedby')||'')+' ped-desc-'+r.topic).trim().split(/\\s+/))].join(' '))}};apply();if(r.dynamic){const root=document.querySelector(r.dynamic);if(root)new MutationObserver(apply).observe(root,{childList:true,subtree:true})}}})("+recipe_json+");</script>\n").encode()
         assert raw.count(b"</body>")==1,source
         guided=raw.replace(b"</body>",injection+b"</body>")
         assert guided.replace(injection,b"",1)==raw

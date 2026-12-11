@@ -38,18 +38,27 @@ def check(path,n):
 index=json.loads((ROOT/"data/decimal-index.json").read_text())
 records=[e["id"] for a in index["areas"] for c in a["categories"] for e in c["entries"] if e["kind"]=="project"]
 assert len(records)==len(json.loads((ROOT/"data/projects.json").read_text())["projects"])
-p=check(DIST/"index.html",3)
+p=check(DIST/"index.html",0)
 check(DIST/"glossary.html",0)
 check(DIST/"normalization.html",0)
 check(DIST/"workspace.html",0)
+check(DIST/"metadata.html",0)
+for e in json.loads((ROOT/"data/expositions.json").read_text())["entries"]:check(DIST/"expositions"/(e["id"]+".html"),0)
+reading="contents-main" in (DIST/"index.html").read_text()
+for a in index["areas"]:
+    for c in a["categories"]:
+        for e in c["entries"]:
+            if e["kind"]=="demo": check(DIST/("lab-"+e["id"]+".html"),0)
 for r in records:
-    check(DIST/"records"/(r+".html"), 2 if r in {"11.13","21.14"} else 1 if r in {"11.11","11.12"} else 0)
-    if r in {"11.13","21.14"}:
+    check(DIST/"records"/(r+".html"), 2 if r in ({"11.13"} if reading else {"11.13","21.14"}) else 1 if r in {"11.11","11.12"} else 0)
+    if r in ({"11.13"} if reading else {"11.13","21.14"}):
         page=(DIST/"records"/(r+".html")).read_text()
         assert page.count('data-live-demo="wake"')==1 and page.count('data-live-demo="atlas"')==1
 for file in ("island-provenance.json","projects.json","repository-coverage.json","decimal-index.json","workspace-register.json","theorems.json","theorem-math.json"):
     assert (DIST/"data"/file).read_bytes()==(ROOT/"data"/file).read_bytes()
 assert not (DIST/"data/upstream/theorem-sources.json").exists()
+import research_papers
+research_papers.verify_staged(DIST)
 assert (DIST/"assets/theorems.js").read_bytes()==(ROOT/"assets/theorems.js").read_bytes()
 assert (DIST/"assets/theorems.css").read_bytes()==(ROOT/"assets/theorems.css").read_bytes()
 assert (DIST/"assets/wake-background.png").is_file()
@@ -61,7 +70,7 @@ expected_images={r["image"] for r in snapshot_manifest["snapshots"]}
 assert {str(p.relative_to(DIST)) for p in (DIST/"assets/atlas-snapshots").glob("*.png")}==expected_images
 for row in snapshot_manifest["snapshots"]:
     assert sha256((DIST/row["image"]).read_bytes()).hexdigest()==row["image_receipt"]["sha256"]
-atlas_record=(DIST/"records/21.14.html").read_text()
+atlas_record=(DIST/("records/11.13.html" if reading else "records/21.14.html")).read_text()
 assert atlas_record.count('data-atlas-snapshot=')==len(snapshot_manifest["snapshots"])
 assert atlas_record.index('id="atlas-structures"')<atlas_record.index('data-live-demo="atlas"')
 
@@ -75,4 +84,7 @@ bundle="".join(p.read_text(errors="replace") for p in chunks)
 assert "WebGLRenderer" in bundle or "THREE.WebGLRenderer" in bundle
 assert "scaleLinear" in bundle or "tickFormat" in bundle
 assert "cdn.jsdelivr.net/npm/three" not in bundle and "cdn.jsdelivr.net/npm/d3" not in bundle
-print(f"Astro output verified: {len(records)+4} pages, 9 load-hydrated islands, {len(chunks)} local JS chunks.")
+if reading:
+    import verify_reading_site
+    verify_reading_site.check(DIST)
+print(f"Astro output verified: {len(records)+15+len(json.loads((ROOT/"data/expositions.json").read_text())["entries"])} pages, {4 if reading else 6} load-hydrated islands, {len(chunks)} local JS chunks.")

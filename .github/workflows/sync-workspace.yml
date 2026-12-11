@@ -45,7 +45,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           gh auth setup-git
           git switch -c "$branch"
-          git add data/upstream/register-snapshot.json data/workspace-register.json index.html
+          git add data/upstream/register-snapshot.json data/workspace-register.json index.html workspace.html assets/workspace-search-index.js
           git commit -m "Refresh source-backed workspace register"
           git push origin "$branch"
           gh pr create --base main --head "$branch" --title "Refresh workspace register" --body "Automated public-source snapshot. Review source changes and evidence boundaries before merging. No proof replay or deployment."

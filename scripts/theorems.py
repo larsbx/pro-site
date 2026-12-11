@@ -15,6 +15,7 @@ import re
 import xml.etree.ElementTree as ET
 import pedagogy as ped
 import exposition
+import research_papers as papers
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOGUE = ROOT / "data/theorems.json"
@@ -216,10 +217,9 @@ def psc_contributions(records, payload=None):
 
 def psc_featured(href=""):
     b=bundle()
-    return '<nav id="psc-contributions" class="psc-featured" aria-label="Featured PSC contributions"><h3>Eight selected contributions</h3><ol>'+''.join(
+    return '<nav id="psc-contributions" class="psc-featured" aria-label="Featured PSC contributions"><h3>Featured results</h3><ol>'+''.join(
         f'<li><a href="{esc(href+"#"+anchor(b["by_id"][m["theorem_id"]]))}">{esc(b["by_id"][m["theorem_id"]]["title"])}</a></li>'
         for m in b["psc"].values() if m["featured_rank"])+'</ol></nav>'
-
 
 
 @lru_cache(maxsize=1)
@@ -256,9 +256,9 @@ def anchor(record):
 def render(record, *, data=None, ident=None, heading="h3"):
     b=bundle() if data is None else data
     sources, math = b["sources"], b["math"]
-    note=b["notes"][record["id"]]
     ident=ident or anchor(record)
     mid=ident+"-title"
+    note=b["notes"][record["id"]]
     meta=b["psc"].get(record["id"])
     motivation=f'<p class="theorem-motivation" data-exposition-role="lead">{esc(note["lead"])}</p>' if meta else f'<p class="theorem-lead" data-exposition-role="lead">{esc(note["lead"])}</p>'
     mechanism=f'<p class="theorem-mechanism" data-exposition-role="idea"><strong>Proof idea.</strong> {esc(note["idea"])}</p>' if meta else f'<p class="theorem-idea" data-exposition-role="idea"><strong>Key idea.</strong> {esc(note["idea"])}</p>'
@@ -301,12 +301,22 @@ def render(record, *, data=None, ident=None, heading="h3"):
     </article>'''
 
 
-def section(project, *, heading="h2", child_heading="h3"):
+def section(project, *, heading="h2", child_heading="h3", paper_prefix=None):
     records=for_project(project)
     if not records: return ""
-    overview = (psc_featured()+'<p class="small">Sixteen candidate contributions; priority and independent human validation are not established. The general conjecture remains open.</p>') if project=="pisot" else ""
-    return f'<section class="theorem-section" aria-label="Mathematical results"><{heading}>Mathematical results ({len(records)})</{heading}>{overview}'+"".join(render(r,heading=child_heading) for r in records)+'</section>'
-
-
-def dialog_shell():
-    return f'''<dialog class="lean-dialog" data-lean-dialog aria-modal="true" aria-labelledby="lean-dialog-heading"><header class="lean-dialog-header"><h2 id="lean-dialog-heading" data-lean-dialog-title>Lean formalization</h2><button type="button" data-lean-close autofocus {ped.describe('theorem-lean')}>Close</button></header><div class="lean-dialog-body" data-lean-dialog-body></div></dialog>'''
+    if project=="pisot":
+        # Editorial proof-route grouping, not inferred proof dependencies.
+        groups=[
+          ("Direct route · seed productivity", ("two-obstruction-completion","occurrence-path-lift","pds-necessary-conditions")),
+          ("Boundary hitting · determinant-two classes", ("class-d-boundary","minus-class-a","plus-class-a","class-b-sectors","class-c-regions")),
+          ("Spectral results · certified families and finite domain", ("family-spectrum","higher-determinant-spectrum","finite-pisot-census")),
+          ("Alternative route · C4 and cohomology", ("leading-defect","matrix-adic-overlap","h4-hull-cohomology","cohomological-rank-two","nonunit-rank-two")),
+        ]
+        by_id={r["id"].removeprefix("T-pisot-"):r for r in records}
+        assert {k for _,keys in groups for k in keys}==set(by_id), "PSC proof route coverage"
+        content='<p class="small">Sixteen candidate contributions, grouped by proof route rather than priority. Grouping does not assert new dependency edges. The general conjecture remains open; independent novelty and human validation are not established.</p>'
+        sub="h"+str(min(6,int(child_heading[1])+1))
+        for label,keys in groups:
+            content+=f'<section class="proof-route"><{child_heading}>{esc(label)}</{child_heading}>'+''.join(render(by_id[k],heading=sub)+(papers.render_for(by_id[k]['id'],prefix=paper_prefix,records=bundle()['records']) if paper_prefix is not None else '') for k in keys)+'</section>'
+        return f'<section class="theorem-section" aria-label="Contributions"><{heading}>Contributions ({len(records)})</{heading}>{content}</section>'
+    return f'<section class="theorem-section" aria-label="Mathematical results"><{heading}>Mathematical results ({len(records)})</{heading}>'+''.join(render(r,heading=child_heading) for r in records)+'</section>'

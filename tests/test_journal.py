@@ -14,9 +14,12 @@ class JournalTests(unittest.TestCase):
         ids={r["key"] for r in rows}
         self.assertEqual(len(ids),len(rows))
         self.assertTrue({'11.11','11.11:result','11.11:next','T-pisot-family-spectrum','O-pisot-next','term-psc-c1','lab:fold:b1'}<=ids)
-        self.assertTrue(idx.RETIRED_IDS.isdisjoint(ids))
+        self.assertTrue((idx.RETIRED_IDS-{"01.11","01.12"}).isdisjoint(ids))
+        self.assertEqual(next(r for r in rows if r["key"]=="01.11")["ids"],["welcome"])
+        self.assertEqual(next(r for r in rows if r["key"]=="01.12")["ids"],["projects"])
+        self.assertNotIn("01.11",{e["id"] for _,_,e in idx.entries(self.index)})
         self.assertEqual((ROOT/'assets/journal-index.js').read_text(),journal.script(self.data,self.index))
-        for p in [ROOT/'index.html',ROOT/'workspace.html',ROOT/'normalization.html',ROOT/'glossary.html',*(ROOT/'records').glob('*.html')]:
+        for p in [ROOT/'metadata.html',*ROOT.glob("lab-*.html"),ROOT/'workspace.html',ROOT/'normalization.html',ROOT/'glossary.html',*(ROOT/'records').glob('*.html')]:
             self.assertIn('assets/journal-index.js',p.read_text())
     def test_reviewed_post_and_comment_validation(self):
         comment={**self.post,"id":"test-comment","kind":"comment","reply_to":"test-post"}

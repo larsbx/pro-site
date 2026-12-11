@@ -137,6 +137,14 @@ def render(data, reg, *, standalone=False, dedicated=False):
     def sources(rows):
         return " · ".join(f'<a href="{esc(s["url"])}">{esc(s["label"])}</a>' for s in rows)
     def item(r):
+        if r["project"]=="pisot" and r["kind"] in {"contribution","theorem"} and (r["kind"]=="theorem" or r.get("theorem_ids")):
+            tid=r["id"] if r["kind"]=="theorem" else r["theorem_ids"][0]
+            theorem=th.bundle()["by_id"][tid]
+            e=idx.lookup(idx.load_index(),"project","pisot")[2]
+            href=("" if standalone else idx.href_for(e))+"#"+th.anchor(theorem)
+            return (f'<details {attrs(r) if dedicated else "class=theorem-register-entry"} id="{esc(r["id"])}">'
+                    f'<summary><strong>{esc(title(r))}</strong><span class="register-meta">Pisot substitution conjecture · {esc(r["status"])}</span></summary>'
+                    f'<p><a href="{esc(href)}">Read contribution in 11.11</a></p></details>')
         if r["kind"]=="theorem":
             theorem=th.bundle()["by_id"][r["id"]]
             e=idx.lookup(idx.load_index(),"project",r["project"])[2]
