@@ -1,0 +1,232 @@
+{
+  "T-pisot-family-spectrum": {
+    "lead": "Does the literal determinant-two family have discrete spectral behavior for every invariant probability, not just a chosen measure?",
+    "idea": "The solenoid has Haar-conull singleton fibres; measure identification and the return-map transfer give the symbolic endpoint.",
+    "record_sha256": "da994f29adf0915e5751ac40b447631b90af39de94d756c8c52c39aa7e5ea20d"
+  },
+  "T-pisot-h4-hull-cohomology": {
+    "lead": "To use cohomological obstructions, the finite graph must describe the actual ordinary tiling space, not merely an abstract model.",
+    "idea": "A literal path sum compares the bonding maps and transports cohomology with inflation equivariance.",
+    "record_sha256": "4b4f3d2addf8c199d53863daa9fc7d4b44a414772025ae42d87b2b7d48b36d9a"
+  },
+  "T-fujimoto-binary-mark-error": {
+    "lead": "Each midpoint fold halves the previous mark error but may introduce a new error. The theorem bounds the total error after any number of folds.",
+    "idea": "Subtract the ideal update from the perturbed one. The absolute error is at most half the previous error plus the new residual bound; iterating this inequality gives a geometric sum.",
+    "record_sha256": "b27d42bedf77fc0ef3e815a7725d8a3611b4909780eee64d68227c34ed886d1c"
+  },
+  "T-fujimoto-matched-fifths": {
+    "lead": "Two ways of marking four fifths use different numbers of folds per round. Compare their error bounds after the same number of folds, not after the same number of rounds.",
+    "idea": "A twelve-fold block contains three binary rounds or four midpoint rounds. Compose each recurrence over its block and compare the coefficients before inducting over blocks.",
+    "record_sha256": "f7129d24a24d00f1aa84e6aa061932a04419fadb4bd7cba7e8845edb41b94b4f"
+  },
+  "T-traffic-gridlock-criterion": {
+    "lead": "A car may be waiting for a signal rather than trapped behind another car. Under the specified gate and merge assumptions, a state that remains unchanged through a full fair window is exactly a stuck state.",
+    "idea": "If all next cells are occupied, no tick can move a car. Conversely, fairness and completeness prevent an available move from being suppressed throughout the entire window.",
+    "record_sha256": "2b2c2f780df7a304e5ff4398606a07bf056110509d35d6660d0f9ebc5b64c79c"
+  },
+  "T-traffic-blocker-cycle": {
+    "lead": "Follow the car blocking a car, then follow its blocker. In a finite stuck population, this chain must eventually revisit a cell.",
+    "idea": "All iterates stay in the occupied carrier. A list of length L cannot contain L plus one distinct occupied cells, so repetition is forced.",
+    "record_sha256": "7282f182a1bf7cc9941e5fe0f818d9b5749c8d307610689f76afdec172df3812"
+  },
+  "T-traffic-class-conservation": {
+    "lead": "On a closed route system, cars may move but their number in each class cannot change.",
+    "idea": "The one-tick preservation argument is iterated over arbitrary ticks. Route closure and initial validity exclude losses at exits.",
+    "record_sha256": "21aef3116c9cc5f0c96a359364bb6b7765eb902cd073d6b4e992a948fbb2d55d"
+  },
+  "T-traffic-free-recurrence": {
+    "lead": "A finite traffic trace can certify perpetual free flow if it returns to the same state at the same gate phase and has no delays along the preceding trace.",
+    "idea": "The positive return length is a multiple of the gate period. Deterministic ticks then repeat the checked cycle, including its gate schedule.",
+    "record_sha256": "246f1d7d737afac2212016221749b505b537a828b1ab908ca3cbb5324cb46e0f"
+  },
+  "T-traffic-mixed-torus-gridlock": {
+    "lead": "How few cars can form a nonempty jam on this mixed periodic grid? The minimum is the length of its shortest full straight street.",
+    "idea": "The lower bound rules out smaller stuck populations. Filling a shortest east row or north column realizes the bound; both directions are needed for an exact minimum.",
+    "record_sha256": "97f5721746b7fc255b88e21a18cc2adcafc93b4f605c4aa2e1cb1a3139703d7a"
+  },
+  "T-traffic-roundabout-capacity": {
+    "lead": "For the fully roundabout grid with no links, the maximum population that can move freely equals the number of intersections.",
+    "idea": "The source supplies two complementary arguments: a bound already valid for an undelayed first tick, and an all-east-quadrant configuration attaining it.",
+    "record_sha256": "a180ea12c818f5c5f442642ad2bc28e55739ff02dbe6acba3c903ceeb4020d8f"
+  },
+  "T-traffic-roundabout-frontier": {
+    "lead": "The total capacity does not tell us which mixtures of eastbound and northbound cars can coexist. This result gives a sufficient packing condition and a necessity result when the dimensions are coprime.",
+    "idea": "The common divisor determines how many diagonal witnesses are available; ceiling division counts the required groups of each species. The pinned result trims these witnesses to attain the requested counts.",
+    "record_sha256": "e2538e3ed18bd6dd62814c9cf8d546e52058f6f53e38586f1be75ade01be70cb"
+  },
+  "T-ida-scope-descent": {
+    "lead": "If two cases look identical after abstraction, can we still answer every relevant question about them? Exactly when the scope and answer agree whenever the abstraction agrees.",
+    "idea": "For scope tests, compare equality with every possible key. For the joint factor, assign each supported abstract value the common key and answer of its representatives; constancy makes this assignment well-defined and unique.",
+    "record_sha256": "1e7c66c9a82740e07fbbe5240bd4a93896256cf3e656dad8337effb34a20034c"
+  },
+  "T-ida-omission-window-erasure": {
+    "lead": "At time fifteen, an opportunity ending at ten has expired while one ending at twenty is still open. Erasing the deadlines makes the cases indistinguishable even though the native evaluator treats them differently.",
+    "idea": "The two inputs map to the same abstract value, but their outputs differ. No function of that value alone can reproduce both outputs.",
+    "record_sha256": "21ab8f1f4a01c1ef5bb6e2d127ff7647cfceede0db3835e751cd8208dc2c8bfc"
+  },
+  "T-ida-omission-adequacy": {
+    "lead": "A report-free record can support an omission observation only if the reporting process has the required coverage. Structural coverage alone does not establish that an event did not happen.",
+    "idea": "Exhaustiveness links qualifying events to recorded reports; soundness links matching reports back to the supplied event history. The chronology and closed opportunity assumptions identify which reports are relevant.",
+    "record_sha256": "3a8b6e74a580bb7ac3b0d4b548acc67f97950ae5eeee53303cfad931cf7a08f1"
+  },
+  "T-lean-goose-typed-weakening": {
+    "lead": "Adding a binder to an expression-checker's context shifts variable indices. This theorem says that the certified insertion preserves inference, sorts and context validity when expressions and types are lifted together.",
+    "idea": "Track the insertion cutoff in the innermost-first context. The theorem transports the three related judgments rather than claiming unchanged raw indices or full kernel equivalence.",
+    "record_sha256": "49e70b33f71937fb4e8edb4bbd33a8086ee156debe39b3c1c1f874c36338faea"
+  },
+  "T-biz-kit-certified-assistant-body": {
+    "lead": "Two models of the same action are useful only if they agree on whether it is enabled and what it changes. This result equates the checked restricted extraction and the reviewed action semantics.",
+    "idea": "The extraction certificate binds the program; compare the full labelled output state as well as the guard. Equality of individual steps follows in the admitted state carrier.",
+    "record_sha256": "534693a6654179d1a2617282062b203467e9cf9666f641b9660abdb8c61d44ed"
+  },
+  "T-biz-kit-certified-reachable-image": {
+    "lead": "One action agreeing with another model is not enough: subsequent actions must stay in the states the model can represent. This result establishes closure and exact reachability for the reviewed carrier.",
+    "idea": "Nonnegative counters identify the image of the embedding. Closure and bidirectional step correspondence transport finite histories using the inverse decoding on that image.",
+    "record_sha256": "193a529a819aa3eb3b5e685d37e8124f05b781e4938f67a8335ccaf6c7ccd7c2"
+  },
+  "T-estate-evidence-authority-invariants": {
+    "lead": "A passing check for an old revision should not count as current verification. Nor should verification itself confer domain authority.",
+    "idea": "The invariant requires passing evidence to match both current identities; revision transitions clear verification. The authority flag remains equal to its initial value throughout the admitted histories.",
+    "record_sha256": "66b65e76e527770c716baf737f2362ab4bfc95fb6187f72e019d893d71641103"
+  },
+  "T-arithmetic-bicycle-realization-counterexample": {
+    "lead": "Two integer matrices may have identical arithmetic-matroid data yet different modular cut–cycle intersections. The explicit pair below disproves unrestricted realization invariance.",
+    "idea": "Reduce the two matrices modulo five and ten and compare the intersection of the row image with the kernel. The distinct module types prevent an isomorphism of their compatible towers.",
+    "record_sha256": "7f9f078732630d5aa9158d6df57ccc065fd3b267453fd5e16b97c37879f72f78"
+  },
+  "T-arithmetic-bicycle-surjective-tower": {
+    "lead": "A stronger lattice hypothesis restores realization invariance for the modular bicycle tower. The result applies when the columns generate the entire ambient lattice.",
+    "idea": "Use the integral change of basis and signed column correspondence, then identify each bicycle with torsion in the indicated quotient lattice. The same comparison works at all dividing moduli.",
+    "record_sha256": "7e83bc52912f2db63e1bb7de0788acfa76666a72a91400972021069c77a849c2"
+  },
+  "T-golden-normality-zero-count-bound": {
+    "lead": "How few zeros can the binary expansion of the golden ratio contain in its first N places? The theorem gives a finite-prefix lower constraint without proving a limiting frequency.",
+    "idea": "The displayed quadratic inequality restricts the allowable integer zero counts for every prefix of length at least two. It is weaker than proving that half of the digits are zeros.",
+    "record_sha256": "e94df63faf8cc1d2b32fe3a62b5ce4cec36893a41238ff7301f4d4f089a49580"
+  },
+  "T-golden-normality-power-orbit-equivalence": {
+    "lead": "Instead of directly studying binary digits of the golden ratio, one can study the automaton output on representations of successive powers of two. The two normality targets are equivalent.",
+    "idea": "Compare counts of every overlapping finite word with its uniform binary frequency. The eventual inequalities express exactly the convergence required by the normality target.",
+    "record_sha256": "a33046227490c3ebb6c383725e69ce62afc75121edf31609d32a09120bbad249"
+  },
+  "T-pisot-vijayaraghavan-exponential-window": {
+    "lead": "An integer sequence with geometric growth and a sufficiently small multiplicative defect has a rigid algebraic tail. The theorem bounds the size at which its Hankel determinants must vanish.",
+    "idea": "The exponential saving forces an integer determinant to have absolute value below one eventually. The source derives the tail recurrence and the algebraic-conjugate restrictions using that vanishing.",
+    "record_sha256": "543d70716adc846905473010294e78e7dccad60899f34a09bc1dffbd9b19bc53"
+  },
+  "T-pisot-vijayaraghavan-defect-converse": {
+    "lead": "When successive ratios stay uniformly above one and the normalized defect tends to zero, the integer sequence approaches a unique geometric progression in absolute error.",
+    "idea": "The normalized defect is the difference of adjacent growth ratios multiplied by the next sequence value. Uniform expansion controls the accumulated tail errors, yielding the stated vanishing bound.",
+    "record_sha256": "ef0969a288d646faa955e18aeededb470ba5bd09d83e8bba69c23dc8a860d54a"
+  },
+  "T-s-adic-pisot-selmer-four-spectrum": {
+    "lead": "Changing the substitution at each step can still produce dynamics described by a torus translation. The theorem establishes this for almost every parameter of the stated four-coordinate Selmer model.",
+    "idea": "The result combines the source's faithful substitution realization and positivity witness with the named imported spectral theorems; it does not derive those imported theorems anew.",
+    "record_sha256": "3116122a8b3c771e8e7aa485cc0d67743b3db7a2448b950e8db81e473bec01f1"
+  },
+  "T-s-adic-pisot-selmer-four-remainders": {
+    "lead": "For a legal word in this coding, visits to its geometric cylinder differ from the expected number by a bounded amount, even over arbitrarily long runs.",
+    "idea": "The source uses right properness and the imported bounded-remainder theorem. The bound may depend on the word and parameter; this is not a uniform discrepancy bound over all words.",
+    "record_sha256": "719e1e091a0276171f6cbb5eb819222364734795355397ee8085f78ebb8923da"
+  },
+  "T-bulb-ford-satellite-second-coefficient": {
+    "lead": "Near a satellite root, the multiplier has a local power-series expansion. This identity relates its quadratic term to the fixed-point index of the parabolic point.",
+    "idea": "The source compares coefficients in the total-index Laurent identity under its merging and contour hypotheses, then rescales the coordinate by the square of the rotation denominator.",
+    "record_sha256": "d2e9a80232626cebb4d45a02951912d12417e53a71a5f4ba0894f791f4d0a5bc"
+  },
+  "T-vizing-domination-unit-hall-obstruction": {
+    "lead": "A single block may serve as a witness for many empty blocks. Requiring a distinct unit-capacity witness for each empty block can fail by an arbitrarily large factor.",
+    "idea": "The explicit broom family gives increasingly many empty blocks with only one witness block. The number of dominating vertices in that witness block explains why a capacitated condition is different.",
+    "record_sha256": "db42a6c78e229693a83c4faef9a75657165b8850224f01bf4a633108415a1b20"
+  },
+  "T-vizing-support-projection-counterexample": {
+    "lead": "A dominating set in a Cartesian graph product need not be as large as the proposed bound from its coordinate projections. A three-vertex set on a two-by-four grid disproves it.",
+    "idea": "Check that each grid vertex is in the set or adjacent to it, then compute the two projections and the domination numbers of the factor paths. The proposed bound is four, exceeding three.",
+    "record_sha256": "f64b1d31633c79e41cc77451151543dd740c3f565bcbfd09200b50e82f1164b4"
+  },
+  "T-arborescent-tangles-flip-subgroup": {
+    "lead": "Many choices of elementary reflection on a tree reduce to at most four distinct actions on its presentation.",
+    "idea": "Distance parity partitions the vertices into two disjoint classes. Reflecting either class twice is the identity, and the two reflections commute, so their products generate at most four actions.",
+    "record_sha256": "22f5e4e0a4055cd082f19aca751633f2ed77bf67a2f87d69d88410f8934528de"
+  },
+  "T-arborescent-tangles-flip-burnside-series": {
+    "lead": "Counting ordered tree expressions overcounts presentations identified by the elementary reflections. A fixed-point average counts the resulting syntax orbits.",
+    "idea": "The fixed-tree recurrences account for reflected child pairs and, for ternary forks, a middle child. Burnside's lemma averages fixed counts for the four group elements, including the identity.",
+    "record_sha256": "364d1143e28b0d2ba5d1a9bf6c3d70857ccaa0ec5b0a702c1fc52e0f0241bd93"
+  },
+  "T-llm-kernel-speculative-mass-law": {
+    "lead": "A finite correction-ticket construction can preserve an exact target distribution even when the draft weights differ from it.",
+    "idea": "The masses split target and draft weights into common and residual parts. Their total and per-item integer identities give the target probabilities when tickets are sampled uniformly.",
+    "record_sha256": "92a292262f9a5e87b949647450a842bfd72218efe11f73484b01e3ec70f43fc0"
+  },
+  "T-pisot-higher-determinant-spectrum": {
+    "lead": "Nonunit incidence introduces finite-place information; a whole parameter domain needs actual coincidence witnesses, not Euclidean pictures.",
+    "idea": "Three-band Lean termination combines with finite and bivariate certificates; the published balanced-pair criterion supplies the tiling-spectrum implication.",
+    "record_sha256": "8a30a8c9edf7a786c4e96ffa45e578ea45fe9fa4b1b940473f994d94ea2a3a03"
+  },
+  "T-pisot-nonunit-rank-two": {
+    "lead": "If spectral failure has exactly two points per typical realization fibre, can a nonunit determinant support it?",
+    "idea": "The archived proof constructs the rank-two Twin and EventualRange witnesses and contradicts their simultaneous existence via the rectangle-origin theorem.",
+    "record_sha256": "35efd9e8ad2210e83214ccf22be04e0d584349eb78c960570f260c62143183e9"
+  },
+  "T-pisot-leading-defect": {
+    "lead": "Ordinary letter counts cannot distinguish balanced words. Their first differing ordered scattered-subword count can carry spectral information.",
+    "idea": "Common lower-degree equality cancels all cross-block and repeated-source terms; signed child multiplicities record orientation.",
+    "record_sha256": "443c7f4f55569aaaebd675101dc5bb312e75952eae33952bfebaa2dc4a7e7149"
+  },
+  "T-pisot-cohomological-rank-two": {
+    "lead": "First cohomology can obstruct the geometry of a two-sheeted factor even when simple prefix counts do not.",
+    "idea": "A free twin involution gives an odd circle-valued function; the eigenfunction-class argument at minimal cohomology dimension contradicts that oddness.",
+    "record_sha256": "be43deb7ff69a659d3bc3ad884c7728936a889c43308c62a326414e101610c41"
+  },
+  "T-pisot-two-obstruction-completion": {
+    "lead": "The general conjecture should be attacked at its genuinely remaining gaps, rather than assuming balanced-pair finiteness.",
+    "idea": "A finite bad overlap graph must contain an aligned obstruction or a strict cycle; the aligned template reduction passes to the square.",
+    "record_sha256": "edb67d37cfacee3213c2572f4f6d2653b3e35930da32e8083220593ebf54901f"
+  },
+  "T-pisot-finite-pisot-census": {
+    "lead": "Can an exact finite decision method settle an entire bounded domain, rather than test a sample?",
+    "idea": "A finite box contains the cycles; complete coincidence reachability plus the published spectral implications proves the result separately for each specimen.",
+    "record_sha256": "a1ed0d092bfb94b84b3eecc97c2a8afe31cc299ee295dd9ee132b7c2148568a2"
+  },
+  "T-pisot-class-d-boundary": {
+    "lead": "A zero displacement is a useful intermediate target even if the two tile letters differ.",
+    "idea": "Exact symbolic tails and finite prefixes assemble both signs into complete canonical seed-graph coverage.",
+    "record_sha256": "b5c5e001acf520628e6a0230774cb8ecd4a8684f45dbec1adb48b30149df4c5c"
+  },
+  "T-pisot-minus-class-a": {
+    "lead": "Can every overlap in the seed graph make progress despite recurrent cycles?",
+    "idea": "Constant and alternating chambers have different escape recurrences. Entry brings sources into a central region; explicit exits handle the periodic states.",
+    "record_sha256": "a6264a1a0644c78a6c56108bdada65708e8a42d1c709c844b1f20987329c797a"
+  },
+  "T-pisot-plus-class-a": {
+    "lead": "A family calculation is useful only if its paths retain the original letter occurrences.",
+    "idea": "Construct the positive length row, drive sources to a central y/y packet, classify the bounded alternating recurrence, and exit to typed zero.",
+    "record_sha256": "44343f8e30208ca060ba2d188440399a0561963b38baf9d66a18014941a7629a"
+  },
+  "T-pisot-class-b-sectors": {
+    "lead": "The exact overlap graph can stay constant across infinitely many parameter values even while the words grow.",
+    "idea": "Rational root brackets and exact sign certificates verify whole cones and their finite boundary cases.",
+    "record_sha256": "c1af962744a5cee570f233a499fd1a4646782f1696884e392bdb6c7537a1a75e"
+  },
+  "T-pisot-class-c-regions": {
+    "lead": "A finite list of gap values can still describe infinitely many substitutions; each requires a uniform argument in the remaining parameter.",
+    "idea": "The exact line checker proves a symbolic tail and checks each finite prefix with literal child occurrences.",
+    "record_sha256": "27523d28fc922b3c4b36ce6d328697388a4bb02383528646913a903c429a5ac6"
+  },
+  "T-pisot-pds-necessary-conditions": {
+    "lead": "Balanced-pair finiteness is not merely an algorithmic convenience: does pure discreteness force it?",
+    "idea": "Periodic vertex coincidence and the finite overlap-depth argument give balanced-pair finiteness; aligned coincidence supplies termination for all swap seeds.",
+    "record_sha256": "c0b460c0daca9bfc04b2874dce45af79c81c8dc6a31856ed4ebced21991ade72"
+  },
+  "T-pisot-matrix-adic-overlap": {
+    "lead": "Euclidean overlap area alone can miss finite-place obstructions for nonunit substitutions.",
+    "idea": "Build the finite integer carrier using physical and stable bounds, retain all matrix residues and occurrences, then use a strict positive subinvariant vector.",
+    "record_sha256": "a1590e75f620b98611f09cc3bdc2c18f862489fc504f79c77685b5d95730ae75"
+  },
+  "T-pisot-occurrence-path-lift": {
+    "lead": "Matching affine labels is insufficient if two transitions refer to incompatible occurrences in substituted words.",
+    "idea": "Lift each interior step into an actual marked child, retain the selected marks, and compose only at identical marked targets.",
+    "record_sha256": "0e8c90117f3b0d18ab160690a26bb524fc630c64871100eb871b87f44d6bb058"
+  }
+}

@@ -102,7 +102,8 @@
       "featured": true,
       "deck": "Exact symbolic and geometric methods for the spectral behavior of substitution systems, with particular attention to non-unimodular families.",
       "overview": [
-        "A substitution replaces each letter by a finite word. The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling.",
+        "Replace each letter in a word by a fixed finite word, then repeat. The research asks when the resulting sequences have a regular spectral structure, and uses exact overlap certificates to connect the words to that structure.",
+        "The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling.",
         "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
       ],
       "highlight": "Repository-proved pure discrete complex L² spectrum for the literal family, k ≥ 2, for every shift-invariant Borel probability.",
@@ -488,6 +489,7 @@
       "featured": false,
       "deck": "Formal folding geometry, exact fold-program arithmetic, and calibration of reference marks, alongside interactive paper-motif studies.",
       "overview": [
+        "Fold a sheet to mark a fraction of its width. How many creases are needed, and how does error carry from one mark to the next? The project separates exact mathematical fold programs from physical calibration.",
         "The research formalizes constructions from Shuzo Fujimoto's folding work in Lean and Mathlib: division, contraction methods, exact rational reachability, polygon geometry and local twist-fold conditions. The arithmetic and geometry have distinct hypotheses.",
         "A manufacturing calibration model tracks additive mark residuals through finite fold sequences. The paper-motif lab compares nonstructural 7-, 9-, 12- and 30-sided specimens; its source-bound local witness is not a motion simulation or proof of global folding."
       ],
@@ -633,7 +635,8 @@
       "featured": false,
       "deck": "A shared discrete traffic-net semantics for signalized grids, roundabouts, blocking, free flow and protected queues.",
       "overview": [
-        "Traffic cellular automata give a finite setting for distinguishing existence of jams, universal movement properties and probability of eventual gridlock. A general net abstraction represents routes, gates and merge order across several models.",
+        "Place cars on a grid and let them move according to local rules. Which configurations guarantee movement, and which trap the cars? The project models routes, gates, merge order and queues in one finite framework.",
+        "Traffic cellular automata distinguish existence of jams, universal movement properties and probability of eventual gridlock. One general net abstraction covers the individual models.",
         "The work combines Lean theorems about conservation, blocker cycles and finite recurrence certificates with exact Python-to-Lean trace comparisons. More difficult asymptotic probability and density questions remain separate."
       ],
       "highlight": "A reusable formal traffic-net model; 26,650 ticks reported in cross-language replay in the roundabout integration.",
@@ -786,7 +789,8 @@
       "featured": false,
       "deck": "Certificate-carrying algebraic computations for marked quadratic orbits, with explicit limits on transfer to the classical analytic locus.",
       "overview": [
-        "The project starts from the quadratic family z ↦ z² + c with marked critical point zero. Finite algebra, rational enclosures, divisor multisets and symbolic addresses serve as exact typed observations of that family rather than alternative definitions of the Mandelbrot set.",
+        "Start with zero, square it and add a fixed parameter, then repeat. The research uses exact arithmetic and symbolic addresses to study this orbit without equating finite observations with the classical Mandelbrot set.",
+        "Finite algebra, rational enclosures, divisor multisets and symbolic addresses serve as exact typed observations of the quadratic family rather than alternative definitions of the Mandelbrot set.",
         "A worked example separates points of exact critical-orbit type (4,1) from earlier collisions by factorwise integer polynomial checks. Finite facts, analytic imports and the remaining generic fiber frontier are explicitly distinguished."
       ],
       "highlight": "An exact degree-seven residual divisor certificate for critical-orbit type (4,1).",
@@ -878,6 +882,7 @@
       "featured": false,
       "deck": "Typed contextual and deontic reasoning with explicit provenance, scope preservation and conditional semantic claims.",
       "overview": [
+        "Two decisions can have the same recorded outcome while depending on different circumstances. The research studies what context and evidence must be preserved for a conclusion to remain valid.",
         "This formal research programme develops typed acts, omissions and affective targets, premise contexts, evidence-bearing transport and distinctions between conditional model semantics and authority.",
         "The context-abstraction work studies exactly when an answer and its application scope survive information loss. It separates type correctness, answer equality, conditional truth and current admission instead of treating them as the same relation."
       ],
@@ -993,6 +998,7 @@
       "featured": true,
       "deck": "A bounded expression-checking reference in Goose, compared with pinned Lean and OCaml engines and accompanied by Lean and Quint models.",
       "overview": [
+        "An expression checker decides whether a given mathematical expression has a specified type. The project compares a restricted implementation of this process with pinned Lean and OCaml references.",
         "The reference implements a stated fragment of expression checking: numeric sorts, de Bruijn variables, dependent products and functions, typed lets and transparent monomorphic definitions. The comparison aims at exact observed outcomes and stored-binding preservation, not a replacement for Lean's kernel.",
         "The recent context-weakening proof transports exact inference and sort judgments through dependent binder insertions. Finite runtime/model replays complement the formal results; they do not turn the whole checker into a proven refinement."
       ],
@@ -1097,7 +1103,8 @@
       "featured": false,
       "deck": "Reusable exact-arithmetic and finite-certificate libraries, separating canonical Mojo computations from reference oracles and theorem consumers.",
       "overview": [
-        "The library supplies exact integers, rationals, matrices, polynomial and finite-field operations, automata, graphs and substitution primitives. Its consumers include exact dynamics and substitution research.",
+        "When a calculation must be checked exactly, a reusable arithmetic library avoids ad hoc numerical approximations. The project supplies integer, rational, polynomial, finite-field and discrete-structure operations.",
+        "The shared primitives also cover matrices, automata, graphs and substitution operations. Their consumers include exact dynamics and substitution research.",
         "A finite computation may verify its own record, refuse an invalid input or stay inconclusive when capped. It must not silently become an analytic or unbounded theorem."
       ],
       "highlight": "Exact finite-field orbit census and certificate contracts; current CI and polyglot gates passed.",
@@ -1206,6 +1213,7 @@
       "featured": false,
       "deck": "A supervised worker-pool experiment whose actual actor traces are checked against a separate Quint transition model in both directions.",
       "overview": [
+        "A worker may stop before finishing a job. The project studies how a supervisor tracks jobs and compares its implementation traces with the separate Quint model.",
         "The supervisor serializes events and keeps a functional state core separate from its worker/monitor shell. Model-generated paths drive the real implementation, and real contained-worker traces replay in Quint. Refusal probes and mutants check that the validation can fail.",
         "The work is a practical example of model-based testing and structured failure recovery, with limits stated rather than hidden."
       ],
@@ -1294,7 +1302,8 @@
       "featured": false,
       "deck": "A source-controlled curriculum and assessment authoring system, with reproducible practice forms, explicit prerequisites and reviewable readiness criteria.",
       "overview": [
-        "SchoolOps organizes learning from outcomes through units, lessons and assessments, with stable IDs and readiness rules. It separates draft material from reviewed material and keeps individual learner records outside the public repository.",
+        "Start from what a learner should be able to do, then design lessons and assessments that show whether they can do it. SchoolOps makes these materials reproducible and reviewable without exposing learner records.",
+        "Stable IDs and readiness rules separate draft from reviewed material and make prerequisites explicit. Individual learner records remain outside the public repository.",
         "Seeded exercise-bank tooling and fictional worked examples support repeatable authoring and assessment review. The Grade 5 reasoning pilot explores evidence lineage, diagnostic trees and conflicting observations; no student performance is inferred."
       ],
       "highlight": "Current exercise-bank and source-archiver workflows passed; teaching material retains its own draft status.",
@@ -1428,6 +1437,7 @@
       "featured": true,
       "deck": "Composable business infrastructure organized around independently held authority, autonomous decision-making and evidence-bearing cooperative workflows.",
       "overview": [
+        "Independent businesses need to cooperate without giving up control of their decisions. The public project organizes reusable business services around authority, autonomy, access, truth, transparency and trust.",
         "The public Elixir umbrella brings together reusable business-domain cores and host applications. Its stated ethos is Authority, Autonomy and Access for each business; Truth, Transparency and Trust across relationships. The portfolio describes the public architecture, not private operations or customer information.",
         "Formal module induction connects a contract with a model, real-code replay, negative controls, CI and a Lean twin. The current restricted action-body certificate binds a particular AssistantEffects model to checked syntax and typed denotations, while retaining independent runtime and model-checking gates."
       ],
@@ -1558,6 +1568,7 @@
       "featured": false,
       "deck": "An explicit repository evidence standard: immutable provenance, independent verification lanes, scope documentation and preserved domain authority.",
       "overview": [
+        "A passing verification check needs to identify the exact source and claim it checked. The estate standard separates provenance, independent verification and domain authority.",
         "The v3 contract requires source-bound Lean and Quint formalization for declared obligations while leaving implementation language choices open. Static audits, executed proof/model checks and reviewed adoption are distinct states.",
         "Its evidence lifecycle formalizes how replacing a verification observation or revising source/policy invalidates a prior verification flag. The model deliberately never grants domain authority."
       ],
@@ -1665,6 +1676,7 @@
       "featured": false,
       "deck": "A public Astro site and member-business task-board prototype, using a shared task host rather than duplicating the source of record.",
       "overview": [
+        "A cooperative task board should display shared work without creating a second source of truth. The prototype uses host tasks and leaves admission and lifecycle decisions to the host.",
         "The public website explains the producer-cooperative concept for businesses; the associated board projects host tasks into table and kanban views. The browser code is designed to defer lifecycle choices and admission to the host, not treat a status field as independent authority.",
         "The project is useful as a practical frontend example of provenance: it vendors shared browser modules with commit and digest metadata, and its described tests include drift checks and a mock-host browser path."
       ],
@@ -1732,6 +1744,7 @@
       "featured": false,
       "deck": "An experimental protocol and reference-model investigation of peer identity, bilateral obligation evidence and separate settlement attestations.",
       "overview": [
+        "Recording an accepted obligation is not the same as recording its fulfillment. The protocol study separates evidence of agreement, delivery and settlement.",
         "The public project explores how independent peers can record accepted obligations and replay evidence without treating a signature as proof of physical fulfillment. Its reference accounting component checks exact integer double-entry invariants, independently for each currency.",
         "The project intentionally separates protocol evidence, custody claims, legal authority and external execution. It is included as research infrastructure, not as an available financial service."
       ],
@@ -1840,13 +1853,14 @@
       "maturity": "prototype",
       "featured": false,
       "deck": "Source-bound mathematical visualization: Mandelbrot wake cycles, ray-address atlases and Rauzy torus evidence.",
-      "highlight": "Ray address atlas: 357 traced catalogue addresses, 26 displayed components, six exact separator graphs.",
+      "highlight": "357 traced catalogue addresses, 26 displayed components, six exact separator graphs.",
       "highlight_sources": [
         "atlas",
         "atlas-build"
       ],
-      "scope_note": "Archived exact emitter rows and crosswalk names; numerical placement, not a certificate.",
+      "scope_note": "Exact archived rows and crosswalk names; numerical placement, not certification.",
       "overview": [
+        "Compare exact addresses with approximate geometry.",
         "The ray atlas reads the archived Mojo emitter output and exact structure crosswalk through math-vizops. Names use complete rational root-ray sets; unknown pairs remain unnamed unless the emitter supplies an alias.",
         "The separate wake viewer retains the vendored rational-dynamics table. Both surfaces use numerical Mandelbrot backdrops; the atlas also displays traced positions and graph layouts."
       ],
@@ -1988,7 +2002,7 @@
       },
       "deck": "Modular cut–cycle intersections of integer representations.",
       "overview": [
-        "Modular cut–cycle intersections of integer representations.",
+        "A vector can belong to both a cut space and a cycle space after reducing an integer matrix modulo a number. Which properties of the original matrix determine this intersection?",
         "The program compares full compatible modular towers, including composite moduli, rather than treating them as a single field-valued shadow."
       ],
       "highlight": "Two rank-two realizations with identical arithmetic-matroid data have bicycle orders 1 and 5 modulo both 5 and 10.",
@@ -2064,7 +2078,7 @@
       },
       "deck": "Exact digit and carry identities for integer-base normality of the golden ratio.",
       "overview": [
-        "Exact digit and carry identities for integer-base normality of the golden ratio.",
+        "Does every finite binary word occur in the digits of the golden ratio with its expected frequency? The project uses exact carry identities to approach that open question.",
         "The signed complementary carry recurrence connects finite exact word counts to the quantified normality target; the earlier Fibonacci-input automaton is attributed prior art."
       ],
       "highlight": "For the actual binary zero count z_N, the source proves N ≤ 2z_N² + 6z_N − 1 for N ≥ 2.",
@@ -2150,7 +2164,7 @@
       },
       "deck": "Hankel determinants and exact nearest-integer recurrence reductions.",
       "overview": [
-        "Hankel determinants and exact nearest-integer recurrence reductions.",
+        "When does an integer sequence that grows almost geometrically have to satisfy a fixed recurrence? Hankel determinants give a way to turn small errors into exact zero identities.",
         "The proof uses a fixed-size contiguous Hankel bridge and an integral tail recurrence, not an uncontrolled inference from leading determinants."
       ],
       "highlight": "Under an expanding ratio limit α > 1 and exponential defect saving γ < 1, a fixed Hankel layer vanishes and α is Pisot.",
@@ -2225,7 +2239,7 @@
       },
       "deck": "Exact search for new primitive fifth-power identities.",
       "overview": [
-        "Exact search for new primitive fifth-power identities.",
+        "Can distinct sums of positive fifth powers be equal? The project searches for primitive identities within declared bounds and records exactly which cases were checked.",
         "Native arbitrary-precision arithmetic, independent Python enumeration and Lean plan/receipt checks distinguish actual coverage from a proposed plan."
       ],
       "highlight": "An 80-shard plan covers every positive ordered target height 2 through 320 with independently replayed native-search receipts.",
@@ -2300,7 +2314,7 @@
       },
       "deck": "Exact small-instance computations of the Langlands correspondence.",
       "overview": [
-        "Exact small-instance computations of the Langlands correspondence.",
+        "Different arithmetic constructions can predict the same numerical invariants. Small explicit examples let independent computations be compared without treating their agreement as a general correspondence proof.",
         "The dossier separates computed equalities, Lean structural proofs and literature assumptions across three entry points."
       ],
       "highlight": "Independent arithmetic routes compare Brandt matrices, Hecke traces and finite-field point counts on declared instances.",
@@ -2375,7 +2389,7 @@
       },
       "deck": "Directive substitutions and exact continued-fraction spectral certificates.",
       "overview": [
-        "Directive substitutions and exact continued-fraction spectral certificates.",
+        "Instead of repeating one letter-replacement rule, apply a sequence of different rules. The research asks when the resulting symbolic dynamics admit an ordered spectral description.",
         "The authored addition is the explicit realization and witness for the unaccelerated map; the known acceleration result is not appropriated."
       ],
       "highlight": "Theorem S gives almost-everywhere pure discrete spectrum for the actual sorted Selmer map with four coordinates and a concrete realization.",
@@ -2451,7 +2465,7 @@
       },
       "deck": "Exact coefficients and scoped numerical tests of satellite-bulb geometry.",
       "overview": [
-        "Exact coefficients and scoped numerical tests of satellite-bulb geometry.",
+        "Satellite bulbs in complex dynamics have local shape and multiplier data. The project isolates exact expansion coefficients from numerical comparisons of the shapes.",
         "The dated contributions audit distinguishes candidate new statements, known results, certificates and fits; it records that absence of found prior art is not priority."
       ],
       "highlight": "The source derives ρ = 1 − q²ε + q³(ι − ½)ε² + O(ε³), linking the second-order correction to the parabolic index.",
@@ -2537,7 +2551,7 @@
       },
       "deck": "Rational and modular models of alignment and collective motion.",
       "overview": [
-        "Rational and modular models of alignment and collective motion.",
+        "How do local alignment rules produce collective motion? Compare exact versions of the rules on different arithmetic domains before interpreting the outcomes.",
         "The reference kernels make domain-specific ordering, division, geometry and orbit questions explicit; reusable arithmetic remains owned by the shared kernel."
       ],
       "highlight": "A guarded geometry and dynamics architecture separates integral, ordered rational, and finite-field semantics.",
@@ -2613,7 +2627,7 @@
       },
       "deck": "Invariant-specific differential calculus for graph Cartesian products.",
       "overview": [
-        "Invariant-specific differential calculus for graph Cartesian products.",
+        "A Cartesian product combines graphs by changing one coordinate along each edge. The research asks how counts of structures such as cycles depend on their use of the factor coordinates.",
         "The graph-ring framework fixes ordinary noninduced cycles, centered augmentation and support normalization. Classical Cartesian product structure is prior art."
       ],
       "highlight": "Exact independent counting gives 3,337,213,440 ordinary 14-cycles in Q7 and a positive full-support contribution 880,865,280.",
@@ -2688,7 +2702,7 @@
       },
       "deck": "Exact factor-motif formulas for ordinary even cycles.",
       "overview": [
-        "Exact factor-motif formulas for ordinary even cycles.",
+        "Count ordinary even cycles in graph products without listing every vertex walk. The approach separates repeated-edge patterns from the constraints needed for a simple cycle.",
         "The method isolates collisions in the folded distinguished coordinate, then compares exact finite word counts with graph and matching oracles."
       ],
       "highlight": "The working all-length repeated-edge formula counts matchings whose two chord resolutions both connect; length-ten coefficient components have Lean certificates.",
@@ -2763,7 +2777,7 @@
       },
       "deck": "Cartesian domination, exact witness identities and bounded search.",
       "overview": [
-        "Cartesian domination, exact witness identities and bounded search.",
+        "A dominating set places vertices so that every vertex is selected or has a selected neighbor. The research tests which local block arguments can bound the size of dominating sets in graph products.",
         "The source also preserves the incomplete historical census and explicit unresolved search outcomes instead of claiming exhaustive corpus acceptance."
       ],
       "highlight": "For the reported broom family H_t, γ(P4 □ H_t)=2t and the designated unit-block Hall ratio is t−1, unbounded for t ≥ 3.",
@@ -2838,7 +2852,7 @@
       },
       "deck": "Coordinate-use rank of injective graph embeddings.",
       "overview": [
-        "Coordinate-use rank of injective graph embeddings.",
+        "Can the vertices of a graph be assigned distinct coordinate tuples so that each edge changes exactly one coordinate? The project studies how many genuinely used coordinates such an embedding can support.",
         "The checker requires injectivity, one-coordinate edge changes and nonconstant use of every coordinate."
       ],
       "highlight": "The bootstrap enumerates edge partitions for six selected connected graphs, checking actual tuple maps.",
@@ -2912,7 +2926,7 @@
       },
       "deck": "Projection and overlap inequalities for domination witnesses.",
       "overview": [
-        "Projection and overlap inequalities for domination witnesses.",
+        "A dominating set in a product graph projects onto subsets of each factor. The project tests whether these projections can bound the size of the original set.",
         "The exact test exhausts dominating subsets of the declared small path products and retains witnesses instead of treating cycle counts as domination facts."
       ],
       "highlight": "A three-vertex dominating set on P2 □ P4 falsifies the proposed four-vertex projection bound.",
@@ -2988,7 +3002,7 @@
       },
       "deck": "Support-stratified ordinary cycle counts in edge-deleted cubes.",
       "overview": [
-        "Support-stratified ordinary cycle counts in edge-deleted cubes.",
+        "Remove edges from a cube and count the cycles that survive. Exact counts for selected sizes distinguish the effect of edge count from the arrangement of those edges.",
         "The implementation uses selected edge subsets inducing connected degree-two subgraphs, an independent convention from vertex traversal enumeration."
       ],
       "highlight": "All 4,096 spanning edge subsets of Q3 are enumerated; the minimum four-cycle counts at 10, 11 and 12 retained edges are 2, 4 and 6.",
@@ -3064,7 +3078,7 @@
       },
       "deck": "Connected chord enumerations and exact cycle-symbol normalization.",
       "overview": [
-        "Connected chord enumerations and exact cycle-symbol normalization.",
+        "Pair marked points by chords and record the resulting combinatorial structure. The project compares exact tests for connectedness and for equivalent cycle-symbol descriptions.",
         "The project retains one theorem authority for the component-and-gap bridge and records the separate prior-art and normalization audit."
       ],
       "highlight": "The existing source oracle replays all 2,027,025 eight-chord pairings with zero mismatches between its two predicates.",
@@ -3138,7 +3152,7 @@
       },
       "deck": "A common arithmetic viewpoint on cut lattices, tensions and coloring.",
       "overview": [
-        "A common arithmetic viewpoint on cut lattices, tensions and coloring.",
+        "Cuts and cycles describe complementary aspects of a graph over the rationals, but integral and modular arithmetic introduce additional structure. The notes relate these distinctions to tensions and coloring.",
         "The audit corrects index multiplicities, finite versus tropical Jacobians, and tree boundary cases before stating new research questions."
       ],
       "highlight": "The notes organize rational cut–cycle splitting, its integral defect and modular coloring/tension questions into one audited framework.",
@@ -3213,7 +3227,7 @@
       },
       "deck": "Exact local tiling certificates and higher-dimensional matching-rule questions.",
       "overview": [
-        "Exact local tiling certificates and higher-dimensional matching-rule questions.",
+        "Local tile-matching conditions can be checked on a finite patch. The research asks what additional evidence connects such checks to a global tiling.",
         "Local incidence and volume certificates are separated from common-shift feasibility and conditional global patch-language bridges."
       ],
       "highlight": "A certified periodic 3/2 approximant has 576 vertices per period and its stars use 21 of the 24 allowed AKN classes.",
@@ -3288,7 +3302,7 @@
       },
       "deck": "Exact split algebra, rational trigonometry and finite tensor geometry.",
       "overview": [
-        "Exact split algebra, rational trigonometry and finite tensor geometry.",
+        "Exact algebra can encode geometry through multiplication and tensor operations. The project checks coefficient identities and makes the assumptions of division and ordering explicit.",
         "The project separates standard split-Cayley identities from proposed higher-rank, Coxeter-cell and cohomology bridges."
       ],
       "highlight": "Source-level polynomial coefficient checks and a bounded finite-field ordering-cell reference keep division guards explicit.",
@@ -3363,7 +3377,7 @@
       },
       "deck": "Weighted planar-tree presentations and the limits of Catalan enumeration.",
       "overview": [
-        "Weighted planar-tree presentations and the limits of Catalan enumeration.",
+        "Weighted planar trees encode particular tangle presentations. Counting their syntax alone can overcount because elementary reflections identify different presentations.",
         "The contribution translates sourced elementary moves with ordered sectors and counts their action on a finite branching grammar."
       ],
       "highlight": "For the specified connected-tree presentation grammar, F1/F2 generate a subgroup of size at most four and an exact restricted quotient series.",
@@ -3438,7 +3452,7 @@
       },
       "deck": "Calibration-first mathematical discovery and independent review.",
       "overview": [
-        "Calibration-first mathematical discovery and independent review.",
+        "A plausible new mathematical pattern is not yet a discovery. The project organizes checks that can reject fragile claims and distinguish prior art from genuinely new results.",
         "Exact hypotheses, falsification controls, reviewed proof boundaries and content-addressed records separate discovery from promotion."
       ],
       "highlight": "The promotion policy requires a dated prior-art record and human review, and an audit records seven fragile claims withdrawn.",
@@ -3514,7 +3528,7 @@
       },
       "deck": "Reproducible corpus graph and symbolic narration-criteria models.",
       "overview": [
-        "Reproducible corpus graph and symbolic narration-criteria models.",
+        "Transmission chains in a report corpus can be represented as a graph. This makes connections inspectable while keeping recorded chains distinct from inferred links.",
         "The graph preserves source pins, transmission annotations and inference abstention; classical criteria require reviewed report-specific findings beyond the graph."
       ],
       "highlight": "The inspected graph manifest records a corpus of 715,790 reports across 425 collections; recorded and inferred chains are distinguished.",
@@ -3600,7 +3614,7 @@
       },
       "deck": "A bounded OCaml reference for a fragment of Lean expression checking.",
       "overview": [
-        "A bounded OCaml reference for a fragment of Lean expression checking.",
+        "Can an independent implementation reproduce Lean's judgments on a specified expression fragment? The comparison uses identical inputs and checks the resulting judgments.",
         "Independent definitions are checked over immutable environments with bounded worker groups and deterministic transactional merging."
       ],
       "highlight": "The recorded benchmark validated 245 samples over 35 configurations and compared an optimized bytecode reference with the native Lean kernel.",
@@ -3675,7 +3689,7 @@
       },
       "deck": "Rust expression syntax and capture-avoiding substitution compared with Lean.",
       "overview": [
-        "Rust expression syntax and capture-avoiding substitution compared with Lean.",
+        "Renaming bound variables should not change what an expression means. The project compares scoped syntax, substitution and conversion with a specified Lean reference fragment.",
         "The API erases binder names, retains binder depth, and compares scoped syntax/closed typing through the pinned oracle fragment."
       ],
       "highlight": "A bounded β/ζ conversion reference replays Lean kernel fixtures and caches required ambient depth to skip closed subtrees.",
@@ -3750,7 +3764,7 @@
       },
       "deck": "Kernel-gated proof generation and exact sampling primitives.",
       "overview": [
-        "Kernel-gated proof generation and exact sampling primitives.",
+        "Separate a generated proof candidate from the checker that decides whether it is accepted. The project also studies exact finite probability primitives for token selection.",
         "Proof candidates and exact arithmetic acceptance are separated from model outputs; the reference decoder and Lean proof have explicit conformance boundaries."
       ],
       "highlight": "The Lean source proves integer-mass conservation and a target-distribution identity for one-token speculative correction.",
@@ -3825,7 +3839,7 @@
       },
       "deck": "Reusable non-authoritative exact and numerical comparison tools.",
       "overview": [
-        "Reusable non-authoritative exact and numerical comparison tools.",
+        "An independent computation can help find a mistake in a research result. These reusable comparison programs keep their outputs distinct from authoritative proof decisions.",
         "Bindings retain the domain claim, authoritative checker and boundary; exact cycle/gain comparisons keep independent algorithms distinct."
       ],
       "highlight": "Registry admission separates oracle questions from domain proof, certificate and authorization decisions.",
@@ -3900,7 +3914,7 @@
       },
       "deck": "Executable Haskell semantic contracts and advisory model comparison.",
       "overview": [
-        "Executable Haskell semantic contracts and advisory model comparison.",
+        "Different terms may name the same concept, and stated relationships may contradict each other. The project normalizes relations before making a separate semantic comparison.",
         "Registered normative semantic contracts and independent advisory comparisons have distinct questions and authority boundaries."
       ],
       "highlight": "The implemented concept pre-filter normalizes terms, collapses synonym classes, saturates relations and quarantines contradictions before an oracle runs.",
@@ -3975,7 +3989,7 @@
       },
       "deck": "Consolidated research workflows without silent transfer of theorem authority.",
       "overview": [
-        "Consolidated research workflows without silent transfer of theorem authority.",
+        "Research spanning many repositories needs a way to resume a question from the evidence already gathered. This project organizes obligations, checks and shared research components.",
         "Each programme records hypotheses, immutable source evidence, independent comparison, counterexamples and the next reproducible obligation separately."
       ],
       "highlight": "The recorded program contract registers 14 research programmes and two shared components, with exact-revision review and staged independent adapters.",
@@ -4050,7 +4064,7 @@
       },
       "deck": "Reusable review procedures for technical and research decisions.",
       "overview": [
-        "Reusable review procedures for technical and research decisions.",
+        "Separate a claim from the assumptions and evidence supporting it. The project packages repeatable review procedures for different kinds of technical and research decisions.",
         "Research hygiene binds each claim to evidence, assumptions and scope; technical and ethical review skills remain independently usable."
       ],
       "highlight": "Nine self-contained review skill documents replace a shared advisor runtime or generated registry.",
@@ -4125,7 +4139,7 @@
       },
       "deck": "Capability-scoped canonical application semantics and effect lifecycles.",
       "overview": [
-        "Capability-scoped canonical application semantics and effect lifecycles.",
+        "A dynamic application can define actions whose effects need review before execution. The reference design separates the action description, activation and policy decision.",
         "Lean proof notes model information-flow decisions with idealized plaintext semantics; separate cryptographic mechanisms and implementation refinement remain out of scope."
       ],
       "highlight": "The reference design reduces dynamic Tcl definitions to immutable typed manifests, explicit activation and policy-bound effects.",
@@ -4211,7 +4225,7 @@
       },
       "deck": "Terminal and headless interfaces for inspecting semantic relations.",
       "overview": [
-        "Terminal and headless interfaces for inspecting semantic relations.",
+        "Explore how recorded concepts relate by inspecting a graph or entering relations incrementally. The interface also supports headless access to the relation model.",
         "The interface separates relation analysis, graph state and independently modeled validation behavior."
       ],
       "highlight": "The source describes the Elixir/Phoenix/Ash implementation of incremental concept entry, interactive graphs and headless MCP access.",
@@ -4287,7 +4301,7 @@
       },
       "deck": "Server-rendered single-owner financial dashboard source.",
       "overview": [
-        "Server-rendered single-owner financial dashboard source.",
+        "A financial dashboard should distinguish a current account snapshot from historical transactions. The server-rendered design keeps reconciliation separate from the display.",
         "The design refuses malformed snapshots, preserves historical rows, and distinguishes removed account identity from duplicate transaction inference."
       ],
       "highlight": "Item-scoped complete snapshots reconcile accounts and transactions atomically; the recorded validation exercises request-time server rendering without client-side accounting.",
@@ -4363,7 +4377,7 @@
       },
       "deck": "Design-time review of typed cryptographic composition graphs.",
       "overview": [
-        "Design-time review of typed cryptographic composition graphs.",
+        "A diagram of cryptographic components is not by itself evidence that the composition is correct. The prototype checks declared graph constraints and records the corresponding test evidence.",
         "Graph expansion, checking, and test provenance are separate; threshold contract declarations cannot enable an effect or substitute for cryptographic verification."
       ],
       "highlight": "The prototype checks declared composition-graph constraints and records failures with proof-bound test fixtures.",
@@ -4438,7 +4452,7 @@
       },
       "deck": "Versioned task hierarchy and guarded orchestration transitions.",
       "overview": [
-        "Versioned task hierarchy and guarded orchestration transitions.",
+        "A task record, a decision about it and the evidence for that decision are different objects. The platform models these distinctions within a versioned task hierarchy.",
         "The task-control architecture retains stable task identity and explicit authority. Migration preserves historical evidence rather than fabricating prior consent."
       ],
       "highlight": "The platform separates constitutive artifacts, certified historical events, evidentiary objects and derived projections.",
@@ -4514,7 +4528,7 @@
       },
       "deck": "Role-aware field-client and operations interface architecture.",
       "overview": [
-        "Role-aware field-client and operations interface architecture.",
+        "An offline field client may hold an intent that the server has not yet admitted. The design separates local observations and declarations from server decisions.",
         "The client consumes typed platform contracts while the server authority belongs to Biz-kit; delivery and admission order are distinguished."
       ],
       "highlight": "Participant declarations, observations, external notices and AI inferences remain distinct; offline intent is not erased by cache expiry.",
@@ -4600,7 +4614,7 @@
       },
       "deck": "Versioned authorization and long-term signature-evidence semantics.",
       "overview": [
-        "Versioned authorization and long-term signature-evidence semantics.",
+        "When several signers participate in a decision, the meaning of a quorum depends on the agreed policy. The specification keeps that policy separate from the signature mechanism.",
         "The design keeps one canonical authorization statement and signer eligibility separate from optional cryptographic aggregation or migration."
       ],
       "highlight": "The specification makes quorum meaning a property of a committed policy, not a particular signature primitive or coordinator.",

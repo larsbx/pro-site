@@ -734,7 +734,7 @@
         "Qₙ",
         "critical-relation divisor"
       ],
-      "definition": "Project notation Q₀=0, Qₙ₊₁=Qₙ²+C; A₄,₁(C)=Q₅(C)−Q₄(C) is the indicated critical collision polynomial.",
+      "definition": "A marked orbit starts at zero, repeatedly squares the current value and adds the same parameter C. In project notation, Q₀=0 and Qₙ₊₁=Qₙ²+C. The difference A₄,₁(C)=Q₅(C)−Q₄(C) detects equality of those two iterates.",
       "portfolio_use": "A collision divisor includes lower types until exclusions/refinement are proved.",
       "field_sources": [],
       "local_sources": [
@@ -1226,7 +1226,7 @@
         "Biham-Middleton-Levine",
         "Biham–Middleton–Levine"
       ],
-      "definition": "An established traffic automaton with east- and north-going particles advancing alternately on a periodic lattice if the rule permits.",
+      "definition": "A traffic model on a grid whose opposite edges meet. Eastbound and northbound cars take turns moving according to a specified local rule.",
       "portfolio_use": "The portfolio retains exact upstream half-step transitions, with separate classic and train variants.",
       "field_sources": [
         "bml-field",
@@ -2847,7 +2847,7 @@
         "fiber-triviality",
         "same-fiber"
       ],
-      "definition": "For the selected classical separation relation, a fiber contains points that cannot be separated by the allowed separation lines.",
+      "definition": "A group of points that the chosen separation test cannot distinguish. In this setting, a fiber contains points that cannot be separated by the allowed separation lines.",
       "portfolio_use": "Trivial means a singleton. The project's finite relation must be bound to the classical relation by adequacy, not merely by a finite picture.",
       "field_sources": [
         "fiber-field"
@@ -3439,7 +3439,7 @@
         "jamming",
         "congestion"
       ],
-      "definition": "Gridlock is a state where blocking prevents the relevant cars from moving; free flow means movement without the specified blocking loss.",
+      "definition": "A state in which blocking prevents the relevant cars from moving. Free flow means movement without the specified blocking loss; temporary waiting for a signal need not be gridlock.",
       "portfolio_use": "Finite existence or absence of jams for selected W,H does not resolve the asymptotic density threshold.",
       "field_sources": [
         "bml-field",

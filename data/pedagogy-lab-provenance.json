@@ -3,7 +3,7 @@
   "adaptation": "Presentation-only notebook theme, contextual journal, pedagogical help and embedded terminology; original scripts and model bytes retained.",
   "original_manifest": "data/demo-provenance.json",
   "component_inputs": {
-    "assets/pedagogy.json": "8b3146d19c2586a46f31da7aa25f353253329664500f5a16f037515db24e007f",
+    "assets/pedagogy.json": "d1196e168e9270db21c77a26f35e26e8966ded6afface5410ac66115fa86f342",
     "assets/pedagogy.js": "398c642f94fbc15b8edc7afb1e740f0ff3d82cb89d0dab335893ae8bd8490869",
     "assets/pedagogy.css": "bbeb13fbe8fd940f8fb99cdb73394540f2bb0856212edcd51b597a891911ec57",
     "assets/fold-theme.css": "7695456b2f919d77fe92ff5c0db3a12e3213ec21ec1dd2b90727da2dcad8b6ef",
@@ -15,7 +15,7 @@
     "scripts/pedagogy.py": "db3590252ca6df306796f4201bd40e8b8ac7678ea765f5efd5b4115913969e9d",
     "scripts/pedagogy_labs.py": "55154dc04edcd15d6449323eb6fe4355186cbac1d50b70e554502f1fd0dd1a7a",
     "scripts/glossary.py": "5959c8e08d33c6703ef0677e8ae92d68607dfb5a525fcd57dc9f332ad55f7375",
-    "data/glossary.json": "13b6c44e931360caaa1e3e598c545d99b3c0108c73ecdd2f8c564f6c0143c83f",
+    "data/glossary.json": "911cec29caadee42634e30a9fadfd25e0e218f981d8f5e41513218e9b6f86575",
     "data/help-glossary.json": "9d8882bf3f71d1301195304ed7cf691a2057cf0e090e34804961407cb8e8b956"
   },
   "demos": [
@@ -62,7 +62,7 @@
       "original": "demos/gridlock-city.html",
       "original_sha256": "3b97941328ae194f459ff52f88e019aadf9e63e96e3afa075e1de42f63f4acd8",
       "guided": "demos/guided/gridlock-city.html",
-      "guided_sha256": "83b01fc32dd540433f15a48a01e9b2362ef437438fc62172f22b858dc19fca19",
+      "guided_sha256": "1719825ba283c200fe030296928115ed804fe8cd22818cc80aeee968631dbfe1",
       "topics": [
         "city-actions",
         "city-camera",

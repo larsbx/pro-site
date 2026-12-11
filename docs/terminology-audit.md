@@ -8,7 +8,7 @@ Portfolio records (including evidence/source prose), index/demo descriptions, ma
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-2245 source units across 49 projects, 10 demonstrations and 144 original help topics. 291 glossary entries: 275 uniquely matched, 16 supporting/background.
+2259 source units across 49 projects, 10 demonstrations and 144 original help topics. 291 glossary entries: 275 uniquely matched, 16 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
@@ -42,8 +42,8 @@ Counts are distinct matched entries per project context; a shared entry can occu
 | golden-normality | 1 | 1 | 1 | 1 | 0 | 4 |
 | pisot-vijayaraghavan | 2 | 0 | 1 | 1 | 0 | 4 |
 | euler-powers | 3 | 4 | 0 | 3 | 0 | 10 |
-| langlands | 2 | 0 | 0 | 2 | 0 | 4 |
-| s-adic-pisot | 4 | 1 | 0 | 1 | 0 | 6 |
+| langlands | 4 | 0 | 0 | 2 | 0 | 6 |
+| s-adic-pisot | 4 | 2 | 0 | 1 | 0 | 7 |
 | bulb-ford | 1 | 3 | 1 | 0 | 0 | 5 |
 | finite-swarm | 3 | 0 | 0 | 2 | 0 | 5 |
 | graph-product-ring | 4 | 0 | 0 | 1 | 0 | 5 |
@@ -53,7 +53,7 @@ Counts are distinct matched entries per project context; a shared entry can occu
 | vizing-support | 4 | 2 | 0 | 0 | 0 | 6 |
 | hypercube-cycles | 3 | 1 | 0 | 0 | 0 | 4 |
 | chord-diagram-symbols | 3 | 3 | 0 | 0 | 0 | 6 |
-| z-spine | 3 | 1 | 1 | 0 | 0 | 5 |
+| z-spine | 4 | 1 | 1 | 0 | 0 | 6 |
 | tiling | 4 | 1 | 1 | 0 | 0 | 6 |
 | tensor-multiplication | 2 | 2 | 0 | 0 | 0 | 4 |
 | arborescent-tangles | 1 | 3 | 0 | 1 | 0 | 5 |
@@ -244,5 +244,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `e096091fe480ac673d56906002550085378e0295638f682418d838fc3f099b95`
-Glossary digest: `13b6c44e931360caaa1e3e598c545d99b3c0108c73ecdd2f8c564f6c0143c83f`
+Corpus digest: `265e5e85d9f5d375005c8b4e0f1179b20bd8602f0ec049e380bd16eff20ae6c0`
+Glossary digest: `911cec29caadee42634e30a9fadfd25e0e218f981d8f5e41513218e9b6f86575`

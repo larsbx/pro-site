@@ -42,12 +42,12 @@
   "poster-fold-lab": {
     "title": "Fujimoto fold construction",
     "what": "Construction creases and intersections realize mathematical division programs.",
-    "why": "Compare exact rational division and modeled convergence, not measured accuracy of physical folds."
+    "why": "Predict whether an error from an earlier fold shrinks or grows after the next midpoint fold. Exact rational divisions and modeled error bounds are not measured folding accuracy."
   },
   "poster-paper-motifs": {
     "title": "Paper motifs",
     "what": "Matched polygonal twist crease patterns and local witnesses for 7, 9, 12 and 30 sides.",
-    "why": "Compare local geometry and gluing without assuming global layer order, continuous motion, thickness or structural safety."
+    "why": "Change the number of polygon sides and compare the local crease and gluing geometry. Local matching does not establish global layer order, continuous motion, thickness or structural safety."
   },
   "poster-upstream-orbit": {
     "title": "Rauzy torus diagnostic",
@@ -82,7 +82,7 @@
   "sigma-steps": {
     "title": "Iterations",
     "what": "Apply the substitution simultaneously to every letter this many times.",
-    "why": "Inspect growth from the same seed; the displayed prefix may be shorter than the whole word."
+    "why": "Try starting at 0: predict the first two iterates before increasing the step count. The displayed prefix may be shorter than the whole word."
   },
   "sigma-seed": {
     "title": "Seed letter",
@@ -102,7 +102,7 @@
   "sigma-matrix": {
     "title": "Incidence matrix",
     "what": "Column j counts each letter i in the image σₖ(j).",
-    "why": "Multiplying a count vector by M gives the next counts; det M = 2 is not a spectral proof."
+    "why": "Predict the next letter counts using the columns before increasing the step count. The exact count update is not a spectral proof."
   },
   "orbit-prime": {
     "title": "Prime p",
@@ -112,7 +112,7 @@
   "orbit-c": {
     "title": "Parameter c",
     "what": "Change the additive constant in x ↦ x² + c (mod p).",
-    "why": "Compare how the same finite state space yields different tails and cycles."
+    "why": "Hold the prime and start fixed; predict whether changing the constant changes the first repeat. Compare the exact tails and cycles."
   },
   "orbit-seed": {
     "title": "Start x",
@@ -127,7 +127,7 @@
   "orbit-sequence": {
     "title": "Ordered orbit",
     "what": "Arrows show successive iterates until the first repeated value.",
-    "why": "The repeat identifies exactly where the tail ends and the periodic cycle begins."
+    "why": "Before revealing another orbit, try to predict which value repeats first. That repeat identifies where the tail ends and the cycle begins."
   },
   "orbit-metrics": {
     "title": "Orbit invariants",
@@ -182,7 +182,7 @@
   "torus-time": {
     "title": "Trace length",
     "what": "Choose the displayed trace time, shared by both views; the displayed coordinates and markers update.",
-    "why": "Inspect wrap crossings and finite prefixes without changing the model."
+    "why": "Predict where the marker will reappear at a wrap crossing, then scrub time. Both views show the same diagnostic; a finite prefix does not prove covering degree."
   },
   "torus-play": {
     "title": "Playback",
@@ -212,12 +212,12 @@
   "bml-run": {
     "title": "Traffic playback",
     "what": "Play/Pause runs or holds the update loop; Step commits one half-step; Reset restores the chosen seeded initial grid.",
-    "why": "Observe adjacent states, distinguish stable jams from a paused display, and repeat an experiment."
+    "why": "Predict which cars can move in the next phase, then step once to check. A paused display is not a jam; both directions must be blocked for a stuck state."
   },
   "bml-rule": {
     "title": "Classic or Train",
     "what": "Classic moves a car into a cell empty before its half-step; Train also permits queues or a full straight ring to move together.",
-    "why": "The change isolates the rule's effect on congestion."
+    "why": "Keep the seed, grid and density fixed. Predict what allowing a queue to move together changes, then compare the traces. One trace does not establish a universal threshold."
   },
   "bml-density": {
     "title": "Density",
@@ -262,7 +262,7 @@
   "wake-backdrop": {
     "title": "Numerical backdrop",
     "what": "Toggle only the escape-time image and schematic ray drawing.",
-    "why": "The exact cycle persists, so finite combinatorial facts can be read without numerical placement."
+    "why": "Hide the image and follow the residue cycle. The exact sequence remains unchanged, so its combinatorics does not depend on approximate placement."
   },
   "atlas-header": {
     "title": "Atlas scope",
@@ -302,7 +302,7 @@
   "atlas-scope": {
     "title": "Circle scope",
     "what": "Show only the selected fractions or one emitted graph for a specified (preperiod, period), modulus and separator prefix.",
-    "why": "A graph exists only where emitted; a different scope need not have the same address set or obstruction status."
+    "why": "Compare two emitted scopes and ask which residues or separators change. A graph only supports conclusions within its declared prefix."
   },
   "atlas-vertex": {
     "title": "Select a graph vertex",
@@ -727,7 +727,7 @@
   "normalization-pipeline": {
     "title": "Finite normalization workflow",
     "what": "Specify a finite regime, choose representatives, solve the encoded instance, then replay the certificate independently.",
-    "why": "Separating the stages makes failures visible: a correct decision on the wrong encoding does not prove the intended claim."
+    "why": "Check that two equivalent inputs reach the same representative before solving the reduced instance. A correct decision on the wrong encoding does not prove the intended claim."
   },
   "normalization-lifting": {
     "title": "Lifting a finite result",

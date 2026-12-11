@@ -14,6 +14,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 import pedagogy as ped
+import exposition
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOGUE = ROOT / "data/theorems.json"
@@ -187,7 +188,8 @@ def validate(data, catalogue=None, snapshot=None, manifest=None):
     require(used == set(sources), "unused source snapshot material")
     psc = psc_contributions(cat["records"])
     math = validate_math(manifest,cat["records"],digest)
-    return {"psc":psc, "records":cat["records"], "by_id":{r["id"]:r for r in cat["records"]}, "sources":sources, "math":math}
+    notes = exposition.theorem_notes(cat["records"], sources)
+    return {"notes":notes, "psc":psc, "records":cat["records"], "by_id":{r["id"]:r for r in cat["records"]}, "sources":sources, "math":math}
 
 
 def psc_contributions(records, payload=None):
@@ -217,6 +219,7 @@ def psc_featured(href=""):
     return '<nav id="psc-contributions" class="psc-featured" aria-label="Featured PSC contributions"><h3>Eight selected contributions</h3><ol>'+''.join(
         f'<li><a href="{esc(href+"#"+anchor(b["by_id"][m["theorem_id"]]))}">{esc(b["by_id"][m["theorem_id"]]["title"])}</a></li>'
         for m in b["psc"].values() if m["featured_rank"])+'</ol></nav>'
+
 
 
 @lru_cache(maxsize=1)
@@ -253,11 +256,12 @@ def anchor(record):
 def render(record, *, data=None, ident=None, heading="h3"):
     b=bundle() if data is None else data
     sources, math = b["sources"], b["math"]
+    note=b["notes"][record["id"]]
     ident=ident or anchor(record)
     mid=ident+"-title"
     meta=b["psc"].get(record["id"])
-    motivation=f'<p class="theorem-motivation">{esc(meta["motivation"])}</p>' if meta else ""
-    mechanism=f'<p class="theorem-mechanism"><strong>Proof idea.</strong> {esc(meta["mechanism"])}</p>' if meta else ""
+    motivation=f'<p class="theorem-motivation" data-exposition-role="lead">{esc(note["lead"])}</p>' if meta else f'<p class="theorem-lead" data-exposition-role="lead">{esc(note["lead"])}</p>'
+    mechanism=f'<p class="theorem-mechanism" data-exposition-role="idea"><strong>Proof idea.</strong> {esc(note["idea"])}</p>' if meta else f'<p class="theorem-idea" data-exposition-role="idea"><strong>Key idea.</strong> {esc(note["idea"])}</p>'
     rank=f' data-featured-rank="{meta["featured_rank"]}"' if meta and meta["featured_rank"] else ""
     blocks=[]
     for block in record["statement"]:
