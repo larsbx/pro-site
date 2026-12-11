@@ -1,13 +1,13 @@
 {
   "T-pisot-family-spectrum": {
-    "lead": "Repeated letter replacement can produce highly ordered dynamics without producing a periodic word. This theorem says that, for the specified three-letter family, the shift has a unique invariant probability and its square-integrable functions are approximated by combinations of eigenfunctions.",
-    "idea": "The measure-uniqueness result identifies every invariant probability with the constructed word measure. The existing spectral result can then be transferred to that probability.",
-    "record_sha256": "580e8dbc07d9987dcfdf56b5e877ef17154f24d13e411ffa7938f1673b5dcdd8"
+    "lead": "Does the literal determinant-two family have discrete spectral behavior for every invariant probability, not just a chosen measure?",
+    "idea": "The solenoid has Haar-conull singleton fibres; measure identification and the return-map transfer give the symbolic endpoint.",
+    "record_sha256": "da994f29adf0915e5751ac40b447631b90af39de94d756c8c52c39aa7e5ea20d"
   },
   "T-pisot-h4-hull-cohomology": {
-    "lead": "A finite graph can encode topology in an infinite tiling space. The claim identifies the graph's rational first cohomology in the direct limit with that of the legal hull, respecting inflation.",
-    "idea": "The archived construction aligns paths under inflation and uses a small collar around tiles. The comparison depends on the stated geometric hypotheses, especially bijectivity of inflation.",
-    "record_sha256": "106cce4b8b32eb0853ac6d6ec898a8d093b047b87028b9cf9ddf778f74381357"
+    "lead": "To use cohomological obstructions, the finite graph must describe the actual ordinary tiling space, not merely an abstract model.",
+    "idea": "A literal path sum compares the bonding maps and transports cohomology with inflation equivariance.",
+    "record_sha256": "4b4f3d2addf8c199d53863daa9fc7d4b44a414772025ae42d87b2b7d48b36d9a"
   },
   "T-fujimoto-binary-mark-error": {
     "lead": "Each midpoint fold halves the previous mark error but may introduce a new error. The theorem bounds the total error after any number of folds.",
@@ -158,5 +158,75 @@
     "lead": "A finite correction-ticket construction can preserve an exact target distribution even when the draft weights differ from it.",
     "idea": "The masses split target and draft weights into common and residual parts. Their total and per-item integer identities give the target probabilities when tickets are sampled uniformly.",
     "record_sha256": "92a292262f9a5e87b949647450a842bfd72218efe11f73484b01e3ec70f43fc0"
+  },
+  "T-pisot-higher-determinant-spectrum": {
+    "lead": "Nonunit incidence introduces finite-place information; a whole parameter domain needs actual coincidence witnesses, not Euclidean pictures.",
+    "idea": "Three-band Lean termination combines with finite and bivariate certificates; the published balanced-pair criterion supplies the tiling-spectrum implication.",
+    "record_sha256": "8a30a8c9edf7a786c4e96ffa45e578ea45fe9fa4b1b940473f994d94ea2a3a03"
+  },
+  "T-pisot-nonunit-rank-two": {
+    "lead": "If spectral failure has exactly two points per typical realization fibre, can a nonunit determinant support it?",
+    "idea": "The archived proof constructs the rank-two Twin and EventualRange witnesses and contradicts their simultaneous existence via the rectangle-origin theorem.",
+    "record_sha256": "35efd9e8ad2210e83214ccf22be04e0d584349eb78c960570f260c62143183e9"
+  },
+  "T-pisot-leading-defect": {
+    "lead": "Ordinary letter counts cannot distinguish balanced words. Their first differing ordered scattered-subword count can carry spectral information.",
+    "idea": "Common lower-degree equality cancels all cross-block and repeated-source terms; signed child multiplicities record orientation.",
+    "record_sha256": "443c7f4f55569aaaebd675101dc5bb312e75952eae33952bfebaa2dc4a7e7149"
+  },
+  "T-pisot-cohomological-rank-two": {
+    "lead": "First cohomology can obstruct the geometry of a two-sheeted factor even when simple prefix counts do not.",
+    "idea": "A free twin involution gives an odd circle-valued function; the eigenfunction-class argument at minimal cohomology dimension contradicts that oddness.",
+    "record_sha256": "be43deb7ff69a659d3bc3ad884c7728936a889c43308c62a326414e101610c41"
+  },
+  "T-pisot-two-obstruction-completion": {
+    "lead": "The general conjecture should be attacked at its genuinely remaining gaps, rather than assuming balanced-pair finiteness.",
+    "idea": "A finite bad overlap graph must contain an aligned obstruction or a strict cycle; the aligned template reduction passes to the square.",
+    "record_sha256": "edb67d37cfacee3213c2572f4f6d2653b3e35930da32e8083220593ebf54901f"
+  },
+  "T-pisot-finite-pisot-census": {
+    "lead": "Can an exact finite decision method settle an entire bounded domain, rather than test a sample?",
+    "idea": "A finite box contains the cycles; complete coincidence reachability plus the published spectral implications proves the result separately for each specimen.",
+    "record_sha256": "a1ed0d092bfb94b84b3eecc97c2a8afe31cc299ee295dd9ee132b7c2148568a2"
+  },
+  "T-pisot-class-d-boundary": {
+    "lead": "A zero displacement is a useful intermediate target even if the two tile letters differ.",
+    "idea": "Exact symbolic tails and finite prefixes assemble both signs into complete canonical seed-graph coverage.",
+    "record_sha256": "b5c5e001acf520628e6a0230774cb8ecd4a8684f45dbec1adb48b30149df4c5c"
+  },
+  "T-pisot-minus-class-a": {
+    "lead": "Can every overlap in the seed graph make progress despite recurrent cycles?",
+    "idea": "Constant and alternating chambers have different escape recurrences. Entry brings sources into a central region; explicit exits handle the periodic states.",
+    "record_sha256": "a6264a1a0644c78a6c56108bdada65708e8a42d1c709c844b1f20987329c797a"
+  },
+  "T-pisot-plus-class-a": {
+    "lead": "A family calculation is useful only if its paths retain the original letter occurrences.",
+    "idea": "Construct the positive length row, drive sources to a central y/y packet, classify the bounded alternating recurrence, and exit to typed zero.",
+    "record_sha256": "44343f8e30208ca060ba2d188440399a0561963b38baf9d66a18014941a7629a"
+  },
+  "T-pisot-class-b-sectors": {
+    "lead": "The exact overlap graph can stay constant across infinitely many parameter values even while the words grow.",
+    "idea": "Rational root brackets and exact sign certificates verify whole cones and their finite boundary cases.",
+    "record_sha256": "c1af962744a5cee570f233a499fd1a4646782f1696884e392bdb6c7537a1a75e"
+  },
+  "T-pisot-class-c-regions": {
+    "lead": "A finite list of gap values can still describe infinitely many substitutions; each requires a uniform argument in the remaining parameter.",
+    "idea": "The exact line checker proves a symbolic tail and checks each finite prefix with literal child occurrences.",
+    "record_sha256": "27523d28fc922b3c4b36ce6d328697388a4bb02383528646913a903c429a5ac6"
+  },
+  "T-pisot-pds-necessary-conditions": {
+    "lead": "Balanced-pair finiteness is not merely an algorithmic convenience: does pure discreteness force it?",
+    "idea": "Periodic vertex coincidence and the finite overlap-depth argument give balanced-pair finiteness; aligned coincidence supplies termination for all swap seeds.",
+    "record_sha256": "c0b460c0daca9bfc04b2874dce45af79c81c8dc6a31856ed4ebced21991ade72"
+  },
+  "T-pisot-matrix-adic-overlap": {
+    "lead": "Euclidean overlap area alone can miss finite-place obstructions for nonunit substitutions.",
+    "idea": "Build the finite integer carrier using physical and stable bounds, retain all matrix residues and occurrences, then use a strict positive subinvariant vector.",
+    "record_sha256": "a1590e75f620b98611f09cc3bdc2c18f862489fc504f79c77685b5d95730ae75"
+  },
+  "T-pisot-occurrence-path-lift": {
+    "lead": "Matching affine labels is insufficient if two transitions refer to incompatible occurrences in substituted words.",
+    "idea": "Lift each interior step into an actual marked child, retain the selected marks, and compose only at identical marked targets.",
+    "record_sha256": "0e8c90117f3b0d18ab160690a26bb524fc630c64871100eb871b87f44d6bb058"
   }
 }

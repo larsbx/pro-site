@@ -110,6 +110,19 @@ def main():
                 assert all(a>=0 and b<=report['width']+1 and d<=c+1 for a,b,c,d in report['cards']),(pid,report)
                 assert all(w>8 and h>8 for w,h in report['math']),(pid,report)
                 cases+=1
+            page.goto(url_for('pisot'),wait_until='load')
+            links=page.locator('#psc-contributions a')
+            assert links.count()==8
+            psc=list(catalog['psc'].values())
+            assert links.evaluate_all("(els)=>els.map(e=>e.getAttribute('href'))")==[
+                '#'+th.anchor(catalog['by_id'][m['theorem_id']]) for m in psc if m['featured_rank']]
+            for i,m in enumerate(psc):
+                rec=catalog['by_id'][m['theorem_id']]
+                if i<8:
+                    links.nth(i).click()
+                    assert page.evaluate("location.hash")=='#'+th.anchor(rec)
+                verify_popup(page,rec,keyboard=(i%2==0),close='Escape' if i%2==0 else 'button')
+                cases+=1
             record=catalog['by_id']['T-traffic-free-recurrence']
             page.goto(url_for('traffic'),wait_until='load'); verify_popup(page,record,keyboard=False,close='button');cases+=1
             mobile.close()

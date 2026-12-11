@@ -203,7 +203,7 @@
     "pisot": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "25d3a971170cb02af32b1b82df157fd46a979ce2",
       "repo": "larsbx/pisot-substitution-conjecture-research"
     },
     "pisot-vijayaraghavan": {

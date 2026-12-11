@@ -8,7 +8,7 @@ Portfolio records (including evidence/source prose), index/demo descriptions, ma
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-2199 source units across 49 projects, 10 demonstrations and 144 original help topics. 291 glossary entries: 275 uniquely matched, 16 supporting/background.
+2259 source units across 49 projects, 10 demonstrations and 144 original help topics. 291 glossary entries: 275 uniquely matched, 16 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
@@ -154,16 +154,18 @@ These are local label/notation/contract entries, not a claim that the underlying
 
 ## Residual candidate review
 
-65 technical-looking strings; 0 require further owner/source review. The heuristic is intentionally conservative: ordinary abbreviations and label fragments are not automatically glossary terms.
+69 technical-looking strings; 0 require further owner/source review. The heuristic is intentionally conservative: ordinary abbreviations and label fragments are not automatically glossary terms.
 
 | Candidate | Source units | Disposition | First location |
 |---|---:|---|---|
+| A1 | 1 | PSC residual aligned-coincidence obligation A1′; defined in the two-obstruction theorem. It is open, not a result. | project/pisot/claim/12/text |
 | A4 | 1 | Standard A4 paper size; the lab shows dimensions beside the name. | imported/demos/mechanical-metamaterials.html/47 |
 | AI | 3 | Artificial intelligence; the dispatch-client source distinguishes machine inference from a participant declaration. | project/dispatch-client/highlight |
 | AND | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/161 |
 | ANY | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/167 |
 | ARE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/100 |
 | B320 | 2 | Euler-powers search-lane identifier, bounded integer heights 2–320; not a general theorem. | project/euler-powers/claim/1/text |
+| BH | 1 | PSC boundary-hitting obligation: every cyclic seed-graph vertex reaches integral offset zero. Universal BH is open. | project/pisot/claim/12/text |
 | BREAK | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/26 |
 | BSD | 2 | Birch and Swinnerton-Dyer conjecture, referenced by analogy only in tensor-multiplication; no claim of resolution. | project/tensor-multiplication/claim/2/text |
 | BST | 1 | Berthé–Steiner–Thuswaldner imported results in the Selmer proof; not a new result of this portfolio. | project/s-adic-pisot/source/selmer/note |
@@ -176,6 +178,7 @@ These are local label/notation/contract entries, not a claim that the underlying
 | DATA | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/41 |
 | DOWN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/26 |
 | F5 | 1 | Finite field of five elements; the tensor finite-model notation. | project/tensor-multiplication/source/cells/note |
+| G1 | 1 | PSC repository terminology for finiteness of the union of balanced-pair factors from all swap seeds; not a universal result. | project/pisot/claim/13/text |
 | GREEN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/56 |
 | HERE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/61 |
 | HTTP | 2 | Hypertext Transfer Protocol; interface/testing label in software records. | project/tui-story/source/mcp/note |
@@ -196,6 +199,7 @@ These are local label/notation/contract entries, not a claim that the underlying
 | P2 | 3 | Contextual notation: quadratic coefficient label in bulb-Ford, two-vertex path in Vizing-support. No shared sense asserted. | project/bulb-ford/source/audit/note |
 | P4 | 3 | Path graph on four vertices in the graph-product domination examples. | project/vizing-domination/highlight |
 | PAUSE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/11 |
+| PIP | 2 | Primitive irreducible Pisot substitution, with the incidence characteristic polynomial irreducible and its dominant eigenvalue Pisot. | project/pisot/claim/11/text |
 | PLACE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/167 |
 | Q3 | 5 | Three-dimensional hypercube graph, in the edge-subset enumeration. | project/hypercube-cycles/highlight |
 | Q7 | 2 | Seven-dimensional hypercube graph, in the exact cycle-count correction. | project/graph-product-ring/highlight |
@@ -240,5 +244,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `1b9e33db756c36c586949b9bb0f754d59baa11c03409aae3ec688332db361ae1`
+Corpus digest: `265e5e85d9f5d375005c8b4e0f1179b20bd8602f0ec049e380bd16eff20ae6c0`
 Glossary digest: `911cec29caadee42634e30a9fadfd25e0e218f981d8f5e41513218e9b6f86575`

@@ -3,7 +3,7 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "1b9e33db756c36c586949b9bb0f754d59baa11c03409aae3ec688332db361ae1",
+  "corpus_sha256": "265e5e85d9f5d375005c8b4e0f1179b20bd8602f0ec049e380bd16eff20ae6c0",
   "glossary_sha256": "911cec29caadee42634e30a9fadfd25e0e218f981d8f5e41513218e9b6f86575",
   "scope": "Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
@@ -11,7 +11,7 @@
     "projects": 49,
     "demos": 10,
     "help_topics": 144,
-    "source_units": 2199,
+    "source_units": 2259,
     "entries": 291,
     "observed": 275,
     "background": 16,
@@ -28,7 +28,7 @@
       "specialized": 54
     },
     "ambiguous_units": 0,
-    "review_candidates": 65,
+    "review_candidates": 69,
     "unresolved_candidates": 0
   },
   "project_observed_by_origin": {
@@ -1792,8 +1792,8 @@
       ]
     },
     "cech": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "pisot"
       ],
@@ -1802,6 +1802,11 @@
           "unit": "project/pisot/overview/3",
           "surface": "Čech cohomology",
           "excerpt": "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
+        },
+        {
+          "unit": "project/pisot/claim/11/text",
+          "surface": "Čech cohomology",
+          "excerpt": "For a ternary PIP substitution with first rational Čech cohomology of dimension three, coincidence rank is not two."
         }
       ]
     },
@@ -1915,8 +1920,8 @@
       ]
     },
     "coincidence-rank": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 7,
+      "occurrences": 7,
       "projects": [
         "pisot"
       ],
@@ -1925,6 +1930,21 @@
           "unit": "project/pisot/boundary",
           "surface": "coincidence-rank",
           "excerpt": "The general Pisot substitution conjecture, universal balanced-overlap completion, general C4 and coincidence-rank consequences remain open. The family result is source-bound and not a claim of peer-reviewed publication. The inspected main revision had queued research checks."
+        },
+        {
+          "unit": "project/pisot/claim/10/title",
+          "surface": "coincidence-rank",
+          "excerpt": "Nonunit coincidence-rank-two exclusion"
+        },
+        {
+          "unit": "project/pisot/claim/10/text",
+          "surface": "rank two",
+          "excerpt": "Under actual ternary hull and PisotData hypotheses, rank two forces absolute determinant one."
+        },
+        {
+          "unit": "project/pisot/claim/11/title",
+          "surface": "rank two",
+          "excerpt": "Cohomological obstruction to rank two"
         }
       ]
     },
@@ -2528,8 +2548,8 @@
       ]
     },
     "determinant": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 13,
+      "occurrences": 13,
       "projects": [
         "pisot"
       ],
@@ -2545,14 +2565,14 @@
           "excerpt": "Extend the original-occurrence completion and spectral-transfer arguments while retaining nonunit and actual-hull hypotheses."
         },
         {
-          "unit": "help/torus-model/why",
-          "surface": "nonunit",
-          "excerpt": "Compare associated translation directions and named samples; the nonunit solenoid case is not represented by this torus."
+          "unit": "project/pisot/claim/4/title",
+          "surface": "determinant",
+          "excerpt": "Pure discrete tiling spectrum at higher determinant"
         },
         {
-          "unit": "imported/src/components/islands/torus-view.html/47",
-          "surface": "nonunit",
-          "excerpt": "The nonunit control is refused: full solenoid history is not this torus."
+          "unit": "project/pisot/claim/5/text",
+          "surface": "determinant",
+          "excerpt": "Every canonical swap-seed overlap in determinant-two Class D reaches integral offset zero."
         }
       ]
     },
@@ -3131,8 +3151,8 @@
       ]
     },
     "finite-certificate": {
-      "units": 60,
-      "occurrences": 61,
+      "units": 61,
+      "occurrences": 62,
       "projects": [
         "biz-kit",
         "bulb-ford",
@@ -3158,6 +3178,11 @@
           "excerpt": "Replace each letter in a word by a fixed finite word, then repeat. The research asks when the resulting sequences have a regular spectral structure, and uses exact overlap certificates to connect the words to that structure."
         },
         {
+          "unit": "project/pisot/claim/7/text",
+          "surface": "certificates",
+          "excerpt": "Every strict integral typed source in the upper chamber reaches y/y zero for n ≥ 7; 70 smaller members have complete seed certificates."
+        },
+        {
           "unit": "project/fujimoto/next",
           "surface": "certificates",
           "excerpt": "Connect exact overlap constraints to global layering certificates, then validate modeled tolerances against matched paper coupons."
@@ -3166,11 +3191,6 @@
           "unit": "project/traffic/overview/3",
           "surface": "certificates",
           "excerpt": "The work combines Lean theorems about conservation, blocker cycles and finite recurrence certificates with exact Python-to-Lean trace comparisons. More difficult asymptotic probability and density questions remain separate."
-        },
-        {
-          "unit": "project/traffic/source/city-app/note",
-          "surface": "certificates",
-          "excerpt": "Lane graphs from OpenStreetMap, BML half-steps with signals, box rule, turn bans, dawdling, breakdowns and re-routing; jam certificates and the R1–R5 readouts."
         }
       ]
     },
@@ -3601,8 +3621,8 @@
       ]
     },
     "git-object": {
-      "units": 18,
-      "occurrences": 18,
+      "units": 20,
+      "occurrences": 20,
       "projects": [
         "fujimoto",
         "isnad-graph",
@@ -3619,19 +3639,19 @@
           "excerpt": "The general Pisot substitution conjecture, universal balanced-overlap completion, general C4 and coincidence-rank consequences remain open. The family result is source-bound and not a claim of peer-reviewed publication. The inspected main revision had queued research checks."
         },
         {
+          "unit": "project/pisot/source/family-reviewed/note",
+          "surface": "blob",
+          "excerpt": "Identical source blob at reviewed PSC main; prior pin retained."
+        },
+        {
+          "unit": "project/pisot/source/h4-reviewed/note",
+          "surface": "blob",
+          "excerpt": "Identical source blob at reviewed PSC main; prior pin retained."
+        },
+        {
           "unit": "project/fujimoto/claim/2/text",
           "surface": "revision",
           "excerpt": "The laboratory's 96 reference cases span four polygon counts, three radius ratios, four angle presets and two handednesses. Its dedicated replay and browser jobs passed at the lab integration revision."
-        },
-        {
-          "unit": "project/fujimoto/claim/3/text",
-          "surface": "revision",
-          "excerpt": "The named Lean workflow completed successfully at the inspected main revision."
-        },
-        {
-          "unit": "project/fujimoto/source/sweep-run/note",
-          "surface": "revision",
-          "excerpt": "Both named jobs passed at the recorded lab integration revision."
         }
       ]
     },
@@ -3982,12 +4002,17 @@
       ]
     },
     "incidence-matrix": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "pisot"
       ],
       "examples": [
+        {
+          "unit": "project/pisot/claim/14/text",
+          "surface": "incidence matrix",
+          "excerpt": "The first nonzero scattered-subword defect intertwines the signed child matrix and a tensor power of the incidence matrix."
+        },
         {
           "unit": "index/41.11/description",
           "surface": "incidence",
@@ -4614,13 +4639,18 @@
       ]
     },
     "matrix": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 5,
+      "occurrences": 5,
       "projects": [
         "finite-kernels",
         "pisot"
       ],
       "examples": [
+        {
+          "unit": "project/pisot/claim/14/text",
+          "surface": "matrix",
+          "excerpt": "The first nonzero scattered-subword defect intertwines the signed child matrix and a tensor power of the incidence matrix."
+        },
         {
           "unit": "project/finite-kernels/overview/2",
           "surface": "matrices",
@@ -4635,11 +4665,6 @@
           "unit": "index/41.11/description",
           "surface": "matrices",
           "excerpt": "Exact finite words, letter counts and incidence matrices."
-        },
-        {
-          "unit": "normalization/guide/38",
-          "surface": "matrices",
-          "excerpt": "normal forms, quotients, invariants, matrices, finite automata and antichains."
         }
       ]
     },
@@ -5150,8 +5175,8 @@
       ]
     },
     "occurrence": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "pisot"
       ],
@@ -5165,6 +5190,16 @@
           "unit": "project/pisot/overview/2",
           "surface": "occurrence certificates",
           "excerpt": "The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling."
+        },
+        {
+          "unit": "project/pisot/claim/17/title",
+          "surface": "occurrence",
+          "excerpt": "Finite occurrence path lifting"
+        },
+        {
+          "unit": "project/pisot/source/psc-occurrence-path-lift/label",
+          "surface": "occurrence",
+          "excerpt": "Finite occurrence path lifting"
         }
       ]
     },
@@ -5285,8 +5320,8 @@
       ]
     },
     "overlap-coincidence": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 10,
+      "occurrences": 10,
       "projects": [
         "pisot"
       ],
@@ -5307,9 +5342,9 @@
           "excerpt": "The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling."
         },
         {
-          "unit": "help/poster-substitution/why",
-          "surface": "coincidence",
-          "excerpt": "Exact rewriting and counts can be checked separately from the unresolved spectral and coincidence questions."
+          "unit": "project/pisot/claim/5/text",
+          "surface": "overlap",
+          "excerpt": "Every canonical swap-seed overlap in determinant-two Class D reaches integral offset zero."
         }
       ]
     },
@@ -5392,8 +5427,8 @@
       ]
     },
     "path-sum": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "pisot"
       ],
@@ -5405,6 +5440,11 @@
         },
         {
           "unit": "project/pisot/source/h4/label",
+          "surface": "path-aligned",
+          "excerpt": "H4 exact path-aligned comparison"
+        },
+        {
+          "unit": "project/pisot/source/h4-reviewed/label",
           "surface": "path-aligned",
           "excerpt": "H4 exact path-aligned comparison"
         }
@@ -5443,14 +5483,19 @@
       ]
     },
     "pisot-number": {
-      "units": 12,
-      "occurrences": 12,
+      "units": 13,
+      "occurrences": 13,
       "projects": [
         "pisot",
         "pisot-vijayaraghavan",
         "s-adic-pisot"
       ],
       "examples": [
+        {
+          "unit": "project/pisot/claim/9/text",
+          "surface": "Pisot",
+          "excerpt": "All primitive irreducible Pisot Class C members with gaps 1–5 have canonical seed-domain boundary hitting."
+        },
         {
           "unit": "project/pisot-vijayaraghavan/title",
           "surface": "Pisot",
@@ -5465,11 +5510,6 @@
           "unit": "project/pisot-vijayaraghavan/contribution",
           "surface": "Pisot",
           "excerpt": "Conditional Pisot theorem under exponential defect"
-        },
-        {
-          "unit": "project/pisot-vijayaraghavan/claim/1/text",
-          "surface": "Pisot",
-          "excerpt": "For eventually positive integers with a_{n+1}/a_n → α > 1 and |a_n a_{n+2} − a_{n+1}²| = O(α^{γ n}), γ < 1, the least guaranteed vanishing Hankel size is floor(1/(1−γ))+2. The source derives a Pisot endpoint with degree below that size."
         }
       ]
     },
@@ -5681,8 +5721,8 @@
       ]
     },
     "primitivity": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "pisot"
       ],
@@ -5691,6 +5731,11 @@
           "unit": "project/pisot/claim/3/text",
           "surface": "placed primitivity",
           "excerpt": "The current source describes a locally kernel-checked path-sum comparison and inflation-equivariant identification, retaining placed primitivity, expansion and bijective inflation. The preceding H4 hosted replay passed; the continuation remains outside governed promotion."
+        },
+        {
+          "unit": "project/pisot/claim/9/text",
+          "surface": "primitive",
+          "excerpt": "All primitive irreducible Pisot Class C members with gaps 1–5 have canonical seed-domain boundary hitting."
         }
       ]
     },
@@ -5719,8 +5764,8 @@
       ]
     },
     "proof": {
-      "units": 179,
-      "occurrences": 189,
+      "units": 193,
+      "occurrences": 217,
       "projects": [
         "arithmetic-bicycle",
         "biz-kit",
@@ -5837,8 +5882,8 @@
       ]
     },
     "psc": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 7,
+      "occurrences": 7,
       "projects": [
         "math-vizops",
         "pisot"
@@ -5855,14 +5900,14 @@
           "excerpt": "The general Pisot substitution conjecture, universal balanced-overlap completion, general C4 and coincidence-rank consequences remain open. The family result is source-bound and not a claim of peer-reviewed publication. The inspected main revision had queued research checks."
         },
         {
-          "unit": "project/math-vizops/source/torus/note",
+          "unit": "project/pisot/source/family-reviewed/note",
           "surface": "PSC",
-          "excerpt": "Presentation of the PSC diagnostic evidence bundle."
+          "excerpt": "Identical source blob at reviewed PSC main; prior pin retained."
         },
         {
-          "unit": "help/poster-upstream-orbit/what",
+          "unit": "project/pisot/source/h4-reviewed/note",
           "surface": "PSC",
-          "excerpt": "A projected torus and wrapped orbit with colored sample points from the pinned PSC viewer."
+          "excerpt": "Identical source blob at reviewed PSC main; prior pin retained."
         }
       ]
     },
@@ -5886,8 +5931,8 @@
       ]
     },
     "psc-h4": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "pisot"
       ],
@@ -6743,8 +6788,8 @@
       ]
     },
     "seed": {
-      "units": 15,
-      "occurrences": 15,
+      "units": 24,
+      "occurrences": 24,
       "projects": [
         "estate",
         "finite-kernels",
@@ -6755,24 +6800,24 @@
       ],
       "examples": [
         {
-          "unit": "project/school-ops/overview/3",
-          "surface": "Seeded",
-          "excerpt": "Seeded exercise-bank tooling and fictional worked examples support repeatable authoring and assessment review. The Grade 5 reasoning pilot explores evidence lineage, diagnostic trees and conflicting observations; no student performance is inferred."
-        },
-        {
-          "unit": "project/estate/claim/2/text",
-          "surface": "seeded",
-          "excerpt": "The formal scope declares nine deterministic tests plus 1,000 seeded traces of at most 40 transitions; a designated incorrect transition must violate the invariant. A bounded simulation is not an unbounded proof."
-        },
-        {
-          "unit": "project/senad-multisig/claim/2/text",
+          "unit": "project/pisot/claim/5/text",
           "surface": "seed",
-          "excerpt": "The crypto-agility component is a reviewed specification seed, not a demonstrated production implementation or interoperability result."
+          "excerpt": "Every canonical swap-seed overlap in determinant-two Class D reaches integral offset zero."
         },
         {
-          "unit": "help/poster-bml/what",
+          "unit": "project/pisot/claim/6/title",
           "surface": "seed",
-          "excerpt": "East- and north-going cars on a periodic grid from a fixed seed."
+          "excerpt": "Minus Class A canonical-seed completion"
+        },
+        {
+          "unit": "project/pisot/claim/6/text",
+          "surface": "seed",
+          "excerpt": "The minus-Class-A parameter cover yields actual boundary-hitting paths for all canonical swap-seed overlaps."
+        },
+        {
+          "unit": "project/pisot/claim/7/text",
+          "surface": "seed",
+          "excerpt": "Every strict integral typed source in the upper chamber reaches y/y zero for n ≥ 7; 70 smaller members have complete seed certificates."
         }
       ]
     },
@@ -7155,8 +7200,8 @@
       ]
     },
     "spectrum": {
-      "units": 5,
-      "occurrences": 6,
+      "units": 10,
+      "occurrences": 11,
       "projects": [
         "pisot"
       ],
@@ -7287,8 +7332,8 @@
       ]
     },
     "substitution-word": {
-      "units": 12,
-      "occurrences": 12,
+      "units": 14,
+      "occurrences": 14,
       "projects": [
         "pisot"
       ],
@@ -7304,14 +7349,14 @@
           "excerpt": "Substitution dynamics"
         },
         {
-          "unit": "help/poster-substitution/what",
+          "unit": "project/pisot/claim/11/text",
           "surface": "substitution",
-          "excerpt": "Each colored tile is a letter in a finite iterate of the substitution; only a bounded prefix is shown."
+          "excerpt": "For a ternary PIP substitution with first rational Čech cohomology of dimension three, coincidence rank is not two."
         },
         {
-          "unit": "help/poster-substitution/why",
-          "surface": "rewriting",
-          "excerpt": "Exact rewriting and counts can be checked separately from the unresolved spectral and coincidence questions."
+          "unit": "project/pisot/claim/15/text",
+          "surface": "substitutions",
+          "excerpt": "All 145,806 PIP ternary substitutions in the union of two bounded word-length domains have pure discrete spectrum."
         }
       ]
     },
@@ -7531,8 +7576,8 @@
       ]
     },
     "tiling-hull": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "pisot"
       ],
@@ -7546,6 +7591,11 @@
           "unit": "project/pisot/overview/3",
           "surface": "ordinary-hull",
           "excerpt": "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
+        },
+        {
+          "unit": "project/pisot/claim/10/text",
+          "surface": "hull",
+          "excerpt": "Under actual ternary hull and PisotData hypotheses, rank two forces absolute determinant one."
         }
       ]
     },
@@ -7996,14 +8046,19 @@
       ]
     },
     "unique-ergodicity": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "pisot"
       ],
       "examples": [
         {
           "unit": "project/pisot/source/family/label",
+          "surface": "Canonical invariant probability",
+          "excerpt": "Canonical invariant probability"
+        },
+        {
+          "unit": "project/pisot/source/family-reviewed/label",
           "surface": "Canonical invariant probability",
           "excerpt": "Canonical invariant probability"
         }
@@ -8216,6 +8271,16 @@
   },
   "ambiguous_matches": {},
   "residual_candidates": {
+    "A1": {
+      "units": 1,
+      "disposition": "PSC residual aligned-coincidence obligation A1′; defined in the two-obstruction theorem. It is open, not a result.",
+      "examples": [
+        {
+          "unit": "project/pisot/claim/12/text",
+          "excerpt": "Universal aligned coincidence A1′ and universal boundary hitting BH suffice for ternary seed productivity."
+        }
+      ]
+    },
     "A4": {
       "units": 1,
       "disposition": "Standard A4 paper size; the lab shows dimensions beside the name.",
@@ -8285,6 +8350,16 @@
         {
           "unit": "project/euler-powers/source/coverage/label",
           "excerpt": "Complete B320 height coverage"
+        }
+      ]
+    },
+    "BH": {
+      "units": 1,
+      "disposition": "PSC boundary-hitting obligation: every cyclic seed-graph vertex reaches integral offset zero. Universal BH is open.",
+      "examples": [
+        {
+          "unit": "project/pisot/claim/12/text",
+          "excerpt": "Universal aligned coincidence A1′ and universal boundary hitting BH suffice for ternary seed productivity."
         }
       ]
     },
@@ -8413,6 +8488,16 @@
         {
           "unit": "project/tensor-multiplication/source/cells/note",
           "excerpt": "Finite F5 model; local-to-global and BSD boundary."
+        }
+      ]
+    },
+    "G1": {
+      "units": 1,
+      "disposition": "PSC repository terminology for finiteness of the union of balanced-pair factors from all swap seeds; not a universal result.",
+      "examples": [
+        {
+          "unit": "project/pisot/claim/13/text",
+          "excerpt": "Pure discrete tiling spectrum forces repository G1 and coincidence termination from every swap seed."
         }
       ]
     },
@@ -8657,6 +8742,20 @@
         {
           "unit": "imported/demos/gridlock-city.html/11",
           "excerpt": "PAUSE"
+        }
+      ]
+    },
+    "PIP": {
+      "units": 2,
+      "disposition": "Primitive irreducible Pisot substitution, with the incidence characteristic polynomial irreducible and its dominant eigenvalue Pisot.",
+      "examples": [
+        {
+          "unit": "project/pisot/claim/11/text",
+          "excerpt": "For a ternary PIP substitution with first rational Čech cohomology of dimension three, coincidence rank is not two."
+        },
+        {
+          "unit": "project/pisot/claim/15/text",
+          "excerpt": "All 145,806 PIP ternary substitutions in the union of two bounded word-length domains have pure discrete spectrum."
         }
       ]
     },

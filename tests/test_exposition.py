@@ -65,8 +65,9 @@ class Exposition(unittest.TestCase):
                 if not rid: continue
                 parts=[c for c in n.children if not isinstance(c,str)]
                 classes=[c.classes for c in parts]
-                seq=[next(i for i,cs in enumerate(classes) if name in cs)
-                     for name in ('theorem-lead','theorem-math','theorem-idea','theorem-scope','theorem-actions')]
+                lead=next(i for i,c in enumerate(parts) if c.a.get('data-exposition-role')=='lead')
+                idea=next(i for i,c in enumerate(parts) if c.a.get('data-exposition-role')=='idea')
+                seq=[lead,next(i for i,cs in enumerate(classes) if 'theorem-math' in cs),idea]+[next(i for i,cs in enumerate(classes) if name in cs) for name in ('theorem-scope','theorem-actions')]
                 self.assertEqual(seq,sorted(seq),rid)
                 self.assertEqual(parts[seq[0]].text(),self.notes[rid]['lead'])
                 self.assertIn(self.notes[rid]['idea'],parts[seq[2]].text())

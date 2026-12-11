@@ -29,6 +29,7 @@ STATUSES = {
     "lean": ("Lean source pinned", "Lean formalization"),
     "archived-lean": ("Archived Lean · not promoted", "Archived Lean formalization"),
     "partial-lean": ("Manuscript proof · partial Lean", "Related Lean excerpts"),
+    "computer-assisted": ("Exact computer-assisted certificate", "Lean status"),
     "manuscript": ("Manuscript proof · no matched Lean", "Lean status"),
     "manuscript-imports": ("Manuscript + named imports · no matched Lean", "Lean status"),
     "manuscript-review": ("Manuscript argument · review pending", "Lean status"),
@@ -131,7 +132,7 @@ def validate(data, catalogue=None, snapshot=None, manifest=None):
         p = projects.get(pid)
         require(p is not None and p["visibility"] == "public" and re.fullmatch(r"larsbx/[A-Za-z0-9._-]+",source["repository"]) and p["repo"] == source["repository"], "source not a catalogued public project: "+key)
         require(source["revision"] == p["revision"] and HEX40.fullmatch(source["revision"]), "source revision drift: "+key)
-        require(key == pid+":"+path and re.fullmatch(r"[A-Za-z0-9_./-]+",path) and all(part not in ("", ".", "..") for part in path.split("/")) and path.endswith((".md", ".lean")), "source path: "+key)
+        require(key == pid+":"+path and re.fullmatch(r"[A-Za-z0-9_./-]+",path) and all(part not in ("", ".", "..") for part in path.split("/")) and path.endswith((".md", ".lean", ".tex")), "source path: "+key)
         require(isinstance(source["raw"],str) and 0 < len(source["raw"].encode("utf-8")) <= 500000 and HEX40.fullmatch(source["blob_sha"]) and blob_sha(source["raw"].encode("utf-8")) == source["blob_sha"], "Git blob mismatch: "+key)
         lines[key] = source["raw"].splitlines()
     ids, covered, used = set(), set(), set()
@@ -180,14 +181,45 @@ def validate(data, catalogue=None, snapshot=None, manifest=None):
                     require(not source["path"].startswith("archive/"), "archived proof cannot be promoted: "+rid)
         require(linked, "not bound to the reviewed claim's mathematical evidence: "+rid)
         roles={s["role"] for s in record["lean"]}
-        require((status in {"lean","archived-lean"} and roles=={"formalization"}) or (status=="partial-lean" and roles=={"related"}) or (status.startswith("manuscript") and not roles), "proof status contradicts declarations: "+rid)
+        require((status in {"lean","archived-lean"} and roles=={"formalization"}) or (status=="partial-lean" and roles=={"related"}) or ((status.startswith("manuscript") or status=="computer-assisted") and not roles), "proof status contradicts declarations: "+rid)
         if status=="archived-lean":
             require(all(sources[r["source"]]["path"].startswith("archive/") for r in record["lean"]), "candidate source not archived: "+rid)
     require(covered == expected, "not all reviewed theorem claims have explicit statements")
     require(used == set(sources), "unused source snapshot material")
+    psc = psc_contributions(cat["records"])
     math = validate_math(manifest,cat["records"],digest)
     notes = exposition.theorem_notes(cat["records"], sources)
-    return {"notes":notes, "records":cat["records"], "by_id":{r["id"]:r for r in cat["records"]}, "sources":sources, "math":math}
+    return {"notes":notes, "psc":psc, "records":cat["records"], "by_id":{r["id"]:r for r in cat["records"]}, "sources":sources, "math":math}
+
+
+def psc_contributions(records, payload=None):
+    if payload is None:
+        payload = json.loads((ROOT/"data/psc-contributions.json").read_text(encoding="utf-8"))
+    require(set(payload)=={"version","records"} and payload["version"]==1, "PSC contribution catalogue version")
+    rows = payload["records"]
+    expected = {r["id"] for r in records if r["project"]=="pisot"}
+    require(len(rows)==16 and {r["theorem_id"] for r in rows}==expected, "PSC contribution coverage")
+    require(len({r["id"] for r in rows})==16, "duplicate PSC contribution ID")
+    ranks=[]
+    for row in rows:
+        require(set(row)=={"id","theorem_id","featured_rank","motivation","mechanism","summary"}, "PSC contribution shape")
+        tid=row["theorem_id"]
+        cid="C-pisot-selected" if tid=="T-pisot-family-spectrum" else "C-"+tid[2:]
+        require(row["id"]==cid, "PSC contribution identity")
+        rank=row["featured_rank"]
+        require(type(rank) is int and 0<=rank<=8, "PSC featured rank")
+        ranks.append(rank)
+        require(all(isinstance(row[k],str) and row[k].strip() for k in ("motivation","mechanism","summary")), "PSC exposition missing")
+    require(ranks==list(range(1,9))+[0]*8, "PSC featured ordering")
+    return {r["theorem_id"]:r for r in rows}
+
+
+def psc_featured(href=""):
+    b=bundle()
+    return '<nav id="psc-contributions" class="psc-featured" aria-label="Featured PSC contributions"><h3>Eight selected contributions</h3><ol>'+''.join(
+        f'<li><a href="{esc(href+"#"+anchor(b["by_id"][m["theorem_id"]]))}">{esc(b["by_id"][m["theorem_id"]]["title"])}</a></li>'
+        for m in b["psc"].values() if m["featured_rank"])+'</ol></nav>'
+
 
 
 @lru_cache(maxsize=1)
@@ -227,6 +259,10 @@ def render(record, *, data=None, ident=None, heading="h3"):
     note=b["notes"][record["id"]]
     ident=ident or anchor(record)
     mid=ident+"-title"
+    meta=b["psc"].get(record["id"])
+    motivation=f'<p class="theorem-motivation" data-exposition-role="lead">{esc(note["lead"])}</p>' if meta else f'<p class="theorem-lead" data-exposition-role="lead">{esc(note["lead"])}</p>'
+    mechanism=f'<p class="theorem-mechanism" data-exposition-role="idea"><strong>Proof idea.</strong> {esc(note["idea"])}</p>' if meta else f'<p class="theorem-idea" data-exposition-role="idea"><strong>Key idea.</strong> {esc(note["idea"])}</p>'
+    rank=f' data-featured-rank="{meta["featured_rank"]}"' if meta and meta["featured_rank"] else ""
     blocks=[]
     for block in record["statement"]:
         if "display" in block:
@@ -254,12 +290,10 @@ def render(record, *, data=None, ident=None, heading="h3"):
         citations.append(f'<li><a href="{esc(source_url(s,ref))}" target="_blank" rel="noopener noreferrer">{esc(s["path"])} · L{ref["start_line"]}–{ref["end_line"]}</a><br><small>Revision <code>{esc(s["revision"])}</code> · blob <code>{esc(s["blob_sha"])}</code></small></li>')
     evidence='<ul class="theorem-source-list">'+"".join(citations)+'</ul>'
     exact_note = '<p class="lean-qualification">Verbatim source excerpts; imports and surrounding section parameters are at the indicated source links. Source binding is checked, not a fresh Lean build or axiom audit.</p>' if codes else '<p class="lean-qualification">No matching Lean declaration is included for this statement. The mathematical source is provided instead; no Lean code has been synthesized.</p>'
-    return f'''<article class="theorem-statement" data-theorem-statement="{esc(record['id'])}" id="{esc(ident)}" aria-labelledby="{esc(mid)}" {ped.describe('theorem-statement')}>
+    return f'''<article class="theorem-statement" data-theorem-statement="{esc(record['id'])}"{rank} id="{esc(ident)}" aria-labelledby="{esc(mid)}" {ped.describe('theorem-statement')}>
       <header class="theorem-header"><div class="ped-inline"><{heading} id="{esc(mid)}"><span class="theorem-label">{esc(record['label'])}.</span> {esc(record['title'])}</{heading}>{ped.trigger('theorem-statement')}</div>
         <span class="theorem-status" data-proof-status="{esc(record['proof_status'])}">{esc(status)}</span></header>
-      <p class="theorem-lead">{esc(note["lead"])}</p>
-      <div class="theorem-math">{''.join(blocks)}</div>
-      <p class="theorem-idea"><strong>Key idea.</strong> {esc(note["idea"])}</p>
+      {motivation}<div class="theorem-math">{''.join(blocks)}</div>{mechanism}
       <p class="theorem-scope"><strong>Scope.</strong> {esc(record['scope'])}</p>
       <div class="theorem-actions"><details class="lean-details" data-lean-details data-lean-title="{esc(record['title'])}"><summary {ped.describe('theorem-lean')}>{esc(trigger)}</summary>
         <div class="lean-panel" data-lean-panel {ped.describe('theorem-lean')}><p class="lean-status">{esc(status)}</p><p>{esc(record['formalization_note'])}</p>{exact_note}{''.join(codes)}<h4>Mathematical sources</h4>{evidence}</div>
@@ -270,7 +304,8 @@ def render(record, *, data=None, ident=None, heading="h3"):
 def section(project, *, heading="h2", child_heading="h3"):
     records=for_project(project)
     if not records: return ""
-    return f'<section class="theorem-section" aria-label="Mathematical results"><{heading}>Mathematical results ({len(records)})</{heading}>'+"".join(render(r,heading=child_heading) for r in records)+'</section>'
+    overview = (psc_featured()+'<p class="small">Sixteen candidate contributions; priority and independent human validation are not established. The general conjecture remains open.</p>') if project=="pisot" else ""
+    return f'<section class="theorem-section" aria-label="Mathematical results"><{heading}>Mathematical results ({len(records)})</{heading}>{overview}'+"".join(render(r,heading=child_heading) for r in records)+'</section>'
 
 
 def dialog_shell():
