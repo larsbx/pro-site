@@ -1,0 +1,65 @@
+"""Latest research observations must not rewrite historical theorem evidence."""
+from pathlib import Path
+import copy,json,sys,unittest
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"scripts"))
+import build,research_updates as updates,theorems,reading_site as reading,workspace_register
+from verify_pedagogy import Document
+
+class ResearchUpdates(unittest.TestCase):
+    def setUp(self):
+        self.data=build.load_catalog()
+        self.manifest=json.loads(updates.MANIFEST.read_text())
+        self.review=updates.validate(self.data,self.manifest)
+
+    def test_reviewed_coverage_and_canonical_theorem_pins(self):
+        self.assertEqual(set(self.review["observations"]),set(reading.ACTIVE))
+        self.assertEqual(set(self.review["sections"]),{"pisot","s-adic-pisot","fujimoto","langlands","school-ops"})
+        self.assertEqual(sum(len(s["claims"]) for s in self.review["sections"].values()),14)
+        b=theorems.validate(self.data)
+        for src in b["sources"].values():
+            self.assertEqual(src["revision"],next(p["revision"] for p in self.data["projects"] if p["id"]==src["project"]))
+        self.assertEqual(len([r for r in b["records"] if r["project"]=="pisot"]),16)
+
+    def test_later_machine_snapshot_does_not_repin_review(self):
+        snapshot=json.loads((ROOT/"data/upstream/register-snapshot.json").read_text())
+        later=copy.deepcopy(snapshot)
+        # A later observation changes freshness, not the dated editorial review.
+        later["repositories"]["langlands"]["head"]="a"*40
+        records=workspace_register.build(self.data,later)["records"]
+        hit=next(r for r in records if r["id"]=="C-langlands-selected")
+        self.assertEqual(hit["freshness"],"upstream changed; review needed")
+        self.assertEqual(updates.validate(self.data,self.manifest),self.review)
+
+    def test_refusals_for_mutable_heads_and_theorem_reclassification(self):
+        for mutate in (
+            lambda m:m["observations"][0].update(head="main"),
+            lambda m:m["observations"].append(copy.deepcopy(m["observations"][0])),
+            lambda m:m["sections"].pop(),
+            lambda m:m["sections"][0]["claims"].append("A family-specific spectral theorem"),
+            lambda m:m["sections"][0]["claims"].append(m["sections"][0]["claims"][0]),
+            lambda m:m["sections"][0].update(head="a"*40),
+        ):
+            m=copy.deepcopy(self.manifest);mutate(m)
+            with self.assertRaises(ValueError):updates.validate(self.data,m)
+
+    def test_rendered_status_and_links(self):
+        by={p["id"]:p for p in self.data["projects"]}
+        for pid,section in self.review["sections"].items():
+            p=by[pid]
+            d=Document(reading.subject(self.data,reading.idx.load_index(),pid,theorems.bundle())).nodes
+            head=next(n for n in d if n.a.get("id")=="project-updates")
+            self.assertEqual(head.a["data-reviewed-head"],section["head"])
+            children=[n for n in d if "data-research-update" in n.a]
+            self.assertEqual([n.a["data-research-update"] for n in children],section["claims"])
+            for n in children:
+                claim=next(c for c in p["claims"] if c["title"]==n.a["data-research-update"])
+                src={s["id"]:s for s in p["sources"]}
+                actual=[x.a["href"] for x in d if x.tag=="a" and n in list(x.parents())]
+                self.assertEqual(actual,[src[k]["url"] for k in claim["sources"]])
+        p=by["pisot"];sources={s["id"]:s for s in p["sources"]}
+        self.assertEqual(sources["k1-extension-pr"]["state"],"draft")
+        self.assertEqual(sources["bp-native-pr"]["state"],"open")
+        self.assertEqual(sources["bp-replay"]["state"],"success")
+        self.assertEqual(sources["main-lean-failure"]["state"],"failure")
+if __name__=="__main__":unittest.main()

@@ -74,7 +74,7 @@ def figure(kind):
     else:return ""
     return '<figure class="exposition-figure">'+body+'<figcaption>'+esc(caption)+'</figcaption></figure>'
 
-def render(e,bundle,project_path):
+def render(e,bundle,project_path,*,has_updates=False):
     topics=[]
     for t in e["topics"]:
         refs=[]
@@ -87,4 +87,5 @@ def render(e,bundle,project_path):
         cite='<p class="source-line"><strong>Research and exact scope:</strong> '+' · '.join(refs)+'</p>' if refs else ""
         topics.append(f'<section id="{esc(t["id"])}" class="exposition-topic"><h2>{esc(t["title"])}</h2><p>{esc(t["lead"])}</p>{figure(t["figure"])}<p>{esc(t["definition"])}</p>{formula}<details class="exposition-check"><summary>{esc(t["question"])}</summary><p>{esc(t["answer"])}</p></details>{cite}</section>')
     toc='<ol class="exposition-contents">'+''.join(f'<li><a href="#{esc(t["id"])}">{esc(t["title"])}</a></li>' for t in e["topics"])+'</ol>'
-    return f'<article id="exposition-{esc(e["id"])}"><header class="subject-header"><h1>{esc(e["title"])}</h1><p class="main-result">{esc(e["description"])}</p><p class="scope">{esc(e["audience"])}</p><p><a href="../{esc(project_path)}">Research programme and exact theorem statements</a></p></header><details class="exposition-check"><summary>Contents</summary>{toc}</details>{"".join(topics)}<p class="scope">The examples motivate the definitions. They establish neither the general PSC nor any new formalization. Research links retain the precise hypotheses and evidence boundaries of the canonical PSC record.</p></article>'
+    latest=f'<p><a href="../{esc(project_path)}#project-updates">Latest research developments</a></p>' if has_updates else ""
+    return f'<article id="exposition-{esc(e["id"])}"><header class="subject-header"><h1>{esc(e["title"])}</h1><p class="main-result">{esc(e["description"])}</p><p class="scope">{esc(e["audience"])}</p><p><a href="../{esc(project_path)}">Research programme and exact theorem statements</a></p>{latest}</header><details class="exposition-check"><summary>Contents</summary>{toc}</details>{"".join(topics)}<p class="scope">The examples motivate the definitions. They establish neither the general PSC nor any new formalization. Research links retain the precise hypotheses and evidence boundaries of the canonical PSC record.</p></article>'

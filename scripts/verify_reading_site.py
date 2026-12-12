@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 import json,sys
 import reading_site as r
 import reading_expositions as ex
+import research_updates as updates
 import isnad_surfaces
 import build,portfolio_index as idx,theorems as th,research_papers as papers,pedagogy as ped
 from verify_pedagogy import Document
@@ -46,6 +47,8 @@ def check(root):
             assert [u.split("#")[-1] for u in links]==["theorem-T-"+exposition["project"]+"-"+k for k in t["theorems"]]
         assert "general PSC" in d.nodes[-1].text() or "general PSC" in (root/ex.path(exposition)).read_text()
 
+    review=updates.validate(data)
+    observed_updates=[]
     all_statements=[];islands=Counter();paper_count=0
     for pid in r.ACTIVE:
         d=doc(r.project_path(index,pid))
@@ -56,6 +59,15 @@ def check(root):
         assert len([n for n in d.nodes if n.tag=="nav"])==1,pid
         assert not any(n.tag=="dialog" or "data-ped-help" in n.a or "data-journal-open" in n.a for n in d.nodes),pid
         assert not any(n.tag=="footer" for n in d.nodes),pid
+        latest=nodes_with(d,"id","project-updates")
+        recent=review["sections"].get(pid)
+        assert len(latest)==int(recent is not None),pid
+        if recent:
+            assert latest[0].a["data-reviewed-head"]==recent["head"],pid
+            rows=nodes_with(d,"data-research-update")
+            assert [x.a["data-research-update"] for x in rows]==recent["claims"],pid
+            assert all(latest[0] in list(x.parents()) for x in rows),pid
+            observed_updates.append(pid)
         statements=nodes_with(d,"data-theorem-statement")
         expect=[x for x in b["records"] if x["project"]==pid]
         assert {n.a["data-theorem-statement"] for n in statements}=={x["id"] for x in expect},pid
@@ -103,6 +115,7 @@ def check(root):
         if pid=="mandelbrot":
             assert len(nodes_with(d,"data-atlas-snapshot"))==29
         elif pid!="mandelbrot":assert not nodes_with(d,"data-atlas-snapshot")
+    assert set(observed_updates)==set(review["sections"])
     assert len(all_statements)==len(set(all_statements))
     assert paper_count==1
     assert islands==Counter(torus=1,bml=1,wake=1,atlas=1),islands

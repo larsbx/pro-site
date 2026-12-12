@@ -54,7 +54,7 @@ for r in records:
     if r in ({"11.13"} if reading else {"11.13","21.14"}):
         page=(DIST/"records"/(r+".html")).read_text()
         assert page.count('data-live-demo="wake"')==1 and page.count('data-live-demo="atlas"')==1
-for file in ("island-provenance.json","projects.json","repository-coverage.json","decimal-index.json","workspace-register.json","theorems.json","theorem-math.json"):
+for file in ("island-provenance.json","projects.json","repository-coverage.json","decimal-index.json","workspace-register.json","theorems.json","theorem-math.json","research-updates.json"):
     assert (DIST/"data"/file).read_bytes()==(ROOT/"data"/file).read_bytes()
 assert not (DIST/"data/upstream/theorem-sources.json").exists()
 import research_papers

@@ -364,13 +364,13 @@
   "records": [
     {
       "featured_rank": 3,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
       "project": "pisot",
       "repository": "larsbx/pisot-substitution-conjecture-research",
-      "scope": "Family-specific theorem; the general conjecture remains open.",
+      "scope": "Native family-specific theorem; the external stationary resolution candidate is separately audited under explicit literature inputs.",
       "sources": [
         {
           "blob_sha": "d2bad8b5f1265c731967255b52521752c0e6c636",
@@ -399,12 +399,12 @@
       "title": "Pure discrete spectrum for a literal substitution family"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "O-pisot-next",
       "kind": "obligation",
       "project": "pisot",
       "repository": "larsbx/pisot-substitution-conjecture-research",
-      "scope": "The general Pisot substitution conjecture, universal balanced-overlap completion, general C4 and coincidence-rank consequences remain open. The family result is source-bound and not a claim of peer-reviewed publication. The inspected main revision had queued research checks.",
+      "scope": "The source-replayed Best–Peres manuscript is an external resolution candidate under named literature inputs; independent human validation remains outstanding. Native universal proof gates, general C4, actual-source realization and coincidence-rank consequences are not promoted. The historical family and topology statements retain their exact scopes.",
       "sources": [
         {
           "blob_sha": "d2bad8b5f1265c731967255b52521752c0e6c636",
@@ -594,15 +594,42 @@
           "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence.",
           "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
           "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-occurrence-transport-2026-11-10.md"
+        },
+        {
+          "blob_sha": "65577cdfa7ecb5b48f8854a05015627d16cd643c",
+          "id": "bp-audit",
+          "kind": "source",
+          "label": "Best–Peres source and statement audit",
+          "note": "Merged audit: external statement, exact source replay, explicit literature inputs and conditional native correspondence.",
+          "revision": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/ea7f090ae56a0c6437a8fb2735475e8a7aca186a/docs/best-peres-2026-12-11-audit.md"
+        },
+        {
+          "blob_sha": "00943f75c4d67e8def2da9b324d163dd07092510",
+          "id": "c4-degree3-archive",
+          "kind": "proof",
+          "label": "Archived raw degree-three determinant adapter",
+          "note": "Archived actual strict-carrier result at degree three; no governed promotion.",
+          "revision": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/ea7f090ae56a0c6437a8fb2735475e8a7aca186a/archive/2026-12-10/c4-raw-degree-three/README.md"
+        },
+        {
+          "blob_sha": "7640640a642a69fb1c47ca9ee2a462c0963d35c2",
+          "id": "h4-ordinary-checkpoint",
+          "kind": "source",
+          "label": "Archived ordinary-hull H4 written route",
+          "note": "Written H4 comparison and remaining source-bound closure obligations; not a new whole-hull kernel receipt.",
+          "revision": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/ea7f090ae56a0c6437a8fb2735475e8a7aca186a/archive/2026-12-05/h4-closure/README.md"
         }
       ],
-      "statement": "Extend the original-occurrence completion and spectral-transfer arguments while retaining nonunit and actual-hull hypotheses.",
+      "statement": "Bind the conditional tagged edit estimate to actual occurrence histories and native hereditary productivity, then extract independently replayable first-hit certificates; retain separate geometry, C4 and nonstationary obligations.",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
     },
     {
       "featured_rank": 1,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-higher-determinant-spectrum",
       "kind": "contribution",
       "novelty": "Candidate contribution; priority not established",
@@ -632,7 +659,7 @@
     },
     {
       "featured_rank": 2,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-nonunit-rank-two",
       "kind": "contribution",
       "novelty": "Candidate contribution; priority not established",
@@ -686,7 +713,7 @@
     },
     {
       "featured_rank": 4,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-leading-defect",
       "kind": "contribution",
       "novelty": "Candidate contribution; priority not established",
@@ -722,7 +749,7 @@
     },
     {
       "featured_rank": 5,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-cohomological-rank-two",
       "kind": "contribution",
       "novelty": "Candidate contribution; priority not established",
@@ -746,7 +773,7 @@
     },
     {
       "featured_rank": 6,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-two-obstruction-completion",
       "kind": "contribution",
       "novelty": "Candidate contribution; priority not established",
@@ -788,7 +815,7 @@
     },
     {
       "featured_rank": 7,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-finite-pisot-census",
       "kind": "contribution",
       "novelty": "Candidate contribution; priority not established",
@@ -824,7 +851,7 @@
     },
     {
       "featured_rank": 8,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-h4-hull-cohomology",
       "kind": "contribution",
       "novelty": "Candidate contribution; priority not established",
@@ -866,7 +893,7 @@
     },
     {
       "featured_rank": 0,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-class-d-boundary",
       "kind": "contribution",
       "novelty": "Candidate contribution; priority not established",
@@ -896,7 +923,7 @@
     },
     {
       "featured_rank": 0,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-minus-class-a",
       "kind": "contribution",
       "novelty": "Candidate contribution; priority not established",
@@ -938,7 +965,7 @@
     },
     {
       "featured_rank": 0,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-plus-class-a",
       "kind": "contribution",
       "novelty": "Candidate contribution; priority not established",
@@ -980,7 +1007,7 @@
     },
     {
       "featured_rank": 0,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-class-b-sectors",
       "kind": "contribution",
       "novelty": "Candidate contribution; priority not established",
@@ -1016,7 +1043,7 @@
     },
     {
       "featured_rank": 0,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-class-c-regions",
       "kind": "contribution",
       "novelty": "Candidate contribution; priority not established",
@@ -1046,7 +1073,7 @@
     },
     {
       "featured_rank": 0,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-pds-necessary-conditions",
       "kind": "contribution",
       "novelty": "Candidate contribution; priority not established",
@@ -1088,7 +1115,7 @@
     },
     {
       "featured_rank": 0,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-matrix-adic-overlap",
       "kind": "contribution",
       "novelty": "Candidate contribution; priority not established",
@@ -1130,7 +1157,7 @@
     },
     {
       "featured_rank": 0,
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-pisot-occurrence-path-lift",
       "kind": "contribution",
       "novelty": "Candidate contribution; priority not established",
@@ -1165,7 +1192,7 @@
       "title": "Finite occurrence path lifting"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-higher-determinant-spectrum",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1192,7 +1219,7 @@
       "title": "Pure discrete tiling spectrum at higher determinant"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-nonunit-rank-two",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1243,7 +1270,7 @@
       "title": "Nonunit coincidence-rank-two exclusion"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-family-spectrum",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1294,7 +1321,7 @@
       "title": "Unique invariant probability and pure discrete spectrum"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-leading-defect",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1327,7 +1354,7 @@
       "title": "Signed leading-defect intertwiner"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-cohomological-rank-two",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1348,7 +1375,7 @@
       "title": "Cohomological obstruction to rank two"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-two-obstruction-completion",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1387,7 +1414,7 @@
       "title": "Two-obstruction completion"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-finite-pisot-census",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1420,7 +1447,7 @@
       "title": "Certified bounded ternary spectral census"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-h4-hull-cohomology",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1459,7 +1486,7 @@
       "title": "Inflation-equivariant rational hull cohomology"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-class-d-boundary",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1486,7 +1513,7 @@
       "title": "Complete Class D boundary hitting"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-minus-class-a",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1525,7 +1552,7 @@
       "title": "Minus Class A canonical-seed completion"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-plus-class-a",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1564,7 +1591,7 @@
       "title": "Upper plus Class A actual-source completion"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-class-b-sectors",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1597,7 +1624,7 @@
       "title": "Class B boundary-hitting sectors"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-class-c-regions",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1624,7 +1651,7 @@
       "title": "Class C low-gap boundary hitting"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-pds-necessary-conditions",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1663,7 +1690,7 @@
       "title": "Necessary balanced-pair conditions for discrete spectrum"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-matrix-adic-overlap",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1702,7 +1729,7 @@
       "title": "Exact lifted overlap nullity for twelve nonunit sources"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-pisot-occurrence-path-lift",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1735,7 +1762,7 @@
       "title": "Finite occurrence path lifting"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "C-fujimoto-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -1780,7 +1807,7 @@
       "title": "Conditional fold-error and calibration bounds"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "O-fujimoto-next",
       "kind": "obligation",
       "project": "fujimoto",
@@ -1822,14 +1849,41 @@
           "note": "Source of the byte-identical offline lab.",
           "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
           "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/lab/mechanical-metamaterials.html"
+        },
+        {
+          "blob_sha": "12ae8b4e10cb31c7403d0f7a759515ad26233697",
+          "id": "width-refinement",
+          "kind": "source",
+          "label": "Correlated-width interval refinement",
+          "note": "Merged interval-aware Pareto certificate and exact/conditional decision boundaries.",
+          "revision": "f55215556db2f0ce2e360447fae0924a7a35d931",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/f55215556db2f0ce2e360447fae0924a7a35d931/research/manufacturing-calibration-refinement.md"
+        },
+        {
+          "blob_sha": "dea4aa61d2d071eadc1ec1a4cc7655da94a6905a",
+          "id": "width-refinement-lean",
+          "kind": "proof",
+          "label": "Lean refinement and nested enclosure",
+          "note": "Actual refinedFraction_nested and refinedFraction_gap proof source.",
+          "revision": "f55215556db2f0ce2e360447fae0924a7a35d931",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/f55215556db2f0ce2e360447fae0924a7a35d931/FujimotoOrigami/CalibrationWidthRefinement.lean"
+        },
+        {
+          "blob_sha": "71d9f0a5eae3072d2cfac0acb5407dfcf187d861",
+          "id": "width-actual",
+          "kind": "proof",
+          "label": "Lean attained-maxima semantics",
+          "note": "Actual objective and finite strict acceptance/refusal theorem source.",
+          "revision": "f55215556db2f0ce2e360447fae0924a7a35d931",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/f55215556db2f0ce2e360447fae0924a7a35d931/FujimotoOrigami/CalibrationWidthActual.lean"
         }
       ],
-      "statement": "Connect exact overlap constraints to global layering certificates, then validate modeled tolerances against matched paper coupons.",
+      "statement": "Isolate unresolved stationary points and equality or Pareto ties with exact certificates; keep global overlap and continuous-foldability obligations separate from the conditional calibration model.",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "T-fujimoto-binary-mark-error",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1856,7 +1910,7 @@
       "title": "Binary fold-error envelope"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "T-fujimoto-matched-fifths",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -1901,7 +1955,7 @@
       "title": "Matched fifths calibration envelopes"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-traffic-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -1942,7 +1996,7 @@
       "title": "Reusable formal traffic-net semantics"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-traffic-next",
       "kind": "obligation",
       "project": "traffic",
@@ -1991,7 +2045,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-traffic-gridlock-criterion",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2024,7 +2078,7 @@
       "title": "Complete, fair traffic nets: gridlock criterion"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-traffic-blocker-cycle",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2051,7 +2105,7 @@
       "title": "A repeated blocker within the occupied carrier"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-traffic-class-conservation",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2078,7 +2132,7 @@
       "title": "Per-class vehicle conservation"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-traffic-free-recurrence",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2111,7 +2165,7 @@
       "title": "Finite recurrence certificate for free flow"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-traffic-mixed-torus-gridlock",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2150,7 +2204,7 @@
       "title": "Least nonempty gridlock on a mixed torus (MX-G)"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-traffic-roundabout-capacity",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2189,7 +2243,7 @@
       "title": "Exact free-flow capacity of the roundabout torus (RB-C)"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-traffic-roundabout-frontier",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2222,7 +2276,7 @@
       "title": "Roundabout torus species-frontier attainment and coprime restriction (RB-F)"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-mandelbrot-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -2255,7 +2309,7 @@
       "title": "Exact degree-seven critical-orbit certificate"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-mandelbrot-next",
       "kind": "obligation",
       "project": "mandelbrot",
@@ -2286,7 +2340,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-ida-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -2323,7 +2377,7 @@
       "title": "Fiber criterion for preserving exact scope tests"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-ida-next",
       "kind": "obligation",
       "project": "ida",
@@ -2417,7 +2471,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-ida-scope-descent",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2456,7 +2510,7 @@
       "title": "Exact scope and answer preservation"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-ida-omission-window-erasure",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2495,7 +2549,7 @@
       "title": "Erasing opportunity bounds loses the native observation"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-ida-omission-adequacy",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2522,7 +2576,7 @@
       "title": "Conditional adequacy of covered omission observations"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-lean-goose-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -2555,7 +2609,7 @@
       "title": "Bounded independent Lean-style checking"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-lean-goose-next",
       "kind": "obligation",
       "project": "lean-goose",
@@ -2586,7 +2640,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-lean-goose-typed-weakening",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2625,7 +2679,7 @@
       "title": "Transport under certified binder-context insertion"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-finite-kernels-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -2667,7 +2721,7 @@
       "title": "Exact orbit census and certificate contracts"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-finite-kernels-next",
       "kind": "obligation",
       "project": "finite-kernels",
@@ -2762,7 +2816,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "C-school-ops-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -2804,7 +2858,7 @@
       "title": "Source-bound curriculum and assessment gates"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "O-school-ops-next",
       "kind": "obligation",
       "project": "school-ops",
@@ -2828,9 +2882,18 @@
           "note": "Source-of-truth boundary and draft status.",
           "revision": "8568f308ce9317aa4e4df692bcb35332fa117512",
           "url": "https://github.com/larsbx/school-ops/blob/8568f308ce9317aa4e4df692bcb35332fa117512/README.md"
+        },
+        {
+          "blob_sha": "6ad6a3b66650fea1ee15494bbfc8801724be23aa",
+          "id": "settlement-pilot",
+          "kind": "source",
+          "label": "Grade 5 history–geography draft",
+          "note": "Original fictional paper pilot: settlement patterns, dated records, institutions and sourced account, with human review gates.",
+          "revision": "495ec5952d3ab7bef2183d3489df07dff08bf7f0",
+          "url": "https://github.com/larsbx/school-ops/blob/495ec5952d3ab7bef2183d3489df07dff08bf7f0/curriculum/history-geography/grade-5-settlement-evidence-pilot/README.md"
         }
       ],
-      "statement": "Keep draft pilots distinct from reviewed instruction; validate assessment equivalence and readiness before teaching.",
+      "statement": "Review age suitability, accessibility equivalence, evidence authenticity and private parallel assessment before granting any scope-specific teaching readiness.",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
     },
@@ -3343,7 +3406,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-arithmetic-bicycle-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -3369,7 +3432,7 @@
       "title": "Rank-two counterexample and surjective repair"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-arithmetic-bicycle-next",
       "kind": "obligation",
       "project": "arithmetic-bicycle",
@@ -3400,7 +3463,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-arithmetic-bicycle-realization-counterexample",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -3427,7 +3490,7 @@
       "title": "Rank-two arithmetic bicycle counterexample"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-arithmetic-bicycle-surjective-tower",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -3454,7 +3517,7 @@
       "title": "Surjective arithmetic realization invariance"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-golden-normality-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -3489,7 +3552,7 @@
       "title": "Lower bounds for actual binary zero counts"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-golden-normality-next",
       "kind": "obligation",
       "project": "golden-normality",
@@ -3529,7 +3592,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-golden-normality-zero-count-bound",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -3562,7 +3625,7 @@
       "title": "Quadratic lower constraint on the actual binary zero count"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-golden-normality-power-orbit-equivalence",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -3601,7 +3664,7 @@
       "title": "Equivalence of binary normality and the power-orbit target"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-pisot-vijayaraghavan-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -3627,7 +3690,7 @@
       "title": "Conditional Pisot theorem under exponential defect"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-pisot-vijayaraghavan-next",
       "kind": "obligation",
       "project": "pisot-vijayaraghavan",
@@ -3658,7 +3721,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-pisot-vijayaraghavan-exponential-window",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -3679,7 +3742,7 @@
       "title": "Exponential-defect window and the Pisot endpoint"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-pisot-vijayaraghavan-defect-converse",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -3706,7 +3769,7 @@
       "title": "Reconstruction from a vanishing normalized defect"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-euler-powers-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -3730,7 +3793,7 @@
       "title": "Certified bounded fifth-power search"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-euler-powers-next",
       "kind": "obligation",
       "project": "euler-powers",
@@ -3761,7 +3824,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "C-langlands-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -3785,7 +3848,7 @@
       "title": "Executable arithmetic–automorphic dictionary"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "O-langlands-next",
       "kind": "obligation",
       "project": "langlands",
@@ -3809,14 +3872,32 @@
           "note": "Known mathematics made executable; no new conjecture solved.",
           "revision": "9cec0d30a87a2489a53bef663d734087435c8f49",
           "url": "https://github.com/larsbx/langlands-lab/blob/9cec0d30a87a2489a53bef663d734087435c8f49/README.md"
+        },
+        {
+          "blob_sha": "4a160ce45fa655e75f1c9510141ed09511726231",
+          "id": "conjecture-register",
+          "kind": "source",
+          "label": "December conjecture and open-question register",
+          "note": "Distinguishes scoped established literature, partial/open directions, preprint claims and local proof obligations.",
+          "revision": "6e48c266d194430ecb39a7555797aba0437197d2",
+          "url": "https://github.com/larsbx/langlands-lab/blob/6e48c266d194430ecb39a7555797aba0437197d2/docs/conjectures.md"
+        },
+        {
+          "blob_sha": "f67e1c68d731c446e7af409b82a241678273028e",
+          "id": "december-roadmap",
+          "kind": "source",
+          "label": "Exact GL₂ reconstruction and comparison roadmap",
+          "note": "Proposed all-case reconstruction, descent, semisimple uniqueness and finite comparison prerequisites.",
+          "revision": "6e48c266d194430ecb39a7555797aba0437197d2",
+          "url": "https://github.com/larsbx/langlands-lab/blob/6e48c266d194430ecb39a7555797aba0437197d2/docs/roadmap.md"
         }
       ],
-      "statement": "Extend exact examples and formal connectors while retaining imported theorem hypotheses.",
+      "statement": "Complete the finite-field GL₂ pseudocharacter reconstruction, descent and uniqueness cases; then use precisely stated imported comparison criteria for certified instance checks.",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "C-s-adic-pisot-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -3843,12 +3924,12 @@
       "title": "Four-coordinate Selmer spectral instance"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "O-s-adic-pisot-next",
       "kind": "obligation",
       "project": "s-adic-pisot",
       "repository": "larsbx/s-adic-pisot-conjecture-research",
-      "scope": "Uses the imported Pisot-condition and periodic-point theorems with all their hypotheses; the general S-adic conjecture remains open.",
+      "scope": "The specified Selmer result retains its imported hypotheses. The newer finite mass and word endpoints are verified separately from the written geometric and infinite transfer; the general S-adic conjecture remains open.",
       "sources": [
         {
           "blob_sha": "31b9969216f2b622614b6f610d9674dce76daba6",
@@ -3867,14 +3948,50 @@
           "note": "Imported, finite-domain and repository-proved results kept distinct.",
           "revision": "74a611d4986a7cf4bd462775f35d0288339182f5",
           "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/74a611d4986a7cf4bd462775f35d0288339182f5/CLAIMS.md"
+        },
+        {
+          "blob_sha": "c7553a59ce4f2b5e985b7081394bd4405c96eac2",
+          "id": "variable-window",
+          "kind": "source",
+          "label": "General variable-window coincidence and fixed-depth obstruction",
+          "note": "Written conditional finite-to-global reduction, counterexample to universal depth, and exact Lean subendpoint index.",
+          "revision": "17feb1388fe6cc33ab2ffed7a909f0e999bb4efb",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/17feb1388fe6cc33ab2ffed7a909f0e999bb4efb/docs/general-sadic-coincidence-2026-12-11.md"
+        },
+        {
+          "blob_sha": "72a98a64e7c2cb05828906c36316de34c96b3b91",
+          "id": "variable-lean",
+          "kind": "proof",
+          "label": "Lean finite mass and literal word endpoints",
+          "note": "Actual source for finite retention, alignment, constant-run refusal and binary common-tail/defect identities.",
+          "revision": "17feb1388fe6cc33ab2ffed7a909f0e999bb4efb",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/17feb1388fe6cc33ab2ffed7a909f0e999bb4efb/proof/SAdicUniform.lean"
+        },
+        {
+          "blob_sha": "0e3aa95e46ccd5f33a1ad0e7bbdf692bc800d346",
+          "id": "ar-window",
+          "kind": "source",
+          "label": "Arnoux–Rauzy 012/021 complete finite-window audit",
+          "note": "Actual 12-step window-domain certificate and written infinite bridge.",
+          "revision": "17feb1388fe6cc33ab2ffed7a909f0e999bb4efb",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/17feb1388fe6cc33ab2ffed7a909f0e999bb4efb/docs/ar-block-uniform-coincidence-2026-12-11.md"
+        },
+        {
+          "blob_sha": "bea44407869b03bf0516bef2028ae02a80062808",
+          "id": "stationary-transfer",
+          "kind": "source",
+          "label": "Best–Peres periodic-point transfer",
+          "note": "Conditional reduction at periodic Pisot composites, retaining all other S-adic hypotheses.",
+          "revision": "17feb1388fe6cc33ab2ffed7a909f0e999bb4efb",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/17feb1388fe6cc33ab2ffed7a909f0e999bb4efb/docs/best-peres-sadic-transfer-2026-12-11.md"
         }
       ],
-      "statement": "Discharge the missing Brun Pisot conditions and all-depth overlap obligations.",
+      "statement": "Derive actual variable-window coverage from the directive hypotheses, control the cumulative retention product, and bind the geometric coincidence criterion in Lean.",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "T-s-adic-pisot-selmer-four-spectrum",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -3901,7 +4018,7 @@
       "title": "Pure discrete spectrum for sorted four-coordinate Selmer"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "T-s-adic-pisot-selmer-four-remainders",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -3922,7 +4039,7 @@
       "title": "Bounded remainder sets for all finite language words"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-bulb-ford-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -3957,7 +4074,7 @@
       "title": "Second-order bulb shape correction"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-bulb-ford-next",
       "kind": "obligation",
       "project": "bulb-ford",
@@ -3997,7 +4114,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-bulb-ford-satellite-second-coefficient",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -4024,7 +4141,7 @@
       "title": "Second-order satellite multiplier identity (P0 + P2)"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-finite-swarm-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -4048,7 +4165,7 @@
       "title": "Typed exact-domain swarm dynamics"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-finite-swarm-next",
       "kind": "obligation",
       "project": "finite-swarm",
@@ -4079,7 +4196,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-graph-product-ring-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -4103,7 +4220,7 @@
       "title": "Corrected ordinary-cycle counts and symbols"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-graph-product-ring-next",
       "kind": "obligation",
       "project": "graph-product-ring",
@@ -4134,7 +4251,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-even-cycle-calculus-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -4158,7 +4275,7 @@
       "title": "Two-resolution formula for near-top support"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-even-cycle-calculus-next",
       "kind": "obligation",
       "project": "even-cycle-calculus",
@@ -4189,7 +4306,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-vizing-domination-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -4215,7 +4332,7 @@
       "title": "Unbounded unit-block Hall obstruction"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-vizing-domination-next",
       "kind": "obligation",
       "project": "vizing-domination",
@@ -4246,7 +4363,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-vizing-domination-unit-hall-obstruction",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -4279,7 +4396,7 @@
       "title": "Unbounded unit-capacity block Hall obstruction"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-cartesian-support-rank-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -4303,7 +4420,7 @@
       "title": "Checkable coordinate-support witnesses"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-cartesian-support-rank-next",
       "kind": "obligation",
       "project": "cartesian-support-rank",
@@ -4334,7 +4451,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-vizing-support-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -4360,7 +4477,7 @@
       "title": "Projection-support bound refuted"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-vizing-support-next",
       "kind": "obligation",
       "project": "vizing-support",
@@ -4391,7 +4508,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-vizing-support-projection-counterexample",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -4412,7 +4529,7 @@
       "title": "Failure of the proposed projection-support inequality"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-hypercube-cycles-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -4445,7 +4562,7 @@
       "title": "Exhaustive edge-deleted cube envelopes"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-hypercube-cycles-next",
       "kind": "obligation",
       "project": "hypercube-cycles",
@@ -4476,7 +4593,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-chord-diagram-symbols-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -4500,7 +4617,7 @@
       "title": "Independent-condition replay of chord bridge"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-chord-diagram-symbols-next",
       "kind": "obligation",
       "project": "chord-diagram-symbols",
@@ -4531,7 +4648,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-z-spine-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -4555,7 +4672,7 @@
       "title": "Integral cut–cycle research synthesis"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-z-spine-next",
       "kind": "obligation",
       "project": "z-spine",
@@ -4586,7 +4703,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-tiling-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -4610,7 +4727,7 @@
       "title": "Exact periodic AKN atlas witness"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-tiling-next",
       "kind": "obligation",
       "project": "tiling",
@@ -4641,7 +4758,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-tensor-multiplication-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -4665,7 +4782,7 @@
       "title": "Guarded tensor and ordering-cell certificates"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-tensor-multiplication-next",
       "kind": "obligation",
       "project": "tensor-multiplication",
@@ -4696,7 +4813,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-arborescent-tangles-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -4723,7 +4840,7 @@
       "title": "Exact restricted elementary-flip quotient"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-arborescent-tangles-next",
       "kind": "obligation",
       "project": "arborescent-tangles",
@@ -4754,7 +4871,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-arborescent-tangles-flip-subgroup",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -4775,7 +4892,7 @@
       "title": "Elementary flip subgroup of a connected weighted planar tree"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-arborescent-tangles-flip-burnside-series",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -4808,7 +4925,7 @@
       "title": "Exact fixed-point series for rooted syntax orbits"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-novelty-lab-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -4832,7 +4949,7 @@
       "title": "Auditable novelty and falsification ledger"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-novelty-lab-next",
       "kind": "obligation",
       "project": "novelty-lab",
@@ -4863,7 +4980,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-isnad-graph-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -4896,7 +5013,7 @@
       "title": "Source-linked narration graph and criteria"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-isnad-graph-next",
       "kind": "obligation",
       "project": "isnad-graph",
@@ -5046,7 +5163,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-llm-kernel-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -5072,7 +5189,7 @@
       "title": "Exact speculative-sampling mass identity"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-llm-kernel-next",
       "kind": "obligation",
       "project": "llm-kernel",
@@ -5103,7 +5220,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "T-llm-kernel-speculative-mass-law",
       "kind": "theorem",
       "novelty": "Priority not established",

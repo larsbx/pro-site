@@ -31,6 +31,7 @@ import workspace_search as uxsearch
 import journal
 import theorems as th
 import exposition
+import research_updates
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "data/projects.json"
@@ -151,6 +152,7 @@ def validate(data, *, check_files=True):
     require(sorted(spotlight)==list(range(1,13)), "twelve uniquely ordered spotlight contributions")
     if check_files:
         validate_coverage(data)
+        research_updates.validate(data)
         provenance = json.loads(PROVENANCE.read_text(encoding="utf-8"))
         require(provenance["schema_version"] == 1 and sorted(d["path"] for d in provenance["demos"]) == sorted(REUSED_SOURCES), "demo provenance")
         for d in provenance["demos"]:

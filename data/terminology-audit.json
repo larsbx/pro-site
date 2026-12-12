@@ -3,7 +3,7 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "da8588d6723bd863aee63d4b168ab457a5cd1b80f0934d6811bc94d10451cde0",
+  "corpus_sha256": "eee9142fd1a7e85c22b8303c2249c6e54bb079462cb764fa5257f2d31c5c183d",
   "glossary_sha256": "911cec29caadee42634e30a9fadfd25e0e218f981d8f5e41513218e9b6f86575",
   "scope": "Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
@@ -11,7 +11,7 @@
     "projects": 49,
     "demos": 10,
     "help_topics": 143,
-    "source_units": 2278,
+    "source_units": 2352,
     "entries": 291,
     "observed": 273,
     "background": 18,
@@ -28,19 +28,19 @@
       "specialized": 52
     },
     "ambiguous_units": 0,
-    "review_candidates": 69,
+    "review_candidates": 71,
     "unresolved_candidates": 0
   },
   "project_observed_by_origin": {
     "pisot": {
       "external": 4,
-      "field": 34,
+      "field": 37,
       "project": 7,
-      "specialized": 9
+      "specialized": 11
     },
     "fujimoto": {
       "external": 6,
-      "field": 29,
+      "field": 30,
       "project": 7,
       "specialized": 13
     },
@@ -83,7 +83,7 @@
       "external": 1,
       "field": 7,
       "project": 3,
-      "specialized": 4
+      "specialized": 5
     },
     "biz-kit": {
       "external": 4,
@@ -138,12 +138,13 @@
     },
     "langlands": {
       "external": 2,
-      "field": 4
+      "field": 4,
+      "specialized": 1
     },
     "s-adic-pisot": {
-      "external": 1,
-      "field": 4,
-      "specialized": 2
+      "external": 2,
+      "field": 7,
+      "specialized": 3
     },
     "bulb-ford": {
       "field": 1,
@@ -281,9 +282,13 @@
   "project_observed_terms": {
     "pisot": [
       "admission",
+      "axiom",
       "barge-diamond",
+      "carrier",
       "cech",
+      "ci",
       "coincidence-rank",
+      "conformance",
       "covering-degree",
       "cpu-gpu",
       "determinant",
@@ -314,6 +319,7 @@
       "overlap-coincidence",
       "path-sum",
       "pisot-number",
+      "pr",
       "primitivity",
       "proof",
       "psc",
@@ -375,6 +381,7 @@
       "rational",
       "reachable-state",
       "reference-mark",
+      "refinement",
       "residual-error",
       "rigid-folding",
       "satisfiability",
@@ -647,6 +654,7 @@
       "ci",
       "curriculum",
       "diagnostic-tree",
+      "domain-authority",
       "exact-source-revision",
       "gate",
       "maturity",
@@ -858,6 +866,7 @@
     ],
     "langlands": [
       "conformance",
+      "gate",
       "invariant",
       "lean",
       "numerical",
@@ -866,8 +875,13 @@
     ],
     "s-adic-pisot": [
       "admission",
+      "axiom",
+      "conformance",
+      "counterexample",
       "finite-certificate",
       "finite-state",
+      "invariant",
+      "lean",
       "mojo-tool",
       "pisot-number",
       "proof",
@@ -1209,8 +1223,8 @@
       ]
     },
     "admission": {
-      "units": 31,
-      "occurrences": 31,
+      "units": 35,
+      "occurrences": 35,
       "projects": [
         "biz-kit",
         "dispatch-client",
@@ -1231,24 +1245,24 @@
       ],
       "examples": [
         {
+          "unit": "project/fujimoto/claim/5/text",
+          "surface": "admitted",
+          "excerpt": "For a fixed admitted fold word and positive width band [l,u], the rational error enclosure narrows around the attained true absolute maximum Mₜ. The Lean refinement proves aₙ ≤ aₙ₊₁ ≤ Mₜ ≤ bₙ₊₁ ≤ bₙ and bₙ − aₙ ≤ t(1−t)(u−l)/2ⁿ in the fractional model. Equality and overlapping enclosures need separa"
+        },
+        {
+          "unit": "project/fujimoto/claim/6/text",
+          "surface": "refusal",
+          "excerpt": "The checker distinguishes a certified robust optimum, universal refusal, and unresolved comparison with a possible safe witness. A nondominated candidate has no competitor improving one objective without worsening another. An interval overlap is not dominance. Both default 8,524-state catalogues rep"
+        },
+        {
+          "unit": "project/fujimoto/source/width-actual/note",
+          "surface": "refusal",
+          "excerpt": "Actual objective and finite strict acceptance/refusal theorem source."
+        },
+        {
           "unit": "project/ida/boundary",
           "surface": "admission",
           "excerpt": "Formal results concern the specified encoding and its premises; they do not certify the fidelity of a source interpretation or confer juristic authority. Some broader verification gates fail and general admission remains open."
-        },
-        {
-          "unit": "project/ida/claim/2/text",
-          "surface": "admitted",
-          "excerpt": "Separate source bytes, candidate interpretations and normative claims from temporal context and compatibility checking; claims are checked, not silently admitted. The reconciliation kernel is an implemented first boundary, not a completed migration."
-        },
-        {
-          "unit": "project/ida/claim/5/text",
-          "surface": "admission",
-          "excerpt": "The fivefold ruling carrier, structured act targets and contextual judgment records are integrated with typed substitution, guarded projection and bounded admission; the actual-history premises and general source-interpretation transport remain separate obligations."
-        },
-        {
-          "unit": "project/ida/claim/7/text",
-          "surface": "admitted",
-          "excerpt": "A bounded synthetic repayment example distinguishes assertions, authenticated source bytes, conditional assumptions, admitted premises and checked consequences. An authorized human determination is a separate action; general intake and signed decisions remain roadmap work."
         }
       ]
     },
@@ -1325,8 +1339,8 @@
         },
         {
           "unit": "project/school-ops/next",
-          "surface": "assessment equivalence",
-          "excerpt": "Keep draft pilots distinct from reviewed instruction; validate assessment equivalence and readiness before teaching."
+          "surface": "assessment",
+          "excerpt": "Review age suitability, accessibility equivalence, evidence authenticity and private parallel assessment before granting any scope-specific teaching readiness."
         }
       ]
     },
@@ -1462,13 +1476,20 @@
       ]
     },
     "axiom": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 5,
+      "occurrences": 6,
       "projects": [
         "lean-goose",
+        "pisot",
+        "s-adic-pisot",
         "traffic"
       ],
       "examples": [
+        {
+          "unit": "project/pisot/claim/18/text",
+          "surface": "axiom",
+          "excerpt": "The merged audit independently replayed the pinned Best–Peres formalization (slakov/pisot@84f475a9…) for the classical stationary conjecture, without a determinant or alphabet-size restriction. The general spectral endpoint uses five explicit literature inputs; the tagged edit estimate uses four. Bo"
+        },
         {
           "unit": "project/traffic/claim/2/text",
           "surface": "axiom audit",
@@ -1478,6 +1499,11 @@
           "unit": "project/lean-goose/claim/2/text",
           "surface": "axiom",
           "excerpt": "The merged weakening PR reports 232 required Lean theorems, 136 deterministic Quint tests and 126 Python controls at its local acceptance checkpoint. The 24 new theorem obligations had empty transitive axiom closures; finite native/model comparisons have a separate scope."
+        },
+        {
+          "unit": "project/s-adic-pisot/source/variable-ci/label",
+          "surface": "axiom audit",
+          "excerpt": "S-adic main checks and Lean axiom audit"
         }
       ]
     },
@@ -1777,33 +1803,39 @@
       ]
     },
     "carrier": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "biz-kit",
-        "ida"
+        "ida",
+        "pisot"
       ],
       "examples": [
+        {
+          "unit": "project/pisot/claim/19/text",
+          "surface": "carrier",
+          "excerpt": "With the Best–Peres estimate as an explicit hypothesis, normalize the unmatched length of inflated ab/ba by the total Perron length. The upper bound tends to zero; any persistent positive strict overlap would retain a positive fraction. The native candidate aims to produce actual marked occurrence p"
+        },
+        {
+          "unit": "project/pisot/claim/20/text",
+          "surface": "carrier",
+          "excerpt": "For an actual ternary strict carrier with first defect degree three and the stated primitive irreducible Pisot hypotheses, the archived adapter identifies the raw coefficients with the canonical defect and gives D₃N = det(M)D₃, with rank between one and two. The dedicated replay passed. The sector i"
+        },
+        {
+          "unit": "project/pisot/source/c4-degree3-archive/note",
+          "surface": "carrier",
+          "excerpt": "Archived actual strict-carrier result at degree three; no governed promotion."
+        },
         {
           "unit": "project/ida/claim/5/text",
           "surface": "carrier",
           "excerpt": "The fivefold ruling carrier, structured act targets and contextual judgment records are integrated with typed substitution, guarded projection and bounded admission; the actual-history premises and general source-interpretation transport remain separate obligations."
-        },
-        {
-          "unit": "project/biz-kit/claim/2/text",
-          "surface": "carrier",
-          "excerpt": "The pinned AssistantEffects action-body certificate checks the restricted helper/action language, explicit assignments, enablement and complete labelled post-state equality in the specified carrier/model. The earlier selection-boundary certificate is retained as a separate layer."
-        },
-        {
-          "unit": "normalization/guide/20",
-          "surface": "carrier",
-          "excerpt": "Declare the carrier, cutoff or abstraction."
         }
       ]
     },
     "cech": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "pisot"
       ],
@@ -1817,6 +1849,11 @@
           "unit": "project/pisot/claim/11/text",
           "surface": "Čech cohomology",
           "excerpt": "For a ternary PIP substitution with first rational Čech cohomology of dimension three, coincidence rank is not two."
+        },
+        {
+          "unit": "project/pisot/claim/21/text",
+          "surface": "cohomology",
+          "excerpt": "The archived written route identifies the ordinary-hull comparison and its inflation-equivariant graph cohomology obligation. It separates recalled foundation checks from missing candidate source bytes and the fresh source-bound closure. It does not replace the earlier edge-sum endpoint or promote f"
         }
       ]
     },
@@ -1869,8 +1906,8 @@
       ]
     },
     "ci": {
-      "units": 40,
-      "occurrences": 42,
+      "units": 42,
+      "occurrences": 44,
       "projects": [
         "biz-kit",
         "estate",
@@ -1882,12 +1919,23 @@
         "lean-goose",
         "mandelbrot",
         "math-homelab",
+        "pisot",
         "school-ops",
         "spruce-goose",
         "traffic",
         "tui-story"
       ],
       "examples": [
+        {
+          "unit": "project/pisot/source/bp-replay/note",
+          "surface": "workflow",
+          "excerpt": "Both repository consultation and independent upstream replay jobs succeeded on the workflow-only head; this is not a native proof-bank promotion."
+        },
+        {
+          "unit": "project/pisot/source/c4-degree3-replay/note",
+          "surface": "workflow",
+          "excerpt": "Dedicated exact PR-head archived replay succeeded; no claim that every separate PR workflow succeeded."
+        },
         {
           "unit": "project/fujimoto/claim/3/text",
           "surface": "workflow",
@@ -1897,16 +1945,6 @@
           "unit": "project/traffic/claim/3/text",
           "surface": "workflows",
           "excerpt": "The named Formal acceptance and Finite BML acceptance workflows passed for inspected main."
-        },
-        {
-          "unit": "project/traffic/source/formal-run/note",
-          "surface": "workflow",
-          "excerpt": "Named push workflow at inspected main."
-        },
-        {
-          "unit": "project/traffic/source/finite-run/note",
-          "surface": "workflow",
-          "excerpt": "Named push workflow at inspected main."
         }
       ]
     },
@@ -1939,7 +1977,7 @@
         {
           "unit": "project/pisot/boundary",
           "surface": "coincidence-rank",
-          "excerpt": "The general Pisot substitution conjecture, universal balanced-overlap completion, general C4 and coincidence-rank consequences remain open. The family result is source-bound and not a claim of peer-reviewed publication. The inspected main revision had queued research checks."
+          "excerpt": "The source-replayed Best–Peres manuscript is an external resolution candidate under named literature inputs; independent human validation remains outstanding. Native universal proof gates, general C4, actual-source realization and coincidence-rank consequences are not promoted. The historical family"
         },
         {
           "unit": "project/pisot/claim/10/title",
@@ -1978,8 +2016,8 @@
       ]
     },
     "conformance": {
-      "units": 29,
-      "occurrences": 30,
+      "units": 34,
+      "occurrences": 36,
       "projects": [
         "biz-kit",
         "estate",
@@ -1990,11 +2028,18 @@
         "lean-goose",
         "lean-rust",
         "llm-kernel",
+        "pisot",
+        "s-adic-pisot",
         "spruce-goose",
         "tclmesh",
         "traffic"
       ],
       "examples": [
+        {
+          "unit": "project/pisot/source/bp-audit/note",
+          "surface": "correspondence",
+          "excerpt": "Merged audit: external statement, exact source replay, explicit literature inputs and conditional native correspondence."
+        },
         {
           "unit": "project/traffic/claim/2/title",
           "surface": "implementation correspondence",
@@ -2009,11 +2054,6 @@
           "unit": "project/ida/next",
           "surface": "correspondence",
           "excerpt": "Complete the source-to-interpretation and history-to-observation correspondence, the finite-preorder interpretation counting obligations, and the remaining bounded-to-general case workbench gates."
-        },
-        {
-          "unit": "project/lean-goose/next",
-          "surface": "correspondence",
-          "excerpt": "Extend the typed substitution and reduction correspondence without equating finite conformance with a full Lean kernel migration."
         }
       ]
     },
@@ -2137,13 +2177,14 @@
       ]
     },
     "counterexample": {
-      "units": 14,
-      "occurrences": 14,
+      "units": 16,
+      "occurrences": 16,
       "projects": [
         "arithmetic-bicycle",
         "biz-kit",
         "ida",
         "math-homelab",
+        "s-adic-pisot",
         "spruce-goose",
         "tiling",
         "vizing-support"
@@ -2172,8 +2213,8 @@
       ]
     },
     "coupon": {
-      "units": 16,
-      "occurrences": 16,
+      "units": 15,
+      "occurrences": 15,
       "projects": [
         "fujimoto"
       ],
@@ -2184,11 +2225,6 @@
           "excerpt": "No physical accuracy data, structural safety, continuous foldability or global nonintersection claim. The coupon experiment is proposed; the calibration conclusions are conditional mathematical bounds."
         },
         {
-          "unit": "project/fujimoto/next",
-          "surface": "paper coupons",
-          "excerpt": "Connect exact overlap constraints to global layering certificates, then validate modeled tolerances against matched paper coupons."
-        },
-        {
           "unit": "project/fujimoto/overview/3",
           "surface": "specimens",
           "excerpt": "A manufacturing calibration model tracks additive mark residuals through finite fold sequences. The paper-motif lab compares nonstructural 7-, 9-, 12- and 30-sided specimens; its source-bound local witness is not a motion simulation or proof of global folding."
@@ -2197,6 +2233,11 @@
           "unit": "index/43.12/description",
           "surface": "specimens",
           "excerpt": "Reused nonstructural paper-motif explorer and printable specimens."
+        },
+        {
+          "unit": "help/motif-view/title",
+          "surface": "Specimen",
+          "excerpt": "Specimen view"
         }
       ]
     },
@@ -2574,8 +2615,8 @@
       ]
     },
     "determinant": {
-      "units": 13,
-      "occurrences": 13,
+      "units": 15,
+      "occurrences": 15,
       "projects": [
         "pisot"
       ],
@@ -2586,11 +2627,6 @@
           "excerpt": "Exact symbolic and geometric methods for the spectral behavior of substitution systems, with particular attention to non-unimodular families."
         },
         {
-          "unit": "project/pisot/next",
-          "surface": "nonunit",
-          "excerpt": "Extend the original-occurrence completion and spectral-transfer arguments while retaining nonunit and actual-hull hypotheses."
-        },
-        {
           "unit": "project/pisot/claim/4/title",
           "surface": "determinant",
           "excerpt": "Pure discrete tiling spectrum at higher determinant"
@@ -2599,6 +2635,11 @@
           "unit": "project/pisot/claim/5/text",
           "surface": "determinant",
           "excerpt": "Every canonical swap-seed overlap in determinant-two Class D reaches integral offset zero."
+        },
+        {
+          "unit": "project/pisot/claim/10/title",
+          "surface": "Nonunit",
+          "excerpt": "Nonunit coincidence-rank-two exclusion"
         }
       ]
     },
@@ -2656,8 +2697,8 @@
       ]
     },
     "domain-authority": {
-      "units": 62,
-      "occurrences": 63,
+      "units": 63,
+      "occurrences": 64,
       "projects": [
         "biz-kit",
         "chord-diagram-symbols",
@@ -2670,6 +2711,7 @@
         "lean-ocaml",
         "math-homelab",
         "objective-review",
+        "school-ops",
         "semantic-oracle",
         "senad-multisig",
         "sprucegoose-platform",
@@ -3174,8 +3216,8 @@
       ]
     },
     "finite-certificate": {
-      "units": 58,
-      "occurrences": 59,
+      "units": 63,
+      "occurrences": 64,
       "projects": [
         "biz-kit",
         "bulb-ford",
@@ -3195,6 +3237,11 @@
       ],
       "examples": [
         {
+          "unit": "project/pisot/next",
+          "surface": "certificates",
+          "excerpt": "Bind the conditional tagged edit estimate to actual occurrence histories and native hereditary productivity, then extract independently replayable first-hit certificates; retain separate geometry, C4 and nonstationary obligations."
+        },
+        {
           "unit": "project/pisot/overview/1",
           "surface": "certificates",
           "excerpt": "Replace each letter in a word by a fixed finite word, then repeat. The research asks when the resulting sequences have a regular spectral structure, and uses exact overlap certificates to connect the words to that structure."
@@ -3205,14 +3252,9 @@
           "excerpt": "Every strict integral typed source in the upper chamber reaches y/y zero for n ≥ 7; 70 smaller members have complete seed certificates."
         },
         {
-          "unit": "project/fujimoto/next",
+          "unit": "project/pisot/claim/19/text",
           "surface": "certificates",
-          "excerpt": "Connect exact overlap constraints to global layering certificates, then validate modeled tolerances against matched paper coupons."
-        },
-        {
-          "unit": "project/traffic/overview/3",
-          "surface": "certificates",
-          "excerpt": "The work combines Lean theorems about conservation, blocker cycles and finite recurrence certificates with exact Python-to-Lean trace comparisons. More difficult asymptotic probability and density questions remain separate."
+          "excerpt": "With the Best–Peres estimate as an explicit hypothesis, normalize the unmatched length of inflated ab/ba by the total Perron length. The upper bound tends to zero; any persistent positive strict overlap would retain a positive fraction. The native candidate aims to produce actual marked occurrence p"
         }
       ]
     },
@@ -3454,8 +3496,8 @@
       ]
     },
     "formal-verification": {
-      "units": 15,
-      "occurrences": 15,
+      "units": 16,
+      "occurrences": 16,
       "projects": [
         "estate",
         "euler-powers",
@@ -3470,6 +3512,11 @@
           "excerpt": "Source-bound formal evidence"
         },
         {
+          "unit": "project/pisot/claim/18/text",
+          "surface": "formalization",
+          "excerpt": "The merged audit independently replayed the pinned Best–Peres formalization (slakov/pisot@84f475a9…) for the classical stationary conjecture, without a determinant or alphabet-size restriction. The general spectral endpoint uses five explicit literature inputs; the tagged edit estimate uses four. Bo"
+        },
+        {
           "unit": "project/ida/claim/9/text",
           "surface": "formalization",
           "excerpt": "The contextual-admission and algebra/judgment workflows passed at inspected main. The broader formalization pipeline did not pass, so the passing lanes are not represented as whole-estate acceptance."
@@ -3478,11 +3525,6 @@
           "unit": "project/ida/source/pipeline-run/label",
           "surface": "Formalization",
           "excerpt": "Formalization pipeline"
-        },
-        {
-          "unit": "project/ida/source/categorical-layer/label",
-          "surface": "formalization",
-          "excerpt": "Categorical formalization"
         }
       ]
     },
@@ -3549,14 +3591,15 @@
       ]
     },
     "gate": {
-      "units": 42,
-      "occurrences": 42,
+      "units": 49,
+      "occurrences": 49,
       "projects": [
         "biz-kit",
         "crypto-composer",
         "estate",
         "hawala",
         "ida",
+        "langlands",
         "lean-goose",
         "llm-kernel",
         "mandelbrot",
@@ -3576,6 +3619,11 @@
       ],
       "examples": [
         {
+          "unit": "project/pisot/boundary",
+          "surface": "gates",
+          "excerpt": "The source-replayed Best–Peres manuscript is an external resolution candidate under named literature inputs; independent human validation remains outstanding. Native universal proof gates, general C4, actual-source realization and coincidence-rank consequences are not promoted. The historical family"
+        },
+        {
           "unit": "project/pisot/claim/2/text",
           "surface": "gate",
           "excerpt": "The recorded isolated canonical-measure gate built 87 project modules and passed 12 audit fixtures. Independent human mathematical review remains pending; the historical receipt is not a fresh replay of today's entire tree."
@@ -3586,14 +3634,9 @@
           "excerpt": "The current source describes a locally kernel-checked path-sum comparison and inflation-equivariant identification, retaining placed primitivity, expansion and bijective inflation. The preceding H4 hosted replay passed; the continuation remains outside governed promotion."
         },
         {
-          "unit": "project/pisot/source/h4/note",
-          "surface": "promotion",
-          "excerpt": "Current continuation and remaining promotion boundary."
-        },
-        {
-          "unit": "project/traffic/highlight",
+          "unit": "project/pisot/claim/22/title",
           "surface": "gates",
-          "excerpt": "In a complete traffic net with fair gates, a state is permanently gridlocked exactly when every car has an occupied next cell."
+          "excerpt": "Native family range and integration gates"
         }
       ]
     },
@@ -3642,8 +3685,8 @@
       ]
     },
     "git-object": {
-      "units": 21,
-      "occurrences": 21,
+      "units": 20,
+      "occurrences": 20,
       "projects": [
         "fujimoto",
         "isnad-graph",
@@ -3654,11 +3697,6 @@
         "workflo"
       ],
       "examples": [
-        {
-          "unit": "project/pisot/boundary",
-          "surface": "revision",
-          "excerpt": "The general Pisot substitution conjecture, universal balanced-overlap completion, general C4 and coincidence-rank consequences remain open. The family result is source-bound and not a claim of peer-reviewed publication. The inspected main revision had queued research checks."
-        },
         {
           "unit": "project/pisot/source/family-reviewed/note",
           "surface": "blob",
@@ -3673,6 +3711,11 @@
           "unit": "project/fujimoto/claim/2/text",
           "surface": "revision",
           "excerpt": "The laboratory's 96 reference cases span four polygon counts, three radius ratios, four angle presets and two handednesses. Its dedicated replay and browser jobs passed at the lab integration revision."
+        },
+        {
+          "unit": "project/fujimoto/claim/3/text",
+          "surface": "revision",
+          "excerpt": "The named Lean workflow completed successfully at the inspected main revision."
         }
       ]
     },
@@ -3707,8 +3750,8 @@
       ]
     },
     "graph": {
-      "units": 81,
-      "occurrences": 86,
+      "units": 82,
+      "occurrences": 87,
       "projects": [
         "cartesian-support-rank",
         "chord-diagram-symbols",
@@ -3730,6 +3773,11 @@
       ],
       "examples": [
         {
+          "unit": "project/pisot/claim/21/text",
+          "surface": "graph",
+          "excerpt": "The archived written route identifies the ordinary-hull comparison and its inflation-equivariant graph cohomology obligation. It separates recalled foundation checks from missing candidate source bytes and the fresh source-bound closure. It does not replace the earlier edge-sum endpoint or promote f"
+        },
+        {
           "unit": "project/finite-kernels/overview/2",
           "surface": "graphs",
           "excerpt": "The shared primitives also cover matrices, automata, graphs and substitution operations. Their consumers include exact dynamics and substitution research."
@@ -3743,11 +3791,6 @@
           "unit": "project/math-vizops/overview/3",
           "surface": "graph",
           "excerpt": "The separate wake viewer retains the vendored rational-dynamics table. Both surfaces use numerical Mandelbrot backdrops; the atlas also displays traced positions and graph layouts."
-        },
-        {
-          "unit": "project/math-vizops/claim/2/text",
-          "surface": "graphs",
-          "excerpt": "The atlas reads the emitted counts, catalogues, kneading, tunings, graphs, density and incidence; the names are crosswalk-bound and the traced placements are numerical. The torus bundle remains diagnostic."
         }
       ]
     },
@@ -4090,8 +4133,8 @@
       ]
     },
     "inflation": {
-      "units": 1,
-      "occurrences": 3,
+      "units": 2,
+      "occurrences": 4,
       "projects": [
         "pisot"
       ],
@@ -4100,6 +4143,11 @@
           "unit": "project/pisot/claim/3/text",
           "surface": "inflation-equivariant",
           "excerpt": "The current source describes a locally kernel-checked path-sum comparison and inflation-equivariant identification, retaining placed primitivity, expansion and bijective inflation. The preceding H4 hosted replay passed; the continuation remains outside governed promotion."
+        },
+        {
+          "unit": "project/pisot/claim/21/text",
+          "surface": "inflation-equivariant",
+          "excerpt": "The archived written route identifies the ordinary-hull comparison and its inflation-equivariant graph cohomology obligation. It separates recalled foundation checks from missing candidate source bytes and the fresh source-bound closure. It does not replace the earlier edge-sum endpoint or promote f"
         }
       ]
     },
@@ -4152,8 +4200,8 @@
       ]
     },
     "invariant": {
-      "units": 12,
-      "occurrences": 12,
+      "units": 13,
+      "occurrences": 13,
       "projects": [
         "estate",
         "finite-kernels",
@@ -4162,6 +4210,7 @@
         "ida",
         "langlands",
         "pisot",
+        "s-adic-pisot",
         "traffic"
       ],
       "examples": [
@@ -4475,8 +4524,8 @@
       ]
     },
     "lean": {
-      "units": 75,
-      "occurrences": 77,
+      "units": 92,
+      "occurrences": 94,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -4499,6 +4548,7 @@
         "llm-kernel",
         "novelty-lab",
         "pisot",
+        "s-adic-pisot",
         "tclmesh",
         "traffic"
       ],
@@ -4514,20 +4564,20 @@
           "excerpt": "Lean 4"
         },
         {
+          "unit": "project/pisot/claim/22/text",
+          "surface": "Lean",
+          "excerpt": "The independently developed literal family remains stated at k ≥ 2 in the reviewed theorem register. The k ≥ 1 extension is a draft PR and is not yet a replacement endpoint. A main-wide research-check run had a failed Lean job; reruns were pending at this review, separately from the successful exter"
+        },
+        {
           "unit": "project/pisot/source/h4-run/note",
           "surface": "Lean",
           "excerpt": "Fresh Lean candidate and Mojo-first finite calibration succeeded on this predecessor."
-        },
-        {
-          "unit": "project/fujimoto/overview/2",
-          "surface": "Lean",
-          "excerpt": "The research formalizes constructions from Shuzo Fujimoto's folding work in Lean and Mathlib: division, contraction methods, exact rational reachability, polygon geometry and local twist-fold conditions. The arithmetic and geometry have distinct hypotheses."
         }
       ]
     },
     "literal-family": {
-      "units": 7,
-      "occurrences": 8,
+      "units": 9,
+      "occurrences": 10,
       "projects": [
         "pisot"
       ],
@@ -4543,14 +4593,14 @@
           "excerpt": "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
         },
         {
-          "unit": "index/41.11/title",
-          "surface": "Literal substitution",
-          "excerpt": "Literal substitution explorer"
+          "unit": "project/pisot/claim/22/text",
+          "surface": "literal family",
+          "excerpt": "The independently developed literal family remains stated at k ≥ 2 in the reviewed theorem register. The k ≥ 1 extension is a draft PR and is not yet a replacement endpoint. A main-wide research-check run had a failed Lean job; reruns were pending at this review, separately from the successful exter"
         },
         {
-          "unit": "help/poster-substitution/title",
-          "surface": "Literal substitution",
-          "excerpt": "Literal substitution"
+          "unit": "project/pisot/source/k1-extension-pr/label",
+          "surface": "literal family",
+          "excerpt": "Proposed extension of the literal family to k ≥ 1"
         }
       ]
     },
@@ -5201,16 +5251,16 @@
       ]
     },
     "occurrence": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "pisot"
       ],
       "examples": [
         {
           "unit": "project/pisot/next",
-          "surface": "original-occurrence",
-          "excerpt": "Extend the original-occurrence completion and spectral-transfer arguments while retaining nonunit and actual-hull hypotheses."
+          "surface": "actual occurrence",
+          "excerpt": "Bind the conditional tagged edit estimate to actual occurrence histories and native hereditary productivity, then extract independently replayable first-hit certificates; retain separate geometry, C4 and nonstationary obligations."
         },
         {
           "unit": "project/pisot/overview/2",
@@ -5223,9 +5273,9 @@
           "excerpt": "Finite occurrence path lifting"
         },
         {
-          "unit": "project/pisot/source/psc-occurrence-path-lift/label",
-          "surface": "occurrence",
-          "excerpt": "Finite occurrence path lifting"
+          "unit": "project/pisot/claim/19/text",
+          "surface": "actual marked occurrence",
+          "excerpt": "With the Best–Peres estimate as an explicit hypothesis, normalize the unmatched length of inflated ab/ba by the total Perron length. The upper bound tends to zero; any persistent positive strict overlap would retain a positive fraction. The native candidate aims to produce actual marked occurrence p"
         }
       ]
     },
@@ -5345,17 +5395,12 @@
       ]
     },
     "overlap-coincidence": {
-      "units": 10,
-      "occurrences": 10,
+      "units": 11,
+      "occurrences": 11,
       "projects": [
         "pisot"
       ],
       "examples": [
-        {
-          "unit": "project/pisot/boundary",
-          "surface": "balanced-overlap",
-          "excerpt": "The general Pisot substitution conjecture, universal balanced-overlap completion, general C4 and coincidence-rank consequences remain open. The family result is source-bound and not a claim of peer-reviewed publication. The inspected main revision had queued research checks."
-        },
         {
           "unit": "project/pisot/overview/1",
           "surface": "overlap",
@@ -5370,6 +5415,11 @@
           "unit": "project/pisot/claim/5/text",
           "surface": "overlap",
           "excerpt": "Every canonical swap-seed overlap in determinant-two Class D reaches integral offset zero."
+        },
+        {
+          "unit": "project/pisot/claim/8/text",
+          "surface": "overlap",
+          "excerpt": "Every canonical swap-seed overlap reaches zero in the certified Class B sectors."
         }
       ]
     },
@@ -5508,8 +5558,8 @@
       ]
     },
     "pisot-number": {
-      "units": 13,
-      "occurrences": 13,
+      "units": 14,
+      "occurrences": 14,
       "projects": [
         "pisot",
         "pisot-vijayaraghavan",
@@ -5522,19 +5572,19 @@
           "excerpt": "All primitive irreducible Pisot Class C members with gaps 1–5 have canonical seed-domain boundary hitting."
         },
         {
+          "unit": "project/pisot/claim/18/text",
+          "surface": "pisot",
+          "excerpt": "The merged audit independently replayed the pinned Best–Peres formalization (slakov/pisot@84f475a9…) for the classical stationary conjecture, without a determinant or alphabet-size restriction. The general spectral endpoint uses five explicit literature inputs; the tagged edit estimate uses four. Bo"
+        },
+        {
+          "unit": "project/pisot/claim/20/text",
+          "surface": "Pisot",
+          "excerpt": "For an actual ternary strict carrier with first defect degree three and the stated primitive irreducible Pisot hypotheses, the archived adapter identifies the raw coefficients with the canonical defect and gives D₃N = det(M)D₃, with rank between one and two. The dedicated replay passed. The sector i"
+        },
+        {
           "unit": "project/pisot-vijayaraghavan/title",
           "surface": "Pisot",
           "excerpt": "Pisot–Vijayaraghavan problem"
-        },
-        {
-          "unit": "project/pisot-vijayaraghavan/highlight",
-          "surface": "Pisot",
-          "excerpt": "If an eventually positive integer sequence has ratios tending to α > 1 and adjacent two-by-two determinant defects bounded by a strictly smaller exponential rate than αⁿ, then α is Pisot."
-        },
-        {
-          "unit": "project/pisot-vijayaraghavan/contribution",
-          "surface": "Pisot",
-          "excerpt": "Conditional Pisot theorem under exponential defect"
         }
       ]
     },
@@ -5675,33 +5725,34 @@
       ]
     },
     "pr": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 8,
+      "occurrences": 10,
       "projects": [
         "ida",
         "lean-goose",
+        "pisot",
         "school-ops"
       ],
       "examples": [
         {
-          "unit": "project/ida/claim/10/text",
+          "unit": "project/pisot/claim/19/text",
           "surface": "PR",
-          "excerpt": "A public draft develops finite-poset model counts and determining-set criteria. The PR reports bounded Python controls but specifies unresolved general proof and exact-head verification obligations."
+          "excerpt": "With the Best–Peres estimate as an explicit hypothesis, normalize the unmatched length of inflated ab/ba by the total Perron length. The upper bound tends to zero; any persistent positive strict overlap would retain a positive fraction. The native candidate aims to produce actual marked occurrence p"
         },
         {
-          "unit": "project/ida/source/draft-pr/note",
-          "surface": "Draft PR",
-          "excerpt": "Draft PR; no general verified-claim promotion."
+          "unit": "project/pisot/claim/22/text",
+          "surface": "draft PR",
+          "excerpt": "The independently developed literal family remains stated at k ≥ 2 in the reviewed theorem register. The k ≥ 1 extension is a draft PR and is not yet a replacement endpoint. A main-wide research-check run had a failed Lean job; reruns were pending at this review, separately from the successful exter"
         },
         {
-          "unit": "project/lean-goose/claim/2/text",
+          "unit": "project/pisot/source/bp-native-replay/note",
           "surface": "PR",
-          "excerpt": "The merged weakening PR reports 232 required Lean theorems, 136 deterministic Quint tests and 126 Python controls at its local acceptance checkpoint. The 24 new theorem obligations had empty transitive axiom closures; finite native/model comparisons have a separate scope."
+          "excerpt": "The dedicated PR-head candidate replay succeeded; the PR remained open and other checks were in progress."
         },
         {
-          "unit": "project/school-ops/claim/4/text",
+          "unit": "project/pisot/source/c4-degree3-replay/note",
           "surface": "PR",
-          "excerpt": "The public Grade 5 astronomy PR records an earlier successful exercise-bank run but a reconciled head still needing fresh CI and approval. It is not a teaching-ready record."
+          "excerpt": "Dedicated exact PR-head archived replay succeeded; no claim that every separate PR workflow succeeded."
         }
       ]
     },
@@ -5751,8 +5802,8 @@
       ]
     },
     "primitivity": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "pisot"
       ],
@@ -5766,6 +5817,11 @@
           "unit": "project/pisot/claim/9/text",
           "surface": "primitive",
           "excerpt": "All primitive irreducible Pisot Class C members with gaps 1–5 have canonical seed-domain boundary hitting."
+        },
+        {
+          "unit": "project/pisot/claim/20/text",
+          "surface": "primitive",
+          "excerpt": "For an actual ternary strict carrier with first defect degree three and the stated primitive irreducible Pisot hypotheses, the archived adapter identifies the raw coefficients with the canonical defect and gives D₃N = det(M)D₃, with rank between one and two. The dedicated replay passed. The sector i"
         }
       ]
     },
@@ -5794,8 +5850,8 @@
       ]
     },
     "proof": {
-      "units": 191,
-      "occurrences": 216,
+      "units": 201,
+      "occurrences": 226,
       "projects": [
         "arithmetic-bicycle",
         "biz-kit",
@@ -5840,7 +5896,12 @@
         {
           "unit": "project/pisot/scope_note",
           "surface": "theorem",
-          "excerpt": "Family-specific theorem; the general conjecture remains open."
+          "excerpt": "Native family-specific theorem; the external stationary resolution candidate is separately audited under explicit literature inputs."
+        },
+        {
+          "unit": "project/pisot/boundary",
+          "surface": "proof",
+          "excerpt": "The source-replayed Best–Peres manuscript is an external resolution candidate under named literature inputs; independent human validation remains outstanding. Native universal proof gates, general C4, actual-source realization and coincidence-rank consequences are not promoted. The historical family"
         },
         {
           "unit": "project/pisot/overview/2",
@@ -5851,11 +5912,6 @@
           "unit": "project/pisot/claim/1/text",
           "surface": "proof",
           "excerpt": "The canonical-measure proof identifies every invariant Borel probability on the actual two-sided legal shift with wordMeasure, then transports the eigenvector-span result. This is the stated family, not the general conjecture."
-        },
-        {
-          "unit": "project/pisot/source/family/note",
-          "surface": "Theorem",
-          "excerpt": "Theorem scope and construction."
         }
       ]
     },
@@ -5911,8 +5967,8 @@
       ]
     },
     "psc": {
-      "units": 7,
-      "occurrences": 7,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "math-vizops",
         "pisot"
@@ -5924,11 +5980,6 @@
           "excerpt": "Pisot substitution conjecture"
         },
         {
-          "unit": "project/pisot/boundary",
-          "surface": "Pisot substitution conjecture",
-          "excerpt": "The general Pisot substitution conjecture, universal balanced-overlap completion, general C4 and coincidence-rank consequences remain open. The family result is source-bound and not a claim of peer-reviewed publication. The inspected main revision had queued research checks."
-        },
-        {
           "unit": "project/pisot/source/family-reviewed/note",
           "surface": "PSC",
           "excerpt": "Identical source blob at reviewed PSC main; prior pin retained."
@@ -5937,12 +5988,17 @@
           "unit": "project/pisot/source/h4-reviewed/note",
           "surface": "PSC",
           "excerpt": "Identical source blob at reviewed PSC main; prior pin retained."
+        },
+        {
+          "unit": "project/math-vizops/source/torus/note",
+          "surface": "PSC",
+          "excerpt": "Presentation of the PSC diagnostic evidence bundle."
         }
       ]
     },
     "psc-c4": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "pisot"
       ],
@@ -5950,7 +6006,17 @@
         {
           "unit": "project/pisot/boundary",
           "surface": "general C4",
-          "excerpt": "The general Pisot substitution conjecture, universal balanced-overlap completion, general C4 and coincidence-rank consequences remain open. The family result is source-bound and not a claim of peer-reviewed publication. The inspected main revision had queued research checks."
+          "excerpt": "The source-replayed Best–Peres manuscript is an external resolution candidate under named literature inputs; independent human validation remains outstanding. Native universal proof gates, general C4, actual-source realization and coincidence-rank consequences are not promoted. The historical family"
+        },
+        {
+          "unit": "project/pisot/next",
+          "surface": "C4",
+          "excerpt": "Bind the conditional tagged edit estimate to actual occurrence histories and native hereditary productivity, then extract independently replayable first-hit certificates; retain separate geometry, C4 and nonstationary obligations."
+        },
+        {
+          "unit": "project/pisot/claim/20/text",
+          "surface": "general C4",
+          "excerpt": "For an actual ternary strict carrier with first defect degree three and the stated primitive irreducible Pisot hypotheses, the archived adapter identifies the raw coefficients with the canonical defect and gives D₃N = det(M)D₃, with rank between one and two. The dedicated replay passed. The sector i"
         },
         {
           "unit": "normalization/pisot/limit",
@@ -5960,8 +6026,8 @@
       ]
     },
     "psc-h4": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 10,
+      "occurrences": 10,
       "projects": [
         "pisot"
       ],
@@ -5982,9 +6048,9 @@
           "excerpt": "The current source describes a locally kernel-checked path-sum comparison and inflation-equivariant identification, retaining placed primitivity, expansion and bijective inflation. The preceding H4 hosted replay passed; the continuation remains outside governed promotion."
         },
         {
-          "unit": "project/pisot/source/h4/label",
+          "unit": "project/pisot/claim/21/title",
           "surface": "H4",
-          "excerpt": "H4 exact path-aligned comparison"
+          "excerpt": "H4 ordinary-hull checkpoint"
         }
       ]
     },
@@ -6013,8 +6079,8 @@
       ]
     },
     "python-tool": {
-      "units": 22,
-      "occurrences": 23,
+      "units": 24,
+      "occurrences": 25,
       "projects": [
         "estate",
         "euler-powers",
@@ -6367,8 +6433,8 @@
       ]
     },
     "readiness": {
-      "units": 8,
-      "occurrences": 9,
+      "units": 10,
+      "occurrences": 10,
       "projects": [
         "school-ops"
       ],
@@ -6385,8 +6451,8 @@
         },
         {
           "unit": "project/school-ops/next",
-          "surface": "reviewed instruction",
-          "excerpt": "Keep draft pilots distinct from reviewed instruction; validate assessment equivalence and readiness before teaching."
+          "surface": "readiness",
+          "excerpt": "Review age suitability, accessibility equivalence, evidence authenticity and private parallel assessment before granting any scope-specific teaching readiness."
         },
         {
           "unit": "project/school-ops/overview/2",
@@ -6396,8 +6462,8 @@
       ]
     },
     "receipt": {
-      "units": 13,
-      "occurrences": 13,
+      "units": 15,
+      "occurrences": 15,
       "projects": [
         "biz-kit",
         "estate",
@@ -6416,19 +6482,19 @@
           "excerpt": "The recorded isolated canonical-measure gate built 87 project modules and passed 12 audit fixtures. Independent human mathematical review remains pending; the historical receipt is not a fresh replay of today's entire tree."
         },
         {
+          "unit": "project/pisot/claim/22/text",
+          "surface": "receipts",
+          "excerpt": "The independently developed literal family remains stated at k ≥ 2 in the reviewed theorem register. The k ≥ 1 extension is a draft PR and is not yet a replacement endpoint. A main-wide research-check run had a failed Lean job; reruns were pending at this review, separately from the successful exter"
+        },
+        {
           "unit": "project/pisot/source/integration/note",
           "surface": "historical receipt",
           "excerpt": "Separates the historical receipt from integration verification."
         },
         {
-          "unit": "project/euler-powers/overview/2",
+          "unit": "project/pisot/source/h4-ordinary-checkpoint/note",
           "surface": "receipt",
-          "excerpt": "Native arbitrary-precision arithmetic, independent Python enumeration and Lean plan/receipt checks distinguish actual coverage from a proposed plan."
-        },
-        {
-          "unit": "project/vizing-domination/claim/2/text",
-          "surface": "receipts",
-          "excerpt": "The authoritative 491-entry historical census is unavailable in the inspected source; selected search receipts do not settle the full strict square-surplus target."
+          "excerpt": "Written H4 comparison and remaining source-bound closure obligations; not a new whole-hull kernel receipt."
         }
       ]
     },
@@ -6457,10 +6523,11 @@
       ]
     },
     "refinement": {
-      "units": 7,
-      "occurrences": 7,
+      "units": 11,
+      "occurrences": 11,
       "projects": [
         "biz-kit",
+        "fujimoto",
         "lean-goose",
         "mandelbrot",
         "spruce-goose",
@@ -6468,24 +6535,24 @@
       ],
       "examples": [
         {
-          "unit": "project/mandelbrot/claim/1/title",
+          "unit": "project/fujimoto/claim/5/text",
           "surface": "refinement",
-          "excerpt": "Exact algebraic type refinement"
+          "excerpt": "For a fixed admitted fold word and positive width band [l,u], the rational error enclosure narrows around the attained true absolute maximum Mₜ. The Lean refinement proves aₙ ≤ aₙ₊₁ ≤ Mₜ ≤ bₙ₊₁ ≤ bₙ and bₙ − aₙ ≤ t(1−t)(u−l)/2ⁿ in the fractional model. Equality and overlapping enclosures need separa"
         },
         {
-          "unit": "project/lean-goose/overview/3",
+          "unit": "project/fujimoto/source/width-refinement/label",
           "surface": "refinement",
-          "excerpt": "The recent context-weakening proof transports exact inference and sort judgments through dependent binder insertions. Finite runtime/model replays complement the formal results; they do not turn the whole checker into a proven refinement."
+          "excerpt": "Correlated-width interval refinement"
         },
         {
-          "unit": "project/spruce-goose/claim/2/text",
-          "surface": "refinement proof",
-          "excerpt": "The check workflow passed at inspected main. This named gate is not an unbounded solver or refinement proof."
+          "unit": "project/fujimoto/source/width-refinement-lean/label",
+          "surface": "refinement",
+          "excerpt": "Lean refinement and nested enclosure"
         },
         {
-          "unit": "project/biz-kit/boundary",
-          "surface": "runtime refinement",
-          "excerpt": "The certificate is for a closed two-person, two-workspace, two-task model with nonnegative unbounded counters. No general Quint semantics, full runtime refinement, operational approval, real financial settlement or production deployment is claimed. Other inspected platform gates were failing or pend"
+          "unit": "project/fujimoto/source/width-refinement-ci/note",
+          "surface": "refinement",
+          "excerpt": "Six hosted jobs passed, including both 8,524-state default catalogues and refinement controls."
         }
       ]
     },
@@ -6846,8 +6913,8 @@
       ]
     },
     "seeded-form": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 8,
+      "occurrences": 8,
       "projects": [
         "school-ops"
       ],
@@ -7138,8 +7205,8 @@
       ]
     },
     "source-bound": {
-      "units": 26,
-      "occurrences": 26,
+      "units": 27,
+      "occurrences": 27,
       "projects": [
         "biz-kit",
         "bulb-ford",
@@ -7157,24 +7224,24 @@
       ],
       "examples": [
         {
-          "unit": "project/pisot/boundary",
-          "surface": "source-bound",
-          "excerpt": "The general Pisot substitution conjecture, universal balanced-overlap completion, general C4 and coincidence-rank consequences remain open. The family result is source-bound and not a claim of peer-reviewed publication. The inspected main revision had queued research checks."
-        },
-        {
           "unit": "project/pisot/claim/2/title",
           "surface": "Source-bound",
           "excerpt": "Source-bound formal evidence"
         },
         {
+          "unit": "project/pisot/claim/21/text",
+          "surface": "source-bound",
+          "excerpt": "The archived written route identifies the ordinary-hull comparison and its inflation-equivariant graph cohomology obligation. It separates recalled foundation checks from missing candidate source bytes and the fresh source-bound closure. It does not replace the earlier edge-sum endpoint or promote f"
+        },
+        {
+          "unit": "project/pisot/source/h4-ordinary-checkpoint/note",
+          "surface": "source-bound",
+          "excerpt": "Written H4 comparison and remaining source-bound closure obligations; not a new whole-hull kernel receipt."
+        },
+        {
           "unit": "project/fujimoto/overview/3",
           "surface": "source-bound",
           "excerpt": "A manufacturing calibration model tracks additive mark residuals through finite fold sequences. The paper-motif lab compares nonstructural 7-, 9-, 12- and 30-sided specimens; its source-bound local witness is not a motion simulation or proof of global folding."
-        },
-        {
-          "unit": "project/ida/overview/2",
-          "surface": "source-bound",
-          "excerpt": "The programme formalizes Ḥanbalī uṣūl al-fiqh (principles of jurisprudence) as a source-bound, typed reasoning system. Its core distinguishes pinned textual occurrences, candidate interpretations, admissible evidence, deterministic inference and generated views."
         }
       ]
     },
@@ -7586,17 +7653,12 @@
       ]
     },
     "tiling-hull": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "pisot"
       ],
       "examples": [
-        {
-          "unit": "project/pisot/next",
-          "surface": "actual-hull",
-          "excerpt": "Extend the original-occurrence completion and spectral-transfer arguments while retaining nonunit and actual-hull hypotheses."
-        },
         {
           "unit": "project/pisot/overview/3",
           "surface": "ordinary-hull",
@@ -7606,6 +7668,16 @@
           "unit": "project/pisot/claim/10/text",
           "surface": "hull",
           "excerpt": "Under actual ternary hull and PisotData hypotheses, rank two forces absolute determinant one."
+        },
+        {
+          "unit": "project/pisot/claim/21/title",
+          "surface": "ordinary-hull",
+          "excerpt": "H4 ordinary-hull checkpoint"
+        },
+        {
+          "unit": "project/pisot/claim/21/text",
+          "surface": "ordinary-hull",
+          "excerpt": "The archived written route identifies the ordinary-hull comparison and its inflation-equivariant graph cohomology obligation. It separates recalled foundation checks from missing candidate source bytes and the fresh source-bound closure. It does not replace the earlier edge-sum endpoint or promote f"
         }
       ]
     },
@@ -7629,8 +7701,8 @@
       ]
     },
     "tolerance": {
-      "units": 14,
-      "occurrences": 15,
+      "units": 15,
+      "occurrences": 16,
       "projects": [
         "fujimoto"
       ],
@@ -7647,8 +7719,8 @@
         },
         {
           "unit": "project/fujimoto/next",
-          "surface": "tolerances",
-          "excerpt": "Connect exact overlap constraints to global layering certificates, then validate modeled tolerances against matched paper coupons."
+          "surface": "calibration",
+          "excerpt": "Isolate unresolved stationary points and equality or Pareto ties with exact certificates; keep global overlap and continuous-foldability obligations separate from the conditional calibration model."
         },
         {
           "unit": "project/fujimoto/contribution",
@@ -7689,8 +7761,8 @@
       ]
     },
     "trace": {
-      "units": 40,
-      "occurrences": 43,
+      "units": 51,
+      "occurrences": 54,
       "projects": [
         "biz-kit",
         "estate",
@@ -7709,19 +7781,19 @@
           "excerpt": "The current source describes a locally kernel-checked path-sum comparison and inflation-equivariant identification, retaining placed primitivity, expansion and bijective inflation. The preceding H4 hosted replay passed; the continuation remains outside governed promotion."
         },
         {
-          "unit": "project/pisot/source/h4-run/label",
+          "unit": "project/pisot/claim/19/text",
           "surface": "replay",
-          "excerpt": "H4 candidate replay"
+          "excerpt": "With the Best–Peres estimate as an explicit hypothesis, normalize the unmatched length of inflated ab/ba by the total Perron length. The upper bound tends to zero; any persistent positive strict overlap would retain a positive fraction. The native candidate aims to produce actual marked occurrence p"
         },
         {
-          "unit": "project/fujimoto/claim/2/title",
+          "unit": "project/pisot/claim/20/text",
           "surface": "replay",
-          "excerpt": "Finite sweep and interactive replay"
+          "excerpt": "For an actual ternary strict carrier with first defect degree three and the stated primitive irreducible Pisot hypotheses, the archived adapter identifies the raw coefficients with the canonical defect and gives D₃N = det(M)D₃, with rank between one and two. The dedicated replay passed. The sector i"
         },
         {
-          "unit": "project/fujimoto/claim/2/text",
+          "unit": "project/pisot/claim/22/text",
           "surface": "replay",
-          "excerpt": "The laboratory's 96 reference cases span four polygon counts, three radius ratios, four angle presets and two handednesses. Its dedicated replay and browser jobs passed at the lab integration revision."
+          "excerpt": "The independently developed literal family remains stated at k ≥ 2 in the reviewed theorem register. The k ≥ 1 extension is a draft PR and is not yet a replacement endpoint. A main-wide research-check run had a failed Lean job; reruns were pending at this review, separately from the successful exter"
         }
       ]
     },
@@ -8080,8 +8152,8 @@
       ]
     },
     "vendoring": {
-      "units": 21,
-      "occurrences": 21,
+      "units": 23,
+      "occurrences": 23,
       "projects": [
         "biz-kit",
         "fujimoto",
@@ -8098,6 +8170,16 @@
       ],
       "examples": [
         {
+          "unit": "project/pisot/claim/18/text",
+          "surface": "pinned",
+          "excerpt": "The merged audit independently replayed the pinned Best–Peres formalization (slakov/pisot@84f475a9…) for the classical stationary conjecture, without a determinant or alphabet-size restriction. The general spectral endpoint uses five explicit literature inputs; the tagged edit estimate uses four. Bo"
+        },
+        {
+          "unit": "project/pisot/source/k1-extension-pr/note",
+          "surface": "pinned",
+          "excerpt": "Draft candidate, not an accepted widening of the pinned theorem."
+        },
+        {
           "unit": "project/ida/overview/2",
           "surface": "pinned",
           "excerpt": "The programme formalizes Ḥanbalī uṣūl al-fiqh (principles of jurisprudence) as a source-bound, typed reasoning system. Its core distinguishes pinned textual occurrences, candidate interpretations, admissible evidence, deterministic inference and generated views."
@@ -8106,16 +8188,6 @@
           "unit": "project/lean-goose/deck",
           "surface": "pinned",
           "excerpt": "A bounded expression-checking reference in Goose, compared with pinned Lean and OCaml engines and accompanied by Lean and Quint models."
-        },
-        {
-          "unit": "project/lean-goose/overview/1",
-          "surface": "pinned",
-          "excerpt": "An expression checker decides whether a given mathematical expression has a specified type. The project compares a restricted implementation of this process with pinned Lean and OCaml references."
-        },
-        {
-          "unit": "project/biz-kit/claim/2/text",
-          "surface": "pinned",
-          "excerpt": "The pinned AssistantEffects action-body certificate checks the restricted helper/action language, explicit assignments, enablement and complete labelled post-state equality in the specified carrier/model. The earlier selection-boundary certificate is retained as a separate layer."
         }
       ]
     },
@@ -8179,8 +8251,8 @@
       ]
     },
     "witness": {
-      "units": 25,
-      "occurrences": 26,
+      "units": 28,
+      "occurrences": 29,
       "projects": [
         "cartesian-support-rank",
         "fujimoto",
@@ -8191,6 +8263,11 @@
         "vizing-support"
       ],
       "examples": [
+        {
+          "unit": "project/fujimoto/claim/6/text",
+          "surface": "witness",
+          "excerpt": "The checker distinguishes a certified robust optimum, universal refusal, and unresolved comparison with a possible safe witness. A nondominated candidate has no competitor improving one objective without worsening another. An interval overlap is not dominance. Both default 8,524-state catalogues rep"
+        },
         {
           "unit": "project/mandelbrot/claim/1/text",
           "surface": "witnesses",
@@ -8205,11 +8282,6 @@
           "unit": "project/s-adic-pisot/claim/1/text",
           "surface": "witness",
           "excerpt": "Theorem S and its bounded-remainder corollary apply to the specified sorted map and realization, using the imported results and the finite witness."
-        },
-        {
-          "unit": "project/s-adic-pisot/source/selmer/note",
-          "surface": "witness",
-          "excerpt": "Explicit map, imported BST results, finite witness and novelty boundary."
         }
       ]
     },
@@ -9071,6 +9143,26 @@
         {
           "unit": "imported/demos/gridlock-city.html/190",
           "excerpt": "arXiv:math/0607759"
+        }
+      ]
+    },
+    "refinedFraction_gap": {
+      "units": 1,
+      "disposition": "Named Fujimoto Lean endpoint: the rational enclosure width for an admitted fractional target decreases no slower than t(1−t)(u−l)/2ⁿ under the stated model.",
+      "examples": [
+        {
+          "unit": "project/fujimoto/source/width-refinement-lean/note",
+          "excerpt": "Actual refinedFraction_nested and refinedFraction_gap proof source."
+        }
+      ]
+    },
+    "refinedFraction_nested": {
+      "units": 1,
+      "disposition": "Named Fujimoto Lean endpoint: successive rational lower/upper bounds are nested for the same admitted physical-width state; no empirical accuracy claim.",
+      "examples": [
+        {
+          "unit": "project/fujimoto/source/width-refinement-lean/note",
+          "excerpt": "Actual refinedFraction_nested and refinedFraction_gap proof source."
         }
       ]
     }

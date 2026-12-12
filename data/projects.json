@@ -107,7 +107,7 @@
         "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
       ],
       "highlight": "For every integer k ≥ 2, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability.",
-      "scope_note": "Family-specific theorem; the general conjecture remains open.",
+      "scope_note": "Native family-specific theorem; the external stationary resolution candidate is separately audited under explicit literature inputs.",
       "highlight_sources": [
         "family",
         "family-receipt"
@@ -253,10 +253,55 @@
           "sources": [
             "psc-occurrence-path-lift"
           ]
+        },
+        {
+          "title": "Best–Peres: external stationary resolution candidate",
+          "kind": "receipt",
+          "text": "The merged audit independently replayed the pinned Best–Peres formalization (slakov/pisot@84f475a9…) for the classical stationary conjecture, without a determinant or alphabet-size restriction. The general spectral endpoint uses five explicit literature inputs; the tagged edit estimate uses four. Both audited types and axiom sets passed, without a sorry axiom. Human validation remains outstanding, and the native proof bank is not promoted.",
+          "sources": [
+            "bp-audit",
+            "bp-replay"
+          ]
+        },
+        {
+          "title": "From decay of tagged mismatch to literal coincidence",
+          "kind": "open",
+          "text": "With the Best–Peres estimate as an explicit hypothesis, normalize the unmatched length of inflated ab/ba by the total Perron length. The upper bound tends to zero; any persistent positive strict overlap would retain a positive fraction. The native candidate aims to produce actual marked occurrence paths and hereditary productivity, then effective first-hit certificates via a separate finite-carrier proof. Its dedicated replay passed, but PR #709 was open at review.",
+          "sources": [
+            "bp-audit",
+            "bp-native-pr",
+            "bp-native-replay"
+          ]
+        },
+        {
+          "title": "Degree-three defects lie in the determinant sector",
+          "kind": "receipt",
+          "text": "For an actual ternary strict carrier with first defect degree three and the stated primitive irreducible Pisot hypotheses, the archived adapter identifies the raw coefficients with the canonical defect and gives D₃N = det(M)D₃, with rank between one and two. The dedicated replay passed. The sector is not excluded, and no general C4 or rank-two closure follows.",
+          "sources": [
+            "c4-degree3-archive",
+            "c4-degree3-replay"
+          ]
+        },
+        {
+          "title": "H4 ordinary-hull checkpoint",
+          "kind": "draft",
+          "text": "The archived written route identifies the ordinary-hull comparison and its inflation-equivariant graph cohomology obligation. It separates recalled foundation checks from missing candidate source bytes and the fresh source-bound closure. It does not replace the earlier edge-sum endpoint or promote full H4.",
+          "sources": [
+            "h4-ordinary-checkpoint"
+          ]
+        },
+        {
+          "title": "Native family range and integration gates",
+          "kind": "open",
+          "text": "The independently developed literal family remains stated at k ≥ 2 in the reviewed theorem register. The k ≥ 1 extension is a draft PR and is not yet a replacement endpoint. A main-wide research-check run had a failed Lean job; reruns were pending at this review, separately from the successful external and archived replay receipts.",
+          "sources": [
+            "k1-extension-pr",
+            "main-lean-failure"
+          ]
         }
       ],
-      "boundary": "The general Pisot substitution conjecture, universal balanced-overlap completion, general C4 and coincidence-rank consequences remain open. The family result is source-bound and not a claim of peer-reviewed publication. The inspected main revision had queued research checks.",
-      "next": "Extend the original-occurrence completion and spectral-transfer arguments while retaining nonunit and actual-hull hypotheses.",
+      "boundary": "The source-replayed Best–Peres manuscript is an external resolution candidate under named literature inputs; independent human validation remains outstanding. Native universal proof gates, general C4, actual-source realization and coincidence-rank consequences are not promoted. The historical family and topology statements retain their exact scopes.",
+      "next": "Bind the conditional tagged edit estimate to actual occurrence histories and native hereditary productivity, then extract independently replayable first-hit certificates; retain separate geometry, C4 and nonstationary obligations.",
       "stack": [
         "Lean 4",
         "Mathlib",
@@ -461,6 +506,87 @@
           "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
           "blob_sha": "109b0c69242362eee4ca54880ab68b229927daaa",
           "note": "Reviewed mathematical statement; see theorem for exact scope and proof evidence."
+        },
+        {
+          "id": "bp-audit",
+          "kind": "source",
+          "label": "Best–Peres source and statement audit",
+          "revision": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
+          "blob_sha": "65577cdfa7ecb5b48f8854a05015627d16cd643c",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/ea7f090ae56a0c6437a8fb2735475e8a7aca186a/docs/best-peres-2026-12-11-audit.md",
+          "note": "Merged audit: external statement, exact source replay, explicit literature inputs and conditional native correspondence."
+        },
+        {
+          "id": "bp-replay",
+          "kind": "workflow",
+          "label": "Independent external Lean replay",
+          "revision": "883ac62baabad5fed59918b0cff6ea9343208edf",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/48860772376",
+          "state": "success",
+          "note": "Both repository consultation and independent upstream replay jobs succeeded on the workflow-only head; this is not a native proof-bank promotion."
+        },
+        {
+          "id": "bp-native-pr",
+          "kind": "pull-request",
+          "label": "Native conditional transfer under review",
+          "revision": "41da23f36a5cca921dd999632b15f832c5725cba",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/pull/709",
+          "state": "open",
+          "note": "Proposed exact native indexed-tag to actual occurrence-path adapter; not merged at inspection."
+        },
+        {
+          "id": "bp-native-replay",
+          "kind": "workflow",
+          "label": "Native conditional transfer replay",
+          "revision": "41da23f36a5cca921dd999632b15f832c5725cba",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/48893872130",
+          "state": "success",
+          "note": "The dedicated PR-head candidate replay succeeded; the PR remained open and other checks were in progress."
+        },
+        {
+          "id": "c4-degree3-archive",
+          "kind": "proof",
+          "label": "Archived raw degree-three determinant adapter",
+          "revision": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
+          "blob_sha": "00943f75c4d67e8def2da9b324d163dd07092510",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/ea7f090ae56a0c6437a8fb2735475e8a7aca186a/archive/2026-12-10/c4-raw-degree-three/README.md",
+          "note": "Archived actual strict-carrier result at degree three; no governed promotion."
+        },
+        {
+          "id": "c4-degree3-replay",
+          "kind": "workflow",
+          "label": "Archived degree-three replay",
+          "revision": "5f734f3973c9a59da318605acd19ec29111bb436",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/48681505793",
+          "state": "success",
+          "note": "Dedicated exact PR-head archived replay succeeded; no claim that every separate PR workflow succeeded."
+        },
+        {
+          "id": "h4-ordinary-checkpoint",
+          "kind": "source",
+          "label": "Archived ordinary-hull H4 written route",
+          "revision": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
+          "blob_sha": "7640640a642a69fb1c47ca9ee2a462c0963d35c2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/ea7f090ae56a0c6437a8fb2735475e8a7aca186a/archive/2026-12-05/h4-closure/README.md",
+          "note": "Written H4 comparison and remaining source-bound closure obligations; not a new whole-hull kernel receipt."
+        },
+        {
+          "id": "k1-extension-pr",
+          "kind": "pull-request",
+          "label": "Proposed extension of the literal family to k ≥ 1",
+          "revision": "1beb067742e673ee47288cc49ae9787056ed8af1",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/pull/706",
+          "state": "draft",
+          "note": "Draft candidate, not an accepted widening of the pinned theorem."
+        },
+        {
+          "id": "main-lean-failure",
+          "kind": "workflow",
+          "label": "Main research-check run",
+          "revision": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/48893601434",
+          "state": "failure",
+          "note": "The Lean-proofs job failed in this observed run. A later set of same-head runs was still in progress at review."
         }
       ],
       "demos": [
@@ -533,10 +659,31 @@
           "sources": [
             "global-pr"
           ]
+        },
+        {
+          "title": "Refine correlated-width error without losing state information",
+          "kind": "receipt",
+          "text": "For a fixed admitted fold word and positive width band [l,u], the rational error enclosure narrows around the attained true absolute maximum Mₜ. The Lean refinement proves aₙ ≤ aₙ₊₁ ≤ Mₜ ≤ bₙ₊₁ ≤ bₙ and bₙ − aₙ ≤ t(1−t)(u−l)/2ⁿ in the fractional model. Equality and overlapping enclosures need separate certificates.",
+          "sources": [
+            "width-refinement",
+            "width-refinement-lean",
+            "width-actual",
+            "width-refinement-ci"
+          ]
+        },
+        {
+          "title": "Three-way conditional Pareto decision",
+          "kind": "receipt",
+          "text": "The checker distinguishes a certified robust optimum, universal refusal, and unresolved comparison with a possible safe witness. A nondominated candidate has no competitor improving one objective without worsening another. An interval overlap is not dominance. Both default 8,524-state catalogues replayed with 14 exact nondominated vectors; synthetic broad-band controls exercise unresolved and exact cases. No empirical fold accuracy is established.",
+          "sources": [
+            "width-refinement",
+            "width-actual",
+            "width-refinement-ci"
+          ]
         }
       ],
       "boundary": "No physical accuracy data, structural safety, continuous foldability or global nonintersection claim. The coupon experiment is proposed; the calibration conclusions are conditional mathematical bounds.",
-      "next": "Connect exact overlap constraints to global layering certificates, then validate modeled tolerances against matched paper coupons.",
+      "next": "Isolate unresolved stationary points and equality or Pareto ties with exact certificates; keep global overlap and continuous-foldability obligations separate from the conditional calibration model.",
       "stack": [
         "Lean 4",
         "Mathlib",
@@ -606,6 +753,42 @@
           "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
           "note": "Source of the byte-identical offline lab.",
           "blob_sha": "4af2a262f571a0b7e6641852393d3e2e36512861"
+        },
+        {
+          "id": "width-refinement",
+          "kind": "source",
+          "label": "Correlated-width interval refinement",
+          "revision": "f55215556db2f0ce2e360447fae0924a7a35d931",
+          "blob_sha": "12ae8b4e10cb31c7403d0f7a759515ad26233697",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/f55215556db2f0ce2e360447fae0924a7a35d931/research/manufacturing-calibration-refinement.md",
+          "note": "Merged interval-aware Pareto certificate and exact/conditional decision boundaries."
+        },
+        {
+          "id": "width-refinement-lean",
+          "kind": "proof",
+          "label": "Lean refinement and nested enclosure",
+          "revision": "f55215556db2f0ce2e360447fae0924a7a35d931",
+          "blob_sha": "dea4aa61d2d071eadc1ec1a4cc7655da94a6905a",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/f55215556db2f0ce2e360447fae0924a7a35d931/FujimotoOrigami/CalibrationWidthRefinement.lean",
+          "note": "Actual refinedFraction_nested and refinedFraction_gap proof source."
+        },
+        {
+          "id": "width-actual",
+          "kind": "proof",
+          "label": "Lean attained-maxima semantics",
+          "revision": "f55215556db2f0ce2e360447fae0924a7a35d931",
+          "blob_sha": "71d9f0a5eae3072d2cfac0acb5407dfcf187d861",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/f55215556db2f0ce2e360447fae0924a7a35d931/FujimotoOrigami/CalibrationWidthActual.lean",
+          "note": "Actual objective and finite strict acceptance/refusal theorem source."
+        },
+        {
+          "id": "width-refinement-ci",
+          "kind": "workflow",
+          "label": "Lean and both default-width catalogue replays",
+          "revision": "f55215556db2f0ce2e360447fae0924a7a35d931",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/actions/runs/48347054698",
+          "state": "success",
+          "note": "Six hosted jobs passed, including both 8,524-state default catalogues and refinement controls."
         }
       ],
       "demos": [
@@ -1478,10 +1661,19 @@
           "sources": [
             "astronomy"
           ]
+        },
+        {
+          "title": "Grade 5 settlement change and civic evidence",
+          "kind": "draft",
+          "text": "The merged draft adds a fictional settlement study with concentration and dispersion, event-versus-record chronology, civic decision authority and a revisable sourced explanation. It includes entry rechecks and accessible alternatives, while retaining unknown counts. It remains unregistered, not ready, and has no actual learner or historical records.",
+          "sources": [
+            "settlement-pilot",
+            "settlement-ci"
+          ]
         }
       ],
       "boundary": "No learner names, scores, accommodations, answer keys or actual assignment records are included in this portfolio. Test success does not approve a course, validate pedagogical efficacy or establish learner attainment.",
-      "next": "Keep draft pilots distinct from reviewed instruction; validate assessment equivalence and readiness before teaching.",
+      "next": "Review age suitability, accessibility equivalence, evidence authenticity and private parallel assessment before granting any scope-specific teaching readiness.",
       "stack": [
         "Python",
         "Curriculum tooling",
@@ -1540,8 +1732,26 @@
           "kind": "pull-request",
           "url": "https://github.com/larsbx/school-ops/pull/77",
           "revision": "e93ba4c008aea1e45cf5ba9f5eeca6da0f7942cf",
-          "state": "draft",
-          "note": "Open draft; older successful run does not establish its new head."
+          "state": "open",
+          "note": "Open, unmerged review of an authored draft at the inspected head; not teaching readiness."
+        },
+        {
+          "id": "settlement-pilot",
+          "kind": "source",
+          "label": "Grade 5 history–geography draft",
+          "revision": "495ec5952d3ab7bef2183d3489df07dff08bf7f0",
+          "blob_sha": "6ad6a3b66650fea1ee15494bbfc8801724be23aa",
+          "url": "https://github.com/larsbx/school-ops/blob/495ec5952d3ab7bef2183d3489df07dff08bf7f0/curriculum/history-geography/grade-5-settlement-evidence-pilot/README.md",
+          "note": "Original fictional paper pilot: settlement patterns, dated records, institutions and sourced account, with human review gates."
+        },
+        {
+          "id": "settlement-ci",
+          "kind": "workflow",
+          "label": "Grade 5 pilot and exercise-bank validation",
+          "revision": "495ec5952d3ab7bef2183d3489df07dff08bf7f0",
+          "url": "https://github.com/larsbx/school-ops/actions/runs/48387806758",
+          "state": "success",
+          "note": "Five hosted jobs passed, including three Python versions and the required exercise-bank gate; no readiness or learner mastery inference."
         }
       ],
       "demos": [],
@@ -2469,10 +2679,28 @@
           "sources": [
             "scope"
           ]
+        },
+        {
+          "title": "A scoped map of the Langlands conjectures",
+          "kind": "implementation",
+          "text": "The December register distinguishes reciprocity, functoriality and geometric Langlands, attaches stable scope-specific tracking IDs, and separates established literature results from local gaps. Finite agreement of Euler polynomials remains an instance check, not a general global correspondence.",
+          "sources": [
+            "conjecture-register",
+            "register-ci"
+          ]
+        },
+        {
+          "title": "GL₂ reconstruction: the remaining cases",
+          "kind": "open",
+          "text": "The existing Lean chain handles split absolutely irreducible pseudocharacters, which abstract trace data without assuming a representation. The roadmap targets finite fields of odd characteristic, including reducible, quadratic-extension and repeated-root cases, descent and semisimple uniqueness. It explicitly separates the reconstruction from imported shtuka geometry and any continuous arithmetic Galois parameter construction.",
+          "sources": [
+            "december-roadmap",
+            "conjecture-register"
+          ]
         }
       ],
       "boundary": "The deep correspondence theorems are imported; the lab explicitly claims no new case of the Langlands conjectures.",
-      "next": "Extend exact examples and formal connectors while retaining imported theorem hypotheses.",
+      "next": "Complete the finite-field GL₂ pseudocharacter reconstruction, descent and uniqueness cases; then use precisely stated imported comparison criteria for certified instance checks.",
       "stack": [
         "Finite fields",
         "Lean 4",
@@ -2496,6 +2724,33 @@
           "revision": "9cec0d30a87a2489a53bef663d734087435c8f49",
           "note": "Known mathematics made executable; no new conjecture solved.",
           "blob_sha": "c626e66f6e320831fd93d46a3459940af5441be3"
+        },
+        {
+          "id": "conjecture-register",
+          "kind": "source",
+          "label": "December conjecture and open-question register",
+          "revision": "6e48c266d194430ecb39a7555797aba0437197d2",
+          "blob_sha": "4a160ce45fa655e75f1c9510141ed09511726231",
+          "url": "https://github.com/larsbx/langlands-lab/blob/6e48c266d194430ecb39a7555797aba0437197d2/docs/conjectures.md",
+          "note": "Distinguishes scoped established literature, partial/open directions, preprint claims and local proof obligations."
+        },
+        {
+          "id": "december-roadmap",
+          "kind": "source",
+          "label": "Exact GL₂ reconstruction and comparison roadmap",
+          "revision": "6e48c266d194430ecb39a7555797aba0437197d2",
+          "blob_sha": "f67e1c68d731c446e7af409b82a241678273028e",
+          "url": "https://github.com/larsbx/langlands-lab/blob/6e48c266d194430ecb39a7555797aba0437197d2/docs/roadmap.md",
+          "note": "Proposed all-case reconstruction, descent, semisimple uniqueness and finite comparison prerequisites."
+        },
+        {
+          "id": "register-ci",
+          "kind": "workflow",
+          "label": "Current lab verification",
+          "revision": "6e48c266d194430ecb39a7555797aba0437197d2",
+          "url": "https://github.com/larsbx/langlands-lab/actions/runs/48866925135",
+          "state": "success",
+          "note": "Lean gate, Python exact conformance and policy jobs succeeded; the conjecture register is not a new correspondence proof."
         }
       ],
       "demos": []
@@ -2544,10 +2799,50 @@
           "sources": [
             "claims"
           ]
+        },
+        {
+          "title": "Variable-window coincidence replaces fixed-depth targets",
+          "kind": "receipt",
+          "text": "Given actual labelled matching witnesses in selected blocks, the exact finite mass schedule bounds remaining bad mass by the product of the individual retention factors. Lean checks the finite retention and alignment interfaces. The infinite result still needs actual window coverage and decay of the cumulative product; infinitely many weak matches alone do not suffice.",
+          "sources": [
+            "variable-window",
+            "variable-lean",
+            "variable-ci"
+          ]
+        },
+        {
+          "title": "A counterexample to universal fixed raw depth",
+          "kind": "receipt",
+          "text": "A recurrent primitive binary right-Arnoux–Rauzy directive (a sequence of the two right-Arnoux–Rauzy letter-replacement rules) can contain arbitrarily long constant runs. A positive swap overlap then has no common labelled child within those runs. The literal no-match endpoint is Lean-checked; this refutes a uniform raw matching-depth premise, not pure discrete spectrum or the general S-adic conjecture.",
+          "sources": [
+            "variable-window",
+            "variable-lean",
+            "variable-ci"
+          ]
+        },
+        {
+          "title": "Exact binary right-Arnoux–Rauzy mismatch and a certified ternary block family",
+          "kind": "receipt",
+          "text": "For every finite binary right-Arnoux–Rauzy directive w, the images of 01 and 10 have a common suffix of length at least |w| and exactly two directed full-tag mismatches; the word endpoints are Lean-checked. Separately, the 012/021 block-family census checked 65,376 cone-feasible 12-step cases with zero witness failures; its infinite lift uses the stated balance and length-ratio bounds.",
+          "sources": [
+            "variable-window",
+            "variable-lean",
+            "ar-window",
+            "variable-ci"
+          ]
+        },
+        {
+          "title": "Stationary transfer does not close evolving directives",
+          "kind": "open",
+          "text": "The audited stationary spectral premise can conditionally replace a periodic-point proof in the applicable S-adic criterion, but all other hypotheses remain. Arbitrary directive products need their own matching and weighted convergence estimates, together with geometric coincidence and invariant-measure correspondence.",
+          "sources": [
+            "stationary-transfer",
+            "variable-window"
+          ]
         }
       ],
-      "boundary": "Uses the imported Pisot-condition and periodic-point theorems with all their hypotheses; the general S-adic conjecture remains open.",
-      "next": "Discharge the missing Brun Pisot conditions and all-depth overlap obligations.",
+      "boundary": "The specified Selmer result retains its imported hypotheses. The newer finite mass and word endpoints are verified separately from the written geometric and infinite transfer; the general S-adic conjecture remains open.",
+      "next": "Derive actual variable-window coverage from the directive hypotheses, control the cumulative retention product, and bind the geometric coincidence criterion in Lean.",
       "stack": [
         "S-adic dynamics",
         "Mojo",
@@ -2571,6 +2866,51 @@
           "revision": "74a611d4986a7cf4bd462775f35d0288339182f5",
           "note": "Imported, finite-domain and repository-proved results kept distinct.",
           "blob_sha": "7deee0d7f15c16712e7acb38f67a01f7f709d67a"
+        },
+        {
+          "id": "variable-window",
+          "kind": "source",
+          "label": "General variable-window coincidence and fixed-depth obstruction",
+          "revision": "17feb1388fe6cc33ab2ffed7a909f0e999bb4efb",
+          "blob_sha": "c7553a59ce4f2b5e985b7081394bd4405c96eac2",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/17feb1388fe6cc33ab2ffed7a909f0e999bb4efb/docs/general-sadic-coincidence-2026-12-11.md",
+          "note": "Written conditional finite-to-global reduction, counterexample to universal depth, and exact Lean subendpoint index."
+        },
+        {
+          "id": "variable-lean",
+          "kind": "proof",
+          "label": "Lean finite mass and literal word endpoints",
+          "revision": "17feb1388fe6cc33ab2ffed7a909f0e999bb4efb",
+          "blob_sha": "72a98a64e7c2cb05828906c36316de34c96b3b91",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/17feb1388fe6cc33ab2ffed7a909f0e999bb4efb/proof/SAdicUniform.lean",
+          "note": "Actual source for finite retention, alignment, constant-run refusal and binary common-tail/defect identities."
+        },
+        {
+          "id": "ar-window",
+          "kind": "source",
+          "label": "Arnoux–Rauzy 012/021 complete finite-window audit",
+          "revision": "17feb1388fe6cc33ab2ffed7a909f0e999bb4efb",
+          "blob_sha": "0e3aa95e46ccd5f33a1ad0e7bbdf692bc800d346",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/17feb1388fe6cc33ab2ffed7a909f0e999bb4efb/docs/ar-block-uniform-coincidence-2026-12-11.md",
+          "note": "Actual 12-step window-domain certificate and written infinite bridge."
+        },
+        {
+          "id": "stationary-transfer",
+          "kind": "source",
+          "label": "Best–Peres periodic-point transfer",
+          "revision": "17feb1388fe6cc33ab2ffed7a909f0e999bb4efb",
+          "blob_sha": "bea44407869b03bf0516bef2028ae02a80062808",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/17feb1388fe6cc33ab2ffed7a909f0e999bb4efb/docs/best-peres-sadic-transfer-2026-12-11.md",
+          "note": "Conditional reduction at periodic Pisot composites, retaining all other S-adic hypotheses."
+        },
+        {
+          "id": "variable-ci",
+          "kind": "workflow",
+          "label": "S-adic main checks and Lean axiom audit",
+          "revision": "17feb1388fe6cc33ab2ffed7a909f0e999bb4efb",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/actions/runs/48872254628",
+          "state": "success",
+          "note": "All five observed jobs passed, including Lean uniform coincidence and axiom audit; not a proof of the entire geometric correspondence."
         }
       ],
       "demos": []

@@ -314,7 +314,7 @@ def section(project, *, heading="h2", child_heading="h3", paper_prefix=None):
         ]
         by_id={r["id"].removeprefix("T-pisot-"):r for r in records}
         assert {k for _,keys in groups for k in keys}==set(by_id), "PSC proof route coverage"
-        content='<p class="small">Sixteen candidate contributions, grouped by proof route rather than priority. Grouping does not assert new dependency edges. The general conjecture remains open; independent novelty and human validation are not established.</p>'
+        content='<p class="small">Sixteen candidate contributions, grouped by proof route rather than priority. Grouping does not assert new dependency edges. The native records do not assert general PSC; read the current external-candidate review and native frontier separately. Independent novelty and human validation are not established.</p>'
         sub="h"+str(min(6,int(child_heading[1])+1))
         for label,keys in groups:
             content+=f'<section class="proof-route"><{child_heading}>{esc(label)}</{child_heading}>'+''.join(render(by_id[k],heading=sub)+(papers.render_for(by_id[k]['id'],prefix=paper_prefix,records=bundle()['records']) if paper_prefix is not None else '') for k in keys)+'</section>'
