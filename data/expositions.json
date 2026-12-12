@@ -178,13 +178,13 @@
         },
         {
           "id": "frontier",
-          "title": "Which questions remain open?",
-          "lead": "The general Pisot substitution conjecture asks whether primitive irreducible Pisot structure forces pure discrete spectrum. The PSC project studies separate ways to close the gap.",
+          "title": "Which native proof questions remain?",
+          "lead": "The stationary conjecture asks whether primitive irreducible Pisot structure forces pure discrete spectrum. Best–Peres now report an external closure candidate whose pinned Lean source has been independently replayed under explicit literature inputs. The native universal gates are not promoted; the project now emphasizes constructive correspondence.",
           "definition": "Given an eventually coincident pair {a,b}, let c be the third letter. A1′ asks whether a residual pair {x,c}, x ∈ {a,b}, eventually coincides when σ(x) starts with x and σ(c) starts with c. Eventually coincident letters share a letter in iterated images after prefixes with equal Parikh vectors. BH asks for an occurrence-compatible path from every cyclic seed-patch overlap vertex to integral offset zero.",
           "formula": "Universal A1′ and universal BH ⇒ ternary pure discrete tiling spectrum",
           "figure": "",
           "question": "Why is the universal scope essential?",
-          "answer": "The conditional assembly uses all ternary PIP substitutions, including squares. Neither universal premise is established.",
+          "answer": "The conditional native assembly uses all ternary PIP substitutions, including squares. Neither universal native premise has been promoted. The audited external estimate is a new conditional route to actual coincidence witnesses, not a completed native replacement.",
           "theorems": [
             "two-obstruction-completion",
             "family-spectrum",
@@ -200,7 +200,7 @@
           "formula": "maxₐ |σ(a)| ≤ 4   or   Σₐ |σ(a)| ≤ 8",
           "figure": "",
           "question": "If every member of a bounded census has pure discrete spectrum, is the unrestricted conjecture proved?",
-          "answer": "No. The census is exhaustive only in its stated finite domain of 145,806 substitutions. The unlimited ternary family remains open.",
+          "answer": "No. The census is exhaustive only on its stated finite domain of 145,806 substitutions. It proves no unlimited result by itself; the separately audited external candidate has a different proof and trust boundary.",
           "theorems": [
             "class-d-boundary",
             "minus-class-a",

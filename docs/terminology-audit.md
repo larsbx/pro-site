@@ -8,7 +8,7 @@ Portfolio records (including evidence/source prose), index/demo descriptions, ma
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-2278 source units across 49 projects, 10 demonstrations and 143 original help topics. 291 glossary entries: 273 uniquely matched, 18 supporting/background.
+2352 source units across 49 projects, 10 demonstrations and 143 original help topics. 291 glossary entries: 273 uniquely matched, 18 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
@@ -24,15 +24,15 @@ Counts are distinct matched entries per project context; a shared entry can occu
 
 | Project | Field | Specialized | Project-defined | External | Review | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| pisot | 34 | 9 | 7 | 4 | 0 | 54 |
-| fujimoto | 29 | 13 | 7 | 6 | 0 | 55 |
+| pisot | 37 | 11 | 7 | 4 | 0 | 59 |
+| fujimoto | 30 | 13 | 7 | 6 | 0 | 56 |
 | traffic | 22 | 17 | 3 | 5 | 0 | 47 |
 | mandelbrot | 46 | 13 | 16 | 3 | 0 | 78 |
 | ida | 14 | 6 | 5 | 3 | 0 | 28 |
 | lean-goose | 20 | 5 | 0 | 5 | 0 | 30 |
 | finite-kernels | 20 | 10 | 2 | 3 | 0 | 35 |
 | spruce-goose | 11 | 5 | 1 | 3 | 0 | 20 |
-| school-ops | 7 | 4 | 3 | 1 | 0 | 15 |
+| school-ops | 7 | 5 | 3 | 1 | 0 | 16 |
 | biz-kit | 13 | 9 | 6 | 4 | 0 | 32 |
 | estate | 10 | 8 | 2 | 3 | 0 | 23 |
 | workflo | 5 | 3 | 3 | 4 | 0 | 15 |
@@ -42,8 +42,8 @@ Counts are distinct matched entries per project context; a shared entry can occu
 | golden-normality | 1 | 1 | 1 | 1 | 0 | 4 |
 | pisot-vijayaraghavan | 2 | 0 | 1 | 1 | 0 | 4 |
 | euler-powers | 3 | 4 | 0 | 3 | 0 | 10 |
-| langlands | 4 | 0 | 0 | 2 | 0 | 6 |
-| s-adic-pisot | 4 | 2 | 0 | 1 | 0 | 7 |
+| langlands | 4 | 1 | 0 | 2 | 0 | 7 |
+| s-adic-pisot | 7 | 3 | 0 | 2 | 0 | 12 |
 | bulb-ford | 1 | 3 | 1 | 0 | 0 | 5 |
 | finite-swarm | 3 | 0 | 0 | 2 | 0 | 5 |
 | graph-product-ring | 4 | 0 | 0 | 1 | 0 | 5 |
@@ -154,7 +154,7 @@ These are local label/notation/contract entries, not a claim that the underlying
 
 ## Residual candidate review
 
-69 technical-looking strings; 0 require further owner/source review. The heuristic is intentionally conservative: ordinary abbreviations and label fragments are not automatically glossary terms.
+71 technical-looking strings; 0 require further owner/source review. The heuristic is intentionally conservative: ordinary abbreviations and label fragments are not automatically glossary terms.
 
 | Candidate | Source units | Disposition | First location |
 |---|---:|---|---|
@@ -227,6 +227,8 @@ These are local label/notation/contract entries, not a claim that the underlying
 | ZOOM | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/9 |
 | a_n | 1 | Sequence notation for the eventually positive integer terms in the Pisot–Vijayaraghavan result. | project/pisot-vijayaraghavan/claim/1/text |
 | arXiv | 1 | Research preprint archive named in a bibliography; not a project-defined concept. | imported/demos/gridlock-city.html/190 |
+| refinedFraction_gap | 1 | Named Fujimoto Lean endpoint: the rational enclosure width for an admitted fractional target decreases no slower than t(1−t)(u−l)/2ⁿ under the stated model. | project/fujimoto/source/width-refinement-lean/note |
+| refinedFraction_nested | 1 | Named Fujimoto Lean endpoint: successive rational lower/upper bounds are nested for the same admitted physical-width state; no empirical accuracy claim. | project/fujimoto/source/width-refinement-lean/note |
 
 ## Governance recommendation
 
@@ -244,5 +246,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `da8588d6723bd863aee63d4b168ab457a5cd1b80f0934d6811bc94d10451cde0`
+Corpus digest: `eee9142fd1a7e85c22b8303c2249c6e54bb079462cb764fa5257f2d31c5c183d`
 Glossary digest: `911cec29caadee42634e30a9fadfd25e0e218f981d8f5e41513218e9b6f86575`

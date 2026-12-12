@@ -17,6 +17,7 @@ import atlas_gallery
 import normalization as norm
 import isnad_surfaces
 import reading_expositions as expositions
+import research_updates
 
 ROOT=Path(__file__).resolve().parents[1]
 # Deliberately explicit intellectual organization: no repository-category
@@ -133,7 +134,7 @@ def theorem_section(pid,bundle,prefix="../"):
                 if k=="family-spectrum":
                     records.append(papers.render_for(r["id"],prefix=prefix,records=bundle["records"]))
             content.append(f'<section class="proof-route"><h3>{esc(label)}</h3>{"".join(records)}</section>')
-        return '<section id="project-result"><h2>Contributions</h2><p class="scope">The sixteen results are grouped by proof route, not asserted dependency. The general conjecture remains open; independent novelty and human review are not established.</p>'+''.join(content)+'</section>'
+        return '<section id="project-result"><h2>Contributions</h2><p class="scope">The sixteen results are grouped by proof route, not asserted dependency. The native records do not assert general PSC; the audited external candidate and current native gates are described in Latest developments. Independent novelty and human review are not established.</p>'+''.join(content)+'</section>'
     return '<section id="project-result"><h2>Mathematical results</h2>'+''.join(render_theorem(r,bundle,prefix) for r in rows)+'</section>'
 
 def note_topics(keys):
@@ -174,8 +175,12 @@ def subject(data,index,pid,bundle):
     # the reading surface. Non-theorem evidence remains individually cited.
     matched={r["claim_title"] for r in bundle["records"] if r["project"]==pid}
     sources={s["id"]:s for s in p["sources"]}
+    review=research_updates.validate(data)
+    recent=review["sections"].get(pid)
+    recent_titles=set(recent["claims"]) if recent else set()
     evidence=[]
     for c in p["claims"]:
+        if c["title"] in recent_titles:continue
         if c["kind"]=="theorem" and c["title"] in matched:continue
         cite=" · ".join(link(sources[s]["url"],sources[s]["label"]) for s in c["sources"])
         evidence.append(f'<section class="claim"><h3>{esc(c["title"])}</h3><p>{esc(c["text"])}</p><p class="source-line">{cite}</p></section>')
@@ -184,15 +189,17 @@ def subject(data,index,pid,bundle):
     if not result:result='<section id="project-result"><h2>Research</h2></section>'
     # Project prose is retained once, not as a second card in the index.
     overview=''.join('<p>'+esc(x)+'</p>' for x in p["overview"][1:])
+    developments=research_updates.render(data,p,review)
     intro=f'<p class="project-intro">{esc(p["overview"][0])}</p>'
     source_link=link("https://github.com/"+p["repo"],"Repository")
     exposition_links="".join(f'<p class="source-line">{link("../"+expositions.path(e),"Exposition: "+e["title"])}</p>' for e in expositions.load() if e["project"]==pid)
     body=f'''<article id="project-{esc(pid)}"><header class="subject-header"><span id="{esc(e["id"])}"></span><h1>{esc(title)}</h1>{intro}<p class="main-result" data-main-result>{esc(p["highlight"])}</p>{exposition_links}</header>
 <section class="context"><h2>Context</h2>{overview}</section>
+{developments}
 {result}
 {experiments(pid,index)}
 <section id="project-next"><h2>Open question</h2><p>{esc(p["next"])}</p><p class="scope">{esc(p["boundary"])}</p></section>
-<p class="source-line project-source">{source_link} · <code>{esc(p["revision"][:12])}</code></p></article>'''
+<p class="source-line project-source">{source_link} · {"Historical catalogue baseline" if recent else "Reviewed catalogue revision"} <code>{esc(p["revision"][:12])}</code></p></article>'''
     return page(title,body,prefix="../",extra_css=("reading-labs.css",) if p["demos"] else ())
 
 def local_lab(data,index,d,parent):
@@ -262,7 +269,7 @@ def write_pages(data,index,pages,public):
     write("index.html",toc(data,index))
     for exposition in expositions.load():
         assert exposition["project"] in ACTIVE
-        write(expositions.path(exposition),page(exposition["title"],expositions.render(exposition,b,project_path(index,exposition["project"])),prefix="../",extra_css=("expositions.css",),reading_class="exposition-main"))
+        write(expositions.path(exposition),page(exposition["title"],expositions.render(exposition,b,project_path(index,exposition["project"]),has_updates=exposition["project"] in research_updates.validate(data)["sections"]),prefix="../",extra_css=("expositions.css",),reading_class="exposition-main"))
     for _,_,e in idx.entries(index):
         if e["kind"]!="project":continue
         pid=e["target"];name=project_data(data)[pid]["title"]

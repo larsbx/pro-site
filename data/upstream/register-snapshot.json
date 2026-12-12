@@ -3,13 +3,13 @@
     "arborescent-tangles": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
       "repo": "larsbx/arborescent-tangle-research"
     },
     "arithmetic-bicycle": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "87737671a039ba610ba3cfda7c91b78c61fbc1d5",
       "repo": "larsbx/arithmetic-bicycle-conjecture-research"
     },
     "biz-kit": {
@@ -21,19 +21,19 @@
     "bulb-ford": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "70e9920a00b553a3e32649b7054cf45ff5fa51d1",
       "repo": "larsbx/mandelbrot-bulbs-and-ford-circles-research"
     },
     "cartesian-support-rank": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "59f28e51b061a0bba527787db7c97e40a0f7db0c",
       "repo": "larsbx/cartesian-support-rank-research"
     },
     "chord-diagram-symbols": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "1391205162672cbdcc0a9db0ff839c16a685c140",
       "repo": "larsbx/chord-diagram-symbols-research"
     },
     "crypto-composer": {
@@ -57,43 +57,43 @@
     "euler-powers": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "375cd3b09644e423395da2a7df66cf2fe7e6268d",
       "repo": "larsbx/euler-powers-research"
     },
     "even-cycle-calculus": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "265a4cfd4f52f12930a4943ec33c6312952ffa76",
       "repo": "larsbx/even-cycle-calculus-research"
     },
     "finite-kernels": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "1848ecc80c7095451b8e7d2a789818df3807be3a",
       "repo": "larsbx/finite-math-kernels"
     },
     "finite-swarm": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "a81e00e5b567ee7b56b1fe0ac9a4011deb892136",
       "repo": "larsbx/finite-swarm-dynamics"
     },
     "fujimoto": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "f55215556db2f0ce2e360447fae0924a7a35d931",
       "repo": "larsbx/fujimoto-oragami-theory-research"
     },
     "golden-normality": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
       "repo": "larsbx/golden-ratio-normality-research"
     },
     "graph-product-ring": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "b5653ffad57b53d92dd85aed8769f3994caa6ab8",
       "repo": "larsbx/graph-product-ring-research"
     },
     "hawala": {
@@ -105,19 +105,19 @@
     "hypercube-cycles": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "c20cf1244f597a6f4a896ddf3f61da7c91fe05b3",
       "repo": "larsbx/hypercube-cycle-extremal-research"
     },
     "ida": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
       "repo": "larsbx/usul-al-fiqh-deontic-circuits"
     },
     "isnad-graph": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "177cb21fed3edc8f16fe9802ae1faf624923c4b3",
       "repo": "larsbx/isnad-graph-lab"
     },
     "julia-oracles": {
@@ -129,13 +129,13 @@
     "langlands": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "6e48c266d194430ecb39a7555797aba0437197d2",
       "repo": "larsbx/langlands-lab"
     },
     "lean-goose": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "5e49c7ebb209e9f33e15f818eaeeb161a0743c01",
       "repo": "larsbx/Lean-Goose"
     },
     "lean-ocaml": {
@@ -153,7 +153,7 @@
     "llm-kernel": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "f1cffbdcb7d2730f150186a61f2cf051d18e4a52",
       "repo": "larsbx/llm-kernel-lab"
     },
     "mandelbrot": {
@@ -166,7 +166,7 @@
           "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3"
         }
       ],
-      "head": null,
+      "head": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
       "repo": "larsbx/finite-mandelbrot-research"
     },
     "math-homelab": {
@@ -191,7 +191,7 @@
     "novelty-lab": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "f4e1fd884ec8541bf6a622a07e2a51dcbaacbea4",
       "repo": "larsbx/novelty-lab"
     },
     "objective-review": {
@@ -203,25 +203,25 @@
     "pisot": {
       "branch": "main",
       "bundles": [],
-      "head": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+      "head": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
       "repo": "larsbx/pisot-substitution-conjecture-research"
     },
     "pisot-vijayaraghavan": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "af65ece7ee09a7d0d2a9847133c9fceae6dfc67c",
       "repo": "larsbx/pisot-vijayaraghavan-problem-research"
     },
     "s-adic-pisot": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "17feb1388fe6cc33ab2ffed7a909f0e999bb4efb",
       "repo": "larsbx/s-adic-pisot-conjecture-research"
     },
     "school-ops": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "495ec5952d3ab7bef2183d3489df07dff08bf7f0",
       "repo": "larsbx/school-ops"
     },
     "semantic-oracle": {
@@ -257,7 +257,7 @@
     "tensor-multiplication": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "75954173758bf48fcb29ce43439f2bdd7b711081",
       "repo": "larsbx/tensor-multiplication-research"
     },
     "the-bridge": {
@@ -269,13 +269,13 @@
     "tiling": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "5f7dadb3b6cd98b3128aec8cda9d1e6d107c1c7d",
       "repo": "larsbx/tiling-theory-research"
     },
     "traffic": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
       "repo": "larsbx/traffic-theory-research"
     },
     "tui-story": {
@@ -287,13 +287,13 @@
     "vizing-domination": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "e8fa14ef6521308d6fd03cf533dde6777d9f81f9",
       "repo": "larsbx/vizing-domination-conjecture-research"
     },
     "vizing-support": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "192f515accc91fc51e70712b57d9225e8051acd7",
       "repo": "larsbx/vizing-coordinate-support-research"
     },
     "workflo": {
@@ -305,7 +305,7 @@
     "z-spine": {
       "branch": "main",
       "bundles": [],
-      "head": null,
+      "head": "30a1abc08a592f1fdb95b02b854a748101e17bba",
       "repo": "larsbx/Z-spine-research"
     }
   },

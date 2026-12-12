@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "review_date": "2026-12-12",
+  "observations": [
+    {
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "baseline": "25d3a971170cb02af32b1b82df157fd46a979ce2",
+      "head": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
+      "changed": true
+    },
+    {
+      "project": "fujimoto",
+      "repository": "larsbx/fujimoto-oragami-theory-research",
+      "baseline": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+      "head": "f55215556db2f0ce2e360447fae0924a7a35d931",
+      "changed": true
+    },
+    {
+      "project": "traffic",
+      "repository": "larsbx/traffic-theory-research",
+      "baseline": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+      "head": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
+      "changed": false
+    },
+    {
+      "project": "mandelbrot",
+      "repository": "larsbx/finite-mandelbrot-research",
+      "baseline": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
+      "head": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
+      "changed": false
+    },
+    {
+      "project": "ida",
+      "repository": "larsbx/usul-al-fiqh-deontic-circuits",
+      "baseline": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+      "head": "6df5be0b5d12bd36a0696a9052fc90b9b08e28e9",
+      "changed": false
+    },
+    {
+      "project": "lean-goose",
+      "repository": "larsbx/Lean-Goose",
+      "baseline": "5e49c7ebb209e9f33e15f818eaeeb161a0743c01",
+      "head": "5e49c7ebb209e9f33e15f818eaeeb161a0743c01",
+      "changed": false
+    },
+    {
+      "project": "finite-kernels",
+      "repository": "larsbx/finite-math-kernels",
+      "baseline": "1848ecc80c7095451b8e7d2a789818df3807be3a",
+      "head": "1848ecc80c7095451b8e7d2a789818df3807be3a",
+      "changed": false
+    },
+    {
+      "project": "school-ops",
+      "repository": "larsbx/school-ops",
+      "baseline": "8568f308ce9317aa4e4df692bcb35332fa117512",
+      "head": "495ec5952d3ab7bef2183d3489df07dff08bf7f0",
+      "changed": true
+    },
+    {
+      "project": "arithmetic-bicycle",
+      "repository": "larsbx/arithmetic-bicycle-conjecture-research",
+      "baseline": "87737671a039ba610ba3cfda7c91b78c61fbc1d5",
+      "head": "87737671a039ba610ba3cfda7c91b78c61fbc1d5",
+      "changed": false
+    },
+    {
+      "project": "golden-normality",
+      "repository": "larsbx/golden-ratio-normality-research",
+      "baseline": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
+      "head": "203ea0ebac97243de4f2ad6f18516be8e7c786e3",
+      "changed": false
+    },
+    {
+      "project": "pisot-vijayaraghavan",
+      "repository": "larsbx/pisot-vijayaraghavan-problem-research",
+      "baseline": "af65ece7ee09a7d0d2a9847133c9fceae6dfc67c",
+      "head": "af65ece7ee09a7d0d2a9847133c9fceae6dfc67c",
+      "changed": false
+    },
+    {
+      "project": "euler-powers",
+      "repository": "larsbx/euler-powers-research",
+      "baseline": "375cd3b09644e423395da2a7df66cf2fe7e6268d",
+      "head": "375cd3b09644e423395da2a7df66cf2fe7e6268d",
+      "changed": false
+    },
+    {
+      "project": "langlands",
+      "repository": "larsbx/langlands-lab",
+      "baseline": "9cec0d30a87a2489a53bef663d734087435c8f49",
+      "head": "6e48c266d194430ecb39a7555797aba0437197d2",
+      "changed": true
+    },
+    {
+      "project": "s-adic-pisot",
+      "repository": "larsbx/s-adic-pisot-conjecture-research",
+      "baseline": "74a611d4986a7cf4bd462775f35d0288339182f5",
+      "head": "17feb1388fe6cc33ab2ffed7a909f0e999bb4efb",
+      "changed": true
+    },
+    {
+      "project": "bulb-ford",
+      "repository": "larsbx/mandelbrot-bulbs-and-ford-circles-research",
+      "baseline": "70e9920a00b553a3e32649b7054cf45ff5fa51d1",
+      "head": "70e9920a00b553a3e32649b7054cf45ff5fa51d1",
+      "changed": false
+    },
+    {
+      "project": "finite-swarm",
+      "repository": "larsbx/finite-swarm-dynamics",
+      "baseline": "a81e00e5b567ee7b56b1fe0ac9a4011deb892136",
+      "head": "a81e00e5b567ee7b56b1fe0ac9a4011deb892136",
+      "changed": false
+    },
+    {
+      "project": "graph-product-ring",
+      "repository": "larsbx/graph-product-ring-research",
+      "baseline": "b5653ffad57b53d92dd85aed8769f3994caa6ab8",
+      "head": "b5653ffad57b53d92dd85aed8769f3994caa6ab8",
+      "changed": false
+    },
+    {
+      "project": "even-cycle-calculus",
+      "repository": "larsbx/even-cycle-calculus-research",
+      "baseline": "265a4cfd4f52f12930a4943ec33c6312952ffa76",
+      "head": "265a4cfd4f52f12930a4943ec33c6312952ffa76",
+      "changed": false
+    },
+    {
+      "project": "vizing-domination",
+      "repository": "larsbx/vizing-domination-conjecture-research",
+      "baseline": "e8fa14ef6521308d6fd03cf533dde6777d9f81f9",
+      "head": "e8fa14ef6521308d6fd03cf533dde6777d9f81f9",
+      "changed": false
+    },
+    {
+      "project": "cartesian-support-rank",
+      "repository": "larsbx/cartesian-support-rank-research",
+      "baseline": "59f28e51b061a0bba527787db7c97e40a0f7db0c",
+      "head": "59f28e51b061a0bba527787db7c97e40a0f7db0c",
+      "changed": false
+    },
+    {
+      "project": "vizing-support",
+      "repository": "larsbx/vizing-coordinate-support-research",
+      "baseline": "192f515accc91fc51e70712b57d9225e8051acd7",
+      "head": "192f515accc91fc51e70712b57d9225e8051acd7",
+      "changed": false
+    },
+    {
+      "project": "hypercube-cycles",
+      "repository": "larsbx/hypercube-cycle-extremal-research",
+      "baseline": "c20cf1244f597a6f4a896ddf3f61da7c91fe05b3",
+      "head": "c20cf1244f597a6f4a896ddf3f61da7c91fe05b3",
+      "changed": false
+    },
+    {
+      "project": "chord-diagram-symbols",
+      "repository": "larsbx/chord-diagram-symbols-research",
+      "baseline": "1391205162672cbdcc0a9db0ff839c16a685c140",
+      "head": "1391205162672cbdcc0a9db0ff839c16a685c140",
+      "changed": false
+    },
+    {
+      "project": "z-spine",
+      "repository": "larsbx/Z-spine-research",
+      "baseline": "30a1abc08a592f1fdb95b02b854a748101e17bba",
+      "head": "30a1abc08a592f1fdb95b02b854a748101e17bba",
+      "changed": false
+    },
+    {
+      "project": "tiling",
+      "repository": "larsbx/tiling-theory-research",
+      "baseline": "5f7dadb3b6cd98b3128aec8cda9d1e6d107c1c7d",
+      "head": "5f7dadb3b6cd98b3128aec8cda9d1e6d107c1c7d",
+      "changed": false
+    },
+    {
+      "project": "tensor-multiplication",
+      "repository": "larsbx/tensor-multiplication-research",
+      "baseline": "75954173758bf48fcb29ce43439f2bdd7b711081",
+      "head": "75954173758bf48fcb29ce43439f2bdd7b711081",
+      "changed": false
+    },
+    {
+      "project": "arborescent-tangles",
+      "repository": "larsbx/arborescent-tangle-research",
+      "baseline": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "head": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "changed": false
+    },
+    {
+      "project": "novelty-lab",
+      "repository": "larsbx/novelty-lab",
+      "baseline": "f4e1fd884ec8541bf6a622a07e2a51dcbaacbea4",
+      "head": "f4e1fd884ec8541bf6a622a07e2a51dcbaacbea4",
+      "changed": false
+    },
+    {
+      "project": "isnad-graph",
+      "repository": "larsbx/isnad-graph-lab",
+      "baseline": "177cb21fed3edc8f16fe9802ae1faf624923c4b3",
+      "head": "177cb21fed3edc8f16fe9802ae1faf624923c4b3",
+      "changed": false
+    },
+    {
+      "project": "llm-kernel",
+      "repository": "larsbx/llm-kernel-lab",
+      "baseline": "f1cffbdcb7d2730f150186a61f2cf051d18e4a52",
+      "head": "f1cffbdcb7d2730f150186a61f2cf051d18e4a52",
+      "changed": false
+    }
+  ],
+  "sections": [
+    {
+      "project": "pisot",
+      "head": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
+      "claims": [
+        "Best–Peres: external stationary resolution candidate",
+        "From decay of tagged mismatch to literal coincidence",
+        "Degree-three defects lie in the determinant sector",
+        "H4 ordinary-hull checkpoint",
+        "Native family range and integration gates"
+      ]
+    },
+    {
+      "project": "s-adic-pisot",
+      "head": "17feb1388fe6cc33ab2ffed7a909f0e999bb4efb",
+      "claims": [
+        "Variable-window coincidence replaces fixed-depth targets",
+        "A counterexample to universal fixed raw depth",
+        "Exact binary right-Arnoux–Rauzy mismatch and a certified ternary block family",
+        "Stationary transfer does not close evolving directives"
+      ]
+    },
+    {
+      "project": "fujimoto",
+      "head": "f55215556db2f0ce2e360447fae0924a7a35d931",
+      "claims": [
+        "Refine correlated-width error without losing state information",
+        "Three-way conditional Pareto decision"
+      ]
+    },
+    {
+      "project": "langlands",
+      "head": "6e48c266d194430ecb39a7555797aba0437197d2",
+      "claims": [
+        "A scoped map of the Langlands conjectures",
+        "GL₂ reconstruction: the remaining cases"
+      ]
+    },
+    {
+      "project": "school-ops",
+      "head": "495ec5952d3ab7bef2183d3489df07dff08bf7f0",
+      "claims": [
+        "Grade 5 settlement change and civic evidence"
+      ]
+    }
+  ]
+}

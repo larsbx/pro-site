@@ -72,5 +72,7 @@
   "ZOOM": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
   "a_n": "Sequence notation for the eventually positive integer terms in the Pisot–Vijayaraghavan result.",
   "arXiv": "Research preprint archive named in a bibliography; not a project-defined concept.",
+  "refinedFraction_gap": "Named Fujimoto Lean endpoint: the rational enclosure width for an admitted fractional target decreases no slower than t(1−t)(u−l)/2ⁿ under the stated model.",
+  "refinedFraction_nested": "Named Fujimoto Lean endpoint: successive rational lower/upper bounds are nested for the same admitted physical-width state; no empirical accuracy claim.",
   "z_N": "The actual binary zero count, scoped to the golden-ratio normality programme."
 }
