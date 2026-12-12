@@ -719,6 +719,15 @@
       "path": "docs/selmer4-pure-discrete-spectrum.md",
       "repo": "larsbx/s-adic-pisot-conjecture-research",
       "kind": "project-source"
+    },
+    "psc-positive-parameter": {
+      "kind": "project-source",
+      "title": "Canonical positive parameter endpoints",
+      "repo": "larsbx/pisot-substitution-conjecture-research",
+      "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+      "path": "proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean",
+      "git_blob": "f9ab61dca67d556191356460e6c675ca1b48cc47",
+      "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean"
     }
   },
   "entries": [
@@ -3933,13 +3942,14 @@
         "Borel probability"
       ],
       "definition": "A probability measure on the Borel sets that is unchanged by the specified transformation.",
-      "portfolio_use": "The source proves any such probability on the literal shift equals wordMeasure for k≥2.",
+      "portfolio_use": "Every invariant Borel probability on the literal shift equals wordMeasure for k≥1.",
       "field_sources": [
         "symbolic",
         "pisot-field"
       ],
       "local_sources": [
-        "pisot:family"
+        "pisot:family",
+        "psc-positive-parameter"
       ],
       "projects": [
         "pisot"
@@ -4245,11 +4255,12 @@
         "σ_k"
       ],
       "definition": "The explicitly ordered substitution 0↦1, 1↦0 1ᵏ 2, 2↦001.",
-      "portfolio_use": "The family-specific canonical-measure/spectral theorem in the pinned source has k≥2; general PSC and C4 are separate.",
+      "portfolio_use": "The native canonical endpoint holds for every k≥1; the imported stationary theorem has a separate proof.",
       "field_sources": [],
       "local_sources": [
         "pisot:family",
-        "pisot:readme"
+        "pisot:readme",
+        "psc-positive-parameter"
       ],
       "projects": [
         "pisot"

@@ -27,6 +27,7 @@ INLINE = re.compile(r"\\\((.+?)\\\)", re.DOTALL)
 DELIMITER = re.compile(r"\\[()[\]]")
 LEANDCL = re.compile(r"^(?:noncomputable |private |protected )*(?:theorem|lemma|def|abbrev) ([A-Za-z0-9_.]+)(?=\s|:|\(|$)")
 STATUSES = {
+    "imported-lean": ("Imported theorem · replayed adapter", "Imported Lean formalization"),
     "lean": ("Lean source pinned", "Lean formalization"),
     "archived-lean": ("Archived Lean · not promoted", "Archived Lean formalization"),
     "partial-lean": ("Manuscript proof · partial Lean", "Related Lean excerpts"),
@@ -132,7 +133,11 @@ def validate(data, catalogue=None, snapshot=None, manifest=None):
         pid, path = source["project"], source["path"]
         p = projects.get(pid)
         require(p is not None and p["visibility"] == "public" and re.fullmatch(r"larsbx/[A-Za-z0-9._-]+",source["repository"]) and p["repo"] == source["repository"], "source not a catalogued public project: "+key)
-        require(source["revision"] == p["revision"] and HEX40.fullmatch(source["revision"]), "source revision drift: "+key)
+        # Later PSC sources require a separate exact, explicitly reviewed project pin.
+        reviewed_source = pid == "pisot" and any(
+            q["revision"] == source["revision"] and q.get("blob_sha") == source["blob_sha"]
+            and q["url"] == source_url(source) for q in p["sources"])
+        require((source["revision"] == p["revision"] or reviewed_source) and HEX40.fullmatch(source["revision"]), "source revision drift: "+key)
         require(key == pid+":"+path and re.fullmatch(r"[A-Za-z0-9_./-]+",path) and all(part not in ("", ".", "..") for part in path.split("/")) and path.endswith((".md", ".lean", ".tex")), "source path: "+key)
         require(isinstance(source["raw"],str) and 0 < len(source["raw"].encode("utf-8")) <= 500000 and HEX40.fullmatch(source["blob_sha"]) and blob_sha(source["raw"].encode("utf-8")) == source["blob_sha"], "Git blob mismatch: "+key)
         lines[key] = source["raw"].splitlines()
@@ -182,8 +187,8 @@ def validate(data, catalogue=None, snapshot=None, manifest=None):
                     require(not source["path"].startswith("archive/"), "archived proof cannot be promoted: "+rid)
         require(linked, "not bound to the reviewed claim's mathematical evidence: "+rid)
         roles={s["role"] for s in record["lean"]}
-        require((status in {"lean","archived-lean"} and roles=={"formalization"}) or (status=="partial-lean" and roles=={"related"}) or ((status.startswith("manuscript") or status=="computer-assisted") and not roles), "proof status contradicts declarations: "+rid)
-        if status=="archived-lean":
+        require((status in {"lean","archived-lean","imported-lean"} and roles=={"formalization"}) or (status=="partial-lean" and roles=={"related"}) or ((status.startswith("manuscript") or status=="computer-assisted") and not roles), "proof status contradicts declarations: "+rid)
+        if status in {"archived-lean","imported-lean"}:
             require(all(sources[r["source"]]["path"].startswith("archive/") for r in record["lean"]), "candidate source not archived: "+rid)
     require(covered == expected, "not all reviewed theorem claims have explicit statements")
     require(used == set(sources), "unused source snapshot material")
@@ -199,8 +204,8 @@ def psc_contributions(records, payload=None):
     require(set(payload)=={"version","records"} and payload["version"]==1, "PSC contribution catalogue version")
     rows = payload["records"]
     expected = {r["id"] for r in records if r["project"]=="pisot"}
-    require(len(rows)==16 and {r["theorem_id"] for r in rows}==expected, "PSC contribution coverage")
-    require(len({r["id"] for r in rows})==16, "duplicate PSC contribution ID")
+    require(len(rows)==18 and {r["theorem_id"] for r in rows}==expected, "PSC contribution coverage")
+    require(len({r["id"] for r in rows})==18, "duplicate PSC contribution ID")
     ranks=[]
     for row in rows:
         require(set(row)=={"id","theorem_id","featured_rank","motivation","mechanism","summary"}, "PSC contribution shape")
@@ -211,7 +216,7 @@ def psc_contributions(records, payload=None):
         require(type(rank) is int and 0<=rank<=8, "PSC featured rank")
         ranks.append(rank)
         require(all(isinstance(row[k],str) and row[k].strip() for k in ("motivation","mechanism","summary")), "PSC exposition missing")
-    require(ranks==list(range(1,9))+[0]*8, "PSC featured ordering")
+    require(ranks==list(range(1,9))+[0]*10, "PSC featured ordering")
     return {r["theorem_id"]:r for r in rows}
 
 
@@ -307,14 +312,15 @@ def section(project, *, heading="h2", child_heading="h3", paper_prefix=None):
     if project=="pisot":
         # Editorial proof-route grouping, not inferred proof dependencies.
         groups=[
-          ("Direct route · seed productivity", ("two-obstruction-completion","occurrence-path-lift","pds-necessary-conditions")),
-          ("Boundary hitting · determinant-two classes", ("class-d-boundary","minus-class-a","plus-class-a","class-b-sectors","class-c-regions")),
-          ("Spectral results · certified families and finite domain", ("family-spectrum","higher-determinant-spectrum","finite-pisot-census")),
-          ("Alternative route · C4 and cohomology", ("leading-defect","matrix-adic-overlap","h4-hull-cohomology","cohomological-rank-two","nonunit-rank-two")),
+          ("Imported stationary theorem", ("stationary-import",)),
+          ("P0 · backward transfer and seed productivity", ("two-obstruction-completion","occurrence-path-lift","pds-necessary-conditions")),
+          ("P1 · constructive boundary hitting", ("class-d-boundary","minus-class-a","plus-class-a","class-b-sectors","class-c-regions")),
+          ("P1 · native spectral families and finite domain", ("family-spectrum","higher-determinant-spectrum","finite-pisot-census")),
+          ("P2 · independent C4 and cohomology", ("leading-defect","matrix-adic-overlap","h4-hull-cohomology","cohomological-rank-two","nonunit-rank-two","family-nonconjugacy")),
         ]
         by_id={r["id"].removeprefix("T-pisot-"):r for r in records}
         assert {k for _,keys in groups for k in keys}==set(by_id), "PSC proof route coverage"
-        content='<p class="small">Sixteen candidate contributions, grouped by proof route rather than priority. Grouping does not assert new dependency edges. The native records do not assert general PSC; read the current external-candidate review and native frontier separately. Independent novelty and human validation are not established.</p>'
+        content='<p class="small">The imported stationary theorem is separate from native contributions. P0–P2 group the research by purpose, not by asserted dependency edges. Independent novelty and human validation are not established.</p>'
         sub="h"+str(min(6,int(child_heading[1])+1))
         for label,keys in groups:
             content+=f'<section class="proof-route"><{child_heading}>{esc(label)}</{child_heading}>'+''.join(render(by_id[k],heading=sub)+(papers.render_for(by_id[k]['id'],prefix=paper_prefix,records=bundle()['records']) if paper_prefix is not None else '') for k in keys)+'</section>'

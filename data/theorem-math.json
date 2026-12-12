@@ -1,7 +1,7 @@
 {
   "version": 1,
   "renderer": "KaTeX 0.19.1 / MathML only",
-  "source_sha256": "4be612ed186c74ef89429a2bcc6f17c5405e4d72a914a170e612d30fbdd247cf",
+  "source_sha256": "91432607410652c8cfd5a885c7c32a6005402198d4afc911c65beb0011665f6c",
   "expressions": [
     {
       "tex": "r\\ge4",
@@ -109,9 +109,9 @@
       "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi><mo>∈</mo><mi mathvariant=\"double-struck\">N</mi></mrow><annotation encoding=\"application/x-tex\">k\\in\\mathbb N</annotation></semantics></math>"
     },
     {
-      "tex": "k\\ge 2",
+      "tex": "k\\ge 1",
       "display": false,
-      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">k\\ge 2</annotation></semantics></math>"
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">k\\ge 1</annotation></semantics></math>"
     },
     {
       "tex": "\\sigma_k",
@@ -1802,6 +1802,31 @@
       "tex": "m_i/M=p_i/P",
       "display": false,
       "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mi mathvariant=\"normal\">/</mi><mi>M</mi><mo>=</mo><msub><mi>p</mi><mi>i</mi></msub><mi mathvariant=\"normal\">/</mi><mi>P</mi></mrow><annotation encoding=\"application/x-tex\">m_i/M=p_i/P</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\ell M=\\beta\\ell,\\qquad \\ell_i>0.",
+      "display": true,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">ℓ</mi><mi>M</mi><mo>=</mo><mi>β</mi><mi mathvariant=\"normal\">ℓ</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msub><mi mathvariant=\"normal\">ℓ</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0.</mn></mrow><annotation encoding=\"application/x-tex\">\\ell M=\\beta\\ell,\\qquad \\ell_i&gt;0.</annotation></semantics></math>"
+    },
+    {
+      "tex": "k\\ge1",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">k\\ge1</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\sigma_k=(1,01^k2,001)",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>σ</mi><mi>k</mi></msub><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo separator=\"true\">,</mo><msup><mn>01</mn><mi>k</mi></msup><mn>2</mn><mo separator=\"true\">,</mo><mn>001</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sigma_k=(1,01^k2,001)</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\beta_k",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>β</mi><mi>k</mi></msub></mrow><annotation encoding=\"application/x-tex\">\\beta_k</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\tau_{\\beta_k}=\\begin{cases}(001,2,03,4,00)&k=1,\\\\(0^k1,002,00)&k\\ge2.\\end{cases}",
+      "display": true,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>τ</mi><msub><mi>β</mi><mi>k</mi></msub></msub><mo>=</mo><mrow><mo fence=\"true\">{</mo><mtable rowspacing=\"0.36em\" columnalign=\"left left\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mo stretchy=\"false\">(</mo><mn>001</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>03</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>00</mn><mo stretchy=\"false\">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mi>k</mi><mo>=</mo><mn>1</mn><mo separator=\"true\">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mo stretchy=\"false\">(</mo><msup><mn>0</mn><mi>k</mi></msup><mn>1</mn><mo separator=\"true\">,</mo><mn>002</mn><mo separator=\"true\">,</mo><mn>00</mn><mo stretchy=\"false\">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mi>k</mi><mo>≥</mo><mn>2.</mn></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding=\"application/x-tex\">\\tau_{\\beta_k}=\\begin{cases}(001,2,03,4,00)&amp;k=1,\\\\(0^k1,002,00)&amp;k\\ge2.\\end{cases}</annotation></semantics></math>"
     }
   ]
 }

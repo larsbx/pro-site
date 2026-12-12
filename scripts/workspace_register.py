@@ -56,7 +56,7 @@ def build(data, snapshot=None):
                 theorem=mathematics["by_id"][meta["theorem_id"]]
                 record=dict(base,id=meta["id"],kind="contribution",title=theorem["title"],
                             statement=meta["summary"],scope=theorem["scope"],
-                            status=th.STATUSES[theorem["proof_status"]][0],novelty="Candidate contribution; priority not established",
+                            status=th.STATUSES[theorem["proof_status"]][0],novelty=("Attributed external theorem, not a native contribution" if theorem["proof_status"]=="imported-lean" else "Candidate contribution; priority not established"),
                             theorem_ids=[theorem["id"]],sources=th.source_rows(theorem,mathematics["sources"]),
                             featured_rank=meta["featured_rank"])
                 if record["id"]=="C-pisot-selected":
@@ -67,7 +67,7 @@ def build(data, snapshot=None):
         for theorem in by_project[pid]:
             # Reviewed statements are not inferred implication edges or
             # status promotions from an upstream manifest.
-            add(dict(base,id=theorem["id"],kind="theorem",title=theorem["title"],statement=th.statement_text(theorem),scope=theorem["scope"],status=th.STATUSES[theorem["proof_status"]][0],proof_status=theorem["proof_status"],novelty="Priority not established",sources=th.source_rows(theorem,mathematics["sources"])))
+            add(dict(base,id=theorem["id"],kind="theorem",title=theorem["title"],statement=th.statement_text(theorem),scope=theorem["scope"],status=th.STATUSES[theorem["proof_status"]][0],proof_status=theorem["proof_status"],novelty=("Attributed to Liu–Liu" if theorem["proof_status"]=="imported-lean" else "Priority not established"),sources=th.source_rows(theorem,mathematics["sources"])))
     for pid,observed in snapshot["repositories"].items():
         for bundle in observed.get("bundles",[]):
             rev=bundle["revision"]; path=bundle["path"]; sha=bundle["blob_sha"]; raw=bundle["raw"].encode()

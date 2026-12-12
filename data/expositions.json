@@ -179,17 +179,17 @@
         {
           "id": "frontier",
           "title": "Which native proof questions remain?",
-          "lead": "The stationary conjecture asks whether primitive irreducible Pisot structure forces pure discrete spectrum. Best–Peres now report an external closure candidate whose pinned Lean source has been independently replayed under explicit literature inputs. The native universal gates are not promoted; the project now emphasizes constructive correspondence.",
+          "lead": "Liu–Liu / PaperLib establish the classical stationary spectrum theorem. The native research now asks how to extract exact witnesses and what stronger structure can be proved.",
           "definition": "Given an eventually coincident pair {a,b}, let c be the third letter. A1′ asks whether a residual pair {x,c}, x ∈ {a,b}, eventually coincides when σ(x) starts with x and σ(c) starts with c. Eventually coincident letters share a letter in iterated images after prefixes with equal Parikh vectors. BH asks for an occurrence-compatible path from every cyclic seed-patch overlap vertex to integral offset zero.",
           "formula": "Universal A1′ and universal BH ⇒ ternary pure discrete tiling spectrum",
           "figure": "",
           "question": "Why is the universal scope essential?",
-          "answer": "The conditional native assembly uses all ternary PIP substitutions, including squares. Neither universal native premise has been promoted. The audited external estimate is a new conditional route to actual coincidence witnesses, not a completed native replacement.",
+          "answer": "Universal native A1′ and BH remain constructive objectives rather than prerequisites of the imported theorem. First identify the native carriers and measures, then transport the exact implications and extract literal witnesses.",
           "theorems": [
+            "stationary-import",
             "two-obstruction-completion",
             "family-spectrum",
-            "higher-determinant-spectrum",
-            "finite-pisot-census"
+            "family-nonconjugacy"
           ]
         },
         {
@@ -200,7 +200,7 @@
           "formula": "maxₐ |σ(a)| ≤ 4   or   Σₐ |σ(a)| ≤ 8",
           "figure": "",
           "question": "If every member of a bounded census has pure discrete spectrum, is the unrestricted conjecture proved?",
-          "answer": "No. The census is exhaustive only on its stated finite domain of 145,806 substitutions. It proves no unlimited result by itself; the separately audited external candidate has a different proof and trust boundary.",
+          "answer": "No. The census is exhaustive only on its stated finite domain of 145,806 substitutions. The imported stationary theorem has a separate proof and trust boundary.",
           "theorems": [
             "class-d-boundary",
             "minus-class-a",

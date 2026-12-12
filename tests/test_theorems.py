@@ -37,10 +37,10 @@ class Theorems(unittest.TestCase):
     def test_all_reviewed_theorem_claims_have_actual_statements(self):
         expected={(p['id'],c['title']) for p in self.data['projects'] for c in p['claims'] if c['kind']=='theorem'}
         self.assertEqual({(r['project'],r['claim_title']) for r in self.bundle['records']},expected)
-        self.assertEqual(len(expected),34)
-        self.assertEqual(len(self.bundle['records']),46)
+        self.assertEqual(len(expected),36)
+        self.assertEqual(len(self.bundle['records']),48)
         self.assertEqual(Counter(r['proof_status'] for r in self.bundle['records']),{
-            'lean':21,'archived-lean':2,'partial-lean':8,'manuscript':4,'manuscript-imports':6,'manuscript-review':1,'computer-assisted':4})
+            'lean':21,'archived-lean':3,'imported-lean':1,'partial-lean':8,'manuscript':4,'manuscript-imports':6,'manuscript-review':1,'computer-assisted':4})
         for r in self.bundle['records']:
             self.assertTrue(any('display' in b for b in r['statement']))
             self.assertTrue(r['scope'] and r['formalization_note'])
@@ -53,8 +53,8 @@ class Theorems(unittest.TestCase):
 
     def test_psc_register_featured_and_evidence_boundaries(self):
         entries=list(self.bundle['psc'].values())
-        self.assertEqual(len(entries),16)
-        self.assertEqual([e['featured_rank'] for e in entries],list(range(1,9))+[0]*8)
+        self.assertEqual(len(entries),18)
+        self.assertEqual([e['featured_rank'] for e in entries],list(range(1,9))+[0]*10)
         by={r['id']:r for r in wr.build(self.data)['records']}
         for e in entries:
             self.assertEqual(by[e['id']]['theorem_ids'],[e['theorem_id']])
@@ -62,8 +62,8 @@ class Theorems(unittest.TestCase):
         page=Document((ROOT/'records'/'11.11.html').read_text())
         cards=[n for n in page.nodes if n.a.get('data-theorem-statement')]
         self.assertEqual(sorted(int(n.a['data-featured-rank']) for n in cards if 'data-featured-rank' in n.a),list(range(1,9)))
-        self.assertEqual(len([n for n in page.nodes if 'proof-route' in n.classes]),4)
-        self.assertEqual(cards[0].a['data-theorem-statement'],'T-pisot-two-obstruction-completion')
+        self.assertEqual(len([n for n in page.nodes if 'proof-route' in n.classes]),5)
+        self.assertEqual(cards[0].a['data-theorem-statement'],'T-pisot-stationary-import')
         self.assertFalse(any('psc-featured' in n.classes for n in page.nodes))
         for node in cards:
             children=list(descendants(node))
@@ -122,14 +122,14 @@ class Theorems(unittest.TestCase):
         home=Document((ROOT/'workspace.html').read_text()); ids={n.a['id'] for n in home.nodes if 'id' in n.a}
         self.assertIn('theorem-register',ids)
         self.assertTrue(set(self.bundle['by_id'])<=ids)
-        self.assertEqual(len([n for n in home.nodes if 'data-theorem-statement' in n.a]),len(self.bundle['records'])-16)
+        self.assertEqual(len([n for n in home.nodes if 'data-theorem-statement' in n.a]),len(self.bundle['records'])-18)
         self.assertFalse(any(n.a.get('data-theorem-statement') in self.bundle['psc'] for n in home.nodes))
         for m in self.bundle['psc'].values():
             self.assertIn('href="records/11.11.html#theorem-'+m['theorem_id']+'"',(ROOT/'workspace.html').read_text())
         page=(ROOT/'records'/'11.11.html').read_text()
         self.assertEqual(page.count('aria-label="Contributions"'),1)
         self.assertNotIn('class="contribution-title"',page)
-        self.assertEqual(page.count('data-theorem-statement='),16)
+        self.assertEqual(page.count('data-theorem-statement='),18)
 
     def test_reject_omission_substitution_stale_or_fabricated_proofs(self):
         family=lambda c:next(r for r in c['records'] if r['id']=='T-pisot-family-spectrum')

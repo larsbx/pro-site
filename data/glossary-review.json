@@ -74,5 +74,8 @@
   "arXiv": "Research preprint archive named in a bibliography; not a project-defined concept.",
   "refinedFraction_gap": "Named Fujimoto Lean endpoint: the rational enclosure width for an admitted fractional target decreases no slower than t(1−t)(u−l)/2ⁿ under the stated model.",
   "refinedFraction_nested": "Named Fujimoto Lean endpoint: successive rational lower/upper bounds are nested for the same admitted physical-width state; no empirical accuracy claim.",
-  "z_N": "The actual binary zero count, scoped to the golden-ratio normality programme."
+  "z_N": "The actual binary zero count, scoped to the golden-ratio normality programme.",
+  "LCS": "Longest common subsequence, a standard sequence-comparison concept; here denotes the literal-source comparison in the Best–Peres transfer.",
+  "P0": "Priority identifier in the post-stationary register, not a new mathematical object.",
+  "P1": "Priority identifier in the post-stationary register, not a new mathematical object."
 }

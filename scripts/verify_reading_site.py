@@ -110,7 +110,7 @@ def check(root):
             titles={n.text() for n in d.nodes if n.tag=="h3"}
             assert {"Source-bound deontic circuits","Typed uṣūl judgments and qawāʿid","Categorical semantics","Islamic Deontic Algebra (IDA)","Ḥadīth evidence and defeasible reasoning","Case workbench","Finite-field representation experiments"}<=titles
         if pid=="pisot":
-            assert len(statements)==16 and len(class_nodes(d,"proof-route"))==4
+            assert len(statements)==18 and len(class_nodes(d,"proof-route"))==5
             assert len([n for n in d.nodes if n.tag=="a" and n.a.get("href","").removesuffix(".html").endswith("/expositions/psc")])==1
         if pid=="mandelbrot":
             assert len(nodes_with(d,"data-atlas-snapshot"))==29

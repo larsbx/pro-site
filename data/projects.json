@@ -103,24 +103,24 @@
       "deck": "Exact symbolic and geometric methods for the spectral behavior of substitution systems, with particular attention to non-unimodular families.",
       "overview": [
         "Replace each letter in a word by a fixed finite word, then repeat. The research asks when the resulting sequences have a regular spectral structure, and uses exact overlap certificates to connect the words to that structure.",
-        "The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling.",
-        "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
+        "Liu–Liu establish stationary pure discrete spectrum; the pinned PaperLib theorem is independently replayed with the PSC incidence and word adapter. Native work now extracts literal witnesses, effective bounds and structural distinctions.",
+        "The determinant-two family σₖ = (1, 01ᵏ2, 001) has a native spectral proof for every k ≥ 1. Its canonical greedy comparator is not topologically shift-conjugate."
       ],
-      "highlight": "For every integer k ≥ 2, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability.",
-      "scope_note": "Native family-specific theorem; the external stationary resolution candidate is separately audited under explicit literature inputs.",
+      "highlight": "For every integer k ≥ 1, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability.",
+      "scope_note": "Native positive-parameter family theorem; the general stationary theorem is separately imported from Liu–Liu / PaperLib.",
       "highlight_sources": [
-        "family",
-        "family-receipt"
+        "positive-endpoint",
+        "positive-family"
       ],
       "claims": [
         {
           "kind": "theorem",
           "title": "A family-specific spectral theorem",
-          "text": "The canonical-measure proof identifies every invariant Borel probability on the actual two-sided legal shift with wordMeasure, then transports the eigenvector-span result. This is the stated family, not the general conjecture.",
+          "text": "For every positive integer parameter, the native proof gives unique invariant probability and pure discrete spectrum on the actual legal shift.",
           "sources": [
-            "family",
-            "family-receipt",
-            "family-reviewed"
+            "positive-endpoint",
+            "positive-family",
+            "family-receipt"
           ]
         },
         {
@@ -255,22 +255,24 @@
           ]
         },
         {
-          "title": "Best–Peres: external stationary resolution candidate",
+          "title": "Best–Peres: separate quantitative route",
           "kind": "receipt",
-          "text": "The merged audit independently replayed the pinned Best–Peres formalization (slakov/pisot@84f475a9…) for the classical stationary conjecture, without a determinant or alphabet-size restriction. The general spectral endpoint uses five explicit literature inputs; the tagged edit estimate uses four. Both audited types and axiom sets passed, without a sorry axiom. Human validation remains outstanding, and the native proof bank is not promoted.",
+          "text": "The historical Best–Peres audit independently replayed a distinct quantitative route under named literature inputs. Its spectral endpoint uses five such inputs and its tagged edit estimate uses four; this is not the Liu–Liu proof.",
           "sources": [
             "bp-audit",
-            "bp-replay"
+            "bp-replay",
+            "post-stationary"
           ]
         },
         {
           "title": "From decay of tagged mismatch to literal coincidence",
           "kind": "open",
-          "text": "With the Best–Peres estimate as an explicit hypothesis, normalize the unmatched length of inflated ab/ba by the total Perron length. The upper bound tends to zero; any persistent positive strict overlap would retain a positive fraction. The native candidate aims to produce actual marked occurrence paths and hereditary productivity, then effective first-hit certificates via a separate finite-carrier proof. Its dedicated replay passed, but PR #709 was open at review.",
+          "text": "Merged #709 transfers the conditional tagged estimate to literal coincidence; #710 develops the reverse finite-seed bridge. The native source longest-common-subsequence correspondence and literature-input transfer remain separate.",
           "sources": [
             "bp-audit",
             "bp-native-pr",
-            "bp-native-replay"
+            "bp-native-replay",
+            "post-stationary"
           ]
         },
         {
@@ -279,7 +281,8 @@
           "text": "For an actual ternary strict carrier with first defect degree three and the stated primitive irreducible Pisot hypotheses, the archived adapter identifies the raw coefficients with the canonical defect and gives D₃N = det(M)D₃, with rank between one and two. The dedicated replay passed. The sector is not excluded, and no general C4 or rank-two closure follows.",
           "sources": [
             "c4-degree3-archive",
-            "c4-degree3-replay"
+            "c4-degree3-replay",
+            "post-stationary"
           ]
         },
         {
@@ -287,21 +290,57 @@
           "kind": "draft",
           "text": "The archived written route identifies the ordinary-hull comparison and its inflation-equivariant graph cohomology obligation. It separates recalled foundation checks from missing candidate source bytes and the fresh source-bound closure. It does not replace the earlier edge-sum endpoint or promote full H4.",
           "sources": [
-            "h4-ordinary-checkpoint"
+            "h4-ordinary-checkpoint",
+            "post-stationary"
           ]
         },
         {
-          "title": "Native family range and integration gates",
-          "kind": "open",
-          "text": "The independently developed literal family remains stated at k ≥ 2 in the reviewed theorem register. The k ≥ 1 extension is a draft PR and is not yet a replacement endpoint. A main-wide research-check run had a failed Lean job; reruns were pending at this review, separately from the successful external and archived replay receipts.",
+          "title": "Positive parameter family accepted",
+          "kind": "receipt",
+          "text": "Merged #706 extends the native spectral endpoint to k ≥ 1. The archived narrower interior-origin classification and historical receipts retain their original scope.",
           "sources": [
-            "k1-extension-pr",
-            "main-lean-failure"
+            "positive-endpoint",
+            "positive-family"
+          ]
+        },
+        {
+          "title": "Stationary theorem of Liu–Liu (imported)",
+          "kind": "theorem",
+          "text": "Finite primitive irreducible Pisot substitutions have unique invariant probability and pure discrete spectrum on the legal shift and every positive Perron-length suspension.",
+          "sources": [
+            "stationary-import",
+            "stationary-adapter"
+          ]
+        },
+        {
+          "title": "Literal and greedy family nonconjugacy",
+          "kind": "theorem",
+          "text": "For every positive integer parameter the literal legal shift is not topologically conjugate to its canonical greedy comparator.",
+          "sources": [
+            "nonconjugacy",
+            "nonconjugacy-endpoint"
+          ]
+        },
+        {
+          "title": "Post-stationary proof obligations",
+          "kind": "open",
+          "text": "P0: identify actual native carriers, measures and transfer hypotheses. P1: extract complete literal first-hit witnesses and effective contraction bounds. P2: pursue independent C4/H4 structure and nonstationary extensions. These are not extra premises of the imported stationary theorem.",
+          "sources": [
+            "post-stationary"
+          ]
+        },
+        {
+          "title": "Exact finite contraction and coefficient binding",
+          "kind": "receipt",
+          "text": "Merged #712 and #714 generate and reflect finite strict-support loss certificates with exact rational or cubic comparisons. Global support realization and verified serialization remain separate; supplied finite carrier and root/mass premises are retained.",
+          "sources": [
+            "finite-contraction",
+            "field-binding"
           ]
         }
       ],
-      "boundary": "The source-replayed Best–Peres manuscript is an external resolution candidate under named literature inputs; independent human validation remains outstanding. Native universal proof gates, general C4, actual-source realization and coincidence-rank consequences are not promoted. The historical family and topology statements retain their exact scopes.",
-      "next": "Bind the conditional tagged edit estimate to actual occurrence histories and native hereditary productivity, then extract independently replayable first-hit certificates; retain separate geometry, C4 and nonstationary obligations.",
+      "boundary": "The stationary theorem is imported, not a native universal proof. Native hull and measure correspondence, constructive witness extraction, general C4/H4 and nonstationary transfer retain their own hypotheses and gates. Independent human validation remains pending.",
+      "next": "Prioritize native carrier and measure correspondence (P0), exact first-hit and contraction witnesses (P1), and independent topology, ordered defects and nonstationary extensions (P2).",
       "stack": [
         "Lean 4",
         "Mathlib",
@@ -531,7 +570,7 @@
           "label": "Native conditional transfer under review",
           "revision": "41da23f36a5cca921dd999632b15f832c5725cba",
           "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/pull/709",
-          "state": "open",
+          "state": "merged",
           "note": "Proposed exact native indexed-tag to actual occurrence-path adapter; not merged at inspection."
         },
         {
@@ -576,7 +615,7 @@
           "label": "Proposed extension of the literal family to k ≥ 1",
           "revision": "1beb067742e673ee47288cc49ae9787056ed8af1",
           "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/pull/706",
-          "state": "draft",
+          "state": "merged",
           "note": "Draft candidate, not an accepted widening of the pinned theorem."
         },
         {
@@ -587,6 +626,87 @@
           "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/48893601434",
           "state": "failure",
           "note": "The Lean-proofs job failed in this observed run. A later set of same-head runs was still in progress at review."
+        },
+        {
+          "id": "positive-family",
+          "label": "Positive parameter proof route",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/c4-family-positive-parameter-2026-12-10.md",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "note": "Even and odd literal carriers; historical draft note superseded by merged endpoint.",
+          "blob_sha": "ce58fcdb0b7b82647460566061d1f8068e641e1f"
+        },
+        {
+          "id": "positive-endpoint",
+          "label": "Canonical positive parameter endpoints",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "note": "Actual Lean declarations at current PSC main.",
+          "blob_sha": "f9ab61dca67d556191356460e6c675ca1b48cc47"
+        },
+        {
+          "id": "stationary-import",
+          "label": "Liu–Liu / PaperLib stationary theorem",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/psc-external-closure-2026-12-12.md",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "note": "Attributed external result; exact import replay and toolchain boundary.",
+          "blob_sha": "ed48b4888d0352d2a5c2f28ed2bd8a23e6b44cf1"
+        },
+        {
+          "id": "stationary-adapter",
+          "label": "PaperLib incidence and word adapter",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "note": "Imported conclusion on PaperLib carriers, not native hull equivalence.",
+          "blob_sha": "1fb9eb6f11cd76278c5b62bee7b73ba10fc2e276"
+        },
+        {
+          "id": "nonconjugacy",
+          "label": "Literal and greedy family nonconjugacy",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/c4-family-nonconjugacy-2026-12-12.md",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "note": "Written proof and exceptional comparator.",
+          "blob_sha": "127012b7bf5e858c41fd4c54d52f11e5f8447bc4"
+        },
+        {
+          "id": "nonconjugacy-endpoint",
+          "label": "Native family nonconjugacy endpoint",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/archive/2026-12-12/c4-family-nonconjugacy/C4FamilyNonconjugacyFinal.lean",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "note": "Archive-backed Lean result, not canonical proof-bank promotion.",
+          "blob_sha": "8e831b3dc14d9a513821c2ed3389a8d4aba9ba4c"
+        },
+        {
+          "id": "post-stationary",
+          "label": "Post-stationary obligation register",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/psc-post-stationary-obligations-2026-12-12.md",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "note": "Correspondence, constructive and independent structural objectives.",
+          "blob_sha": "f8ff835cd988d427cd9ff7a4a419fe42d700c9e8"
+        },
+        {
+          "id": "finite-contraction",
+          "label": "Exact finite contraction certificates",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/best-peres-executable-contraction-2026-12-12.md",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "note": "Supplied strict supports and independent replay.",
+          "blob_sha": "cca09349eea1e7483b13c1e8ddf3299ab36d6424"
+        },
+        {
+          "id": "field-binding",
+          "label": "Integral and cubic coefficient binding",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/best-peres-field-binding-2026-12-12.md",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "note": "Conditional reflection; serialized-certificate correspondence remains.",
+          "blob_sha": "1552d9bef9ccff3eeec0b0c6ea1ca0792476e9f8"
         }
       ],
       "demos": [
@@ -599,8 +719,8 @@
         "kind": "theorem",
         "spotlight": 1,
         "sources": [
-          "family",
-          "family-receipt"
+          "positive-endpoint",
+          "positive-family"
         ]
       }
     },
