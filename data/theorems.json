@@ -74,7 +74,7 @@
           "display": "\\operatorname{RankTwo}(S,\\pi)\\ \\Longrightarrow\\ |\\det M|=1."
         }
       ],
-      "scope": "Archived actual nonunit exclusion at its explicit data, recognition and primitivity hypotheses. Higher ranks, units, universal C4 and PSC remain open; no governed promotion.",
+      "scope": "Archived actual nonunit exclusion at its explicit data, recognition and primitivity hypotheses. Native higher-rank, unit and universal C4 gates remain separate from imported stationary PSC; no governed promotion.",
       "evidence": [
         {
           "source": "pisot:docs/c4-unit-frontier-and-endpoint-audit-2026-12-08.md",
@@ -124,7 +124,7 @@
       "proof_status": "lean",
       "statement": [
         {
-          "text": "Let \\(k\\in\\mathbb N\\), \\(k\\ge 2\\), and let \\(\\sigma_k\\) be the substitution on \\(\\{0,1,2\\}\\) given by"
+          "text": "Let \\(k\\in\\mathbb N\\), \\(k\\ge 1\\), and let \\(\\sigma_k\\) be the substitution on \\(\\{0,1,2\\}\\) given by"
         },
         {
           "display": "\\sigma_k:\\quad 0\\mapsto 1,\\qquad 1\\mapsto 0\\,1^k\\,2,\\qquad 2\\mapsto 001."
@@ -142,46 +142,36 @@
           "display": "\\begin{gathered}E_\\mu=\\{v\\in\\mathcal H:v\\ne0,\\ \\exists\\lambda\\in\\mathbb C,\\ U_Sv=\\lambda v\\},\\\\\\overline{\\operatorname{span}_{\\mathbb C} E_\\mu}=\\mathcal H.\\end{gathered}"
         }
       ],
-      "scope": "Literal family only, with k ≥ 2. This is not the general Pisot substitution conjecture, not a result for k = 1, and not a claim of independent human review.",
+      "scope": "Literal family only, k ≥ 1. Immediate-exit and interior-origin classifications retain their narrower hypotheses. This native proof is separate from the imported general stationary theorem.",
       "evidence": [
         {
-          "source": "pisot:docs/c4-family-canonical-measure-2026-11-23.md",
-          "start_line": 60,
-          "end_line": 82
+          "source": "pisot:docs/c4-family-positive-parameter-2026-12-10.md",
+          "start_line": 1,
+          "end_line": 15
         },
         {
-          "source": "pisot:docs/c4-family-canonical-measure-2026-11-23.md",
-          "start_line": 188,
-          "end_line": 225
-        },
-        {
-          "source": "pisot:proof/PscVerif/PscVerif/C4ParameterFamilyWords.lean",
-          "start_line": 68,
-          "end_line": 69
-        },
-        {
-          "source": "pisot:proof/PscVerif/PscVerif/C4FamilySymbolicLanguage.lean",
-          "start_line": 70,
-          "end_line": 86
+          "source": "pisot:proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean",
+          "start_line": 24,
+          "end_line": 24
         }
       ],
       "lean": [
         {
           "source": "pisot:proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean",
-          "start_line": 45,
-          "end_line": 53,
+          "start_line": 43,
+          "end_line": 51,
           "name": "Psc.C4FamilyCanonicalSpectrum.pureDiscrete_shift_of_invariant_probability",
           "role": "formalization"
         },
         {
           "source": "pisot:proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean",
-          "start_line": 57,
-          "end_line": 65,
+          "start_line": 55,
+          "end_line": 63,
           "name": "Psc.C4FamilyCanonicalSpectrum.existsUnique_invariant_probability",
           "role": "formalization"
         }
       ],
-      "formalization_note": "The source proves uniqueness for arbitrary invariant Borel probabilities and transports the earlier spectral endpoint through measure equality. The catalogue cites a historical isolated Lean gate; this site update checks source bytes, not a new Lean replay."
+      "formalization_note": "Merged #706 extends both native canonical endpoints to positive parameters. The historical narrower theorem and manuscript retain their original pins; no fresh Lean replay is claimed by this site."
     },
     {
       "id": "T-pisot-leading-defect",
@@ -2146,6 +2136,97 @@
         }
       ],
       "formalization_note": "The Lean theorem states the integer-law contract without rational division; probability interpretation assumes uniform sampling from the specified ticket space."
+    },
+    {
+      "id": "T-pisot-stationary-import",
+      "project": "pisot",
+      "claim_title": "Stationary theorem of Liu–Liu (imported)",
+      "title": "Stationary theorem of Liu–Liu (imported)",
+      "label": "Theorem",
+      "proof_status": "imported-lean",
+      "statement": [
+        {
+          "text": "Let \\(\\sigma\\) be a substitution on a finite nonempty alphabet with primitive column incidence \\(M\\). Suppose its rational characteristic polynomial is irreducible with Pisot root \\(\\beta>1\\)."
+        },
+        {
+          "display": "\\ell M=\\beta\\ell,\\qquad \\ell_i>0."
+        },
+        {
+          "text": "Positive Perron length rows exist. The legal two-sided shift and the suspension for every such row each admit a unique invariant probability, with dense complex square-integrable dynamical eigenfunction span."
+        }
+      ],
+      "scope": "Imported Liu–Liu theorem in PaperLib; no determinant-one or alphabet-size restriction. Native placed-hull and measure correspondence, explicit certificates and nonstationary transfer are not conclusions.",
+      "evidence": [
+        {
+          "source": "pisot:docs/psc-external-closure-2026-12-12.md",
+          "start_line": 5,
+          "end_line": 42
+        }
+      ],
+      "lean": [
+        {
+          "source": "pisot:archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean",
+          "start_line": 19,
+          "end_line": 23,
+          "name": "Psc.ExternalStationary.stationary_symbolic",
+          "role": "formalization"
+        },
+        {
+          "source": "pisot:archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean",
+          "start_line": 82,
+          "end_line": 103,
+          "name": "Psc.ExternalStationary.stationary_psc_incidence",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The pinned isolated import rebuilds native word and incidence sources in Lean 4.36.0; the upstream record reports 15 exact standard-only receipts. Native PscVerif proof-bank status is unchanged."
+    },
+    {
+      "id": "T-pisot-family-nonconjugacy",
+      "project": "pisot",
+      "claim_title": "Literal and greedy family nonconjugacy",
+      "title": "Literal and greedy family nonconjugacy",
+      "label": "Theorem",
+      "proof_status": "archived-lean",
+      "statement": [
+        {
+          "text": "For every integer \\(k\\ge1\\), let \\(\\sigma_k=(1,01^k2,001)\\) and let \\(\\beta_k\\) be its Perron root. The canonical greedy comparator is"
+        },
+        {
+          "display": "\\tau_{\\beta_k}=\\begin{cases}(001,2,03,4,00)&k=1,\\\\(0^k1,002,00)&k\\ge2.\\end{cases}"
+        },
+        {
+          "text": "Their ordinary Perron-length tiling hulls are not homeomorphic. In particular their legal two-sided shifts are not topologically conjugate."
+        }
+      ],
+      "scope": "The family-specific result does not imply general H4 or C4 closure, or measurable non-equivalence.",
+      "evidence": [
+        {
+          "source": "pisot:docs/c4-family-nonconjugacy-2026-12-12.md",
+          "start_line": 1,
+          "end_line": 32
+        },
+        {
+          "source": "pisot:docs/c4-family-nonconjugacy-2026-12-12.md",
+          "start_line": 36,
+          "end_line": 54
+        },
+        {
+          "source": "pisot:docs/c4-family-nonconjugacy-2026-12-12.md",
+          "start_line": 56,
+          "end_line": 79
+        }
+      ],
+      "lean": [
+        {
+          "source": "pisot:archive/2026-12-12/c4-family-nonconjugacy/C4FamilyNonconjugacyFinal.lean",
+          "start_line": 90,
+          "end_line": 100,
+          "name": "Psc.C4FamilyNonconjugacyFinal.every_positive_parameter_no_shift_conjugacy",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "Merged #713; archive-backed replay of 94 modules and 114 named standard-only endpoints is reported upstream. Canonical proof-bank registration and independent human review remain separate."
     }
   ]
 }

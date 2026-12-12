@@ -3,18 +3,18 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "eee9142fd1a7e85c22b8303c2249c6e54bb079462cb764fa5257f2d31c5c183d",
-  "glossary_sha256": "911cec29caadee42634e30a9fadfd25e0e218f981d8f5e41513218e9b6f86575",
+  "corpus_sha256": "228788432f3ebb4295e25bee1de5b4f128438b7234fdc13c8df10731340e4fa5",
+  "glossary_sha256": "c6498462fd26cae6610fe9c54c60ef25148a90a3aff50db3cc7a74a618c3edfb",
   "scope": "Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
   "counts": {
     "projects": 49,
     "demos": 10,
     "help_topics": 143,
-    "source_units": 2352,
+    "source_units": 2378,
     "entries": 291,
-    "observed": 273,
-    "background": 18,
+    "observed": 272,
+    "background": 19,
     "entries_by_origin": {
       "external": 20,
       "field": 156,
@@ -23,17 +23,17 @@
     },
     "observed_by_origin": {
       "external": 19,
-      "field": 145,
+      "field": 144,
       "project": 57,
       "specialized": 52
     },
     "ambiguous_units": 0,
-    "review_candidates": 71,
+    "review_candidates": 73,
     "unresolved_candidates": 0
   },
   "project_observed_by_origin": {
     "pisot": {
-      "external": 4,
+      "external": 5,
       "field": 37,
       "project": 7,
       "specialized": 11
@@ -282,8 +282,6 @@
   "project_observed_terms": {
     "pisot": [
       "admission",
-      "axiom",
-      "barge-diamond",
       "carrier",
       "cech",
       "ci",
@@ -292,7 +290,7 @@
       "covering-degree",
       "cpu-gpu",
       "determinant",
-      "eigenvalue",
+      "exact-arithmetic",
       "exact-source-revision",
       "fibonacci",
       "finite-certificate",
@@ -307,6 +305,7 @@
       "invariant-probability",
       "kernel-check",
       "lean",
+      "legal-word",
       "literal-family",
       "mathlib-tool",
       "matrix",
@@ -329,6 +328,7 @@
       "receipt",
       "return-map",
       "seed",
+      "serialization",
       "solenoid",
       "source-bound",
       "spectrum",
@@ -339,6 +339,7 @@
       "trace",
       "unique-ergodicity",
       "vendoring",
+      "witness",
       "word-measure"
     ],
     "fujimoto": [
@@ -1476,20 +1477,14 @@
       ]
     },
     "axiom": {
-      "units": 5,
-      "occurrences": 6,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "lean-goose",
-        "pisot",
         "s-adic-pisot",
         "traffic"
       ],
       "examples": [
-        {
-          "unit": "project/pisot/claim/18/text",
-          "surface": "axiom",
-          "excerpt": "The merged audit independently replayed the pinned Best–Peres formalization (slakov/pisot@84f475a9…) for the classical stationary conjecture, without a determinant or alphabet-size restriction. The general spectral endpoint uses five explicit literature inputs; the tagged edit estimate uses four. Bo"
-        },
         {
           "unit": "project/traffic/claim/2/text",
           "surface": "axiom audit",
@@ -1504,20 +1499,11 @@
           "unit": "project/s-adic-pisot/source/variable-ci/label",
           "surface": "axiom audit",
           "excerpt": "S-adic main checks and Lean axiom audit"
-        }
-      ]
-    },
-    "barge-diamond": {
-      "units": 1,
-      "occurrences": 1,
-      "projects": [
-        "pisot"
-      ],
-      "examples": [
+        },
         {
-          "unit": "project/pisot/overview/3",
-          "surface": "Barge–Diamond graph",
-          "excerpt": "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
+          "unit": "project/s-adic-pisot/source/variable-ci/note",
+          "surface": "axiom audit",
+          "excerpt": "All five observed jobs passed, including Lean uniform coincidence and axiom audit; not a proof of the entire geometric correspondence."
         }
       ]
     },
@@ -1803,8 +1789,8 @@
       ]
     },
     "carrier": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 10,
+      "occurrences": 10,
       "projects": [
         "biz-kit",
         "ida",
@@ -1812,9 +1798,9 @@
       ],
       "examples": [
         {
-          "unit": "project/pisot/claim/19/text",
+          "unit": "project/pisot/next",
           "surface": "carrier",
-          "excerpt": "With the Best–Peres estimate as an explicit hypothesis, normalize the unmatched length of inflated ab/ba by the total Perron length. The upper bound tends to zero; any persistent positive strict overlap would retain a positive fraction. The native candidate aims to produce actual marked occurrence p"
+          "excerpt": "Prioritize native carrier and measure correspondence (P0), exact first-hit and contraction witnesses (P1), and independent topology, ordered defects and nonstationary extensions (P2)."
         },
         {
           "unit": "project/pisot/claim/20/text",
@@ -1822,29 +1808,24 @@
           "excerpt": "For an actual ternary strict carrier with first defect degree three and the stated primitive irreducible Pisot hypotheses, the archived adapter identifies the raw coefficients with the canonical defect and gives D₃N = det(M)D₃, with rank between one and two. The dedicated replay passed. The sector i"
         },
         {
-          "unit": "project/pisot/source/c4-degree3-archive/note",
-          "surface": "carrier",
-          "excerpt": "Archived actual strict-carrier result at degree three; no governed promotion."
+          "unit": "project/pisot/claim/25/text",
+          "surface": "carriers",
+          "excerpt": "P0: identify actual native carriers, measures and transfer hypotheses. P1: extract complete literal first-hit witnesses and effective contraction bounds. P2: pursue independent C4/H4 structure and nonstationary extensions. These are not extra premises of the imported stationary theorem."
         },
         {
-          "unit": "project/ida/claim/5/text",
+          "unit": "project/pisot/claim/26/text",
           "surface": "carrier",
-          "excerpt": "The fivefold ruling carrier, structured act targets and contextual judgment records are integrated with typed substitution, guarded projection and bounded admission; the actual-history premises and general source-interpretation transport remain separate obligations."
+          "excerpt": "Merged #712 and #714 generate and reflect finite strict-support loss certificates with exact rational or cubic comparisons. Global support realization and verified serialization remain separate; supplied finite carrier and root/mass premises are retained."
         }
       ]
     },
     "cech": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "pisot"
       ],
       "examples": [
-        {
-          "unit": "project/pisot/overview/3",
-          "surface": "Čech cohomology",
-          "excerpt": "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
-        },
         {
           "unit": "project/pisot/claim/11/text",
           "surface": "Čech cohomology",
@@ -1968,17 +1949,12 @@
       ]
     },
     "coincidence-rank": {
-      "units": 7,
-      "occurrences": 7,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "pisot"
       ],
       "examples": [
-        {
-          "unit": "project/pisot/boundary",
-          "surface": "coincidence-rank",
-          "excerpt": "The source-replayed Best–Peres manuscript is an external resolution candidate under named literature inputs; independent human validation remains outstanding. Native universal proof gates, general C4, actual-source realization and coincidence-rank consequences are not promoted. The historical family"
-        },
         {
           "unit": "project/pisot/claim/10/title",
           "surface": "coincidence-rank",
@@ -1993,6 +1969,11 @@
           "unit": "project/pisot/claim/11/title",
           "surface": "rank two",
           "excerpt": "Cohomological obstruction to rank two"
+        },
+        {
+          "unit": "project/pisot/claim/11/text",
+          "surface": "coincidence rank",
+          "excerpt": "For a ternary PIP substitution with first rational Čech cohomology of dimension three, coincidence rank is not two."
         }
       ]
     },
@@ -2016,8 +1997,8 @@
       ]
     },
     "conformance": {
-      "units": 34,
-      "occurrences": 36,
+      "units": 39,
+      "occurrences": 41,
       "projects": [
         "biz-kit",
         "estate",
@@ -2036,24 +2017,24 @@
       ],
       "examples": [
         {
+          "unit": "project/pisot/boundary",
+          "surface": "correspondence",
+          "excerpt": "The stationary theorem is imported, not a native universal proof. Native hull and measure correspondence, constructive witness extraction, general C4/H4 and nonstationary transfer retain their own hypotheses and gates. Independent human validation remains pending."
+        },
+        {
+          "unit": "project/pisot/next",
+          "surface": "correspondence",
+          "excerpt": "Prioritize native carrier and measure correspondence (P0), exact first-hit and contraction witnesses (P1), and independent topology, ordered defects and nonstationary extensions (P2)."
+        },
+        {
+          "unit": "project/pisot/claim/19/text",
+          "surface": "correspondence",
+          "excerpt": "Merged #709 transfers the conditional tagged estimate to literal coincidence; #710 develops the reverse finite-seed bridge. The native source longest-common-subsequence correspondence and literature-input transfer remain separate."
+        },
+        {
           "unit": "project/pisot/source/bp-audit/note",
           "surface": "correspondence",
           "excerpt": "Merged audit: external statement, exact source replay, explicit literature inputs and conditional native correspondence."
-        },
-        {
-          "unit": "project/traffic/claim/2/title",
-          "surface": "implementation correspondence",
-          "excerpt": "Finite implementation correspondence"
-        },
-        {
-          "unit": "project/traffic/source/bml-test/label",
-          "surface": "correspondence",
-          "excerpt": "BML fixture correspondence"
-        },
-        {
-          "unit": "project/ida/next",
-          "surface": "correspondence",
-          "excerpt": "Complete the source-to-interpretation and history-to-observation correspondence, the finite-preorder interpretation counting obligations, and the remaining bounded-to-general case workbench gates."
         }
       ]
     },
@@ -2627,6 +2608,11 @@
           "excerpt": "Exact symbolic and geometric methods for the spectral behavior of substitution systems, with particular attention to non-unimodular families."
         },
         {
+          "unit": "project/pisot/overview/3",
+          "surface": "determinant",
+          "excerpt": "The determinant-two family σₖ = (1, 01ᵏ2, 001) has a native spectral proof for every k ≥ 1. Its canonical greedy comparator is not topologically shift-conjugate."
+        },
+        {
           "unit": "project/pisot/claim/4/title",
           "surface": "determinant",
           "excerpt": "Pure discrete tiling spectrum at higher determinant"
@@ -2635,11 +2621,6 @@
           "unit": "project/pisot/claim/5/text",
           "surface": "determinant",
           "excerpt": "Every canonical swap-seed overlap in determinant-two Class D reaches integral offset zero."
-        },
-        {
-          "unit": "project/pisot/claim/10/title",
-          "surface": "Nonunit",
-          "excerpt": "Nonunit coincidence-rank-two exclusion"
         }
       ]
     },
@@ -2812,20 +2793,6 @@
           "unit": "help/atlas-width/what",
           "surface": "dyadic",
           "excerpt": "Choose one of four recorded dyadic half-widths, including width 1. This selects the tip; these are not the plane's exclusion boxes."
-        }
-      ]
-    },
-    "eigenvalue": {
-      "units": 1,
-      "occurrences": 1,
-      "projects": [
-        "pisot"
-      ],
-      "examples": [
-        {
-          "unit": "project/pisot/claim/1/text",
-          "surface": "eigenvector-span",
-          "excerpt": "The canonical-measure proof identifies every invariant Borel probability on the actual two-sided legal shift with wordMeasure, then transports the eigenvector-span result. This is the stated family, not the general conjecture."
         }
       ]
     },
@@ -3006,8 +2973,8 @@
       ]
     },
     "exact-arithmetic": {
-      "units": 17,
-      "occurrences": 17,
+      "units": 18,
+      "occurrences": 18,
       "projects": [
         "euler-powers",
         "finite-kernels",
@@ -3017,9 +2984,15 @@
         "julia-oracles",
         "llm-kernel",
         "mandelbrot",
-        "math-vizops"
+        "math-vizops",
+        "pisot"
       ],
       "examples": [
+        {
+          "unit": "project/pisot/claim/26/text",
+          "surface": "exact rational",
+          "excerpt": "Merged #712 and #714 generate and reflect finite strict-support loss certificates with exact rational or cubic comparisons. Global support realization and verified serialization remain separate; supplied finite carrier and root/mass premises are retained."
+        },
         {
           "unit": "project/fujimoto/overview/2",
           "surface": "exact rational",
@@ -3034,11 +3007,6 @@
           "unit": "project/mandelbrot/overview/1",
           "surface": "exact arithmetic",
           "excerpt": "Start with zero, square it and add a fixed parameter, then repeat. The research uses exact arithmetic and symbolic addresses to study this orbit without equating finite observations with the classical Mandelbrot set."
-        },
-        {
-          "unit": "project/finite-kernels/stack/4",
-          "surface": "Exact arithmetic",
-          "excerpt": "Exact arithmetic"
         }
       ]
     },
@@ -3216,8 +3184,8 @@
       ]
     },
     "finite-certificate": {
-      "units": 63,
-      "occurrences": 64,
+      "units": 64,
+      "occurrences": 65,
       "projects": [
         "biz-kit",
         "bulb-ford",
@@ -3237,11 +3205,6 @@
       ],
       "examples": [
         {
-          "unit": "project/pisot/next",
-          "surface": "certificates",
-          "excerpt": "Bind the conditional tagged edit estimate to actual occurrence histories and native hereditary productivity, then extract independently replayable first-hit certificates; retain separate geometry, C4 and nonstationary obligations."
-        },
-        {
           "unit": "project/pisot/overview/1",
           "surface": "certificates",
           "excerpt": "Replace each letter in a word by a fixed finite word, then repeat. The research asks when the resulting sequences have a regular spectral structure, and uses exact overlap certificates to connect the words to that structure."
@@ -3252,9 +3215,14 @@
           "excerpt": "Every strict integral typed source in the upper chamber reaches y/y zero for n ≥ 7; 70 smaller members have complete seed certificates."
         },
         {
-          "unit": "project/pisot/claim/19/text",
+          "unit": "project/pisot/claim/26/text",
           "surface": "certificates",
-          "excerpt": "With the Best–Peres estimate as an explicit hypothesis, normalize the unmatched length of inflated ab/ba by the total Perron length. The upper bound tends to zero; any persistent positive strict overlap would retain a positive fraction. The native candidate aims to produce actual marked occurrence p"
+          "excerpt": "Merged #712 and #714 generate and reflect finite strict-support loss certificates with exact rational or cubic comparisons. Global support realization and verified serialization remain separate; supplied finite carrier and root/mass premises are retained."
+        },
+        {
+          "unit": "project/pisot/source/finite-contraction/label",
+          "surface": "certificates",
+          "excerpt": "Exact finite contraction certificates"
         }
       ]
     },
@@ -3496,8 +3464,8 @@
       ]
     },
     "formal-verification": {
-      "units": 16,
-      "occurrences": 16,
+      "units": 15,
+      "occurrences": 15,
       "projects": [
         "estate",
         "euler-powers",
@@ -3512,11 +3480,6 @@
           "excerpt": "Source-bound formal evidence"
         },
         {
-          "unit": "project/pisot/claim/18/text",
-          "surface": "formalization",
-          "excerpt": "The merged audit independently replayed the pinned Best–Peres formalization (slakov/pisot@84f475a9…) for the classical stationary conjecture, without a determinant or alphabet-size restriction. The general spectral endpoint uses five explicit literature inputs; the tagged edit estimate uses four. Bo"
-        },
-        {
           "unit": "project/ida/claim/9/text",
           "surface": "formalization",
           "excerpt": "The contextual-admission and algebra/judgment workflows passed at inspected main. The broader formalization pipeline did not pass, so the passing lanes are not represented as whole-estate acceptance."
@@ -3525,6 +3488,11 @@
           "unit": "project/ida/source/pipeline-run/label",
           "surface": "Formalization",
           "excerpt": "Formalization pipeline"
+        },
+        {
+          "unit": "project/ida/source/categorical-layer/label",
+          "surface": "formalization",
+          "excerpt": "Categorical formalization"
         }
       ]
     },
@@ -3621,7 +3589,7 @@
         {
           "unit": "project/pisot/boundary",
           "surface": "gates",
-          "excerpt": "The source-replayed Best–Peres manuscript is an external resolution candidate under named literature inputs; independent human validation remains outstanding. Native universal proof gates, general C4, actual-source realization and coincidence-rank consequences are not promoted. The historical family"
+          "excerpt": "The stationary theorem is imported, not a native universal proof. Native hull and measure correspondence, constructive witness extraction, general C4/H4 and nonstationary transfer retain their own hypotheses and gates. Independent human validation remains pending."
         },
         {
           "unit": "project/pisot/claim/2/text",
@@ -3634,9 +3602,9 @@
           "excerpt": "The current source describes a locally kernel-checked path-sum comparison and inflation-equivariant identification, retaining placed primitivity, expansion and bijective inflation. The preceding H4 hosted replay passed; the continuation remains outside governed promotion."
         },
         {
-          "unit": "project/pisot/claim/22/title",
-          "surface": "gates",
-          "excerpt": "Native family range and integration gates"
+          "unit": "project/pisot/source/h4/note",
+          "surface": "promotion",
+          "excerpt": "Current continuation and remaining promotion boundary."
         }
       ]
     },
@@ -4065,31 +4033,31 @@
       ]
     },
     "incidence-matrix": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "pisot"
       ],
       "examples": [
+        {
+          "unit": "project/pisot/overview/2",
+          "surface": "incidence",
+          "excerpt": "Liu–Liu establish stationary pure discrete spectrum; the pinned PaperLib theorem is independently replayed with the PSC incidence and word adapter. Native work now extracts literal witnesses, effective bounds and structural distinctions."
+        },
         {
           "unit": "project/pisot/claim/14/text",
           "surface": "incidence matrix",
           "excerpt": "The first nonzero scattered-subword defect intertwines the signed child matrix and a tensor power of the incidence matrix."
         },
         {
+          "unit": "project/pisot/source/stationary-adapter/label",
+          "surface": "incidence",
+          "excerpt": "PaperLib incidence and word adapter"
+        },
+        {
           "unit": "index/41.11/description",
           "surface": "incidence",
           "excerpt": "Exact finite words, letter counts and incidence matrices."
-        },
-        {
-          "unit": "help/sigma-k/why",
-          "surface": "incidence matrix",
-          "excerpt": "Changes one entry of the incidence matrix and the exact word growth."
-        },
-        {
-          "unit": "help/sigma-matrix/title",
-          "surface": "Incidence matrix",
-          "excerpt": "Incidence matrix"
         }
       ]
     },
@@ -4237,8 +4205,8 @@
       ]
     },
     "invariant-probability": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "pisot"
       ],
@@ -4246,12 +4214,17 @@
         {
           "unit": "project/pisot/highlight",
           "surface": "invariant Borel probability",
-          "excerpt": "For every integer k ≥ 2, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability."
+          "excerpt": "For every integer k ≥ 1, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability."
         },
         {
           "unit": "project/pisot/claim/1/text",
-          "surface": "invariant Borel probability",
-          "excerpt": "The canonical-measure proof identifies every invariant Borel probability on the actual two-sided legal shift with wordMeasure, then transports the eigenvector-span result. This is the stated family, not the general conjecture."
+          "surface": "invariant probability",
+          "excerpt": "For every positive integer parameter, the native proof gives unique invariant probability and pure discrete spectrum on the actual legal shift."
+        },
+        {
+          "unit": "project/pisot/claim/23/text",
+          "surface": "invariant probability",
+          "excerpt": "Finite primitive irreducible Pisot substitutions have unique invariant probability and pure discrete spectrum on the legal shift and every positive Perron-length suspension."
         }
       ]
     },
@@ -4554,30 +4527,49 @@
       ],
       "examples": [
         {
-          "unit": "project/pisot/overview/2",
-          "surface": "Lean",
-          "excerpt": "The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling."
-        },
-        {
           "unit": "project/pisot/stack/1",
           "surface": "Lean 4",
           "excerpt": "Lean 4"
         },
         {
-          "unit": "project/pisot/claim/22/text",
-          "surface": "Lean",
-          "excerpt": "The independently developed literal family remains stated at k ≥ 2 in the reviewed theorem register. The k ≥ 1 extension is a draft PR and is not yet a replacement endpoint. A main-wide research-check run had a failed Lean job; reruns were pending at this review, separately from the successful exter"
-        },
-        {
           "unit": "project/pisot/source/h4-run/note",
           "surface": "Lean",
           "excerpt": "Fresh Lean candidate and Mojo-first finite calibration succeeded on this predecessor."
+        },
+        {
+          "unit": "project/pisot/source/bp-replay/label",
+          "surface": "Lean",
+          "excerpt": "Independent external Lean replay"
+        },
+        {
+          "unit": "project/pisot/source/main-lean-failure/note",
+          "surface": "Lean",
+          "excerpt": "The Lean-proofs job failed in this observed run. A later set of same-head runs was still in progress at review."
+        }
+      ]
+    },
+    "legal-word": {
+      "units": 2,
+      "occurrences": 2,
+      "projects": [
+        "pisot"
+      ],
+      "examples": [
+        {
+          "unit": "project/pisot/claim/23/text",
+          "surface": "legal shift",
+          "excerpt": "Finite primitive irreducible Pisot substitutions have unique invariant probability and pure discrete spectrum on the legal shift and every positive Perron-length suspension."
+        },
+        {
+          "unit": "project/pisot/claim/24/text",
+          "surface": "legal shift",
+          "excerpt": "For every positive integer parameter the literal legal shift is not topologically conjugate to its canonical greedy comparator."
         }
       ]
     },
     "literal-family": {
-      "units": 9,
-      "occurrences": 10,
+      "units": 8,
+      "occurrences": 8,
       "projects": [
         "pisot"
       ],
@@ -4589,18 +4581,18 @@
         },
         {
           "unit": "project/pisot/overview/3",
-          "surface": "literal three-letter family",
-          "excerpt": "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
-        },
-        {
-          "unit": "project/pisot/claim/22/text",
-          "surface": "literal family",
-          "excerpt": "The independently developed literal family remains stated at k ≥ 2 in the reviewed theorem register. The k ≥ 1 extension is a draft PR and is not yet a replacement endpoint. A main-wide research-check run had a failed Lean job; reruns were pending at this review, separately from the successful exter"
+          "surface": "σₖ",
+          "excerpt": "The determinant-two family σₖ = (1, 01ᵏ2, 001) has a native spectral proof for every k ≥ 1. Its canonical greedy comparator is not topologically shift-conjugate."
         },
         {
           "unit": "project/pisot/source/k1-extension-pr/label",
           "surface": "literal family",
           "excerpt": "Proposed extension of the literal family to k ≥ 1"
+        },
+        {
+          "unit": "index/41.11/title",
+          "surface": "Literal substitution",
+          "excerpt": "Literal substitution explorer"
         }
       ]
     },
@@ -5251,31 +5243,26 @@
       ]
     },
     "occurrence": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "pisot"
       ],
       "examples": [
-        {
-          "unit": "project/pisot/next",
-          "surface": "actual occurrence",
-          "excerpt": "Bind the conditional tagged edit estimate to actual occurrence histories and native hereditary productivity, then extract independently replayable first-hit certificates; retain separate geometry, C4 and nonstationary obligations."
-        },
-        {
-          "unit": "project/pisot/overview/2",
-          "surface": "occurrence certificates",
-          "excerpt": "The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling."
-        },
         {
           "unit": "project/pisot/claim/17/title",
           "surface": "occurrence",
           "excerpt": "Finite occurrence path lifting"
         },
         {
-          "unit": "project/pisot/claim/19/text",
-          "surface": "actual marked occurrence",
-          "excerpt": "With the Best–Peres estimate as an explicit hypothesis, normalize the unmatched length of inflated ab/ba by the total Perron length. The upper bound tends to zero; any persistent positive strict overlap would retain a positive fraction. The native candidate aims to produce actual marked occurrence p"
+          "unit": "project/pisot/source/psc-occurrence-path-lift/label",
+          "surface": "occurrence",
+          "excerpt": "Finite occurrence path lifting"
+        },
+        {
+          "unit": "project/pisot/source/bp-native-pr/note",
+          "surface": "actual occurrence",
+          "excerpt": "Proposed exact native indexed-tag to actual occurrence-path adapter; not merged at inspection."
         }
       ]
     },
@@ -5395,8 +5382,8 @@
       ]
     },
     "overlap-coincidence": {
-      "units": 11,
-      "occurrences": 11,
+      "units": 10,
+      "occurrences": 10,
       "projects": [
         "pisot"
       ],
@@ -5407,11 +5394,6 @@
           "excerpt": "Replace each letter in a word by a fixed finite word, then repeat. The research asks when the resulting sequences have a regular spectral structure, and uses exact overlap certificates to connect the words to that structure."
         },
         {
-          "unit": "project/pisot/overview/2",
-          "surface": "overlap",
-          "excerpt": "The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling."
-        },
-        {
           "unit": "project/pisot/claim/5/text",
           "surface": "overlap",
           "excerpt": "Every canonical swap-seed overlap in determinant-two Class D reaches integral offset zero."
@@ -5420,6 +5402,11 @@
           "unit": "project/pisot/claim/8/text",
           "surface": "overlap",
           "excerpt": "Every canonical swap-seed overlap reaches zero in the certified Class B sectors."
+        },
+        {
+          "unit": "project/pisot/claim/12/text",
+          "surface": "coincidence",
+          "excerpt": "Universal aligned coincidence A1′ and universal boundary hitting BH suffice for ternary seed productivity."
         }
       ]
     },
@@ -5572,14 +5559,14 @@
           "excerpt": "All primitive irreducible Pisot Class C members with gaps 1–5 have canonical seed-domain boundary hitting."
         },
         {
-          "unit": "project/pisot/claim/18/text",
-          "surface": "pisot",
-          "excerpt": "The merged audit independently replayed the pinned Best–Peres formalization (slakov/pisot@84f475a9…) for the classical stationary conjecture, without a determinant or alphabet-size restriction. The general spectral endpoint uses five explicit literature inputs; the tagged edit estimate uses four. Bo"
-        },
-        {
           "unit": "project/pisot/claim/20/text",
           "surface": "Pisot",
           "excerpt": "For an actual ternary strict carrier with first defect degree three and the stated primitive irreducible Pisot hypotheses, the archived adapter identifies the raw coefficients with the canonical defect and gives D₃N = det(M)D₃, with rank between one and two. The dedicated replay passed. The sector i"
+        },
+        {
+          "unit": "project/pisot/claim/23/text",
+          "surface": "Pisot",
+          "excerpt": "Finite primitive irreducible Pisot substitutions have unique invariant probability and pure discrete spectrum on the legal shift and every positive Perron-length suspension."
         },
         {
           "unit": "project/pisot-vijayaraghavan/title",
@@ -5725,8 +5712,8 @@
       ]
     },
     "pr": {
-      "units": 8,
-      "occurrences": 10,
+      "units": 6,
+      "occurrences": 8,
       "projects": [
         "ida",
         "lean-goose",
@@ -5734,16 +5721,6 @@
         "school-ops"
       ],
       "examples": [
-        {
-          "unit": "project/pisot/claim/19/text",
-          "surface": "PR",
-          "excerpt": "With the Best–Peres estimate as an explicit hypothesis, normalize the unmatched length of inflated ab/ba by the total Perron length. The upper bound tends to zero; any persistent positive strict overlap would retain a positive fraction. The native candidate aims to produce actual marked occurrence p"
-        },
-        {
-          "unit": "project/pisot/claim/22/text",
-          "surface": "draft PR",
-          "excerpt": "The independently developed literal family remains stated at k ≥ 2 in the reviewed theorem register. The k ≥ 1 extension is a draft PR and is not yet a replacement endpoint. A main-wide research-check run had a failed Lean job; reruns were pending at this review, separately from the successful exter"
-        },
         {
           "unit": "project/pisot/source/bp-native-replay/note",
           "surface": "PR",
@@ -5753,6 +5730,16 @@
           "unit": "project/pisot/source/c4-degree3-replay/note",
           "surface": "PR",
           "excerpt": "Dedicated exact PR-head archived replay succeeded; no claim that every separate PR workflow succeeded."
+        },
+        {
+          "unit": "project/ida/claim/10/text",
+          "surface": "PR",
+          "excerpt": "A public draft develops finite-poset model counts and determining-set criteria. The PR reports bounded Python controls but specifies unresolved general proof and exact-head verification obligations."
+        },
+        {
+          "unit": "project/ida/source/draft-pr/note",
+          "surface": "Draft PR",
+          "excerpt": "Draft PR; no general verified-claim promotion."
         }
       ]
     },
@@ -5802,8 +5789,8 @@
       ]
     },
     "primitivity": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "pisot"
       ],
@@ -5822,6 +5809,11 @@
           "unit": "project/pisot/claim/20/text",
           "surface": "primitive",
           "excerpt": "For an actual ternary strict carrier with first defect degree three and the stated primitive irreducible Pisot hypotheses, the archived adapter identifies the raw coefficients with the canonical defect and gives D₃N = det(M)D₃, with rank between one and two. The dedicated replay passed. The sector i"
+        },
+        {
+          "unit": "project/pisot/claim/23/text",
+          "surface": "primitive",
+          "excerpt": "Finite primitive irreducible Pisot substitutions have unique invariant probability and pure discrete spectrum on the legal shift and every positive Perron-length suspension."
         }
       ]
     },
@@ -5850,8 +5842,8 @@
       ]
     },
     "proof": {
-      "units": 201,
-      "occurrences": 226,
+      "units": 207,
+      "occurrences": 234,
       "projects": [
         "arithmetic-bicycle",
         "biz-kit",
@@ -5896,22 +5888,22 @@
         {
           "unit": "project/pisot/scope_note",
           "surface": "theorem",
-          "excerpt": "Native family-specific theorem; the external stationary resolution candidate is separately audited under explicit literature inputs."
+          "excerpt": "Native positive-parameter family theorem; the general stationary theorem is separately imported from Liu–Liu / PaperLib."
         },
         {
           "unit": "project/pisot/boundary",
-          "surface": "proof",
-          "excerpt": "The source-replayed Best–Peres manuscript is an external resolution candidate under named literature inputs; independent human validation remains outstanding. Native universal proof gates, general C4, actual-source realization and coincidence-rank consequences are not promoted. The historical family"
+          "surface": "theorem",
+          "excerpt": "The stationary theorem is imported, not a native universal proof. Native hull and measure correspondence, constructive witness extraction, general C4/H4 and nonstationary transfer retain their own hypotheses and gates. Independent human validation remains pending."
         },
         {
           "unit": "project/pisot/overview/2",
-          "surface": "proof",
-          "excerpt": "The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling."
+          "surface": "theorem",
+          "excerpt": "Liu–Liu establish stationary pure discrete spectrum; the pinned PaperLib theorem is independently replayed with the PSC incidence and word adapter. Native work now extracts literal witnesses, effective bounds and structural distinctions."
         },
         {
-          "unit": "project/pisot/claim/1/text",
+          "unit": "project/pisot/overview/3",
           "surface": "proof",
-          "excerpt": "The canonical-measure proof identifies every invariant Borel probability on the actual two-sided legal shift with wordMeasure, then transports the eigenvector-span result. This is the stated family, not the general conjecture."
+          "excerpt": "The determinant-two family σₖ = (1, 01ᵏ2, 001) has a native spectral proof for every k ≥ 1. Its canonical greedy comparator is not topologically shift-conjugate."
         }
       ]
     },
@@ -5967,8 +5959,8 @@
       ]
     },
     "psc": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 8,
+      "occurrences": 8,
       "projects": [
         "math-vizops",
         "pisot"
@@ -5980,6 +5972,11 @@
           "excerpt": "Pisot substitution conjecture"
         },
         {
+          "unit": "project/pisot/overview/2",
+          "surface": "PSC",
+          "excerpt": "Liu–Liu establish stationary pure discrete spectrum; the pinned PaperLib theorem is independently replayed with the PSC incidence and word adapter. Native work now extracts literal witnesses, effective bounds and structural distinctions."
+        },
+        {
           "unit": "project/pisot/source/family-reviewed/note",
           "surface": "PSC",
           "excerpt": "Identical source blob at reviewed PSC main; prior pin retained."
@@ -5988,11 +5985,6 @@
           "unit": "project/pisot/source/h4-reviewed/note",
           "surface": "PSC",
           "excerpt": "Identical source blob at reviewed PSC main; prior pin retained."
-        },
-        {
-          "unit": "project/math-vizops/source/torus/note",
-          "surface": "PSC",
-          "excerpt": "Presentation of the PSC diagnostic evidence bundle."
         }
       ]
     },
@@ -6006,17 +5998,17 @@
         {
           "unit": "project/pisot/boundary",
           "surface": "general C4",
-          "excerpt": "The source-replayed Best–Peres manuscript is an external resolution candidate under named literature inputs; independent human validation remains outstanding. Native universal proof gates, general C4, actual-source realization and coincidence-rank consequences are not promoted. The historical family"
-        },
-        {
-          "unit": "project/pisot/next",
-          "surface": "C4",
-          "excerpt": "Bind the conditional tagged edit estimate to actual occurrence histories and native hereditary productivity, then extract independently replayable first-hit certificates; retain separate geometry, C4 and nonstationary obligations."
+          "excerpt": "The stationary theorem is imported, not a native universal proof. Native hull and measure correspondence, constructive witness extraction, general C4/H4 and nonstationary transfer retain their own hypotheses and gates. Independent human validation remains pending."
         },
         {
           "unit": "project/pisot/claim/20/text",
           "surface": "general C4",
           "excerpt": "For an actual ternary strict carrier with first defect degree three and the stated primitive irreducible Pisot hypotheses, the archived adapter identifies the raw coefficients with the canonical defect and gives D₃N = det(M)D₃, with rank between one and two. The dedicated replay passed. The sector i"
+        },
+        {
+          "unit": "project/pisot/claim/25/text",
+          "surface": "C4",
+          "excerpt": "P0: identify actual native carriers, measures and transfer hypotheses. P1: extract complete literal first-hit witnesses and effective contraction bounds. P2: pursue independent C4/H4 structure and nonstationary extensions. These are not extra premises of the imported stationary theorem."
         },
         {
           "unit": "normalization/pisot/limit",
@@ -6026,16 +6018,16 @@
       ]
     },
     "psc-h4": {
-      "units": 10,
-      "occurrences": 10,
+      "units": 11,
+      "occurrences": 11,
       "projects": [
         "pisot"
       ],
       "examples": [
         {
-          "unit": "project/pisot/overview/3",
-          "surface": "H4 comparison",
-          "excerpt": "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
+          "unit": "project/pisot/boundary",
+          "surface": "H4",
+          "excerpt": "The stationary theorem is imported, not a native universal proof. Native hull and measure correspondence, constructive witness extraction, general C4/H4 and nonstationary transfer retain their own hypotheses and gates. Independent human validation remains pending."
         },
         {
           "unit": "project/pisot/claim/3/title",
@@ -6484,7 +6476,7 @@
         {
           "unit": "project/pisot/claim/22/text",
           "surface": "receipts",
-          "excerpt": "The independently developed literal family remains stated at k ≥ 2 in the reviewed theorem register. The k ≥ 1 extension is a draft PR and is not yet a replacement endpoint. A main-wide research-check run had a failed Lean job; reruns were pending at this review, separately from the successful exter"
+          "excerpt": "Merged #706 extends the native spectral endpoint to k ≥ 1. The archived narrower interior-origin classification and historical receipts retain their original scope."
         },
         {
           "unit": "project/pisot/source/integration/note",
@@ -6879,8 +6871,8 @@
       ]
     },
     "seed": {
-      "units": 24,
-      "occurrences": 24,
+      "units": 25,
+      "occurrences": 25,
       "projects": [
         "estate",
         "finite-kernels",
@@ -7040,16 +7032,22 @@
       ]
     },
     "serialization": {
-      "units": 9,
-      "occurrences": 10,
+      "units": 10,
+      "occurrences": 11,
       "projects": [
         "crypto-composer",
         "fujimoto",
         "mandelbrot",
         "math-vizops",
+        "pisot",
         "spruce-goose"
       ],
       "examples": [
+        {
+          "unit": "project/pisot/claim/26/text",
+          "surface": "serialization",
+          "excerpt": "Merged #712 and #714 generate and reflect finite strict-support loss certificates with exact rational or cubic comparisons. Global support realization and verified serialization remain separate; supplied finite carrier and root/mass premises are retained."
+        },
         {
           "unit": "project/spruce-goose/overview/2",
           "surface": "serializes",
@@ -7064,11 +7062,6 @@
           "unit": "project/crypto-composer/source/checker/note",
           "surface": "schema",
           "excerpt": "Typed schema/checker skeleton and stated remaining work."
-        },
-        {
-          "unit": "help/atlas-download/title",
-          "surface": "JSON",
-          "excerpt": "Atlas JSON exports"
         }
       ]
     },
@@ -7277,8 +7270,8 @@
       ]
     },
     "spectrum": {
-      "units": 10,
-      "occurrences": 10,
+      "units": 12,
+      "occurrences": 12,
       "projects": [
         "pisot"
       ],
@@ -7291,7 +7284,7 @@
         {
           "unit": "project/pisot/highlight",
           "surface": "pure discrete spectrum",
-          "excerpt": "For every integer k ≥ 2, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability."
+          "excerpt": "For every integer k ≥ 1, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability."
         },
         {
           "unit": "project/pisot/contribution",
@@ -7300,8 +7293,8 @@
         },
         {
           "unit": "project/pisot/overview/2",
-          "surface": "spectral theorem",
-          "excerpt": "The research develops exact overlap and occurrence certificates, then connects the symbolic, geometric and measured systems using Lean and finite computation. The aim is to make the proof chain auditable rather than infer a spectral theorem from a visually convincing tiling."
+          "surface": "pure discrete spectrum",
+          "excerpt": "Liu–Liu establish stationary pure discrete spectrum; the pinned PaperLib theorem is independently replayed with the PSC incidence and word adapter. Native work now extracts literal witnesses, effective bounds and structural distinctions."
         }
       ]
     },
@@ -7404,18 +7397,18 @@
         {
           "unit": "project/pisot/highlight",
           "surface": "two-sided legal shift",
-          "excerpt": "For every integer k ≥ 2, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability."
+          "excerpt": "For every integer k ≥ 1, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability."
         },
         {
           "unit": "project/pisot/claim/1/text",
-          "surface": "two-sided legal shift",
-          "excerpt": "The canonical-measure proof identifies every invariant Borel probability on the actual two-sided legal shift with wordMeasure, then transports the eigenvector-span result. This is the stated family, not the general conjecture."
+          "surface": "actual legal shift",
+          "excerpt": "For every positive integer parameter, the native proof gives unique invariant probability and pure discrete spectrum on the actual legal shift."
         }
       ]
     },
     "substitution-word": {
-      "units": 15,
-      "occurrences": 15,
+      "units": 16,
+      "occurrences": 16,
       "projects": [
         "pisot"
       ],
@@ -7428,7 +7421,7 @@
         {
           "unit": "project/pisot/highlight",
           "surface": "substitution",
-          "excerpt": "For every integer k ≥ 2, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability."
+          "excerpt": "For every integer k ≥ 1, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability."
         },
         {
           "unit": "project/pisot/stack/4",
@@ -7653,16 +7646,16 @@
       ]
     },
     "tiling-hull": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 7,
+      "occurrences": 7,
       "projects": [
         "pisot"
       ],
       "examples": [
         {
-          "unit": "project/pisot/overview/3",
-          "surface": "ordinary-hull",
-          "excerpt": "The literal three-letter family σₖ = (1, 0 1ᵏ 2, 001) is a concrete formal endpoint. Separately, the H4 comparison identifies ordinary-hull Čech cohomology with a Barge–Diamond graph presentation under stated geometric hypotheses."
+          "unit": "project/pisot/boundary",
+          "surface": "hull",
+          "excerpt": "The stationary theorem is imported, not a native universal proof. Native hull and measure correspondence, constructive witness extraction, general C4/H4 and nonstationary transfer retain their own hypotheses and gates. Independent human validation remains pending."
         },
         {
           "unit": "project/pisot/claim/10/text",
@@ -7781,19 +7774,19 @@
           "excerpt": "The current source describes a locally kernel-checked path-sum comparison and inflation-equivariant identification, retaining placed primitivity, expansion and bijective inflation. The preceding H4 hosted replay passed; the continuation remains outside governed promotion."
         },
         {
-          "unit": "project/pisot/claim/19/text",
-          "surface": "replay",
-          "excerpt": "With the Best–Peres estimate as an explicit hypothesis, normalize the unmatched length of inflated ab/ba by the total Perron length. The upper bound tends to zero; any persistent positive strict overlap would retain a positive fraction. The native candidate aims to produce actual marked occurrence p"
-        },
-        {
           "unit": "project/pisot/claim/20/text",
           "surface": "replay",
           "excerpt": "For an actual ternary strict carrier with first defect degree three and the stated primitive irreducible Pisot hypotheses, the archived adapter identifies the raw coefficients with the canonical defect and gives D₃N = det(M)D₃, with rank between one and two. The dedicated replay passed. The sector i"
         },
         {
-          "unit": "project/pisot/claim/22/text",
+          "unit": "project/pisot/source/h4-run/label",
           "surface": "replay",
-          "excerpt": "The independently developed literal family remains stated at k ≥ 2 in the reviewed theorem register. The k ≥ 1 extension is a draft PR and is not yet a replacement endpoint. A main-wide research-check run had a failed Lean job; reruns were pending at this review, separately from the successful exter"
+          "excerpt": "H4 candidate replay"
+        },
+        {
+          "unit": "project/pisot/source/bp-audit/note",
+          "surface": "replay",
+          "excerpt": "Merged audit: external statement, exact source replay, explicit literature inputs and conditional native correspondence."
         }
       ]
     },
@@ -8170,9 +8163,9 @@
       ],
       "examples": [
         {
-          "unit": "project/pisot/claim/18/text",
+          "unit": "project/pisot/overview/2",
           "surface": "pinned",
-          "excerpt": "The merged audit independently replayed the pinned Best–Peres formalization (slakov/pisot@84f475a9…) for the classical stationary conjecture, without a determinant or alphabet-size restriction. The general spectral endpoint uses five explicit literature inputs; the tagged edit estimate uses four. Bo"
+          "excerpt": "Liu–Liu establish stationary pure discrete spectrum; the pinned PaperLib theorem is independently replayed with the PSC incidence and word adapter. Native work now extracts literal witnesses, effective bounds and structural distinctions."
         },
         {
           "unit": "project/pisot/source/k1-extension-pr/note",
@@ -8251,12 +8244,13 @@
       ]
     },
     "witness": {
-      "units": 28,
-      "occurrences": 29,
+      "units": 32,
+      "occurrences": 33,
       "projects": [
         "cartesian-support-rank",
         "fujimoto",
         "mandelbrot",
+        "pisot",
         "s-adic-pisot",
         "tiling",
         "vizing-domination",
@@ -8264,39 +8258,34 @@
       ],
       "examples": [
         {
-          "unit": "project/fujimoto/claim/6/text",
+          "unit": "project/pisot/boundary",
           "surface": "witness",
-          "excerpt": "The checker distinguishes a certified robust optimum, universal refusal, and unresolved comparison with a possible safe witness. A nondominated candidate has no competitor improving one objective without worsening another. An interval overlap is not dominance. Both default 8,524-state catalogues rep"
+          "excerpt": "The stationary theorem is imported, not a native universal proof. Native hull and measure correspondence, constructive witness extraction, general C4/H4 and nonstationary transfer retain their own hypotheses and gates. Independent human validation remains pending."
         },
         {
-          "unit": "project/mandelbrot/claim/1/text",
+          "unit": "project/pisot/next",
           "surface": "witnesses",
-          "excerpt": "For A₄,₁(C) = Q₅(C) − Q₄(C), the residual factor F₇ supplies seven distinct algebraic roots of exact type (4,1). Integer division establishes membership; mod-5 witnesses certify squarefreeness and collision exclusions within the stated horizon."
+          "excerpt": "Prioritize native carrier and measure correspondence (P0), exact first-hit and contraction witnesses (P1), and independent topology, ordered defects and nonstationary extensions (P2)."
         },
         {
-          "unit": "project/s-adic-pisot/overview/2",
-          "surface": "witness",
-          "excerpt": "The authored addition is the explicit realization and witness for the unaccelerated map; the known acceleration result is not appropriated."
+          "unit": "project/pisot/overview/2",
+          "surface": "witnesses",
+          "excerpt": "Liu–Liu establish stationary pure discrete spectrum; the pinned PaperLib theorem is independently replayed with the PSC incidence and word adapter. Native work now extracts literal witnesses, effective bounds and structural distinctions."
         },
         {
-          "unit": "project/s-adic-pisot/claim/1/text",
-          "surface": "witness",
-          "excerpt": "Theorem S and its bounded-remainder corollary apply to the specified sorted map and realization, using the imported results and the finite witness."
+          "unit": "project/pisot/claim/25/text",
+          "surface": "witnesses",
+          "excerpt": "P0: identify actual native carriers, measures and transfer hypotheses. P1: extract complete literal first-hit witnesses and effective contraction bounds. P2: pursue independent C4/H4 structure and nonstationary extensions. These are not extra premises of the imported stationary theorem."
         }
       ]
     },
     "word-measure": {
-      "units": 3,
-      "occurrences": 4,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "pisot"
       ],
       "examples": [
-        {
-          "unit": "project/pisot/claim/1/text",
-          "surface": "canonical-measure",
-          "excerpt": "The canonical-measure proof identifies every invariant Borel probability on the actual two-sided legal shift with wordMeasure, then transports the eigenvector-span result. This is the stated family, not the general conjecture."
-        },
         {
           "unit": "project/pisot/claim/2/text",
           "surface": "canonical-measure",
@@ -8784,17 +8773,49 @@
         }
       ]
     },
-    "P2": {
+    "P0": {
       "units": 2,
+      "disposition": "Priority identifier in the post-stationary register, not a new mathematical object.",
+      "examples": [
+        {
+          "unit": "project/pisot/next",
+          "excerpt": "Prioritize native carrier and measure correspondence (P0), exact first-hit and contraction witnesses (P1), and independent topology, ordered defects and nonstationary extensions (P2)."
+        },
+        {
+          "unit": "project/pisot/claim/25/text",
+          "excerpt": "P0: identify actual native carriers, measures and transfer hypotheses. P1: extract complete literal first-hit witnesses and effective contraction bounds. P2: pursue independent C4/H4 structure and nonstationary extensions. These are not ext"
+        }
+      ]
+    },
+    "P1": {
+      "units": 2,
+      "disposition": "Priority identifier in the post-stationary register, not a new mathematical object.",
+      "examples": [
+        {
+          "unit": "project/pisot/next",
+          "excerpt": "Prioritize native carrier and measure correspondence (P0), exact first-hit and contraction witnesses (P1), and independent topology, ordered defects and nonstationary extensions (P2)."
+        },
+        {
+          "unit": "project/pisot/claim/25/text",
+          "excerpt": "P0: identify actual native carriers, measures and transfer hypotheses. P1: extract complete literal first-hit witnesses and effective contraction bounds. P2: pursue independent C4/H4 structure and nonstationary extensions. These are not ext"
+        }
+      ]
+    },
+    "P2": {
+      "units": 4,
       "disposition": "Contextual notation: quadratic coefficient label in bulb-Ford, two-vertex path in Vizing-support. No shared sense asserted.",
       "examples": [
         {
-          "unit": "project/bulb-ford/source/audit/note",
-          "excerpt": "P2 independent re-derivation, scoped novelty search and numerical boundaries."
+          "unit": "project/pisot/next",
+          "excerpt": "Prioritize native carrier and measure correspondence (P0), exact first-hit and contraction witnesses (P1), and independent topology, ordered defects and nonstationary extensions (P2)."
         },
         {
-          "unit": "project/vizing-support/claim/1/text",
-          "excerpt": "D={(0,2),(0,3),(1,0)} dominates P2 □ P4 and violates the proposed projection-support bound of 4."
+          "unit": "project/pisot/claim/25/text",
+          "excerpt": "P0: identify actual native carriers, measures and transfer hypotheses. P1: extract complete literal first-hit witnesses and effective contraction bounds. P2: pursue independent C4/H4 structure and nonstationary extensions. These are not ext"
+        },
+        {
+          "unit": "project/bulb-ford/source/audit/note",
+          "excerpt": "P2 independent re-derivation, scoped novelty search and numerical boundaries."
         }
       ]
     },

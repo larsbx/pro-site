@@ -1,8 +1,8 @@
 {
   "T-pisot-family-spectrum": {
     "lead": "Does the literal determinant-two family have discrete spectral behavior for every invariant probability, not just a chosen measure?",
-    "idea": "The solenoid has Haar-conull singleton fibres; measure identification and the return-map transfer give the symbolic endpoint.",
-    "record_sha256": "da994f29adf0915e5751ac40b447631b90af39de94d756c8c52c39aa7e5ea20d"
+    "idea": "The square certificate at k = 1 lifts to a closed productive even/odd carrier. Haar-conull singleton fibres, measure identification and the return-map transfer give the symbolic endpoint.",
+    "record_sha256": "3edf3968856ad3028944d0cb6497c95d0e2b5a77075abf75260d8ff900f64a04"
   },
   "T-pisot-h4-hull-cohomology": {
     "lead": "To use cohomological obstructions, the finite graph must describe the actual ordinary tiling space, not merely an abstract model.",
@@ -167,7 +167,7 @@
   "T-pisot-nonunit-rank-two": {
     "lead": "If spectral failure has exactly two points per typical realization fibre, can a nonunit determinant support it?",
     "idea": "The archived proof constructs the rank-two Twin and EventualRange witnesses and contradicts their simultaneous existence via the rectangle-origin theorem.",
-    "record_sha256": "35efd9e8ad2210e83214ccf22be04e0d584349eb78c960570f260c62143183e9"
+    "record_sha256": "bf0231c22064b3e6327b6b278355a092df816a6936c0a502ddce9e4d5884ad09"
   },
   "T-pisot-leading-defect": {
     "lead": "Ordinary letter counts cannot distinguish balanced words. Their first differing ordered scattered-subword count can carry spectral information.",
@@ -228,5 +228,15 @@
     "lead": "Matching affine labels is insufficient if two transitions refer to incompatible occurrences in substituted words.",
     "idea": "Lift each interior step into an actual marked child, retain the selected marks, and compose only at identical marked targets.",
     "record_sha256": "0e8c90117f3b0d18ab160690a26bb524fc630c64871100eb871b87f44d6bb058"
+  },
+  "T-pisot-stationary-import": {
+    "lead": "A stationary substitution uses one fixed letter rule. Does Pisot contraction force measurable spectral order even for a nonunit determinant?",
+    "idea": "The external theorem supplies the spectral conclusion. The adapter identifies incidence, word iterates, legal words and positive Perron lengths with the actual PSC data.",
+    "record_sha256": "b9d6b76723b3f492d0ea9082603df7d25320b35136c3309a2142aecba4d505f6"
+  },
+  "T-pisot-family-nonconjugacy": {
+    "lead": "A spectral theorem need not identify a symbolic system with its greedy comparator. Can their topology distinguish them?",
+    "idea": "Literal recognition and suspension correspondence transport the unequal first cohomology dimensions of the actual tiling hulls to an obstruction to shift conjugacy.",
+    "record_sha256": "e79ce8c68666cecee84a2715f75ba355d18c7869c3d7f27dbc6097187131471c"
   }
 }

@@ -53,3 +53,29 @@ The generator validates the record bijection, ranks, source links,
 matching/related roles and compiled MathML. Regression tests inspect the
 ordering, links, negative controls and exact excerpts; the browser suite
 also checks all 16 evidence pop-ups on the PSC page.
+
+## 2026-12-12 — post-stationary revision
+
+The preceding sixteen-result inventory is historical. The revised register adds
+two statements: the **attributed imported Liu–Liu / PaperLib stationary theorem**
+and the **archive-backed native family nonconjugacy theorem**. The family
+spectrum statement now uses the actual positive-parameter endpoint from #706.
+Historical manuscripts, source bytes and scopes are not rewritten. The newer
+source pins are independently bound to the project catalogue; an arbitrary
+moving source is refused. The import does not establish a native placed-hull
+or measure correspondence.
+
+The five reading groups distinguish the external theorem from the native
+P0 correspondence/backward transfer, P1 constructive certificates and scoped
+spectral families, and P2 structural questions. They do not assert new
+implication edges. The P0–P2 register is pinned to PSC main
+`5c0212065a09741529cd8c1d6b4d6f6e497bbf83`. #712 and #714 are described
+as finite supplied-carrier certificates and conditional coefficient binding;
+neither supplies global carrier extraction or verified serialization.
+
+The target reader knows words and elementary matrices; the entry motivates
+spectral order before introducing carrier and measure limitations. The
+positive-parameter proof mechanism explains the square-to-even/odd carrier
+extension, while the structural result distinguishes spectrum from topology.
+The formal excerpts are taken from the actual native and adapter files,
+not fabricated proof text. No new upstream Lean replay is claimed.

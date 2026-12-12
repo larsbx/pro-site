@@ -8,11 +8,11 @@ Portfolio records (including evidence/source prose), index/demo descriptions, ma
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-2352 source units across 49 projects, 10 demonstrations and 143 original help topics. 291 glossary entries: 273 uniquely matched, 18 supporting/background.
+2378 source units across 49 projects, 10 demonstrations and 143 original help topics. 291 glossary entries: 272 uniquely matched, 19 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
-| Established field term | 156 | 145 |
+| Established field term | 156 | 144 |
 | Project-specialized use | 56 | 52 |
 | Project-defined label | 59 | 57 |
 | External tool / standard | 20 | 19 |
@@ -24,7 +24,7 @@ Counts are distinct matched entries per project context; a shared entry can occu
 
 | Project | Field | Specialized | Project-defined | External | Review | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| pisot | 37 | 11 | 7 | 4 | 0 | 59 |
+| pisot | 37 | 11 | 7 | 5 | 0 | 60 |
 | fujimoto | 30 | 13 | 7 | 6 | 0 | 56 |
 | traffic | 22 | 17 | 3 | 5 | 0 | 47 |
 | mandelbrot | 46 | 13 | 16 | 3 | 0 | 78 |
@@ -154,7 +154,7 @@ These are local label/notation/contract entries, not a claim that the underlying
 
 ## Residual candidate review
 
-71 technical-looking strings; 0 require further owner/source review. The heuristic is intentionally conservative: ordinary abbreviations and label fragments are not automatically glossary terms.
+73 technical-looking strings; 0 require further owner/source review. The heuristic is intentionally conservative: ordinary abbreviations and label fragments are not automatically glossary terms.
 
 | Candidate | Source units | Disposition | First location |
 |---|---:|---|---|
@@ -196,7 +196,9 @@ These are local label/notation/contract entries, not a claim that the underlying
 | MEASURE | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/27 |
 | NEW | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/25 |
 | ON | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/3 |
-| P2 | 2 | Contextual notation: quadratic coefficient label in bulb-Ford, two-vertex path in Vizing-support. No shared sense asserted. | project/bulb-ford/source/audit/note |
+| P0 | 2 | Priority identifier in the post-stationary register, not a new mathematical object. | project/pisot/next |
+| P1 | 2 | Priority identifier in the post-stationary register, not a new mathematical object. | project/pisot/next |
+| P2 | 4 | Contextual notation: quadratic coefficient label in bulb-Ford, two-vertex path in Vizing-support. No shared sense asserted. | project/pisot/next |
 | P4 | 2 | Path graph on four vertices in the graph-product domination examples. | project/vizing-domination/highlight |
 | PAUSE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/11 |
 | PIP | 2 | Primitive irreducible Pisot substitution, with the incidence characteristic polynomial irreducible and its dominant eigenvalue Pisot. | project/pisot/claim/11/text |
@@ -246,5 +248,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `eee9142fd1a7e85c22b8303c2249c6e54bb079462cb764fa5257f2d31c5c183d`
-Glossary digest: `911cec29caadee42634e30a9fadfd25e0e218f981d8f5e41513218e9b6f86575`
+Corpus digest: `228788432f3ebb4295e25bee1de5b4f128438b7234fdc13c8df10731340e4fa5`
+Glossary digest: `c6498462fd26cae6610fe9c54c60ef25148a90a3aff50db3cc7a74a618c3edfb`

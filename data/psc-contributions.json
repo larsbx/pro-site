@@ -22,8 +22,8 @@
       "theorem_id": "T-pisot-family-spectrum",
       "featured_rank": 3,
       "motivation": "Does the literal determinant-two family have discrete spectral behavior for every invariant probability, not just a chosen measure?",
-      "mechanism": "The solenoid has Haar-conull singleton fibres; measure identification and the return-map transfer give the symbolic endpoint.",
-      "summary": "Every invariant Borel probability on the literal family shift is unique and has pure discrete spectrum for k ≥ 2."
+      "mechanism": "The square certificate at k = 1 lifts to a closed productive even/odd carrier. Haar-conull singleton fibres, measure identification and the return-map transfer give the symbolic endpoint.",
+      "summary": "Every invariant Borel probability on the literal family shift is unique and has pure discrete spectrum for k ≥ 1."
     },
     {
       "id": "C-pisot-leading-defect",
@@ -128,6 +128,22 @@
       "motivation": "Matching affine labels is insufficient if two transitions refer to incompatible occurrences in substituted words.",
       "mechanism": "Lift each interior step into an actual marked child, retain the selected marks, and compose only at identical marked targets.",
       "summary": "Finite interior packet paths lift to coherent actual marked child paths, with diagonal targets giving literal coincidences."
+    },
+    {
+      "id": "C-pisot-stationary-import",
+      "theorem_id": "T-pisot-stationary-import",
+      "featured_rank": 0,
+      "motivation": "A stationary substitution uses one fixed letter rule. Does Pisot contraction force measurable spectral order even for a nonunit determinant?",
+      "mechanism": "The external theorem supplies the spectral conclusion. The adapter identifies incidence, word iterates, legal words and positive Perron lengths with the actual PSC data.",
+      "summary": "Imported Liu–Liu stationary theorem for finite irreducible Pisot substitutions."
+    },
+    {
+      "id": "C-pisot-family-nonconjugacy",
+      "theorem_id": "T-pisot-family-nonconjugacy",
+      "featured_rank": 0,
+      "motivation": "A spectral theorem need not identify a symbolic system with its greedy comparator. Can their topology distinguish them?",
+      "mechanism": "Literal recognition and suspension correspondence transport the unequal first cohomology dimensions of the actual tiling hulls to an obstruction to shift conjugacy.",
+      "summary": "The literal and canonical greedy legal shifts are not topologically conjugate for any k ≥ 1."
     }
   ]
 }

@@ -370,28 +370,28 @@
       "novelty": "Priority not established",
       "project": "pisot",
       "repository": "larsbx/pisot-substitution-conjecture-research",
-      "scope": "Native family-specific theorem; the external stationary resolution candidate is separately audited under explicit literature inputs.",
+      "scope": "Native positive-parameter family theorem; the general stationary theorem is separately imported from Liu–Liu / PaperLib.",
       "sources": [
         {
-          "blob_sha": "d2bad8b5f1265c731967255b52521752c0e6c636",
-          "id": "family",
+          "blob_sha": "f9ab61dca67d556191356460e6c675ca1b48cc47",
+          "id": "positive-endpoint",
           "kind": "proof",
-          "label": "Canonical invariant probability",
-          "note": "Theorem scope and construction.",
-          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/docs/c4-family-canonical-measure-2026-11-23.md"
+          "label": "Canonical positive parameter endpoints",
+          "note": "Actual Lean declarations at current PSC main.",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean"
         },
         {
-          "blob_sha": "9d84e8a0153cdb21cc294601795c7ae0eeb08e3b",
-          "id": "family-receipt",
-          "kind": "receipt",
-          "label": "Canonical-measure review packet",
-          "note": "Historical local proof reception, audits and trust inputs.",
-          "revision": "69baf6795ab0dc3bd77e342820bc142b4f38522f",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/69baf6795ab0dc3bd77e342820bc142b4f38522f/evidence/c4-canonical-measure-2026-11-23/README.md"
+          "blob_sha": "ce58fcdb0b7b82647460566061d1f8068e641e1f",
+          "id": "positive-family",
+          "kind": "proof",
+          "label": "Positive parameter proof route",
+          "note": "Even and odd literal carriers; historical draft note superseded by merged endpoint.",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/c4-family-positive-parameter-2026-12-10.md"
         }
       ],
-      "statement": "For every integer k ≥ 2, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability.",
+      "statement": "For every integer k ≥ 1, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability.",
       "status": "theorem",
       "theorem_ids": [
         "T-pisot-family-spectrum"
@@ -404,7 +404,7 @@
       "kind": "obligation",
       "project": "pisot",
       "repository": "larsbx/pisot-substitution-conjecture-research",
-      "scope": "The source-replayed Best–Peres manuscript is an external resolution candidate under named literature inputs; independent human validation remains outstanding. Native universal proof gates, general C4, actual-source realization and coincidence-rank consequences are not promoted. The historical family and topology statements retain their exact scopes.",
+      "scope": "The stationary theorem is imported, not a native universal proof. Native hull and measure correspondence, constructive witness extraction, general C4/H4 and nonstationary transfer retain their own hypotheses and gates. Independent human validation remains pending.",
       "sources": [
         {
           "blob_sha": "d2bad8b5f1265c731967255b52521752c0e6c636",
@@ -621,9 +621,90 @@
           "note": "Written H4 comparison and remaining source-bound closure obligations; not a new whole-hull kernel receipt.",
           "revision": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
           "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/ea7f090ae56a0c6437a8fb2735475e8a7aca186a/archive/2026-12-05/h4-closure/README.md"
+        },
+        {
+          "blob_sha": "ce58fcdb0b7b82647460566061d1f8068e641e1f",
+          "id": "positive-family",
+          "kind": "proof",
+          "label": "Positive parameter proof route",
+          "note": "Even and odd literal carriers; historical draft note superseded by merged endpoint.",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/c4-family-positive-parameter-2026-12-10.md"
+        },
+        {
+          "blob_sha": "f9ab61dca67d556191356460e6c675ca1b48cc47",
+          "id": "positive-endpoint",
+          "kind": "proof",
+          "label": "Canonical positive parameter endpoints",
+          "note": "Actual Lean declarations at current PSC main.",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean"
+        },
+        {
+          "blob_sha": "ed48b4888d0352d2a5c2f28ed2bd8a23e6b44cf1",
+          "id": "stationary-import",
+          "kind": "proof",
+          "label": "Liu–Liu / PaperLib stationary theorem",
+          "note": "Attributed external result; exact import replay and toolchain boundary.",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/psc-external-closure-2026-12-12.md"
+        },
+        {
+          "blob_sha": "1fb9eb6f11cd76278c5b62bee7b73ba10fc2e276",
+          "id": "stationary-adapter",
+          "kind": "proof",
+          "label": "PaperLib incidence and word adapter",
+          "note": "Imported conclusion on PaperLib carriers, not native hull equivalence.",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean"
+        },
+        {
+          "blob_sha": "127012b7bf5e858c41fd4c54d52f11e5f8447bc4",
+          "id": "nonconjugacy",
+          "kind": "proof",
+          "label": "Literal and greedy family nonconjugacy",
+          "note": "Written proof and exceptional comparator.",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/c4-family-nonconjugacy-2026-12-12.md"
+        },
+        {
+          "blob_sha": "8e831b3dc14d9a513821c2ed3389a8d4aba9ba4c",
+          "id": "nonconjugacy-endpoint",
+          "kind": "proof",
+          "label": "Native family nonconjugacy endpoint",
+          "note": "Archive-backed Lean result, not canonical proof-bank promotion.",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/archive/2026-12-12/c4-family-nonconjugacy/C4FamilyNonconjugacyFinal.lean"
+        },
+        {
+          "blob_sha": "f8ff835cd988d427cd9ff7a4a419fe42d700c9e8",
+          "id": "post-stationary",
+          "kind": "proof",
+          "label": "Post-stationary obligation register",
+          "note": "Correspondence, constructive and independent structural objectives.",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/psc-post-stationary-obligations-2026-12-12.md"
+        },
+        {
+          "blob_sha": "cca09349eea1e7483b13c1e8ddf3299ab36d6424",
+          "id": "finite-contraction",
+          "kind": "proof",
+          "label": "Exact finite contraction certificates",
+          "note": "Supplied strict supports and independent replay.",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/best-peres-executable-contraction-2026-12-12.md"
+        },
+        {
+          "blob_sha": "1552d9bef9ccff3eeec0b0c6ea1ca0792476e9f8",
+          "id": "field-binding",
+          "kind": "proof",
+          "label": "Integral and cubic coefficient binding",
+          "note": "Conditional reflection; serialized-certificate correspondence remains.",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/best-peres-field-binding-2026-12-12.md"
         }
       ],
-      "statement": "Bind the conditional tagged edit estimate to actual occurrence histories and native hereditary productivity, then extract independently replayable first-hit certificates; retain separate geometry, C4 and nonstationary obligations.",
+      "statement": "Prioritize native carrier and measure correspondence (P0), exact first-hit and contraction witnesses (P1), and independent topology, ordered defects and nonstationary extensions (P2).",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
     },
@@ -665,7 +746,7 @@
       "novelty": "Candidate contribution; priority not established",
       "project": "pisot",
       "repository": "larsbx/pisot-substitution-conjecture-research",
-      "scope": "Archived actual nonunit exclusion at its explicit data, recognition and primitivity hypotheses. Higher ranks, units, universal C4 and PSC remain open; no governed promotion.",
+      "scope": "Archived actual nonunit exclusion at its explicit data, recognition and primitivity hypotheses. Native higher-rank, unit and universal C4 gates remain separate from imported stationary PSC; no governed promotion.",
       "sources": [
         {
           "blob_sha": "c23b08d758225979279f133c698fa0f4bad7d631",
@@ -1192,6 +1273,84 @@
       "title": "Finite occurrence path lifting"
     },
     {
+      "featured_rank": 0,
+      "freshness": "upstream changed; review needed",
+      "id": "C-pisot-stationary-import",
+      "kind": "contribution",
+      "novelty": "Attributed external theorem, not a native contribution",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Imported Liu–Liu theorem in PaperLib; no determinant-one or alphabet-size restriction. Native placed-hull and measure correspondence, explicit certificates and nonstationary transfer are not conclusions.",
+      "sources": [
+        {
+          "blob_sha": "ed48b4888d0352d2a5c2f28ed2bd8a23e6b44cf1",
+          "label": "docs/psc-external-closure-2026-12-12.md · lines 5–42",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/psc-external-closure-2026-12-12.md#L5-L42"
+        },
+        {
+          "blob_sha": "1fb9eb6f11cd76278c5b62bee7b73ba10fc2e276",
+          "label": "Psc.ExternalStationary.stationary_symbolic",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean#L19-L23"
+        },
+        {
+          "blob_sha": "1fb9eb6f11cd76278c5b62bee7b73ba10fc2e276",
+          "label": "Psc.ExternalStationary.stationary_psc_incidence",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean#L82-L103"
+        }
+      ],
+      "statement": "Imported Liu–Liu stationary theorem for finite irreducible Pisot substitutions.",
+      "status": "Imported theorem · replayed adapter",
+      "theorem_ids": [
+        "T-pisot-stationary-import"
+      ],
+      "title": "Stationary theorem of Liu–Liu (imported)"
+    },
+    {
+      "featured_rank": 0,
+      "freshness": "upstream changed; review needed",
+      "id": "C-pisot-family-nonconjugacy",
+      "kind": "contribution",
+      "novelty": "Candidate contribution; priority not established",
+      "project": "pisot",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "The family-specific result does not imply general H4 or C4 closure, or measurable non-equivalence.",
+      "sources": [
+        {
+          "blob_sha": "127012b7bf5e858c41fd4c54d52f11e5f8447bc4",
+          "label": "docs/c4-family-nonconjugacy-2026-12-12.md · lines 1–32",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/c4-family-nonconjugacy-2026-12-12.md#L1-L32"
+        },
+        {
+          "blob_sha": "127012b7bf5e858c41fd4c54d52f11e5f8447bc4",
+          "label": "docs/c4-family-nonconjugacy-2026-12-12.md · lines 36–54",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/c4-family-nonconjugacy-2026-12-12.md#L36-L54"
+        },
+        {
+          "blob_sha": "127012b7bf5e858c41fd4c54d52f11e5f8447bc4",
+          "label": "docs/c4-family-nonconjugacy-2026-12-12.md · lines 56–79",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/c4-family-nonconjugacy-2026-12-12.md#L56-L79"
+        },
+        {
+          "blob_sha": "8e831b3dc14d9a513821c2ed3389a8d4aba9ba4c",
+          "label": "Psc.C4FamilyNonconjugacyFinal.every_positive_parameter_no_shift_conjugacy",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/archive/2026-12-12/c4-family-nonconjugacy/C4FamilyNonconjugacyFinal.lean#L90-L100"
+        }
+      ],
+      "statement": "The literal and canonical greedy legal shifts are not topologically conjugate for any k ≥ 1.",
+      "status": "Archived Lean · not promoted",
+      "theorem_ids": [
+        "T-pisot-family-nonconjugacy"
+      ],
+      "title": "Literal and greedy family nonconjugacy"
+    },
+    {
       "freshness": "upstream changed; review needed",
       "id": "T-pisot-higher-determinant-spectrum",
       "kind": "theorem",
@@ -1226,7 +1385,7 @@
       "project": "pisot",
       "proof_status": "archived-lean",
       "repository": "larsbx/pisot-substitution-conjecture-research",
-      "scope": "Archived actual nonunit exclusion at its explicit data, recognition and primitivity hypotheses. Higher ranks, units, universal C4 and PSC remain open; no governed promotion.",
+      "scope": "Archived actual nonunit exclusion at its explicit data, recognition and primitivity hypotheses. Native higher-rank, unit and universal C4 gates remain separate from imported stationary PSC; no governed promotion.",
       "sources": [
         {
           "blob_sha": "c23b08d758225979279f133c698fa0f4bad7d631",
@@ -1277,46 +1436,34 @@
       "project": "pisot",
       "proof_status": "lean",
       "repository": "larsbx/pisot-substitution-conjecture-research",
-      "scope": "Literal family only, with k ≥ 2. This is not the general Pisot substitution conjecture, not a result for k = 1, and not a claim of independent human review.",
+      "scope": "Literal family only, k ≥ 1. Immediate-exit and interior-origin classifications retain their narrower hypotheses. This native proof is separate from the imported general stationary theorem.",
       "sources": [
         {
-          "blob_sha": "d2bad8b5f1265c731967255b52521752c0e6c636",
-          "label": "docs/c4-family-canonical-measure-2026-11-23.md · lines 60–82",
-          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-family-canonical-measure-2026-11-23.md#L60-L82"
+          "blob_sha": "ce58fcdb0b7b82647460566061d1f8068e641e1f",
+          "label": "docs/c4-family-positive-parameter-2026-12-10.md · lines 1–15",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/c4-family-positive-parameter-2026-12-10.md#L1-L15"
         },
         {
-          "blob_sha": "d2bad8b5f1265c731967255b52521752c0e6c636",
-          "label": "docs/c4-family-canonical-measure-2026-11-23.md · lines 188–225",
-          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/docs/c4-family-canonical-measure-2026-11-23.md#L188-L225"
+          "blob_sha": "f9ab61dca67d556191356460e6c675ca1b48cc47",
+          "label": "proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean · lines 24–24",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean#L24"
         },
         {
-          "blob_sha": "00949adff4b93a9db5a2ecfaae08e2684c5de83d",
-          "label": "proof/PscVerif/PscVerif/C4ParameterFamilyWords.lean · lines 68–69",
-          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/C4ParameterFamilyWords.lean#L68-L69"
-        },
-        {
-          "blob_sha": "309a45188073fa896ec4ac707f1bc7eb96fec363",
-          "label": "proof/PscVerif/PscVerif/C4FamilySymbolicLanguage.lean · lines 70–86",
-          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/C4FamilySymbolicLanguage.lean#L70-L86"
-        },
-        {
-          "blob_sha": "e7112c0f67d0eba4bf95fc69c0c44e1e234ec06e",
+          "blob_sha": "f9ab61dca67d556191356460e6c675ca1b48cc47",
           "label": "Psc.C4FamilyCanonicalSpectrum.pureDiscrete_shift_of_invariant_probability",
-          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean#L45-L53"
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean#L43-L51"
         },
         {
-          "blob_sha": "e7112c0f67d0eba4bf95fc69c0c44e1e234ec06e",
+          "blob_sha": "f9ab61dca67d556191356460e6c675ca1b48cc47",
           "label": "Psc.C4FamilyCanonicalSpectrum.existsUnique_invariant_probability",
-          "revision": "25d3a971170cb02af32b1b82df157fd46a979ce2",
-          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/25d3a971170cb02af32b1b82df157fd46a979ce2/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean#L57-L65"
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean#L55-L63"
         }
       ],
-      "statement": "Let \\(k\\in\\mathbb N\\), \\(k\\ge 2\\), and let \\(\\sigma_k\\) be the substitution on \\(\\{0,1,2\\}\\) given by\n\n\\[\\sigma_k:\\quad 0\\mapsto 1,\\qquad 1\\mapsto 0\\,1^k\\,2,\\qquad 2\\mapsto 001.\\]\n\nLet \\(X_k\\) be its actual two-sided legal word shift (all finite factors are legal), and \\(S:X_k\\to X_k\\) the left shift. There exists a unique \\(S\\)-invariant Borel probability \\(\\mu\\):\n\n\\[\\exists!\\,\\mu\\in\\mathcal P(X_k)\\quad S_*\\mu=\\mu.\\]\n\nFor every such probability the Koopman operator \\(U_Sv=v\\circ S\\) acts on \\(\\mathcal H=L^2(X_k,\\mu;\\mathbb C)\\). Let \\(E_\\mu\\) be its nonzero eigenvectors. Then\n\n\\[\\begin{gathered}E_\\mu=\\{v\\in\\mathcal H:v\\ne0,\\ \\exists\\lambda\\in\\mathbb C,\\ U_Sv=\\lambda v\\},\\\\\\overline{\\operatorname{span}_{\\mathbb C} E_\\mu}=\\mathcal H.\\end{gathered}\\]",
+      "statement": "Let \\(k\\in\\mathbb N\\), \\(k\\ge 1\\), and let \\(\\sigma_k\\) be the substitution on \\(\\{0,1,2\\}\\) given by\n\n\\[\\sigma_k:\\quad 0\\mapsto 1,\\qquad 1\\mapsto 0\\,1^k\\,2,\\qquad 2\\mapsto 001.\\]\n\nLet \\(X_k\\) be its actual two-sided legal word shift (all finite factors are legal), and \\(S:X_k\\to X_k\\) the left shift. There exists a unique \\(S\\)-invariant Borel probability \\(\\mu\\):\n\n\\[\\exists!\\,\\mu\\in\\mathcal P(X_k)\\quad S_*\\mu=\\mu.\\]\n\nFor every such probability the Koopman operator \\(U_Sv=v\\circ S\\) acts on \\(\\mathcal H=L^2(X_k,\\mu;\\mathbb C)\\). Let \\(E_\\mu\\) be its nonzero eigenvectors. Then\n\n\\[\\begin{gathered}E_\\mu=\\{v\\in\\mathcal H:v\\ne0,\\ \\exists\\lambda\\in\\mathbb C,\\ U_Sv=\\lambda v\\},\\\\\\overline{\\operatorname{span}_{\\mathbb C} E_\\mu}=\\mathcal H.\\end{gathered}\\]",
       "status": "Lean source pinned",
       "title": "Unique invariant probability and pure discrete spectrum"
     },
@@ -1760,6 +1907,78 @@
       "statement": "Let \\(\\sigma\\) be a substitution on three letters with a positive length row. Let \\(m\\) be a marked irreducible balanced pair, \\(p(m)\\) its packet and \\(q\\) a target packet. Write \\(\\leadsto_{\\mathrm{int}}\\) for the reflexive-transitive closure of genuine affine digit steps with strict target intersection, and \\(\\leadsto_{\\mathrm{addr}}\\) for the corresponding actual addressed path. Then\n\n\\[p(m)\\leadsto_{\\mathrm{int}}q\\ \\Longrightarrow\\ \\exists n:\\ m\\leadsto_{\\mathrm{addr}}n,\\ p(n)=q,\\]\n\nwhere \\(n\\) remains an irreducible balanced realization. If \\(q\\) has equal selected letters and zero integral residual, there is an actual literal child path from the source balanced pair to coincidence.",
       "status": "Lean source pinned",
       "title": "Finite occurrence path lifting"
+    },
+    {
+      "freshness": "upstream changed; review needed",
+      "id": "T-pisot-stationary-import",
+      "kind": "theorem",
+      "novelty": "Attributed to Liu–Liu",
+      "project": "pisot",
+      "proof_status": "imported-lean",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "Imported Liu–Liu theorem in PaperLib; no determinant-one or alphabet-size restriction. Native placed-hull and measure correspondence, explicit certificates and nonstationary transfer are not conclusions.",
+      "sources": [
+        {
+          "blob_sha": "ed48b4888d0352d2a5c2f28ed2bd8a23e6b44cf1",
+          "label": "docs/psc-external-closure-2026-12-12.md · lines 5–42",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/psc-external-closure-2026-12-12.md#L5-L42"
+        },
+        {
+          "blob_sha": "1fb9eb6f11cd76278c5b62bee7b73ba10fc2e276",
+          "label": "Psc.ExternalStationary.stationary_symbolic",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean#L19-L23"
+        },
+        {
+          "blob_sha": "1fb9eb6f11cd76278c5b62bee7b73ba10fc2e276",
+          "label": "Psc.ExternalStationary.stationary_psc_incidence",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/archive/2026-12-12/paperlib-stationary-psc/PaperLibStationaryPSC.lean#L82-L103"
+        }
+      ],
+      "statement": "Let \\(\\sigma\\) be a substitution on a finite nonempty alphabet with primitive column incidence \\(M\\). Suppose its rational characteristic polynomial is irreducible with Pisot root \\(\\beta>1\\).\n\n\\[\\ell M=\\beta\\ell,\\qquad \\ell_i>0.\\]\n\nPositive Perron length rows exist. The legal two-sided shift and the suspension for every such row each admit a unique invariant probability, with dense complex square-integrable dynamical eigenfunction span.",
+      "status": "Imported theorem · replayed adapter",
+      "title": "Stationary theorem of Liu–Liu (imported)"
+    },
+    {
+      "freshness": "upstream changed; review needed",
+      "id": "T-pisot-family-nonconjugacy",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "pisot",
+      "proof_status": "archived-lean",
+      "repository": "larsbx/pisot-substitution-conjecture-research",
+      "scope": "The family-specific result does not imply general H4 or C4 closure, or measurable non-equivalence.",
+      "sources": [
+        {
+          "blob_sha": "127012b7bf5e858c41fd4c54d52f11e5f8447bc4",
+          "label": "docs/c4-family-nonconjugacy-2026-12-12.md · lines 1–32",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/c4-family-nonconjugacy-2026-12-12.md#L1-L32"
+        },
+        {
+          "blob_sha": "127012b7bf5e858c41fd4c54d52f11e5f8447bc4",
+          "label": "docs/c4-family-nonconjugacy-2026-12-12.md · lines 36–54",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/c4-family-nonconjugacy-2026-12-12.md#L36-L54"
+        },
+        {
+          "blob_sha": "127012b7bf5e858c41fd4c54d52f11e5f8447bc4",
+          "label": "docs/c4-family-nonconjugacy-2026-12-12.md · lines 56–79",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/c4-family-nonconjugacy-2026-12-12.md#L56-L79"
+        },
+        {
+          "blob_sha": "8e831b3dc14d9a513821c2ed3389a8d4aba9ba4c",
+          "label": "Psc.C4FamilyNonconjugacyFinal.every_positive_parameter_no_shift_conjugacy",
+          "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/archive/2026-12-12/c4-family-nonconjugacy/C4FamilyNonconjugacyFinal.lean#L90-L100"
+        }
+      ],
+      "statement": "For every integer \\(k\\ge1\\), let \\(\\sigma_k=(1,01^k2,001)\\) and let \\(\\beta_k\\) be its Perron root. The canonical greedy comparator is\n\n\\[\\tau_{\\beta_k}=\\begin{cases}(001,2,03,4,00)&k=1,\\\\(0^k1,002,00)&k\\ge2.\\end{cases}\\]\n\nTheir ordinary Perron-length tiling hulls are not homeomorphic. In particular their legal two-sided shifts are not topologically conjugate.",
+      "status": "Archived Lean · not promoted",
+      "title": "Literal and greedy family nonconjugacy"
     },
     {
       "freshness": "upstream changed; review needed",

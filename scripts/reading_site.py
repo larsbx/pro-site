@@ -37,10 +37,11 @@ DISPLAY={"isnad-graph":"Isnad Atlas and Chronicle","school-ops":"Curriculum and 
 METHODS={"normalization":("02.14","Certified finite normalization","normalization.html"),"glossary":("02.13","Glossary","glossary.html")}
 ACTIVE=tuple(p for _,names in MATHEMATICS for p in names if p not in METHODS)+PEDAGOGY+ISLAMIC_SCIENCES
 PSC_ROUTES=(
-    ("Direct route: seed productivity",("two-obstruction-completion","occurrence-path-lift","pds-necessary-conditions")),
-    ("Boundary hitting: determinant-two classes",("class-d-boundary","minus-class-a","plus-class-a","class-b-sectors","class-c-regions")),
-    ("Spectral results: certified families and finite domain",("family-spectrum","higher-determinant-spectrum","finite-pisot-census")),
-    ("Alternative route: C4 and cohomology",("leading-defect","matrix-adic-overlap","h4-hull-cohomology","cohomological-rank-two","nonunit-rank-two")),
+    ("Imported stationary theorem",("stationary-import",)),
+    ("P0: backward transfer and seed productivity",("two-obstruction-completion","occurrence-path-lift","pds-necessary-conditions")),
+    ("P1: constructive boundary hitting",("class-d-boundary","minus-class-a","plus-class-a","class-b-sectors","class-c-regions")),
+    ("P1: native spectral families and finite domain",("family-spectrum","higher-determinant-spectrum","finite-pisot-census")),
+    ("P2: independent C4 and cohomology",("leading-defect","matrix-adic-overlap","h4-hull-cohomology","cohomological-rank-two","nonunit-rank-two","family-nonconjugacy")),
 )
 
 def esc(v):return html.escape(str(v),quote=True)
@@ -134,7 +135,7 @@ def theorem_section(pid,bundle,prefix="../"):
                 if k=="family-spectrum":
                     records.append(papers.render_for(r["id"],prefix=prefix,records=bundle["records"]))
             content.append(f'<section class="proof-route"><h3>{esc(label)}</h3>{"".join(records)}</section>')
-        return '<section id="project-result"><h2>Contributions</h2><p class="scope">The sixteen results are grouped by proof route, not asserted dependency. The native records do not assert general PSC; the audited external candidate and current native gates are described in Latest developments. Independent novelty and human review are not established.</p>'+''.join(content)+'</section>'
+        return '<section id="project-result"><h2>Contributions</h2><p class="scope">The imported stationary theorem is separate from the native results. P0–P2 group research by purpose, not asserted dependency edges. Independent novelty and human review are not established.</p>'+''.join(content)+'</section>'
     return '<section id="project-result"><h2>Mathematical results</h2>'+''.join(render_theorem(r,bundle,prefix) for r in rows)+'</section>'
 
 def note_topics(keys):

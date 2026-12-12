@@ -15,11 +15,12 @@ class ResearchUpdates(unittest.TestCase):
     def test_reviewed_coverage_and_canonical_theorem_pins(self):
         self.assertEqual(set(self.review["observations"]),set(reading.ACTIVE))
         self.assertEqual(set(self.review["sections"]),{"pisot","s-adic-pisot","fujimoto","langlands","school-ops"})
-        self.assertEqual(sum(len(s["claims"]) for s in self.review["sections"].values()),14)
+        self.assertEqual(sum(len(s["claims"]) for s in self.review["sections"].values()),16)
         b=theorems.validate(self.data)
         for src in b["sources"].values():
-            self.assertEqual(src["revision"],next(p["revision"] for p in self.data["projects"] if p["id"]==src["project"]))
-        self.assertEqual(len([r for r in b["records"] if r["project"]=="pisot"]),16)
+            proj=next(p for p in self.data["projects"] if p["id"]==src["project"])
+            self.assertTrue(src["revision"]==proj["revision"] or (src["project"]=="pisot" and any(x.get("blob_sha")==src["blob_sha"] and x["url"]==theorems.source_url(src) for x in proj["sources"])))
+        self.assertEqual(len([r for r in b["records"] if r["project"]=="pisot"]),18)
 
     def test_later_machine_snapshot_does_not_repin_review(self):
         snapshot=json.loads((ROOT/"data/upstream/register-snapshot.json").read_text())
@@ -58,8 +59,8 @@ class ResearchUpdates(unittest.TestCase):
                 actual=[x.a["href"] for x in d if x.tag=="a" and n in list(x.parents())]
                 self.assertEqual(actual,[src[k]["url"] for k in claim["sources"]])
         p=by["pisot"];sources={s["id"]:s for s in p["sources"]}
-        self.assertEqual(sources["k1-extension-pr"]["state"],"draft")
-        self.assertEqual(sources["bp-native-pr"]["state"],"open")
+        self.assertEqual(sources["k1-extension-pr"]["state"],"merged")
+        self.assertEqual(sources["bp-native-pr"]["state"],"merged")
         self.assertEqual(sources["bp-replay"]["state"],"success")
         self.assertEqual(sources["main-lean-failure"]["state"],"failure")
 if __name__=="__main__":unittest.main()

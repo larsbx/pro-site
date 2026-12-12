@@ -6,7 +6,7 @@
       "project": "pisot",
       "repository": "larsbx/pisot-substitution-conjecture-research",
       "baseline": "25d3a971170cb02af32b1b82df157fd46a979ce2",
-      "head": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
+      "head": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
       "changed": true
     },
     {
@@ -216,13 +216,15 @@
   "sections": [
     {
       "project": "pisot",
-      "head": "ea7f090ae56a0c6437a8fb2735475e8a7aca186a",
+      "head": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
       "claims": [
-        "Best–Peres: external stationary resolution candidate",
+        "Best–Peres: separate quantitative route",
         "From decay of tagged mismatch to literal coincidence",
         "Degree-three defects lie in the determinant sector",
         "H4 ordinary-hull checkpoint",
-        "Native family range and integration gates"
+        "Positive parameter family accepted",
+        "Post-stationary proof obligations",
+        "Exact finite contraction and coefficient binding"
       ]
     },
     {
