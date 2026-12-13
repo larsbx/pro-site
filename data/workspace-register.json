@@ -5038,25 +5038,24 @@
       "novelty": "Priority not established",
       "project": "arborescent-tangles",
       "repository": "larsbx/arborescent-tangle-research",
-      "scope": "Presentation orbits are not general tangle isotopy classes or a complete topological normal form.",
+      "scope": "Counts and normal forms are for explicitly declared presentation types and formal moves, not an exhaustive classification of topological tangles.",
       "sources": [
         {
-          "blob_sha": "3efa324038050044b44730acf63466d3da635204",
-          "id": "flips",
+          "blob_sha": "aacac5cb91c9370451fba3e4436f3c4caac0873b",
+          "id": "ring-fibers",
           "kind": "proof",
-          "label": "Elementary flip subsystem",
-          "note": "Bonahon–Siebenmann move scope, subgroup and exact quotient.",
+          "label": "Exponential raw ring-placement fibers",
+          "note": "Bounded-valence weighted-tree presentation counterexample.",
           "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
-          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/flip-subgroup-a2-1.md"
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/ring-placement-fibers-a3-2.md"
         }
       ],
-      "statement": "For connected weighted planar-tree presentations, elementary flips generate a group of at most four elements through reflections of the two bipartition classes.",
-      "status": "theorem",
+      "statement": "Even with at most four incident bonds per vertex, exponentially many marked presentations can share one code that forgets ring positions but keeps their counts.",
+      "status": "counterexample",
       "theorem_ids": [
-        "T-arborescent-tangles-flip-subgroup",
-        "T-arborescent-tangles-flip-burnside-series"
+        "T-arborescent-tangles-bounded-valence-fiber"
       ],
-      "title": "Exact restricted elementary-flip quotient"
+      "title": "Exponential ring-placement ambiguity at bounded valence"
     },
     {
       "freshness": "reviewed revision",
@@ -5064,7 +5063,7 @@
       "kind": "obligation",
       "project": "arborescent-tangles",
       "repository": "larsbx/arborescent-tangle-research",
-      "scope": "Presentation orbits are not general tangle isotopy classes or a complete topological normal form.",
+      "scope": "These are classifications of declared presentation grammars and partial move graphs. The program has not established their full correspondence to the published Bonahon–Siebenmann topological classification or independent historical priority.",
       "sources": [
         {
           "blob_sha": "3efa324038050044b44730acf63466d3da635204",
@@ -5083,9 +5082,171 @@
           "note": "Explicit syntax and local structural conditions; not full classification.",
           "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
           "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/weighted-tree-a1.md"
+        },
+        {
+          "blob_sha": "a5a4edab06612604798b3526d5350c75ce749729",
+          "id": "presentation-growth",
+          "kind": "proof",
+          "label": "Syntax, associativity and cyclic presentations",
+          "note": "Distinct objects and exact presentation growth; classification program and its limitations.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/research-program.md"
+        },
+        {
+          "blob_sha": "4c63bbd141bd000b92de8de94ba50d2ebfe2482b",
+          "id": "boundary-flips",
+          "kind": "proof",
+          "label": "Boundary-labelled elementary flips",
+          "note": "Corrects the unlabelled pair count; includes the root-label action and its free orbits.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/v4-tangle-moves-a2-2.md"
+        },
+        {
+          "blob_sha": "2712cab6ac19f6826e66fea2f1dd25d045cd680a",
+          "id": "pivot-obstruction",
+          "kind": "proof",
+          "label": "Strict root-pivot obstruction",
+          "note": "Leaf-only weights make the implemented F3′ inapplicable on the original grammar.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/partial-move-closure-a2-3.md"
+        },
+        {
+          "blob_sha": "709c7eb956e77967f13559762c43295d9b616a14",
+          "id": "pivot-grammar",
+          "kind": "proof",
+          "label": "Weighted-root grammar and pivot quotient",
+          "note": "A nonvacuous restricted root-sector transport calculation.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/root-pivot-a2-4.md"
+        },
+        {
+          "blob_sha": "20986422b0c7070484de9ac3ec40a6f7271dba66",
+          "id": "ring-grades",
+          "kind": "proof",
+          "label": "Graded ring-number grammar",
+          "note": "Independent decoration, bivariate series and distinct fixed-grade asymptotic powers.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/ring-number-grammar-a3.md"
+        },
+        {
+          "blob_sha": "6c4af76edb124eb998aae84d346c1f7542a1f5f6",
+          "id": "ring-guard",
+          "kind": "proof",
+          "label": "Locally constrained ring grammar",
+          "note": "Two-state algebraic grammar and independent-label counterexample.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/local-ring-constraints-a3-1.md"
+        },
+        {
+          "blob_sha": "0d9587960860bd44ed4eb9f416fec74e06b34747",
+          "id": "guarded-growth",
+          "kind": "proof",
+          "label": "Guarded square-root growth",
+          "note": "Smooth implicit singularity for the fixed declared local grammar, not source canonicity.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/guarded-critical-growth-a3-3.md"
+        },
+        {
+          "blob_sha": "aacac5cb91c9370451fba3e4436f3c4caac0873b",
+          "id": "ring-fibers",
+          "kind": "proof",
+          "label": "Exponential raw ring-placement fibers",
+          "note": "Bounded-valence weighted-tree presentation counterexample.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/ring-placement-fibers-a3-2.md"
+        },
+        {
+          "blob_sha": "736df5f77b1c82e321a8dc302dd0696fe16c79b0",
+          "id": "ring-normal",
+          "kind": "proof",
+          "label": "Stable formal ring normal form",
+          "note": "Strict nonanchor ring slides, termination and uniqueness.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/ring-normal-form-a4-2.md"
+        },
+        {
+          "blob_sha": "ada5efa5df938d15c4ea37dffc632db0fd360dca",
+          "id": "root-alignment",
+          "kind": "proof",
+          "label": "Rooted cyclic alignment",
+          "note": "Invariant simultaneous rotation of bonds and sectors.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/root-aligned-ring-normal-form-a4-3.md"
+        },
+        {
+          "blob_sha": "73604f731a371a1eb88f2a0cd26cd866ab4d1ce3",
+          "id": "joint-normal",
+          "kind": "proof",
+          "label": "Joint flip and ring normal form",
+          "note": "Identity-root gauge, stable sorting, restricted exact key and indexed orbit counts.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/joint-flip-ring-quotient-a4-6.md"
+        },
+        {
+          "blob_sha": "d9ff7d06a654f380886c37a9c167112bc3d61a40",
+          "id": "formal-distance",
+          "kind": "proof",
+          "label": "Exact formal ring-slide metrics",
+          "note": "Gaussian rank distribution, fixed-index geodesics and parallel sorting time.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/formal-ring-geodesics-a4-10.md"
+        },
+        {
+          "blob_sha": "984d889816f6783e7bebd2669fa3c815c9888279",
+          "id": "mixed-invariant",
+          "kind": "proof",
+          "label": "Necessary weighted-ring invariant",
+          "note": "An invariant of the declared formal moves, not a topological negative certificate.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/mixed-necessary-invariants-a4-8.md"
+        },
+        {
+          "blob_sha": "c3965970bece9a7c703d87bb14bbfae4b0fc2118",
+          "id": "class-graph",
+          "kind": "proof",
+          "label": "Rooted presentation class graph",
+          "note": "Congruence, complete class-graph search and four evidence outcomes.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/rooted-class-quotient-a4-9.md"
+        },
+        {
+          "blob_sha": "182e4c00b5205f428ec6d5ddbcb3a1a5fdc588b0",
+          "id": "sewing",
+          "kind": "proof",
+          "label": "Typed atomic sewing plan",
+          "note": "Lossless restatement of presentation data without supplying geometric gluing.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/atomic-ring-plumbing-interface-a5-1.md"
+        },
+        {
+          "blob_sha": "25fcb987e553f35a0df3f8036938d8554e6444dd",
+          "id": "pure-seams",
+          "kind": "proof",
+          "label": "Pure Conway seam obstruction",
+          "note": "Infinitely many distinct pure mapping classes share one marked puncture map.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/conway-pure-mapping-class-a5-2b.md"
+        },
+        {
+          "blob_sha": "529e2afa69bd6a1fa0aa3d2969f328a88a7e5806",
+          "id": "pl-local",
+          "kind": "proof",
+          "label": "Exact local shared-tube construction",
+          "note": "A checked rational local mesh, without a global source-framing or isotopy theorem.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/one-shared-k-tube-dual-corners-a5-2e2b4c2e3.md"
+        },
+        {
+          "blob_sha": "0603c5a966671e2a40b6329c43dc2bcd6e110f6e",
+          "id": "placement-fixture",
+          "kind": "source",
+          "label": "Bounded-valence placement fixture",
+          "note": "Executable construction of the two cyclic orders at each marked path base.",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/arborescent/placement_fibers.py"
         }
       ],
-      "statement": "Bind the remaining topological equivalence moves and prove completeness before isotopy enumeration.",
+      "statement": "Construct the source-prescribed plumbing and seam framing, including the actual ring-relocation moves and exceptional canonical cases; prove that the formal classes correspond to the published topological equivalence.",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
     },
@@ -5106,7 +5267,7 @@
           "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/flip-subgroup-a2-1.md#L18-L69"
         }
       ],
-      "statement": "Let \\(\\Gamma\\) be a connected weighted planar tree, with bipartition \\(V_0\\sqcup V_1\\) by distance parity from a root. Reflect both cyclic bond order and sector-weight order at the selected vertices. Let \\(R_i\\) reflect precisely the vertices in \\(V_i\\). Then\n\n\\[R_0^2=R_1^2=1,\\qquad R_0R_1=R_1R_0.\\]\n\nThe move \\(F_1\\) is \\(R_0R_1\\); \\(F_2(v)\\) equals \\(R_i\\) when \\(v\\in V_i\\). Hence\n\n\\[\\begin{gathered}G=\\langle F_1,F_2(v):v\\in V(\\Gamma)\\rangle,\\\\G\\text{ is a quotient of }C_2\\times C_2,\\qquad |G|\\le4.\\end{gathered}\\]",
+      "statement": "Let \\(\\Gamma\\) be a connected weighted planar tree. Fix a root and divide its vertices into \\(V_0\\) and \\(V_1\\) according to even or odd distance from that root. At any selected vertex, reverse its cyclic bond order and carry the sector weights with the reflection. Let \\(R_i\\) reflect precisely the vertices in \\(V_i\\), and let \\(1\\) denote the identity operation. Then\n\n\\[R_0^2=R_1^2=1,\\qquad R_0R_1=R_1R_0.\\]\n\nThe move \\(F_1\\) is \\(R_0R_1\\); \\(F_2(v)\\) equals \\(R_i\\) when \\(v\\in V_i\\). Hence\n\n\\[\\begin{gathered}G=\\langle F_1,F_2(v):v\\in V(\\Gamma)\\rangle,\\\\G\\text{ is a quotient of }C_2\\times C_2,\\qquad |G|\\le4.\\end{gathered}\\]",
       "status": "Manuscript proof · no matched Lean",
       "title": "Elementary flip subgroup of a connected weighted planar tree"
     },
@@ -5139,9 +5300,435 @@
           "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/formal/lean/Arborescent/Syntax.lean#L69-L70"
         }
       ],
-      "statement": "In the ordered binary/ternary fork grammar with \\(m\\ge1\\) possible leaf weights, let \\(x\\) count forks. Let \\(F\\) be the unrestricted series, \\(S=F(x^2)\\), and \\(E,O,G\\) count syntax trees fixed by reflection at even, odd, and both depth parities. Then in formal power series,\n\n\\[\\begin{aligned}F&=m+x(F^2+F^3),\\\\S&=F(x^2),\\\\E&=m+xS(1+O),\\\\O&=m+x(E^2+E^3),\\\\G&=m+xS(1+G).\\end{aligned}\\]\n\nThe orbit generating function is algebraic over \\(\\mathbb Q(x)\\) and is exactly\n\n\\[Q(x)=\\frac{F(x)+E(x)+O(x)+G(x)}4.\\]",
+      "statement": "In the A1 ordered binary/ternary fork grammar with \\(m\\ge1\\) distinct allowed leaf weights, let \\(x\\) count forks and include the formal size-zero leaf terms. Write \\(F(x)\\) for the unrestricted series, \\(S(x)=F(x^2)\\), and \\(E,O,G\\) for the series counting trees fixed by reflection at even, odd, and both depth parities, respectively. In formal power series these satisfy\n\n\\[\\begin{aligned}F&=m+x(F^2+F^3),\\\\S&=F(x^2),\\\\E&=m+xS(1+O),\\\\O&=m+x(E^2+E^3),\\\\G&=m+xS(1+G).\\end{aligned}\\]\n\nThe orbit generating function is algebraic over \\(\\mathbb Q(x)\\) and is exactly\n\n\\[Q(x)=\\frac{F(x)+E(x)+O(x)+G(x)}4.\\]",
       "status": "Manuscript proof · partial Lean",
       "title": "Exact fixed-point series for rooted syntax orbits"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-pair-flip-growth",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "manuscript",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "An unlabelled finite presentation quotient with fork-size grading; the labelled tangle-presentation calculation is different. This proves nothing about the growth of the full topology quotient.",
+      "sources": [
+        {
+          "blob_sha": "3efa324038050044b44730acf63466d3da635204",
+          "label": "docs/flip-subgroup-a2-1.md · lines 126–169",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/flip-subgroup-a2-1.md#L126-L169"
+        }
+      ],
+      "statement": "Fix \\(m\\ge2\\). Let \\(F_m(x)\\) count the A1 branching presentations, and let \\(Q_m(x)\\) count their unlabelled elementary-flip orbits. The positive solution \\(\\tau>m\\), the radius \\(\\rho\\), its reciprocal \\(\\mu\\), and the square-root amplitude \\(c\\) are determined by\n\n\\[2\\tau^2+(1-3m)\\tau-2m=0,\\quad \\rho=(2\\tau+3\\tau^2)^{-1},\\quad c=\\sqrt{\\frac{2(\\tau^2+\\tau^3)}{2+6\\tau}}.\\]\n\nAs the fork count \\(n\\) tends to infinity, their coefficients satisfy\n\n\\[[x^n]F_m\\sim\\frac{c}{2\\sqrt\\pi}\\mu^n n^{-3/2},\\qquad [x^n]Q_m\\sim\\frac{c}{8\\sqrt\\pi}\\mu^n n^{-3/2}.\\]",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Unlabelled elementary flips preserve the branching growth exponent"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-associativity-fiber",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "manuscript",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "The object is formal horizontal-sum syntax, with size measured in leaves; distinct words are not asserted to be nonisotopic tangles.",
+      "sources": [
+        {
+          "blob_sha": "a5a4edab06612604798b3526d5350c75ce749729",
+          "label": "docs/research-program.md · lines 5–15",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/research-program.md#L5-L15"
+        }
+      ],
+      "statement": "Let \\(L\\subset(0,1)\\cap\\mathbb Q\\) be an alphabet of \\(m\\ge2\\) distinct rational slopes. For \\(k\\ge1\\), let \\(\\mathrm{Syn}(k,L)\\) be the full rooted ordered binary expressions with \\(k\\) leaves labelled in \\(L\\). Each internal node records the formal horizontal-sum operation. Reassociation changes brackets but retains the ordered leaf word. If \\(C_j\\) denotes the \\(j\\)-th Catalan number, then\n\n\\[|\\mathrm{Syn}(k,L)|=C_{k-1}m^k,\\qquad |\\mathrm{Syn}(k,L)/{\\sim_{\\mathrm{assoc}}}|=m^k.\\]\n\nEach fixed ordered word has exactly \\(C_{k-1}=\\frac1k\\binom{2k-2}{k-1}\\) parenthesizations, an exponential fiber as the leaf count grows.",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Raw binary presentations and the lost Catalan factor"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-cyclic-bracelets",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "manuscript",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "This cyclic-word equivalence is not pointwise boundary-fixed tangle isotopy or an unconditional Montesinos link classification.",
+      "sources": [
+        {
+          "blob_sha": "a5a4edab06612604798b3526d5350c75ce749729",
+          "label": "docs/research-program.md · lines 17–30",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/research-program.md#L17-L30"
+        }
+      ],
+      "statement": "For a fixed alphabet of \\(m\\ge2\\) labels and a length \\(k\\ge3\\), let \\(B_m(k)\\) count words modulo cyclic rotation and reversal. This is a word model for cyclic link-closure presentations. Let \\(\\varphi(d)\\) count the residues relatively prime to \\(d\\). The average fixed-word count is\n\n\\[B_m(k)=\\frac{\\sum_{d\\mid k}\\varphi(d)m^{k/d}+H_m(k)}{2k}.\\]\n\nThe reflection contribution \\(H_m(k)\\) depends on the parity of the length:\n\n\\[H_m(k)=\\begin{cases} k m^{(k+1)/2}&k\\text{ odd},\\\\(k/2)(m^{k/2+1}+m^{k/2})&k\\text{ even}.\\end{cases}\\]\n\nFor fixed \\(m\\), \\(B_m(k)\\sim m^k/(2k)\\). The series \\(\\sum_{k\\ge3}B_m(k)x^k\\) has logarithmic singular term \\(-\\tfrac12\\log(1-mx)\\), and is not algebraic over \\(\\mathbb Q(x)\\).",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Cyclic presentation quotient and a different growth law"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-branching-types",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "partial-lean",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "Fork count is not crossing number. The grammar gives marked plane-tree presentations, not all canonical tangles.",
+      "sources": [
+        {
+          "blob_sha": "41ce6d66c15506c1926e905f618f7ae65f7ef744",
+          "label": "docs/weighted-tree-a1.md · lines 42–113",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/weighted-tree-a1.md#L42-L113"
+        },
+        {
+          "blob_sha": "4cab04e670a13017917d38f57d1f9e7dbfd947b9",
+          "label": "Arborescent.Syntax.a1_values",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/formal/lean/Arborescent/Syntax.lean#L61"
+        },
+        {
+          "blob_sha": "4cab04e670a13017917d38f57d1f9e7dbfd947b9",
+          "label": "Arborescent.Syntax.a1_closed_agrees",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/formal/lean/Arborescent/Syntax.lean#L63-L64"
+        }
+      ],
+      "statement": "Fix \\(m\\ge1\\) distinct integer leaf weights of magnitude at least two. A fork has two or three ordered children and zero sector weights; every positive-size tree has a marked root free bond and no other free bonds. Let \\(a_{n,j}(m)\\) count trees with \\(n\\) forks of which \\(j\\) are ternary, and \\(a_n(m)\\) count all trees with \\(n\\) forks. Include the \\(m\\) lone leaves only as formal size-zero terms. With \\(x\\) recording fork count, the ordinary generating series is \\(F_m(x)=\\sum_{n\\ge0}a_n(m)x^n\\). The disjoint root cases give\n\n\\[F_m(x)=m+x(F_m(x)^2+F_m(x)^3).\\]\n\nThe count refined by the number of ternary forks, and its sum over arities, are\n\n\\[a_{n,j}(m)=\\frac{(2n+j)!}{(n-j)!\\,j!\\,(n+j+1)!}\\,m^{n+j+1},\\qquad a_n(m)=\\sum_{j=0}^n a_{n,j}(m).\\]",
+      "status": "Manuscript proof · partial Lean",
+      "title": "Exact binary/ternary weighted-tree grammar"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-boundary-marked-flips",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "manuscript",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "Keeping a fixed root label while applying these flips is not a closed action. This is not the quotient by the complete topological move calculus.",
+      "sources": [
+        {
+          "blob_sha": "4c63bbd141bd000b92de8de94ba50d2ebfe2482b",
+          "label": "docs/v4-tangle-moves-a2-2.md · lines 43–116",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/v4-tangle-moves-a2-2.md#L43-L116"
+        }
+      ],
+      "statement": "Give each free bond a label from the Klein four-group \\(V_4\\cong(\\mathbb Z/2)^2\\) and mark one free bond at the root. The global flip \\(F_1\\) and the root-pivoted even-parity flip \\(F_2\\) both reflect cyclic orders and change boundary labels by the source rules. Their four-element group acts freely: the four transformations add the four distinct group elements to the marked root label. In the positive-size A1 grammar, let \\(a_n(m)\\) count unlabelled trees with \\(n\\ge1\\) forks; each has one free root bond. Permitting all four root labels gives\n\n\\[\\#\\text{labelled presentations}=4a_n(m),\\qquad \\#\\text{labelled orbits}=a_n(m)\\]\n\nEach labelled orbit has four presentations, including one with identity root label, up to marked presentation isomorphism. The formal size-zero leaf term is not an admitted positive-size tangle presentation.",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Free elementary-flip orbits after boundary labelling"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-strict-root-pivot",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "manuscript",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "The root-sector path connects respectively three or four placements; other topological moves are not included. Neither grammar is asserted to satisfy every tangle canonicality condition.",
+      "sources": [
+        {
+          "blob_sha": "2712cab6ac19f6826e66fea2f1dd25d045cd680a",
+          "label": "docs/partial-move-closure-a2-3.md · lines 14–39",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/partial-move-closure-a2-3.md#L14-L39"
+        },
+        {
+          "blob_sha": "709c7eb956e77967f13559762c43295d9b616a14",
+          "label": "docs/root-pivot-a2-4.md · lines 27–107",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/root-pivot-a2-4.md#L27-L107"
+        }
+      ],
+      "statement": "In the positive-size A1 grammar every fork has zero sector weights and every leaf has only one sector. Its implemented strict \\(F_3'\\) transport preserves the weight condition (at most one nonzero sector per vertex) and needs two distinct sectors at a weighted pivot. No such transport is applicable, even after elementary flips. Instead allow exactly one nonzero root-fork sector weight from \\(p\\ge1\\) distinct integer choices of magnitude at least two; all other fork-sector weights remain zero. If \\(F_m(x)\\) is the original grammar's fork-count series, \\(H_{m,p}\\) counts the new syntax and \\(J_{m,p}\\) counts the restricted root-sector transport orbits. Then\n\n\\[H_{m,p}(x)=px(3F_m^2+4F_m^3),\\qquad J_{m,p}(x)=p(F_m-m).\\]\n\nOnly root-sector transport is admitted in the second quotient. Transport through a child bond is reversible and, for an odd transported weight, reflects the appropriate part of that subtree.",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Leaf-only weights versus a weighted root pivot"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-ring-grade",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "manuscript",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "A freely decorated abbreviated grammar, not admission by the source topology; summing grades and fixing a grade are different size regimes.",
+      "sources": [
+        {
+          "blob_sha": "20986422b0c7070484de9ac3ec40a6f7271dba66",
+          "label": "docs/ring-number-grammar-a3.md · lines 30–101",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/ring-number-grammar-a3.md#L30-L101"
+        }
+      ],
+      "statement": "Let \\(a_n(m)\\) count the A1 fork trees for \\(m\\ge1\\) labels. Fix a bound \\(R\\ge0\\). Each of the \\(n\\) forks now receives an independent abbreviated ring number in \\(\\{0,\\ldots,R\\}\\). The notation \\(b_{n,q}^{(R)}\\) counts these decorated trees with total ring number \\(q\\) (for fixed \\(m\\)). Write \\(x\\) for the fork-count variable and \\(y\\) for the ring-count variable; \\([y^q]\\) extracts the coefficient of \\(y^q\\). Set \\(D_R(y)=\\sum_{j=0}^R y^j\\). The bivariate counting series \\(F_{m,R}(x,y)\\) satisfies\n\n\\[F_{m,R}=m+xD_R(y)(F_{m,R}^2+F_{m,R}^3).\\]\n\nTaking the total-ring coefficient and then summing it over all grades give\n\n\\[b_{n,q}^{(R)}=a_n(m)[y^q]D_R(y)^n,\\qquad \\sum_q b_{n,q}^{(R)}=(R+1)^n a_n(m).\\]\n\nFor fixed \\(m\\ge2\\), write \\(a_n(m)\\sim K_m\\mu_m^n n^{-3/2}\\). For fixed \\(R\\ge1\\) and \\(q\\ge0\\),\n\n\\[\\sum_q b_{n,q}^{(R)}\\sim K_m((R+1)\\mu_m)^n n^{-3/2},\\qquad b_{n,q}^{(R)}\\sim\\frac{K_m}{q!}\\mu_m^n n^{q-3/2}.\\]",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Independent ring grades and their asymptotic powers"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-guarded-rings",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "manuscript",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "This local exclusion is independently declared, not a replacement for Bonahon–Siebenmann canonicality.",
+      "sources": [
+        {
+          "blob_sha": "6c4af76edb124eb998aae84d346c1f7542a1f5f6",
+          "label": "docs/local-ring-constraints-a3-1.md · lines 10–69",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/local-ring-constraints-a3-1.md#L10-L69"
+        }
+      ],
+      "statement": "Take the bounded ring-number grammar for \\(m\\ge1\\) leaf labels and bound \\(R\\ge1\\), but forbid adjacent forks from both having positive ring number. The variables \\(x\\) and \\(y\\) count forks and total rings. Let \\(Z(x,y)\\) count leaves and trees with zero-ring roots, \\(P(x,y)\\) count trees with positive-ring roots, and \\(G=Z+P\\) count all admitted trees. The root cases give\n\n\\[Z=m+x(G^2+G^3),\\quad P=x(y+\\cdots+y^R)(Z^2+Z^3),\\quad G=Z+P.\\]\n\nThe resulting formal series \\(G(x,y)\\) is algebraic over \\(\\mathbb Q(x,y)\\). For \\(m=2,R=1,n=2\\), the counts for total ring numbers zero, one and two are \\((192,384,0)\\), rather than the independent counts \\((192,384,192)\\).",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Locally guarded ring types do not factor independently"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-guarded-critical-growth",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "manuscript",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "The exclusion of positive ring numbers on adjacent forks is a predeclared synthetic local rule; it is not a claimed source canonicality criterion. The size parameter is forks.",
+      "sources": [
+        {
+          "blob_sha": "6c4af76edb124eb998aae84d346c1f7542a1f5f6",
+          "label": "docs/local-ring-constraints-a3-1.md · lines 107–145",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/local-ring-constraints-a3-1.md#L107-L145"
+        },
+        {
+          "blob_sha": "0d9587960860bd44ed4eb9f416fec74e06b34747",
+          "label": "docs/guarded-critical-growth-a3-3.md · lines 7–105",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/guarded-critical-growth-a3-3.md#L7-L105"
+        }
+      ],
+      "statement": "For fixed \\(m\\ge1,R\\ge1\\), let \\(g_n=[x^n]G(x,1)\\) count the specified adjacent-positive-ring-exclusion grammar. There are positive constants \\(K_g\\) and \\(\\mu_g\\) such that\n\n\\[g_n\\sim K_g\\mu_g^n n^{-3/2}.\\]\n\nFor \\(m\\ge2\\) let \\(\\mu_m\\) be the unadorned A1 exponential rate, and put \\(\\gamma_R=(1+2R)/(R+1)^2\\). Then\n\n\\[\\mu_g\\le (R+1)\\mu_m\\gamma_R^{1/7}<(R+1)\\mu_m.\\]",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Local compatibility lowers the exponential rate without removing square-root growth"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-bounded-valence-fiber",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "manuscript",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "This is a lower bound on the entire raw fiber, not an exact full-fiber count and not a count of distinct topological tangles. It does not refute a reduced-representation polynomial bound.",
+      "sources": [
+        {
+          "blob_sha": "aacac5cb91c9370451fba3e4436f3c4caac0873b",
+          "label": "docs/ring-placement-fibers-a3-2.md · lines 125–199",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/ring-placement-fibers-a3-2.md#L125-L199"
+        }
+      ],
+      "statement": "For every \\(k\\ge2\\), take a path of \\(k\\) attachment bases whose sectors are all zero. Each base has one labelled free port and one strictly recognized ring cap: a pendant three-vertex subtree with a signed unit center sector and two terminal sectors of twice that signed weight. All caps have the same sign, the free root port is marked at one end, and the other data are fixed. At each base choose either of the two specified cyclic cap placements, independently of the other bases. Then\n\n\\[\\#\\text{selected marked codes}=2^k,\\qquad \\#\\text{abbreviated codes}=1.\\]\n\nBond valence counts incident bonds, including free ports. It is at most four at every vertex. The total vertex count is \\(N=k+3k=4k\\), so the full unreduced presentation fiber over this abbreviated code has at least \\(2^{N/4}\\) elements.",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Exponential ring-placement ambiguity at maximum valence four"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-joint-formal-normal",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "manuscript",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "A complete formal key under these strict guards, not for all mixed pivot/ring moves, source R± isotopy, or arbitrary tangles.",
+      "sources": [
+        {
+          "blob_sha": "736df5f77b1c82e321a8dc302dd0696fe16c79b0",
+          "label": "docs/ring-normal-form-a4-2.md · lines 20–81",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/ring-normal-form-a4-2.md#L20-L81"
+        },
+        {
+          "blob_sha": "ada5efa5df938d15c4ea37dffc632db0fd360dca",
+          "label": "docs/root-aligned-ring-normal-form-a4-3.md · lines 17–74",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/root-aligned-ring-normal-form-a4-3.md#L17-L74"
+        },
+        {
+          "blob_sha": "73604f731a371a1eb88f2a0cd26cd866ab4d1ce3",
+          "label": "docs/joint-flip-ring-quotient-a4-6.md · lines 31–112",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/joint-flip-ring-quotient-a4-6.md#L31-L112"
+        }
+      ],
+      "statement": "Consider the strict signed-cap domain of A4.6: a surviving marked root with labels at every free bond, uniform disjoint recognized caps of the supported wedge type, zero attachment-base sectors, and noncap incoming bonds that can serve as cyclic anchors. Let \\(T_g\\) be the representative of \\(T\\) up to marked plane-tree isomorphism whose root label is the identity, chosen by the four elementary flips. Let \\(N_R\\) align each cyclic list to its incoming anchor and then stably sort the nonanchor slots by formal adjacent swaps \\(RO\\to OR\\), where R denotes a cap stem and O an ordinary bond. The rooted presentation code of the result defines the key\n\n\\[K_{\\mathrm{joint}}(T)=\\mathrm{code}(N_R(T_g)).\\]\n\nThe key is constant under the admitted labelled \\(F_1,F_2\\) flips and strict formal ring slides. On a fixed residual rooted weighted skeleton with identical signed cap subtrees at zero-sector bases, two presentations have equal keys if and only if they are equivalent under the declared formal relation.",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Complete joint key on the strict fixed-skeleton formal domain"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-ring-geodesic-rank",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "partial-lean",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "The distances concern the stated adjacent abstract rewrites with unchanged ordinary and ring subsequences, not paths in ambient isotopy space.",
+      "sources": [
+        {
+          "blob_sha": "d9ff7d06a654f380886c37a9c167112bc3d61a40",
+          "label": "docs/formal-ring-geodesics-a4-10.md · lines 26–75",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/formal-ring-geodesics-a4-10.md#L26-L75"
+        },
+        {
+          "blob_sha": "d9ff7d06a654f380886c37a9c167112bc3d61a40",
+          "label": "docs/formal-ring-geodesics-a4-10.md · lines 116–164",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/formal-ring-geodesics-a4-10.md#L116-L164"
+        },
+        {
+          "blob_sha": "5df66f90a77526b6fba8d5aae3711fcf5a8f90cb",
+          "label": "Arborescent.inv_slide",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/formal/lean/Arborescent/Gaussian.lean#L61-L70"
+        },
+        {
+          "blob_sha": "5df66f90a77526b6fba8d5aae3711fcf5a8f90cb",
+          "label": "Arborescent.countP_words_inv",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/formal/lean/Arborescent/Gaussian.lean#L115-L130"
+        }
+      ],
+      "statement": "At one fixed anchored zero-sector base, keep the orders of \\(o\\ge0\\) ordinary bonds O and \\(r\\ge0\\) identical recognized ring stems R unchanged, permitting only adjacent unlike-letter swaps \\(RO\\leftrightarrow OR\\). Let \\(w\\) be an interleaving, \\(I(w)\\) the number of R-before-O pairs, and \\(d\\) the minimum number of formal swaps. Let \\(q\\) be an indeterminate and the bracket denote the Gaussian binomial polynomial. Then\n\n\\[d(w,O^oR^r)=I(w),\\qquad \\sum_w q^{I(w)}={o+r\\brack r}_q.\\]\n\nNow let \\(U,V\\) be same-index, same-bond, same-label presentations that differ only in ring/ordinary interleaving: the cap order, ordinary subsequences, nonbase vertices and zero sectors at affected bases agree. Both lists at each base are aligned toward the same marked root. Write \\(b_U(j)\\) and \\(b_V(j)\\) for the numbers of ordinary bonds preceding the j-th ring there. The minimum total number of these formal swaps is\n\n\\[d_{\\mathrm{formal}}(U,V)=\\sum_{\\text{bases}}\\sum_j |b_U(j)-b_V(j)|.\\]",
+      "status": "Manuscript proof · partial Lean",
+      "title": "Rank distribution and distance in strict formal slide words"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-parallel-ring-time",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "partial-lean",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "Closed-end word dynamics, equivalent to the indicated exclusion-process rule. Parallel time is not the number of sequential formal moves or the duration of a physical tangle isotopy.",
+      "sources": [
+        {
+          "blob_sha": "d9ff7d06a654f380886c37a9c167112bc3d61a40",
+          "label": "docs/formal-ring-geodesics-a4-10.md · lines 213–260",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/formal-ring-geodesics-a4-10.md#L213-L260"
+        },
+        {
+          "blob_sha": "aa257367cb441eb1804213d315d5544e3cc7b655",
+          "label": "Arborescent.Parallel.agree_upTo_eight",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/formal/lean/Arborescent/Parallel.lean#L50"
+        },
+        {
+          "blob_sha": "aa257367cb441eb1804213d315d5544e3cc7b655",
+          "label": "Arborescent.Parallel.formula_eq_sortTime",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/formal/lean/Arborescent/Parallel.lean#L52-L56"
+        }
+      ],
+      "statement": "In the one-base word model with \\(o\\) ordinary bonds and \\(r\\) ring stems, simultaneously swap every adjacent \\(RO\\) to \\(OR\\) in each round. Number the rings from the right by \\(k=1,\\ldots,r\\), and let \\(d_k\\) be the number of ordinary bonds to the right of the k-th ring in the initial word (its displacement toward the sorted form). If \\(T(w)\\) counts synchronous rounds and \\(I(w)\\) counts sequential inversions, then\n\n\\[T(w)=\\max_{k:d_k>0}(d_k+r-k),\\qquad I(w)=\\sum_{k=1}^r d_k,\\]\n\nwith the empty maximum defined as zero. In particular \\(T(R^rO^o)=o+r-1\\) when both \\(o,r>0\\).",
+      "status": "Manuscript proof · partial Lean",
+      "title": "Parallel ring slides have a distinct exact sorting time"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-formal-class-certificates",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "partial-lean",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "Negative certificates concern the coded partial graph. A fixed-index graph alone does not exhaust rooted presentation-isomorphism classes; neither graph exhausts topological moves.",
+      "sources": [
+        {
+          "blob_sha": "c3965970bece9a7c703d87bb14bbfae4b0fc2118",
+          "label": "docs/rooted-class-quotient-a4-9.md · lines 61–145",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/rooted-class-quotient-a4-9.md#L61-L145"
+        },
+        {
+          "blob_sha": "984d889816f6783e7bebd2669fa3c815c9888279",
+          "label": "docs/mixed-necessary-invariants-a4-8.md · lines 67–113",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/mixed-necessary-invariants-a4-8.md#L67-L113"
+        },
+        {
+          "blob_sha": "55f1e22102368435b83b2f9a6dbb0a1566b4c54a",
+          "label": "Arborescent.Certificate.invariant_excludes",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/formal/lean/Arborescent/Certificate.lean#L60-L63"
+        },
+        {
+          "blob_sha": "55f1e22102368435b83b2f9a6dbb0a1566b4c54a",
+          "label": "Arborescent.Certificate.closed_excludes",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/formal/lean/Arborescent/Certificate.lean#L75-L78"
+        },
+        {
+          "blob_sha": "55f1e22102368435b83b2f9a6dbb0a1566b4c54a",
+          "label": "Arborescent.Certificate.list_closed_excludes",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/formal/lean/Arborescent/Certificate.lean#L82-L86"
+        }
+      ],
+      "statement": "Regard each marked rooted presentation-isomorphism class as a vertex in a graph; draw an edge for each declared A4.7 formal move. Equality of rooted codes is a congruence for those moves, as proved in A4.9. Let \\(s,t\\) be the source and target codes and \\(C_s\\) the set of explored codes. A positive certificate replays a legal path from the source presentation to a presentation \\(U\\) with \\(\\mathrm{code}(U)=t\\). Write \\(a\\to b\\) for a graph edge and \\(\\to^*\\) for a finite path, including paths of length zero. If every successor of each explored code was included, then\n\n\\[s\\in C_s,\\quad \\forall a\\in C_s\\;\\forall b\\;(a\\to b\\Rightarrow b\\in C_s),\\quad t\\notin C_s\\ \\Longrightarrow\\ s\\not\\to^{*}t.\\]\n\nA different value of an invariant preserved by every graph edge also rules out a path. Without either a valid exclusion or exhaustive successor closure, a budget cutoff alone proves neither reachability nor nonreachability.",
+      "status": "Manuscript proof · partial Lean",
+      "title": "Complete partial-move class search, with explicit nonreachability conditions"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-sewing-roundtrip",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "manuscript",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "An isomorphism of presentation representations only. A seam in the instruction graph does not yet supply a strand pairing or gluing homeomorphism.",
+      "sources": [
+        {
+          "blob_sha": "182e4c00b5205f428ec6d5ddbcb3a1a5fdc588b0",
+          "label": "docs/atomic-ring-plumbing-interface-a5-1.md · lines 39–106",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/atomic-ring-plumbing-interface-a5-1.md#L39-L106"
+        }
+      ],
+      "statement": "Let \\(A\\) be a syntactically valid abbreviated weighted plane tree with a marked root free bond and a four-element boundary label at each free bond. At each retained vertex, the atomic instruction graph \\(P(A)\\) records its rooted address, the cyclically aligned sector vector, ring multiplicity and uniform ring sign. Its ports encode bonds; each internal seam joins two ports, and each external port carries its boundary data. Every port belongs to exactly one seam or free boundary. Reading the rooted instruction code reconstructs the tree's rooted presentation code:\n\n\\[\\mathrm{instructionCode}(P(A))=\\mathrm{rootedCode}(A).\\]\n\nThe reconstructed code and instruction plan are independent of vertex renumbering, interior edge renaming and simultaneous cyclic rotation of bond and sector storage.",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Lossless typed sewing instructions for abbreviated presentations"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-arborescent-tangles-pure-seam-ambiguity",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "arborescent-tangles",
+      "proof_status": "manuscript",
+      "repository": "larsbx/arborescent-tangle-research",
+      "scope": "This standard pure mapping-class family supplies an obstruction to the proposed interface. It does not assert that the source plumbing convention itself is ambiguous.",
+      "sources": [
+        {
+          "blob_sha": "25fcb987e553f35a0df3f8036938d8554e6444dd",
+          "label": "docs/conway-pure-mapping-class-a5-2b.md · lines 153–219",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/conway-pure-mapping-class-a5-2b.md#L153-L219"
+        }
+      ],
+      "statement": "Use the double branched cover of a sphere with four marked punctures. Represent essential unoriented curve slopes by primitive integer pairs, considered up to sign. For each \\(n\\in\\mathbb Z\\), take the determinant-one integer matrix and its action on the vertical slope:\n\n\\[T_n=\\begin{pmatrix}1&2n\\\\0&1\\end{pmatrix},\\qquad T_n(0,1)=(2n,1).\\]\n\nThis matrix represents a pure mapping class: it fixes each of the four marked punctures. Distinct \\(n\\) induce distinct unoriented slope images of \\((0,1)\\), so their mapping classes are different. Composing any one fixed four-element boundary matching with these pure twists leaves the same puncture permutation.",
+      "status": "Manuscript proof · no matched Lean",
+      "title": "Four marked seam points do not determine a gluing class"
     },
     {
       "freshness": "reviewed revision",

@@ -18,6 +18,7 @@ import normalization as norm
 import isnad_surfaces
 import reading_expositions as expositions
 import research_updates
+import tangle_typology
 
 ROOT=Path(__file__).resolve().parents[1]
 # Deliberately explicit intellectual organization: no repository-category
@@ -112,12 +113,32 @@ def render_theorem(record,bundle,prefix="../",heading="h3"):
     motivation=f'<p class="motivation" data-exposition-role="lead">{esc(note["lead"])}</p>'
     idea=f'<p class="proof-idea" data-exposition-role="idea"><strong>Key idea.</strong> {esc(note["idea"])}</p>'
     title=esc(record["title"]);anchor=th.anchor(record)
+    argument=""
+    lean_details=""
+    sources=primary+lean
+    if note.get("steps"):
+        steps="".join(f'<li><strong>{esc(step["title"])}.</strong> {esc(step["text"])}</li>' for step in note["steps"])
+        argument=(f'<details class="tangle-argument" data-exposition-proof="{esc(record["id"])}">'
+                  f'<summary aria-label="Read the argument: {title}">Read the argument</summary>'
+                  f'<ol>{steps}</ol><p class="scope">Reading guide to the cited argument, not a separate proof or verification.</p></details>')
+        if record["lean"]:
+            excerpts=[]
+            for ref in record["lean"]:
+                src=bundle["sources"][ref["source"]]
+                role="Related Lean declaration, not a formalization of the whole statement" if ref["role"]=="related" else "Pinned Lean declaration"
+                excerpts.append(f'<p class="scope">{esc(role)}: <strong>{esc(ref["name"])}</strong></p>'
+                                f'<pre class="tangle-lean-code" tabindex="0" aria-label="Lean source excerpt {esc(ref["name"])}"><code>{esc(th.excerpt(src,ref))}</code></pre>'
+                                f'<p class="source-line">{link(th.source_url(src,ref),src["path"]+" · L"+str(ref["start_line"])+"–"+str(ref["end_line"]))}</p>')
+            lean_details=(f'<details class="tangle-argument" data-exposition-lean="{esc(record["id"])}">'
+                          f'<summary aria-label="Related Lean excerpts for {title}">Related Lean excerpts</summary>'
+                          +''.join(excerpts)+f'<p>{lean[0]}</p><p class="scope">Verbatim pinned excerpts; no fresh upstream Lean replay is implied.</p></details>')
+            sources=primary
     return f'''<article class="reading-theorem" id="{esc(anchor)}" data-theorem-statement="{esc(record["id"])}" aria-labelledby="{esc(anchor)}-title">
 <{heading} id="{esc(anchor)}-title">{title}</{heading}>
 {motivation}<div class="statement"><p class="theorem-label">{esc(record["label"])}</p>{formula_blocks(record,bundle)}</div>
-{idea}<p class="scope"><strong>Scope.</strong> {esc(record["scope"])}</p>
-<p class="verification"><strong>{esc(status)}.</strong> {esc(record["formalization_note"])}</p>
-<p class="source-line"><strong>Sources:</strong> {" · ".join(primary+lean)}</p>
+{idea}{argument}<p class="scope"><strong>Scope.</strong> {esc(record["scope"])}</p>
+<p class="verification"><strong>{esc(status)}.</strong> {esc(record["formalization_note"])}</p>{lean_details}
+<p class="source-line"><strong>Sources:</strong> {" · ".join(sources)}</p>
 </article>'''
 
 def theorem_section(pid,bundle,prefix="../"):
@@ -136,6 +157,14 @@ def theorem_section(pid,bundle,prefix="../"):
                     records.append(papers.render_for(r["id"],prefix=prefix,records=bundle["records"]))
             content.append(f'<section class="proof-route"><h3>{esc(label)}</h3>{"".join(records)}</section>')
         return '<section id="project-result"><h2>Contributions</h2><p class="scope">The imported stationary theorem is separate from the native results. P0–P2 group research by purpose, not asserted dependency edges. Independent novelty and human review are not established.</p>'+''.join(content)+'</section>'
+    if pid == tangle_typology.PROJECT:
+        taxonomy = tangle_typology.load()
+        by = {r["id"].removeprefix(tangle_typology.PREFIX):r for r in rows}
+        groups = []
+        for axis in taxonomy["axes"]:
+            records = "".join(render_theorem(by[k],bundle,prefix,heading="h4") for k in axis["results"])
+            groups.append(f'<section class="tangle-result-group" id="tangle-results-{esc(axis["id"])}"><h3>{esc(axis["title"])}</h3>{records}</section>')
+        return '<section id="project-result"><h2>Mathematical contributions</h2>'+"".join(groups)+'</section>'
     return '<section id="project-result"><h2>Mathematical results</h2>'+''.join(render_theorem(r,bundle,prefix) for r in rows)+'</section>'
 
 def note_topics(keys):
@@ -194,14 +223,19 @@ def subject(data,index,pid,bundle):
     intro=f'<p class="project-intro">{esc(p["overview"][0])}</p>'
     source_link=link("https://github.com/"+p["repo"],"Repository")
     exposition_links="".join(f'<p class="source-line">{link("../"+expositions.path(e),"Exposition: "+e["title"])}</p>' for e in expositions.load() if e["project"]==pid)
-    body=f'''<article id="project-{esc(pid)}"><header class="subject-header"><span id="{esc(e["id"])}"></span><h1>{esc(title)}</h1>{intro}<p class="main-result" data-main-result>{esc(p["highlight"])}</p>{exposition_links}</header>
+    taxonomy=tangle_typology.render(p,bundle) if pid==tangle_typology.PROJECT else ""
+    main_result="" if taxonomy else f'<p class="main-result" data-main-result>{esc(p["highlight"])}</p>'
+    body=f'''<article id="project-{esc(pid)}"><header class="subject-header"><span id="{esc(e["id"])}"></span><h1>{esc(title)}</h1>{intro}{main_result}{exposition_links}</header>
+{taxonomy}
 <section class="context"><h2>Context</h2>{overview}</section>
 {developments}
 {result}
 {experiments(pid,index)}
 <section id="project-next"><h2>Open question</h2><p>{esc(p["next"])}</p><p class="scope">{esc(p["boundary"])}</p></section>
 <p class="source-line project-source">{source_link} · {"Historical catalogue baseline" if recent else "Reviewed catalogue revision"} <code>{esc(p["revision"][:12])}</code></p></article>'''
-    return page(title,body,prefix="../",extra_css=("reading-labs.css",) if p["demos"] else ())
+    css=("reading-labs.css",) if p["demos"] else ()
+    if pid==tangle_typology.PROJECT:css+=("tangle-typology.css",)
+    return page(title,body,prefix="../",extra_css=css)
 
 def local_lab(data,index,d,parent):
     e=idx.lookup(index,"demo",d)[2]

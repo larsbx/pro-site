@@ -6,6 +6,7 @@ import json,sys
 import reading_site as r
 import reading_expositions as ex
 import research_updates as updates
+import tangle_typology
 import isnad_surfaces
 import build,portfolio_index as idx,theorems as th,research_papers as papers,pedagogy as ped
 from verify_pedagogy import Document
@@ -112,6 +113,39 @@ def check(root):
         if pid=="pisot":
             assert len(statements)==18 and len(class_nodes(d,"proof-route"))==5
             assert len([n for n in d.nodes if n.tag=="a" and n.a.get("href","").removesuffix(".html").endswith("/expositions/psc")])==1
+        if pid==tangle_typology.PROJECT:
+            axes=nodes_with(d,"data-tangle-axis")
+            assert [x.a["data-tangle-axis"] for x in axes]==list(tangle_typology.AXIS_IDS)
+            taxonomy=nodes_with(d,"data-tangle-taxonomy")[0]
+            assert d.nodes.index(taxonomy)<d.nodes.index(nodes_with(d,"id","project-result")[0])
+            assert [x.a["data-tangle-figure"] for x in nodes_with(d,"data-tangle-figure")]==list(tangle_typology.FIGURE_IDS)
+            for fig in nodes_with(d,"data-tangle-figure"):
+                assert len([x for x in d.nodes if "data-tangle-help" in x.a and fig in list(x.parents())])==1
+            checks=nodes_with(d,"data-tangle-check")
+            assert [x.a["data-tangle-check"] for x in checks]==list(tangle_typology.FIGURE_IDS)
+            assert all(x.tag=="details" and "open" not in x.a for x in checks)
+            assert d.nodes.index(nodes_with(d,"data-tangle-figure","association-word")[0])<d.nodes.index(nodes_with(d,"data-main-result")[0])
+            proofs=nodes_with(d,"data-exposition-proof")
+            assert [x.a["data-exposition-proof"] for x in proofs]==[x.a["data-theorem-statement"] for x in statements]
+            assert all(x.tag=="details" and "open" not in x.a for x in proofs)
+            for n in statements:
+                rid=n.a["data-theorem-statement"]
+                descendants=[x for x in d.nodes if n in list(x.parents())]
+                guide=next(x for x in descendants if x.a.get("data-exposition-proof")==rid)
+                idea=next(x for x in descendants if x.a.get("data-exposition-role")=="idea")
+                scope=next(x for x in descendants if "scope" in x.classes and x.parent is n)
+                assert descendants.index(idea)<descendants.index(guide)<descendants.index(scope)
+                assert [x.text() for x in d.nodes if x.tag=="li" and guide in list(x.parents())]==[
+                    step["title"]+". "+step["text"] for step in b["notes"][rid]["steps"]]
+                lean=[x for x in descendants if x.a.get("data-exposition-lean")==rid]
+                assert len(lean)==bool(b["by_id"][rid]["lean"])
+                if lean:
+                    codes=[x.text() for x in descendants if x.tag=="code" and lean[0] in list(x.parents()) and x.parent.tag=="pre"]
+                    assert codes==[th.excerpt(b["sources"][ref["source"]],ref) for ref in b["by_id"][rid]["lean"]],rid
+            assert all(x.tag=="details" and "open" not in x.a for x in axes)
+            assert len(statements)==sum(len(a["results"]) for a in tangle_typology.load()["axes"])
+        else:
+            assert not nodes_with(d,"data-tangle-taxonomy")
         if pid=="mandelbrot":
             assert len(nodes_with(d,"data-atlas-snapshot"))==29
         elif pid!="mandelbrot":assert not nodes_with(d,"data-atlas-snapshot")

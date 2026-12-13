@@ -56,6 +56,28 @@ def corpus():
             for field in ("title","text"):add(f"{where}/claim/{i+1}/{field}",c[field],ctx)
         for s in p["sources"]:
             for field in ("label","note"):add(f"{where}/source/{s['id']}/{field}",s[field],ctx)
+    # The canonical tangle taxonomy is authored research exposition.
+    taxonomy=json.loads((ROOT/"data/tangle-typology.json").read_text())
+    context=(taxonomy["project"],)
+    for axis in taxonomy["axes"]:
+        where="typology/"+axis["id"]
+        for key in ("title","what","why","scope"):
+            add(where+"/"+key,axis[key],context)
+        for i,cls in enumerate(axis["classes"]):
+            add(where+"/class/"+str(i+1),cls,context)
+    for i,row in enumerate(taxonomy["counting"]):
+        for key in ("type","size","count","growth"):
+            add("typology/counting/"+str(i+1)+"/"+key,row[key],context)
+    for key,check in taxonomy["checks"].items():
+        add("typology/prediction/"+key+"/question",check["question"],context)
+        add("typology/prediction/"+key+"/answer",check["answer"],context)
+    for key,note in json.loads((ROOT/"data/theorem-exposition.json").read_text()).items():
+        if key.startswith("T-arborescent-tangles-"):
+            add("typology/theorem/"+key+"/lead",note["lead"],context)
+            add("typology/theorem/"+key+"/idea",note["idea"],context)
+            for i,step in enumerate(note["steps"]):
+                add("typology/theorem/"+key+f"/step/{i}/title",step["title"],context)
+                add("typology/theorem/"+key+f"/step/{i}/text",step["text"],context)
     for a,c,e in idx.entries(idx.load_index()):
         # The generated glossary must not attest to its own terminology.
         if e["target"]=="glossary" or e["kind"]=="project":continue
@@ -135,7 +157,7 @@ def audit():
         "schema_version":1,"as_of":gl.load()["review_date"],
         "portfolio_base":gl.load()["portfolio_base"],"prior_help_tree":gl.load()["pedagogy_base_tree"],
         "corpus_sha256":digest(units),"glossary_sha256":sha256(gl.CATALOG.read_bytes()).hexdigest(),
-        "scope":"Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
+        "scope":"Portfolio records (including evidence/source prose, the tangle taxonomy and its reviewed argument guides), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
         "method":"Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
         "counts":{
             "projects":len(per_project),"demos":len(gl.DEMO_PROJECTS),"help_topics":n_topics,"source_units":len(units),

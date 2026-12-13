@@ -165,7 +165,9 @@ def validate(data, *, check_files=True):
             require(sha256(path.read_bytes()).hexdigest() == d["vendored_sha256"], f"vendored lab drift: {path}")
     if check_files:
         visuals()
-        th.validate(data)
+        theorem_bundle=th.validate(data)
+    import tangle_typology
+    tangle_typology.validate(next(p for p in projects if p["id"]==tangle_typology.PROJECT),theorem_bundle)
     return data
 
 def validate_coverage(data, coverage=None):

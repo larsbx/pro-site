@@ -32,6 +32,7 @@
   "IS": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
   "ITSC": "Intelligent Transportation Systems Conference in a bibliography; not a local model term.",
   "LANES": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
+  "LCS": "Longest common subsequence, a standard sequence-comparison concept; here denotes the literal-source comparison in the Best–Peres transfer.",
   "LEGEND": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
   "LIVE": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
   "LLM": "Large language model; the bounded sampling and checking project title.",
@@ -41,6 +42,11 @@
   "MEASURE": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
   "NEW": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
   "ON": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
+  "OORR": "The sorted interleaving of two ordinary bonds and two ring stems.",
+  "OR": "A two-letter formal slide word: one ordinary bond followed by one ring stem.",
+  "OROR": "The word after the first synchronous round in the worked RORO example.",
+  "P0": "Priority identifier in the post-stationary register, not a new mathematical object.",
+  "P1": "Priority identifier in the post-stationary register, not a new mathematical object.",
   "P2": "Contextual notation: quadratic coefficient label in bulb-Ford, two-vertex path in Vizing-support. No shared sense asserted.",
   "P4": "Path graph on four vertices in the graph-product domination examples.",
   "PAUSE": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
@@ -53,6 +59,8 @@
   "README": "Repository readme filename; supporting source identity, not mathematical terminology.",
   "REAL": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
   "RNG": "Random-number generator; explicitly outside the finite mass identity.",
+  "RO": "A two-letter formal slide word: one ring stem followed by one ordinary bond. Not a new named object.",
+  "RORO": "A four-bond example word for two ring stems alternating with two ordinary bonds.",
   "RULE": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
   "SOURCES": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
   "SPACE": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
@@ -74,8 +82,5 @@
   "arXiv": "Research preprint archive named in a bibliography; not a project-defined concept.",
   "refinedFraction_gap": "Named Fujimoto Lean endpoint: the rational enclosure width for an admitted fractional target decreases no slower than t(1−t)(u−l)/2ⁿ under the stated model.",
   "refinedFraction_nested": "Named Fujimoto Lean endpoint: successive rational lower/upper bounds are nested for the same admitted physical-width state; no empirical accuracy claim.",
-  "z_N": "The actual binary zero count, scoped to the golden-ratio normality programme.",
-  "LCS": "Longest common subsequence, a standard sequence-comparison concept; here denotes the literal-source comparison in the Best–Peres transfer.",
-  "P0": "Priority identifier in the post-stationary register, not a new mathematical object.",
-  "P1": "Priority identifier in the post-stationary register, not a new mathematical object."
+  "z_N": "The actual binary zero count, scoped to the golden-ratio normality programme."
 }

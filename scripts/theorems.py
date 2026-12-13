@@ -95,7 +95,11 @@ def validate_math(manifest, records, source_digest):
         require(math.tag == MATH_NS+"math" and math.attrib.get("display") == ("block" if row["display"] else None), "display mode mismatch")
         for node in math.iter():
             require(node.tag.startswith(MATH_NS) and node.tag.removeprefix(MATH_NS) in MATH_TAGS, "unsupported MathML element")
-            require(set(node.attrib) <= MATH_ATTRS, "unsupported MathML attributes")
+            # KaTeX uses a zero-thickness fraction for binomial coefficients.
+            extra = set(node.attrib) - MATH_ATTRS
+            require(not extra or (extra == {"linethickness"} and
+                    node.tag == MATH_NS+"mfrac" and node.attrib["linethickness"]=="0px"),
+                    "unsupported MathML attributes")
         annotation = math.findall(".//"+MATH_NS+"annotation")
         require(len(annotation) == 1 and annotation[0].attrib == {"encoding":"application/x-tex"} and annotation[0].text == row["tex"] and not len(annotation[0]), "TeX annotation mismatch")
         result[key] = row["mathml"]
