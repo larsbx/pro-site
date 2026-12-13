@@ -1,0 +1,247 @@
+{
+  "version": 1,
+  "project": "arborescent-tangles",
+  "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+  "axes": [
+    {
+      "id": "objects-and-growth",
+      "title": "What is being counted?",
+      "classes": [
+        "Boundary-fixed two-string tangles",
+        "Cyclic link closures",
+        "Horizontal-sum presentations",
+        "Genuinely branching weighted trees",
+        "Polyhedral Conway pieces (outside scope)"
+      ],
+      "what": "A boundary-fixed tangle retains its individually marked boundary points. A word of pieces remembers their order; a binary expression also remembers parentheses. A genuinely branching weighted tree instead has its own ordered incident bonds and sector weights. Cyclic closure is a different word model that also identifies rotation and reversal.",
+      "why": "Reassociation removes an exponential multiplicity of bracketings. Rotation and reversal produce a word-orbit series with a logarithmic singularity. The fork grammar instead has an algebraic series. Counts from one size parameter or equivalence cannot be transferred to another.",
+      "scope": "These counts concern the specified formal presentations, not general topological isotopy classes. Polyhedral pieces are outside this grammar.",
+      "sources": [
+        "presentation-growth",
+        "grammar"
+      ],
+      "results": [
+        "associativity-fiber",
+        "cyclic-bracelets",
+        "branching-types"
+      ]
+    },
+    {
+      "id": "boundary-and-pivot",
+      "title": "Which boundary labels and weights matter?",
+      "classes": [
+        "Unlabelled pair",
+        "V4-labelled tangle presentation",
+        "Leaf-only weights",
+        "Weighted root sector",
+        "Strict pair screen versus canonical tangles"
+      ],
+      "what": "A free bond has one incident vertex. Marking a free bond roots the tree; a tangle presentation adds one of four labels at every free bond. The original fork grammar has weights only at leaves, whereas the weighted-root grammar permits a nonzero sector at the root.",
+      "why": "Restoring all four root-label choices distinguishes the four elementary flip actions. A weighted root also enables a transport that is impossible in the original grammar. Each change needs a new description of the admissible objects and moves.",
+      "scope": "The strict pair weight/free-bond/stick screen is not a tangle canonicality checker. The free-bond condition is absent for tangles. The program still needs the full source hypotheses and exceptional cases.",
+      "sources": [
+        "flips",
+        "boundary-flips",
+        "pivot-obstruction",
+        "pivot-grammar",
+        "grammar"
+      ],
+      "results": [
+        "flip-subgroup",
+        "flip-burnside-series",
+        "pair-flip-growth",
+        "boundary-marked-flips",
+        "strict-root-pivot"
+      ]
+    },
+    {
+      "id": "ring-decoration",
+      "title": "What ring data are retained?",
+      "classes": [
+        "Expanded signed caps",
+        "Abbreviated ring counts",
+        "Independent labels",
+        "Locally guarded labels",
+        "Fixed total ring grade"
+      ],
+      "what": "A supported ring cap is a pendant three-vertex subtree: its center has a unit signed sector and the two tips have twice that signed weight. Abbreviation records how many caps attach at each base, not their cyclic positions. A decorated fork may receive a bounded ring number.",
+      "why": "Counting independent ring numbers is a product. Forbidding adjacent positive-ring forks breaks that product. Summing all grades keeps a square-root coefficient power, but fixing the total number of rings changes it.",
+      "scope": "Abbreviation is a change of notation, not a certified topological ring deletion; the local guard is a declared counting rule, not source canonicality.",
+      "sources": [
+        "ring-grades",
+        "ring-guard",
+        "guarded-growth",
+        "ring-fibers"
+      ],
+      "results": [
+        "ring-grade",
+        "guarded-rings",
+        "guarded-critical-growth"
+      ]
+    },
+    {
+      "id": "normal-forms",
+      "title": "How can equivalent placements be recognized?",
+      "classes": [
+        "Raw placement fibers",
+        "Rooted cyclic alignment",
+        "Stable ring-slide classes",
+        "Joint flip/ring classes",
+        "Sequential distance",
+        "Parallel time"
+      ],
+      "what": "A normal form selects one representative of a move class. In the strict zero-sector domain, move each ring stem past adjacent ordinary bonds until the ordinary bonds precede the rings, preserving both subsequences. Align the cyclic lists and fix the root label for the joint key.",
+      "why": "An inversion is a ring before an ordinary bond. Each decreasing swap removes one inversion. This gives exact distances and rank counts on the declared class, while simultaneous rounds measure a different quantity.",
+      "scope": "Completeness is for the specified fixed-skeleton formal domain. Actual R± ring isotopy and arbitrary mixed moves still need proof.",
+      "sources": [
+        "ring-fibers",
+        "placement-fixture",
+        "ring-normal",
+        "root-alignment",
+        "joint-normal",
+        "formal-distance"
+      ],
+      "results": [
+        "bounded-valence-fiber",
+        "joint-formal-normal",
+        "ring-geodesic-rank",
+        "parallel-ring-time"
+      ]
+    },
+    {
+      "id": "evidence",
+      "title": "When does a search certify a class?",
+      "classes": [
+        "Replayed path",
+        "Invariant exclusion",
+        "Complete class-graph exclusion",
+        "Undetermined cutoff"
+      ],
+      "what": "A graph vertex is a marked rooted presentation class. Replaying a legal path certifies a positive answer. If an edge-preserved invariant differs, or an exhausted successor-closed set excludes the target, no path exists in that graph. A cutoff alone gives neither answer.",
+      "why": "A partial search and a complete class graph have different logical force. This four-way evidence distinction prevents an unsuccessful search from being reported as a proof of nonisotopy.",
+      "scope": "All outcomes concern the declared partial formal graph. Lean's general exclusion lemmas are conditional on actual step preservation or closure.",
+      "sources": [
+        "mixed-invariant",
+        "class-graph"
+      ],
+      "results": [
+        "formal-class-certificates"
+      ]
+    },
+    {
+      "id": "geometry",
+      "title": "What is missing from a geometric gluing?",
+      "classes": [
+        "Weighted tree code",
+        "Typed atomic sewing plan",
+        "Marked Conway seam",
+        "Exact local rational mesh",
+        "Source-topological realization (open)"
+      ],
+      "what": "An atomic sewing plan records vertex data and pairs the ports of each internal bond. To realize the plan topologically, it also needs how the four-punctured boundary is glued, not just which four marked points match. Local rational meshes are a separate construction stage.",
+      "why": "A pure twist can fix all four marked points while moving an essential curve. Thus even a lossless tree code does not determine the seam mapping class. Exact local mesh checks do not yet certify the source's global plumbing.",
+      "scope": "The exact local shared-tube mesh has 40 vertices and 84 tetrahedra in the pinned source checks. Neither it nor the sewing plan establishes the full source geometry or the implementation's topological classification.",
+      "sources": [
+        "sewing",
+        "pure-seams",
+        "pl-local"
+      ],
+      "results": [
+        "sewing-roundtrip",
+        "pure-seam-ambiguity"
+      ]
+    }
+  ],
+  "counting": [
+    {
+      "type": "Raw horizontal-sum syntax",
+      "size": "k leaves",
+      "count": "Cₖ₋₁ · mᵏ",
+      "growth": "Catalan multiplicity",
+      "result": "associativity-fiber"
+    },
+    {
+      "type": "Reassociated words",
+      "size": "k leaves",
+      "count": "mᵏ",
+      "growth": "Pure exponential",
+      "result": "associativity-fiber"
+    },
+    {
+      "type": "Cyclic/reversed words",
+      "size": "k leaves",
+      "count": "Bracelet count Bₘ(k)",
+      "growth": "Asymptotic mᵏ/(2k); log singularity",
+      "result": "cyclic-bracelets"
+    },
+    {
+      "type": "Ordered branching trees",
+      "size": "n forks",
+      "count": "F = m + x(F² + F³)",
+      "growth": "Algebraic; factor n⁻³⁄²",
+      "result": "branching-types"
+    },
+    {
+      "type": "Unlabelled flip orbits",
+      "size": "n forks",
+      "count": "(F + E + O + G)/4",
+      "growth": "Same exponent; ¼ leading constant",
+      "result": "pair-flip-growth"
+    },
+    {
+      "type": "One-root labelled flip orbits",
+      "size": "n forks",
+      "count": "aₙ(m)",
+      "growth": "Same count as ordered trees",
+      "result": "boundary-marked-flips"
+    },
+    {
+      "type": "Independent rings, all grades",
+      "size": "n forks",
+      "count": "(R + 1)ⁿ aₙ(m)",
+      "growth": "n⁻³⁄²; higher exponential rate",
+      "result": "ring-grade"
+    },
+    {
+      "type": "Independent rings, fixed q",
+      "size": "n forks, q fixed",
+      "count": "aₙ(m) [yᑫ](1 + … + yᴿ)ⁿ",
+      "growth": "Power q − 3/2 of n",
+      "result": "ring-grade"
+    },
+    {
+      "type": "Locally guarded rings, all grades",
+      "size": "n forks",
+      "count": "[xⁿ] G(x, 1)",
+      "growth": "n⁻³⁄²; smaller exponential rate",
+      "result": "guarded-critical-growth"
+    }
+  ],
+  "checks": {
+    "association-word": {
+      "result": "associativity-fiber",
+      "question": "Four pieces in a fixed order: how many full binary bracketings?",
+      "answer": "Five. Splitting at the outermost combination gives 2 choices for a 1+3 split, 1 for a 2+2 split and 2 for a 3+1 split. All five have the same ordered word after reassociation."
+    },
+    "boundary-counts": {
+      "result": "boundary-marked-flips",
+      "question": "Does fixing the root label to the identity leave a four-element action on that slice?",
+      "answer": "No. Each nonidentity elementary transformation changes the marked root label to a different label. Allow all four labels when counting orbits; then choose the unique identity-labelled representative."
+    },
+    "placement-fiber": {
+      "result": "bounded-valence-fiber",
+      "question": "Add a fourth base with the same two cap positions. How many selected presentations?",
+      "answer": "Sixteen distinct marked presentations, all with the same abbreviated code and four recorded rings. The two choices at the new base double the selected family. The entire unreduced fiber has at least sixteen members; this is not its exact size."
+    },
+    "guarded-counts": {
+      "result": "guarded-rings",
+      "question": "Allow each of two adjacent forks zero, one or two rings. How many guarded assignments per tree?",
+      "answer": "Five: (0,0), (1,0), (2,0), (0,1) and (0,2). Of the nine independent assignments, four violate the guard. Across the same 192 two-fork trees, this gives 960 guarded presentations rather than 1,728."
+    },
+    "ring-rank": {
+      "result": "parallel-ring-time",
+      "question": "Starting at RORO, how many sequential swaps and parallel rounds reach OORR?",
+      "answer": "Three sequential swaps, but two parallel rounds. The first round swaps both disjoint RO pairs to obtain OROR. The second swaps the remaining middle pair to reach OORR. Counting physical isotopy time would be a different problem."
+    }
+  }
+}

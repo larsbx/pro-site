@@ -15,7 +15,7 @@
     "scripts/pedagogy.py": "2035ecc1cece93983dd0c5f663be16f91101ac029b2a2f87f0d58036b7a60099",
     "scripts/pedagogy_labs.py": "edd540a32490fa7498c79da3300a1ce161e4db7b432d8b35696a40ca4c5963ca",
     "scripts/glossary.py": "5959c8e08d33c6703ef0677e8ae92d68607dfb5a525fcd57dc9f332ad55f7375",
-    "data/glossary.json": "c6498462fd26cae6610fe9c54c60ef25148a90a3aff50db3cc7a74a618c3edfb",
+    "data/glossary.json": "dc1f2369f0caec1bff0f1be98d71cc51c46874bc03e8d148fe2b2ed314309db6",
     "data/help-glossary.json": "9d8882bf3f71d1301195304ed7cf691a2057cf0e090e34804961407cb8e8b956"
   },
   "demos": [

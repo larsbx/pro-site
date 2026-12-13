@@ -3959,22 +3959,22 @@
       "source_branch": "main",
       "featured": false,
       "contribution": {
-        "title": "Exact restricted elementary-flip quotient",
-        "kind": "theorem",
+        "title": "Exponential ring-placement ambiguity at bounded valence",
+        "kind": "counterexample",
         "spotlight": 8,
         "sources": [
-          "flips"
+          "ring-fibers"
         ]
       },
-      "deck": "Weighted planar-tree presentations and the limits of Catalan enumeration.",
+      "deck": "A typology of tangle presentations, restricted move quotients and their enumerative and geometric obstructions.",
       "overview": [
-        "Weighted planar trees encode particular tangle presentations. Counting their syntax alone can overcount because elementary reflections identify different presentations.",
-        "The contribution translates sourced elementary moves with ordered sectors and counts their action on a finite branching grammar."
+        "Combine three labelled pieces while keeping their left-to-right order.",
+        "The classification keeps track of which data survive: ordered bonds and integer sector weights, a marked boundary, and signed ring locations or their recorded counts. Each equivalence relation changes which presentations belong to one class."
       ],
-      "highlight": "For connected weighted planar-tree presentations, elementary flips generate a group of at most four elements through reflections of the two bipartition classes.",
-      "scope_note": "Presentation orbits are not general tangle isotopy classes or a complete topological normal form.",
+      "highlight": "Even with at most four incident bonds per vertex, exponentially many marked presentations can share one code that forgets ring positions but keeps their counts.",
+      "scope_note": "Counts and normal forms are for explicitly declared presentation types and formal moves, not an exhaustive classification of topological tangles.",
       "highlight_sources": [
-        "flips"
+        "ring-fibers"
       ],
       "claims": [
         {
@@ -3992,10 +3992,99 @@
           "sources": [
             "grammar"
           ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Catalan syntax versus cyclic presentations",
+          "text": "Formal reassociation removes an exponential Catalan factor; a further rotation-and-reversal quotient has logarithmic rather than algebraic generating-series singularity.",
+          "sources": [
+            "presentation-growth"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Weighted branching types",
+          "text": "The declared binary/ternary branching grammar has an algebraic generating series and exact arity-refined integer coefficients.",
+          "sources": [
+            "grammar"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Boundary-labelled flip quotient",
+          "text": "Retaining the four-element free-bond labels makes the elementary flip action free on marked presentations; the count is different from the unlabelled pair quotient.",
+          "sources": [
+            "boundary-flips"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Strict pivot types",
+          "text": "The leaf-weight-only grammar makes strict F3′ vacuous, whereas a weighted root gives a nontrivial root-sector transport quotient.",
+          "sources": [
+            "pivot-obstruction",
+            "pivot-grammar"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Ring grading and local compatibility",
+          "text": "Independent bounded ring numbers factor by total grade; forbidding adjacent positive-ring forks gives a different algebraic grammar with strictly fewer presentations.",
+          "sources": [
+            "ring-grades",
+            "ring-guard",
+            "guarded-growth"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Exponential raw ring-placement fibers",
+          "text": "A bounded-valence rooted path with one signed cap per base supplies exponentially many distinct marked presentations with one abbreviated code.",
+          "sources": [
+            "ring-fibers",
+            "placement-fixture"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Restricted normal forms and formal distance",
+          "text": "Root-label normalization and stable ring sorting yield a complete key on the declared fixed strict domain; formal ring-slide lengths have exact Gaussian-binomial rank distributions and a separate parallel sorting time.",
+          "sources": [
+            "ring-normal",
+            "root-alignment",
+            "joint-normal",
+            "formal-distance"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Qualified formal class reachability",
+          "text": "Four outcomes distinguish replay, exclusion by a necessary invariant, complete class-graph absence and an unresolved cutoff.",
+          "sources": [
+            "mixed-invariant",
+            "class-graph"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Presentation and seam information",
+          "text": "An atomic sewing plan faithfully encodes abbreviated presentation data, but four-point matching alone does not specify the seam mapping class.",
+          "sources": [
+            "sewing",
+            "pure-seams"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Local geometry versus topological realization",
+          "text": "The shared-tube construction supplies an exact local rational piece with independent intersection and topology checks; it is not a completed geometric realization of the source calculus.",
+          "sources": [
+            "pl-local"
+          ]
         }
       ],
-      "boundary": "Presentation orbits are not general tangle isotopy classes or a complete topological normal form.",
-      "next": "Bind the remaining topological equivalence moves and prove completeness before isotopy enumeration.",
+      "boundary": "These are classifications of declared presentation grammars and partial move graphs. The program has not established their full correspondence to the published Bonahon–Siebenmann topological classification or independent historical priority.",
+      "next": "Construct the source-prescribed plumbing and seam framing, including the actual ring-relocation moves and exceptional canonical cases; prove that the formal classes correspond to the published topological equivalence.",
       "stack": [
         "Knot theory",
         "Weighted plane trees",
@@ -4019,6 +4108,168 @@
           "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
           "note": "Explicit syntax and local structural conditions; not full classification.",
           "blob_sha": "41ce6d66c15506c1926e905f618f7ae65f7ef744"
+        },
+        {
+          "id": "presentation-growth",
+          "label": "Syntax, associativity and cyclic presentations",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/research-program.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Distinct objects and exact presentation growth; classification program and its limitations.",
+          "blob_sha": "a5a4edab06612604798b3526d5350c75ce749729"
+        },
+        {
+          "id": "boundary-flips",
+          "label": "Boundary-labelled elementary flips",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/v4-tangle-moves-a2-2.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Corrects the unlabelled pair count; includes the root-label action and its free orbits.",
+          "blob_sha": "4c63bbd141bd000b92de8de94ba50d2ebfe2482b"
+        },
+        {
+          "id": "pivot-obstruction",
+          "label": "Strict root-pivot obstruction",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/partial-move-closure-a2-3.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Leaf-only weights make the implemented F3′ inapplicable on the original grammar.",
+          "blob_sha": "2712cab6ac19f6826e66fea2f1dd25d045cd680a"
+        },
+        {
+          "id": "pivot-grammar",
+          "label": "Weighted-root grammar and pivot quotient",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/root-pivot-a2-4.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "A nonvacuous restricted root-sector transport calculation.",
+          "blob_sha": "709c7eb956e77967f13559762c43295d9b616a14"
+        },
+        {
+          "id": "ring-grades",
+          "label": "Graded ring-number grammar",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/ring-number-grammar-a3.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Independent decoration, bivariate series and distinct fixed-grade asymptotic powers.",
+          "blob_sha": "20986422b0c7070484de9ac3ec40a6f7271dba66"
+        },
+        {
+          "id": "ring-guard",
+          "label": "Locally constrained ring grammar",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/local-ring-constraints-a3-1.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Two-state algebraic grammar and independent-label counterexample.",
+          "blob_sha": "6c4af76edb124eb998aae84d346c1f7542a1f5f6"
+        },
+        {
+          "id": "guarded-growth",
+          "label": "Guarded square-root growth",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/guarded-critical-growth-a3-3.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Smooth implicit singularity for the fixed declared local grammar, not source canonicity.",
+          "blob_sha": "0d9587960860bd44ed4eb9f416fec74e06b34747"
+        },
+        {
+          "id": "ring-fibers",
+          "label": "Exponential raw ring-placement fibers",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/ring-placement-fibers-a3-2.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Bounded-valence weighted-tree presentation counterexample.",
+          "blob_sha": "aacac5cb91c9370451fba3e4436f3c4caac0873b"
+        },
+        {
+          "id": "ring-normal",
+          "label": "Stable formal ring normal form",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/ring-normal-form-a4-2.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Strict nonanchor ring slides, termination and uniqueness.",
+          "blob_sha": "736df5f77b1c82e321a8dc302dd0696fe16c79b0"
+        },
+        {
+          "id": "root-alignment",
+          "label": "Rooted cyclic alignment",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/root-aligned-ring-normal-form-a4-3.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Invariant simultaneous rotation of bonds and sectors.",
+          "blob_sha": "ada5efa5df938d15c4ea37dffc632db0fd360dca"
+        },
+        {
+          "id": "joint-normal",
+          "label": "Joint flip and ring normal form",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/joint-flip-ring-quotient-a4-6.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Identity-root gauge, stable sorting, restricted exact key and indexed orbit counts.",
+          "blob_sha": "73604f731a371a1eb88f2a0cd26cd866ab4d1ce3"
+        },
+        {
+          "id": "formal-distance",
+          "label": "Exact formal ring-slide metrics",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/formal-ring-geodesics-a4-10.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Gaussian rank distribution, fixed-index geodesics and parallel sorting time.",
+          "blob_sha": "d9ff7d06a654f380886c37a9c167112bc3d61a40"
+        },
+        {
+          "id": "mixed-invariant",
+          "label": "Necessary weighted-ring invariant",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/mixed-necessary-invariants-a4-8.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "An invariant of the declared formal moves, not a topological negative certificate.",
+          "blob_sha": "984d889816f6783e7bebd2669fa3c815c9888279"
+        },
+        {
+          "id": "class-graph",
+          "label": "Rooted presentation class graph",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/rooted-class-quotient-a4-9.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Congruence, complete class-graph search and four evidence outcomes.",
+          "blob_sha": "c3965970bece9a7c703d87bb14bbfae4b0fc2118"
+        },
+        {
+          "id": "sewing",
+          "label": "Typed atomic sewing plan",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/atomic-ring-plumbing-interface-a5-1.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Lossless restatement of presentation data without supplying geometric gluing.",
+          "blob_sha": "182e4c00b5205f428ec6d5ddbcb3a1a5fdc588b0"
+        },
+        {
+          "id": "pure-seams",
+          "label": "Pure Conway seam obstruction",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/conway-pure-mapping-class-a5-2b.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Infinitely many distinct pure mapping classes share one marked puncture map.",
+          "blob_sha": "25fcb987e553f35a0df3f8036938d8554e6444dd"
+        },
+        {
+          "id": "pl-local",
+          "label": "Exact local shared-tube construction",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/one-shared-k-tube-dual-corners-a5-2e2b4c2e3.md",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "A checked rational local mesh, without a global source-framing or isotopy theorem.",
+          "blob_sha": "529e2afa69bd6a1fa0aa3d2969f328a88a7e5806"
+        },
+        {
+          "id": "placement-fixture",
+          "label": "Bounded-valence placement fixture",
+          "kind": "source",
+          "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/arborescent/placement_fibers.py",
+          "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+          "note": "Executable construction of the two cyclic orders at each marked path base.",
+          "blob_sha": "0603c5a966671e2a40b6329c43dc2bcd6e110f6e"
         }
       ],
       "demos": []

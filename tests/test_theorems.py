@@ -37,10 +37,10 @@ class Theorems(unittest.TestCase):
     def test_all_reviewed_theorem_claims_have_actual_statements(self):
         expected={(p['id'],c['title']) for p in self.data['projects'] for c in p['claims'] if c['kind']=='theorem'}
         self.assertEqual({(r['project'],r['claim_title']) for r in self.bundle['records']},expected)
-        self.assertEqual(len(expected),36)
-        self.assertEqual(len(self.bundle['records']),48)
+        self.assertEqual(len(expected),45)
+        self.assertEqual(len(self.bundle['records']),64)
         self.assertEqual(Counter(r['proof_status'] for r in self.bundle['records']),{
-            'lean':21,'archived-lean':3,'imported-lean':1,'partial-lean':8,'manuscript':4,'manuscript-imports':6,'manuscript-review':1,'computer-assisted':4})
+            'lean':21,'archived-lean':3,'imported-lean':1,'partial-lean':12,'manuscript':16,'manuscript-imports':6,'manuscript-review':1,'computer-assisted':4})
         for r in self.bundle['records']:
             self.assertTrue(any('display' in b for b in r['statement']))
             self.assertTrue(r['scope'] and r['formalization_note'])
@@ -148,6 +148,8 @@ class Theorems(unittest.TestCase):
             lambda c,s,m:c['records'][0]['statement'][1].update(display='0=1'),
             lambda c,s,m:m['expressions'].pop(),
             lambda c,s,m:m['expressions'][0].update(mathml=m['expressions'][0]['mathml'].replace('<semantics>','<semantics><script>bad</script>')),
+            lambda c,s,m:next(e for e in m["expressions"] if 'linethickness="0px"' in e["mathml"]).update(
+                mathml=next(e for e in m["expressions"] if 'linethickness="0px"' in e["mathml"])["mathml"].replace('linethickness="0px"','linethickness="1px"')),
         ]
         for i,mutate in enumerate(mutations):
             with self.subTest(i=i):

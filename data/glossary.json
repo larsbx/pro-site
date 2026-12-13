@@ -728,6 +728,123 @@
       "path": "proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean",
       "git_blob": "f9ab61dca67d556191356460e6c675ca1b48cc47",
       "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/proof/PscVerif/PscVerif/C4FamilyCanonicalSpectrum.lean"
+    },
+    "arborescent-tangles:grammar": {
+      "title": "Weighted branching grammar",
+      "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/weighted-tree-a1.md",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "git_blob": "41ce6d66c15506c1926e905f618f7ae65f7ef744",
+      "path": "docs/weighted-tree-a1.md",
+      "repo": "larsbx/arborescent-tangle-research",
+      "kind": "project-source"
+    },
+    "arborescent-tangles:presentation-growth": {
+      "title": "Syntax, associativity and cyclic presentations",
+      "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/research-program.md",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "git_blob": "a5a4edab06612604798b3526d5350c75ce749729",
+      "path": "docs/research-program.md",
+      "repo": "larsbx/arborescent-tangle-research",
+      "kind": "project-source"
+    },
+    "arborescent-tangles:boundary-flips": {
+      "title": "Boundary-labelled elementary flips",
+      "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/v4-tangle-moves-a2-2.md",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "git_blob": "4c63bbd141bd000b92de8de94ba50d2ebfe2482b",
+      "path": "docs/v4-tangle-moves-a2-2.md",
+      "repo": "larsbx/arborescent-tangle-research",
+      "kind": "project-source"
+    },
+    "arborescent-tangles:pivot-obstruction": {
+      "title": "Strict root-pivot obstruction",
+      "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/partial-move-closure-a2-3.md",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "git_blob": "2712cab6ac19f6826e66fea2f1dd25d045cd680a",
+      "path": "docs/partial-move-closure-a2-3.md",
+      "repo": "larsbx/arborescent-tangle-research",
+      "kind": "project-source"
+    },
+    "arborescent-tangles:pivot-grammar": {
+      "title": "Weighted-root grammar and pivot quotient",
+      "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/root-pivot-a2-4.md",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "git_blob": "709c7eb956e77967f13559762c43295d9b616a14",
+      "path": "docs/root-pivot-a2-4.md",
+      "repo": "larsbx/arborescent-tangle-research",
+      "kind": "project-source"
+    },
+    "arborescent-tangles:ring-grades": {
+      "title": "Graded ring-number grammar",
+      "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/ring-number-grammar-a3.md",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "git_blob": "20986422b0c7070484de9ac3ec40a6f7271dba66",
+      "path": "docs/ring-number-grammar-a3.md",
+      "repo": "larsbx/arborescent-tangle-research",
+      "kind": "project-source"
+    },
+    "arborescent-tangles:ring-fibers": {
+      "title": "Exponential raw ring-placement fibers",
+      "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/ring-placement-fibers-a3-2.md",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "git_blob": "aacac5cb91c9370451fba3e4436f3c4caac0873b",
+      "path": "docs/ring-placement-fibers-a3-2.md",
+      "repo": "larsbx/arborescent-tangle-research",
+      "kind": "project-source"
+    },
+    "arborescent-tangles:ring-normal": {
+      "title": "Stable formal ring normal form",
+      "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/ring-normal-form-a4-2.md",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "git_blob": "736df5f77b1c82e321a8dc302dd0696fe16c79b0",
+      "path": "docs/ring-normal-form-a4-2.md",
+      "repo": "larsbx/arborescent-tangle-research",
+      "kind": "project-source"
+    },
+    "arborescent-tangles:root-alignment": {
+      "title": "Rooted cyclic alignment",
+      "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/root-aligned-ring-normal-form-a4-3.md",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "git_blob": "ada5efa5df938d15c4ea37dffc632db0fd360dca",
+      "path": "docs/root-aligned-ring-normal-form-a4-3.md",
+      "repo": "larsbx/arborescent-tangle-research",
+      "kind": "project-source"
+    },
+    "arborescent-tangles:joint-normal": {
+      "title": "Joint flip and ring normal form",
+      "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/joint-flip-ring-quotient-a4-6.md",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "git_blob": "73604f731a371a1eb88f2a0cd26cd866ab4d1ce3",
+      "path": "docs/joint-flip-ring-quotient-a4-6.md",
+      "repo": "larsbx/arborescent-tangle-research",
+      "kind": "project-source"
+    },
+    "arborescent-tangles:class-graph": {
+      "title": "Rooted presentation class graph",
+      "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/rooted-class-quotient-a4-9.md",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "git_blob": "c3965970bece9a7c703d87bb14bbfae4b0fc2118",
+      "path": "docs/rooted-class-quotient-a4-9.md",
+      "repo": "larsbx/arborescent-tangle-research",
+      "kind": "project-source"
+    },
+    "arborescent-tangles:sewing": {
+      "title": "Typed atomic sewing plan",
+      "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/atomic-ring-plumbing-interface-a5-1.md",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "git_blob": "182e4c00b5205f428ec6d5ddbcb3a1a5fdc588b0",
+      "path": "docs/atomic-ring-plumbing-interface-a5-1.md",
+      "repo": "larsbx/arborescent-tangle-research",
+      "kind": "project-source"
+    },
+    "arborescent-tangles:pure-seams": {
+      "title": "Pure Conway seam obstruction",
+      "url": "https://github.com/larsbx/arborescent-tangle-research/blob/6c47e8b9603f3a1cc123deeabdfa2b6f2581c441/docs/conway-pure-mapping-class-a5-2b.md",
+      "revision": "6c47e8b9603f3a1cc123deeabdfa2b6f2581c441",
+      "git_blob": "25fcb987e553f35a0df3f8036938d8554e6444dd",
+      "path": "docs/conway-pure-mapping-class-a5-2b.md",
+      "repo": "larsbx/arborescent-tangle-research",
+      "kind": "project-source"
     }
   },
   "entries": [
@@ -7898,6 +8015,231 @@
       ],
       "projects": [
         "z-spine"
+      ]
+    },
+    {
+      "id": "arborescent-weighted-tree",
+      "term": "Weighted plane-tree presentation",
+      "origin": "specialized",
+      "domain": "Topology",
+      "aliases": [
+        "weighted plane tree",
+        "weighted plane trees",
+        "weighted planar tree",
+        "weighted planar trees"
+      ],
+      "definition": "A tree with cyclically ordered incident bonds, integer weights on the intervening sectors and free-bond markings as required.",
+      "portfolio_use": "Storage-independent rooted codes classify these presentations up to the stated planar isomorphism, not ambient isotopy.",
+      "field_sources": [
+        "bonahon-siebenmann"
+      ],
+      "local_sources": [
+        "arborescent-tangles:grammar",
+        "arborescent-tangles:root-alignment"
+      ],
+      "projects": [
+        "arborescent-tangles"
+      ]
+    },
+    {
+      "id": "boundary-fixed-tangle",
+      "term": "Boundary-fixed two-string tangle",
+      "origin": "specialized",
+      "domain": "Topology",
+      "aliases": [
+        "boundary-fixed tangle",
+        "boundary-fixed tangles"
+      ],
+      "definition": "A two-string tangle with four individually marked boundary endpoints; isotopies fix the boundary.",
+      "portfolio_use": "It is a different classification problem from cyclic link closure.",
+      "field_sources": [
+        "bonahon-siebenmann"
+      ],
+      "local_sources": [
+        "arborescent-tangles:presentation-growth"
+      ],
+      "projects": [
+        "arborescent-tangles"
+      ]
+    },
+    {
+      "id": "conway-seam-mapping",
+      "term": "Conway seam mapping class",
+      "origin": "specialized",
+      "domain": "Topology",
+      "aliases": [
+        "seam mapping class",
+        "seam mapping classes"
+      ],
+      "definition": "An equivalence class of gluing homeomorphisms of a four-punctured Conway boundary, relative to the marked data.",
+      "portfolio_use": "Four-point permutations do not determine this class: distinct pure twists can induce the same endpoint matching.",
+      "field_sources": [
+        "bonahon-siebenmann"
+      ],
+      "local_sources": [
+        "arborescent-tangles:pure-seams",
+        "arborescent-tangles:sewing"
+      ],
+      "projects": [
+        "arborescent-tangles"
+      ]
+    },
+    {
+      "id": "raw-ring-placement-fiber",
+      "term": "Raw ring-placement fiber",
+      "origin": "specialized",
+      "domain": "Topology",
+      "aliases": [
+        "ring-placement fiber",
+        "ring-location fiber",
+        "raw ring-placement fibers",
+        "raw placement fibers"
+      ],
+      "definition": "The collection of unreduced marked presentation codes with the same abbreviated ring-numbered code.",
+      "portfolio_use": "The constructed degree-four path has at least two choices per base, giving exponentially large fibers; the normalized case is a separate problem.",
+      "field_sources": [
+        "bonahon-siebenmann"
+      ],
+      "local_sources": [
+        "arborescent-tangles:ring-fibers"
+      ],
+      "projects": [
+        "arborescent-tangles"
+      ]
+    },
+    {
+      "id": "ring-number-abbreviation",
+      "term": "Ring-number abbreviation",
+      "origin": "specialized",
+      "domain": "Topology",
+      "aliases": [
+        "abbreviated ring number",
+        "abbreviated ring counts",
+        "ring-numbered presentation"
+      ],
+      "definition": "A representation change that suppresses the supported signed pendant ring caps and records their multiplicity at each surviving base.",
+      "portfolio_use": "Erasing locations can create large raw presentation fibers. This change does not implement topological R± moves.",
+      "field_sources": [
+        "bonahon-siebenmann"
+      ],
+      "local_sources": [
+        "arborescent-tangles:ring-grades",
+        "arborescent-tangles:ring-fibers"
+      ],
+      "projects": [
+        "arborescent-tangles"
+      ]
+    },
+    {
+      "id": "rooted-presentation-class-graph",
+      "term": "Rooted presentation class graph",
+      "origin": "project",
+      "domain": "Topology",
+      "aliases": [
+        "class-graph",
+        "marked presentation classes",
+        "complete class graph"
+      ],
+      "definition": "The graph whose vertices are marked rooted plane-tree codes and whose edges are induced by admitted formal moves.",
+      "portfolio_use": "Closure of an exhaustively explored class set can exclude a target only for the declared graph; a cutoff does not imply nonreachability.",
+      "field_sources": [],
+      "local_sources": [
+        "arborescent-tangles:class-graph"
+      ],
+      "projects": [
+        "arborescent-tangles"
+      ]
+    },
+    {
+      "id": "strict-formal-ring-slide",
+      "term": "Strict formal ring slide",
+      "origin": "project",
+      "domain": "Topology",
+      "aliases": [
+        "formal ring slide",
+        "formal ring slides",
+        "ring-slide classes",
+        "formal ring-slide"
+      ],
+      "definition": "An implemented abstract interchange of one recognized ring cap attachment with an adjacent ordinary nonanchor bond on a zero-sector base under the declared guards.",
+      "portfolio_use": "Orienting the interchange toward ordinary attachments first gives a terminating, stable normal form. It is not a certified source-isotopy step.",
+      "field_sources": [],
+      "local_sources": [
+        "arborescent-tangles:ring-normal",
+        "arborescent-tangles:joint-normal"
+      ],
+      "projects": [
+        "arborescent-tangles"
+      ]
+    },
+    {
+      "id": "strict-root-sector-transport",
+      "term": "Strict modified sector transport F3′",
+      "origin": "specialized",
+      "domain": "Topology",
+      "aliases": [
+        "F3′",
+        "strict F3′",
+        "root-sector transport"
+      ],
+      "definition": "The implemented restricted modified flip moving a nonzero weight across an internal bond between distinct sectors, with the specified parity changes for odd weight.",
+      "portfolio_use": "It is vacuous on the original leaf-weight grammar but becomes nontrivial when a root sector may carry a weight.",
+      "field_sources": [
+        "bonahon-siebenmann"
+      ],
+      "local_sources": [
+        "arborescent-tangles:pivot-obstruction",
+        "arborescent-tangles:pivot-grammar",
+        "arborescent-tangles:boundary-flips"
+      ],
+      "projects": [
+        "arborescent-tangles"
+      ]
+    },
+    {
+      "id": "tangle-free-root",
+      "term": "Marked free bond",
+      "origin": "specialized",
+      "domain": "Topology",
+      "aliases": [
+        "free root bond",
+        "marked root free bond",
+        "marked root",
+        "root free bond"
+      ],
+      "definition": "An incident bond with one endpoint in the presentation, distinguished to root the tree and to fix the incoming cyclic anchor.",
+      "portfolio_use": "Marking a free boundary removes rooting ambiguity and identifies the four root-label flip sheets.",
+      "field_sources": [
+        "bonahon-siebenmann"
+      ],
+      "local_sources": [
+        "arborescent-tangles:grammar",
+        "arborescent-tangles:boundary-flips"
+      ],
+      "projects": [
+        "arborescent-tangles"
+      ]
+    },
+    {
+      "id": "tangle-v4",
+      "term": "Klein four-group boundary label",
+      "origin": "specialized",
+      "domain": "Topology",
+      "aliases": [
+        "V4",
+        "V4 label",
+        "V4-labelled"
+      ],
+      "definition": "A label from the four-element group with two commuting involutive generators; each free bond has one label.",
+      "portfolio_use": "The labelled elementary flips permute the four root-label choices freely, unlike unlabelled pair reflections.",
+      "field_sources": [
+        "bonahon-siebenmann"
+      ],
+      "local_sources": [
+        "arborescent-tangles:boundary-flips"
+      ],
+      "projects": [
+        "arborescent-tangles"
       ]
     }
   ]

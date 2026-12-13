@@ -145,14 +145,38 @@
     "record_sha256": "f64b1d31633c79e41cc77451151543dd740c3f565bcbfd09200b50e82f1164b4"
   },
   "T-arborescent-tangles-flip-subgroup": {
-    "lead": "Many choices of elementary reflection on a tree reduce to at most four distinct actions on its presentation.",
-    "idea": "Distance parity partitions the vertices into two disjoint classes. Reflecting either class twice is the identity, and the two reflections commute, so their products generate at most four actions.",
-    "record_sha256": "22f5e4e0a4055cd082f19aca751633f2ed77bf67a2f87d69d88410f8934528de"
+    "lead": "Many pivot choices look different. How many distinct elementary reflection operations can they actually generate?",
+    "idea": "Reflection at all vertices an even distance from any pivot is exactly reflection of one parity class of the tree.",
+    "record_sha256": "199ba667d906f5c39615b9f301715fa2a30f226734b3bf8eb4481354edb7c606",
+    "steps": [
+      {
+        "title": "Split by parity",
+        "text": "The parity of the distance between two vertices is determined by their root-distance parities. Thus every even-distance pivot reflection acts on exactly one of the two vertex classes."
+      },
+      {
+        "title": "Reduce the group",
+        "text": "Reflecting the same class twice restores both bond and sector orders. The two vertex classes are disjoint, so their reflections commute. Every product reduces to one of four choices, some of which may agree on a presentation."
+      }
+    ]
   },
   "T-arborescent-tangles-flip-burnside-series": {
-    "lead": "Counting ordered tree expressions overcounts presentations identified by the elementary reflections. A fixed-point average counts the resulting syntax orbits.",
-    "idea": "The fixed-tree recurrences account for reflected child pairs and, for ternary forks, a middle child. Burnside's lemma averages fixed counts for the four group elements, including the identity.",
-    "record_sha256": "364d1143e28b0d2ba5d1a9bf6c3d70857ccaa0ec5b0a702c1fc52e0f0241bd93"
+    "lead": "The subgroup has at most four actions. Some presentations are fixed by reflections, so dividing the raw count by four is not generally correct.",
+    "idea": "Burnside's lemma counts orbits by averaging fixed points. Reversing a node pairs its children; not reversing it leaves independent fixed children.",
+    "record_sha256": "4be5223d26c6456180859c95d9662dd5388bb3aa4319cc4bc98b1f33c07abbf4",
+    "steps": [
+      {
+        "title": "Count a paired child",
+        "text": "The first subtree of a reversed binary fork determines the transformed partner. The pair has twice the first subtree's fork count, producing F evaluated at x squared."
+      },
+      {
+        "title": "Handle the root parity",
+        "text": "Under even-depth reflection the root is reversed and an optional middle child must be fixed under odd-depth reflection. Under odd-depth reflection the root is unchanged and its children are fixed under even-depth reflection. Reflecting both parities pairs outer children and leaves a middle child of the same fixed type."
+      },
+      {
+        "title": "Average and eliminate",
+        "text": "Add the four fixed-point counts, including the unrestricted identity, and divide by four. The fixed-point equations are algebraic; elimination of the auxiliary series gives an algebraic orbit series."
+      }
+    ]
   },
   "T-llm-kernel-speculative-mass-law": {
     "lead": "A finite correction-ticket construction can preserve an exact target distribution even when the draft weights differ from it.",
@@ -238,5 +262,305 @@
     "lead": "A spectral theorem need not identify a symbolic system with its greedy comparator. Can their topology distinguish them?",
     "idea": "Literal recognition and suspension correspondence transport the unequal first cohomology dimensions of the actual tiling hulls to an obstruction to shift conjugacy.",
     "record_sha256": "e79ce8c68666cecee84a2715f75ba355d18c7869c3d7f27dbc6097187131471c"
+  },
+  "T-arborescent-tangles-associativity-fiber": {
+    "lead": "Changing the brackets can multiply a count without changing the ordered list of pieces.",
+    "idea": "Read the leaves from left to right. Every bracketing of that word is a binary tree, and reassociation links all bracketings.",
+    "record_sha256": "db44e32f0c6e295f22ecf99a428c74c4bc03568207e7b3b5836bef1d37109a26",
+    "steps": [
+      {
+        "title": "Count tree shapes",
+        "text": "A full ordered binary tree with k leaves has k−1 internal vertices. There are Cₖ₋₁ such shapes. Each of its k leaves independently chooses one of m labels."
+      },
+      {
+        "title": "Identify bracketings",
+        "text": "Reassociate any expression to a fixed right-associated expression without changing its leaf order. Conversely, reassociation cannot change the ordered word. Each equivalence class therefore has exactly the Catalan number of bracketings."
+      }
+    ]
+  },
+  "T-arborescent-tangles-cyclic-bracelets": {
+    "lead": "Rotation and reversal identify more than reassociation does. How does that change the count?",
+    "idea": "Average the fixed-word counts of every rotation and reflection. The identity rotation gives the leading exponential term divided by the group size.",
+    "record_sha256": "023362c8d5e1f3caf8cab1d82ce8c529d51def169c147c8fe8673356d2d6ff42",
+    "steps": [
+      {
+        "title": "Count fixed rotations",
+        "text": "Rotation by j places has gcd(k,j) cycles on the word positions. A fixed word is constant along each cycle; summing their label choices by the rotation's order gives the totient sum."
+      },
+      {
+        "title": "Count fixed reflections",
+        "text": "With odd k, each reflection fixes one position and pairs the others. With even k, half fix two positions and half fix none. Label each cycle freely and average the rotation and reflection counts over 2k group elements."
+      },
+      {
+        "title": "Distinguish the singularity",
+        "text": "All nonidentity contributions have exponentially smaller bases for fixed m. The identity terms m to the k-th power divided by 2k sum to the logarithmic singular term; the remainder is analytic across the dominant radius. Algebraic functions have local Puiseux expansions, not logarithms."
+      }
+    ]
+  },
+  "T-arborescent-tangles-branching-types": {
+    "lead": "Actual branching is a different counting problem from putting parentheses around one horizontal word.",
+    "idea": "A tree is either a labelled leaf or a root fork with two or three independent ordered child trees. To refine by arity, count the possible preorder words.",
+    "record_sha256": "3ea55c22dc836da0de2208ec055c95adc2839b40a77b225336f3d81fcf13c8ad",
+    "steps": [
+      {
+        "title": "Separate root cases",
+        "text": "A terminal leaf has m options. A binary fork gives an ordered pair of trees and a ternary fork an ordered triple. Multiplying by x for the root yields the grammar equation."
+      },
+      {
+        "title": "Use the degree balance",
+        "text": "With j ternary and n−j binary forks, counting child edges gives n+j+1 leaves. A preorder degree word then has 2n+j+1 positions."
+      },
+      {
+        "title": "Enforce the tree condition",
+        "text": "For the given degree multiplicities, precisely one of a degree word's cyclic shifts, counted by starting positions, satisfies the tree-word prefix condition. Divide the multinomial by the word length, then multiply by the independent leaf-weight choices."
+      }
+    ]
+  },
+  "T-arborescent-tangles-boundary-marked-flips": {
+    "lead": "Why does the displayed two-fork example give 81 unlabelled orbits but 192 labelled orbits?",
+    "idea": "At the marked free bond the four transformations make four different label changes. No nonidentity transformation can fix a labelled presentation.",
+    "record_sha256": "db6a278951861b6a117b79818c0b10c8666307318122aa3067bfe514ec1fbaf0",
+    "steps": [
+      {
+        "title": "Retain the boundary marking",
+        "text": "The labelled global flip adds ζ at the root; the even-parity root flip adds ξ. Their product adds η, and the identity adds zero. The four labels distinguish the four group actions."
+      },
+      {
+        "title": "Count complete orbits",
+        "text": "Every marked-label orbit therefore has four elements. Choosing four root labels gives four times the raw A1 count, and dividing by the orbit size restores the raw count."
+      },
+      {
+        "title": "Check the necessary hypothesis",
+        "text": "The identity-labelled representative is unique in every orbit, but the identity-only slice is not preserved by all four actions. It is a normalization domain, not a four-element action domain."
+      }
+    ]
+  },
+  "T-arborescent-tangles-strict-root-pivot": {
+    "lead": "Why does adding a new formal move fail to reduce the original grammar's counts?",
+    "idea": "A transport must have a nonzero weight at a pivot with two different sectors. Neither a zero-weight fork nor a one-sector leaf supplies it.",
+    "record_sha256": "aa40a4c1de4fc92192a928a102dffbaf473f64d1e3b83461229f9786ed5f4365",
+    "steps": [
+      {
+        "title": "Find the missing pivot",
+        "text": "Elementary flips only reverse existing cyclic data. They cannot produce a weight at an internal zero-weight fork or give a one-sector leaf another sector."
+      },
+      {
+        "title": "Add exactly the needed data",
+        "text": "A weighted binary root has three sectors including the root free bond; a ternary root has four. Choose the root weight and its sector, then choose the ordered unweighted child trees independently."
+      },
+      {
+        "title": "Normalize the sector",
+        "text": "Strict transports along child bonds connect the three or four consecutive root sectors as a path. Odd weights apply the prescribed reversible reflection to the traversed subtree. Every sector orbit has one sector-zero representative; quotienting replaces the sector multiplicity by one."
+      }
+    ]
+  },
+  "T-arborescent-tangles-ring-grade": {
+    "lead": "Counting all ring assignments and holding the total number of rings fixed are different questions.",
+    "idea": "Each independent fork contributes the same ring-count polynomial. Multiplying its copies and reading a coefficient counts the fixed-total assignments.",
+    "record_sha256": "baea62e8df45745f908c5b351a3e4c22afb1e564a00338eb7564fbe2cff65a42",
+    "steps": [
+      {
+        "title": "Assign independent numbers",
+        "text": "For a fixed tree, each of its n forks independently selects one integer from zero through R. The generating polynomial of the total is the n-th power of the single-fork polynomial."
+      },
+      {
+        "title": "Choose the counting regime",
+        "text": "Setting the ring variable to one permits every assignment and multiplies the raw count by (R+1) to the n-th power. Keeping a single coefficient instead counts only the specified total q."
+      },
+      {
+        "title": "Find the fixed-grade leading term",
+        "text": "When q and R are fixed with R at least one, choosing q distinct forks for one ring each gives the leading binomial coefficient. Assignments using repeated rings occupy fewer forks and contribute a lower polynomial power. Multiply by the proven A1 asymptotic."
+      }
+    ]
+  },
+  "T-arborescent-tangles-guarded-rings": {
+    "lead": "What happens to the independent counting formula if neighboring forks cannot both have rings?",
+    "idea": "A positive-ring root restricts its child roots; a zero-ring root does not. That requires two counting states instead of one.",
+    "record_sha256": "23ee33e6eda9bf23e5b8115ac09931d34b773dd3abdf0b91afed00cdebc25498",
+    "steps": [
+      {
+        "title": "Separate the root types",
+        "text": "A leaf or zero-ring fork belongs to the zero state, with unrestricted child types. A positive-ring root contributes one fork and a positive ring number; each child must be in the zero state."
+      },
+      {
+        "title": "Recover the algebraic equation",
+        "text": "The two recursive root cases give a unique coefficientwise solution with the stated constant terms. Eliminating the auxiliary state gives a polynomial relation for the total series."
+      },
+      {
+        "title": "Test a two-fork tree",
+        "text": "The only internal edge joins the two forks. With ring numbers zero or one, three assignments remain instead of four. Grade two vanishes while the first two grades stay unchanged."
+      }
+    ]
+  },
+  "T-arborescent-tangles-bounded-valence-fiber": {
+    "lead": "Does a bound of four incident bonds per vertex prevent a large ambiguity when we erase ring locations?",
+    "idea": "The marked root fixes the path direction, so independently choosing the cap's side at each base produces distinct marked tree codes.",
+    "record_sha256": "3f3898cc8d2fd9af724d21a5e419741f9ba93c416197b92b9679f46ab7f01c9f",
+    "steps": [
+      {
+        "title": "Keep the base geometry fixed",
+        "text": "A path of k bases has one free port and one three-vertex cap attached to each base. The ends have three incident bonds and internal bases four. The cap center and tips also have valence at most four."
+      },
+      {
+        "title": "Distinguish all choices",
+        "text": "The marked root distinguishes the bases by distance. At any base a signed cap is distinguishable from its ordinary continuation and free port. The two selected anchored cyclic placements cannot be exchanged by a marked presentation isomorphism."
+      },
+      {
+        "title": "Forget only the placement",
+        "text": "Abbreviation records one ring at each base and retains the same ordinary cyclic orders, weights and boundary labels. Every one of the k independent binary choices therefore gives the same abbreviated code. There are 4k expanded vertices."
+      }
+    ]
+  },
+  "T-arborescent-tangles-joint-formal-normal": {
+    "lead": "Can boundary-label ambiguity and ring-placement ambiguity be removed together without identifying unrelated formal classes?",
+    "idea": "First choose the identity root label; then sort the ring stems into a stable order. Both operations must respect the other moves.",
+    "record_sha256": "30ac98e3ffbb90fedf435f1c65d3644f3fcda7185c95f486568ee51f3271477c",
+    "steps": [
+      {
+        "title": "Fix the flip representative",
+        "text": "The labelled elementary-flip action permutes the four root labels freely, so exactly one orbit element has identity root label. Both flips preserve the strict cap guards."
+      },
+      {
+        "title": "Show slide compatibility",
+        "text": "The admitted ring slides preserve labels and weights. A reflection sends an allowed adjacent ring/ordinary interchange to another allowed interchange with the same anchor. Thus moving to the root gauge transports formal slide paths."
+      },
+      {
+        "title": "Prove the key is complete",
+        "text": "After cyclic alignment, each decreasing swap removes one ring/ordinary inversion and preserves both internal orders. Stable sorting terminates in the unique interleaving. Equal rooted keys give an isomorphism of the normalized presentations, so concatenate one normalization path with the reverse of the other."
+      }
+    ]
+  },
+  "T-arborescent-tangles-ring-geodesic-rank": {
+    "lead": "Equivalent cyclic placements can be far apart. Count the placements at every exact distance instead of only their total.",
+    "idea": "An adjacent swap changes one ring/ordinary inversion by one; sorting crosses every pair whose relative order must change.",
+    "record_sha256": "6c4f0576e66f23b646ebf28e912389f2bcf5353b1b2c4d8711a417cdfc377a26",
+    "steps": [
+      {
+        "title": "Prove the lower bound",
+        "text": "Count pairs in which a ring stem precedes an ordinary bond. A legal unlike-letter swap changes exactly one pair's order. Reaching the sorted word requires removing all initial inversions, hence at least that many moves."
+      },
+      {
+        "title": "Produce a shortest path",
+        "text": "Whenever an inversion remains, some adjacent ring is followed by an ordinary bond. Swap it and reduce the inversion count by one. Repeat until none remain. Splitting interleavings by their first letter yields the Gaussian-binomial recurrence for the rank polynomial."
+      },
+      {
+        "title": "Compare two placements",
+        "text": "Number rings in their fixed relative order. Each swap changes exactly one count of preceding ordinary bonds by one, giving the sum-of-absolute-differences lower bound. Scan the target order from left to right and move the next desired bond through opposite-type bonds only. Each necessary pair crosses once; the bound is attained."
+      }
+    ]
+  },
+  "T-arborescent-tangles-parallel-ring-time": {
+    "lead": "Three sequential moves need not take three simultaneous rounds. What forces a ring to wait?",
+    "idea": "Rings never overtake. Each needs time for its own displacement and may have to wait for the ring immediately in front of it.",
+    "record_sha256": "6470a1c6b35b94f612f9669e4b3bceacf6465c83316696f7d19e7dc7abba4c0e",
+    "steps": [
+      {
+        "title": "Define arrival times",
+        "text": "Number the rings from the right and let the displaced rings' arrival bound be the larger of their own displacement and one round after the preceding displaced ring arrives. Rings already at their final position have no delay."
+      },
+      {
+        "title": "Prove necessity",
+        "text": "A ring moves at most one slot per round. When the ring in front completes its last step, it vacates the current ring's goal slot; that slot cannot be entered until the next round."
+      },
+      {
+        "title": "Prove sufficiency",
+        "text": "The manuscript's position-envelope induction shows each ring remains at or to the right of its goal minus its remaining arrival bound. At equality, the preceding ring is far enough ahead for the required move. Thus all arrival bounds are attained and unrolling them gives the maximum formula."
+      }
+    ]
+  },
+  "T-arborescent-tangles-formal-class-certificates": {
+    "lead": "When a graph search fails to reach the target, what separates a proof of absence from a timeout?",
+    "idea": "Close the reachable set under every declared edge, or use an invariant that cannot change along such an edge. Neither argument follows from a cutoff.",
+    "record_sha256": "355de92c77ea174dbcdc96c14af4568e6be59b8d4e30dbda6e2607607b720174",
+    "steps": [
+      {
+        "title": "Work on the correct classes",
+        "text": "Marked presentation isomorphisms transport all admitted move candidates and guards to matching candidates. Their successor code sets therefore agree, so expanding one representative per code is sufficient."
+      },
+      {
+        "title": "Certify a positive answer",
+        "text": "Replay every typed move from the actual source, and compare the last marked code with the target. A mere path of unverified names does not establish this."
+      },
+      {
+        "title": "Certify a negative answer",
+        "text": "If the source belongs to a successor-closed explored set, induction on path length keeps every reachable code inside it. A missing target is then excluded. Alternatively, unequal values of an edge-preserved invariant rule out every path. With neither certificate, report undetermined."
+      }
+    ]
+  },
+  "T-arborescent-tangles-sewing-roundtrip": {
+    "lead": "Before constructing geometry, can we encode the entire abbreviated tree without losing any of its combinatorial data?",
+    "idea": "The marked root gives intrinsic vertex addresses and incoming anchors; each bond is either a unique seam or a labelled free port.",
+    "record_sha256": "80f98463b9b555227192fce8a9b22fed4e2e3ed40eacce5755a9bf23d783b605",
+    "steps": [
+      {
+        "title": "Build intrinsic addresses",
+        "text": "From the marked root, follow the unique parent path to each retained vertex. Rotate its bond and sector lists together to the incoming bond; child slots then define the vertex's address."
+      },
+      {
+        "title": "Account for every port",
+        "text": "Store the sector vector and ring number at each vertex. Each internal edge joins two port addresses, and every free bond records its label and root marking. The port partition requires exactly one use per port."
+      },
+      {
+        "title": "Reconstruct the original code",
+        "text": "Traverse the instruction tree from the marked root in child-slot order. Recursion reads the same sectors, ring counts and labelled free ports as the abbreviated code. Renaming storage cannot change any intrinsic address or aligned list."
+      }
+    ]
+  },
+  "T-arborescent-tangles-pure-seam-ambiguity": {
+    "lead": "If all four boundary points are matched exactly, do we know how the entire punctured sphere is glued?",
+    "idea": "A pure twist can fix every marked point yet move an essential curve. Curve slopes distinguish maps that the label permutation cannot.",
+    "record_sha256": "a8b45a5352cff5993a4a8ac8b81fba080e7d60982c902a25e3b3a3b6a6798060",
+    "steps": [
+      {
+        "title": "Fix the marked points",
+        "text": "The matrix has determinant one and reduces to the identity modulo two. In the marked four-puncture double-cover model this fixes all four branch-point labels."
+      },
+      {
+        "title": "Distinguish curve classes",
+        "text": "Multiplying the vertical primitive slope (0,1) produces (2n,1). These pairs remain distinct even up to sign, because their second coordinate is one. Therefore the induced actions on essential unoriented curves differ."
+      },
+      {
+        "title": "Test the interface",
+        "text": "Composition with any fixed puncture matching preserves that matching while varying the pure twist. Recording only the matching cannot determine the full seam mapping class; the source framing must supply the omitted map."
+      }
+    ]
+  },
+  "T-arborescent-tangles-pair-flip-growth": {
+    "lead": "Although small trees can have reflection symmetries, do those symmetric trees matter at large fork counts?",
+    "idea": "The unrestricted tree series has a square-root singularity. Each nonidentity fixed-point series has strictly larger radius of convergence.",
+    "record_sha256": "4ac0b204fd3be54b8d02d81ac9fc9d30c45ce6ba0f45d0b3eb51fb584a2e72b5",
+    "steps": [
+      {
+        "title": "Find the branching critical point",
+        "text": "The implicit tree equation and its derivative in the tree-series variable give the two critical equations. Eliminating the radius yields the stated equation for τ. The smooth implicit-function and transfer theorems give the coefficient asymptotic."
+      },
+      {
+        "title": "Bound the fixed series",
+        "text": "The fixed-point series are coefficientwise bounded by the unrestricted series. At its critical radius, F evaluated at the squared radius is analytic. The coupled two-state Jacobian has spectral radius less than one there; the remaining fixed equation has a nonsingular denominator."
+      },
+      {
+        "title": "Compare contribution scales",
+        "text": "The cited positive-majorant argument extends the fixed series beyond the dominant circle. Their coefficients are exponentially smaller, so the fixed-point average keeps the same exponential rate and power, with one quarter of the leading constant."
+      }
+    ]
+  },
+  "T-arborescent-tangles-guarded-critical-growth": {
+    "lead": "The local rule removes many decorated trees. Does it change just the exponential rate or also the polynomial power?",
+    "idea": "Separate the size of the exponential deficit from the analytic argument determining the remaining coefficient exponent.",
+    "record_sha256": "39d46c5bd6a7abe69fc94305622a4af3a8d01632a50c60c0a1db510ef0874560",
+    "steps": [
+      {
+        "title": "Force a deficit",
+        "text": "The graph of forks is a tree with degree at most four. A greedy matching has at least (n−1)/7 edges. Each matched pair permits 1+2R label pairs instead of (R+1)². Multiplying these deficits gives the exponential bound."
+      },
+      {
+        "title": "Prove the analytic shape",
+        "text": "At y=1 substitute the zero-root equation into the positive-root equation. The resulting nonnegative polynomial fixed-point equation is nonlinear and aperiodic and has a positive characteristic point with positive relevant derivatives. The cited smooth implicit-function schema applies."
+      },
+      {
+        "title": "Read the rate and power",
+        "text": "The transfer theorem gives the square-root coefficient law. Taking nth roots in the matching bound yields the strict rate inequality. The two arguments control different parts of the asymptotic."
+      }
+    ]
   }
 }

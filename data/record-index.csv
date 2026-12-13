@@ -26,7 +26,7 @@ id,area,category,kind,title,target,relative_url,description
 16.18,10–19 Mathematical research,16 Graph theory & combinatorics,project,Z-spine graph research,z-spine,records/16.18.html,"A common arithmetic viewpoint on cut lattices, tensions and coloring."
 17.11,10–19 Mathematical research,"17 Geometry, algebra & topology",project,Tiling theory,tiling,records/17.11.html,Exact local tiling certificates and higher-dimensional matching-rule questions.
 17.12,10–19 Mathematical research,"17 Geometry, algebra & topology",project,Tensor multiplication,tensor-multiplication,records/17.12.html,"Exact split algebra, rational trigonometry and finite tensor geometry."
-17.13,10–19 Mathematical research,"17 Geometry, algebra & topology",project,Arborescent tangle research,arborescent-tangles,records/17.13.html,Weighted planar-tree presentations and the limits of Catalan enumeration.
+17.13,10–19 Mathematical research,"17 Geometry, algebra & topology",project,Arborescent tangle research,arborescent-tangles,records/17.13.html,"A typology of tangle presentations, restricted move quotients and their enumerative and geometric obstructions."
 18.11,10–19 Mathematical research,18 Research corpora & methods,project,Novelty lab,novelty-lab,records/18.11.html,Calibration-first mathematical discovery and independent review.
 18.12,10–19 Mathematical research,18 Research corpora & methods,project,Isnad graph lab,isnad-graph,records/18.12.html,Reproducible corpus graph and symbolic narration-criteria models.
 21.11,20–29 Practical software,21 Executable foundations,project,Lean-Goose,lean-goose,records/21.11.html,"A bounded expression-checking reference in Goose, compared with pinned Lean and OCaml engines and accompanied by Lean and Quint models."

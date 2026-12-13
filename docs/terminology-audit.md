@@ -4,17 +4,17 @@ Reviewed 2026-12-09 · public portfolio base `cb42e95b92d0db9d7205aed09f4f436098
 
 ## Scope and method
 
-Portfolio records (including evidence/source prose), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.
+Portfolio records (including evidence/source prose, the tangle taxonomy and its reviewed argument guides), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-2378 source units across 49 projects, 10 demonstrations and 143 original help topics. 291 glossary entries: 272 uniquely matched, 19 supporting/background.
+2674 source units across 49 projects, 10 demonstrations and 143 original help topics. 301 glossary entries: 282 uniquely matched, 19 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
 | Established field term | 156 | 144 |
-| Project-specialized use | 56 | 52 |
-| Project-defined label | 59 | 57 |
+| Project-specialized use | 64 | 60 |
+| Project-defined label | 61 | 59 |
 | External tool / standard | 20 | 19 |
 | Needs review | 0 | 0 |
 
@@ -56,7 +56,7 @@ Counts are distinct matched entries per project context; a shared entry can occu
 | z-spine | 4 | 1 | 1 | 0 | 0 | 6 |
 | tiling | 3 | 1 | 1 | 0 | 0 | 5 |
 | tensor-multiplication | 2 | 2 | 0 | 0 | 0 | 4 |
-| arborescent-tangles | 1 | 1 | 0 | 1 | 0 | 3 |
+| arborescent-tangles | 9 | 10 | 2 | 2 | 0 | 23 |
 | novelty-lab | 2 | 1 | 0 | 1 | 0 | 4 |
 | isnad-graph | 4 | 0 | 0 | 2 | 0 | 6 |
 | lean-ocaml | 3 | 3 | 0 | 1 | 0 | 7 |
@@ -110,7 +110,7 @@ These are local label/notation/contract entries, not a claim that the underlying
 - **z-spine**: Z-spine
 - **tiling**: AKN vertex atlas
 - **tensor-multiplication**: No uniquely matched project-defined entry in this corpus.
-- **arborescent-tangles**: No uniquely matched project-defined entry in this corpus.
+- **arborescent-tangles**: Rooted presentation class graph; Strict formal ring slide
 - **novelty-lab**: No uniquely matched project-defined entry in this corpus.
 - **isnad-graph**: No uniquely matched project-defined entry in this corpus.
 - **lean-ocaml**: No uniquely matched project-defined entry in this corpus.
@@ -154,11 +154,11 @@ These are local label/notation/contract entries, not a claim that the underlying
 
 ## Residual candidate review
 
-73 technical-looking strings; 0 require further owner/source review. The heuristic is intentionally conservative: ordinary abbreviations and label fragments are not automatically glossary terms.
+76 technical-looking strings; 0 require further owner/source review. The heuristic is intentionally conservative: ordinary abbreviations and label fragments are not automatically glossary terms.
 
 | Candidate | Source units | Disposition | First location |
 |---|---:|---|---|
-| A1 | 1 | PSC residual aligned-coincidence obligation A1′; defined in the two-obstruction theorem. It is open, not a result. | project/pisot/claim/12/text |
+| A1 | 3 | PSC residual aligned-coincidence obligation A1′; defined in the two-obstruction theorem. It is open, not a result. | project/pisot/claim/12/text |
 | A4 | 1 | Standard A4 paper size; the lab shows dimensions beside the name. | imported/demos/mechanical-metamaterials.html/47 |
 | AI | 3 | Artificial intelligence; the dispatch-client source distinguishes machine inference from a participant declaration. | project/dispatch-client/highlight |
 | AND | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/161 |
@@ -196,6 +196,7 @@ These are local label/notation/contract entries, not a claim that the underlying
 | MEASURE | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/27 |
 | NEW | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/25 |
 | ON | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/3 |
+| OORR | 1 | The sorted interleaving of two ordinary bonds and two ring stems. | typology/prediction/ring-rank/question |
 | P0 | 2 | Priority identifier in the post-stationary register, not a new mathematical object. | project/pisot/next |
 | P1 | 2 | Priority identifier in the post-stationary register, not a new mathematical object. | project/pisot/next |
 | P2 | 4 | Contextual notation: quadratic coefficient label in bulb-Ford, two-vertex path in Vizing-support. No shared sense asserted. | project/pisot/next |
@@ -210,6 +211,8 @@ These are local label/notation/contract entries, not a claim that the underlying
 | README | 1 | Repository readme filename; supporting source identity, not mathematical terminology. | project/workflo/claim/1/text |
 | REAL | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/3 |
 | RNG | 3 | Random-number generator; explicitly outside the finite mass identity. | project/llm-kernel/scope_note |
+| RO | 1 | A two-letter formal slide word: one ring stem followed by one ordinary bond. Not a new named object. | typology/prediction/ring-rank/answer |
+| RORO | 1 | A four-bond example word for two ring stems alternating with two ordinary bonds. | typology/prediction/ring-rank/question |
 | RULE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/79 |
 | SOURCES | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/182 |
 | SPACE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/71 |
@@ -248,5 +251,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `228788432f3ebb4295e25bee1de5b4f128438b7234fdc13c8df10731340e4fa5`
-Glossary digest: `c6498462fd26cae6610fe9c54c60ef25148a90a3aff50db3cc7a74a618c3edfb`
+Corpus digest: `f85b9fc1fbcd959663023a01b58818320d47c7f0fe16a9203304032eb3c0159d`
+Glossary digest: `dc1f2369f0caec1bff0f1be98d71cc51c46874bc03e8d148fe2b2ed314309db6`

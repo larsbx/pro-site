@@ -30,7 +30,21 @@ def theorem_notes(records, sources, notes=None):
     for r in records:
         rid = r["id"]
         n = notes[rid]
-        require(set(n)=={"lead","idea","record_sha256"}, "explanation shape: "+rid)
+        required = {"lead","idea","record_sha256"}
+        require(set(n) in (required, required | {"steps"}), "explanation shape: "+rid)
+        if r["project"] == "arborescent-tangles":
+            require("steps" in n, "missing source-reviewed argument steps: "+rid)
+        if "steps" in n:
+            steps = n["steps"]
+            require(isinstance(steps,list) and 2<=len(steps)<=4, "argument step count: "+rid)
+            titles = []
+            for step in steps:
+                require(set(step)=={"title","text"}, "argument step shape: "+rid)
+                prose(step["title"],rid+"/step-title",limit=8)
+                prose(step["text"],rid+"/step-text",limit=75)
+                require(step["text"] not in (n["lead"],n["idea"]), "argument repeats preview: "+rid)
+                titles.append(step["title"])
+            require(len(titles)==len(set(titles)), "argument steps repeated: "+rid)
         require(n["record_sha256"]==fingerprint(r,sources), "review explanation against changed source or statement: "+rid)
         for key in ("lead","idea"):
             prose(n[key],rid+"/"+key,limit=65)
