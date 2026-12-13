@@ -97,7 +97,7 @@ class Exposition(unittest.TestCase):
         entries=ex.load()
         self.assertEqual([e['id'] for e in entries],['psc'])
         content=entries[0]
-        self.assertEqual(len(content['topics']),15)
+        self.assertEqual(len(content['topics']),20)
         keys={key for t in content['topics'] for key in t['theorems']}
         self.assertEqual({'T-pisot-'+k for k in keys},{r['id'] for r in self.records if r['project']=='pisot'})
         raw=json.loads((ROOT/'data/expositions.json').read_text())

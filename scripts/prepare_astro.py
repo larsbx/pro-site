@@ -33,6 +33,7 @@ for dir in ("assets","data","demos"):
     for f in (ROOT/dir).iterdir():
         if f.is_file() and f.suffix in {".js",".css",".svg",".json",".csv",".html",".mp3"} and f.name!="package.json" and not f.name.startswith("psc-scenes-"):
             shutil.copyfile(f,public/dir/f.name)
+subprocess.run([sys.executable,str(ROOT/"scripts/prepare_psc_certificates.py")],cwd=ROOT,check=True)
 # Reviewed PSC scenes become one local classic player (also works from file://).
 subprocess.run(["node",str(ROOT/"scripts/build_psc_animations.mjs"),str(public/"assets/psc-animations.js")],cwd=ROOT,check=True)
 # Explicit byte-bound public research manuscript assets.

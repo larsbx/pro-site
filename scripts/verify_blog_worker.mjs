@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
 import {join} from "node:path";
+import {createHash} from "node:crypto";
 import {parse} from "node-html-parser";
 import worker from "../dist/server/index.js";
 const cfg=JSON.parse(await readFile("dist/server/wrangler.json","utf8"));
@@ -17,7 +18,23 @@ assert.deepEqual([...index.matchAll(/<h1\b[^>]*>([^<]*)<\/h1>/g)].map(m=>m[1]),[
 assert.match(index, /aria-label="Index"/);
 const exposition=await (await worker.fetch(new Request("https://workspace.test/expositions/psc"),env)).text();
 assert.match(exposition,/Pisot substitutions: from words to spectrum/);
-assert.equal((exposition.match(/class="exposition-topic"/g)||[]).length,15);
+const pscCatalogue=JSON.parse(await readFile("data/expositions.json","utf8")).entries.find(e=>e.id==="psc");
+assert.equal((exposition.match(/class="exposition-topic"/g)||[]).length,pscCatalogue.topics.length);
+const pscPage=parse(exposition), boundaries=pscPage.querySelectorAll("[data-psc-proof-boundary]");
+assert.equal(boundaries.length,7); // header, five new certificate topics, and frontier
+for(const section of boundaries){
+  assert.equal(section.getAttribute("data-ow-protected"),"true");
+  for(const node of section.querySelectorAll("[data-ow-element]")){
+    assert.equal(node.getAttribute("data-ow-protected"),"true");
+    assert.equal(node.getAttribute("data-ow-fields"),"annotation");
+  }
+}
+const pscReceipt=JSON.parse(await readFile("data/psc-renewal-replay.json","utf8"));
+for(const specimen of Object.values(pscReceipt.specimens)){
+  const response=await worker.fetch(new Request("https://workspace.test/data/"+specimen.file),env);
+  assert.equal(response.status,200);
+  assert.equal(createHash("sha256").update(Buffer.from(await response.arrayBuffer())).digest("hex"),specimen.sha256);
+}
 assert.match(index,/href="\/expositions\/psc"/);
 assert.match(index,/href="\/records\/17\.13"/);
 const tangle=await (await worker.fetch(new Request("https://workspace.test/records/17.13"),env)).text();

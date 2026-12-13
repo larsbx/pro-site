@@ -5,7 +5,7 @@
       "id": "psc",
       "title": "Pisot substitutions: from words to spectrum",
       "project": "pisot",
-      "description": "Start with finite words and reach the arithmetic, geometric and dynamical questions behind the Pisot substitution conjecture.",
+      "description": "The stationary Pisot substitution conjecture is closed by the imported Liu–Liu / PaperLib theorem. Follow the local coincidence mechanism and replay exact native finite certificates to see what this closure explains—and what remains to be verified.",
       "audience": "A reader comfortable with strings and elementary algebra; no prior substitution dynamics is required.",
       "topics": [
         {
@@ -137,6 +137,76 @@
           ]
         },
         {
+          "id": "nonunit-arithmetic",
+          "title": "Can we see the Pisot assumptions exactly?",
+          "lead": "Keep one substitution throughout the worked proof trace: 0 maps to 1, 1 to 0112, and 2 to 001. This is the determinant-two family at k=2.",
+          "definition": "The literal column incidence matrix has determinant 2 and positive third power. Its monic cubic has no rational root and negative discriminant. Its single real root β lies between 2 and 3. By the product of roots, each of the nonreal conjugates has squared modulus 2/β, strictly below one. This is an exact arithmetic certificate of primitive irreducible Pisot input, not a finite-carrier proof.",
+          "formula": "p(x) = x³ − 2x² − 2x − 2;  |α|² = 2/β < 1",
+          "figure": "renewal-arithmetic",
+          "question": "Why does determinant 2 not contradict the Pisot condition?",
+          "answer": "The determinant is the product of all three eigenvalues. The expanding β exceeds 2; the other two conjugates have product 2/β below one.",
+          "theorems": [
+            "family-spectrum",
+            "higher-determinant-spectrum"
+          ]
+        },
+        {
+          "id": "common-descendant",
+          "title": "How does a literal coincidence emerge?",
+          "lead": "Follow a reached pair in the same nonunit substitution. Inflate both tracks, cut at equal prefix populations, and select an actual child occurrence until the letters and starting populations agree.",
+          "definition": "A witness records both ordered words, each child ordinal and its exact cut span. An aligned equal-letter singleton represents coincident letters at the same population position in the paired words. Inside Liu–Liu, the common-descendant lemma applies to positively overlapping parents at integral offsets; it comes from positive-rank small cycles and growth comparison. This finite witness illustrates the literal outcome of that lemma, not its universal proof.",
+          "formula": "rank 2 → rank 1 → rank 0",
+          "figure": "renewal-witness",
+          "question": "Can a different child of a productive pair have a larger rank?",
+          "answer": "Yes. Productivity asserts existence of a path to coincidence, not that every child decreases the least distance. The discovery edge in this example even increases the rank.",
+          "theorems": [
+            "stationary-import",
+            "occurrence-path-lift"
+          ]
+        },
+        {
+          "id": "renewal-finiteness",
+          "title": "What makes the renewal computation finite?",
+          "lead": "Begin with all six ordered swap seeds. Each round adds every literal irreducible child of every newly reached nonterminal pair. Coincidence singleton rows are terminal.",
+          "definition": "G1 asks for mathematical finiteness of this native seed-reachable carrier. In the direct source-bound ternary route, exact positioned common descendants give productive paths; native Pisot contraction supplies finite strict support and termination for each fixed initial balanced block. Uniting the finitely many seeds and restricting discrepancy preserves finiteness. The finite replay shown here is a complete certificate for this one rule; it is not the general G1 proof.",
+          "formula": "R₀ = six seeds;  Rₙ₊₁ = Rₙ ∪ children(Rₙ)",
+          "figure": "renewal-saturation",
+          "question": "When can the algorithm certify that it has finished?",
+          "answer": "When every literal row of every reached state is included and the next state set equals the current set. A depth or memory cap by itself cannot certify completeness.",
+          "theorems": [
+            "pds-necessary-conditions",
+            "occurrence-path-lift"
+          ]
+        },
+        {
+          "id": "renewal-productivity",
+          "title": "Why does finite closure not suffice?",
+          "lead": "Now compare independent certificates for the nonunit family member, Tribonacci and the identity substitution. The last one closes immediately but offers no coincidence.",
+          "definition": "Reverse reachability from equal-letter singleton states gives the least number of literal edges to coincidence. A selected edge with rank one smaller witnesses progress. A finite graph may still contain cycles or states with no such path; the identity control is finite and nonproductive, and is not Pisot. The coefficient and geometric loss estimates in the independent constructive programme require their additional exact premises.",
+          "formula": "h(s) = 0 at coincidence;  h(s) = 1 + min h(t) over productive children",
+          "figure": "renewal-ranks",
+          "question": "Does a finite productive specimen establish the stationary conjecture?",
+          "answer": "No. Its certificate checks the complete literal graph and selected hits for one substitution. The general stationary theorem is separately established in PaperLib; native general correspondence and certificate extraction have separate obligations.",
+          "theorems": [
+            "stationary-import",
+            "pds-necessary-conditions"
+          ]
+        },
+        {
+          "id": "renewal-contraction",
+          "title": "How does coincidence remove disagreement mass?",
+          "lead": "Inflate two more times from each nonterminal ordered pair. Compare the full population vector with the sum over all nonterminal grandchildren; aligned singleton mass is no longer counted as disagreement.",
+          "definition": "For this nonunit specimen, the Perron length row ℓ = (1, β, 1 + 2/β) satisfies ℓM = βℓ and each coordinate is at least 1 and strictly below 3. In every nonterminal row, lost counts are nonnegative and the lost-letter count divided by three times the full-letter count is at least 1/75. Thus at most 74/75 of the expanded length remains nonterminal after two steps. Closure permits repeating the bound. This is a finite balanced-pair calculation, not the general strict-packet theorem.",
+          "formula": "nonterminal mass at depth 2j / full mass ≤ (74/75)ʲ",
+          "figure": "renewal-mass",
+          "question": "Why not simply count distinct grandchild states?",
+          "answer": "The same child may occur at different literal positions. Every occurrence contributes length, so dropping multiplicity would give a false contraction certificate.",
+          "theorems": [
+            "occurrence-path-lift",
+            "pds-necessary-conditions"
+          ]
+        },
+        {
           "id": "defect",
           "title": "How can we recover order lost by counting?",
           "lead": "The words ab and ba agree at degree one. Their length-two scattered subsequences differ, so a higher-order count detects the order.",
@@ -178,13 +248,13 @@
         },
         {
           "id": "frontier",
-          "title": "Which native proof questions remain?",
-          "lead": "Liu–Liu / PaperLib establish the classical stationary spectrum theorem. The native research now asks how to extract exact witnesses and what stronger structure can be proved.",
-          "definition": "Given an eventually coincident pair {a,b}, let c be the third letter. A1′ asks whether a residual pair {x,c}, x ∈ {a,b}, eventually coincides when σ(x) starts with x and σ(c) starts with c. Eventually coincident letters share a letter in iterated images after prefixes with equal Parikh vectors. BH asks for an occurrence-compatible path from every cyclic seed-patch overlap vertex to integral offset zero.",
-          "formula": "Universal A1′ and universal BH ⇒ ternary pure discrete tiling spectrum",
+          "title": "What closes the conjecture, and what remains native research?",
+          "lead": "The imported stationary theorem establishes unique invariant probability and dense dynamical eigenfunction span for the legal two-sided shift and positive Perron-length suspensions on every finite alphabet, including nonunits. The proof is attributed to Liu–Liu / PaperLib, not to the native finite computations.",
+          "definition": "The source-bound native G1 candidate extracts the actual common-descendant lemma from the imported proof, transports literal occurrence positions and labels into native packets, and applies native contraction and finite-carrier machinery. It is not a circular appeal to spectral completeness. The combined source replay remains pending. Full native hull/action/measure correspondence is separate, as are executable witness extraction, native A1′ (eventual equal-letter coincidence) and BH (integral boundary hitting) at their respective scopes.",
+          "formula": "Imported stationary PDS ≠ accepted native G1 ≠ executable general certificates",
           "figure": "",
-          "question": "Why is the universal scope essential?",
-          "answer": "Universal native A1′ and BH remain constructive objectives rather than prerequisites of the imported theorem. First identify the native carriers and measures, then transport the exact implications and extract literal witnesses.",
+          "question": "Does the merged G1 source prove that all native verification is finished?",
+          "answer": "No. The ternary G1 route was merged before complete cross-source Lean acceptance. Its repaired replay, the full native hull correspondence, and constructive issue #46 remain distinct. Neither nonstationary closure nor independent all-alphabet native proof follows.",
           "theorems": [
             "stationary-import",
             "two-obstruction-completion",

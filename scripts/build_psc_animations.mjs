@@ -9,6 +9,8 @@ const groups = [
   ['psc-scenes-coincidence.js','coincidence'],
   ['psc-scenes-geometry.js','geometry'],
 ];
+import {loadCertificates} from './psc-renewal-model.mjs';
+import {renewalScenes} from './psc-renewal-scenes.mjs';
 const scenes={};
 for(const [filename,key] of groups){
   const source=readFileSync(resolve(root,'assets',filename),'utf8');
@@ -24,6 +26,11 @@ for(const [filename,key] of groups){
     }
     scenes[id]=scene;
   }
+}
+for(const [id,scene] of Object.entries(renewalScenes(loadCertificates(root,resolve(root,'.astro-public/data'))))){
+  if(id in scenes||!scene.title||!scene.help||scene.frames.length<3||scene.frames.length>12)throw Error('Invalid renewal scene '+id);
+  for(const frame of scene.frames)if(!frame.description||!frame.svg||/<\/?(?:script|foreignObject|svg)\b|\bon[a-z]+\s*=|(?:https?:|javascript:)/i.test(frame.svg))throw Error('Invalid renewal frame '+id);
+  scenes[id]=scene;
 }
 const catalogue=JSON.parse(readFileSync(resolve(root,'data/expositions.json'),'utf8'));
 const expected=catalogue.entries.find(row=>row.id==='psc').topics.map(row=>row.figure).filter(Boolean);

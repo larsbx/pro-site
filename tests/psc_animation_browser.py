@@ -85,8 +85,8 @@ def controls_contrast(page):
 
 def examine_frames(page):
     figures = page.locator('figure[data-psc-animation]')
-    expect(figures).to_have_count(13)
-    expect(page.locator('figure[data-psc-ready="true"]')).to_have_count(13)
+    expect(figures).to_have_count(len(FIGURES))
+    expect(page.locator('figure[data-psc-ready="true"]')).to_have_count(len(FIGURES))
     assert set(figures.evaluate_all('nodes=>nodes.map(n=>n.dataset.pscAnimation)')) == FIGURES
     for figure in figures.all():
         name = figure.get_attribute('data-psc-animation')
@@ -261,7 +261,7 @@ def run():
                 page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' and 'PSC animation unavailable' in msg.text else None)
                 page.clock.install()
                 page.goto(base + 'expositions/psc.html')
-                expect(page.locator('.exposition-topic')).to_have_count(15)
+                expect(page.locator('.exposition-topic')).to_have_count(len(ENTRY["topics"]))
                 examine_frames(page)
                 controls_contrast(page)
                 source_links(page)
@@ -272,13 +272,13 @@ def run():
                     first = page.locator('[data-psc-animation="fibonacci"]')
                     first.get_by_role('button', name='Next step:', exact=False).tap()
                     expect(first).to_have_attribute('data-psc-step', '1')
-                print(f'{width}x{height}: all 13 figures, every frame, controls, source anchors, contrast and fit; observer={observer}', flush=True)
+                print(f'{width}x{height}: all {len(FIGURES)} figures, every frame, controls, source anchors, contrast and fit; observer={observer}', flush=True)
                 context.close()
             context = browser.new_context(java_script_enabled=False, viewport={'width': 320, 'height': 740})
             context.route('**/*', route)
             page = context.new_page()
             page.goto(base + 'expositions/psc.html')
-            expect(page.locator('figure[data-psc-animation]')).to_have_count(13)
+            expect(page.locator('figure[data-psc-animation]')).to_have_count(len(FIGURES))
             expect(page.locator('.psc-player')).to_have_count(0)
             for f in page.locator('figure[data-psc-animation]').all():
                 expect(f.locator('.psc-static')).to_be_visible()
@@ -297,7 +297,7 @@ def run():
                 page.on('pageerror', lambda e: errors.append(str(e)))
                 page.clock.install()
                 page.goto((DIST / 'expositions/psc.html').as_uri())
-                expect(page.locator('figure[data-psc-ready="true"]')).to_have_count(13)
+                expect(page.locator('figure[data-psc-ready="true"]')).to_have_count(len(FIGURES))
                 page.locator('[data-psc-animation="fibonacci"]').get_by_role('button', name='Next step:', exact=False).click()
                 expect(page.locator('[data-psc-animation="fibonacci"]')).to_have_attribute('data-psc-step', '1')
                 motion_probe(page, reduced=preference == 'reduce')
