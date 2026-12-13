@@ -270,7 +270,7 @@ def write_pages(data,index,pages,public):
     write("index.html",toc(data,index))
     for exposition in expositions.load():
         assert exposition["project"] in ACTIVE
-        write(expositions.path(exposition),page(exposition["title"],expositions.render(exposition,b,project_path(index,exposition["project"]),has_updates=exposition["project"] in research_updates.validate(data)["sections"]),prefix="../",extra_css=("expositions.css",),reading_class="exposition-main"))
+        write(expositions.path(exposition),page(exposition["title"],expositions.render(exposition,b,project_path(index,exposition["project"]),has_updates=exposition["project"] in research_updates.validate(data)["sections"]),prefix="../",extra_css=("expositions.css",),extra_scripts=("psc-animations.js",),reading_class="exposition-main"))
     for _,_,e in idx.entries(index):
         if e["kind"]!="project":continue
         pid=e["target"];name=project_data(data)[pid]["title"]

@@ -72,7 +72,7 @@ def figure(kind):
         body='<svg class="loop-diagram" viewBox="0 0 320 100" role="img" aria-label="A closed loop with four vertices, alongside successive graph cohomology levels"><path d="M20 20 H80 V80 H20 Z" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><circle cx="20" cy="20" r="5"/><circle cx="80" cy="20" r="5"/><circle cx="80" cy="80" r="5"/><circle cx="20" cy="80" r="5"/></g><text x="105" y="54" font-size="16" fill="currentColor">H¹(G) → H¹(G) → …</text></svg>'
         caption="Schematic example of a graph cycle and the successive levels; not the graph of a specific PSC family."
     else:return ""
-    return '<figure class="exposition-figure">'+body+'<figcaption>'+esc(caption)+'</figcaption></figure>'
+    return '<figure class="exposition-figure" data-psc-animation="'+esc(kind)+'"><div class="psc-static">'+body+'</div><figcaption>'+esc(caption)+'</figcaption></figure>'
 
 def render(e,bundle,project_path,*,has_updates=False):
     topics=[]

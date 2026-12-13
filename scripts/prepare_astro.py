@@ -31,8 +31,10 @@ reading_site.write_pages(data,index,pages,public)
 for dir in ("assets","data","demos"):
     (public/dir).mkdir(parents=True,exist_ok=True)
     for f in (ROOT/dir).iterdir():
-        if f.is_file() and f.suffix in {".js",".css",".svg",".json",".csv",".html",".mp3"} and f.name!="package.json":
+        if f.is_file() and f.suffix in {".js",".css",".svg",".json",".csv",".html",".mp3"} and f.name!="package.json" and not f.name.startswith("psc-scenes-"):
             shutil.copyfile(f,public/dir/f.name)
+# Reviewed PSC scenes become one local classic player (also works from file://).
+subprocess.run(["node",str(ROOT/"scripts/build_psc_animations.mjs"),str(public/"assets/psc-animations.js")],cwd=ROOT,check=True)
 # Explicit byte-bound public research manuscript assets.
 research_papers.stage(public)
 # Stage the exact manifest-bound picture inventory. Never copy arbitrary

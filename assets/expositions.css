@@ -44,3 +44,36 @@
 .exposition-contents{padding-inline-start:1.25rem;margin:.4rem 0 1rem}
 .exposition-contents li{margin:.3rem 0}
 @media(max-width:480px){.exposition-word>span{min-width:1.42rem;height:1.7rem}.iteration-rows>div{gap:.4rem}.exposition-figure{margin-inline:0}.exposition-formula{font-size:1rem}.exposition-matrix td,.exposition-matrix th{padding:.3rem}.eigenvalue-rows>div{grid-template-columns:7rem 1fr}}
+
+/* Exact-state PSC illustrations. One diagram, one toolbar, one explanation.
+   The same green/amber alphabet is used throughout. */
+.psc-player{max-width:40rem;min-width:0;margin-inline:auto;color:var(--reading-ink)}
+.psc-stage{display:grid;place-items:center;min-width:0;padding:.2rem .1rem .3rem;background:var(--surface);border:1px solid var(--line);border-radius:5px}
+.psc-stage svg{display:block;width:100%;height:auto;overflow:visible;font-family:inherit;font-weight:550}
+.psc-stage svg text{font-family:inherit}
+.psc-stage svg .psc-a{fill:#246b56}
+.psc-stage svg .psc-b{fill:#97541b}
+.psc-stage svg .psc-muted{fill:var(--reading-muted)}
+.psc-stage svg .psc-ink{fill:var(--reading-ink)}
+.psc-stage svg .psc-soft{fill:var(--soft)}
+.psc-stage svg .psc-white{fill:white}
+.psc-stage svg .psc-line{stroke:var(--line)}
+.psc-toolbar{display:flex;gap:.35rem;align-items:center;flex-wrap:wrap;margin:.65rem 0 .3rem}
+.psc-control{appearance:none;font:inherit;font-size:.88rem;line-height:1.2;color:var(--reading-ink);border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:.5rem .7rem;min-height:44px;cursor:pointer}
+.psc-control:hover:not(:disabled){background:var(--soft);border-color:var(--reading-muted)}
+.psc-control:disabled{cursor:default;opacity:.46}
+.psc-control.psc-play{min-width:4.8rem;background:var(--reading-link);border-color:var(--reading-link);color:white;font-weight:650}
+.psc-control.psc-play:hover{background:#246b56;color:white}
+.psc-control.psc-help{margin-left:auto;background:transparent;color:var(--reading-link)}
+.psc-control.psc-help[aria-expanded="true"]{background:var(--soft)}
+.psc-progress{display:flex;align-items:center;gap:.75rem;min-height:44px}
+.psc-scrub{flex:1;min-width:0;width:100%;height:44px;accent-color:var(--reading-link);cursor:pointer}
+.psc-count{font-size:.85rem;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--reading-muted)}
+.psc-description{line-height:1.5;font-size:.92rem;min-height:2.7em;margin:.2rem 0 .45rem;color:var(--reading-muted)}
+.psc-notes{font-size:.9rem;line-height:1.55;border-left:3px solid var(--line);padding:.15rem .75rem;color:var(--reading-muted)}
+.psc-notes p{margin:.4rem 0}
+@media(max-width:400px){.psc-control{padding:.48rem .55rem;font-size:.82rem}.psc-control.psc-play{min-width:4.1rem}.psc-toolbar{gap:.25rem}}
+@media print{
+  .psc-player{display:none!important}
+  .exposition-figure[data-psc-ready]>.psc-static[hidden],.exposition-figure[data-psc-ready]>figcaption[hidden]{display:block!important}
+}

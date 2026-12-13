@@ -59,6 +59,9 @@ source; the full directory includes the offline editions.
 
 ## Demonstrations and provenance
 
+- **PSC exposition animations**: thirteen dependency-free, source-scoped
+  [interactive illustrations](docs/psc-exposition-animations.md) from letter
+  replacement to literal overlap, defects and the geometry of the shift.
 - **Literal substitution explorer**: exact finite iterations for the public
   three-letter family, full counts, a bounded visual prefix, and incidence matrix.
   It does not prove the spectral theorem.
