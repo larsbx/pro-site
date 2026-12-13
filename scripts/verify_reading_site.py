@@ -44,7 +44,20 @@ def check(root):
         assert len(class_nodes(d,"exposition-check"))==len(topics)+1
         assert not nodes_with(d,"data-theorem-statement"),"exposition duplicates canonical theorem statements"
         for t,n in zip(exposition["topics"],topics):
-            links=[x.a["href"] for x in d.nodes if x.tag=="a" and n in list(x.parents())]
+            topic_links=[x for x in d.nodes if x.tag=="a" and n in list(x.parents())]
+            links=[x.a["href"] for x in topic_links if any("source-line" in p.classes for p in x.parents())]
+            extras=[x.a["href"] for x in topic_links if not any("source-line" in p.classes for p in x.parents())]
+            if t["figure"]=="renewal-witness":assert "../data/psc-renewal-nonunit.jsonl" in extras
+            elif t["figure"]=="renewal-saturation":assert "../data/psc-renewal-replay.json" in extras
+            elif t["figure"]=="renewal-ranks":
+                assert all("../data/psc-renewal-"+name+".jsonl" in extras for name in ("nonunit","tribonacci","identity"))
+                assert "../data/psc-renewal-replay.json" in extras
+                assert any("/blob/dfc13b113f60560320f0aa0245b216c072be72e2/" in u for u in extras)
+                assert any("/blob/50113f2a02e14edd4bc5a9573eb54ec2651405a9/" in u for u in extras)
+            elif t["id"]=="frontier":
+                assert all(any(u.endswith(suffix) for u in extras) for suffix in ("/issues/44","/issues/46","/pull/722"))
+                assert any("/tree/c563da3cfb34c6d5f92a43ef54308b0029b3ff4e/" in u for u in extras)
+            else:assert not extras,(t["id"],extras)
             assert [u.split("#")[-1] for u in links]==["theorem-T-"+exposition["project"]+"-"+k for k in t["theorems"]]
         assert "general PSC" in d.nodes[-1].text() or "general PSC" in (root/ex.path(exposition)).read_text()
 

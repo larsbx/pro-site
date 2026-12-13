@@ -64,6 +64,10 @@ assert (DIST/"assets/theorems.css").read_bytes()==(ROOT/"assets/theorems.css").r
 assert (DIST/"assets/wake-background.png").is_file()
 # Verify the served gallery and its receipts, not a screenshot placeholder.
 from hashlib import sha256
+renewal_manifest=json.loads((ROOT/"data/psc-renewal-replay.json").read_text())
+assert (DIST/"data/psc-renewal-replay.json").read_bytes()==(ROOT/"data/psc-renewal-replay.json").read_bytes()
+for row in renewal_manifest["specimens"].values():
+    assert sha256((DIST/"data"/row["file"]).read_bytes()).hexdigest()==row["sha256"]
 snapshot_manifest=json.loads((ROOT/"data/atlas-snapshots.json").read_text())
 assert (DIST/"data/atlas-snapshots.json").read_bytes()==(ROOT/"data/atlas-snapshots.json").read_bytes()
 expected_images={r["image"] for r in snapshot_manifest["snapshots"]}

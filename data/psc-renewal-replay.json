@@ -1,0 +1,104 @@
+{
+  "schema": "pro-site-psc-renewal-v1",
+  "oracle": {
+    "revision": "dfc13b113f60560320f0aa0245b216c072be72e2",
+    "blob": "cc977f7aa3da6c9f32e28dc10b1a9841dc4f15b8",
+    "path": "oracles/python/renewal_certificate.py"
+  },
+  "lean_candidate": {
+    "revision": "50113f2a02e14edd4bc5a9573eb54ec2651405a9",
+    "path": "archive/2026-12-13/renewal-effective-enumeration/README.md",
+    "receipt_blob": "10ec196363c26942f82aa5d99a807b1080b51c7b",
+    "status": "local source-matched Lean replay; fresh hosted acceptance pending at consultation"
+  },
+  "specimens": {
+    "identity": {
+      "file": "psc-renewal-identity.jsonl",
+      "sha256": "49be3d7723871ec562d496ab64d94d9d8271a89240dbfe2e9c15a95d77e61251",
+      "sigma": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "summary": {
+        "cut_count": 0,
+        "edge_count": 6,
+        "longest_state": 0,
+        "max_coincidence_depth": -1,
+        "max_discovery_depth": 0,
+        "max_first_return_length": 2,
+        "nonproductive_count": 6,
+        "ordered_expansion_units": 12,
+        "ordered_state_count": 6,
+        "record": "summary"
+      }
+    },
+    "nonunit": {
+      "file": "psc-renewal-nonunit.jsonl",
+      "sha256": "cb022348b210a4db0e2a46b4c5a3c97bd8f38ab3bed947b75a88d03d0344b325",
+      "sigma": [
+        [
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "summary": {
+        "cut_count": 844,
+        "edge_count": 978,
+        "longest_state": 92,
+        "max_coincidence_depth": 2,
+        "max_discovery_depth": 10,
+        "max_first_return_length": 53,
+        "nonproductive_count": 0,
+        "ordered_expansion_units": 5764,
+        "ordered_state_count": 136,
+        "record": "summary"
+      }
+    },
+    "tribonacci": {
+      "file": "psc-renewal-tribonacci.jsonl",
+      "sha256": "b8b634933a3747aaf7011cbd309b693d2dd43ef10a09a2a37fc6e538824047e1",
+      "sigma": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0
+        ]
+      ],
+      "summary": {
+        "cut_count": 14,
+        "edge_count": 24,
+        "longest_state": 9,
+        "max_coincidence_depth": 1,
+        "max_discovery_depth": 2,
+        "max_first_return_length": 4,
+        "nonproductive_count": 0,
+        "ordered_expansion_units": 44,
+        "ordered_state_count": 11,
+        "record": "summary"
+      }
+    }
+  }
+}

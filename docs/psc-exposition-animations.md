@@ -42,3 +42,58 @@ python3 scripts/verify_reading_site.py dist
 ```
 
 Review source: pro-site main `5a8aa771a471cfc78910047b172c2a2d68b5bdea`. PSC research main inspected at `65dad75a16c671f50be65e17d4c394611da0d524`; the canonical theorem catalogue retains its own independent source pins.
+
+## Certificate-backed closure trace (December 12, 2026)
+
+The five additional scenes use one literal nonunit substitution throughout:
+`0 → 1, 1 → 0112, 2 → 001` (the determinant-two family at k=2).
+
+- **Exact arithmetic:** integer column counts, determinant 2, positive third power, rational-root tests, cubic discriminant −268 and signs at 2 and 3 prove it is primitive irreducible Pisot. The other conjugates have squared modulus 2/β < 1; no numerical rendering is used to decide that.
+- **Literal witness:** actual ordered seed (20,02) discovers (001,100). The latter reaches (110,011) and then (1,1), along child occurrences 0 and 1; the frames replay the associated full cut rows and exact half-open spans. Word spacing is ordinal, not geometric tile length.
+- **Renewal finiteness:** 136 ordered states are discovered in 10 strict rounds; the next round checks all 978 literal occurrences and yields no new states. State deduplication never deduplicates literal child occurrences. The longest track in this specimen has 53 letters.
+- **Productivity:** reverse BFS certifies every state's least selected coincidence distance (maximum 2). Compare the separately replayed 11-state Tribonacci graph and finite nonproductive six-state identity graph. Finite closure does not imply a hit, and a selected hit is not inevitability.
+- **Two-step contraction:** a fresh finite calculation checks all 134 nonterminal rows with occurrence multiplicity. The least lost-letter count divided by three times the inflated letter count is 1/75. With exact Perron lengths (1, β, 1+2/β) in [1,3), the retained normalized mass is at most 74/75 per two steps. This is an exact balanced-pair mass bound, not the upstream strict geometric-packet theorem.
+
+The learner can download the complete generated JSONL certificates; the pinned
+oracle, three SHA-256 fixture receipts and upstream local Lean replay source are
+recorded in `data/psc-renewal-replay.json`. The vendored oracle is the exact
+public blob `cc977f7aa3da6c9f32e28dc10b1a9841dc4f15b8` at
+`dfc13b113f60560320f0aa0245b216c072be72e2` (PSC #718); it generates and
+replays each certificate during site preparation. The site-side independent
+JavaScript verifier reconstructs every ordered literal row, zero-return span,
+prefix-defect path, six roots, orientation coverage, reachability and least
+ranks. The pinned Python oracle checks the additional schema and cut-address
+fields. This is an oracle-generated finite certificate, not an execution of
+the Mojo producer or a fresh Lean proof. The source-pinned #725 local Lean
+controls agree on the complete sets and the least discovery ranks; fresh
+hosted native replay remains a separate acceptance obligation.
+
+The proof narrative now explicitly distinguishes the accepted external
+Liu–Liu/PaperLib stationary theorem (#711), the extracted positive-rank
+small-cycle/common-descendant argument and native ternary G1 candidate
+(#717/#722), and the exact finite witness extraction programme (#46).
+Full native hull/action/measure correspondence is separate. Neither a
+productive example nor a passing site build upgrades a mathematical claim.
+
+Verification: `npm test` exercises independent graph and arithmetic checks
+and adversarial omission, repeated edge, forged rank/span/orientation controls.
+The ordinary browser gate now covers 18 players and every state on desktop
+and mobile, including no-JS fallback, keyboard and touch, reduced motion,
+file:// and no external requests. Static alternatives contain the exact
+arithmetic, selected path and complete summary. The rest of the entry's
+source-scoped foundational animations remain unchanged.
+
+Reproduction (offline after installing dependencies):
+
+```sh
+python3 scripts/prepare_psc_certificates.py
+python3 scripts/prepare_psc_certificates.py --check
+node --test tests/psc-renewal.test.mjs
+npm run build
+python3 tests/psc_animation_browser.py
+```
+
+The hosted element editor permits annotations on the closure trace and
+verification boundary, but cannot alter the certificate facts, source links,
+or theorem/native status without a reviewed source change. Worker acceptance
+checks the exact downloadable certificate hashes and these protected elements.

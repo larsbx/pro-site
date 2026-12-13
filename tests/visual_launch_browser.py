@@ -2,10 +2,11 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
-import os,threading
+import os,threading,json
 from playwright.sync_api import sync_playwright,expect
 
 ROOT=Path(__file__).resolve().parents[1]
+PSC_TOPICS=len(next(e for e in json.loads((ROOT/"data/expositions.json").read_text())["entries"] if e["id"]=="psc")["topics"])
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
     def handle(self):
@@ -64,7 +65,7 @@ def run():
                 expect(page.locator('#expositions > ul > li')).to_have_count(1)
                 page.locator('#exposition-psc > a').click()
                 expect(page.locator('h1')).to_have_text('Pisot substitutions: from words to spectrum')
-                expect(page.locator('.exposition-topic')).to_have_count(15)
+                expect(page.locator('.exposition-topic')).to_have_count(PSC_TOPICS)
                 question=page.locator('#substitution summary')
                 question.focus();question.press('Enter')
                 expect(page.locator('#substitution details')).to_have_attribute('open','')
@@ -113,7 +114,7 @@ def run():
             page=ctx.new_page();page.goto(base)
             expect(page.locator('h1')).to_have_text(['Expositions','Formalized Islamic Sciences','Mathematics','Pedagogy'])
             page.locator('#exposition-psc > a').click()
-            expect(page.locator('.exposition-topic')).to_have_count(15)
+            expect(page.locator('.exposition-topic')).to_have_count(PSC_TOPICS)
             page.locator('#substitution summary').click()
             expect(page.locator('#substitution details p')).to_contain_text('abaababaabaab')
             page.goto(base)

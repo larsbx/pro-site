@@ -5,7 +5,7 @@ import exposition as editorial
 import theorems as th
 
 ROOT=Path(__file__).resolve().parents[1]
-FIGURES={"","fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop"}
+FIGURES={"","fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop","renewal-arithmetic","renewal-witness","renewal-saturation","renewal-ranks","renewal-mass"}
 def esc(x):return html.escape(str(x),quote=True)
 def load():
     data=json.loads((ROOT/"data/expositions.json").read_text())
@@ -71,8 +71,46 @@ def figure(kind):
     elif kind=="loop":
         body='<svg class="loop-diagram" viewBox="0 0 320 100" role="img" aria-label="A closed loop with four vertices, alongside successive graph cohomology levels"><path d="M20 20 H80 V80 H20 Z" fill="none" stroke="currentColor" stroke-width="3"/><g fill="currentColor"><circle cx="20" cy="20" r="5"/><circle cx="80" cy="20" r="5"/><circle cx="80" cy="80" r="5"/><circle cx="20" cy="80" r="5"/></g><text x="105" y="54" font-size="16" fill="currentColor">H¹(G) → H¹(G) → …</text></svg>'
         caption="Schematic example of a graph cycle and the successive levels; not the graph of a specific PSC family."
+    elif kind=="renewal-arithmetic":
+        body='<table class="exposition-matrix"><caption>Exact nonunit arithmetic for 1 / 0112 / 001</caption><tbody><tr><th scope="row">Determinant</th><td>2</td></tr><tr><th scope="row">Cubic discriminant</th><td>−268</td></tr><tr><th scope="row">Root interval</th><td>2 &lt; β &lt; 3</td></tr><tr><th scope="row">Conjugate squared modulus</th><td>2/β &lt; 1</td></tr></tbody></table>'
+        caption="Exact integer input certificate. The animated sequence includes the positive matrix power and rational root checks."
+    elif kind=="renewal-witness":
+        body='<div class="graph-example"><p><span>(20, 02)</span> → <span>(001, 100)</span></p><p>Literal discovery, then selected decreasing ranks</p><p><span>(001, 100)</span> → <span>(110, 011)</span> → <strong>(1, 1)</strong></p><p>2 → 1 → 0</p></div>'
+        caption="Exact ordered certificate path. Selected child ordinals and half-open spans: 0 at [0,3), 0 at [0,3), 1 at [2,3). The animated frames display the full zero-return cuts; word spacing is ordinal."
+    elif kind=="renewal-saturation":
+        body='<table class="exposition-matrix"><caption>Exact closure for 1 / 0112 / 001</caption><tbody><tr><th scope="row">Ordered seeds</th><td>6</td></tr><tr><th scope="row">Discovery rounds</th><td>10</td></tr><tr><th scope="row">Ordered states</th><td>136</td></tr><tr><th scope="row">Literal edges</th><td>978</td></tr><tr><th scope="row">Longest track</th><td>53 letters</td></tr></tbody></table>'
+        caption="After 10 discovery rounds, checking every row adds no state. Terminal coincidence rows are empty."
+    elif kind=="renewal-ranks":
+        body='<table class="exposition-matrix"><caption>Complete ordered terminal carriers</caption><thead><tr><th scope="col">Rule</th><th scope="col">States</th><th scope="col">Max. least hit</th></tr></thead><tbody><tr><th scope="row">Nonunit</th><td>136</td><td>2</td></tr><tr><th scope="row">Tribonacci</th><td>11</td><td>1</td></tr><tr><th scope="row">Identity</th><td>6</td><td>None</td></tr></tbody></table>'
+        caption="The exact identity certificate has six self-loops and no singleton coincidence; finite does not mean productive."
+    elif kind=="renewal-mass":
+        body='<table class="exposition-matrix"><caption>Two-step populations at state 7 (001, 100)</caption><tbody><tr><th scope="row">Full</th><td>(6, 10, 4)</td></tr><tr><th scope="row">Retained</th><td>(5, 8, 4)</td></tr><tr><th scope="row">Lost</th><td>(1, 2, 0)</td></tr></tbody></table>'
+        caption="All 134 nonterminal rows satisfy the exact rational loss bound 1/75, so a two-step length-weighted retained fraction is at most 74/75. The bound uses the complete literal graph with multiplicities."
     else:return ""
     return '<figure class="exposition-figure" data-psc-animation="'+esc(kind)+'"><div class="psc-static">'+body+'</div><figcaption>'+esc(caption)+'</figcaption></figure>'
+
+def renewal_sources(kind):
+    repo="https://github.com/larsbx/pisot-substitution-conjecture-research"
+    pinned=repo+"/blob/17a355f2ecebfda199a3eb16ef2b087bab74bec9/docs/psc-native-g1-correspondence-2026-12-12.md"
+    oracle=repo+"/blob/dfc13b113f60560320f0aa0245b216c072be72e2/oracles/python/renewal_certificate.py"
+    native=repo+"/blob/50113f2a02e14edd4bc5a9573eb54ec2651405a9/archive/2026-12-13/renewal-effective-enumeration/README.md"
+    if kind=="renewal-arithmetic":return '<p class="scope">Exact specimen arithmetic; the pinned family theorem has its own verification record below.</p>'
+    if kind=="renewal-witness":return f'<p class="scope">Exact finite witness · <a href="../data/psc-renewal-nonunit.jsonl" download>Complete literal certificate (JSONL)</a></p>'
+    if kind=="renewal-saturation":return '<p class="scope">Exact finite closure · <a href="../data/psc-renewal-replay.json">Source pins and SHA-256 receipts</a></p>'
+    if kind=="renewal-mass":return '<p class="scope">Exact finite balanced-pair inequality, derived from the downloaded nonunit certificate; not a new general geometric-packet result.</p>'
+    if kind=="renewal-ranks":
+        files=("nonunit","tribonacci","identity")
+        downloads=" · ".join(f'<a href="../data/psc-renewal-{name}.jsonl" download>{name.capitalize()} certificate (JSONL)</a>' for name in files)
+        return f'<p class="scope"><strong>Finite exact replay.</strong> {downloads} · <a href="../data/psc-renewal-replay.json">Source pins and SHA-256 receipts</a></p><p class="scope">Generated with the <a href="{oracle}">pinned research oracle</a> and independently checked here against all literal rows and ranks. The <a href="{native}">native Lean enumeration candidate</a> recorded local source-matched replay; fresh hosted acceptance remains separate. <a href="{pinned}">General G1 candidate and scope</a>.</p>'
+    return ""
+
+def closure_sources():
+    repo="https://github.com/larsbx/pisot-substitution-conjecture-research"
+    return (
+        '<p class="scope">Proof distinction: the external proof excludes persistent disjoint parents at rank greater than one. The extracted small-cycle argument only needs positive rank; it uses the actual history and separation hypotheses to obtain common positioned descendants by growth comparison. The native path then transports this ingredient, not the conclusion about spectrum.</p>'
+        f'<p class="scope"><a href="https://github.com/google-deepmind/formal-papers/tree/c563da3cfb34c6d5f92a43ef54308b0029b3ff4e/PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution">Pinned Liu–Liu / PaperLib proof</a> · <a href="{repo}/issues/44">Live native G1 correspondence</a> · <a href="{repo}/pull/722">Replay repair</a> · <a href="{repo}/issues/46">Constructive certificates</a></p>'
+        '<p class="scope">Status snapshot: December 12, 2026. The external theorem is accepted as an imported result; the #717/#722 general native endpoint is merged but not yet accepted by the complete cross-source Lean replay. A finite certificate replay never promotes that status.</p>'
+    )
 
 def render(e,bundle,project_path,*,has_updates=False):
     topics=[]
@@ -85,7 +123,9 @@ def render(e,bundle,project_path,*,has_updates=False):
             refs.append(f'<a href="../{esc(project_path)}#{esc(th.anchor(row))}">{esc(row["title"])}</a>')
         formula=f'<p class="exposition-formula">{esc(t["formula"])}</p>' if t["formula"] else ""
         cite='<p class="source-line"><strong>Research and exact scope:</strong> '+' · '.join(refs)+'</p>' if refs else ""
-        topics.append(f'<section id="{esc(t["id"])}" class="exposition-topic"><h2>{esc(t["title"])}</h2><p>{esc(t["lead"])}</p>{figure(t["figure"])}<p>{esc(t["definition"])}</p>{formula}<details class="exposition-check"><summary>{esc(t["question"])}</summary><p>{esc(t["answer"])}</p></details>{cite}</section>')
+        boundary=closure_sources() if t["id"]=="frontier" else ""
+        protected=' data-psc-proof-boundary="true"' if t["figure"].startswith("renewal-") or t["id"]=="frontier" else ""
+        topics.append(f'<section id="{esc(t["id"])}" class="exposition-topic"{protected}><h2>{esc(t["title"])}</h2><p>{esc(t["lead"])}</p>{figure(t["figure"])}{renewal_sources(t["figure"])}<p>{esc(t["definition"])}</p>{formula}<details class="exposition-check"><summary>{esc(t["question"])}</summary><p>{esc(t["answer"])}</p></details>{cite}{boundary}</section>')
     toc='<ol class="exposition-contents">'+''.join(f'<li><a href="#{esc(t["id"])}">{esc(t["title"])}</a></li>' for t in e["topics"])+'</ol>'
     latest=f'<p><a href="../{esc(project_path)}#project-updates">Latest research developments</a></p>' if has_updates else ""
-    return f'<article id="exposition-{esc(e["id"])}"><header class="subject-header"><h1>{esc(e["title"])}</h1><p class="main-result">{esc(e["description"])}</p><p class="scope">{esc(e["audience"])}</p><p><a href="../{esc(project_path)}">Research programme and exact theorem statements</a></p>{latest}</header><details class="exposition-check"><summary>Contents</summary>{toc}</details>{"".join(topics)}<p class="scope">The examples motivate the definitions. They establish neither the general PSC nor any new formalization. Research links retain the precise hypotheses and evidence boundaries of the canonical PSC record.</p></article>'
+    return f'<article id="exposition-{esc(e["id"])}"><header class="subject-header" data-psc-proof-boundary="true"><h1>{esc(e["title"])}</h1><p class="main-result">{esc(e["description"])}</p><p class="scope">{esc(e["audience"])}</p><p><a href="../{esc(project_path)}">Research programme and exact theorem statements</a></p>{latest}<p><a href="#nonunit-arithmetic">Follow the certificate-backed closure trace</a> · <a href="#frontier">Imported proof and native verification</a></p></header><details class="exposition-check"><summary>Contents</summary>{toc}</details>{"".join(topics)}<p class="scope">The exact finite certificates establish their literal graph facts; the foundational sketches motivate definitions. Neither establishes the general PSC or a new native formalization. Research links retain the precise hypotheses and evidence boundaries of the canonical PSC record.</p></article>'
