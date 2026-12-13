@@ -191,8 +191,14 @@ def transport(page, observer=True):
     visible_bounds(page)
 
 
-def motion_probe(page):
-    """Authored eigenvector correspondences interpolate only while playing."""
+def motion_probe(page, reduced):
+    """Authored eigenvector correspondences interpolate only in normal motion.
+
+    Each page starts with its media preference already set. A mid-probe media
+    change queues a preference-change event which intentionally pauses the
+    player, so it would race an immediate Play click.
+    """
+    assert page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches") == reduced
     figure = page.locator('[data-psc-animation="eigenvalues"]')
     slider = figure.get_by_role('slider')
     arrow = figure.locator('[data-motion="eigen-coordinate-0"]')
@@ -210,18 +216,18 @@ def motion_probe(page):
     figure.get_by_role('button', name='Play', exact=True).evaluate('el=>el.click()')
     page.clock.run_for(1510)
     expect(figure).to_have_attribute('data-psc-step', '1')
-    intermediate = x2()
-    assert start <= intermediate < target, (start, intermediate, target)
-    page.clock.run_for(400)
-    assert x2() == target, (x2(), target)
+    if reduced:
+        assert x2() == target, 'reduced motion must jump directly to the exact frame'
+    else:
+        intermediate = x2()
+        assert start <= intermediate < target, (start, intermediate, target)
+        page.clock.run_for(400)
+        assert x2() == target, (x2(), target)
     figure.get_by_role('button', name='Pause', exact=True).evaluate('el=>el.click()')
-    set_step(0)
-    page.emulate_media(reduced_motion='reduce')
-    figure.get_by_role('button', name='Play', exact=True).evaluate('el=>el.click()')
-    page.clock.run_for(1510)
+    expect(figure.get_by_role('button', name='Play', exact=True)).to_be_visible()
+    page.clock.run_for(1800)
     expect(figure).to_have_attribute('data-psc-step', '1')
-    assert x2() == target, 'reduced motion must jump directly to the exact frame'
-    figure.get_by_role('button', name='Pause', exact=True).evaluate('el=>el.click()')
+    assert x2() == target, 'pause must retain the final geometry of the current state'
 
 
 def run():
@@ -283,18 +289,19 @@ def run():
             visible_bounds(page)
             context.close()
             # The player is a classic, local script; file:// remains usable.
-            context = browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='no-preference')
-            context.add_init_script('window.IntersectionObserver=undefined')
-            context.route('**/*', route)
-            page = context.new_page()
-            page.on('pageerror', lambda e: errors.append(str(e)))
-            page.clock.install()
-            page.goto((DIST / 'expositions/psc.html').as_uri())
-            expect(page.locator('figure[data-psc-ready="true"]')).to_have_count(13)
-            page.locator('[data-psc-animation="fibonacci"]').get_by_role('button', name='Next step:', exact=False).click()
-            expect(page.locator('[data-psc-animation="fibonacci"]')).to_have_attribute('data-psc-step', '1')
-            motion_probe(page)
-            context.close()
+            for preference in ('no-preference', 'reduce'):
+                context = browser.new_context(viewport={'width': 390, 'height': 844}, reduced_motion=preference)
+                context.add_init_script('window.IntersectionObserver=undefined')
+                context.route('**/*', route)
+                page = context.new_page()
+                page.on('pageerror', lambda e: errors.append(str(e)))
+                page.clock.install()
+                page.goto((DIST / 'expositions/psc.html').as_uri())
+                expect(page.locator('figure[data-psc-ready="true"]')).to_have_count(13)
+                page.locator('[data-psc-animation="fibonacci"]').get_by_role('button', name='Next step:', exact=False).click()
+                expect(page.locator('[data-psc-animation="fibonacci"]')).to_have_attribute('data-psc-step', '1')
+                motion_probe(page, reduced=preference == 'reduce')
+                context.close()
             browser.close()
     finally:
         server.shutdown()
