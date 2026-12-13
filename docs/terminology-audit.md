@@ -8,7 +8,7 @@ Portfolio records (including evidence/source prose, the tangle taxonomy and its 
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-2674 source units across 49 projects, 10 demonstrations and 143 original help topics. 301 glossary entries: 282 uniquely matched, 19 supporting/background.
+2677 source units across 49 projects, 10 demonstrations and 144 original help topics. 301 glossary entries: 282 uniquely matched, 19 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
@@ -37,7 +37,7 @@ Counts are distinct matched entries per project context; a shared entry can occu
 | estate | 10 | 8 | 2 | 3 | 0 | 23 |
 | workflo | 5 | 3 | 3 | 4 | 0 | 15 |
 | hawala | 9 | 5 | 2 | 3 | 0 | 19 |
-| math-vizops | 36 | 14 | 11 | 6 | 0 | 67 |
+| math-vizops | 37 | 14 | 11 | 7 | 0 | 69 |
 | arithmetic-bicycle | 3 | 0 | 1 | 1 | 0 | 5 |
 | golden-normality | 1 | 1 | 1 | 1 | 0 | 4 |
 | pisot-vijayaraghavan | 2 | 0 | 1 | 1 | 0 | 4 |
@@ -251,5 +251,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `f85b9fc1fbcd959663023a01b58818320d47c7f0fe16a9203304032eb3c0159d`
+Corpus digest: `f71eaa61a584d8f04374c5256f56229bef5bb8a2c3972ac93a800a42bb6fd929`
 Glossary digest: `dc1f2369f0caec1bff0f1be98d71cc51c46874bc03e8d148fe2b2ed314309db6`

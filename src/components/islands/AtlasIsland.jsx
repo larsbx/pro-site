@@ -1,3 +1,4 @@
+import StructureCertificates from "./StructureCertificates.jsx";
 import {useMemo, useState} from "preact/hooks";
 import data from "../../generated/atlas-data.json";
 import numericRaster from "../../generated/atlas-raster.png?inline";
@@ -370,6 +371,7 @@ export default function AtlasIsland() {
         <span><b>{data.display.components.length}</b> components</span>
         <span><b>{data.exact.graphs.length}</b> graphs</span><Help topic="atlas-header"/></div>
     </header>
+    <StructureCertificates chooseEntry={chooseEntry}/>
     <div class="atlas-top-select">
       <HelpField topic="atlas-source-row"><label class="atlas-label">Inspect source row
         <select {...describe("atlas-source-row")} aria-label="Inspect source row" value={selection ?? ""} onChange={e=>chooseEntry(e.currentTarget.value)}>

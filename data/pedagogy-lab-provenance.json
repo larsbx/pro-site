@@ -3,7 +3,7 @@
   "adaptation": "Presentation-only notebook theme, contextual journal, pedagogical help and embedded terminology; original scripts and model bytes retained.",
   "original_manifest": "data/demo-provenance.json",
   "component_inputs": {
-    "assets/pedagogy.json": "8f64a66c044cb88a88bbb0a5792212989f0fed2a5df44b2712b4016e547f521d",
+    "assets/pedagogy.json": "5ccad5c06de00fbf8d89264d258e7250df8313ecdde7bdc054d8dff76cf4489a",
     "assets/pedagogy.js": "398c642f94fbc15b8edc7afb1e740f0ff3d82cb89d0dab335893ae8bd8490869",
     "assets/pedagogy.css": "087487294ce98a9bf804b70846bba9b4e340af9888cf1b8229e5ec2f49461990",
     "assets/fold-theme.css": "7695456b2f919d77fe92ff5c0db3a12e3213ec21ec1dd2b90727da2dcad8b6ef",

@@ -738,5 +738,10 @@
     "title": "Lean formalization and evidence",
     "what": "Open the recorded Lean declarations and proof bodies, or an explicit explanation of missing or only related formalization. Source links show the exact revision and lines. Expand the inline evidence below the theorem; collapse it when finished.",
     "why": "Readable mathematics and formal source are complementary. A pinned source excerpt is not a new kernel replay, and a related lemma is not a proof of a broader theorem."
+  },
+  "atlas-certificates": {
+    "title": "Structure certificate coverage",
+    "what": "Select a named structure to compare its numerical snapshot with the exact finite predicates replayed at the pinned companion revision. Pending means no accepted witness is attached here.",
+    "why": "Predict which predicates a picture can establish, then inspect the finite payload. A centre factor or address orbit does not identify a landing point, and a finite cascade does not certify its limit."
   }
 }
