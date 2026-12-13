@@ -99,7 +99,7 @@ function ranks(g,heading){
   const bins=[...counts.entries()].sort((a,b)=>a[0]-b[0]);
   for(const [j,[rank,count]] of bins.entries()){
     const y=57+j*52;
-    svg+=text(14,y,rank<0?'No path':'Rank '+rank,17)+text(390,y,count+' states',16);
+    svg+=text(14,y,rank<0?'No path':'Rank '+rank,17)+text(466,y,count+' states',16,'text-anchor="end"');
     svg+=rect(14,y+9,452,13,'currentColor','opacity=".09"')+
       rect(14,y+9,452*count/g.states.length,13,rank<0?'#97541b':'#246b56');
   }
