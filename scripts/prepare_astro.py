@@ -11,6 +11,7 @@ import reading_site
 import isnad_surfaces
 
 ROOT=Path(__file__).resolve().parent.parent
+subprocess.run([sys.executable,str(ROOT/"scripts/prepare_structure_coverage.py"),"--check"],cwd=ROOT,check=True)
 # Reproduce the pinned TeX compiler output before staging HTML. The separate
 # static Python builder consumes the already-reviewed MathML without Node.
 subprocess.run(["node",str(ROOT/"scripts/render_theorem_math.mjs"),"--check"],cwd=ROOT,check=True)

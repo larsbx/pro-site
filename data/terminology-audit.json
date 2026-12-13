@@ -3,15 +3,15 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "f85b9fc1fbcd959663023a01b58818320d47c7f0fe16a9203304032eb3c0159d",
+  "corpus_sha256": "f71eaa61a584d8f04374c5256f56229bef5bb8a2c3972ac93a800a42bb6fd929",
   "glossary_sha256": "dc1f2369f0caec1bff0f1be98d71cc51c46874bc03e8d148fe2b2ed314309db6",
   "scope": "Portfolio records (including evidence/source prose, the tangle taxonomy and its reviewed argument guides), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
   "counts": {
     "projects": 49,
     "demos": 10,
-    "help_topics": 143,
-    "source_units": 2674,
+    "help_topics": 144,
+    "source_units": 2677,
     "entries": 301,
     "observed": 282,
     "background": 19,
@@ -110,8 +110,8 @@
       "specialized": 5
     },
     "math-vizops": {
-      "external": 6,
-      "field": 36,
+      "external": 7,
+      "field": 37,
       "project": 11,
       "specialized": 14
     },
@@ -784,6 +784,7 @@
       "finite-certificate",
       "finite-search",
       "gate",
+      "git-object",
       "graph",
       "half-width",
       "hash-digest",
@@ -833,7 +834,8 @@
       "torus",
       "tuning",
       "vendoring",
-      "wake"
+      "wake",
+      "witness"
     ],
     "arithmetic-bicycle": [
       "counterexample",
@@ -3266,8 +3268,8 @@
       ]
     },
     "finite-certificate": {
-      "units": 66,
-      "occurrences": 67,
+      "units": 67,
+      "occurrences": 68,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -3735,13 +3737,14 @@
       ]
     },
     "git-object": {
-      "units": 20,
-      "occurrences": 20,
+      "units": 21,
+      "occurrences": 21,
       "projects": [
         "fujimoto",
         "isnad-graph",
         "mandelbrot",
         "math-homelab",
+        "math-vizops",
         "pisot",
         "the-bridge",
         "workflo"
@@ -4464,8 +4467,8 @@
       ]
     },
     "landing": {
-      "units": 11,
-      "occurrences": 11,
+      "units": 12,
+      "occurrences": 12,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -5236,8 +5239,8 @@
       ]
     },
     "numerical": {
-      "units": 79,
-      "occurrences": 86,
+      "units": 80,
+      "occurrences": 87,
       "projects": [
         "bulb-ford",
         "finite-kernels",
@@ -5386,8 +5389,8 @@
       ]
     },
     "orbit": {
-      "units": 82,
-      "occurrences": 91,
+      "units": 83,
+      "occurrences": 92,
       "projects": [
         "finite-kernels",
         "mandelbrot",
@@ -8395,8 +8398,8 @@
       ]
     },
     "vendoring": {
-      "units": 24,
-      "occurrences": 24,
+      "units": 25,
+      "occurrences": 25,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -8495,12 +8498,13 @@
       ]
     },
     "witness": {
-      "units": 32,
-      "occurrences": 33,
+      "units": 33,
+      "occurrences": 34,
       "projects": [
         "cartesian-support-rank",
         "fujimoto",
         "mandelbrot",
+        "math-vizops",
         "pisot",
         "s-adic-pisot",
         "tiling",
