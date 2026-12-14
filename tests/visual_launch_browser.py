@@ -76,7 +76,7 @@ def run():
                 page.get_by_role('link',name='Latest research developments',exact=True).click()
                 expect(page.locator('#project-updates')).to_be_visible()
                 expect(page.locator('[data-research-update]')).to_have_count(7)
-                expect(page.locator('#project-updates')).to_contain_text('separate quantitative route')
+                expect(page.locator('#project-updates')).to_contain_text('merged, not yet replayed')
                 expect(page.locator('[data-theorem-statement]')).to_have_count(18)
                 page.get_by_role('link',name='Exposition: Pisot substitutions: from words to spectrum',exact=True).click()
                 expect(page.locator('#exposition-psc')).to_have_count(1)
@@ -85,7 +85,7 @@ def run():
                 page.get_by_role('link',name='Exposition: Pisot substitutions: from words to spectrum',exact=True).click()
                 expect(page.locator('#exposition-psc')).to_have_count(1)
                 fitted()
-                for pid,count in [('fujimoto',2),('langlands',2),('s-adic-pisot',4),('school-ops',1)]:
+                for pid,count in [('fujimoto',2),('langlands',2),('s-adic-pisot',5),('school-ops',1)]:
                     page.goto(base)
                     page.locator('#project-'+pid+' > a').click()
                     expect(page.locator('#project-updates')).to_be_visible()

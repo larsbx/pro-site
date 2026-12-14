@@ -40,6 +40,8 @@ a focused search, which is not evidence of priority.
 Compared pinned or last observed revision with the default branch on
 2026-12-14. These are **observations, not reviewed content**; each needs a
 source-bound research-update review before the site changes.
+The PSC and S-adic rows were reviewed the same day; see
+[the PSC and S-adic source review](research-update-2026-12-14.md).
 
 | Programme | Site baseline | Upstream head | Commits ahead of site baseline | Unreviewed since |
 | --- | --- | --- | --- | --- |

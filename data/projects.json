@@ -337,6 +337,74 @@
             "finite-contraction",
             "field-binding"
           ]
+        },
+        {
+          "title": "Quantitative route reaches balanced words and C4 rank one",
+          "kind": "receipt",
+          "text": "Merged #716 takes the uniform Best–Peres swap estimate as an explicit hypothesis and extends it from adjacent swaps to arbitrary balanced literal words and positive-interior integral packets. It excludes child-closed sets of noncoincident balanced blocks and gives coincidence rank one for the native compatible-history factor. The dedicated replay passed at the observed main head. This is an archive continuation, not proof-bank promotion, general H4 or nonstationary PSC.",
+          "sources": [
+            "c4-quant",
+            "c4-quant-replay"
+          ]
+        },
+        {
+          "title": "Best–Peres source metric bound to native termination",
+          "kind": "receipt",
+          "text": "Merged #720 identifies the pinned Best–Peres word, tag, longest-common-subsequence and aligned-metric definitions with the native ones, and concludes literal balanced-pair termination with coincidence for a fixed irreducible balanced block. The aligned estimate remains an explicit proposition carrying four literature inputs, and the two sides are separate kernel checks at different Lean versions. #719 repaired the field-binding proof term. The dedicated replay passed at the observed main head.",
+          "sources": [
+            "bp-source-binding",
+            "bp-source-replay"
+          ]
+        },
+        {
+          "title": "Native G1 from PaperLib: merged, not yet replayed",
+          "kind": "open",
+          "text": "Merged #717 proposes a direct route from PaperLib's common-descendant statement to finiteness of the ordered balanced-pair carrier for primitive irreducible ternary Pisot substitutions, including nonunits. It was merged before its required Lean 4.36 cross-source replay; repairs #722, #727 and #730 followed. At review no run of that replay had succeeded, and repair #733 was open. It remains a candidate.",
+          "sources": [
+            "g1-native",
+            "g1-native-pr",
+            "g1-repair-pr"
+          ]
+        },
+        {
+          "title": "PaperLib chain and higher-moment crosswalk",
+          "kind": "draft",
+          "text": "#729 maps PaperLib word chains to native ordered reductions and first moments; #731 extends the dictionary to prefix moments of degrees three to five and excludes growth of complete literal strict carriers. Both were merged before their dedicated replays passed, and #732 corrects #731's source pin. Neither changes a canonical claim status.",
+          "sources": [
+            "paperlib-intermediate",
+            "paperlib-higher",
+            "higher-pin-pr"
+          ]
+        },
+        {
+          "title": "Ordered renewal certificates",
+          "kind": "certificate",
+          "text": "#718 exports ordered renewal certificates for literal ternary substitutions whose first-return graph is completely explored, and retains a 48,020-letter first-return witness. #728 reflects the exact root bracket and literal packet premises into the renewal bounds in Lean. Both dedicated replays passed at their PR heads. Complete finite enumeration and universal termination remain open under #46.",
+          "sources": [
+            "renewal-cert",
+            "renewal-replay",
+            "renewal-premises",
+            "renewal-premise-replay"
+          ]
+        },
+        {
+          "title": "Main checks at the observed head",
+          "kind": "check",
+          "text": "At the observed head the main research workflow failed: a data-integrity test rejected the checksum file of the renewal evidence packet, and the Lean proof-bank job was cancelled when its runner shut down. The C4 quantitative and Best–Peres replays succeeded on the same head.",
+          "sources": [
+            "main-checks-1214",
+            "c4-quant-replay",
+            "bp-source-replay"
+          ]
+        },
+        {
+          "title": "Obligations after the stationary import",
+          "kind": "open",
+          "text": "The obligation register now puts acceptance of the native G1 replay first, then native correspondence, the quantitative source bridge and complete constructive certification under #46. #715 groups the successor questions into six programmes with entry gates and keeps the existing S-adic repository. Consolidating thirteen trackers into seven adds no theorem.",
+          "sources": [
+            "post-stationary-1214",
+            "successor-register"
+          ]
         }
       ],
       "boundary": "The stationary theorem is imported, not a native universal proof. Native hull and measure correspondence, constructive witness extraction, general C4/H4 and nonstationary transfer retain their own hypotheses and gates. Independent human validation remains pending.",
@@ -707,6 +775,159 @@
           "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
           "note": "Conditional reflection; serialized-certificate correspondence remains.",
           "blob_sha": "1552d9bef9ccff3eeec0b0c6ea1ca0792476e9f8"
+        },
+        {
+          "id": "c4-quant",
+          "kind": "proof",
+          "label": "C4 and BH through the reversed quantitative estimate",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "blob_sha": "ef6ca4b932001228f241ed88e12d9dcf95624806",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/c4-quantitative-realization-2026-12-12.md",
+          "note": "Archive continuation under an explicit uniform swap-estimate hypothesis."
+        },
+        {
+          "id": "c4-quant-replay",
+          "kind": "workflow",
+          "label": "C4 quantitative realization replay at main",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49179475870",
+          "state": "success",
+          "note": "Dedicated replay on the observed main head."
+        },
+        {
+          "id": "bp-source-binding",
+          "kind": "proof",
+          "label": "Exact Best–Peres metric correspondence",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "blob_sha": "29fe4b96232a456daeee449b5c210789f8187b0c",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/best-peres-source-binding-2026-12-12.md",
+          "note": "Separate kernel checks at two Lean versions; the aligned estimate stays a hypothesis."
+        },
+        {
+          "id": "bp-source-replay",
+          "kind": "workflow",
+          "label": "Best–Peres exact metric correspondence at main",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49179475867",
+          "state": "success",
+          "note": "Dedicated replay on the observed main head."
+        },
+        {
+          "id": "g1-native",
+          "kind": "proof",
+          "label": "Native G1 from the PaperLib common-descendant statement",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "blob_sha": "feb6ebe8e60f2d3a81802a09db3131c32857cf18",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/psc-native-g1-correspondence-2026-12-12.md",
+          "note": "Source-attributed candidate; acceptance requires the 37-receipt Lean 4.36 replay."
+        },
+        {
+          "id": "g1-native-pr",
+          "kind": "pull-request",
+          "label": "Native G1 source bridge",
+          "revision": "ac5bcefac0717a510f69d45d17c27fd9b960b0a0",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/pull/717",
+          "state": "merged",
+          "note": "Merged before its required cross-source replay completed."
+        },
+        {
+          "id": "g1-repair-pr",
+          "kind": "pull-request",
+          "label": "Post-merge G1 verification repair",
+          "revision": "7edc651a8c84d2f2032477c9d0b40f2091fcac3f",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/pull/733",
+          "state": "open",
+          "note": "Open at review; its dedicated replays were queued."
+        },
+        {
+          "id": "paperlib-intermediate",
+          "kind": "proof",
+          "label": "PaperLib chain and first-moment crosswalk",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "blob_sha": "b826025074bb94316bdd8c67a2e605b7340cb3f2",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/psc-paperlib-intermediate-correspondence-2026-12-13.md",
+          "note": "Correspondence candidate; dedicated replay required."
+        },
+        {
+          "id": "paperlib-higher",
+          "kind": "proof",
+          "label": "Laurent higher moments and strict-carrier growth",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "blob_sha": "fad3bdc0d286639fef78839708ccb934c5866d15",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/psc-paperlib-higher-moments-2026-12-13.md",
+          "note": "Candidate; not accepted correspondence or claim promotion."
+        },
+        {
+          "id": "higher-pin-pr",
+          "kind": "pull-request",
+          "label": "Higher-moment source-pin correction",
+          "revision": "bd8185764fd779d1c615b2fab4cc4713b1294eeb",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/pull/732",
+          "state": "open",
+          "note": "Open at review."
+        },
+        {
+          "id": "renewal-cert",
+          "kind": "proof",
+          "label": "Ordered renewal certificates",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "blob_sha": "50fe7f910d38f569fdb0ddd03c50c305cb1e5b92",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/renewal-certificate-2026-12-12.md",
+          "note": "Executable certificate interface with a retained long witness."
+        },
+        {
+          "id": "renewal-replay",
+          "kind": "workflow",
+          "label": "Ordered renewal certificate replay (#718 head)",
+          "revision": "a8c7cfa0417740935fdfa246225c72dc06046123",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49162755339",
+          "state": "success",
+          "note": "Dedicated replay at the merged PR head."
+        },
+        {
+          "id": "renewal-premises",
+          "kind": "proof",
+          "label": "Exact packet-premise reflection",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "blob_sha": "f2054e426e3a7350fd21ddbf56047cb699deac10",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/archive/2026-12-13/renewal-packet-premise-reflection/README.md",
+          "note": "Root bracket, literal scaling and packet cover retained as proof fields."
+        },
+        {
+          "id": "renewal-premise-replay",
+          "kind": "workflow",
+          "label": "Packet-premise reflection replay (#728 head)",
+          "revision": "452e9a89c5804b23e248deadd068e700b98ff5e8",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49112226030",
+          "state": "success",
+          "note": "Dedicated replay at the merged PR head."
+        },
+        {
+          "id": "main-checks-1214",
+          "kind": "workflow",
+          "label": "PSC research checks at main",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49179475927",
+          "state": "failure",
+          "note": "python-tests rejected the renewal packet checksum file; lean-proofs was cancelled by a runner shutdown."
+        },
+        {
+          "id": "successor-register",
+          "kind": "source",
+          "label": "Successor research programme register",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "blob_sha": "6148973714d87eb11d6b7511bb90df2d729968c7",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/psc-successor-repository-register-2026-12-12.md",
+          "note": "Portfolio register; no theorem."
+        },
+        {
+          "id": "post-stationary-1214",
+          "kind": "proof",
+          "label": "Post-stationary obligations after #716",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "blob_sha": "183d27a05cc63791960009681fe7ad9621d0339c",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/psc-post-stationary-obligations-2026-12-12.md",
+          "note": "Updated priorities and tracker consolidation."
         }
       ],
       "demos": [
@@ -2959,6 +3180,55 @@
             "stationary-transfer",
             "variable-window"
           ]
+        },
+        {
+          "title": "Two four-letter block substitutions: pure discrete spectrum",
+          "kind": "certificate",
+          "text": "For the right Arnoux–Rauzy block composites A = α₀α₁α₂α₃ and B = α₀α₁α₃α₂, every recurrent infinite A/B directive, nonperiodic ones included, has geometric coincidence and pure discrete spectrum. The written proof combines an exact uniform tail-balance bound (12) with a complete catalogue of eight-block dual-cube certificates. The Berthé–Steiner–Thuswaldner (2019) and Avila–Delecroix theorems are used as literature inputs and are not re-proved in Lean.",
+          "sources": [
+            "ar4-dual",
+            "sadic-claims-1214",
+            "sadic-ci-1214"
+          ]
+        },
+        {
+          "title": "All permutation blocks in four and five letters, conditionally",
+          "kind": "certificate",
+          "text": "Every recurrent directive over all 24 four-letter, or all 120 five-letter, right Arnoux–Rauzy permutation blocks has geometric finiteness and pure discrete spectrum, conditional on acceptance of finite cone and carrier certificates. The certificates are replayed in Python and gated in Mojo. Only the integer correspondence lemmas compile in Lean; the real projection and the spectral theorem are written mathematics.",
+          "sources": [
+            "ar-permutation",
+            "sadic-claims-1214",
+            "sadic-ci-1214"
+          ]
+        },
+        {
+          "title": "Origin cover for right Arnoux–Rauzy directives in every dimension",
+          "kind": "receipt",
+          "text": "If every letter occurs infinitely often in a right Arnoux–Rauzy directive, the literal dual origin faces eventually cover every fixed integer slab cube; 4dK + 4 complete windows suffice for radius K. The integer face, literal-word and infinite-prefix correspondence is checked in Lean. Pure discrete spectrum then follows only under an added uniform return-tail balance hypothesis and the cited spectral theorems.",
+          "sources": [
+            "ar-rank",
+            "ar-rank-lean",
+            "sadic-ci-1214"
+          ]
+        },
+        {
+          "title": "Certified three-letter Brun windows",
+          "kind": "certificate",
+          "text": "For the left-Brun block B = (β₀₁β₁₂β₂₀)⁴, literal ancestors contract integer cube radius, and a window of five copies of B and one elementary step satisfies 3125 R(next) ≤ 3072 R(input). Every recurrent admissible concatenation of these windows has pure discrete symbolic spectrum, including nonperiodic examples. The integer steps are Lean-checked; the spectral step uses Berthé–Steiner–Thuswaldner (2019).",
+          "sources": [
+            "brun-radius",
+            "brun-spectral",
+            "sadic-ci-1214"
+          ]
+        },
+        {
+          "title": "Fixed families, not the general conjecture",
+          "kind": "open",
+          "text": "Each new result fixes a block family or adds a recurrence or balance hypothesis. Arbitrary Brun gaps and orientations, other dimensions, an end-to-end Lean proof of the spectral step and the general S-adic Pisot conjecture remain open.",
+          "sources": [
+            "sadic-claims-1214",
+            "brun-spectral"
+          ]
         }
       ],
       "boundary": "The specified Selmer result retains its imported hypotheses. The newer finite mass and word endpoints are verified separately from the written geometric and infinite transfer; the general S-adic conjecture remains open.",
@@ -3031,6 +3301,78 @@
           "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/actions/runs/48872254628",
           "state": "success",
           "note": "All five observed jobs passed, including Lean uniform coincidence and axiom audit; not a proof of the entire geometric correspondence."
+        },
+        {
+          "id": "ar4-dual",
+          "kind": "proof",
+          "label": "Four-letter dual variable-window proof",
+          "revision": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
+          "blob_sha": "5519baf0566381c8b622b550b9a6db0d04e13ffa",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/e7d8d9cdad277d9002d34d1f5ad445d624690d26/docs/ar4-variable-dual-coincidence-2026-12-11.md",
+          "note": "Written finite-to-geometric proof with exact certificates; literature inputs not re-proved in Lean."
+        },
+        {
+          "id": "ar-permutation",
+          "kind": "proof",
+          "label": "Complete-permutation Arnoux–Rauzy families",
+          "revision": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
+          "blob_sha": "3d07a4b4e5c9ee4a946da2c1e556ddd5af2fe7fe",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/e7d8d9cdad277d9002d34d1f5ad445d624690d26/docs/ar-permutation-mass-carrier-2026-12-12.md",
+          "note": "Conditional on acceptance of finite cone and carrier certificates."
+        },
+        {
+          "id": "ar-rank",
+          "kind": "proof",
+          "label": "Right Arnoux–Rauzy origin cover by signed integer rank",
+          "revision": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
+          "blob_sha": "969e472b6b29fd36f8801ad44e90a17957e2a800",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/e7d8d9cdad277d9002d34d1f5ad445d624690d26/docs/ar-unbounded-window-rank-2026-12-12.md",
+          "note": "Origin cover Lean-checked; spectral consequence conditional."
+        },
+        {
+          "id": "ar-rank-lean",
+          "kind": "proof",
+          "label": "Lean origin-cover correspondence",
+          "revision": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
+          "blob_sha": "3261c4dfdda9b0ef047246126aa4f04147b1260f",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/e7d8d9cdad277d9002d34d1f5ad445d624690d26/proof/SAdicARRank.lean",
+          "note": "Integer face, literal word and infinite-prefix correspondence."
+        },
+        {
+          "id": "brun-radius",
+          "kind": "proof",
+          "label": "Three-letter Brun block radius certificate",
+          "revision": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
+          "blob_sha": "d2830b632d9401b04c9f46d1142a22cb01bf7d1f",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/e7d8d9cdad277d9002d34d1f5ad445d624690d26/docs/brun-block-radius-certificate.md",
+          "note": "Discrete contraction; no spectral implication by itself."
+        },
+        {
+          "id": "brun-spectral",
+          "kind": "proof",
+          "label": "Recurrent certified Brun windows",
+          "revision": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
+          "blob_sha": "466dcf5c4fb3365077266024a695864379c975d5",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/e7d8d9cdad277d9002d34d1f5ad445d624690d26/docs/brun-window-spectral-closure.md",
+          "note": "Written theorem with Lean integer proof plane; spectral step via the cited 2019 theorem."
+        },
+        {
+          "id": "sadic-claims-1214",
+          "kind": "source",
+          "label": "S-adic claim register",
+          "revision": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
+          "blob_sha": "47acbb09101f8a1488ba31eb4c503a4b80d7f026",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/e7d8d9cdad277d9002d34d1f5ad445d624690d26/CLAIMS.md",
+          "note": "Upstream status vocabulary per claim."
+        },
+        {
+          "id": "sadic-ci-1214",
+          "kind": "workflow",
+          "label": "S-adic research checks at main",
+          "revision": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/actions/runs/49248170564",
+          "state": "success",
+          "note": "All five jobs passed, including the Lean proof and axiom audit."
         }
       ],
       "demos": []

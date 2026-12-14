@@ -30,8 +30,10 @@ def validate(data,manifest=None):
     require(set(observed)==active,"active programme observation coverage")
     sections={}
     for row in m["sections"]:
-        require(set(row)=={"project","head","claims"},"section fields")
+        require(set(row) in ({"project","head","claims"},{"project","head","claims","review_date"}),"section fields")
         pid=row["project"]
+        when=row.get("review_date",m["review_date"])
+        require(isinstance(when,str) and date.fromisoformat(when).isoformat()==when and when>=m["review_date"],"section review date")
         require(pid in observed and observed[pid]["changed"] and pid not in sections and row["head"]==observed[pid]["head"],"section head or project")
         p=by[pid]
         titles={c["title"]:c for c in p["claims"]}
@@ -43,7 +45,7 @@ def validate(data,manifest=None):
             require(c["kind"]!="theorem","recent report cannot replace a canonical theorem")
             editorial.prose(c["text"],pid+"/"+title,limit=125)
             require(any(sources[k]["kind"] in {"source","proof","receipt","workflow","pull-request"} and sources[k]["revision"]==row["head"] for k in c["sources"]) or any(sources[k]["kind"]=="pull-request" for k in c["sources"]),"unbound recent head")
-        sections[pid]=row
+        sections[pid]=dict(row,review_date=when)
     require(set(sections)=={pid for pid,o in observed.items() if o["changed"]},"changed programme review coverage")
     return {"date":m["review_date"],"observations":observed,"sections":sections}
 
@@ -61,4 +63,4 @@ def render(data,p,review):
         links=" · ".join(f'<a href="{esc(sources[k]["url"])}">{esc(sources[k]["label"])}</a>' for k in c["sources"])
         entries.append(f'<section class="claim" data-research-update="{esc(c["title"])}"><h3>{esc(c["title"])}</h3><p class="verification">{esc(labels[c["kind"]])}</p><p>{esc(c["text"])}</p><p class="source-line">{links}</p></section>')
     head=f'<a href="https://github.com/{esc(p["repo"])}/commit/{esc(row["head"])}"><code>{esc(row["head"][:12])}</code></a>'
-    return f'<section id="project-updates" data-reviewed-head="{esc(row["head"])}"><h2>Latest developments</h2><p class="scope">Source review {esc(review["date"])} UTC · observed main {head}. Existing theorem statements and their historical source pins remain unchanged.</p>{"".join(entries)}</section>'
+    return f'<section id="project-updates" data-reviewed-head="{esc(row["head"])}"><h2>Latest developments</h2><p class="scope">Source review {esc(row["review_date"])} UTC · observed main {head}. Existing theorem statements and their historical source pins remain unchanged.</p>{"".join(entries)}</section>'

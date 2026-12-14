@@ -51,9 +51,10 @@ showcase. A source-pinned result is not a claim of historical priority.
 51 substantive project records, three empty repositories, five placeholders,
 one superseded programme and this portfolio's own source. The 14 existing
 record IDs and evidence pins are retained, with 37 additional records. See
-[the coverage and contribution review](docs/repository-coverage-2026-12-09.md)
-and [the 14 December gap review](docs/coverage-and-exposition-outlines-2026-12-14.md),
-which also records upstream changes not yet reflected on the site.
+[the coverage and contribution review](docs/repository-coverage-2026-12-09.md),
+[the 14 December gap review](docs/coverage-and-exposition-outlines-2026-12-14.md),
+which records upstream changes not yet reflected on the site, and
+[the 14 December PSC and S-adic source review](docs/research-update-2026-12-14.md).
 
 The standalone preview inlines CSS, JS, and downloadable catalogue data.
 Its links to the older research laboratories point to the pinned upstream
