@@ -129,3 +129,71 @@ def render(e,bundle,project_path,*,has_updates=False):
     toc='<ol class="exposition-contents">'+''.join(f'<li><a href="#{esc(t["id"])}">{esc(t["title"])}</a></li>' for t in e["topics"])+'</ol>'
     latest=f'<p><a href="../{esc(project_path)}#project-updates">Latest research developments</a></p>' if has_updates else ""
     return f'<article id="exposition-{esc(e["id"])}"><header class="subject-header" data-psc-proof-boundary="true"><h1>{esc(e["title"])}</h1><p class="main-result">{esc(e["description"])}</p><p class="scope">{esc(e["audience"])}</p><p><a href="../{esc(project_path)}">Research programme and exact theorem statements</a></p>{latest}<p><a href="#nonunit-arithmetic">Follow the certificate-backed closure trace</a> · <a href="#frontier">Imported proof and native verification</a></p></header><details class="exposition-check"><summary>Contents</summary>{toc}</details>{"".join(topics)}<p class="scope">The exact finite certificates establish their literal graph facts; the foundational sketches motivate definitions. Neither establishes the general PSC or a new native formalization. Research links retain the precise hypotheses and evidence boundaries of the canonical PSC record.</p></article>'
+
+# Outlines in preparation: one per area of study. They plan a reviewed
+# exposition; they assert no mathematics and never restate a theorem.
+PLAN_FIELDS={"id","area","title","reader","point","builds_on","sections","review"}
+SECTION_FIELDS={"id","question","example","projects","theorems"}
+PLAN_STANDARD=(
+    "Write each section in the order motivation, definition, worked example, self-check, following the mathematical exposition standard.",
+    "Link each cited theorem to its canonical statement and source; do not restate or strengthen it.",
+    "Verify every worked example independently and obtain human review of mathematical fidelity before promotion to the reviewed catalogue.",
+)
+def plan_path(p):return "expositions/"+p["id"]+".html"
+def load_plans(areas):
+    """areas: ordered mapping from area label to its member programme IDs."""
+    data=json.loads((ROOT/"data/exposition-plans.json").read_text())
+    editorial.require(set(data)=={"schema_version","entries"} and data["schema_version"]==1,"exposition plan schema")
+    reviewed={e["id"]:e for e in load()}
+    seen=set(reviewed);covered=set()
+    for p in data["entries"]:
+        where="plan/"+str(p.get("id"))
+        editorial.require(set(p)==PLAN_FIELDS,"exposition plan fields: "+where)
+        editorial.require(re.fullmatch(r"[a-z0-9-]+",p["id"]) and p["id"] not in seen,"duplicate or invalid exposition plan ID: "+where)
+        seen.add(p["id"])
+        editorial.require(p["area"] in areas and p["area"] not in covered,"unknown or repeated area: "+where)
+        covered.add(p["area"]);members=set(areas[p["area"]])
+        editorial.prose(p["title"],where+"/title",limit=12)
+        editorial.prose(p["reader"],where+"/reader",limit=40)
+        editorial.prose(p["point"],where+"/point",limit=45)
+        editorial.require(all(b in reviewed and reviewed[b]["project"] in members for b in p["builds_on"]),"plan continues an exposition outside its area: "+where)
+        editorial.require(2<=len(p["sections"])<=6,"plan section count: "+where)
+        ids=set();used=set()
+        for s in p["sections"]:
+            editorial.require(set(s)==SECTION_FIELDS and re.fullmatch(r"[a-z0-9-]+",s["id"]) and s["id"] not in ids,"plan section shape or ID: "+where)
+            ids.add(s["id"])
+            editorial.prose(s["question"],where+"/"+s["id"]+"/question",limit=25)
+            editorial.require(s["question"].endswith("?"),"plan section must pose a question: "+where+"/"+s["id"])
+            editorial.prose(s["example"],where+"/"+s["id"]+"/example",limit=40)
+            editorial.require(s["projects"] and set(s["projects"])<=members and len(set(s["projects"]))==len(s["projects"]),"plan section programmes outside its area: "+where+"/"+s["id"])
+            editorial.require(len(set(s["theorems"]))==len(s["theorems"]),"duplicate theorem reference: "+where)
+            used.update(s["projects"])
+        editorial.require(used==members,"plan leaves area programmes unplaced: "+where)
+        editorial.require(p["review"] and all(isinstance(x,str) for x in p["review"]),"plan review obligations: "+where)
+        for i,x in enumerate(p["review"]):editorial.prose(x,where+"/review/"+str(i),limit=40)
+    editorial.require(covered==set(areas),"every area of study needs an exposition plan")
+    return sorted(data["entries"],key=lambda p:p["title"].casefold())
+
+def link_rel(href,label):return f'<a href="../{esc(href)}">{esc(label)}</a>'
+def render_plan(p,bundle,route,title_of):
+    """route(pid) and title_of(pid) resolve programme and method destinations."""
+    reviewed={e["id"]:e for e in load()}
+    def theorem(section,tid):
+        editorial.require(tid in bundle["by_id"],"unknown exposition theorem "+tid)
+        row=bundle["by_id"][tid]
+        editorial.require(row["project"] in section["projects"],"plan theorem outside its section programmes: "+tid)
+        return f'<a href="../{esc(route(row["project"]))}#{esc(th.anchor(row))}">{esc(row["title"])}</a>'
+    sections=[]
+    for s in p["sections"]:
+        programmes=" · ".join(f'<a href="../{esc(route(pid))}">{esc(title_of(pid))}</a>' for pid in s["projects"])
+        results=" · ".join(theorem(s,t) for t in s["theorems"])
+        cite=f'<p class="source-line"><strong>Programmes:</strong> {programmes}</p>'+(f'<p class="source-line"><strong>Results to explain:</strong> {results}</p>' if results else "")
+        sections.append(f'<section id="{esc(s["id"])}" class="exposition-topic plan-section" data-plan-section="{esc(s["id"])}"><h2>{esc(s["question"])}</h2><p><strong>Starting example.</strong> {esc(s["example"])}</p>{cite}</section>')
+    contents='<ol class="exposition-contents">'+''.join(f'<li><a href="#{esc(s["id"])}">{esc(s["question"])}</a></li>' for s in p["sections"])+'</ol>'
+    continues="".join(f'<p class="source-line">Continues the reviewed exposition {link_rel(path(reviewed[b]),reviewed[b]["title"])}.</p>' for b in p["builds_on"])
+    review="".join(f'<li>{esc(x)}</li>' for x in (*PLAN_STANDARD,*p["review"]))
+    return (f'<article id="exposition-{esc(p["id"])}" data-exposition-status="outline"><header class="subject-header"><h1>{esc(p["title"])}</h1>'
+            f'<p class="main-result">{esc(p["point"])}</p><p class="scope"><strong>Reader.</strong> {esc(p["reader"])}</p>'
+            f'<p class="plan-status" role="note"><strong>Outline in preparation · {esc(p["area"])}.</strong> Each section names the question it will answer, a concrete starting example and the research it will draw on. Nothing here is a new mathematical claim; statements and evidence remain on the linked research pages.</p>{continues}</header>'
+            f'{contents}{"".join(sections)}<section id="before-review" class="exposition-topic"><h2>Before review</h2><ul class="reading-list">{review}</ul></section></article>')
+

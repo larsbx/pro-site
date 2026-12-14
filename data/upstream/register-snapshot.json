@@ -66,6 +66,12 @@
       "head": "265a4cfd4f52f12930a4943ec33c6312952ffa76",
       "repo": "larsbx/even-cycle-calculus-research"
     },
+    "finite-group-tensor-geometry": {
+      "branch": "main",
+      "bundles": [],
+      "head": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+      "repo": "larsbx/finite-group-tensor-geometry"
+    },
     "finite-kernels": {
       "branch": "main",
       "bundles": [],
@@ -247,6 +253,12 @@
       "bundles": [],
       "head": null,
       "repo": "larsbx/sprucegoose"
+    },
+    "taymiyyan-logic": {
+      "branch": "main",
+      "bundles": [],
+      "head": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+      "repo": "larsbx/taymiyyan-logic-research"
     },
     "tclmesh": {
       "branch": "main",

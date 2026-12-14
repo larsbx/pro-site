@@ -1,7 +1,7 @@
 {
   "version": 1,
   "renderer": "KaTeX 0.19.1 / MathML only",
-  "source_sha256": "2914363fd1a9695bbc76b9580e756e2335dd7e732fdc1ff4a599b96ec44ccd5d",
+  "source_sha256": "a723fe194dce7527023e726cd2c324901673db7519f7a1cff15602d0ccc13e6f",
   "expressions": [
     {
       "tex": "r\\ge4",
@@ -2357,6 +2357,81 @@
       "tex": "\\tau_{\\beta_k}=\\begin{cases}(001,2,03,4,00)&k=1,\\\\(0^k1,002,00)&k\\ge2.\\end{cases}",
       "display": true,
       "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>τ</mi><msub><mi>β</mi><mi>k</mi></msub></msub><mo>=</mo><mrow><mo fence=\"true\">{</mo><mtable rowspacing=\"0.36em\" columnalign=\"left left\" columnspacing=\"1em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mo stretchy=\"false\">(</mo><mn>001</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>03</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>00</mn><mo stretchy=\"false\">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mi>k</mi><mo>=</mo><mn>1</mn><mo separator=\"true\">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mo stretchy=\"false\">(</mo><msup><mn>0</mn><mi>k</mi></msup><mn>1</mn><mo separator=\"true\">,</mo><mn>002</mn><mo separator=\"true\">,</mo><mn>00</mn><mo stretchy=\"false\">)</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mrow><mi>k</mi><mo>≥</mo><mn>2.</mn></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding=\"application/x-tex\">\\tau_{\\beta_k}=\\begin{cases}(001,2,03,4,00)&amp;k=1,\\\\(0^k1,002,00)&amp;k\\ge2.\\end{cases}</annotation></semantics></math>"
+    },
+    {
+      "tex": "S_3",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>S</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">S_3</annotation></semantics></math>"
+    },
+    {
+      "tex": "a=(2\\,3)",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mtext> </mtext><mn>3</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">a=(2\\,3)</annotation></semantics></math>"
+    },
+    {
+      "tex": "b=(1\\,2)",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mtext> </mtext><mn>2</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">b=(1\\,2)</annotation></semantics></math>"
+    },
+    {
+      "tex": "t=(a,b,b,a)",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>t</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mi>a</mi><mo separator=\"true\">,</mo><mi>b</mi><mo separator=\"true\">,</mo><mi>b</mi><mo separator=\"true\">,</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">t=(a,b,b,a)</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\{i,j\\}\\sqcup\\{k,l\\}=\\{1,2,3,4\\}",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">{</mo><mi>i</mi><mo separator=\"true\">,</mo><mi>j</mi><mo stretchy=\"false\">}</mo><mo>⊔</mo><mo stretchy=\"false\">{</mo><mi>k</mi><mo separator=\"true\">,</mo><mi>l</mi><mo stretchy=\"false\">}</mo><mo>=</mo><mo stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>4</mn><mo stretchy=\"false\">}</mo></mrow><annotation encoding=\"application/x-tex\">\\{i,j\\}\\sqcup\\{k,l\\}=\\{1,2,3,4\\}</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\bigl|\\langle u_i,u_j\\rangle\\cap\\langle u_k,u_l\\rangle\\bigr|.",
+      "display": true,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∣</mo><mo stretchy=\"false\">⟨</mo><msub><mi>u</mi><mi>i</mi></msub><mo separator=\"true\">,</mo><msub><mi>u</mi><mi>j</mi></msub><mo stretchy=\"false\">⟩</mo><mo>∩</mo><mo stretchy=\"false\">⟨</mo><msub><mi>u</mi><mi>k</mi></msub><mo separator=\"true\">,</mo><msub><mi>u</mi><mi>l</mi></msub><mo stretchy=\"false\">⟩</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">∣</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\bigl|\\langle u_i,u_j\\rangle\\cap\\langle u_k,u_l\\rangle\\bigr|.</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\{1,6,6\\}",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">{</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>6</mn><mo separator=\"true\">,</mo><mn>6</mn><mo stretchy=\"false\">}</mo></mrow><annotation encoding=\"application/x-tex\">\\{1,6,6\\}</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\sigma_1 t=(b,\\,b^{-1}ab,\\,b,\\,a)",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>σ</mi><mn>1</mn></msub><mi>t</mi><mo>=</mo><mo stretchy=\"false\">(</mo><mi>b</mi><mo separator=\"true\">,</mo><mtext> </mtext><msup><mi>b</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mi>a</mi><mi>b</mi><mo separator=\"true\">,</mo><mtext> </mtext><mi>b</mi><mo separator=\"true\">,</mo><mtext> </mtext><mi>a</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\sigma_1 t=(b,\\,b^{-1}ab,\\,b,\\,a)</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\{2,6,6\\}",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">{</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>6</mn><mo separator=\"true\">,</mo><mn>6</mn><mo stretchy=\"false\">}</mo></mrow><annotation encoding=\"application/x-tex\">\\{2,6,6\\}</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\sigma_1^{\\pm1},\\sigma_2^{\\pm1},\\sigma_3^{\\pm1}",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msubsup><mi>σ</mi><mn>1</mn><mrow><mo>±</mo><mn>1</mn></mrow></msubsup><mo separator=\"true\">,</mo><msubsup><mi>σ</mi><mn>2</mn><mrow><mo>±</mo><mn>1</mn></mrow></msubsup><mo separator=\"true\">,</mo><msubsup><mi>σ</mi><mn>3</mn><mrow><mo>±</mo><mn>1</mn></mrow></msubsup></mrow><annotation encoding=\"application/x-tex\">\\sigma_1^{\\pm1},\\sigma_2^{\\pm1},\\sigma_3^{\\pm1}</annotation></semantics></math>"
+    },
+    {
+      "tex": "R",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>R</mi></mrow><annotation encoding=\"application/x-tex\">R</annotation></semantics></math>"
+    },
+    {
+      "tex": "(x,r)",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mi>x</mi><mo separator=\"true\">,</mo><mi>r</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">(x,r)</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\mathsf{some}\\;\\mathsf{true}",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mi mathvariant=\"sans-serif\">s</mi><mi mathvariant=\"sans-serif\">o</mi><mi mathvariant=\"sans-serif\">m</mi><mi mathvariant=\"sans-serif\">e</mi></mrow><mtext>  </mtext><mrow><mi mathvariant=\"sans-serif\">t</mi><mi mathvariant=\"sans-serif\">r</mi><mi mathvariant=\"sans-serif\">u</mi><mi mathvariant=\"sans-serif\">e</mi></mrow></mrow><annotation encoding=\"application/x-tex\">\\mathsf{some}\\;\\mathsf{true}</annotation></semantics></math>"
+    },
+    {
+      "tex": "(y,s)",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mi>y</mi><mo separator=\"true\">,</mo><mi>s</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">(y,s)</annotation></semantics></math>"
+    },
+    {
+      "tex": "e(x)=e(y)\\;\\Longrightarrow\\;r=s.",
+      "display": true,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>e</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>e</mi><mo stretchy=\"false\">(</mo><mi>y</mi><mo stretchy=\"false\">)</mo><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mi>r</mi><mo>=</mo><mi>s</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">e(x)=e(y)\\;\\Longrightarrow\\;r=s.</annotation></semantics></math>"
     }
   ]
 }

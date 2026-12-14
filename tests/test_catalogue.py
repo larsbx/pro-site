@@ -121,9 +121,9 @@ class CatalogueTests(unittest.TestCase):
         from collections import Counter
         coverage=build.validate_coverage(self.data)
         self.assertEqual(Counter(r["decision"] for r in coverage["entries"]),
-                         {"included":49,"empty":6,"placeholder":2,"superseded":1,"portfolio-source":1})
+                         {"included":51,"empty":3,"placeholder":5,"superseded":1,"portfolio-source":1})
         self.assertEqual(Counter(r["inspection"] for r in coverage["entries"] if r["decision"]=="included"),
-                         {"retained-reviewed-pin":14,"new-default-branch-review":35})
+                         {"retained-reviewed-pin":14,"new-default-branch-review":37})
         selected=sorted((p for p in self.data["projects"] if p["contribution"]["spotlight"]),key=lambda p:p["contribution"]["spotlight"])
         self.assertEqual([p["contribution"]["spotlight"] for p in selected],list(range(1,13)))
         markup=build.render(self.data)

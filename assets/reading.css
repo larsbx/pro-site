@@ -65,3 +65,4 @@ code,pre{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:
 img,svg,canvas,iframe{max-width:100%}
 @media(max-width:600px){.reading-main{padding:1.75rem 1.1rem 3.5rem}.contents-main{padding-top:2rem}.contents-main li a{padding:.42rem 0;min-height:40px}.subject-header h1{font-size:1.9rem}.main-result{font-size:1.07rem}.reading-theorem{margin:1.6rem 0 2rem}.equation{font-size:.92rem}}
 @media print{.reading-main{max-width:none;padding:0}.return-nav,.experiments{display:none}body{background:#fff}a{color:#111}}
+.outline-status{font-size:.8rem;color:var(--reading-muted);letter-spacing:.02em}

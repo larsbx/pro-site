@@ -97,6 +97,11 @@
               "id": "13.11",
               "kind": "project",
               "target": "ida"
+            },
+            {
+              "id": "13.12",
+              "kind": "project",
+              "target": "taymiyyan-logic"
             }
           ]
         },
@@ -216,6 +221,11 @@
               "id": "17.13",
               "kind": "project",
               "target": "arborescent-tangles"
+            },
+            {
+              "id": "17.14",
+              "kind": "project",
+              "target": "finite-group-tensor-geometry"
             }
           ]
         },

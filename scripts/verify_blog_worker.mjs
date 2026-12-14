@@ -54,10 +54,10 @@ assert.match(await (await worker.fetch(new Request("https://workspace.test/asset
 assert.equal((await worker.fetch(new Request("https://workspace.test/api/blog"),env)).status,503);
 assert.equal((await worker.fetch(new Request("https://workspace.test/api/elements/index.html"),env)).status,503);
 assert.equal((await worker.fetch(new Request("https://workspace.test/api/blog",{method:"POST"}),env)).status,403);
-assert.equal((await readdir("dist/client/records")).length,49);
+assert.equal((await readdir("dist/client/records")).length,51);
 console.log("Worker routing, assets and fail-closed blog API verified.");
 const manifests=await readdir("dist/client/assets/editor-manifests");
-assert.equal(manifests.length,68);
+assert.equal(manifests.length,79);
 assert.ok(manifests.includes("expositions--psc.html.json"));
 assert.ok(manifests.includes("metadata.html.json"));
 assert.ok(manifests.includes("lab-41.11.html.json"));

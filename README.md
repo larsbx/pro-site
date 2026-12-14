@@ -47,15 +47,30 @@ Contributions belong to the individual numbered project records. The research
 register **01.14** provides navigational references rather than a homepage
 showcase. A source-pinned result is not a claim of historical priority.
 
-`data/repository-coverage.json` reconciles all 59 public repositories reviewed:
-49 substantive project records, six empty repositories, two placeholders,
+`data/repository-coverage.json` reconciles all 61 public repositories reviewed:
+51 substantive project records, three empty repositories, five placeholders,
 one superseded programme and this portfolio's own source. The 14 existing
-record IDs and evidence pins are retained, with 35 additional records. See
-[the coverage and contribution review](docs/repository-coverage-2026-12-09.md).
+record IDs and evidence pins are retained, with 37 additional records. See
+[the coverage and contribution review](docs/repository-coverage-2026-12-09.md)
+and [the 14 December gap review](docs/coverage-and-exposition-outlines-2026-12-14.md),
+which also records upstream changes not yet reflected on the site.
 
 The standalone preview inlines CSS, JS, and downloadable catalogue data.
 Its links to the older research laboratories point to the pinned upstream
 source; the full directory includes the offline editions.
+
+## Exposition outlines
+
+Each area of study on the contents page has exactly one exposition outline in
+`data/exposition-plans.json`: the intended reader, the single point, and for
+each section a question, a concrete starting example, the programmes it draws
+on and the canonical theorems it will explain (by link, never restated). The
+build refuses an area without an outline, a programme left unplaced, a section
+citing a theorem outside its programmes, and the editorial phrases the
+exposition standard bans. Outlines render under **Expositions** marked
+*outline*, and on each covered programme page. They are planning scaffolds,
+not reviewed expositions: promotion to `data/expositions.json` requires the
+full exposition review gate.
 
 ## Demonstrations and provenance
 
@@ -141,7 +156,7 @@ project remains subject to explicit deployment authorization.
 The redesigned portfolio uses a stable area/category/record structure inspired
 by the public Johnny.Decimal concepts, with an original visual identity.
 
-- `data/decimal-index.json`: explicit permanent IDs for 66 project, laboratory
+- `data/decimal-index.json`: explicit permanent IDs for 68 project, laboratory
   and guide records. Numbers are never derived from list positions.
 - `data/decimal-index.schema.json`: interoperable directory schema.
 - `data/record-index.csv`: complete master register; `data/project-index.csv`
@@ -383,7 +398,7 @@ python3 scripts/build.py
 
 ### Unified index
 
-The homepage is the canonical, open numbered index. Its 63 active entries
+The homepage is the canonical, open numbered index. Its 65 active entries
 (retired 01.11 and 01.12 remain compatibility anchors) combine the workspace guides, research, software, cooperative infrastructure
 and labs in numeric order. Each visible row contains only its ID and title;
 data and experiment rows use native disclosures to keep their existing

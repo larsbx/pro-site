@@ -26,7 +26,8 @@ def check(root):
     assert [n.a.get("aria-label") for n in main.nodes if n.tag=="nav"]==["Index"]
     assert len([n for n in main.nodes if n.tag=="nav"])==1
     by=r.project_data(data)
-    expected=[ex.path(e) for e in ex.load()]+[r.route(index,p) for p in sorted(r.ISLAMIC_SCIENCES,key=lambda p:r.reading_title(by,p).casefold())]+[r.route(index,p) for _,names in sorted(r.MATHEMATICS,key=lambda item:item[0].casefold()) for p in sorted(names,key=lambda p:r.reading_title(by,p).casefold())]+[r.route(index,p) for p in sorted(r.PEDAGOGY,key=lambda p:r.reading_title(by,p).casefold())]
+    plans=ex.load_plans(r.AREAS)
+    expected=[ex.path(e) for e in ex.load()]+[ex.plan_path(x) for x in plans]+[r.route(index,p) for p in sorted(r.ISLAMIC_SCIENCES,key=lambda p:r.reading_title(by,p).casefold())]+[r.route(index,p) for _,names in sorted(r.MATHEMATICS,key=lambda item:item[0].casefold()) for p in sorted(names,key=lambda p:r.reading_title(by,p).casefold())]+[r.route(index,p) for p in sorted(r.PEDAGOGY,key=lambda p:r.reading_title(by,p).casefold())]
     hrefs=[n.a["href"] for n in main.nodes if n.tag=="a"]
     # Hosted rewrite removes .html; the hierarchy and membership are invariant.
     canonical=lambda u:u.removesuffix(".html").removeprefix("/")
@@ -34,7 +35,7 @@ def check(root):
     assert len(set(hrefs))==len(hrefs)
     assert not any(n.tag in ("img","svg","details","button","input","footer") for n in main.nodes)
     islamic=nodes_with(main,"id","formalized-islamic-sciences")[0]
-    assert [n.text() for n in main.nodes if n.tag=="a" and islamic in list(n.parents())]==["Isnad Atlas and Chronicle","Usul al-Fiqh Deontic Circuits"]
+    assert [n.text() for n in main.nodes if n.tag=="a" and islamic in list(n.parents())]==["Isnad Atlas and Chronicle","Taymiyyan logic","Usul al-Fiqh Deontic Circuits"]
     isnad_surfaces.verify(ROOT,staged=root)
     for exposition in ex.load():
         d=doc(ex.path(exposition))
@@ -61,6 +62,16 @@ def check(root):
             assert [u.split("#")[-1] for u in links]==["theorem-T-"+exposition["project"]+"-"+k for k in t["theorems"]]
         assert "general PSC" in d.nodes[-1].text() or "general PSC" in (root/ex.path(exposition)).read_text()
 
+    # Outlines: one per area, marked as such, citing but never restating theorems.
+    assert {x["area"] for x in plans}==set(r.AREAS) and len(plans)==len(r.AREAS)
+    for plan in plans:
+        d=doc(ex.plan_path(plan))
+        assert [n.text() for n in d.nodes if n.tag=="h1"]==[plan["title"]]
+        assert nodes_with(d,"data-exposition-status","outline") and class_nodes(d,"plan-status")
+        assert [n.a["data-plan-section"] for n in nodes_with(d,"data-plan-section")]==[s["id"] for s in plan["sections"]]
+        assert not nodes_with(d,"data-theorem-statement"),"outline duplicates canonical theorem statements"
+        cited=[n.a["href"].split("#")[-1] for n in d.nodes if n.tag=="a" and "#theorem-" in n.a.get("href","")]
+        assert cited==["theorem-"+t for s in plan["sections"] for t in s["theorems"]],plan["id"]
     review=updates.validate(data)
     observed_updates=[]
     all_statements=[];islands=Counter();paper_count=0

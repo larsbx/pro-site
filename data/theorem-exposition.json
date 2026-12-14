@@ -562,5 +562,15 @@
         "text": "The transfer theorem gives the square-root coefficient law. Taking nth roots in the matching bound yields the strict rate inequality. The two arguments control different parts of the asymptotic."
       }
     ]
+  },
+  "T-finite-group-tensor-geometry-hurwitz-noninvariance": {
+    "lead": "Can the way two halves of a generating tuple overlap serve as an invariant of the tuple's braid orbit?",
+    "idea": "Compute the three intersection orders for the seed and for one moved tuple; the exceptional cut changes from 1 to 2. Enumerating the whole closed orbit shows both profiles occur 12 times.",
+    "record_sha256": "80f7d14c800a63ded5d3167a1d2aae2b85c6eda3a5750db47edeba4919f1afc6"
+  },
+  "T-taymiyyan-logic-observational-soundness": {
+    "lead": "What does a finite set of attested cases license about a feature proposed as the basis of an analogy?",
+    "idea": "The guarded check only evaluates when coverage is certified and every row is attested; a positive answer unfolds to feature consistency on those rows. An explicit witness shows two consistent features disagreeing elsewhere.",
+    "record_sha256": "81d407768cbc440d84fe87b7087ea8c314d6ac061267f40c8003b0a1e49ffae8"
   }
 }

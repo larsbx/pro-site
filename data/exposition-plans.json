@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "substitution-dynamics",
+      "area": "Substitution dynamics",
+      "title": "Varying the substitution: from stationary to s-adic",
+      "reader": "A reader who has finished the Pisot substitution exposition, or who already knows substitutions, incidence matrices and Pisot numbers.",
+      "point": "When the substitution changes at every step, the stationary coincidence argument needs a directive-level replacement, and the Selmer case shows what such a replacement can certify.",
+      "builds_on": ["psc"],
+      "sections": [
+        {
+          "id": "directive",
+          "question": "What is a directive sequence, and what replaces the single incidence matrix?",
+          "example": "Alternate the Fibonacci rule a ↦ ab, b ↦ a with its mirror image a ↦ ba, b ↦ a and compare the letter counts with those of the fixed rule.",
+          "projects": ["s-adic-pisot"],
+          "theorems": []
+        },
+        {
+          "id": "selmer",
+          "question": "How does a multidimensional continued fraction choose a substitution at each step?",
+          "example": "Run the sorted four-coordinate Selmer map on one rational vector and record the substitution selected at each step until it terminates.",
+          "projects": ["s-adic-pisot"],
+          "theorems": ["T-s-adic-pisot-selmer-four-spectrum"]
+        },
+        {
+          "id": "remainders",
+          "question": "Why do bounded remainder sets matter for spectrum?",
+          "example": "Count occurrences of the word ab in growing prefixes of a directive word and plot the deviation from frequency times length.",
+          "projects": ["s-adic-pisot"],
+          "theorems": ["T-s-adic-pisot-selmer-four-remainders"]
+        },
+        {
+          "id": "transfer",
+          "question": "Which stationary results transfer to evolving directives, and which fail?",
+          "example": "Contrast a fixed-depth coincidence target with a variable-window target on one periodic directive.",
+          "projects": ["pisot", "s-adic-pisot"],
+          "theorems": ["T-pisot-stationary-import"]
+        }
+      ],
+      "review": [
+        "Review the s-adic research developments merged after the observed head 17feb1388fe6 before drafting the transfer section.",
+        "Link to the Pisot substitution exposition for alphabet, incidence matrix and Pisot definitions instead of repeating them."
+      ]
+    },
+    {
+      "id": "number-theory",
+      "area": "Number theory",
+      "title": "Integers that are almost powers",
+      "reader": "A reader comfortable with sequences, limits and modular arithmetic; no algebraic number theory is assumed.",
+      "point": "Exact methods can detect algebraic structure, such as a Pisot root, from integer data that only approximately follow a power law, and exhaustive searches need replayable transcripts to be trusted.",
+      "builds_on": [],
+      "sections": [
+        {
+          "id": "near-integers",
+          "question": "Why are high powers of the golden ratio so close to integers?",
+          "example": "Tabulate φⁿ and its distance to the nearest integer for n from 1 to 12, then compare with the Lucas numbers.",
+          "projects": ["pisot-vijayaraghavan"],
+          "theorems": ["T-pisot-vijayaraghavan-exponential-window", "T-pisot-vijayaraghavan-defect-converse"]
+        },
+        {
+          "id": "digits",
+          "question": "What would it mean for the binary digits of the golden ratio to look random?",
+          "example": "Count the zeros among the first 64 fractional binary digits of the golden ratio and compare the count with 32.",
+          "projects": ["golden-normality"],
+          "theorems": ["T-golden-normality-zero-count-bound", "T-golden-normality-power-orbit-equivalence"]
+        },
+        {
+          "id": "fifth-powers",
+          "question": "How can an exhaustive search for fifth-power identities be trusted?",
+          "example": "Check 27⁵ + 84⁵ + 110⁵ + 133⁵ = 144⁵ modulo 11 before expanding it, then explain why a single residue check is not a proof.",
+          "projects": ["euler-powers"],
+          "theorems": []
+        },
+        {
+          "id": "langlands",
+          "question": "What does a finite computation of a Langlands correspondence check?",
+          "example": "Compute one small Brandt matrix and compare its trace with the value predicted by the Eichler trace formula.",
+          "projects": ["langlands"],
+          "theorems": []
+        }
+      ],
+      "review": [
+        "Decide whether the Langlands section belongs here or in a separate exposition once its reviewed research update is stable.",
+        "Verify every worked numerical value in an independent script before publication."
+      ]
+    },
+    {
+      "id": "complex-dynamics",
+      "area": "Complex dynamics",
+      "title": "Quadratic orbits, exactly and numerically",
+      "reader": "A reader who has iterated z ↦ z² + c on a calculator; no complex analysis beyond the modulus is assumed.",
+      "point": "Exact algebra can certify statements about finitely many marked orbits, while pictures of the Mandelbrot set remain numerical evidence with stated limits.",
+      "builds_on": [],
+      "sections": [
+        {
+          "id": "marked-orbits",
+          "question": "For which parameters does the critical orbit of z² + c become a fixed point after exactly four steps?",
+          "example": "Write the critical-orbit equation for preperiod four and period one and factor it over the integers.",
+          "projects": ["mandelbrot"],
+          "theorems": []
+        },
+        {
+          "id": "prime-fields",
+          "question": "What does a quadratic orbit look like over a finite field?",
+          "example": "Iterate x ↦ x² + 1 modulo 11 from 0 and record the tail length and the period.",
+          "projects": ["mandelbrot"],
+          "theorems": []
+        },
+        {
+          "id": "bulbs",
+          "question": "How does the size of a satellite bulb depend on its rotation number?",
+          "example": "Compare the 1/2, 1/3 and 1/4 bulbs attached to the main cardioid and predict the next one.",
+          "projects": ["bulb-ford"],
+          "theorems": ["T-bulb-ford-satellite-second-coefficient"]
+        },
+        {
+          "id": "pictures",
+          "question": "What can an escape-time picture show, and what can it not certify?",
+          "example": "Open one wake in the ray-address atlas and separate the exact addresses from the rasterized background.",
+          "projects": ["mandelbrot"],
+          "theorems": []
+        }
+      ],
+      "review": [
+        "Keep the finite-field orbit section distinct from any claim about the classical Mandelbrot set.",
+        "Reuse the existing atlas and wake experiments instead of adding new figures."
+      ]
+    },
+    {
+      "id": "graphs-and-combinatorics",
+      "area": "Graphs and combinatorics",
+      "title": "Counting and covering in graph products",
+      "reader": "A reader who knows vertices, edges, cycles and the Cartesian product of two small graphs.",
+      "point": "Exact counts, witnesses and counterexamples on small products separate conjectured inequalities from the ones that survive.",
+      "builds_on": [],
+      "sections": [
+        {
+          "id": "products",
+          "question": "What is a Cartesian product of graphs, and why do cubes keep appearing?",
+          "example": "Draw P2 □ P4 and the three-dimensional cube as products of paths and count their edges.",
+          "projects": ["graph-product-ring", "cartesian-support-rank"],
+          "theorems": []
+        },
+        {
+          "id": "cycles",
+          "question": "How many cycles does a cube have, and how do they use its coordinates?",
+          "example": "Count the four-cycles of the three-dimensional cube by hand, then again after deleting one edge.",
+          "projects": ["hypercube-cycles", "graph-product-ring", "even-cycle-calculus", "chord-diagram-symbols"],
+          "theorems": []
+        },
+        {
+          "id": "domination",
+          "question": "How small can a dominating set of a graph product be?",
+          "example": "Find a three-vertex dominating set of P2 □ P4 and test it against the proposed projection-support bound.",
+          "projects": ["vizing-domination", "vizing-support"],
+          "theorems": ["T-vizing-support-projection-counterexample", "T-vizing-domination-unit-hall-obstruction"]
+        },
+        {
+          "id": "arithmetic",
+          "question": "What arithmetic data does a graph carry beyond its list of edges?",
+          "example": "Compute the cut and cycle spaces of a triangle and their intersection modulo 2.",
+          "projects": ["z-spine", "arithmetic-bicycle"],
+          "theorems": ["T-arithmetic-bicycle-realization-counterexample", "T-arithmetic-bicycle-surjective-tower"]
+        }
+      ],
+      "review": [
+        "Separate exhaustive counts, recorded replays and open reductions in every section, as the project records do.",
+        "Choose one running example graph for the whole exposition to reduce notation."
+      ]
+    },
+    {
+      "id": "algebra-geometry-topology",
+      "area": "Algebra, geometry and topology",
+      "title": "Exact constructions: folds, tiles, tangles and tensors",
+      "reader": "A reader comfortable with coordinates, symmetry and small groups; no topology is assumed.",
+      "point": "Each programme replaces a geometric intuition with an exact finite object whose invariants can be computed and whose limits can be stated.",
+      "builds_on": [],
+      "sections": [
+        {
+          "id": "folding",
+          "question": "How accurately can repeated folding mark a fraction of a strip?",
+          "example": "Fold a strip in half three times and track how an initial 1 mm error and a 0.1 mm crease error propagate.",
+          "projects": ["fujimoto"],
+          "theorems": ["T-fujimoto-binary-mark-error", "T-fujimoto-matched-fifths"]
+        },
+        {
+          "id": "tiling",
+          "question": "Do local matching rules force a tiling to be aperiodic?",
+          "example": "Compare the vertex stars of a periodic approximant with those of an aperiodic tiling.",
+          "projects": ["tiling"],
+          "theorems": []
+        },
+        {
+          "id": "tangles",
+          "question": "How many presentations describe the same tangle?",
+          "example": "Write two bracketings of the same three-term product of tangles and apply one elementary flip.",
+          "projects": ["arborescent-tangles"],
+          "theorems": ["T-arborescent-tangles-flip-subgroup", "T-arborescent-tangles-associativity-fiber"]
+        },
+        {
+          "id": "groups-and-tensors",
+          "question": "What does a multiplication table remember about two subgroups?",
+          "example": "List the products of the subgroups generated by (1 2) and (2 3) in S3 and count how often each product occurs.",
+          "projects": ["finite-group-tensor-geometry", "tensor-multiplication"],
+          "theorems": ["T-finite-group-tensor-geometry-hurwitz-noninvariance"]
+        }
+      ],
+      "review": [
+        "The four programmes share a method, not a theorem; state this before the first section.",
+        "Reuse the fold laboratories and tangle figures already on the project pages."
+      ]
+    },
+    {
+      "id": "discrete-dynamical-systems",
+      "area": "Discrete dynamical systems",
+      "title": "Cells, cars and swarms: finite dynamics",
+      "reader": "A reader who can follow a rule applied simultaneously to every cell of a grid.",
+      "point": "Finite update rules can be analysed exactly: gridlock, conservation and recurrence become decidable statements about finitely many states.",
+      "builds_on": [],
+      "sections": [
+        {
+          "id": "traffic-rule",
+          "question": "What happens when every car on a grid moves exactly when its next cell is free?",
+          "example": "Run the BML rule by hand for three steps on a 4 × 4 torus with four cars.",
+          "projects": ["traffic"],
+          "theorems": ["T-traffic-class-conservation"]
+        },
+        {
+          "id": "gridlock",
+          "question": "When is a traffic jam permanent?",
+          "example": "Build a small jammed configuration on a mixed torus and check every car's next cell.",
+          "projects": ["traffic"],
+          "theorems": ["T-traffic-gridlock-criterion", "T-traffic-mixed-torus-gridlock"]
+        },
+        {
+          "id": "recurrence",
+          "question": "How can free flow be certified rather than simulated?",
+          "example": "Find the period of a free-flowing configuration on a roundabout torus.",
+          "projects": ["traffic"],
+          "theorems": ["T-traffic-free-recurrence", "T-traffic-roundabout-capacity"]
+        },
+        {
+          "id": "swarms",
+          "question": "What changes when agents align with their neighbours in exact arithmetic?",
+          "example": "Update the headings of three agents once over the rationals and once over a finite field, then compare.",
+          "projects": ["finite-swarm"],
+          "theorems": []
+        }
+      ],
+      "review": [
+        "Use the existing BML experiment for prediction prompts rather than a new animation.",
+        "State which traffic results assume complete nets and fair gates."
+      ]
+    },
+    {
+      "id": "mathematical-methods",
+      "area": "Mathematical methods",
+      "title": "Finite certificates and how to trust them",
+      "reader": "A reader of any programme here who wants to know what a certificate, a replay or a Lean declaration does and does not establish.",
+      "point": "A finite result is trustworthy when an independent checker can replay its certificate, and it transfers beyond the finite case only through an explicit lifting argument.",
+      "builds_on": [],
+      "sections": [
+        {
+          "id": "normalization",
+          "question": "Why choose one canonical representative for each equivalence class?",
+          "example": "Normalize the rotations of a four-bead necklace with two colours and count the classes.",
+          "projects": ["normalization", "finite-kernels"],
+          "theorems": []
+        },
+        {
+          "id": "oracles",
+          "question": "What separates a canonical computation from an independent reference oracle?",
+          "example": "Compute one prime-field orbit with the kernel and replay it with a separate checker.",
+          "projects": ["finite-kernels"],
+          "theorems": []
+        },
+        {
+          "id": "formal",
+          "question": "What does a pinned Lean declaration add, and where does it stop?",
+          "example": "Read the statement of the typed weakening theorem and list each hypothesis it needs.",
+          "projects": ["lean-goose", "llm-kernel"],
+          "theorems": ["T-lean-goose-typed-weakening", "T-llm-kernel-speculative-mass-law"]
+        },
+        {
+          "id": "novelty",
+          "question": "How is a candidate result reviewed before anyone calls it new?",
+          "example": "Trace one candidate through the prior-art search and independent review steps, using the glossary for each status term.",
+          "projects": ["novelty-lab", "glossary"],
+          "theorems": []
+        }
+      ],
+      "review": [
+        "Draw the examples from programmes in other areas so this page connects them.",
+        "Keep certificate, replay, hosted check and formal theorem as separate evidence kinds throughout."
+      ]
+    },
+    {
+      "id": "pedagogy",
+      "area": "Pedagogy",
+      "title": "Designing a course from its outcomes",
+      "reader": "A teacher or curriculum author familiar with lesson planning; no software knowledge is assumed.",
+      "point": "Explicit outcomes, prerequisites and assessment evidence make a teaching-readiness decision reviewable rather than implicit.",
+      "builds_on": [],
+      "sections": [
+        {
+          "id": "outcomes",
+          "question": "What should a learner be able to do at the end, and how will we know?",
+          "example": "Write one outcome for solving linear equations and one assessment item that provides evidence for it.",
+          "projects": ["school-ops"],
+          "theorems": []
+        },
+        {
+          "id": "prerequisites",
+          "question": "Which prior knowledge does each outcome depend on?",
+          "example": "Draw the prerequisite graph for three consecutive algebra outcomes.",
+          "projects": ["school-ops"],
+          "theorems": []
+        },
+        {
+          "id": "readiness",
+          "question": "When is material ready to teach?",
+          "example": "Apply the readiness criteria to one generated practice form and record what is still missing.",
+          "projects": ["school-ops"],
+          "theorems": []
+        }
+      ],
+      "review": [
+        "Use synthetic examples only; no student records or answer keys.",
+        "A passing technical check does not approve teaching; say so in the readiness section."
+      ]
+    },
+    {
+      "id": "formalized-islamic-sciences",
+      "area": "Formalized Islamic Sciences",
+      "title": "Formal models of uṣūl al-fiqh and ḥadīth transmission",
+      "reader": "A reader familiar with the basic vocabulary of uṣūl al-fiqh and ḥadīth studies; no logic or programming is assumed.",
+      "point": "Formal encodings can make the structure of evidence and inference inspectable without assigning legal or religious authority to the encoding.",
+      "builds_on": [],
+      "sections": [
+        {
+          "id": "scope",
+          "question": "What is lost when cases are grouped before a rule's scope is tested?",
+          "example": "Group six synthetic cases by one feature and check whether a scope condition still decides every group.",
+          "projects": ["ida"],
+          "theorems": ["T-ida-scope-descent"]
+        },
+        {
+          "id": "omission",
+          "question": "How can the omission of a required act be observed?",
+          "example": "Model an obligation with a time window and the observation that the act did not occur within it.",
+          "projects": ["ida"],
+          "theorems": ["T-ida-omission-window-erasure", "T-ida-omission-adequacy"]
+        },
+        {
+          "id": "analogy",
+          "question": "What do attested cases license in analogy (qiyās)?",
+          "example": "Give two synthetic attested rulings and two candidate features that both fit them but disagree on a third case.",
+          "projects": ["taymiyyan-logic"],
+          "theorems": ["T-taymiyyan-logic-observational-soundness"]
+        },
+        {
+          "id": "transmission",
+          "question": "How can transmission chains be represented without inventing missing links?",
+          "example": "Draw one recorded chain and mark which edges are recorded and which are inferred.",
+          "projects": ["isnad-graph"],
+          "theorems": []
+        }
+      ],
+      "review": [
+        "Every example is synthetic; no section issues or implies a ruling.",
+        "Separate historical attribution from formal reconstruction wherever a classical author is named."
+      ]
+    }
+  ]
+}

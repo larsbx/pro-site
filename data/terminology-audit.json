@@ -3,15 +3,15 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "f85b9fc1fbcd959663023a01b58818320d47c7f0fe16a9203304032eb3c0159d",
+  "corpus_sha256": "93236696bc24afb88ca09310258b31243cb94a67a2c019cd1c405b76fb42491a",
   "glossary_sha256": "dc1f2369f0caec1bff0f1be98d71cc51c46874bc03e8d148fe2b2ed314309db6",
   "scope": "Portfolio records (including evidence/source prose, the tangle taxonomy and its reviewed argument guides), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
   "counts": {
-    "projects": 49,
+    "projects": 51,
     "demos": 10,
     "help_topics": 143,
-    "source_units": 2674,
+    "source_units": 2735,
     "entries": 301,
     "observed": 282,
     "background": 19,
@@ -28,7 +28,7 @@
       "specialized": 60
     },
     "ambiguous_units": 0,
-    "review_candidates": 76,
+    "review_candidates": 84,
     "unresolved_candidates": 0
   },
   "project_observed_by_origin": {
@@ -200,6 +200,11 @@
       "field": 2,
       "specialized": 2
     },
+    "finite-group-tensor-geometry": {
+      "external": 3,
+      "field": 7,
+      "specialized": 4
+    },
     "arborescent-tangles": {
       "external": 2,
       "field": 9,
@@ -214,6 +219,11 @@
     "isnad-graph": {
       "external": 2,
       "field": 4
+    },
+    "taymiyyan-logic": {
+      "external": 3,
+      "field": 6,
+      "specialized": 3
     },
     "lean-ocaml": {
       "external": 1,
@@ -980,6 +990,22 @@
       "numerical",
       "proof"
     ],
+    "finite-group-tensor-geometry": [
+      "axiom",
+      "bounded-model",
+      "ci",
+      "counterexample",
+      "finite-certificate",
+      "finite-search",
+      "gate",
+      "git-object",
+      "invariant",
+      "lean",
+      "proof",
+      "python-tool",
+      "vendoring",
+      "witness"
+    ],
     "arborescent-tangles": [
       "admission",
       "arborescent-weighted-tree",
@@ -1018,6 +1044,20 @@
       "lean",
       "provenance",
       "vendoring"
+    ],
+    "taymiyyan-logic": [
+      "admission",
+      "axiom",
+      "ci",
+      "conformance",
+      "git-object",
+      "lean",
+      "oracle",
+      "proof",
+      "python-tool",
+      "soundness-completeness",
+      "vendoring",
+      "witness"
     ],
     "lean-ocaml": [
       "admission",
@@ -1245,8 +1285,8 @@
       ]
     },
     "admission": {
-      "units": 37,
-      "occurrences": 37,
+      "units": 38,
+      "occurrences": 38,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -1262,6 +1302,7 @@
         "semantic-oracle",
         "spruce-goose",
         "sprucegoose-platform",
+        "taymiyyan-logic",
         "the-bridge",
         "traffic",
         "workflo"
@@ -1518,11 +1559,13 @@
       ]
     },
     "axiom": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
+        "finite-group-tensor-geometry",
         "lean-goose",
         "s-adic-pisot",
+        "taymiyyan-logic",
         "traffic"
       ],
       "examples": [
@@ -1751,11 +1794,12 @@
       ]
     },
     "bounded-model": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "biz-kit",
         "estate",
+        "finite-group-tensor-geometry",
         "spruce-goose"
       ],
       "examples": [
@@ -1942,12 +1986,13 @@
       ]
     },
     "ci": {
-      "units": 42,
-      "occurrences": 44,
+      "units": 47,
+      "occurrences": 49,
       "projects": [
         "biz-kit",
         "estate",
         "euler-powers",
+        "finite-group-tensor-geometry",
         "finite-kernels",
         "fujimoto",
         "hawala",
@@ -1958,6 +2003,7 @@
         "pisot",
         "school-ops",
         "spruce-goose",
+        "taymiyyan-logic",
         "traffic",
         "tui-story"
       ],
@@ -2052,8 +2098,8 @@
       ]
     },
     "conformance": {
-      "units": 40,
-      "occurrences": 42,
+      "units": 42,
+      "occurrences": 44,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -2068,6 +2114,7 @@
         "pisot",
         "s-adic-pisot",
         "spruce-goose",
+        "taymiyyan-logic",
         "tclmesh",
         "traffic"
       ],
@@ -2238,12 +2285,13 @@
       ]
     },
     "counterexample": {
-      "units": 18,
-      "occurrences": 18,
+      "units": 19,
+      "occurrences": 19,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
         "biz-kit",
+        "finite-group-tensor-geometry",
         "ida",
         "math-homelab",
         "s-adic-pisot",
@@ -3266,8 +3314,8 @@
       ]
     },
     "finite-certificate": {
-      "units": 66,
-      "occurrences": 67,
+      "units": 68,
+      "occurrences": 69,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -3275,6 +3323,7 @@
         "cartesian-support-rank",
         "euler-powers",
         "even-cycle-calculus",
+        "finite-group-tensor-geometry",
         "finite-kernels",
         "fujimoto",
         "mandelbrot",
@@ -3364,12 +3413,13 @@
       ]
     },
     "finite-search": {
-      "units": 14,
-      "occurrences": 14,
+      "units": 17,
+      "occurrences": 17,
       "projects": [
         "chord-diagram-symbols",
         "euler-powers",
         "even-cycle-calculus",
+        "finite-group-tensor-geometry",
         "finite-kernels",
         "hypercube-cycles",
         "mandelbrot",
@@ -3641,12 +3691,13 @@
       ]
     },
     "gate": {
-      "units": 49,
-      "occurrences": 49,
+      "units": 50,
+      "occurrences": 50,
       "projects": [
         "biz-kit",
         "crypto-composer",
         "estate",
+        "finite-group-tensor-geometry",
         "hawala",
         "ida",
         "langlands",
@@ -3735,14 +3786,16 @@
       ]
     },
     "git-object": {
-      "units": 20,
-      "occurrences": 20,
+      "units": 26,
+      "occurrences": 26,
       "projects": [
+        "finite-group-tensor-geometry",
         "fujimoto",
         "isnad-graph",
         "mandelbrot",
         "math-homelab",
         "pisot",
+        "taymiyyan-logic",
         "the-bridge",
         "workflo"
       ],
@@ -4251,11 +4304,12 @@
       ]
     },
     "invariant": {
-      "units": 21,
-      "occurrences": 21,
+      "units": 23,
+      "occurrences": 23,
       "projects": [
         "arborescent-tangles",
         "estate",
+        "finite-group-tensor-geometry",
         "finite-kernels",
         "graph-product-ring",
         "hawala",
@@ -4581,8 +4635,8 @@
       ]
     },
     "lean": {
-      "units": 93,
-      "occurrences": 95,
+      "units": 100,
+      "occurrences": 102,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -4590,6 +4644,7 @@
         "estate",
         "euler-powers",
         "even-cycle-calculus",
+        "finite-group-tensor-geometry",
         "finite-kernels",
         "finite-swarm",
         "fujimoto",
@@ -4606,6 +4661,7 @@
         "novelty-lab",
         "pisot",
         "s-adic-pisot",
+        "taymiyyan-logic",
         "tclmesh",
         "traffic"
       ],
@@ -5351,8 +5407,8 @@
       ]
     },
     "oracle": {
-      "units": 14,
-      "occurrences": 14,
+      "units": 16,
+      "occurrences": 16,
       "projects": [
         "even-cycle-calculus",
         "finite-kernels",
@@ -5360,6 +5416,7 @@
         "julia-oracles",
         "lean-rust",
         "semantic-oracle",
+        "taymiyyan-logic",
         "tui-story"
       ],
       "examples": [
@@ -5926,8 +5983,8 @@
       ]
     },
     "proof": {
-      "units": 213,
-      "occurrences": 240,
+      "units": 217,
+      "occurrences": 244,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -5938,6 +5995,7 @@
         "estate",
         "euler-powers",
         "even-cycle-calculus",
+        "finite-group-tensor-geometry",
         "finite-kernels",
         "finite-swarm",
         "fujimoto",
@@ -5962,6 +6020,7 @@
         "s-adic-pisot",
         "semantic-oracle",
         "spruce-goose",
+        "taymiyyan-logic",
         "tclmesh",
         "tensor-multiplication",
         "tiling",
@@ -6156,11 +6215,12 @@
       ]
     },
     "python-tool": {
-      "units": 24,
-      "occurrences": 25,
+      "units": 28,
+      "occurrences": 29,
       "projects": [
         "estate",
         "euler-powers",
+        "finite-group-tensor-geometry",
         "finite-kernels",
         "ida",
         "langlands",
@@ -6169,6 +6229,7 @@
         "math-vizops",
         "pisot-vijayaraghavan",
         "school-ops",
+        "taymiyyan-logic",
         "traffic"
       ],
       "examples": [
@@ -7327,11 +7388,12 @@
       ]
     },
     "soundness-completeness": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 8,
+      "occurrences": 8,
       "projects": [
         "arborescent-tangles",
-        "cartesian-support-rank"
+        "cartesian-support-rank",
+        "taymiyyan-logic"
       ],
       "examples": [
         {
@@ -8395,11 +8457,12 @@
       ]
     },
     "vendoring": {
-      "units": 24,
-      "occurrences": 24,
+      "units": 32,
+      "occurrences": 32,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
+        "finite-group-tensor-geometry",
         "fujimoto",
         "ida",
         "isnad-graph",
@@ -8409,6 +8472,7 @@
         "mandelbrot",
         "math-vizops",
         "pisot",
+        "taymiyyan-logic",
         "traffic",
         "workflo"
       ],
@@ -8495,14 +8559,16 @@
       ]
     },
     "witness": {
-      "units": 32,
-      "occurrences": 33,
+      "units": 35,
+      "occurrences": 36,
       "projects": [
         "cartesian-support-rank",
+        "finite-group-tensor-geometry",
         "fujimoto",
         "mandelbrot",
         "pisot",
         "s-adic-pisot",
+        "taymiyyan-logic",
         "tiling",
         "vizing-domination",
         "vizing-support"
@@ -8625,6 +8691,16 @@
         {
           "unit": "imported/demos/mechanical-metamaterials.html/47",
           "excerpt": "A4 · 210 × 297 mm"
+        }
+      ]
+    },
+    "AB": {
+      "units": 1,
+      "disposition": "Product set {ab : a ∈ A, b ∈ B} of two subgroups in finite-group-tensor-geometry; ordinary group-theory notation, not a subgroup in general.",
+      "examples": [
+        {
+          "unit": "project/finite-group-tensor-geometry/overview/1",
+          "excerpt": "Multiplying an element of a subgroup A by an element of a subgroup B lands in the set AB, and every product is reached exactly |A∩B| times. The project asks which finer data of the intersection, such as its character degrees, survive the Hu"
         }
       ]
     },
@@ -8828,6 +8904,24 @@
         }
       ]
     },
+    "FGT": {
+      "units": 2,
+      "disposition": "Local obligation prefix (FGT-01 to FGT-07) for the finite-group-tensor-geometry research gates; an identifier, not a technical term.",
+      "examples": [
+        {
+          "unit": "project/finite-group-tensor-geometry/next",
+          "excerpt": "Accept an independently checked character-degree producer (FGT-04), then compute orbit-level profiles for certified S5 and S6 tuples (FGT-05)."
+        },
+        {
+          "unit": "project/finite-group-tensor-geometry/next",
+          "excerpt": "Accept an independently checked character-degree producer (FGT-04), then compute orbit-level profiles for certified S5 and S6 tuples (FGT-05)."
+        },
+        {
+          "unit": "project/finite-group-tensor-geometry/source/gates/label",
+          "excerpt": "Research gates FGT-01 to FGT-07"
+        }
+      ]
+    },
     "G1": {
       "units": 1,
       "disposition": "PSC repository terminology for finiteness of the union of balanced-pair factors from all swap seeds; not a universal result.",
@@ -8869,6 +8963,16 @@
         {
           "unit": "project/the-bridge/source/validation/note",
           "excerpt": "Historical production-build and 12 HTTP integration checks."
+        }
+      ]
+    },
+    "IDA": {
+      "units": 1,
+      "disposition": "Islamic Deontic Algebra, the catalogued usul-al-fiqh-deontic-circuits project whose Lean modules taymiyyan-logic reuses.",
+      "examples": [
+        {
+          "unit": "project/taymiyyan-logic/source/readme/note",
+          "excerpt": "Observational scope, reused IDA modules, primary-source targets and TAY-01 to TAY-04."
         }
       ]
     },
@@ -9256,6 +9360,62 @@
         }
       ]
     },
+    "S3": {
+      "units": 5,
+      "disposition": "Symmetric group on three letters (order 6); standard notation in finite-group-tensor-geometry.",
+      "examples": [
+        {
+          "unit": "project/finite-group-tensor-geometry/highlight",
+          "excerpt": "For the transposition tuple (a, b, b, a) in S3, one Hurwitz move changes the balanced-cut intersection orders from (1, 6, 6) to (2, 6, 6), and the complete 24-tuple orbit splits evenly between the two profiles."
+        },
+        {
+          "unit": "project/finite-group-tensor-geometry/scope_note",
+          "excerpt": "One certified finite orbit in S3 and a complete S4 subgroup-pair enumeration; no classification of Nielsen classes, complexity bound or accepted character-degree producer."
+        },
+        {
+          "unit": "project/finite-group-tensor-geometry/boundary",
+          "excerpt": "Finite S3 and S4 evidence only. Hosted CI on the pinned revision failed; the Lean results are local replays, and list closure equals the generated subgroup only by fixed-point controls."
+        }
+      ]
+    },
+    "S4": {
+      "units": 5,
+      "disposition": "Symmetric group on four letters (order 24); standard notation in finite-group-tensor-geometry.",
+      "examples": [
+        {
+          "unit": "project/finite-group-tensor-geometry/scope_note",
+          "excerpt": "One certified finite orbit in S3 and a complete S4 subgroup-pair enumeration; no classification of Nielsen classes, complexity bound or accepted character-degree producer."
+        },
+        {
+          "unit": "project/finite-group-tensor-geometry/boundary",
+          "excerpt": "Finite S3 and S4 evidence only. Hosted CI on the pinned revision failed; the Lean results are local replays, and list closure equals the generated subgroup only by fixed-point controls."
+        },
+        {
+          "unit": "project/finite-group-tensor-geometry/claim/2/title",
+          "excerpt": "Coset factorization on every subgroup pair of S4"
+        }
+      ]
+    },
+    "S5": {
+      "units": 1,
+      "disposition": "Symmetric group on five letters (order 120); named as a future data target, with no result claimed.",
+      "examples": [
+        {
+          "unit": "project/finite-group-tensor-geometry/next",
+          "excerpt": "Accept an independently checked character-degree producer (FGT-04), then compute orbit-level profiles for certified S5 and S6 tuples (FGT-05)."
+        }
+      ]
+    },
+    "S6": {
+      "units": 1,
+      "disposition": "Symmetric group on six letters (order 720); named as a future data target, with no result claimed.",
+      "examples": [
+        {
+          "unit": "project/finite-group-tensor-geometry/next",
+          "excerpt": "Accept an independently checked character-degree producer (FGT-04), then compute orbit-level profiles for certified S5 and S6 tuples (FGT-05)."
+        }
+      ]
+    },
     "SOURCES": {
       "units": 1,
       "disposition": "Ordinary user-interface wording; uppercase typography is not a distinct technical term.",
@@ -9297,6 +9457,24 @@
         {
           "unit": "imported/demos/gridlock-city.html/74",
           "excerpt": "STREETS TO LANES"
+        }
+      ]
+    },
+    "TAY": {
+      "units": 2,
+      "disposition": "Local obligation prefix (TAY-01 to TAY-04) for the taymiyyan-logic research programme; an identifier, not a technical term.",
+      "examples": [
+        {
+          "unit": "project/taymiyyan-logic/next",
+          "excerpt": "Extract edition-pinned passages and explicit premises from al-Radd ʿalā al-Manṭiqiyyīn (TAY-01), then bind reviewed particulars to the feature interface (TAY-02)."
+        },
+        {
+          "unit": "project/taymiyyan-logic/next",
+          "excerpt": "Extract edition-pinned passages and explicit premises from al-Radd ʿalā al-Manṭiqiyyīn (TAY-01), then bind reviewed particulars to the feature interface (TAY-02)."
+        },
+        {
+          "unit": "project/taymiyyan-logic/source/readme/note",
+          "excerpt": "Observational scope, reused IDA modules, primary-source targets and TAY-01 to TAY-04."
         }
       ]
     },

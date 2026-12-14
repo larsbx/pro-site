@@ -28,12 +28,14 @@ MATHEMATICS=(
     ("Number theory",("pisot-vijayaraghavan","golden-normality","euler-powers","langlands")),
     ("Complex dynamics",("mandelbrot","bulb-ford")),
     ("Graphs and combinatorics",("arithmetic-bicycle","graph-product-ring","even-cycle-calculus","vizing-domination","vizing-support","cartesian-support-rank","hypercube-cycles","chord-diagram-symbols","z-spine")),
-    ("Geometry and topology",("fujimoto","tiling","arborescent-tangles","tensor-multiplication")),
+    ("Algebra, geometry and topology",("fujimoto","tiling","arborescent-tangles","tensor-multiplication","finite-group-tensor-geometry")),
     ("Discrete dynamical systems",("traffic","finite-swarm")),
     ("Mathematical methods",("finite-kernels","llm-kernel","lean-goose","novelty-lab","normalization","glossary")),
 )
 PEDAGOGY=("school-ops",)
-ISLAMIC_SCIENCES=("ida","isnad-graph")
+ISLAMIC_SCIENCES=("ida","isnad-graph","taymiyyan-logic")
+# Areas of study, in one place: each receives exactly one exposition outline.
+AREAS=dict(MATHEMATICS)|{"Pedagogy":PEDAGOGY,"Formalized Islamic Sciences":ISLAMIC_SCIENCES}
 DISPLAY={"isnad-graph":"Isnad Atlas and Chronicle","school-ops":"Curriculum and assessment","finite-kernels":"Exact finite computation","llm-kernel":"Exact speculative sampling","lean-goose":"Bounded formal expression checking","novelty-lab":"Mathematical novelty and review","langlands":"Finite Langlands computations"}
 METHODS={"normalization":("02.14","Certified finite normalization","normalization.html"),"glossary":("02.13","Glossary","glossary.html")}
 ACTIVE=tuple(p for _,names in MATHEMATICS for p in names if p not in METHODS)+PEDAGOGY+ISLAMIC_SCIENCES
@@ -75,6 +77,7 @@ def toc(data,index):
         return f'<li id="{esc(anchor)}">{hidden}<a id="{esc(code)}" href="{esc(path)}">{esc(title)}</a></li>' 
     math="".join(f'<section class="contents-group"><h2>{esc(label)}</h2><ul>{"".join(row(p) for p in alphabetical(by,names))}</ul></section>' for label,names in sorted(MATHEMATICS,key=lambda item:item[0].casefold()))
     exposition_rows="".join(f'<li id="exposition-{esc(e["id"])}">{link(expositions.path(e),e["title"])}</li>' for e in expositions.load())
+    exposition_rows+="".join(f'<li id="exposition-{esc(p["id"])}" class="exposition-outline">{link(expositions.plan_path(p),p["title"])} <span class="outline-status">outline</span></li>' for p in expositions.load_plans(AREAS))
     disciplines=(
         ("expositions","Expositions",f'<ul>{exposition_rows}</ul>'),
         ("formalized-islamic-sciences","Formalized Islamic Sciences",f'<ul>{"".join(row(p) for p in alphabetical(by,ISLAMIC_SCIENCES))}</ul>'),
@@ -223,6 +226,7 @@ def subject(data,index,pid,bundle):
     intro=f'<p class="project-intro">{esc(p["overview"][0])}</p>'
     source_link=link("https://github.com/"+p["repo"],"Repository")
     exposition_links="".join(f'<p class="source-line">{link("../"+expositions.path(e),"Exposition: "+e["title"])}</p>' for e in expositions.load() if e["project"]==pid)
+    exposition_links+="".join(f'<p class="source-line">{link("../"+expositions.plan_path(x),"Exposition outline: "+x["title"])}</p>' for x in expositions.load_plans(AREAS) if any(pid in s["projects"] for s in x["sections"]))
     taxonomy=tangle_typology.render(p,bundle) if pid==tangle_typology.PROJECT else ""
     main_result="" if taxonomy else f'<p class="main-result" data-main-result>{esc(p["highlight"])}</p>'
     body=f'''<article id="project-{esc(pid)}"><header class="subject-header"><span id="{esc(e["id"])}"></span><h1>{esc(title)}</h1>{intro}{main_result}{exposition_links}</header>
@@ -305,6 +309,9 @@ def write_pages(data,index,pages,public):
     for exposition in expositions.load():
         assert exposition["project"] in ACTIVE
         write(expositions.path(exposition),page(exposition["title"],expositions.render(exposition,b,project_path(index,exposition["project"]),has_updates=exposition["project"] in research_updates.validate(data)["sections"]),prefix="../",extra_css=("expositions.css",),extra_scripts=("psc-animations.js",),reading_class="exposition-main"))
+    by=project_data(data)
+    for plan in expositions.load_plans(AREAS):
+        write(expositions.plan_path(plan),page(plan["title"],expositions.render_plan(plan,b,lambda pid:route(index,pid),lambda pid:reading_title(by,pid)),prefix="../",extra_css=("expositions.css",),reading_class="exposition-main"))
     for _,_,e in idx.entries(index):
         if e["kind"]!="project":continue
         pid=e["target"];name=project_data(data)[pid]["title"]

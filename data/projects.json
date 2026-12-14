@@ -3949,6 +3949,140 @@
       "demos": []
     },
     {
+      "id": "finite-group-tensor-geometry",
+      "title": "Finite group tensor geometry",
+      "category": "research",
+      "maturity": "finite",
+      "repo": "larsbx/finite-group-tensor-geometry",
+      "visibility": "public",
+      "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Certified Hurwitz non-invariance of intersection profiles",
+        "kind": "counterexample",
+        "spotlight": 0,
+        "sources": [
+          "novelty",
+          "hurwitz-lean"
+        ]
+      },
+      "deck": "Subgroup intersections, character-degree profiles and Hurwitz-orbit certificates for finite groups.",
+      "overview": [
+        "Multiplying an element of a subgroup A by an element of a subgroup B lands in the set AB, and every product is reached exactly |A∩B| times. The project asks which finer data of the intersection, such as its character degrees, survive the Hurwitz moves that act on generating tuples.",
+        "Choosing coset representatives splits the multiplication tensor into two independent wires and the group-algebra multiplication tensor of the intersection. The representation zeta function, Bohr lift and Wedderburn decomposition used for the degree profile are classical, cited and imported.",
+        "The first substantive finding is negative: intersection profiles of a single tuple are state-dependent, so a candidate invariant must be taken over a complete, certified orbit."
+      ],
+      "highlight": "For the transposition tuple (a, b, b, a) in S3, one Hurwitz move changes the balanced-cut intersection orders from (1, 6, 6) to (2, 6, 6), and the complete 24-tuple orbit splits evenly between the two profiles.",
+      "scope_note": "One certified finite orbit in S3 and a complete S4 subgroup-pair enumeration; no classification of Nielsen classes, complexity bound or accepted character-degree producer.",
+      "highlight_sources": [
+        "novelty",
+        "hurwitz-lean"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Hurwitz non-invariance of balanced-cut profiles",
+          "text": "An elementary Hurwitz move changes the balanced-cut intersection orders of a generating, product-one transposition tuple in S3, and its complete orbit contains both profiles equally often.",
+          "sources": [
+            "novelty",
+            "hurwitz-lean"
+          ]
+        },
+        {
+          "kind": "certificate",
+          "title": "Coset factorization on every subgroup pair of S4",
+          "text": "An independent enumeration of the 30 subgroups of S4 checks every product coordinate and fiber size |A∩B| for all 900 ordered pairs. The arbitrary-group Mathlib modules have not yet compiled.",
+          "sources": [
+            "replay",
+            "verification"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Hosted verification on the pinned revision",
+          "text": "The hosted verify workflow on the pinned merge commit failed. The Lean and Python results cited here are recorded local replays, not hosted confirmation.",
+          "sources": [
+            "main-run",
+            "verification"
+          ]
+        },
+        {
+          "kind": "open",
+          "title": "Prior art and novelty boundary",
+          "text": "Representation zeta functions, Bohr lifts and group-algebra decompositions are cited precedents. A focused search found no direct precedent for the Nielsen-cut application, which is not asserted to be historically novel.",
+          "sources": [
+            "novelty",
+            "gates"
+          ]
+        }
+      ],
+      "boundary": "Finite S3 and S4 evidence only. Hosted CI on the pinned revision failed; the Lean results are local replays, and list closure equals the generated subgroup only by fixed-point controls.",
+      "next": "Accept an independently checked character-degree producer (FGT-04), then compute orbit-level profiles for certified S5 and S6 tuples (FGT-05).",
+      "stack": [
+        "Finite group theory",
+        "Lean 4",
+        "Exact enumeration"
+      ],
+      "sources": [
+        {
+          "id": "novelty",
+          "label": "Novelty and dependency audit",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/docs/novelty-and-boundaries.md",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "note": "Prior art, native versus imported ingredients, and the Hurwitz counterexample.",
+          "blob_sha": "7721d52e1eb956373a61004a9b23859cdee69bd2"
+        },
+        {
+          "id": "hurwitz-lean",
+          "label": "S3 Hurwitz witness and orbit certificate",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/FiniteGroupTensorGeometry/HurwitzS3.lean",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "note": "Decided cut change, generic path-and-closure theorem and 24-state orbit split.",
+          "blob_sha": "88bd1d973636da829dd88d88a4abf5328a9c7b2e"
+        },
+        {
+          "id": "verification",
+          "label": "Local verification record",
+          "kind": "receipt",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/docs/verification.md",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "note": "Local Lean 4.34.0-rc2 axiom reports and Python replay output; not hosted CI.",
+          "blob_sha": "018ce106d18e6e49cbb8b8cc0079f4b0524fc4f0"
+        },
+        {
+          "id": "replay",
+          "label": "Independent finite replay",
+          "kind": "source",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/tests/test_replay.py",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "note": "All 900 ordered subgroup pairs of S4, profile controls and forged-orbit rejection.",
+          "blob_sha": "0381ea79cbf95d6fc7645964861bfa06eb2239c3"
+        },
+        {
+          "id": "gates",
+          "label": "Research gates FGT-01 to FGT-07",
+          "kind": "source",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/docs/next-obligations.md",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "note": "Acceptance boundaries for profiles, tensor support, degree producers and orbit invariants.",
+          "blob_sha": "aad835adbfc416f9704e7aed9258d1217006ab44"
+        },
+        {
+          "id": "main-run",
+          "label": "verify on main",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/actions/runs/49253957036",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "note": "Hosted workflow on the pinned merge commit; observed failed on 2026-12-14.",
+          "state": "failure"
+        }
+      ],
+      "demos": []
+    },
+    {
       "id": "arborescent-tangles",
       "title": "Arborescent tangle research",
       "category": "research",
@@ -4432,6 +4566,119 @@
           "revision": "177cb21fed3edc8f16fe9802ae1faf624923c4b3",
           "note": "Corpus limits and distinction between observed and inferred chains.",
           "blob_sha": "ec8c69cc92dfef69d344efc425b8b7de0f6cf402"
+        }
+      ],
+      "demos": []
+    },
+    {
+      "id": "taymiyyan-logic",
+      "title": "Taymiyyan logic",
+      "category": "research",
+      "maturity": "prototype",
+      "repo": "larsbx/taymiyyan-logic-research",
+      "visibility": "public",
+      "revision": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+      "source_branch": "main",
+      "featured": false,
+      "contribution": {
+        "title": "Source-guarded observational analogy check",
+        "kind": "theorem",
+        "spotlight": 0,
+        "sources": [
+          "readme",
+          "lean"
+        ]
+      },
+      "deck": "Finite observational reasoning, extensional analogy and underdetermination.",
+      "overview": [
+        "Analogical legal reasoning extends a ruling from attested cases to a new case through a shared feature. The project asks what a finite set of source-attested cases can justify about such a feature, and what it leaves underdetermined.",
+        "It reuses the factor and qiyās modules of Islamic Deontic Algebra rather than a new inference engine. The planned primary source is Ibn Taymiyya's al-Radd ʿalā al-Manṭiqiyyīn; no passage has yet been ingested or certified."
+      ],
+      "highlight": "A positive feature check certifies only consistency on the admitted attested observations, and two features can agree on every observed case yet disagree on a new one.",
+      "scope_note": "Synthetic particular cases only; not a legal ruling, a historical attribution or an identification of the operative cause.",
+      "highlight_sources": [
+        "readme",
+        "lean"
+      ],
+      "claims": [
+        {
+          "kind": "theorem",
+          "title": "Observational soundness and underdetermination",
+          "text": "A positive guarded check implies that the feature determines the ruling on the observed rows, while a reused upstream witness shows that two features fitting all observations can still differ on a new case.",
+          "sources": [
+            "readme",
+            "lean"
+          ]
+        },
+        {
+          "kind": "design",
+          "title": "Withheld checks",
+          "text": "The check returns no verdict when review coverage is incomplete, the observations are empty, or an observation is contested or malformed. An independent Python oracle repeats these controls.",
+          "sources": [
+            "lean",
+            "controls"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Hosted cold Lean replay",
+          "text": "The verify workflow passed on the pinned merge commit, including the named proof endpoints and axiom audit.",
+          "sources": [
+            "verify-run"
+          ]
+        },
+        {
+          "kind": "open",
+          "title": "Source extraction",
+          "text": "Edition-pinned passages, explicit premises and objections from the primary works remain to be extracted and reviewed before any correspondence with the formal interface is claimed.",
+          "sources": [
+            "readme"
+          ]
+        }
+      ],
+      "boundary": "The positive theorem is observational: it does not establish that the feature is the legally relevant cause or that the classification generalizes. Textual correspondence is open.",
+      "next": "Extract edition-pinned passages and explicit premises from al-Radd ʿalā al-Manṭiqiyyīn (TAY-01), then bind reviewed particulars to the feature interface (TAY-02).",
+      "stack": [
+        "Lean 4",
+        "Islamic legal theory",
+        "Finite models"
+      ],
+      "sources": [
+        {
+          "id": "readme",
+          "label": "Research question and obligations",
+          "kind": "source",
+          "url": "https://github.com/larsbx/taymiyyan-logic-research/blob/a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2/README.md",
+          "revision": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+          "note": "Observational scope, reused IDA modules, primary-source targets and TAY-01 to TAY-04.",
+          "blob_sha": "23b238dff2bb835f3f9c62506dd927e335434b65"
+        },
+        {
+          "id": "lean",
+          "label": "Guarded factor-consistency module",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/taymiyyan-logic-research/blob/a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2/TaymiyyanLogic.lean",
+          "revision": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+          "note": "Withholding theorems, observational soundness and the reused non-uniqueness witness.",
+          "blob_sha": "c17c624e1731792c803e20cf49562d3edf0f383f"
+        },
+        {
+          "id": "controls",
+          "label": "Independent finite oracle",
+          "kind": "source",
+          "url": "https://github.com/larsbx/taymiyyan-logic-research/blob/a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2/scripts/controls.py",
+          "revision": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+          "note": "Python controls for contradictory, contested and unattested observations.",
+          "blob_sha": "199ffbb6043c62dda7e45758b159f1ec674602c4"
+        },
+        {
+          "id": "verify-run",
+          "label": "verify on main",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/taymiyyan-logic-research/actions/runs/49197520774",
+          "revision": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+          "note": "Hosted cold Lean replay on the pinned merge commit.",
+          "state": "success"
         }
       ],
       "demos": []

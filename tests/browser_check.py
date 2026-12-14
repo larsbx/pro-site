@@ -30,7 +30,7 @@ def set_range(page, selector, value):
 
 def check_catalogue(page):
     if not page.locator("#directory-view").evaluate("e=>e.open"): page.locator("#directory-view>summary").click()
-    expect(page.locator("#projects [data-index-record]:visible")).to_have_count(63)
+    expect(page.locator("#projects [data-index-record]:visible")).to_have_count(65)
     expect(page.locator("#projects .project-card .index-entry-link:visible")).to_have_count(N)
     expect(page.locator("#projects [data-index-record] > summary svg:visible,#projects [data-index-record] > a svg:visible")).to_have_count(0)
     expect(page.locator("#contributions-title, .more-contributions, .contribution-link")).to_have_count(0)

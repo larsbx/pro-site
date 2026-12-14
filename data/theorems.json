@@ -2815,6 +2815,108 @@
         }
       ],
       "formalization_note": "Merged #713; archive-backed replay of 94 modules and 114 named standard-only endpoints is reported upstream. Canonical proof-bank registration and independent human review remain separate."
+    },
+    {
+      "id": "T-finite-group-tensor-geometry-hurwitz-noninvariance",
+      "project": "finite-group-tensor-geometry",
+      "claim_title": "Hurwitz non-invariance of balanced-cut profiles",
+      "title": "Balanced-cut profiles are not Hurwitz invariants",
+      "label": "Counterexample",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "In \\(S_3\\) let \\(a=(2\\,3)\\), \\(b=(1\\,2)\\) and \\(t=(a,b,b,a)\\). For a 4-tuple \\(u\\) and each of the three splittings \\(\\{i,j\\}\\sqcup\\{k,l\\}=\\{1,2,3,4\\}\\), record the order"
+        },
+        {
+          "display": "\\bigl|\\langle u_i,u_j\\rangle\\cap\\langle u_k,u_l\\rangle\\bigr|."
+        },
+        {
+          "text": "The tuple \\(t\\) generates \\(S_3\\), has product \\(1\\) and cut orders \\(\\{1,6,6\\}\\), while \\(\\sigma_1 t=(b,\\,b^{-1}ab,\\,b,\\,a)\\) has cut orders \\(\\{2,6,6\\}\\). The orbit of \\(t\\) under \\(\\sigma_1^{\\pm1},\\sigma_2^{\\pm1},\\sigma_3^{\\pm1}\\) has exactly 24 tuples, 12 with each multiset."
+        }
+      ],
+      "scope": "One seed tuple in S3. It refutes tuple-level invariance only; it does not classify Nielsen classes or establish an orbit-level invariant for larger groups.",
+      "evidence": [
+        {
+          "source": "finite-group-tensor-geometry:docs/novelty-and-boundaries.md",
+          "start_line": 23,
+          "end_line": 36
+        }
+      ],
+      "lean": [
+        {
+          "source": "finite-group-tensor-geometry:FiniteGroupTensorGeometry/HurwitzS3.lean",
+          "start_line": 37,
+          "end_line": 39,
+          "name": "FiniteGroupTensorGeometry.HurwitzS3.cut_change",
+          "role": "formalization"
+        },
+        {
+          "source": "finite-group-tensor-geometry:FiniteGroupTensorGeometry/HurwitzS3.lean",
+          "start_line": 158,
+          "end_line": 161,
+          "name": "FiniteGroupTensorGeometry.HurwitzS3.orbit_exact",
+          "role": "formalization"
+        },
+        {
+          "source": "finite-group-tensor-geometry:FiniteGroupTensorGeometry/HurwitzS3.lean",
+          "start_line": 163,
+          "end_line": 163,
+          "name": "FiniteGroupTensorGeometry.HurwitzS3.orbit_size",
+          "role": "formalization"
+        },
+        {
+          "source": "finite-group-tensor-geometry:FiniteGroupTensorGeometry/HurwitzS3.lean",
+          "start_line": 170,
+          "end_line": 173,
+          "name": "FiniteGroupTensorGeometry.HurwitzS3.orbit_cut_classes",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "Decided over explicit permutation lists and replayed locally with Lean 4.34.0-rc2; hosted CI on the pinned commit failed. That list closure equals the generated subgroup is checked by fixed-point controls, not a separate Lean theorem."
+    },
+    {
+      "id": "T-taymiyyan-logic-observational-soundness",
+      "project": "taymiyyan-logic",
+      "claim_title": "Observational soundness and underdetermination",
+      "title": "Observational soundness and underdetermination",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(R\\) be a finite list of particular cases \\((x,r)\\) with source status, \\(c\\) a review-coverage flag and \\(e\\) a feature map. If the guarded check returns \\(\\mathsf{some}\\;\\mathsf{true}\\), then for all observed \\((x,r)\\) and \\((y,s)\\) in \\(R\\),"
+        },
+        {
+          "display": "e(x)=e(y)\\;\\Longrightarrow\\;r=s."
+        },
+        {
+          "text": "Conversely, observation does not identify the feature: there are a finite observation list, two features passing the co-variation test on it, and a further case on which the two features differ."
+        }
+      ],
+      "scope": "Synthetic finite observations. The result concerns consistency on admitted cases; it does not identify the legally relevant cause or validate an analogy.",
+      "evidence": [
+        {
+          "source": "taymiyyan-logic:README.md",
+          "start_line": 9,
+          "end_line": 13
+        }
+      ],
+      "lean": [
+        {
+          "source": "taymiyyan-logic:TaymiyyanLogic.lean",
+          "start_line": 55,
+          "end_line": 62,
+          "name": "Hanbali.TaymiyyanLogic.positive_sound_on_observations",
+          "role": "formalization"
+        },
+        {
+          "source": "taymiyyan-logic:TaymiyyanLogic.lean",
+          "start_line": 66,
+          "end_line": 70,
+          "name": "Hanbali.TaymiyyanLogic.finite_fit_not_unique",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "Passed the hosted cold Lean replay on the pinned commit. The second part reuses the upstream Islamic Deontic Algebra theorem dawaran_not_unique; its proof is not re-derived here."
     }
   ]
 }

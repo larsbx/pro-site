@@ -116,6 +116,38 @@ class Exposition(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'unknown exposition theorem'):
             ex.render(invalid,self.catalog,'records/11.11.html')
 
+    def test_one_outline_per_area_with_bound_programmes(self):
+        plans=ex.load_plans(reading.AREAS)
+        self.assertEqual(sorted(p['area'] for p in plans),sorted(reading.AREAS))
+        for p in plans:
+            self.assertEqual({pid for s in p['sections'] for pid in s['projects']},set(reading.AREAS[p['area']]))
+            html=ex.render_plan(p,self.catalog,lambda pid:'records/x.html',lambda pid:pid)
+            self.assertIn('data-exposition-status="outline"',html)
+            self.assertNotIn('data-theorem-statement',html)
+        raw=json.loads((ROOT/'data/exposition-plans.json').read_text())
+        first=lambda d:d['entries'][0]
+        for mutate in (
+            lambda d:d['entries'].pop(),
+            lambda d:d['entries'].append(copy.deepcopy(first(d))),
+            lambda d:first(d).update(id='psc'),
+            lambda d:first(d)['sections'][0]['projects'].append('traffic'),
+            lambda d:first(d)['sections'][-1]['projects'].remove('pisot'),
+            lambda d:first(d)['sections'][0].update(question='A statement, not a question.'),
+            lambda d:first(d).update(point='Clearly the method works.'),
+            lambda d:first(d).update(builds_on=['missing']),
+            lambda d:first(d).update(review=[]),
+            lambda d:first(d)['sections'].__setitem__(slice(1,None),[]),
+        ):
+            d=copy.deepcopy(raw);mutate(d)
+            with TemporaryDirectory() as directory:
+                root=Path(directory);(root/'data').mkdir()
+                (root/'data/exposition-plans.json').write_text(json.dumps(d))
+                (root/'data/expositions.json').write_text((ROOT/'data/expositions.json').read_text())
+                with patch.object(ex,'ROOT',root), self.assertRaises(ValueError): ex.load_plans(reading.AREAS)
+        bad=copy.deepcopy(plans[0]);bad['sections'][0]['theorems']=['T-ida-scope-descent']
+        with self.assertRaisesRegex(ValueError,'outside its section'):
+            ex.render_plan(bad,self.catalog,lambda pid:'',lambda pid:pid)
+
     def test_empty_assurance_detection_and_duplicate_entry(self):
         for value in ('Clearly this holds.', 'OBVIOUSLY.', 'It is easy to see.'):
             with self.assertRaises(ValueError): exposition.prose(value,'fixture')
