@@ -1340,6 +1340,23 @@
           "sources": [
             "audit"
           ]
+        },
+        {
+          "title": "Finite witnesses for twelve named atlas structures",
+          "kind": "certificate",
+          "text": "Merged #60 adds a separate certificate emitter for the named-structure atlas. It replays exact witnesses for eight hyperbolic components of periods one to four, three rational Misiurewicz parameters (the tip, c = i and c = −i) and four levels of the period-doubling cascade. These are scoped finite checks for 12 of 30 named entries, not certified geometric identifications; no verdict, theorem import or C1 status changes.",
+          "sources": [
+            "structure-certs",
+            "structure-certs-pr"
+          ]
+        },
+        {
+          "title": "Core audit at the observed head",
+          "kind": "check",
+          "text": "All six jobs of the finite-regime core audit passed at the observed head, including the canonical Mojo kernel, the C1 claim-state proof check and the full integration tests.",
+          "sources": [
+            "audit-1214"
+          ]
         }
       ],
       "boundary": "An algebraic divisor does not select a complex embedding or provide a localization handle. It does not prove density, equidistribution, MLC or the open C1 fiber-triviality objective.",
@@ -1377,6 +1394,33 @@
           "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
           "state": "success",
           "note": "Named push workflow at inspected main."
+        },
+        {
+          "id": "structure-certs",
+          "kind": "proof",
+          "label": "Certificates for the named structures",
+          "revision": "6bd0babc169786a73550581135cece063fe97fc6",
+          "blob_sha": "fb20528397f425f7330f280c5b6353a88e119d5a",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6bd0babc169786a73550581135cece063fe97fc6/docs/structure-certificates.md",
+          "note": "Scoped finite witnesses; no verdict, backend or theorem-import change."
+        },
+        {
+          "id": "structure-certs-pr",
+          "kind": "pull-request",
+          "label": "Proof-carrying atlas: finite named-structure witnesses",
+          "revision": "4e9bcc815a924b3b9d303b676f75604840e675ed",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/pull/60",
+          "state": "merged",
+          "note": "Dedicated core-audit runs passed at the PR head before merge."
+        },
+        {
+          "id": "audit-1214",
+          "kind": "workflow",
+          "label": "Finite-regime core audit at main",
+          "revision": "6bd0babc169786a73550581135cece063fe97fc6",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/actions/runs/49100268112",
+          "state": "success",
+          "note": "All six jobs passed at the observed head."
         }
       ],
       "demos": [
@@ -2157,6 +2201,26 @@
             "formal-ci",
             "dispatch-ci"
           ]
+        },
+        {
+          "title": "Formal links extended to eleven modules",
+          "kind": "implementation",
+          "text": "The formal-link registry now lists eleven modules, up from four; each of the seven new entries adds a Quint obligation, a Lean twin and a Lean agreement module. #459 adds a pure Lean model of the FieldWitness consent transition. The AssistantEffects certificate sources are byte-identical to the catalogue pin, so its theorem records stand. None of this establishes Elixir runtime equivalence.",
+          "sources": [
+            "links-1214",
+            "consent-1214",
+            "formal-ci-1214"
+          ]
+        },
+        {
+          "title": "Platform checks at the reviewed head",
+          "kind": "check",
+          "text": "At the reviewed head the formal-links workflow passed, while CommerceCore extraction, the Proof Bank conformance probes and two portable-core compatibility workflows failed, and three workflows were still running. A later merge (#531) was not reviewed.",
+          "sources": [
+            "formal-ci-1214",
+            "commerce-ci-1214",
+            "probes-ci-1214"
+          ]
         }
       ],
       "boundary": "The certificate is for a closed two-person, two-workspace, two-task model with nonnegative unbounded counters. No general Quint semantics, full runtime refinement, operational approval, real financial settlement or production deployment is claimed. Other inspected platform gates were failing or pending. Authority is not created by a proof or an assistant.",
@@ -2222,6 +2286,51 @@
           "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
           "state": "failure",
           "note": "A separate named platform gate did not pass at inspected main."
+        },
+        {
+          "id": "links-1214",
+          "kind": "source",
+          "label": "Formal-link registry",
+          "revision": "b03f0510daffc8159fcd0b9c7d39ca0480493569",
+          "blob_sha": "7dc5268a7dc5c6e20d922c2b5601b869a2038a89",
+          "url": "https://github.com/larsbx/biz-kit/blob/b03f0510daffc8159fcd0b9c7d39ca0480493569/formal/link/links.json",
+          "note": "Eleven linked modules at the reviewed head."
+        },
+        {
+          "id": "consent-1214",
+          "kind": "proof",
+          "label": "FieldWitness pure consent proof candidate",
+          "revision": "b03f0510daffc8159fcd0b9c7d39ca0480493569",
+          "blob_sha": "1c379711296d01f8fd5684f5f4e45000a447acd9",
+          "url": "https://github.com/larsbx/biz-kit/blob/b03f0510daffc8159fcd0b9c7d39ca0480493569/formal/lean/ResearchConsent.md",
+          "note": "Pure model; no Elixir equivalence or runtime enforcement."
+        },
+        {
+          "id": "formal-ci-1214",
+          "kind": "workflow",
+          "label": "Formal links at reviewed head",
+          "revision": "b03f0510daffc8159fcd0b9c7d39ca0480493569",
+          "url": "https://github.com/larsbx/biz-kit/actions/runs/49294840990",
+          "state": "success",
+          "note": "Module-induction workflow passed."
+        },
+        {
+          "id": "commerce-ci-1214",
+          "kind": "workflow",
+          "label": "CommerceCore extraction at reviewed head",
+          "revision": "b03f0510daffc8159fcd0b9c7d39ca0480493569",
+          "url": "https://github.com/larsbx/biz-kit/actions/runs/49294840563",
+          "state": "failure",
+          "note": "Failed jobs include the standalone package and source-pinned tests."
+        },
+        {
+          "id": "probes-ci-1214",
+          "kind": "workflow",
+          "label": "Proof Bank conformance probes at reviewed head",
+          "revision": "b03f0510daffc8159fcd0b9c7d39ca0480493569",
+          "url": "https://github.com/larsbx/biz-kit/actions/runs/49294840939",
+          "state": "failure",
+          "note": "Executable pure-core conformance probes failed."
         }
       ],
       "demos": [
@@ -2422,7 +2531,7 @@
       "maturity": "prototype",
       "repo": "larsbx/hawala-core",
       "visibility": "public",
-      "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
+      "revision": "9910e30a4b91e82cd6a2a75bc294591449580524",
       "featured": false,
       "deck": "An experimental protocol and reference-model investigation of peer identity, bilateral obligation evidence and separate settlement attestations.",
       "overview": [
@@ -2431,11 +2540,11 @@
         "The project intentionally separates protocol evidence, custody claims, legal authority and external execution. It is included as research infrastructure, not as an available financial service."
       ],
       "highlight": "The in-memory obligation reference checks per-currency debit/credit balance, bounded nonnegative balances and idempotent replay without representing real settlement.",
-      "scope_note": "Experimental, non-operational reference model; formal gate did not pass.",
+      "scope_note": "Experimental, non-operational reference model; hosted proof checks pass.",
       "highlight_sources": [
         "ledger",
         "vectors",
-        "formal-failed"
+        "formal"
       ],
       "claims": [
         {
@@ -2447,18 +2556,27 @@
           ]
         },
         {
+          "title": "Unverified sandbox balance predicate",
+          "kind": "implementation",
+          "text": "A private-node Rust adapter reads one authorized Plaid or Teller sandbox account and returns only whether an unverified US-dollar balance meets a threshold. It carries no bank provenance, zero-knowledge proof, settlement or financial authority, and is not connected to Biz-kit.",
+          "sources": [
+            "bank-sandbox",
+            "rust"
+          ]
+        },
+        {
+          "title": "Hosted checks at inspected main",
           "kind": "check",
-          "title": "Partial hosted evidence",
-          "text": "Safety specification vectors and Rust workspace tests passed at inspected main; the distinct Lean and Quint safety-proofs workflow failed. These outcomes are recorded separately.",
+          "text": "The specification vectors, Rust workspace tests and the Lean and Quint safety-proof workflow all passed at the inspected main; the proof workflow had failed at the previous pin. Hosted success is not independent review or operational acceptance.",
           "sources": [
             "vectors",
             "rust",
-            "formal-failed"
+            "formal"
           ]
         }
       ],
-      "boundary": "No real funds, regulated wallet, custody, licensed network, hardware integration or final settlement capability is claimed. Not an instruction or recommendation to use the protocol for transactions; the proof gate is not accepted.",
-      "next": "Resolve the outstanding proof/integration gates and separately review any real-world authority, custody and legal obligations before operational use.",
+      "boundary": "No real funds, regulated wallet, custody, licensed network, hardware integration or final settlement capability is claimed. Not an instruction or recommendation to use the protocol for transactions. Passing hosted proof checks are not independent review or operational acceptance.",
+      "next": "Seek independent review of the proof and integration gates, and separately review any real-world authority, custody and legal obligations before operational use.",
       "stack": [
         "Rust",
         "Protocol models",
@@ -2468,48 +2586,57 @@
       "sources": [
         {
           "id": "ledger",
-          "label": "Reference accounting boundary",
           "kind": "source",
-          "url": "https://github.com/larsbx/hawala-core/blob/cb252830d9f93e84d55fde7abd26650ab73bad63/docs/REFERENCE_LEDGER.md",
-          "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
-          "note": "Exact in-memory invariants and explicit non-money-ledger scope.",
-          "blob_sha": "09d8d1d379d938299c49bb4830c81809d269c4d6"
+          "label": "Reference accounting boundary",
+          "revision": "9910e30a4b91e82cd6a2a75bc294591449580524",
+          "blob_sha": "09d8d1d379d938299c49bb4830c81809d269c4d6",
+          "url": "https://github.com/larsbx/hawala-core/blob/9910e30a4b91e82cd6a2a75bc294591449580524/docs/REFERENCE_LEDGER.md",
+          "note": "Exact in-memory invariants and explicit non-money-ledger scope."
         },
         {
           "id": "readme",
-          "label": "Experimental protocol overview",
           "kind": "source",
-          "url": "https://github.com/larsbx/hawala-core/blob/cb252830d9f93e84d55fde7abd26650ab73bad63/README.md",
-          "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
-          "note": "Public prototype and non-deployment disclaimer.",
-          "blob_sha": "784c85f83f9ad1d73d68d889622540d74a2dadf3"
+          "label": "Experimental protocol overview",
+          "revision": "9910e30a4b91e82cd6a2a75bc294591449580524",
+          "blob_sha": "19dec33a31f8119fae324984585af75fbadac535",
+          "url": "https://github.com/larsbx/hawala-core/blob/9910e30a4b91e82cd6a2a75bc294591449580524/README.md",
+          "note": "Public prototype and non-deployment disclaimer."
+        },
+        {
+          "id": "bank-sandbox",
+          "kind": "source",
+          "label": "Private banking sandbox, version 1",
+          "revision": "9910e30a4b91e82cd6a2a75bc294591449580524",
+          "blob_sha": "755afed186eff0c2f94cd8008e6bf03d57165dd5",
+          "url": "https://github.com/larsbx/hawala-core/blob/9910e30a4b91e82cd6a2a75bc294591449580524/docs/BANK_SANDBOX_V1.md",
+          "note": "Read-only unverified balance predicate; no provenance, proof or settlement."
         },
         {
           "id": "vectors",
-          "label": "Safety specification vectors",
           "kind": "workflow",
-          "url": "https://github.com/larsbx/hawala-core/actions/runs/47811559840",
-          "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
+          "label": "Safety specification vectors",
+          "revision": "9910e30a4b91e82cd6a2a75bc294591449580524",
+          "url": "https://github.com/larsbx/hawala-core/actions/runs/48369481405",
           "state": "success",
-          "note": "Named push workflow at inspected main."
+          "note": "Passed at the inspected main."
         },
         {
           "id": "rust",
-          "label": "Rust workspace tests",
           "kind": "workflow",
-          "url": "https://github.com/larsbx/hawala-core/actions/runs/47811559836",
-          "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
+          "label": "Rust workspace tests",
+          "revision": "9910e30a4b91e82cd6a2a75bc294591449580524",
+          "url": "https://github.com/larsbx/hawala-core/actions/runs/48369481435",
           "state": "success",
-          "note": "Named push workflow at inspected main."
+          "note": "Passed at the inspected main."
         },
         {
-          "id": "formal-failed",
-          "label": "Lean and Quint safety proofs",
+          "id": "formal",
           "kind": "workflow",
-          "url": "https://github.com/larsbx/hawala-core/actions/runs/47811559884",
-          "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
-          "state": "failure",
-          "note": "Separate proof workflow did not pass at inspected main."
+          "label": "Lean and Quint safety proofs",
+          "revision": "9910e30a4b91e82cd6a2a75bc294591449580524",
+          "url": "https://github.com/larsbx/hawala-core/actions/runs/48369481939",
+          "state": "success",
+          "note": "Both jobs passed after #66 repaired the Lean proof and the Quint toolchain."
         }
       ],
       "demos": [],
@@ -2521,7 +2648,7 @@
         "sources": [
           "ledger",
           "vectors",
-          "formal-failed"
+          "formal"
         ]
       }
     },

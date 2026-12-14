@@ -123,7 +123,7 @@ class CatalogueTests(unittest.TestCase):
         self.assertEqual(Counter(r["decision"] for r in coverage["entries"]),
                          {"included":51,"empty":3,"placeholder":5,"superseded":1,"portfolio-source":1})
         self.assertEqual(Counter(r["inspection"] for r in coverage["entries"] if r["decision"]=="included"),
-                         {"retained-reviewed-pin":14,"new-default-branch-review":37})
+                         {"retained-reviewed-pin":13,"new-default-branch-review":38})
         selected=sorted((p for p in self.data["projects"] if p["contribution"]["spotlight"]),key=lambda p:p["contribution"]["spotlight"])
         self.assertEqual([p["contribution"]["spotlight"] for p in selected],list(range(1,13)))
         markup=build.render(self.data)

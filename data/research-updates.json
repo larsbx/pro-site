@@ -27,8 +27,8 @@
       "project": "mandelbrot",
       "repository": "larsbx/finite-mandelbrot-research",
       "baseline": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-      "head": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-      "changed": false
+      "head": "6bd0babc169786a73550581135cece063fe97fc6",
+      "changed": true
     },
     {
       "project": "ida",
@@ -276,6 +276,15 @@
       "claims": [
         "Grade 5 settlement change and civic evidence"
       ]
+    },
+    {
+      "project": "mandelbrot",
+      "head": "6bd0babc169786a73550581135cece063fe97fc6",
+      "claims": [
+        "Finite witnesses for twelve named atlas structures",
+        "Core audit at the observed head"
+      ],
+      "review_date": "2026-12-14"
     }
   ]
 }

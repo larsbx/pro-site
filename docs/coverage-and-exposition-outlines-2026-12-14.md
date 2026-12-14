@@ -42,6 +42,8 @@ Compared pinned or last observed revision with the default branch on
 source-bound research-update review before the site changes.
 The PSC and S-adic rows were reviewed the same day; see
 [the PSC and S-adic source review](research-update-2026-12-14.md).
+Mandelbrot, Hawala and Biz-kit were reviewed in
+[a second same-day review](research-update-2026-12-14b.md).
 
 | Programme | Site baseline | Upstream head | Commits ahead of site baseline | Unreviewed since |
 | --- | --- | --- | --- | --- |

@@ -3,7 +3,7 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "40c65ccabe0cf2dfa402c779d964e8c1ac61c3f67059323c405890fb65cddcc7",
+  "corpus_sha256": "79de4dc71c4283947adf341a6cde9ab3d2ff4d0cb850c89d602d7fe31afed84f",
   "glossary_sha256": "dc1f2369f0caec1bff0f1be98d71cc51c46874bc03e8d148fe2b2ed314309db6",
   "scope": "Portfolio records (including evidence/source prose, the tangle taxonomy and its reviewed argument guides), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
@@ -11,7 +11,7 @@
     "projects": 51,
     "demos": 10,
     "help_topics": 143,
-    "source_units": 2809,
+    "source_units": 2837,
     "entries": 301,
     "observed": 282,
     "background": 19,
@@ -52,8 +52,8 @@
     },
     "mandelbrot": {
       "external": 3,
-      "field": 46,
-      "project": 16,
+      "field": 48,
+      "project": 17,
       "specialized": 13
     },
     "ida": {
@@ -105,7 +105,7 @@
     },
     "hawala": {
       "external": 3,
-      "field": 9,
+      "field": 10,
       "project": 2,
       "specialized": 5
     },
@@ -492,6 +492,7 @@
       "graph",
       "half-width",
       "hash-digest",
+      "hyperbolic-component",
       "incidence-package",
       "internal-address",
       "interval",
@@ -504,6 +505,7 @@
       "merging-sink",
       "misiurewicz",
       "mlc",
+      "mojo-first",
       "mojo-tool",
       "multiset-bridge",
       "numerator-denominator",
@@ -515,6 +517,7 @@
       "point-vertex",
       "polynomial",
       "polynomial-root",
+      "pr",
       "preperiod",
       "proof",
       "provenance",
@@ -773,6 +776,7 @@
       "maturity",
       "oracle",
       "proof",
+      "provenance",
       "quint-tool",
       "rust-tool",
       "settlement",
@@ -1432,8 +1436,8 @@
       ]
     },
     "assistant-effects": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 3,
+      "occurrences": 3,
       "projects": [
         "biz-kit"
       ],
@@ -1447,6 +1451,11 @@
           "unit": "project/biz-kit/claim/2/text",
           "surface": "AssistantEffects",
           "excerpt": "The pinned AssistantEffects action-body certificate checks the restricted helper/action language, explicit assignments, enablement and complete labelled post-state equality in the specified carrier/model. The earlier selection-boundary certificate is retained as a separate layer."
+        },
+        {
+          "unit": "project/biz-kit/claim/4/text",
+          "surface": "AssistantEffects",
+          "excerpt": "The formal-link registry now lists eleven modules, up from four; each of the seven new entries adds a Quint obligation, a Lean twin and a Lean agreement module. #459 adds a pure Lean model of the FieldWitness consent transition. The AssistantEffects certificate sources are byte-identical to the cata"
         }
       ]
     },
@@ -1992,7 +2001,7 @@
     },
     "ci": {
       "units": 48,
-      "occurrences": 50,
+      "occurrences": 53,
       "projects": [
         "biz-kit",
         "estate",
@@ -2103,8 +2112,8 @@
       ]
     },
     "conformance": {
-      "units": 51,
-      "occurrences": 53,
+      "units": 54,
+      "occurrences": 56,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -2557,12 +2566,12 @@
         {
           "unit": "project/hawala/boundary",
           "surface": "real funds",
-          "excerpt": "No real funds, regulated wallet, custody, licensed network, hardware integration or final settlement capability is claimed. Not an instruction or recommendation to use the protocol for transactions; the proof gate is not accepted."
+          "excerpt": "No real funds, regulated wallet, custody, licensed network, hardware integration or final settlement capability is claimed. Not an instruction or recommendation to use the protocol for transactions. Passing hosted proof checks are not independent review or operational acceptance."
         },
         {
           "unit": "project/hawala/next",
           "surface": "custody",
-          "excerpt": "Resolve the outstanding proof/integration gates and separately review any real-world authority, custody and legal obligations before operational use."
+          "excerpt": "Seek independent review of the proof and integration gates, and separately review any real-world authority, custody and legal obligations before operational use."
         },
         {
           "unit": "project/hawala/overview/3",
@@ -2813,8 +2822,8 @@
       ]
     },
     "domain-authority": {
-      "units": 63,
-      "occurrences": 64,
+      "units": 64,
+      "occurrences": 65,
       "projects": [
         "biz-kit",
         "chord-diagram-symbols",
@@ -2887,13 +2896,18 @@
       ]
     },
     "doubling": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 7,
+      "occurrences": 7,
       "projects": [
         "mandelbrot",
         "math-vizops"
       ],
       "examples": [
+        {
+          "unit": "project/mandelbrot/claim/3/text",
+          "surface": "doubling",
+          "excerpt": "Merged #60 adds a separate certificate emitter for the named-structure atlas. It replays exact witnesses for eight hyperbolic components of periods one to four, three rational Misiurewicz parameters (the tip, c = i and c = −i) and four levels of the period-doubling cascade. These are scoped finite c"
+        },
         {
           "unit": "help/poster-mandelbrot-wake/what",
           "surface": "doubling",
@@ -2908,11 +2922,6 @@
           "unit": "help/atlas-source-row/what",
           "surface": "doubling",
           "excerpt": "Choose a catalogue address (preperiod, period under doubling), component, tuning or exclusion row; the plane, circle and inspector link by source identity."
-        },
-        {
-          "unit": "help/atlas-circle/what",
-          "surface": "doubling",
-          "excerpt": "Selection shows a row’s exact fractions. Graph scope shows filled catalogue and hollow doubling-closure residues. Blue chords are separators; orange pairs never separate; heavy orange marks cyclic sinks."
         }
       ]
     },
@@ -2932,8 +2941,8 @@
       ]
     },
     "elixir-tool": {
-      "units": 2,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 5,
       "projects": [
         "biz-kit"
       ],
@@ -2947,6 +2956,16 @@
           "unit": "project/biz-kit/stack/1",
           "surface": "Elixir/OTP",
           "excerpt": "Elixir/OTP"
+        },
+        {
+          "unit": "project/biz-kit/claim/4/text",
+          "surface": "Elixir",
+          "excerpt": "The formal-link registry now lists eleven modules, up from four; each of the seven new entries adds a Quint obligation, a Lean twin and a Lean agreement module. #459 adds a pure Lean model of the FieldWitness consent transition. The AssistantEffects certificate sources are byte-identical to the cata"
+        },
+        {
+          "unit": "project/biz-kit/source/consent-1214/note",
+          "surface": "Elixir",
+          "excerpt": "Pure model; no Elixir equivalence or runtime enforcement."
         }
       ]
     },
@@ -2965,13 +2984,18 @@
       ]
     },
     "emitter": {
-      "units": 9,
-      "occurrences": 11,
+      "units": 10,
+      "occurrences": 12,
       "projects": [
         "mandelbrot",
         "math-vizops"
       ],
       "examples": [
+        {
+          "unit": "project/mandelbrot/claim/3/text",
+          "surface": "emitter",
+          "excerpt": "Merged #60 adds a separate certificate emitter for the named-structure atlas. It replays exact witnesses for eight hyperbolic components of periods one to four, three rational Misiurewicz parameters (the tip, c = i and c = −i) and four levels of the period-doubling cascade. These are scoped finite c"
+        },
         {
           "unit": "project/math-vizops/scope_note",
           "surface": "emitter rows",
@@ -2986,11 +3010,6 @@
           "unit": "project/math-vizops/overview/2",
           "surface": "emitter output",
           "excerpt": "The ray atlas reads the archived Mojo emitter output and exact structure crosswalk through math-vizops. Names use complete rational root-ray sets; unknown pairs remain unnamed unless the emitter supplies an alias."
-        },
-        {
-          "unit": "project/math-vizops/claim/3/text",
-          "surface": "emitter digest prefix",
-          "excerpt": "The successful site build recorded a rendered atlas. Its HTML and manifest are pinned; the recovered compact exact-section serialization matches the archived emitter digest prefix. No fresh emitter run or new theorem is claimed."
         }
       ]
     },
@@ -3319,8 +3338,8 @@
       ]
     },
     "finite-certificate": {
-      "units": 78,
-      "occurrences": 80,
+      "units": 81,
+      "occurrences": 83,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -3394,8 +3413,8 @@
       ]
     },
     "finite-regime": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 5,
+      "occurrences": 5,
       "projects": [
         "mandelbrot"
       ],
@@ -3409,6 +3428,11 @@
           "unit": "project/mandelbrot/claim/2/text",
           "surface": "finite-regime",
           "excerpt": "The finite-regime core-audit workflow completed successfully for the inspected main revision."
+        },
+        {
+          "unit": "project/mandelbrot/claim/4/text",
+          "surface": "finite-regime",
+          "excerpt": "All six jobs of the finite-regime core audit passed at the observed head, including the canonical Mojo kernel, the C1 claim-state proof check and the full integration tests."
         },
         {
           "unit": "project/mandelbrot/source/audit/label",
@@ -3697,8 +3721,8 @@
       ]
     },
     "gate": {
-      "units": 53,
-      "occurrences": 53,
+      "units": 51,
+      "occurrences": 51,
       "projects": [
         "biz-kit",
         "crypto-composer",
@@ -4142,12 +4166,18 @@
       ]
     },
     "hyperbolic-component": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
+        "mandelbrot",
         "math-vizops"
       ],
       "examples": [
+        {
+          "unit": "project/mandelbrot/claim/3/text",
+          "surface": "hyperbolic components",
+          "excerpt": "Merged #60 adds a separate certificate emitter for the named-structure atlas. It replays exact witnesses for eight hyperbolic components of periods one to four, three rational Misiurewicz parameters (the tip, c = i and c = −i) and four levels of the period-doubling cascade. These are scoped finite c"
+        },
         {
           "unit": "project/math-vizops/overview/2",
           "surface": "root-ray sets",
@@ -4641,8 +4671,8 @@
       ]
     },
     "lean": {
-      "units": 117,
-      "occurrences": 119,
+      "units": 119,
+      "occurrences": 122,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -4772,8 +4802,8 @@
       ]
     },
     "mandelbrot-c1": {
-      "units": 9,
-      "occurrences": 9,
+      "units": 11,
+      "occurrences": 11,
       "projects": [
         "mandelbrot",
         "math-vizops"
@@ -4975,13 +5005,18 @@
       ]
     },
     "misiurewicz": {
-      "units": 1,
-      "occurrences": 1,
+      "units": 2,
+      "occurrences": 2,
       "projects": [
         "mandelbrot",
         "math-vizops"
       ],
       "examples": [
+        {
+          "unit": "project/mandelbrot/claim/3/text",
+          "surface": "Misiurewicz",
+          "excerpt": "Merged #60 adds a separate certificate emitter for the named-structure atlas. It replays exact witnesses for eight hyperbolic components of periods one to four, three rational Misiurewicz parameters (the tip, c = i and c = −i) and four levels of the period-doubling cascade. These are scoped finite c"
+        },
         {
           "unit": "help/atlas-snapshot-principal-misiurewicz-1-3/title",
           "surface": "Misiurewicz point",
@@ -5052,8 +5087,8 @@
       ]
     },
     "module-induction": {
-      "units": 4,
-      "occurrences": 5,
+      "units": 6,
+      "occurrences": 7,
       "projects": [
         "biz-kit"
       ],
@@ -5069,22 +5104,23 @@
           "excerpt": "Businesses retain decision authority and choose partners; records carry evidence and explain commitments. The public module-induction standard distinguishes a decision, implementation contract, bounded model, linked replay and the scoped Lean theorem."
         },
         {
+          "unit": "project/biz-kit/claim/4/text",
+          "surface": "Lean twin",
+          "excerpt": "The formal-link registry now lists eleven modules, up from four; each of the seven new entries adds a Quint obligation, a Lean twin and a Lean agreement module. #459 adds a pure Lean model of the FieldWitness consent transition. The AssistantEffects certificate sources are byte-identical to the cata"
+        },
+        {
           "unit": "project/biz-kit/source/induction/label",
           "surface": "Module induction",
           "excerpt": "Module induction"
-        },
-        {
-          "unit": "project/biz-kit/source/formal-ci/label",
-          "surface": "module induction",
-          "excerpt": "Formal links (module induction)"
         }
       ]
     },
     "mojo-first": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "finite-kernels",
+        "mandelbrot",
         "pisot"
       ],
       "examples": [
@@ -5092,6 +5128,11 @@
           "unit": "project/pisot/source/h4-run/note",
           "surface": "Mojo-first finite calibration",
           "excerpt": "Fresh Lean candidate and Mojo-first finite calibration succeeded on this predecessor."
+        },
+        {
+          "unit": "project/mandelbrot/claim/4/text",
+          "surface": "canonical Mojo",
+          "excerpt": "All six jobs of the finite-regime core audit passed at the observed head, including the canonical Mojo kernel, the C1 claim-state proof check and the full integration tests."
         },
         {
           "unit": "project/finite-kernels/deck",
@@ -5439,7 +5480,7 @@
         {
           "unit": "project/hawala/scope_note",
           "surface": "reference model",
-          "excerpt": "Experimental, non-operational reference model; formal gate did not pass."
+          "excerpt": "Experimental, non-operational reference model; hosted proof checks pass."
         },
         {
           "unit": "project/even-cycle-calculus/overview/2",
@@ -5660,8 +5701,8 @@
       ]
     },
     "period": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 7,
+      "occurrences": 7,
       "projects": [
         "finite-kernels",
         "mandelbrot",
@@ -5669,6 +5710,11 @@
         "traffic"
       ],
       "examples": [
+        {
+          "unit": "project/mandelbrot/claim/3/text",
+          "surface": "periods",
+          "excerpt": "Merged #60 adds a separate certificate emitter for the named-structure atlas. It replays exact witnesses for eight hyperbolic components of periods one to four, three rational Misiurewicz parameters (the tip, c = i and c = −i) and four levels of the period-doubling cascade. These are scoped finite c"
+        },
         {
           "unit": "index/41.13/description",
           "surface": "periodic",
@@ -5683,11 +5729,6 @@
           "unit": "help/bml-grid/what",
           "surface": "periodic",
           "excerpt": "Choose the dimensions of the periodic lattice."
-        },
-        {
-          "unit": "help/city-mode/what",
-          "surface": "periodic",
-          "excerpt": "City uses a baked street-lane graph; BML Lab switches to the ideal periodic east/north lattice."
         }
       ]
     },
@@ -5859,11 +5900,12 @@
       ]
     },
     "pr": {
-      "units": 9,
-      "occurrences": 11,
+      "units": 10,
+      "occurrences": 12,
       "projects": [
         "ida",
         "lean-goose",
+        "mandelbrot",
         "pisot",
         "school-ops"
       ],
@@ -5989,8 +6031,8 @@
       ]
     },
     "proof": {
-      "units": 230,
-      "occurrences": 262,
+      "units": 241,
+      "occurrences": 274,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -6072,12 +6114,13 @@
       ]
     },
     "provenance": {
-      "units": 14,
-      "occurrences": 14,
+      "units": 16,
+      "occurrences": 16,
       "projects": [
         "crypto-composer",
         "dispatch-client",
         "estate",
+        "hawala",
         "isnad-graph",
         "mandelbrot",
         "math-homelab",
@@ -6323,8 +6366,8 @@
       ]
     },
     "quint-tool": {
-      "units": 22,
-      "occurrences": 22,
+      "units": 24,
+      "occurrences": 24,
       "projects": [
         "biz-kit",
         "estate",
@@ -6997,8 +7040,8 @@
       ]
     },
     "rust-tool": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "hawala"
       ],
@@ -7011,7 +7054,12 @@
         {
           "unit": "project/hawala/claim/2/text",
           "surface": "Rust",
-          "excerpt": "Safety specification vectors and Rust workspace tests passed at inspected main; the distinct Lean and Quint safety-proofs workflow failed. These outcomes are recorded separately."
+          "excerpt": "A private-node Rust adapter reads one authorized Plaid or Teller sandbox account and returns only whether an unverified US-dollar balance meets a threshold. It carries no bank provenance, zero-knowledge proof, settlement or financial authority, and is not connected to Biz-kit."
+        },
+        {
+          "unit": "project/hawala/claim/3/text",
+          "surface": "Rust",
+          "excerpt": "The specification vectors, Rust workspace tests and the Lean and Quint safety-proof workflow all passed at the inspected main; the proof workflow had failed at the previous pin. Hosted success is not independent review or operational acceptance."
         },
         {
           "unit": "project/hawala/source/rust/label",
@@ -7294,8 +7342,8 @@
       ]
     },
     "settlement": {
-      "units": 5,
-      "occurrences": 5,
+      "units": 7,
+      "occurrences": 7,
       "projects": [
         "biz-kit",
         "hawala"
@@ -7319,7 +7367,7 @@
         {
           "unit": "project/hawala/boundary",
           "surface": "final settlement",
-          "excerpt": "No real funds, regulated wallet, custody, licensed network, hardware integration or final settlement capability is claimed. Not an instruction or recommendation to use the protocol for transactions; the proof gate is not accepted."
+          "excerpt": "No real funds, regulated wallet, custody, licensed network, hardware integration or final settlement capability is claimed. Not an instruction or recommendation to use the protocol for transactions. Passing hosted proof checks are not independent review or operational acceptance."
         }
       ]
     },
@@ -7916,8 +7964,8 @@
       ]
     },
     "theorem-adapter": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 5,
+      "occurrences": 5,
       "projects": [
         "finite-kernels",
         "mandelbrot",
@@ -7930,6 +7978,11 @@
           "excerpt": "Strengthen localization and separator-catalogue adequacy with named analytic adapters; retain the residual closure gap."
         },
         {
+          "unit": "project/mandelbrot/claim/3/text",
+          "surface": "theorem import",
+          "excerpt": "Merged #60 adds a separate certificate emitter for the named-structure atlas. It replays exact witnesses for eight hyperbolic components of periods one to four, three rational Misiurewicz parameters (the tip, c = i and c = −i) and four levels of the period-doubling cascade. These are scoped finite c"
+        },
+        {
           "unit": "project/finite-kernels/boundary",
           "surface": "theorem adapters",
           "excerpt": "A finite computed fact is not a proof of the consumer's theorem. A search cap is not a negative result; consumers must identify and justify their theorem adapters."
@@ -7938,11 +7991,6 @@
           "unit": "help/atlas-gates/what",
           "surface": "theorem import",
           "excerpt": "Krawczyk tests contraction; exclusions count forbidden collisions; ray → critical type records the offset. Replay, theorem import, certificate emission and C1 are separate flags."
-        },
-        {
-          "unit": "help/atlas-gates/why",
-          "surface": "theorem import",
-          "excerpt": "All four rows lack accepted theorem import, emitted certificate and C1 proof; do not promote a finite package."
         }
       ]
     },
@@ -8465,8 +8513,8 @@
       ]
     },
     "vendoring": {
-      "units": 34,
-      "occurrences": 34,
+      "units": 35,
+      "occurrences": 35,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -8567,8 +8615,8 @@
       ]
     },
     "witness": {
-      "units": 37,
-      "occurrences": 38,
+      "units": 41,
+      "occurrences": 42,
       "projects": [
         "cartesian-support-rank",
         "finite-group-tensor-geometry",
@@ -9591,9 +9639,13 @@
       ]
     },
     "US": {
-      "units": 1,
+      "units": 2,
       "disposition": "Regional qualifier of US Letter paper size, shown with dimensions.",
       "examples": [
+        {
+          "unit": "project/hawala/claim/2/text",
+          "excerpt": "A private-node Rust adapter reads one authorized Plaid or Teller sandbox account and returns only whether an unverified US-dollar balance meets a threshold. It carries no bank provenance, zero-knowledge proof, settlement or financial author"
+        },
         {
           "unit": "imported/demos/mechanical-metamaterials.html/48",
           "excerpt": "US Letter · 8.5 × 11 in"

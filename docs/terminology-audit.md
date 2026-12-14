@@ -8,7 +8,7 @@ Portfolio records (including evidence/source prose, the tangle taxonomy and its 
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-2809 source units across 51 projects, 10 demonstrations and 143 original help topics. 301 glossary entries: 282 uniquely matched, 19 supporting/background.
+2837 source units across 51 projects, 10 demonstrations and 143 original help topics. 301 glossary entries: 282 uniquely matched, 19 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
@@ -27,7 +27,7 @@ Counts are distinct matched entries per project context; a shared entry can occu
 | pisot | 37 | 12 | 7 | 6 | 0 | 62 |
 | fujimoto | 30 | 13 | 7 | 6 | 0 | 56 |
 | traffic | 22 | 17 | 3 | 5 | 0 | 47 |
-| mandelbrot | 46 | 13 | 16 | 3 | 0 | 78 |
+| mandelbrot | 48 | 13 | 17 | 3 | 0 | 81 |
 | ida | 14 | 6 | 5 | 3 | 0 | 28 |
 | lean-goose | 20 | 5 | 0 | 5 | 0 | 30 |
 | finite-kernels | 20 | 10 | 2 | 3 | 0 | 35 |
@@ -36,7 +36,7 @@ Counts are distinct matched entries per project context; a shared entry can occu
 | biz-kit | 13 | 9 | 6 | 4 | 0 | 32 |
 | estate | 10 | 8 | 2 | 3 | 0 | 23 |
 | workflo | 5 | 3 | 3 | 4 | 0 | 15 |
-| hawala | 9 | 5 | 2 | 3 | 0 | 19 |
+| hawala | 10 | 5 | 2 | 3 | 0 | 20 |
 | math-vizops | 36 | 14 | 11 | 6 | 0 | 67 |
 | arithmetic-bicycle | 3 | 0 | 1 | 1 | 0 | 5 |
 | golden-normality | 1 | 1 | 1 | 1 | 0 | 4 |
@@ -83,7 +83,7 @@ These are local label/notation/contract entries, not a claim that the underlying
 - **pisot**: Exact-head evidence; Literal σₖ family; Mojo-first policy; Named return evidence; C4 — PSC coincidence-rank frontier; H4 — PSC hull cohomology comparison; wordMeasure
 - **fujimoto**: Division-map iteration theorem labels; Convergence theorem labels; Sheet-division theorem labels; Polygon side-division theorem labels; Layer tuples A, B, C/C′, D/D′; Evidence maturity (portfolio labels); Twist-fold source theorem labels
 - **traffic**: Gridlock City; R1–R5 / G0–G1 (traffic theorem labels); Traffic net (shared semantics)
-- **mandelbrot**: A₄,₁ and Qₙ (marked-orbit notation); Exact emitter (atlas); F₇ (residual polynomial); Finite-regime research; Finite incidence package; C1 — Mandelbrot fiber-separation objective; Merging sink (atlas); Multiset bridge programme; PointVertex / finite incidence point; RationalBox; Ray address atlas; RayAddressSet; RootHandle; Separated-pair density; Separator catalogue adequacy; Finite separator graph
+- **mandelbrot**: A₄,₁ and Qₙ (marked-orbit notation); Exact emitter (atlas); F₇ (residual polynomial); Finite-regime research; Finite incidence package; C1 — Mandelbrot fiber-separation objective; Merging sink (atlas); Mojo-first policy; Multiset bridge programme; PointVertex / finite incidence point; RationalBox; Ray address atlas; RayAddressSet; RootHandle; Separated-pair density; Separator catalogue adequacy; Finite separator graph
 - **ida**: Exact-head evidence; Independent history and observation guards; Islamic Deontic Algebra (IDA); Scope key / guarded descent; Typed acts, omissions and affects
 - **lean-goose**: No uniquely matched project-defined entry in this corpus.
 - **finite-kernels**: Frontier polyglot workflow; Mojo-first policy
@@ -238,7 +238,7 @@ These are local label/notation/contract entries, not a claim that the underlying
 | TUI | 2 | Terminal user interface; descriptive software title rather than a mathematical term. | project/tui-story/title |
 | TURN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/8 |
 | UI | 2 | User interface; ordinary software terminology. | project/tui-story/next |
-| US | 1 | Regional qualifier of US Letter paper size, shown with dimensions. | imported/demos/mechanical-metamaterials.html/48 |
+| US | 2 | Regional qualifier of US Letter paper size, shown with dimensions. | project/hawala/claim/2/text |
 | WHAT | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/61 |
 | WHY | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/100 |
 | ZOOM | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/9 |
@@ -263,5 +263,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `40c65ccabe0cf2dfa402c779d964e8c1ac61c3f67059323c405890fb65cddcc7`
+Corpus digest: `79de4dc71c4283947adf341a6cde9ab3d2ff4d0cb850c89d602d7fe31afed84f`
 Glossary digest: `dc1f2369f0caec1bff0f1be98d71cc51c46874bc03e8d148fe2b2ed314309db6`
