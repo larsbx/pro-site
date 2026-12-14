@@ -57,8 +57,9 @@ assert.equal((await worker.fetch(new Request("https://workspace.test/api/blog",{
 assert.equal((await readdir("dist/client/records")).length,51);
 console.log("Worker routing, assets and fail-closed blog API verified.");
 const manifests=await readdir("dist/client/assets/editor-manifests");
-assert.equal(manifests.length,79);
+assert.equal(manifests.length,80);
 assert.ok(manifests.includes("expositions--psc.html.json"));
+assert.ok(manifests.includes("expositions--traffic.html.json"));
 assert.ok(manifests.includes("metadata.html.json"));
 assert.ok(manifests.includes("lab-41.11.html.json"));
 let elements=0;

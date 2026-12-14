@@ -216,8 +216,8 @@
       "visibility": "public",
       "decision": "included",
       "project": "hawala",
-      "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
-      "inspection": "retained-reviewed-pin"
+      "revision": "9910e30a4b91e82cd6a2a75bc294591449580524",
+      "inspection": "new-default-branch-review"
     },
     {
       "repo": "larsbx/hypercube-cycle-extremal-research",

@@ -2633,6 +2633,15 @@
           "note": "Current milestone and explicit open frontier.",
           "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
           "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/README.md"
+        },
+        {
+          "blob_sha": "fb20528397f425f7330f280c5b6353a88e119d5a",
+          "id": "structure-certs",
+          "kind": "proof",
+          "label": "Certificates for the named structures",
+          "note": "Scoped finite witnesses; no verdict, backend or theorem-import change.",
+          "revision": "6bd0babc169786a73550581135cece063fe97fc6",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6bd0babc169786a73550581135cece063fe97fc6/docs/structure-certificates.md"
         }
       ],
       "statement": "Strengthen localization and separator-catalogue adequacy with named analytic adapters; retain the residual closure gap.",
@@ -3285,6 +3294,24 @@
           "note": "Current syntax, typed extraction, labelled correspondence and limits.",
           "revision": "0cd44cfde4157e70a83823679b666056bb3b3d6d",
           "url": "https://github.com/larsbx/biz-kit/blob/0cd44cfde4157e70a83823679b666056bb3b3d6d/formal/link/semantic/QUINT-BODIES.md"
+        },
+        {
+          "blob_sha": "7dc5268a7dc5c6e20d922c2b5601b869a2038a89",
+          "id": "links-1214",
+          "kind": "source",
+          "label": "Formal-link registry",
+          "note": "Eleven linked modules at the reviewed head.",
+          "revision": "b03f0510daffc8159fcd0b9c7d39ca0480493569",
+          "url": "https://github.com/larsbx/biz-kit/blob/b03f0510daffc8159fcd0b9c7d39ca0480493569/formal/link/links.json"
+        },
+        {
+          "blob_sha": "1c379711296d01f8fd5684f5f4e45000a447acd9",
+          "id": "consent-1214",
+          "kind": "proof",
+          "label": "FieldWitness pure consent proof candidate",
+          "note": "Pure model; no Elixir equivalence or runtime enforcement.",
+          "revision": "b03f0510daffc8159fcd0b9c7d39ca0480493569",
+          "url": "https://github.com/larsbx/biz-kit/blob/b03f0510daffc8159fcd0b9c7d39ca0480493569/formal/lean/ResearchConsent.md"
         }
       ],
       "statement": "Extend verified correspondence within declared language/model boundaries; review platform acceptance independently of formal-link progress.",
@@ -3539,7 +3566,7 @@
       "novelty": "Priority not established",
       "project": "hawala",
       "repository": "larsbx/hawala-core",
-      "scope": "Experimental, non-operational reference model; formal gate did not pass.",
+      "scope": "Experimental, non-operational reference model; hosted proof checks pass.",
       "sources": [
         {
           "blob_sha": "09d8d1d379d938299c49bb4830c81809d269c4d6",
@@ -3547,26 +3574,26 @@
           "kind": "source",
           "label": "Reference accounting boundary",
           "note": "Exact in-memory invariants and explicit non-money-ledger scope.",
-          "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
-          "url": "https://github.com/larsbx/hawala-core/blob/cb252830d9f93e84d55fde7abd26650ab73bad63/docs/REFERENCE_LEDGER.md"
+          "revision": "9910e30a4b91e82cd6a2a75bc294591449580524",
+          "url": "https://github.com/larsbx/hawala-core/blob/9910e30a4b91e82cd6a2a75bc294591449580524/docs/REFERENCE_LEDGER.md"
         },
         {
           "id": "vectors",
           "kind": "workflow",
           "label": "Safety specification vectors",
-          "note": "Named push workflow at inspected main.",
-          "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
+          "note": "Passed at the inspected main.",
+          "revision": "9910e30a4b91e82cd6a2a75bc294591449580524",
           "state": "success",
-          "url": "https://github.com/larsbx/hawala-core/actions/runs/47811559840"
+          "url": "https://github.com/larsbx/hawala-core/actions/runs/48369481405"
         },
         {
-          "id": "formal-failed",
+          "id": "formal",
           "kind": "workflow",
           "label": "Lean and Quint safety proofs",
-          "note": "Separate proof workflow did not pass at inspected main.",
-          "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
-          "state": "failure",
-          "url": "https://github.com/larsbx/hawala-core/actions/runs/47811559884"
+          "note": "Both jobs passed after #66 repaired the Lean proof and the Quint toolchain.",
+          "revision": "9910e30a4b91e82cd6a2a75bc294591449580524",
+          "state": "success",
+          "url": "https://github.com/larsbx/hawala-core/actions/runs/48369481939"
         }
       ],
       "statement": "The in-memory obligation reference checks per-currency debit/credit balance, bounded nonnegative balances and idempotent replay without representing real settlement.",
@@ -3580,7 +3607,7 @@
       "kind": "obligation",
       "project": "hawala",
       "repository": "larsbx/hawala-core",
-      "scope": "No real funds, regulated wallet, custody, licensed network, hardware integration or final settlement capability is claimed. Not an instruction or recommendation to use the protocol for transactions; the proof gate is not accepted.",
+      "scope": "No real funds, regulated wallet, custody, licensed network, hardware integration or final settlement capability is claimed. Not an instruction or recommendation to use the protocol for transactions. Passing hosted proof checks are not independent review or operational acceptance.",
       "sources": [
         {
           "blob_sha": "09d8d1d379d938299c49bb4830c81809d269c4d6",
@@ -3588,20 +3615,29 @@
           "kind": "source",
           "label": "Reference accounting boundary",
           "note": "Exact in-memory invariants and explicit non-money-ledger scope.",
-          "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
-          "url": "https://github.com/larsbx/hawala-core/blob/cb252830d9f93e84d55fde7abd26650ab73bad63/docs/REFERENCE_LEDGER.md"
+          "revision": "9910e30a4b91e82cd6a2a75bc294591449580524",
+          "url": "https://github.com/larsbx/hawala-core/blob/9910e30a4b91e82cd6a2a75bc294591449580524/docs/REFERENCE_LEDGER.md"
         },
         {
-          "blob_sha": "784c85f83f9ad1d73d68d889622540d74a2dadf3",
+          "blob_sha": "19dec33a31f8119fae324984585af75fbadac535",
           "id": "readme",
           "kind": "source",
           "label": "Experimental protocol overview",
           "note": "Public prototype and non-deployment disclaimer.",
-          "revision": "cb252830d9f93e84d55fde7abd26650ab73bad63",
-          "url": "https://github.com/larsbx/hawala-core/blob/cb252830d9f93e84d55fde7abd26650ab73bad63/README.md"
+          "revision": "9910e30a4b91e82cd6a2a75bc294591449580524",
+          "url": "https://github.com/larsbx/hawala-core/blob/9910e30a4b91e82cd6a2a75bc294591449580524/README.md"
+        },
+        {
+          "blob_sha": "755afed186eff0c2f94cd8008e6bf03d57165dd5",
+          "id": "bank-sandbox",
+          "kind": "source",
+          "label": "Private banking sandbox, version 1",
+          "note": "Read-only unverified balance predicate; no provenance, proof or settlement.",
+          "revision": "9910e30a4b91e82cd6a2a75bc294591449580524",
+          "url": "https://github.com/larsbx/hawala-core/blob/9910e30a4b91e82cd6a2a75bc294591449580524/docs/BANK_SANDBOX_V1.md"
         }
       ],
-      "statement": "Resolve the outstanding proof/integration gates and separately review any real-world authority, custody and legal obligations before operational use.",
+      "statement": "Seek independent review of the proof and integration gates, and separately review any real-world authority, custody and legal obligations before operational use.",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
     },

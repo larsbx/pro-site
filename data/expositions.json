@@ -7,6 +7,8 @@
       "project": "pisot",
       "description": "The stationary Pisot substitution conjecture is closed by the imported Liu–Liu / PaperLib theorem. Follow the local coincidence mechanism and replay exact native finite certificates to see what this closure explains—and what remains to be verified.",
       "audience": "A reader comfortable with strings and elementary algebra; no prior substitution dynamics is required.",
+      "status": "reviewed",
+      "boundary": "The exact finite certificates establish their literal graph facts; the foundational sketches motivate definitions. Neither establishes the general PSC or a new native formalization. Research links retain the precise hypotheses and evidence boundaries of the canonical PSC record.",
       "topics": [
         {
           "id": "substitution",
@@ -278,6 +280,96 @@
             "class-b-sectors",
             "class-c-regions",
             "finite-pisot-census"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "traffic",
+      "title": "Traffic on a torus: ticks, jams and free flow",
+      "project": "traffic",
+      "status": "draft",
+      "description": "Cars on a wrapped grid follow one rule: move when your gate is open and the cell ahead is empty. Step through exact states to see what is conserved, how to tell a jam from a wait, how small a jam can be, and how a finite run certifies free flow for ever.",
+      "audience": "A reader comfortable with grids and modular arithmetic; no prior traffic theory or dynamical systems is required.",
+      "boundary": "Every animated state is computed exactly from the shared specimens by the tick rule and checked by the site tests, including an exhaustive check of the 4 × 3 torus. The specimens illustrate the linked results; the results themselves, their hypotheses and their Lean evidence remain on the traffic research page.",
+      "topics": [
+        {
+          "id": "tick",
+          "title": "What happens in one tick?",
+          "lead": "A W × H torus is a grid whose right edge wraps to its left and whose top wraps to its bottom. Each cell is empty or holds one car. East cars only ever move right; north cars only ever move up.",
+          "definition": "Ticks are numbered 0, 1, 2, …. An even tick opens the gate for east cars, an odd tick for north cars. In a tick, every car whose gate is open and whose next cell was empty at the start of the tick moves into that cell. All moves happen at once. This is the Biham–Middleton–Levine (BML) rule, written as a traffic net.",
+          "formula": "east car at (x, y) → (x + 1 mod W, y);   north car at (x, y) → (x, y + 1 mod H)",
+          "figure": "traffic-tick",
+          "question": "Why can two cars never move into the same cell in one tick?",
+          "answer": "In a tick only one class moves, and a cell has exactly one east predecessor and one north predecessor. So at most one car of the moving class wants each cell. Cars only move or wait, so the number of east cars and the number of north cars never change.",
+          "theorems": [
+            "class-conservation"
+          ]
+        },
+        {
+          "id": "stuck",
+          "title": "When is a state stuck, rather than waiting?",
+          "lead": "A car can fail to move for two reasons: its gate is closed, or the cell ahead is occupied. Only the second is a jam.",
+          "definition": "A state is stuck when every car’s next cell is occupied. A stuck state never changes. In this net every gate opens within any two consecutive ticks, so one unchanged tick proves nothing, but two consecutive unchanged ticks prove the state is stuck.",
+          "formula": "Stuck(s)  ⇔  two consecutive ticks leave s unchanged  ⇔  s never changes",
+          "figure": "traffic-stuck",
+          "question": "A state is unchanged by tick 4. Must it be stuck?",
+          "answer": "No. Tick 4 opens only the east gate, so a north car with an empty cell ahead is merely waiting. Check tick 5 as well: if neither tick changes the state, it is stuck.",
+          "theorems": [
+            "gridlock-criterion"
+          ]
+        },
+        {
+          "id": "blockers",
+          "title": "What holds a jam together?",
+          "lead": "In a stuck state each car has a blocker, the car sitting in its next cell. Following blockers from car to car is a walk through the occupied cells.",
+          "definition": "Write A for the map taking an occupied cell to its blocker’s cell. A finite set of occupied cells forces the walk p, A(p), A²(p), … to revisit a cell, and it does so within as many steps as there are occupied cells. The cells after the first repeat form a closed loop of cars.",
+          "formula": "A^i(p) = A^j(p)  for some  i < j ≤ number of occupied cells",
+          "figure": "traffic-blocker",
+          "question": "In a stuck state, could a blocker walk run forever through new cells?",
+          "answer": "No. Each step lands on an occupied cell, and there are only finitely many. With n occupied cells, n + 1 visits must repeat a cell.",
+          "theorems": [
+            "blocker-cycle"
+          ]
+        },
+        {
+          "id": "least-jam",
+          "title": "How few cars can make a jam?",
+          "lead": "A full street is always a jam: a column of north cars, each facing the next, or a full row of east cars. The question is whether anything smaller can jam.",
+          "definition": "The least gridlock result for the mixed torus says every nonempty stuck state has at least as many cars as some full street, and a full street attains it. With no roundabouts and no links, rows have W cells and columns H cells, so the least jam has min(W, H) cars.",
+          "formula": "least nonempty stuck population = min(W, H)   (no roundabouts, no links)",
+          "figure": "traffic-least",
+          "question": "On a 4 × 3 torus, can 2 cars be stuck?",
+          "answer": "No. The least jam has min(4, 3) = 3 cars, a full north column. The site tests confirm this by checking all 3¹² = 531,441 states of the 4 × 3 torus.",
+          "theorems": [
+            "mixed-torus-gridlock"
+          ]
+        },
+        {
+          "id": "free-flow",
+          "title": "How can a finite run prove free flow for ever?",
+          "lead": "Free flow means no car is ever delayed by another car. Waiting at a closed gate is allowed; waiting behind a car is not.",
+          "definition": "The gates repeat with period P = 2. Suppose that, from some tick, a run returns to the same state after a whole number m of gate periods and no car was delayed along the way. The next P·m ticks then repeat the same states with the same gates, and so on for ever. The run is free.",
+          "formula": "s(T₀ + P·m) = s(T₀)  and  no delay before T₀ + P·m   ⇒   free for all time",
+          "figure": "traffic-free",
+          "question": "Why does the return have to take a whole number of gate periods?",
+          "answer": "The repeated stretch must see the same gates as the first one. After P·m ticks the gate pattern restarts, so the same states meet the same gates and the same moves follow.",
+          "theorems": [
+            "free-recurrence"
+          ]
+        },
+        {
+          "id": "roundabouts",
+          "title": "What changes when intersections become roundabouts?",
+          "lead": "The same traffic-net rules describe richer layouts. On the mixed torus each intersection may be a roundabout, with a junction cell, two quadrant cells and, optionally, link cells.",
+          "definition": "When every intersection is a roundabout and there are no links, the research settles two questions exactly: the largest number of cars that can flow freely, and which mixtures of east and north cars can flow freely together. Follow the links for the exact statements and their scope.",
+          "formula": "",
+          "figure": "",
+          "question": "On the 3 × 2 roundabout torus, can a free state contain both east and north cars?",
+          "answer": "No. Here gcd(3, 2) = 1, and the frontier result says that when the dimensions are coprime every valid free state has at most one species.",
+          "theorems": [
+            "roundabout-capacity",
+            "roundabout-frontier"
           ]
         }
       ]

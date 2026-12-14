@@ -14,9 +14,9 @@ class ResearchUpdates(unittest.TestCase):
 
     def test_reviewed_coverage_and_canonical_theorem_pins(self):
         self.assertEqual(set(self.review["observations"]),set(reading.ACTIVE))
-        self.assertEqual(set(self.review["sections"]),{"pisot","s-adic-pisot","fujimoto","langlands","school-ops"})
-        self.assertEqual(sum(len(s["claims"]) for s in self.review["sections"].values()),17)
-        self.assertEqual({k:v["review_date"] for k,v in self.review["sections"].items() if v["review_date"]!=self.review["date"]},{"pisot":"2026-12-14","s-adic-pisot":"2026-12-14"})
+        self.assertEqual(set(self.review["sections"]),{"pisot","s-adic-pisot","fujimoto","langlands","school-ops","mandelbrot"})
+        self.assertEqual(sum(len(s["claims"]) for s in self.review["sections"].values()),19)
+        self.assertEqual({k:v["review_date"] for k,v in self.review["sections"].items() if v["review_date"]!=self.review["date"]},{"pisot":"2026-12-14","s-adic-pisot":"2026-12-14","mandelbrot":"2026-12-14"})
         b=theorems.validate(self.data)
         for src in b["sources"].values():
             proj=next(p for p in self.data["projects"] if p["id"]==src["project"])
@@ -69,4 +69,8 @@ class ResearchUpdates(unittest.TestCase):
         self.assertEqual(sources["main-lean-failure"]["state"],"failure")
         self.assertEqual(sources["g1-native-pr"]["state"],"merged")
         self.assertEqual(sources["main-checks-1214"]["state"],"failure")
+        hawala=by["hawala"]
+        self.assertEqual(hawala["revision"],"9910e30a4b91e82cd6a2a75bc294591449580524")
+        self.assertTrue(all(s["revision"]==hawala["revision"] for s in hawala["sources"]))
+        self.assertEqual({s["id"]:s["state"] for s in hawala["sources"] if s["kind"]=="workflow"},{"vectors":"success","rust":"success","formal":"success"})
 if __name__=="__main__":unittest.main()

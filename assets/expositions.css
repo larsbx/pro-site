@@ -13,6 +13,7 @@
 .exposition-matrix caption{font-weight:600;text-align:left;margin-bottom:.4rem}
 .exposition-matrix th,.exposition-matrix td{border:1px solid var(--line);padding:.45rem .65rem}
 .exposition-matrix th{background:var(--soft)}
+.traffic-grid{width:auto}.traffic-grid td{width:2rem;height:2rem;padding:0;font-weight:700;color:white}.traffic-grid td.traffic-E{background:#246b56}.traffic-grid td.traffic-N{background:#97541b}.traffic-grid tfoot th,.traffic-grid tbody th{font-weight:500;font-size:.85rem}
 .eigenvalue-rows{max-width:32rem;display:grid;gap:.65rem}
 .eigenvalue-rows>div{display:grid;grid-template-columns:8rem minmax(0,1fr);align-items:center;gap:.5rem}
 .eigenvalue-bar{height:1.25rem;background:#246b56;display:block}
