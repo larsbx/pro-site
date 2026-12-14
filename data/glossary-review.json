@@ -82,5 +82,13 @@
   "arXiv": "Research preprint archive named in a bibliography; not a project-defined concept.",
   "refinedFraction_gap": "Named Fujimoto Lean endpoint: the rational enclosure width for an admitted fractional target decreases no slower than t(1−t)(u−l)/2ⁿ under the stated model.",
   "refinedFraction_nested": "Named Fujimoto Lean endpoint: successive rational lower/upper bounds are nested for the same admitted physical-width state; no empirical accuracy claim.",
-  "z_N": "The actual binary zero count, scoped to the golden-ratio normality programme."
+  "z_N": "The actual binary zero count, scoped to the golden-ratio normality programme.",
+  "AB": "Product set {ab : a ∈ A, b ∈ B} of two subgroups in finite-group-tensor-geometry; ordinary group-theory notation, not a subgroup in general.",
+  "FGT": "Local obligation prefix (FGT-01 to FGT-07) for the finite-group-tensor-geometry research gates; an identifier, not a technical term.",
+  "IDA": "Islamic Deontic Algebra, the catalogued usul-al-fiqh-deontic-circuits project whose Lean modules taymiyyan-logic reuses.",
+  "S3": "Symmetric group on three letters (order 6); standard notation in finite-group-tensor-geometry.",
+  "S4": "Symmetric group on four letters (order 24); standard notation in finite-group-tensor-geometry.",
+  "S5": "Symmetric group on five letters (order 120); named as a future data target, with no result claimed.",
+  "S6": "Symmetric group on six letters (order 720); named as a future data target, with no result claimed.",
+  "TAY": "Local obligation prefix (TAY-01 to TAY-04) for the taymiyyan-logic research programme; an identifier, not a technical term."
 }

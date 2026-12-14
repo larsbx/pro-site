@@ -8,7 +8,7 @@ Portfolio records (including evidence/source prose, the tangle taxonomy and its 
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-2674 source units across 49 projects, 10 demonstrations and 143 original help topics. 301 glossary entries: 282 uniquely matched, 19 supporting/background.
+2735 source units across 51 projects, 10 demonstrations and 143 original help topics. 301 glossary entries: 282 uniquely matched, 19 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
@@ -56,9 +56,11 @@ Counts are distinct matched entries per project context; a shared entry can occu
 | z-spine | 4 | 1 | 1 | 0 | 0 | 6 |
 | tiling | 3 | 1 | 1 | 0 | 0 | 5 |
 | tensor-multiplication | 2 | 2 | 0 | 0 | 0 | 4 |
+| finite-group-tensor-geometry | 7 | 4 | 0 | 3 | 0 | 14 |
 | arborescent-tangles | 9 | 10 | 2 | 2 | 0 | 23 |
 | novelty-lab | 2 | 1 | 0 | 1 | 0 | 4 |
 | isnad-graph | 4 | 0 | 0 | 2 | 0 | 6 |
+| taymiyyan-logic | 6 | 3 | 0 | 3 | 0 | 12 |
 | lean-ocaml | 3 | 3 | 0 | 1 | 0 | 7 |
 | lean-rust | 5 | 2 | 0 | 1 | 0 | 8 |
 | llm-kernel | 2 | 3 | 1 | 2 | 0 | 8 |
@@ -110,9 +112,11 @@ These are local label/notation/contract entries, not a claim that the underlying
 - **z-spine**: Z-spine
 - **tiling**: AKN vertex atlas
 - **tensor-multiplication**: No uniquely matched project-defined entry in this corpus.
+- **finite-group-tensor-geometry**: No uniquely matched project-defined entry in this corpus.
 - **arborescent-tangles**: Rooted presentation class graph; Strict formal ring slide
 - **novelty-lab**: No uniquely matched project-defined entry in this corpus.
 - **isnad-graph**: No uniquely matched project-defined entry in this corpus.
+- **taymiyyan-logic**: No uniquely matched project-defined entry in this corpus.
 - **lean-ocaml**: No uniquely matched project-defined entry in this corpus.
 - **lean-rust**: No uniquely matched project-defined entry in this corpus.
 - **llm-kernel**: Speculative-sampling mass identity
@@ -154,12 +158,13 @@ These are local label/notation/contract entries, not a claim that the underlying
 
 ## Residual candidate review
 
-76 technical-looking strings; 0 require further owner/source review. The heuristic is intentionally conservative: ordinary abbreviations and label fragments are not automatically glossary terms.
+84 technical-looking strings; 0 require further owner/source review. The heuristic is intentionally conservative: ordinary abbreviations and label fragments are not automatically glossary terms.
 
 | Candidate | Source units | Disposition | First location |
 |---|---:|---|---|
 | A1 | 3 | PSC residual aligned-coincidence obligation A1′; defined in the two-obstruction theorem. It is open, not a result. | project/pisot/claim/12/text |
 | A4 | 1 | Standard A4 paper size; the lab shows dimensions beside the name. | imported/demos/mechanical-metamaterials.html/47 |
+| AB | 1 | Product set {ab : a ∈ A, b ∈ B} of two subgroups in finite-group-tensor-geometry; ordinary group-theory notation, not a subgroup in general. | project/finite-group-tensor-geometry/overview/1 |
 | AI | 3 | Artificial intelligence; the dispatch-client source distinguishes machine inference from a participant declaration. | project/dispatch-client/highlight |
 | AND | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/161 |
 | ANY | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/167 |
@@ -178,10 +183,12 @@ These are local label/notation/contract entries, not a claim that the underlying
 | DATA | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/41 |
 | DOWN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/26 |
 | F5 | 1 | Finite field of five elements; the tensor finite-model notation. | project/tensor-multiplication/source/cells/note |
+| FGT | 2 | Local obligation prefix (FGT-01 to FGT-07) for the finite-group-tensor-geometry research gates; an identifier, not a technical term. | project/finite-group-tensor-geometry/next |
 | G1 | 1 | PSC repository terminology for finiteness of the union of balanced-pair factors from all swap seeds; not a universal result. | project/pisot/claim/13/text |
 | GREEN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/56 |
 | HERE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/61 |
 | HTTP | 2 | Hypertext Transfer Protocol; interface/testing label in software records. | project/tui-story/source/mcp/note |
+| IDA | 1 | Islamic Deontic Algebra, the catalogued usul-al-fiqh-deontic-circuits project whose Lean modules taymiyyan-logic reuses. | project/taymiyyan-logic/source/readme/note |
 | IEEE | 1 | Publisher/professional association named in the city lab bibliography; not a local model term. | imported/demos/gridlock-city.html/202 |
 | IN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/150 |
 | IS | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/61 |
@@ -214,10 +221,15 @@ These are local label/notation/contract entries, not a claim that the underlying
 | RO | 1 | A two-letter formal slide word: one ring stem followed by one ordinary bond. Not a new named object. | typology/prediction/ring-rank/answer |
 | RORO | 1 | A four-bond example word for two ring stems alternating with two ordinary bonds. | typology/prediction/ring-rank/question |
 | RULE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/79 |
+| S3 | 5 | Symmetric group on three letters (order 6); standard notation in finite-group-tensor-geometry. | project/finite-group-tensor-geometry/highlight |
+| S4 | 5 | Symmetric group on four letters (order 24); standard notation in finite-group-tensor-geometry. | project/finite-group-tensor-geometry/scope_note |
+| S5 | 1 | Symmetric group on five letters (order 120); named as a future data target, with no result claimed. | project/finite-group-tensor-geometry/next |
+| S6 | 1 | Symmetric group on six letters (order 720); named as a future data target, with no result claimed. | project/finite-group-tensor-geometry/next |
 | SOURCES | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/182 |
 | SPACE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/71 |
 | SPEED | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/10 |
 | STREETS | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/3 |
+| TAY | 2 | Local obligation prefix (TAY-01 to TAY-04) for the taymiyyan-logic research programme; an identifier, not a technical term. | project/taymiyyan-logic/next |
 | TESTED | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/150 |
 | THE | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/79 |
 | TILT | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/7 |
@@ -251,5 +263,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `f85b9fc1fbcd959663023a01b58818320d47c7f0fe16a9203304032eb3c0159d`
+Corpus digest: `93236696bc24afb88ca09310258b31243cb94a67a2c019cd1c405b76fb42491a`
 Glossary digest: `dc1f2369f0caec1bff0f1be98d71cc51c46874bc03e8d148fe2b2ed314309db6`

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "review_date": "2026-12-09",
+  "review_date": "2026-12-14",
   "scope": "Public repositories returned by the owner-scoped inventory; public source records only. Previously reviewed project revisions remain pinned.",
   "entries": [
     {
@@ -58,8 +58,9 @@
       "repo": "larsbx/carwel",
       "default_branch": "main",
       "visibility": "public",
-      "decision": "empty",
-      "reason": "Repository metadata reports no content to review."
+      "decision": "placeholder",
+      "revision": "2cd4c5d33902bc9267a7946861e56a58531f4cb4",
+      "reason": "Inspected tree contains a one-line README only."
     },
     {
       "repo": "larsbx/chord-diagram-symbols-research",
@@ -92,8 +93,9 @@
       "repo": "larsbx/deontic-ops",
       "default_branch": "main",
       "visibility": "public",
-      "decision": "empty",
-      "reason": "Repository metadata reports no content to review."
+      "decision": "placeholder",
+      "revision": "19bd8211686634fae6b968e2e3cff77f3ff5cb74",
+      "reason": "Inspected tree contains a one-line README only."
     },
     {
       "repo": "larsbx/estate-governance",
@@ -133,8 +135,9 @@
       "repo": "larsbx/fibonacci-hamiltonian-research",
       "default_branch": "main",
       "visibility": "public",
-      "decision": "empty",
-      "reason": "Repository metadata reports no content to review."
+      "decision": "placeholder",
+      "revision": "d2ec6dc2b5271b6e9f9b76f7293ff0d3bd3e93cd",
+      "reason": "Inspected tree contains a one-line README only."
     },
     {
       "repo": "larsbx/finite-dynamics",
@@ -143,6 +146,15 @@
       "decision": "superseded",
       "revision": "e1d1b1ef30026302dc34ea2c30f5b064e1a62af3",
       "reason": "README identifies it as superseded by the public mathematics research estate; not a separate active programme."
+    },
+    {
+      "repo": "larsbx/finite-group-tensor-geometry",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "finite-group-tensor-geometry",
+      "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+      "inspection": "new-default-branch-review"
     },
     {
       "repo": "larsbx/finite-mandelbrot-research",
@@ -416,6 +428,15 @@
       "decision": "included",
       "project": "sprucegoose-platform",
       "revision": "beb513dc8186d4c246383cf7d9c381eea6c849ad",
+      "inspection": "new-default-branch-review"
+    },
+    {
+      "repo": "larsbx/taymiyyan-logic-research",
+      "default_branch": "main",
+      "visibility": "public",
+      "decision": "included",
+      "project": "taymiyyan-logic",
+      "revision": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
       "inspection": "new-default-branch-review"
     },
     {

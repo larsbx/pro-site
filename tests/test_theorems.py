@@ -37,10 +37,10 @@ class Theorems(unittest.TestCase):
     def test_all_reviewed_theorem_claims_have_actual_statements(self):
         expected={(p['id'],c['title']) for p in self.data['projects'] for c in p['claims'] if c['kind']=='theorem'}
         self.assertEqual({(r['project'],r['claim_title']) for r in self.bundle['records']},expected)
-        self.assertEqual(len(expected),45)
-        self.assertEqual(len(self.bundle['records']),64)
+        self.assertEqual(len(expected),47)
+        self.assertEqual(len(self.bundle["records"]),66)
         self.assertEqual(Counter(r['proof_status'] for r in self.bundle['records']),{
-            'lean':21,'archived-lean':3,'imported-lean':1,'partial-lean':12,'manuscript':16,'manuscript-imports':6,'manuscript-review':1,'computer-assisted':4})
+            'lean':23,'archived-lean':3,'imported-lean':1,'partial-lean':12,'manuscript':16,'manuscript-imports':6,'manuscript-review':1,'computer-assisted':4})
         for r in self.bundle['records']:
             self.assertTrue(any('display' in b for b in r['statement']))
             self.assertTrue(r['scope'] and r['formalization_note'])

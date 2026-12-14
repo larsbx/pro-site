@@ -32,7 +32,7 @@ def main():
                 expect(page.locator('#projects #lab')).to_have_count(1)
                 assert page.locator("#directory-view").evaluate("e=>e.open")
                 expect(page.locator("#projects #lab")).to_have_count(1)
-                expect(page.locator("#projects [data-index-record]")).to_have_count(63)
+                expect(page.locator("#projects [data-index-record]")).to_have_count(65)
                 page.locator("#projects").scroll_into_view_if_needed()
                 expect(page.locator("#directory-view")).to_have_attribute("open","")
                 page.goto(base)

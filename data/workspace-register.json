@@ -5033,6 +5033,144 @@
     },
     {
       "freshness": "reviewed revision",
+      "id": "C-finite-group-tensor-geometry-selected",
+      "kind": "contribution",
+      "novelty": "Priority not established",
+      "project": "finite-group-tensor-geometry",
+      "repository": "larsbx/finite-group-tensor-geometry",
+      "scope": "One certified finite orbit in S3 and a complete S4 subgroup-pair enumeration; no classification of Nielsen classes, complexity bound or accepted character-degree producer.",
+      "sources": [
+        {
+          "blob_sha": "7721d52e1eb956373a61004a9b23859cdee69bd2",
+          "id": "novelty",
+          "kind": "proof",
+          "label": "Novelty and dependency audit",
+          "note": "Prior art, native versus imported ingredients, and the Hurwitz counterexample.",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/docs/novelty-and-boundaries.md"
+        },
+        {
+          "blob_sha": "88bd1d973636da829dd88d88a4abf5328a9c7b2e",
+          "id": "hurwitz-lean",
+          "kind": "proof",
+          "label": "S3 Hurwitz witness and orbit certificate",
+          "note": "Decided cut change, generic path-and-closure theorem and 24-state orbit split.",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/FiniteGroupTensorGeometry/HurwitzS3.lean"
+        }
+      ],
+      "statement": "For the transposition tuple (a, b, b, a) in S3, one Hurwitz move changes the balanced-cut intersection orders from (1, 6, 6) to (2, 6, 6), and the complete 24-tuple orbit splits evenly between the two profiles.",
+      "status": "counterexample",
+      "theorem_ids": [
+        "T-finite-group-tensor-geometry-hurwitz-noninvariance"
+      ],
+      "title": "Certified Hurwitz non-invariance of intersection profiles"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "O-finite-group-tensor-geometry-next",
+      "kind": "obligation",
+      "project": "finite-group-tensor-geometry",
+      "repository": "larsbx/finite-group-tensor-geometry",
+      "scope": "Finite S3 and S4 evidence only. Hosted CI on the pinned revision failed; the Lean results are local replays, and list closure equals the generated subgroup only by fixed-point controls.",
+      "sources": [
+        {
+          "blob_sha": "7721d52e1eb956373a61004a9b23859cdee69bd2",
+          "id": "novelty",
+          "kind": "proof",
+          "label": "Novelty and dependency audit",
+          "note": "Prior art, native versus imported ingredients, and the Hurwitz counterexample.",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/docs/novelty-and-boundaries.md"
+        },
+        {
+          "blob_sha": "88bd1d973636da829dd88d88a4abf5328a9c7b2e",
+          "id": "hurwitz-lean",
+          "kind": "proof",
+          "label": "S3 Hurwitz witness and orbit certificate",
+          "note": "Decided cut change, generic path-and-closure theorem and 24-state orbit split.",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/FiniteGroupTensorGeometry/HurwitzS3.lean"
+        },
+        {
+          "blob_sha": "018ce106d18e6e49cbb8b8cc0079f4b0524fc4f0",
+          "id": "verification",
+          "kind": "receipt",
+          "label": "Local verification record",
+          "note": "Local Lean 4.34.0-rc2 axiom reports and Python replay output; not hosted CI.",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/docs/verification.md"
+        },
+        {
+          "blob_sha": "0381ea79cbf95d6fc7645964861bfa06eb2239c3",
+          "id": "replay",
+          "kind": "source",
+          "label": "Independent finite replay",
+          "note": "All 900 ordered subgroup pairs of S4, profile controls and forged-orbit rejection.",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/tests/test_replay.py"
+        },
+        {
+          "blob_sha": "aad835adbfc416f9704e7aed9258d1217006ab44",
+          "id": "gates",
+          "kind": "source",
+          "label": "Research gates FGT-01 to FGT-07",
+          "note": "Acceptance boundaries for profiles, tensor support, degree producers and orbit invariants.",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/docs/next-obligations.md"
+        }
+      ],
+      "statement": "Accept an independently checked character-degree producer (FGT-04), then compute orbit-level profiles for certified S5 and S6 tuples (FGT-05).",
+      "status": "reviewed next step — closure not established",
+      "title": "Reviewed next step"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-finite-group-tensor-geometry-hurwitz-noninvariance",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "finite-group-tensor-geometry",
+      "proof_status": "lean",
+      "repository": "larsbx/finite-group-tensor-geometry",
+      "scope": "One seed tuple in S3. It refutes tuple-level invariance only; it does not classify Nielsen classes or establish an orbit-level invariant for larger groups.",
+      "sources": [
+        {
+          "blob_sha": "7721d52e1eb956373a61004a9b23859cdee69bd2",
+          "label": "docs/novelty-and-boundaries.md · lines 23–36",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/docs/novelty-and-boundaries.md#L23-L36"
+        },
+        {
+          "blob_sha": "88bd1d973636da829dd88d88a4abf5328a9c7b2e",
+          "label": "FiniteGroupTensorGeometry.HurwitzS3.cut_change",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/FiniteGroupTensorGeometry/HurwitzS3.lean#L37-L39"
+        },
+        {
+          "blob_sha": "88bd1d973636da829dd88d88a4abf5328a9c7b2e",
+          "label": "FiniteGroupTensorGeometry.HurwitzS3.orbit_exact",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/FiniteGroupTensorGeometry/HurwitzS3.lean#L158-L161"
+        },
+        {
+          "blob_sha": "88bd1d973636da829dd88d88a4abf5328a9c7b2e",
+          "label": "FiniteGroupTensorGeometry.HurwitzS3.orbit_size",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/FiniteGroupTensorGeometry/HurwitzS3.lean#L163"
+        },
+        {
+          "blob_sha": "88bd1d973636da829dd88d88a4abf5328a9c7b2e",
+          "label": "FiniteGroupTensorGeometry.HurwitzS3.orbit_cut_classes",
+          "revision": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+          "url": "https://github.com/larsbx/finite-group-tensor-geometry/blob/8f0f20769fbb3bd13c5c1220c5383a7aa6a25549/FiniteGroupTensorGeometry/HurwitzS3.lean#L170-L173"
+        }
+      ],
+      "statement": "In \\(S_3\\) let \\(a=(2\\,3)\\), \\(b=(1\\,2)\\) and \\(t=(a,b,b,a)\\). For a 4-tuple \\(u\\) and each of the three splittings \\(\\{i,j\\}\\sqcup\\{k,l\\}=\\{1,2,3,4\\}\\), record the order\n\n\\[\\bigl|\\langle u_i,u_j\\rangle\\cap\\langle u_k,u_l\\rangle\\bigr|.\\]\n\nThe tuple \\(t\\) generates \\(S_3\\), has product \\(1\\) and cut orders \\(\\{1,6,6\\}\\), while \\(\\sigma_1 t=(b,\\,b^{-1}ab,\\,b,\\,a)\\) has cut orders \\(\\{2,6,6\\}\\). The orbit of \\(t\\) under \\(\\sigma_1^{\\pm1},\\sigma_2^{\\pm1},\\sigma_3^{\\pm1}\\) has exactly 24 tuples, 12 with each multiset.",
+      "status": "Lean source pinned",
+      "title": "Balanced-cut profiles are not Hurwitz invariants"
+    },
+    {
+      "freshness": "reviewed revision",
       "id": "C-arborescent-tangles-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -5857,6 +5995,114 @@
       "statement": "Improve chronology and grading evidence while retaining source coverage and unresolved findings.",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "C-taymiyyan-logic-selected",
+      "kind": "contribution",
+      "novelty": "Priority not established",
+      "project": "taymiyyan-logic",
+      "repository": "larsbx/taymiyyan-logic-research",
+      "scope": "Synthetic particular cases only; not a legal ruling, a historical attribution or an identification of the operative cause.",
+      "sources": [
+        {
+          "blob_sha": "23b238dff2bb835f3f9c62506dd927e335434b65",
+          "id": "readme",
+          "kind": "source",
+          "label": "Research question and obligations",
+          "note": "Observational scope, reused IDA modules, primary-source targets and TAY-01 to TAY-04.",
+          "revision": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+          "url": "https://github.com/larsbx/taymiyyan-logic-research/blob/a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2/README.md"
+        },
+        {
+          "blob_sha": "c17c624e1731792c803e20cf49562d3edf0f383f",
+          "id": "lean",
+          "kind": "proof",
+          "label": "Guarded factor-consistency module",
+          "note": "Withholding theorems, observational soundness and the reused non-uniqueness witness.",
+          "revision": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+          "url": "https://github.com/larsbx/taymiyyan-logic-research/blob/a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2/TaymiyyanLogic.lean"
+        }
+      ],
+      "statement": "A positive feature check certifies only consistency on the admitted attested observations, and two features can agree on every observed case yet disagree on a new one.",
+      "status": "theorem",
+      "theorem_ids": [
+        "T-taymiyyan-logic-observational-soundness"
+      ],
+      "title": "Source-guarded observational analogy check"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "O-taymiyyan-logic-next",
+      "kind": "obligation",
+      "project": "taymiyyan-logic",
+      "repository": "larsbx/taymiyyan-logic-research",
+      "scope": "The positive theorem is observational: it does not establish that the feature is the legally relevant cause or that the classification generalizes. Textual correspondence is open.",
+      "sources": [
+        {
+          "blob_sha": "23b238dff2bb835f3f9c62506dd927e335434b65",
+          "id": "readme",
+          "kind": "source",
+          "label": "Research question and obligations",
+          "note": "Observational scope, reused IDA modules, primary-source targets and TAY-01 to TAY-04.",
+          "revision": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+          "url": "https://github.com/larsbx/taymiyyan-logic-research/blob/a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2/README.md"
+        },
+        {
+          "blob_sha": "c17c624e1731792c803e20cf49562d3edf0f383f",
+          "id": "lean",
+          "kind": "proof",
+          "label": "Guarded factor-consistency module",
+          "note": "Withholding theorems, observational soundness and the reused non-uniqueness witness.",
+          "revision": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+          "url": "https://github.com/larsbx/taymiyyan-logic-research/blob/a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2/TaymiyyanLogic.lean"
+        },
+        {
+          "blob_sha": "199ffbb6043c62dda7e45758b159f1ec674602c4",
+          "id": "controls",
+          "kind": "source",
+          "label": "Independent finite oracle",
+          "note": "Python controls for contradictory, contested and unattested observations.",
+          "revision": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+          "url": "https://github.com/larsbx/taymiyyan-logic-research/blob/a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2/scripts/controls.py"
+        }
+      ],
+      "statement": "Extract edition-pinned passages and explicit premises from al-Radd ʿalā al-Manṭiqiyyīn (TAY-01), then bind reviewed particulars to the feature interface (TAY-02).",
+      "status": "reviewed next step — closure not established",
+      "title": "Reviewed next step"
+    },
+    {
+      "freshness": "reviewed revision",
+      "id": "T-taymiyyan-logic-observational-soundness",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "taymiyyan-logic",
+      "proof_status": "lean",
+      "repository": "larsbx/taymiyyan-logic-research",
+      "scope": "Synthetic finite observations. The result concerns consistency on admitted cases; it does not identify the legally relevant cause or validate an analogy.",
+      "sources": [
+        {
+          "blob_sha": "23b238dff2bb835f3f9c62506dd927e335434b65",
+          "label": "README.md · lines 9–13",
+          "revision": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+          "url": "https://github.com/larsbx/taymiyyan-logic-research/blob/a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2/README.md#L9-L13"
+        },
+        {
+          "blob_sha": "c17c624e1731792c803e20cf49562d3edf0f383f",
+          "label": "Hanbali.TaymiyyanLogic.positive_sound_on_observations",
+          "revision": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+          "url": "https://github.com/larsbx/taymiyyan-logic-research/blob/a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2/TaymiyyanLogic.lean#L55-L62"
+        },
+        {
+          "blob_sha": "c17c624e1731792c803e20cf49562d3edf0f383f",
+          "label": "Hanbali.TaymiyyanLogic.finite_fit_not_unique",
+          "revision": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+          "url": "https://github.com/larsbx/taymiyyan-logic-research/blob/a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2/TaymiyyanLogic.lean#L66-L70"
+        }
+      ],
+      "statement": "Let \\(R\\) be a finite list of particular cases \\((x,r)\\) with source status, \\(c\\) a review-coverage flag and \\(e\\) a feature map. If the guarded check returns \\(\\mathsf{some}\\;\\mathsf{true}\\), then for all observed \\((x,r)\\) and \\((y,s)\\) in \\(R\\),\n\n\\[e(x)=e(y)\\;\\Longrightarrow\\;r=s.\\]\n\nConversely, observation does not identify the feature: there are a finite observation list, two features passing the co-variation test on it, and a further case on which the two features differ.",
+      "status": "Lean source pinned",
+      "title": "Observational soundness and underdetermination"
     },
     {
       "freshness": "not checked",

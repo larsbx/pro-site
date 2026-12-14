@@ -77,3 +77,4 @@
   .psc-player{display:none!important}
   .exposition-figure[data-psc-ready]>.psc-static[hidden],.exposition-figure[data-psc-ready]>figcaption[hidden]{display:block!important}
 }
+.plan-status{border-left:3px solid var(--reading-muted);padding:.4rem .8rem;background:var(--soft)}

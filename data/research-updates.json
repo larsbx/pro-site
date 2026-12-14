@@ -211,6 +211,20 @@
       "baseline": "f1cffbdcb7d2730f150186a61f2cf051d18e4a52",
       "head": "f1cffbdcb7d2730f150186a61f2cf051d18e4a52",
       "changed": false
+    },
+    {
+      "project": "finite-group-tensor-geometry",
+      "repository": "larsbx/finite-group-tensor-geometry",
+      "baseline": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+      "head": "8f0f20769fbb3bd13c5c1220c5383a7aa6a25549",
+      "changed": false
+    },
+    {
+      "project": "taymiyyan-logic",
+      "repository": "larsbx/taymiyyan-logic-research",
+      "baseline": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+      "head": "a0018cfa99d5e7a45e64ef778cc2bef7c221cbc2",
+      "changed": false
     }
   ],
   "sections": [
