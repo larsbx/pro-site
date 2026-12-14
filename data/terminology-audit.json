@@ -3,7 +3,7 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "93236696bc24afb88ca09310258b31243cb94a67a2c019cd1c405b76fb42491a",
+  "corpus_sha256": "40c65ccabe0cf2dfa402c779d964e8c1ac61c3f67059323c405890fb65cddcc7",
   "glossary_sha256": "dc1f2369f0caec1bff0f1be98d71cc51c46874bc03e8d148fe2b2ed314309db6",
   "scope": "Portfolio records (including evidence/source prose, the tangle taxonomy and its reviewed argument guides), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
@@ -11,7 +11,7 @@
     "projects": 51,
     "demos": 10,
     "help_topics": 143,
-    "source_units": 2735,
+    "source_units": 2809,
     "entries": 301,
     "observed": 282,
     "background": 19,
@@ -33,10 +33,10 @@
   },
   "project_observed_by_origin": {
     "pisot": {
-      "external": 5,
+      "external": 6,
       "field": 37,
       "project": 7,
-      "specialized": 11
+      "specialized": 12
     },
     "fujimoto": {
       "external": 6,
@@ -142,9 +142,9 @@
       "specialized": 1
     },
     "s-adic-pisot": {
-      "external": 2,
+      "external": 3,
       "field": 7,
-      "specialized": 3
+      "specialized": 4
     },
     "bulb-ford": {
       "field": 1,
@@ -305,6 +305,7 @@
       "exact-source-revision",
       "fibonacci",
       "finite-certificate",
+      "finite-search",
       "formal-verification",
       "gate",
       "git-object",
@@ -335,6 +336,7 @@
       "psc",
       "psc-c4",
       "psc-h4",
+      "python-tool",
       "rauzy",
       "receipt",
       "return-map",
@@ -888,6 +890,7 @@
     "s-adic-pisot": [
       "admission",
       "axiom",
+      "carrier",
       "conformance",
       "counterexample",
       "finite-certificate",
@@ -897,6 +900,7 @@
       "mojo-tool",
       "pisot-number",
       "proof",
+      "python-tool",
       "witness"
     ],
     "bulb-ford": [
@@ -1559,8 +1563,8 @@
       ]
     },
     "axiom": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 7,
+      "occurrences": 7,
       "projects": [
         "finite-group-tensor-geometry",
         "lean-goose",
@@ -1888,12 +1892,13 @@
       ]
     },
     "carrier": {
-      "units": 10,
-      "occurrences": 10,
+      "units": 15,
+      "occurrences": 15,
       "projects": [
         "biz-kit",
         "ida",
-        "pisot"
+        "pisot",
+        "s-adic-pisot"
       ],
       "examples": [
         {
@@ -1986,8 +1991,8 @@
       ]
     },
     "ci": {
-      "units": 47,
-      "occurrences": 49,
+      "units": 48,
+      "occurrences": 50,
       "projects": [
         "biz-kit",
         "estate",
@@ -2009,6 +2014,11 @@
       ],
       "examples": [
         {
+          "unit": "project/pisot/claim/32/text",
+          "surface": "workflow",
+          "excerpt": "At the observed head the main research workflow failed: a data-integrity test rejected the checksum file of the renewal evidence packet, and the Lean proof-bank job was cancelled when its runner shut down. The C4 quantitative and Best–Peres replays succeeded on the same head."
+        },
+        {
           "unit": "project/pisot/source/bp-replay/note",
           "surface": "workflow",
           "excerpt": "Both repository consultation and independent upstream replay jobs succeeded on the workflow-only head; this is not a native proof-bank promotion."
@@ -2022,11 +2032,6 @@
           "unit": "project/fujimoto/claim/3/text",
           "surface": "workflow",
           "excerpt": "The named Lean workflow completed successfully at the inspected main revision."
-        },
-        {
-          "unit": "project/traffic/claim/3/text",
-          "surface": "workflows",
-          "excerpt": "The named Formal acceptance and Finite BML acceptance workflows passed for inspected main."
         }
       ]
     },
@@ -2050,8 +2055,8 @@
       ]
     },
     "coincidence-rank": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 7,
+      "occurrences": 7,
       "projects": [
         "pisot"
       ],
@@ -2098,8 +2103,8 @@
       ]
     },
     "conformance": {
-      "units": 42,
-      "occurrences": 44,
+      "units": 51,
+      "occurrences": 53,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -2135,9 +2140,9 @@
           "excerpt": "Merged #709 transfers the conditional tagged estimate to literal coincidence; #710 develops the reverse finite-seed bridge. The native source longest-common-subsequence correspondence and literature-input transfer remain separate."
         },
         {
-          "unit": "project/pisot/source/bp-audit/note",
+          "unit": "project/pisot/claim/33/text",
           "surface": "correspondence",
-          "excerpt": "Merged audit: external statement, exact source replay, explicit literature inputs and conditional native correspondence."
+          "excerpt": "The obligation register now puts acceptance of the native G1 replay first, then native correspondence, the quantitative source bridge and complete constructive certification under #46. #715 groups the successor questions into six programmes with entry gates and keeps the existing S-adic repository. "
         }
       ]
     },
@@ -3314,8 +3319,8 @@
       ]
     },
     "finite-certificate": {
-      "units": 68,
-      "occurrences": 69,
+      "units": 78,
+      "occurrences": 80,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -3352,9 +3357,9 @@
           "excerpt": "Merged #712 and #714 generate and reflect finite strict-support loss certificates with exact rational or cubic comparisons. Global support realization and verified serialization remain separate; supplied finite carrier and root/mass premises are retained."
         },
         {
-          "unit": "project/pisot/source/finite-contraction/label",
+          "unit": "project/pisot/claim/31/title",
           "surface": "certificates",
-          "excerpt": "Exact finite contraction certificates"
+          "excerpt": "Ordered renewal certificates"
         }
       ]
     },
@@ -3413,8 +3418,8 @@
       ]
     },
     "finite-search": {
-      "units": 17,
-      "occurrences": 17,
+      "units": 18,
+      "occurrences": 18,
       "projects": [
         "chord-diagram-symbols",
         "euler-powers",
@@ -3424,10 +3429,16 @@
         "hypercube-cycles",
         "mandelbrot",
         "math-vizops",
+        "pisot",
         "vizing-domination",
         "vizing-support"
       ],
       "examples": [
+        {
+          "unit": "project/pisot/claim/31/text",
+          "surface": "enumeration",
+          "excerpt": "#718 exports ordered renewal certificates for literal ternary substitutions whose first-return graph is completely explored, and retains a 48,020-letter first-return witness. #728 reflects the exact root bracket and literal packet premises into the renewal bounds in Lean. Both dedicated replays pass"
+        },
         {
           "unit": "project/finite-kernels/boundary",
           "surface": "search cap",
@@ -3442,11 +3453,6 @@
           "unit": "project/even-cycle-calculus/stack/3",
           "surface": "enumeration",
           "excerpt": "Exact enumeration"
-        },
-        {
-          "unit": "project/vizing-domination/deck",
-          "surface": "bounded search",
-          "excerpt": "Cartesian domination, exact witness identities and bounded search."
         }
       ]
     },
@@ -3691,8 +3697,8 @@
       ]
     },
     "gate": {
-      "units": 50,
-      "occurrences": 50,
+      "units": 53,
+      "occurrences": 53,
       "projects": [
         "biz-kit",
         "crypto-composer",
@@ -3735,9 +3741,9 @@
           "excerpt": "The current source describes a locally kernel-checked path-sum comparison and inflation-equivariant identification, retaining placed primitivity, expansion and bijective inflation. The preceding H4 hosted replay passed; the continuation remains outside governed promotion."
         },
         {
-          "unit": "project/pisot/source/h4/note",
+          "unit": "project/pisot/claim/27/text",
           "surface": "promotion",
-          "excerpt": "Current continuation and remaining promotion boundary."
+          "excerpt": "Merged #716 takes the uniform Best–Peres swap estimate as an explicit hypothesis and extends it from adjacent swaps to arbitrary balanced literal words and positive-interior integral packets. It excludes child-closed sets of noncoincident balanced blocks and gives coincidence rank one for the native"
         }
       ]
     },
@@ -3853,8 +3859,8 @@
       ]
     },
     "graph": {
-      "units": 93,
-      "occurrences": 100,
+      "units": 94,
+      "occurrences": 101,
       "projects": [
         "arborescent-tangles",
         "cartesian-support-rank",
@@ -3882,6 +3888,11 @@
           "excerpt": "The archived written route identifies the ordinary-hull comparison and its inflation-equivariant graph cohomology obligation. It separates recalled foundation checks from missing candidate source bytes and the fresh source-bound closure. It does not replace the earlier edge-sum endpoint or promote f"
         },
         {
+          "unit": "project/pisot/claim/31/text",
+          "surface": "graph",
+          "excerpt": "#718 exports ordered renewal certificates for literal ternary substitutions whose first-return graph is completely explored, and retains a 48,020-letter first-return witness. #728 reflects the exact root bracket and literal packet premises into the renewal bounds in Lean. Both dedicated replays pass"
+        },
+        {
           "unit": "project/finite-kernels/overview/2",
           "surface": "graphs",
           "excerpt": "The shared primitives also cover matrices, automata, graphs and substitution operations. Their consumers include exact dynamics and substitution research."
@@ -3890,11 +3901,6 @@
           "unit": "project/finite-kernels/claim/1/text",
           "surface": "graph",
           "excerpt": "The documented packages provide finite arithmetic, exact matrix operations, polynomials, finite graph/automata tools and orbit replay. Python reference implementations are explicitly subordinate where they overlap Mojo."
-        },
-        {
-          "unit": "project/math-vizops/overview/3",
-          "surface": "graph",
-          "excerpt": "The separate wake viewer retains the vendored rational-dynamics table. Both surfaces use numerical Mandelbrot backdrops; the atlas also displays traced positions and graph layouts."
         }
       ]
     },
@@ -4635,8 +4641,8 @@
       ]
     },
     "lean": {
-      "units": 100,
-      "occurrences": 102,
+      "units": 117,
+      "occurrences": 119,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -4672,19 +4678,19 @@
           "excerpt": "Lean 4"
         },
         {
-          "unit": "project/pisot/source/h4-run/note",
+          "unit": "project/pisot/claim/28/text",
           "surface": "Lean",
-          "excerpt": "Fresh Lean candidate and Mojo-first finite calibration succeeded on this predecessor."
+          "excerpt": "Merged #720 identifies the pinned Best–Peres word, tag, longest-common-subsequence and aligned-metric definitions with the native ones, and concludes literal balanced-pair termination with coincidence for a fixed irreducible balanced block. The aligned estimate remains an explicit proposition carryi"
         },
         {
-          "unit": "project/pisot/source/bp-replay/label",
-          "surface": "Lean",
-          "excerpt": "Independent external Lean replay"
+          "unit": "project/pisot/claim/29/text",
+          "surface": "Lean 4",
+          "excerpt": "Merged #717 proposes a direct route from PaperLib's common-descendant statement to finiteness of the ordered balanced-pair carrier for primitive irreducible ternary Pisot substitutions, including nonunits. It was merged before its required Lean 4.36 cross-source replay; repairs #722, #727 and #730 f"
         },
         {
-          "unit": "project/pisot/source/main-lean-failure/note",
+          "unit": "project/pisot/claim/31/text",
           "surface": "Lean",
-          "excerpt": "The Lean-proofs job failed in this observed run. A later set of same-head runs was still in progress at review."
+          "excerpt": "#718 exports ordered renewal certificates for literal ternary substitutions whose first-return graph is completely explored, and retains a 48,020-letter first-return witness. #728 reflects the exact root bracket and literal packet premises into the renewal bounds in Lean. Both dedicated replays pass"
         }
       ]
     },
@@ -5100,8 +5106,8 @@
       ]
     },
     "mojo-tool": {
-      "units": 11,
-      "occurrences": 11,
+      "units": 12,
+      "occurrences": 12,
       "projects": [
         "euler-powers",
         "finite-kernels",
@@ -5523,8 +5529,8 @@
       ]
     },
     "overlap-coincidence": {
-      "units": 10,
-      "occurrences": 10,
+      "units": 11,
+      "occurrences": 11,
       "projects": [
         "pisot"
       ],
@@ -5686,8 +5692,8 @@
       ]
     },
     "pisot-number": {
-      "units": 14,
-      "occurrences": 14,
+      "units": 16,
+      "occurrences": 16,
       "projects": [
         "pisot",
         "pisot-vijayaraghavan",
@@ -5710,9 +5716,9 @@
           "excerpt": "Finite primitive irreducible Pisot substitutions have unique invariant probability and pure discrete spectrum on the legal shift and every positive Perron-length suspension."
         },
         {
-          "unit": "project/pisot-vijayaraghavan/title",
+          "unit": "project/pisot/claim/29/text",
           "surface": "Pisot",
-          "excerpt": "Pisot–Vijayaraghavan problem"
+          "excerpt": "Merged #717 proposes a direct route from PaperLib's common-descendant statement to finiteness of the ordered balanced-pair carrier for primitive irreducible ternary Pisot substitutions, including nonunits. It was merged before its required Lean 4.36 cross-source replay; repairs #722, #727 and #730 f"
         }
       ]
     },
@@ -5853,8 +5859,8 @@
       ]
     },
     "pr": {
-      "units": 6,
-      "occurrences": 8,
+      "units": 9,
+      "occurrences": 11,
       "projects": [
         "ida",
         "lean-goose",
@@ -5862,6 +5868,11 @@
         "school-ops"
       ],
       "examples": [
+        {
+          "unit": "project/pisot/claim/31/text",
+          "surface": "PR",
+          "excerpt": "#718 exports ordered renewal certificates for literal ternary substitutions whose first-return graph is completely explored, and retains a 48,020-letter first-return witness. #728 reflects the exact root bracket and literal packet premises into the renewal bounds in Lean. Both dedicated replays pass"
+        },
         {
           "unit": "project/pisot/source/bp-native-replay/note",
           "surface": "PR",
@@ -5873,14 +5884,9 @@
           "excerpt": "Dedicated exact PR-head archived replay succeeded; no claim that every separate PR workflow succeeded."
         },
         {
-          "unit": "project/ida/claim/10/text",
-          "surface": "PR",
-          "excerpt": "A public draft develops finite-poset model counts and determining-set criteria. The PR reports bounded Python controls but specifies unresolved general proof and exact-head verification obligations."
-        },
-        {
-          "unit": "project/ida/source/draft-pr/note",
-          "surface": "Draft PR",
-          "excerpt": "Draft PR; no general verified-claim promotion."
+          "unit": "project/pisot/source/renewal-replay/note",
+          "surface": "merged PR",
+          "excerpt": "Dedicated replay at the merged PR head."
         }
       ]
     },
@@ -5930,8 +5936,8 @@
       ]
     },
     "primitivity": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 5,
+      "occurrences": 5,
       "projects": [
         "pisot"
       ],
@@ -5983,8 +5989,8 @@
       ]
     },
     "proof": {
-      "units": 217,
-      "occurrences": 244,
+      "units": 230,
+      "occurrences": 262,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -6103,8 +6109,8 @@
       ]
     },
     "psc": {
-      "units": 8,
-      "occurrences": 8,
+      "units": 10,
+      "occurrences": 10,
       "projects": [
         "math-vizops",
         "pisot"
@@ -6121,20 +6127,20 @@
           "excerpt": "Liu–Liu establish stationary pure discrete spectrum; the pinned PaperLib theorem is independently replayed with the PSC incidence and word adapter. Native work now extracts literal witnesses, effective bounds and structural distinctions."
         },
         {
-          "unit": "project/pisot/source/family-reviewed/note",
+          "unit": "project/pisot/claim/27/text",
           "surface": "PSC",
-          "excerpt": "Identical source blob at reviewed PSC main; prior pin retained."
+          "excerpt": "Merged #716 takes the uniform Best–Peres swap estimate as an explicit hypothesis and extends it from adjacent swaps to arbitrary balanced literal words and positive-interior integral packets. It excludes child-closed sets of noncoincident balanced blocks and gives coincidence rank one for the native"
         },
         {
-          "unit": "project/pisot/source/h4-reviewed/note",
+          "unit": "project/pisot/source/family-reviewed/note",
           "surface": "PSC",
           "excerpt": "Identical source blob at reviewed PSC main; prior pin retained."
         }
       ]
     },
     "psc-c4": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 8,
+      "occurrences": 8,
       "projects": [
         "pisot"
       ],
@@ -6155,15 +6161,15 @@
           "excerpt": "P0: identify actual native carriers, measures and transfer hypotheses. P1: extract complete literal first-hit witnesses and effective contraction bounds. P2: pursue independent C4/H4 structure and nonstationary extensions. These are not extra premises of the imported stationary theorem."
         },
         {
-          "unit": "normalization/pisot/limit",
+          "unit": "project/pisot/claim/27/title",
           "surface": "C4",
-          "excerpt": "Finite words alone do not prove the general conjecture or C4."
+          "excerpt": "Quantitative route reaches balanced words and C4 rank one"
         }
       ]
     },
     "psc-h4": {
-      "units": 11,
-      "occurrences": 11,
+      "units": 12,
+      "occurrences": 12,
       "projects": [
         "pisot"
       ],
@@ -6215,8 +6221,8 @@
       ]
     },
     "python-tool": {
-      "units": 28,
-      "occurrences": 29,
+      "units": 30,
+      "occurrences": 31,
       "projects": [
         "estate",
         "euler-powers",
@@ -6227,12 +6233,19 @@
         "lean-goose",
         "llm-kernel",
         "math-vizops",
+        "pisot",
         "pisot-vijayaraghavan",
+        "s-adic-pisot",
         "school-ops",
         "taymiyyan-logic",
         "traffic"
       ],
       "examples": [
+        {
+          "unit": "project/pisot/source/main-checks-1214/note",
+          "surface": "python",
+          "excerpt": "python-tests rejected the renewal packet checksum file; lean-proofs was cancelled by a runner shutdown."
+        },
         {
           "unit": "project/traffic/overview/3",
           "surface": "Python",
@@ -6247,11 +6260,6 @@
           "unit": "project/traffic/claim/2/text",
           "surface": "Python",
           "excerpt": "The merged integration records 26,650 Python-to-Lean ticks, 2,213 Python tests and an axiom audit. These are the reported checks for that integration, not a general traffic prediction."
-        },
-        {
-          "unit": "project/traffic/claim/4/text",
-          "surface": "Python",
-          "excerpt": "The application has an east/north torus mode with the classic and train transition rules. Its fixture tests compare two half-steps, resulting configurations and movement counts to Python BML orbits. The portfolio reuses this transition model; the finite display does not establish a general jamming t"
         }
       ]
     },
@@ -6630,8 +6638,8 @@
       ]
     },
     "receipt": {
-      "units": 15,
-      "occurrences": 15,
+      "units": 16,
+      "occurrences": 16,
       "projects": [
         "biz-kit",
         "estate",
@@ -7676,8 +7684,8 @@
       ]
     },
     "substitution-word": {
-      "units": 16,
-      "occurrences": 16,
+      "units": 18,
+      "occurrences": 18,
       "projects": [
         "pisot"
       ],
@@ -8066,8 +8074,8 @@
       ]
     },
     "trace": {
-      "units": 51,
-      "occurrences": 54,
+      "units": 69,
+      "occurrences": 73,
       "projects": [
         "biz-kit",
         "estate",
@@ -8091,14 +8099,14 @@
           "excerpt": "For an actual ternary strict carrier with first defect degree three and the stated primitive irreducible Pisot hypotheses, the archived adapter identifies the raw coefficients with the canonical defect and gives D₃N = det(M)D₃, with rank between one and two. The dedicated replay passed. The sector i"
         },
         {
-          "unit": "project/pisot/source/h4-run/label",
+          "unit": "project/pisot/claim/27/text",
           "surface": "replay",
-          "excerpt": "H4 candidate replay"
+          "excerpt": "Merged #716 takes the uniform Best–Peres swap estimate as an explicit hypothesis and extends it from adjacent swaps to arbitrary balanced literal words and positive-interior integral packets. It excludes child-closed sets of noncoincident balanced blocks and gives coincidence rank one for the native"
         },
         {
-          "unit": "project/pisot/source/bp-audit/note",
+          "unit": "project/pisot/claim/28/text",
           "surface": "replay",
-          "excerpt": "Merged audit: external statement, exact source replay, explicit literature inputs and conditional native correspondence."
+          "excerpt": "Merged #720 identifies the pinned Best–Peres word, tag, longest-common-subsequence and aligned-metric definitions with the native ones, and concludes literal balanced-pair termination with coincidence for a fixed irreducible balanced block. The aligned estimate remains an explicit proposition carryi"
         }
       ]
     },
@@ -8457,8 +8465,8 @@
       ]
     },
     "vendoring": {
-      "units": 32,
-      "occurrences": 32,
+      "units": 34,
+      "occurrences": 34,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -8483,19 +8491,19 @@
           "excerpt": "Liu–Liu establish stationary pure discrete spectrum; the pinned PaperLib theorem is independently replayed with the PSC incidence and word adapter. Native work now extracts literal witnesses, effective bounds and structural distinctions."
         },
         {
+          "unit": "project/pisot/claim/28/text",
+          "surface": "pinned",
+          "excerpt": "Merged #720 identifies the pinned Best–Peres word, tag, longest-common-subsequence and aligned-metric definitions with the native ones, and concludes literal balanced-pair termination with coincidence for a fixed irreducible balanced block. The aligned estimate remains an explicit proposition carryi"
+        },
+        {
+          "unit": "project/pisot/claim/30/text",
+          "surface": "source pin",
+          "excerpt": "#729 maps PaperLib word chains to native ordered reductions and first moments; #731 extends the dictionary to prefix moments of degrees three to five and excludes growth of complete literal strict carriers. Both were merged before their dedicated replays passed, and #732 corrects #731's source pin. "
+        },
+        {
           "unit": "project/pisot/source/k1-extension-pr/note",
           "surface": "pinned",
           "excerpt": "Draft candidate, not an accepted widening of the pinned theorem."
-        },
-        {
-          "unit": "project/ida/overview/2",
-          "surface": "pinned",
-          "excerpt": "The programme formalizes Ḥanbalī uṣūl al-fiqh (principles of jurisprudence) as a source-bound, typed reasoning system. Its core distinguishes pinned textual occurrences, candidate interpretations, admissible evidence, deterministic inference and generated views."
-        },
-        {
-          "unit": "project/lean-goose/deck",
-          "surface": "pinned",
-          "excerpt": "A bounded expression-checking reference in Goose, compared with pinned Lean and OCaml engines and accompanied by Lean and Quint models."
         }
       ]
     },
@@ -8559,8 +8567,8 @@
       ]
     },
     "witness": {
-      "units": 35,
-      "occurrences": 36,
+      "units": 37,
+      "occurrences": 38,
       "projects": [
         "cartesian-support-rank",
         "finite-group-tensor-geometry",
@@ -8767,12 +8775,16 @@
       ]
     },
     "BH": {
-      "units": 1,
+      "units": 2,
       "disposition": "PSC boundary-hitting obligation: every cyclic seed-graph vertex reaches integral offset zero. Universal BH is open.",
       "examples": [
         {
           "unit": "project/pisot/claim/12/text",
           "excerpt": "Universal aligned coincidence A1′ and universal boundary hitting BH suffice for ternary seed productivity."
+        },
+        {
+          "unit": "project/pisot/source/c4-quant/label",
+          "excerpt": "C4 and BH through the reversed quantitative estimate"
         }
       ]
     },
@@ -8923,12 +8935,20 @@
       ]
     },
     "G1": {
-      "units": 1,
+      "units": 6,
       "disposition": "PSC repository terminology for finiteness of the union of balanced-pair factors from all swap seeds; not a universal result.",
       "examples": [
         {
           "unit": "project/pisot/claim/13/text",
           "excerpt": "Pure discrete tiling spectrum forces repository G1 and coincidence termination from every swap seed."
+        },
+        {
+          "unit": "project/pisot/claim/29/title",
+          "excerpt": "Native G1 from PaperLib: merged, not yet replayed"
+        },
+        {
+          "unit": "project/pisot/claim/33/text",
+          "excerpt": "The obligation register now puts acceptance of the native G1 replay first, then native correspondence, the quantitative source bridge and complete constructive certification under #46. #715 groups the successor questions into six programmes"
         }
       ]
     },

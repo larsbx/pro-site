@@ -15,7 +15,8 @@ class ResearchUpdates(unittest.TestCase):
     def test_reviewed_coverage_and_canonical_theorem_pins(self):
         self.assertEqual(set(self.review["observations"]),set(reading.ACTIVE))
         self.assertEqual(set(self.review["sections"]),{"pisot","s-adic-pisot","fujimoto","langlands","school-ops"})
-        self.assertEqual(sum(len(s["claims"]) for s in self.review["sections"].values()),16)
+        self.assertEqual(sum(len(s["claims"]) for s in self.review["sections"].values()),17)
+        self.assertEqual({k:v["review_date"] for k,v in self.review["sections"].items() if v["review_date"]!=self.review["date"]},{"pisot":"2026-12-14","s-adic-pisot":"2026-12-14"})
         b=theorems.validate(self.data)
         for src in b["sources"].values():
             proj=next(p for p in self.data["projects"] if p["id"]==src["project"])
@@ -40,6 +41,8 @@ class ResearchUpdates(unittest.TestCase):
             lambda m:m["sections"][0]["claims"].append("A family-specific spectral theorem"),
             lambda m:m["sections"][0]["claims"].append(m["sections"][0]["claims"][0]),
             lambda m:m["sections"][0].update(head="a"*40),
+            lambda m:m["sections"][0].update(review_date="2026-12-01"),
+            lambda m:m["sections"][0].update(review_date="14 December"),
         ):
             m=copy.deepcopy(self.manifest);mutate(m)
             with self.assertRaises(ValueError):updates.validate(self.data,m)
@@ -51,6 +54,7 @@ class ResearchUpdates(unittest.TestCase):
             d=Document(reading.subject(self.data,reading.idx.load_index(),pid,theorems.bundle())).nodes
             head=next(n for n in d if n.a.get("id")=="project-updates")
             self.assertEqual(head.a["data-reviewed-head"],section["head"])
+            self.assertIn("Source review "+section["review_date"]+" UTC",reading.subject(self.data,reading.idx.load_index(),pid,theorems.bundle()))
             children=[n for n in d if "data-research-update" in n.a]
             self.assertEqual([n.a["data-research-update"] for n in children],section["claims"])
             for n in children:
@@ -63,4 +67,6 @@ class ResearchUpdates(unittest.TestCase):
         self.assertEqual(sources["bp-native-pr"]["state"],"merged")
         self.assertEqual(sources["bp-replay"]["state"],"success")
         self.assertEqual(sources["main-lean-failure"]["state"],"failure")
+        self.assertEqual(sources["g1-native-pr"]["state"],"merged")
+        self.assertEqual(sources["main-checks-1214"]["state"],"failure")
 if __name__=="__main__":unittest.main()

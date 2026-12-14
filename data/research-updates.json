@@ -6,7 +6,7 @@
       "project": "pisot",
       "repository": "larsbx/pisot-substitution-conjecture-research",
       "baseline": "25d3a971170cb02af32b1b82df157fd46a979ce2",
-      "head": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+      "head": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
       "changed": true
     },
     {
@@ -97,7 +97,7 @@
       "project": "s-adic-pisot",
       "repository": "larsbx/s-adic-pisot-conjecture-research",
       "baseline": "74a611d4986a7cf4bd462775f35d0288339182f5",
-      "head": "17feb1388fe6cc33ab2ffed7a909f0e999bb4efb",
+      "head": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
       "changed": true
     },
     {
@@ -230,26 +230,29 @@
   "sections": [
     {
       "project": "pisot",
-      "head": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
+      "head": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
       "claims": [
-        "Best–Peres: separate quantitative route",
-        "From decay of tagged mismatch to literal coincidence",
-        "Degree-three defects lie in the determinant sector",
-        "H4 ordinary-hull checkpoint",
-        "Positive parameter family accepted",
-        "Post-stationary proof obligations",
-        "Exact finite contraction and coefficient binding"
-      ]
+        "Quantitative route reaches balanced words and C4 rank one",
+        "Best–Peres source metric bound to native termination",
+        "Native G1 from PaperLib: merged, not yet replayed",
+        "PaperLib chain and higher-moment crosswalk",
+        "Ordered renewal certificates",
+        "Main checks at the observed head",
+        "Obligations after the stationary import"
+      ],
+      "review_date": "2026-12-14"
     },
     {
       "project": "s-adic-pisot",
-      "head": "17feb1388fe6cc33ab2ffed7a909f0e999bb4efb",
+      "head": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
       "claims": [
-        "Variable-window coincidence replaces fixed-depth targets",
-        "A counterexample to universal fixed raw depth",
-        "Exact binary right-Arnoux–Rauzy mismatch and a certified ternary block family",
-        "Stationary transfer does not close evolving directives"
-      ]
+        "Two four-letter block substitutions: pure discrete spectrum",
+        "All permutation blocks in four and five letters, conditionally",
+        "Origin cover for right Arnoux–Rauzy directives in every dimension",
+        "Certified three-letter Brun windows",
+        "Fixed families, not the general conjecture"
+      ],
+      "review_date": "2026-12-14"
     },
     {
       "project": "fujimoto",

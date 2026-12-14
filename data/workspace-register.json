@@ -702,6 +702,87 @@
           "note": "Conditional reflection; serialized-certificate correspondence remains.",
           "revision": "5c0212065a09741529cd8c1d6b4d6f6e497bbf83",
           "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/5c0212065a09741529cd8c1d6b4d6f6e497bbf83/docs/best-peres-field-binding-2026-12-12.md"
+        },
+        {
+          "blob_sha": "ef6ca4b932001228f241ed88e12d9dcf95624806",
+          "id": "c4-quant",
+          "kind": "proof",
+          "label": "C4 and BH through the reversed quantitative estimate",
+          "note": "Archive continuation under an explicit uniform swap-estimate hypothesis.",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/c4-quantitative-realization-2026-12-12.md"
+        },
+        {
+          "blob_sha": "29fe4b96232a456daeee449b5c210789f8187b0c",
+          "id": "bp-source-binding",
+          "kind": "proof",
+          "label": "Exact Best–Peres metric correspondence",
+          "note": "Separate kernel checks at two Lean versions; the aligned estimate stays a hypothesis.",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/best-peres-source-binding-2026-12-12.md"
+        },
+        {
+          "blob_sha": "feb6ebe8e60f2d3a81802a09db3131c32857cf18",
+          "id": "g1-native",
+          "kind": "proof",
+          "label": "Native G1 from the PaperLib common-descendant statement",
+          "note": "Source-attributed candidate; acceptance requires the 37-receipt Lean 4.36 replay.",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/psc-native-g1-correspondence-2026-12-12.md"
+        },
+        {
+          "blob_sha": "b826025074bb94316bdd8c67a2e605b7340cb3f2",
+          "id": "paperlib-intermediate",
+          "kind": "proof",
+          "label": "PaperLib chain and first-moment crosswalk",
+          "note": "Correspondence candidate; dedicated replay required.",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/psc-paperlib-intermediate-correspondence-2026-12-13.md"
+        },
+        {
+          "blob_sha": "fad3bdc0d286639fef78839708ccb934c5866d15",
+          "id": "paperlib-higher",
+          "kind": "proof",
+          "label": "Laurent higher moments and strict-carrier growth",
+          "note": "Candidate; not accepted correspondence or claim promotion.",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/psc-paperlib-higher-moments-2026-12-13.md"
+        },
+        {
+          "blob_sha": "50fe7f910d38f569fdb0ddd03c50c305cb1e5b92",
+          "id": "renewal-cert",
+          "kind": "proof",
+          "label": "Ordered renewal certificates",
+          "note": "Executable certificate interface with a retained long witness.",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/renewal-certificate-2026-12-12.md"
+        },
+        {
+          "blob_sha": "f2054e426e3a7350fd21ddbf56047cb699deac10",
+          "id": "renewal-premises",
+          "kind": "proof",
+          "label": "Exact packet-premise reflection",
+          "note": "Root bracket, literal scaling and packet cover retained as proof fields.",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/archive/2026-12-13/renewal-packet-premise-reflection/README.md"
+        },
+        {
+          "blob_sha": "6148973714d87eb11d6b7511bb90df2d729968c7",
+          "id": "successor-register",
+          "kind": "source",
+          "label": "Successor research programme register",
+          "note": "Portfolio register; no theorem.",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/psc-successor-repository-register-2026-12-12.md"
+        },
+        {
+          "blob_sha": "183d27a05cc63791960009681fe7ad9621d0339c",
+          "id": "post-stationary-1214",
+          "kind": "proof",
+          "label": "Post-stationary obligations after #716",
+          "note": "Updated priorities and tracker consolidation.",
+          "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/psc-post-stationary-obligations-2026-12-12.md"
         }
       ],
       "statement": "Prioritize native carrier and measure correspondence (P0), exact first-hit and contraction witnesses (P1), and independent topology, ordered defects and nonstationary extensions (P2).",
@@ -4203,6 +4284,69 @@
           "note": "Conditional reduction at periodic Pisot composites, retaining all other S-adic hypotheses.",
           "revision": "17feb1388fe6cc33ab2ffed7a909f0e999bb4efb",
           "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/17feb1388fe6cc33ab2ffed7a909f0e999bb4efb/docs/best-peres-sadic-transfer-2026-12-11.md"
+        },
+        {
+          "blob_sha": "5519baf0566381c8b622b550b9a6db0d04e13ffa",
+          "id": "ar4-dual",
+          "kind": "proof",
+          "label": "Four-letter dual variable-window proof",
+          "note": "Written finite-to-geometric proof with exact certificates; literature inputs not re-proved in Lean.",
+          "revision": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/e7d8d9cdad277d9002d34d1f5ad445d624690d26/docs/ar4-variable-dual-coincidence-2026-12-11.md"
+        },
+        {
+          "blob_sha": "3d07a4b4e5c9ee4a946da2c1e556ddd5af2fe7fe",
+          "id": "ar-permutation",
+          "kind": "proof",
+          "label": "Complete-permutation Arnoux–Rauzy families",
+          "note": "Conditional on acceptance of finite cone and carrier certificates.",
+          "revision": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/e7d8d9cdad277d9002d34d1f5ad445d624690d26/docs/ar-permutation-mass-carrier-2026-12-12.md"
+        },
+        {
+          "blob_sha": "969e472b6b29fd36f8801ad44e90a17957e2a800",
+          "id": "ar-rank",
+          "kind": "proof",
+          "label": "Right Arnoux–Rauzy origin cover by signed integer rank",
+          "note": "Origin cover Lean-checked; spectral consequence conditional.",
+          "revision": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/e7d8d9cdad277d9002d34d1f5ad445d624690d26/docs/ar-unbounded-window-rank-2026-12-12.md"
+        },
+        {
+          "blob_sha": "3261c4dfdda9b0ef047246126aa4f04147b1260f",
+          "id": "ar-rank-lean",
+          "kind": "proof",
+          "label": "Lean origin-cover correspondence",
+          "note": "Integer face, literal word and infinite-prefix correspondence.",
+          "revision": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/e7d8d9cdad277d9002d34d1f5ad445d624690d26/proof/SAdicARRank.lean"
+        },
+        {
+          "blob_sha": "d2830b632d9401b04c9f46d1142a22cb01bf7d1f",
+          "id": "brun-radius",
+          "kind": "proof",
+          "label": "Three-letter Brun block radius certificate",
+          "note": "Discrete contraction; no spectral implication by itself.",
+          "revision": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/e7d8d9cdad277d9002d34d1f5ad445d624690d26/docs/brun-block-radius-certificate.md"
+        },
+        {
+          "blob_sha": "466dcf5c4fb3365077266024a695864379c975d5",
+          "id": "brun-spectral",
+          "kind": "proof",
+          "label": "Recurrent certified Brun windows",
+          "note": "Written theorem with Lean integer proof plane; spectral step via the cited 2019 theorem.",
+          "revision": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/e7d8d9cdad277d9002d34d1f5ad445d624690d26/docs/brun-window-spectral-closure.md"
+        },
+        {
+          "blob_sha": "47acbb09101f8a1488ba31eb4c503a4b80d7f026",
+          "id": "sadic-claims-1214",
+          "kind": "source",
+          "label": "S-adic claim register",
+          "note": "Upstream status vocabulary per claim.",
+          "revision": "e7d8d9cdad277d9002d34d1f5ad445d624690d26",
+          "url": "https://github.com/larsbx/s-adic-pisot-conjecture-research/blob/e7d8d9cdad277d9002d34d1f5ad445d624690d26/CLAIMS.md"
         }
       ],
       "statement": "Derive actual variable-window coverage from the directive hypotheses, control the cumulative retention product, and bind the geometric coincidence criterion in Lean.",

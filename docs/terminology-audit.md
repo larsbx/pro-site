@@ -8,7 +8,7 @@ Portfolio records (including evidence/source prose, the tangle taxonomy and its 
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-2735 source units across 51 projects, 10 demonstrations and 143 original help topics. 301 glossary entries: 282 uniquely matched, 19 supporting/background.
+2809 source units across 51 projects, 10 demonstrations and 143 original help topics. 301 glossary entries: 282 uniquely matched, 19 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
@@ -24,7 +24,7 @@ Counts are distinct matched entries per project context; a shared entry can occu
 
 | Project | Field | Specialized | Project-defined | External | Review | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| pisot | 37 | 11 | 7 | 5 | 0 | 60 |
+| pisot | 37 | 12 | 7 | 6 | 0 | 62 |
 | fujimoto | 30 | 13 | 7 | 6 | 0 | 56 |
 | traffic | 22 | 17 | 3 | 5 | 0 | 47 |
 | mandelbrot | 46 | 13 | 16 | 3 | 0 | 78 |
@@ -43,7 +43,7 @@ Counts are distinct matched entries per project context; a shared entry can occu
 | pisot-vijayaraghavan | 2 | 0 | 1 | 1 | 0 | 4 |
 | euler-powers | 3 | 4 | 0 | 3 | 0 | 10 |
 | langlands | 4 | 1 | 0 | 2 | 0 | 7 |
-| s-adic-pisot | 7 | 3 | 0 | 2 | 0 | 12 |
+| s-adic-pisot | 7 | 4 | 0 | 3 | 0 | 14 |
 | bulb-ford | 1 | 3 | 1 | 0 | 0 | 5 |
 | finite-swarm | 3 | 0 | 0 | 2 | 0 | 5 |
 | graph-product-ring | 4 | 0 | 0 | 1 | 0 | 5 |
@@ -170,7 +170,7 @@ These are local label/notation/contract entries, not a claim that the underlying
 | ANY | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/167 |
 | ARE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/100 |
 | B320 | 2 | Euler-powers search-lane identifier, bounded integer heights 2–320; not a general theorem. | project/euler-powers/claim/1/text |
-| BH | 1 | PSC boundary-hitting obligation: every cyclic seed-graph vertex reaches integral offset zero. Universal BH is open. | project/pisot/claim/12/text |
+| BH | 2 | PSC boundary-hitting obligation: every cyclic seed-graph vertex reaches integral offset zero. Universal BH is open. | project/pisot/claim/12/text |
 | BREAK | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/26 |
 | BSD | 2 | Birch and Swinnerton-Dyer conjecture, referenced by analogy only in tensor-multiplication; no claim of resolution. | project/tensor-multiplication/claim/2/text |
 | BST | 1 | Berthé–Steiner–Thuswaldner imported results in the Selmer proof; not a new result of this portfolio. | project/s-adic-pisot/source/selmer/note |
@@ -184,7 +184,7 @@ These are local label/notation/contract entries, not a claim that the underlying
 | DOWN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/26 |
 | F5 | 1 | Finite field of five elements; the tensor finite-model notation. | project/tensor-multiplication/source/cells/note |
 | FGT | 2 | Local obligation prefix (FGT-01 to FGT-07) for the finite-group-tensor-geometry research gates; an identifier, not a technical term. | project/finite-group-tensor-geometry/next |
-| G1 | 1 | PSC repository terminology for finiteness of the union of balanced-pair factors from all swap seeds; not a universal result. | project/pisot/claim/13/text |
+| G1 | 6 | PSC repository terminology for finiteness of the union of balanced-pair factors from all swap seeds; not a universal result. | project/pisot/claim/13/text |
 | GREEN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/56 |
 | HERE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/61 |
 | HTTP | 2 | Hypertext Transfer Protocol; interface/testing label in software records. | project/tui-story/source/mcp/note |
@@ -263,5 +263,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `93236696bc24afb88ca09310258b31243cb94a67a2c019cd1c405b76fb42491a`
+Corpus digest: `40c65ccabe0cf2dfa402c779d964e8c1ac61c3f67059323c405890fb65cddcc7`
 Glossary digest: `dc1f2369f0caec1bff0f1be98d71cc51c46874bc03e8d148fe2b2ed314309db6`
