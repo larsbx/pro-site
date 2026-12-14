@@ -76,7 +76,7 @@ def toc(data,index):
         hidden="".join(f'<span id="{esc(a)}" aria-hidden="true"></span>' for a in aliases.get(pid,()))
         return f'<li id="{esc(anchor)}">{hidden}<a id="{esc(code)}" href="{esc(path)}">{esc(title)}</a></li>' 
     math="".join(f'<section class="contents-group"><h2>{esc(label)}</h2><ul>{"".join(row(p) for p in alphabetical(by,names))}</ul></section>' for label,names in sorted(MATHEMATICS,key=lambda item:item[0].casefold()))
-    exposition_rows="".join(f'<li id="exposition-{esc(e["id"])}">{link(expositions.path(e),e["title"])}</li>' for e in expositions.load())
+    exposition_rows="".join(f'<li id="exposition-{esc(e["id"])}"{' class="exposition-draft"' if e["status"]=="draft" else ""}>{link(expositions.path(e),e["title"])}{' <span class="outline-status">draft</span>' if e["status"]=="draft" else ""}</li>' for e in expositions.load())
     exposition_rows+="".join(f'<li id="exposition-{esc(p["id"])}" class="exposition-outline">{link(expositions.plan_path(p),p["title"])} <span class="outline-status">outline</span></li>' for p in expositions.load_plans(AREAS))
     disciplines=(
         ("expositions","Expositions",f'<ul>{exposition_rows}</ul>'),
@@ -225,7 +225,7 @@ def subject(data,index,pid,bundle):
     developments=research_updates.render(data,p,review)
     intro=f'<p class="project-intro">{esc(p["overview"][0])}</p>'
     source_link=link("https://github.com/"+p["repo"],"Repository")
-    exposition_links="".join(f'<p class="source-line">{link("../"+expositions.path(e),"Exposition: "+e["title"])}</p>' for e in expositions.load() if e["project"]==pid)
+    exposition_links="".join(f'<p class="source-line">{link("../"+expositions.path(e),("Exposition draft: " if e["status"]=="draft" else "Exposition: ")+e["title"])}</p>' for e in expositions.load() if e["project"]==pid)
     exposition_links+="".join(f'<p class="source-line">{link("../"+expositions.plan_path(x),"Exposition outline: "+x["title"])}</p>' for x in expositions.load_plans(AREAS) if any(pid in s["projects"] for s in x["sections"]))
     taxonomy=tangle_typology.render(p,bundle) if pid==tangle_typology.PROJECT else ""
     main_result="" if taxonomy else f'<p class="main-result" data-main-result>{esc(p["highlight"])}</p>'

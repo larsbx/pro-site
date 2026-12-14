@@ -76,6 +76,10 @@ full exposition review gate.
 
 ## Demonstrations and provenance
 
+- **Traffic exposition animations (draft)**: five exact-state
+  [illustrations](docs/traffic-exposition-animations.md) of BML ticks, jams,
+  blocker loops, least jams and free-flow recurrence, computed from one shared
+  specimen file and awaiting exposition review.
 - **PSC exposition animations**: eighteen dependency-free, source-scoped
   [interactive illustrations](docs/psc-exposition-animations.md) from letter
   replacement to literal overlap, defects and the geometry of the shift.

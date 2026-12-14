@@ -60,7 +60,11 @@ def check(root):
                 assert any("/tree/c563da3cfb34c6d5f92a43ef54308b0029b3ff4e/" in u for u in extras)
             else:assert not extras,(t["id"],extras)
             assert [u.split("#")[-1] for u in links]==["theorem-T-"+exposition["project"]+"-"+k for k in t["theorems"]]
-        assert "general PSC" in d.nodes[-1].text() or "general PSC" in (root/ex.path(exposition)).read_text()
+        boundary=nodes_with(d,"data-exposition-boundary","true")
+        assert len(boundary)==1 and boundary[0].text()==exposition["boundary"]
+        assert bool(nodes_with(d,"data-exposition-status","draft"))==(exposition["status"]=="draft"),exposition["id"]
+        figures=[n.a["data-psc-animation"] for n in nodes_with(d,"data-psc-animation")]
+        assert figures==[t["figure"] for t in exposition["topics"] if t["figure"]],exposition["id"]
 
     # Outlines: one per area, marked as such, citing but never restating theorems.
     assert {x["area"] for x in plans}==set(r.AREAS) and len(plans)==len(r.AREAS)

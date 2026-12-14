@@ -17,8 +17,12 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
-ENTRY = next(e for e in json.loads((ROOT / 'data/expositions.json').read_text())['entries'] if e['id'] == 'psc')
+ENTRIES = {e['id']: e for e in json.loads((ROOT / 'data/expositions.json').read_text())['entries']}
+ENTRY = ENTRIES['psc']
 FIGURES = {t['figure'] for t in ENTRY['topics'] if t['figure']}
+# Every other exposition reuses the same player; each gets the full per-frame audit.
+OTHERS = [e for key, e in sorted(ENTRIES.items()) if key != 'psc']
+figures_of = lambda entry: {t['figure'] for t in entry['topics'] if t['figure']}
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -42,10 +46,10 @@ class Ids(HTMLParser):
         self.ids.update(v for k, v in attrs if k == 'id')
 
 
-def source_links(page):
+def source_links(page, entry=ENTRY):
     """Each canonical theorem reference still reaches a real compiled anchor."""
     known = {}
-    for topic in ENTRY['topics']:
+    for topic in entry['topics']:
         links = page.locator(f"#{topic['id']} .source-line a")
         expect(links).to_have_count(len(topic['theorems']))
         for href in links.evaluate_all('els=>els.map(e=>e.getAttribute("href"))'):
@@ -83,11 +87,11 @@ def controls_contrast(page):
     assert not failures, failures
 
 
-def examine_frames(page):
+def examine_frames(page, expected=FIGURES):
     figures = page.locator('figure[data-psc-animation]')
-    expect(figures).to_have_count(len(FIGURES))
-    expect(page.locator('figure[data-psc-ready="true"]')).to_have_count(len(FIGURES))
-    assert set(figures.evaluate_all('nodes=>nodes.map(n=>n.dataset.pscAnimation)')) == FIGURES
+    expect(figures).to_have_count(len(expected))
+    expect(page.locator('figure[data-psc-ready="true"]')).to_have_count(len(expected))
+    assert set(figures.evaluate_all('nodes=>nodes.map(n=>n.dataset.pscAnimation)')) == expected
     for figure in figures.all():
         name = figure.get_attribute('data-psc-animation')
         player = figure.locator('.psc-player')
@@ -272,7 +276,13 @@ def run():
                     first = page.locator('[data-psc-animation="fibonacci"]')
                     first.get_by_role('button', name='Next step:', exact=False).tap()
                     expect(first).to_have_attribute('data-psc-step', '1')
-                print(f'{width}x{height}: all {len(FIGURES)} figures, every frame, controls, source anchors, contrast and fit; observer={observer}', flush=True)
+                for other in OTHERS:
+                    page.goto(base + 'expositions/' + other['id'] + '.html')
+                    expect(page.locator('.exposition-topic')).to_have_count(len(other['topics']))
+                    examine_frames(page, figures_of(other))
+                    controls_contrast(page)
+                    source_links(page, other)
+                print(f'{width}x{height}: all {len(FIGURES)} PSC figures and {sum(len(figures_of(o)) for o in OTHERS)} others, every frame, controls, source anchors, contrast and fit; observer={observer}', flush=True)
                 context.close()
             context = browser.new_context(java_script_enabled=False, viewport={'width': 320, 'height': 740})
             context.route('**/*', route)
@@ -287,6 +297,13 @@ def run():
             page.locator('#substitution summary').click()
             expect(page.locator('#substitution details p')).to_contain_text('abaababaabaab')
             visible_bounds(page)
+            for other in OTHERS:
+                page.goto(base + 'expositions/' + other['id'] + '.html')
+                expect(page.locator('figure[data-psc-animation]')).to_have_count(len(figures_of(other)))
+                for f in page.locator('figure[data-psc-animation]').all():
+                    expect(f.locator('.psc-static')).to_be_visible()
+                source_links(page, other)
+                visible_bounds(page)
             context.close()
             # The player is a classic, local script; file:// remains usable.
             for preference in ('no-preference', 'reduce'):
@@ -309,7 +326,7 @@ def run():
         thread.join(timeout=3)
     assert not denied, denied
     assert not errors, errors
-    print('All PSC browser acceptance checks passed: authored morph, reduced motion, no observer, touch, keyboard, no JS, file://, no external requests or JS errors.')
+    print('All exposition browser acceptance checks passed: authored morph, reduced motion, no observer, touch, keyboard, no JS, file://, no external requests or JS errors.')
 
 
 if __name__ == '__main__':

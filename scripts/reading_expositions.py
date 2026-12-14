@@ -1,21 +1,28 @@
-"""Reviewed first-principles expositions, separate from research statements."""
+"""First-principles expositions, separate from research statements.
+
+Each entry is reviewed or a draft; a draft is labelled as such wherever it
+appears and is never cited as a reviewed exposition by an outline."""
 from pathlib import Path
 import html,json,re
 import exposition as editorial
 import theorems as th
 
 ROOT=Path(__file__).resolve().parents[1]
-FIGURES={"","fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop","renewal-arithmetic","renewal-witness","renewal-saturation","renewal-ranks","renewal-mass"}
+TRAFFIC_FIGURES={"traffic-tick","traffic-stuck","traffic-blocker","traffic-least","traffic-free"}
+FIGURES={"",*TRAFFIC_FIGURES,"fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop","renewal-arithmetic","renewal-witness","renewal-saturation","renewal-ranks","renewal-mass"}
+STATUSES={"reviewed","draft"}
+DRAFT_NOTE="Every worked example is computed exactly and tested, but the text has not yet passed the human review of mathematical fidelity and teaching quality; statements and evidence remain on the linked research page."
 def esc(x):return html.escape(str(x),quote=True)
 def load():
     data=json.loads((ROOT/"data/expositions.json").read_text())
     editorial.require(set(data)=={"schema_version","entries"} and data["schema_version"]==1,"expositions schema")
     seen=set()
     for e in data["entries"]:
-        editorial.require(set(e)=={"id","title","project","description","audience","topics"},"exposition record fields")
+        editorial.require(set(e)=={"id","title","project","status","description","audience","boundary","topics"},"exposition record fields")
+        editorial.require(e["status"] in STATUSES,"exposition status: "+str(e.get("id")))
         editorial.require(re.fullmatch(r"[a-z0-9-]+",e["id"]) and e["id"] not in seen,"duplicate or invalid exposition ID")
         seen.add(e["id"])
-        for key in ("title","description","audience"):editorial.prose(e[key],e["id"]+"/"+key)
+        for key in ("title","description","audience","boundary"):editorial.prose(e[key],e["id"]+"/"+key)
         ids=set()
         editorial.require(e["topics"],"empty exposition")
         for t in e["topics"]:
@@ -29,10 +36,28 @@ def load():
     return sorted(data["entries"],key=lambda e:e["title"].casefold())
 
 def path(e):return "expositions/"+e["id"]+".html"
+def reviewed_entries():return [e for e in load() if e["status"]=="reviewed"]
 def tiles(word):return '<span class="exposition-word" role="img" aria-label="'+esc(" ".join(word))+'">'+''.join(f'<span class="letter-{c}" aria-hidden="true">{c}</span>' for c in word)+'</span>'
+def traffic_specimens():return json.loads((ROOT/"data/traffic-specimens.json").read_text())["specimens"]
+TRAFFIC_CAPTIONS={
+    "traffic-tick":"Starting state. The animation computes six ticks exactly and counts each class after every tick.",
+    "traffic-stuck":"A full east row: every car faces an occupied cell. The animation contrasts it with a north car waiting at a closed gate.",
+    "traffic-blocker":"A stuck state of both classes. The animation follows blockers from the car at (3, 0) until a cell repeats.",
+    "traffic-least":"A full north column on the 4 × 3 torus: three cars, the least jam on this torus.",
+    "traffic-free":"Eight cars on the 4 × 4 torus. The animation runs eight ticks: no car is delayed and the state returns to the start.",
+}
+def torus(rows):
+    glyph={".":"","E":"→","N":"↑"}
+    label={".":"empty","E":"east car","N":"north car"}
+    H=len(rows)
+    head='<tr><td></td>'+''.join(f'<th scope="col">{x}</th>' for x in range(len(rows[0])))+'</tr>'
+    body=''.join(f'<tr><th scope="row">{H-1-r}</th>'+''.join(f'<td class="traffic-{c}" aria-label="{label[c]}">{glyph[c]}</td>' for c in row)+'</tr>' for r,row in enumerate(rows))
+    return f'<table class="exposition-matrix traffic-grid"><caption>Cells (x, y); y increases upward</caption><tbody>{body}</tbody><tfoot>{head}</tfoot></table>'
 def figure(kind):
     body=caption=""
-    if kind=="fibonacci":
+    if kind in TRAFFIC_FIGURES:
+        body=torus(traffic_specimens()[kind]["rows"]);caption=TRAFFIC_CAPTIONS[kind]
+    elif kind=="fibonacci":
         body='<div class="iteration-rows">'+''.join(f'<div><span>n = {n}</span>{tiles(w)}</div>' for n,w in enumerate(["a","ab","aba","abaab","abaababa"]))+'</div>'
         caption="Each row applies the same rule to the preceding row."
     elif kind=="matrix":
@@ -128,7 +153,10 @@ def render(e,bundle,project_path,*,has_updates=False):
         topics.append(f'<section id="{esc(t["id"])}" class="exposition-topic"{protected}><h2>{esc(t["title"])}</h2><p>{esc(t["lead"])}</p>{figure(t["figure"])}{renewal_sources(t["figure"])}<p>{esc(t["definition"])}</p>{formula}<details class="exposition-check"><summary>{esc(t["question"])}</summary><p>{esc(t["answer"])}</p></details>{cite}{boundary}</section>')
     toc='<ol class="exposition-contents">'+''.join(f'<li><a href="#{esc(t["id"])}">{esc(t["title"])}</a></li>' for t in e["topics"])+'</ol>'
     latest=f'<p><a href="../{esc(project_path)}#project-updates">Latest research developments</a></p>' if has_updates else ""
-    return f'<article id="exposition-{esc(e["id"])}"><header class="subject-header" data-psc-proof-boundary="true"><h1>{esc(e["title"])}</h1><p class="main-result">{esc(e["description"])}</p><p class="scope">{esc(e["audience"])}</p><p><a href="../{esc(project_path)}">Research programme and exact theorem statements</a></p>{latest}<p><a href="#nonunit-arithmetic">Follow the certificate-backed closure trace</a> · <a href="#frontier">Imported proof and native verification</a></p></header><details class="exposition-check"><summary>Contents</summary>{toc}</details>{"".join(topics)}<p class="scope">The exact finite certificates establish their literal graph facts; the foundational sketches motivate definitions. Neither establishes the general PSC or a new native formalization. Research links retain the precise hypotheses and evidence boundaries of the canonical PSC record.</p></article>'
+    ids={t["id"] for t in e["topics"]}
+    trail='<p><a href="#nonunit-arithmetic">Follow the certificate-backed closure trace</a> · <a href="#frontier">Imported proof and native verification</a></p>' if {"nonunit-arithmetic","frontier"}<=ids else ""
+    draft=f'<p class="plan-status" role="note" data-exposition-status="draft"><strong>Draft.</strong> {esc(DRAFT_NOTE)}</p>' if e["status"]=="draft" else ""
+    return f'<article id="exposition-{esc(e["id"])}" data-exposition-status="{esc(e["status"])}"><header class="subject-header" data-psc-proof-boundary="true"><h1>{esc(e["title"])}</h1><p class="main-result">{esc(e["description"])}</p><p class="scope">{esc(e["audience"])}</p>{draft}<p><a href="../{esc(project_path)}">Research programme and exact theorem statements</a></p>{latest}{trail}</header><details class="exposition-check"><summary>Contents</summary>{toc}</details>{"".join(topics)}<p class="scope" data-exposition-boundary="true">{esc(e["boundary"])}</p></article>'
 
 # Outlines in preparation: one per area of study. They plan a reviewed
 # exposition; they assert no mathematics and never restate a theorem.
@@ -144,8 +172,8 @@ def load_plans(areas):
     """areas: ordered mapping from area label to its member programme IDs."""
     data=json.loads((ROOT/"data/exposition-plans.json").read_text())
     editorial.require(set(data)=={"schema_version","entries"} and data["schema_version"]==1,"exposition plan schema")
-    reviewed={e["id"]:e for e in load()}
-    seen=set(reviewed);covered=set()
+    reviewed={e["id"]:e for e in reviewed_entries()}
+    seen={e["id"] for e in load()};covered=set()  # plan pages share the expositions/ namespace
     for p in data["entries"]:
         where="plan/"+str(p.get("id"))
         editorial.require(set(p)==PLAN_FIELDS,"exposition plan fields: "+where)
@@ -177,7 +205,7 @@ def load_plans(areas):
 def link_rel(href,label):return f'<a href="../{esc(href)}">{esc(label)}</a>'
 def render_plan(p,bundle,route,title_of):
     """route(pid) and title_of(pid) resolve programme and method destinations."""
-    reviewed={e["id"]:e for e in load()}
+    reviewed={e["id"]:e for e in reviewed_entries()}
     def theorem(section,tid):
         editorial.require(tid in bundle["by_id"],"unknown exposition theorem "+tid)
         row=bundle["by_id"][tid]

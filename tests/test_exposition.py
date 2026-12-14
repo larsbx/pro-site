@@ -95,7 +95,9 @@ class Exposition(unittest.TestCase):
 
     def test_exposition_catalogue_and_source_boundaries(self):
         entries=ex.load()
-        self.assertEqual([e['id'] for e in entries],['psc'])
+        self.assertEqual([(e['id'],e['status']) for e in entries],[('psc','reviewed'),('traffic','draft')])
+        self.assertEqual([e['id'] for e in ex.reviewed_entries()],['psc'])
+        self.assertIn('general PSC',entries[0]['boundary'])
         content=entries[0]
         self.assertEqual(len(content['topics']),20)
         keys={key for t in content['topics'] for key in t['theorems']}
@@ -106,6 +108,9 @@ class Exposition(unittest.TestCase):
             lambda d:d['entries'][0]['topics'].append(copy.deepcopy(d['entries'][0]['topics'][0])),
             lambda d:d['entries'][0]['topics'][0].update(lead='Clearly true.'),
             lambda d:d['entries'][0]['topics'][0].update(figure='unbound-example'),
+            lambda d:d['entries'][1].update(status='accepted'),
+            lambda d:d['entries'][1].pop('boundary'),
+            lambda d:d['entries'][1].update(boundary='This is obviously complete.'),
         ):
             d=copy.deepcopy(raw);mutate(d)
             with TemporaryDirectory() as directory:
@@ -115,6 +120,32 @@ class Exposition(unittest.TestCase):
         invalid=copy.deepcopy(content);invalid['topics'][0]['theorems']=['missing']
         with self.assertRaisesRegex(ValueError,'unknown exposition theorem'):
             ex.render(invalid,self.catalog,'records/11.11.html')
+
+    def test_traffic_draft_cites_every_traffic_result_and_is_labelled(self):
+        traffic=next(e for e in ex.load() if e['id']=='traffic')
+        keys={k for t in traffic['topics'] for k in t['theorems']}
+        self.assertEqual({'T-traffic-'+k for k in keys},{r['id'] for r in self.records if r['project']=='traffic'})
+        self.assertEqual([t['figure'] for t in traffic['topics'] if t['figure']],sorted(ex.TRAFFIC_FIGURES,key=[t['figure'] for t in traffic['topics']].index))
+        html=ex.render(traffic,self.catalog,'records/12.11.html')
+        self.assertIn('data-exposition-status="draft"',html)
+        self.assertIn(ex.DRAFT_NOTE.split(';')[0],html)
+        self.assertNotIn('#nonunit-arithmetic',html)
+        for kind in ex.TRAFFIC_FIGURES:
+            self.assertIn(f'data-psc-animation="{kind}"',html)
+        self.assertIn('class="traffic-E" aria-label="east car"',html)
+        psc=ex.render(next(e for e in ex.load() if e['id']=='psc'),self.catalog,'records/11.11.html')
+        self.assertNotIn('data-exposition-status="draft"',psc)
+        self.assertIn('#nonunit-arithmetic',psc)
+
+    def test_outlines_cite_only_reviewed_expositions(self):
+        raw=json.loads((ROOT/'data/exposition-plans.json').read_text())
+        plan=next(p for p in raw['entries'] if 'traffic' in {pid for s in p['sections'] for pid in s['projects']})
+        plan['builds_on']=['traffic']
+        with TemporaryDirectory() as directory:
+            root=Path(directory);(root/'data').mkdir()
+            (root/'data/exposition-plans.json').write_text(json.dumps(raw))
+            (root/'data/expositions.json').write_text((ROOT/'data/expositions.json').read_text())
+            with patch.object(ex,'ROOT',root), self.assertRaisesRegex(ValueError,'outside its area'): ex.load_plans(reading.AREAS)
 
     def test_one_outline_per_area_with_bound_programmes(self):
         plans=ex.load_plans(reading.AREAS)
