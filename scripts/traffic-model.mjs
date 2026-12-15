@@ -65,3 +65,43 @@ export function validateSpecimens(data){
   return data;
 }
 export const loadSpecimens=root=>validateSpecimens(JSON.parse(readFileSync(resolve(root,'data/traffic-specimens.json'),'utf8')));
+
+// ---- Roundabout torus (bml/roundabout.py at the pinned revision) -------------------------
+// Intersection (x, y) has three cells: a = SW (east only), c = SE (shared), b = NE (north only).
+// East: a(x,y) → c(x,y) → a(x+1,y); north: c(x,y) → b(x,y) → c(x,y+1). One step has no gates:
+// every car whose next cell is empty at the start moves, and the merge into c(x,y) from a(x,y)
+// and b(x,y−1) admits exactly one car, the one of class `priority` (yield on entry: 'E').
+// A state is {W, H, cars:[{sp,k,x,y}]}.
+const rbKey=({k,x,y})=>k+x+','+y;
+export function rbNext({W,H},{sp,k,x,y}){
+  if(sp==='E')return k==='a'?{k:'c',x,y}:{k:'a',x:(x+1)%W,y};
+  return k==='c'?{k:'b',x,y}:{k:'c',x,y:(y+1)%H};
+}
+/** One synchronous step: returns the next state and the indices of the cars that moved. */
+export function rbStep(s,priority='E'){
+  const occ=new Set(s.cars.map(rbKey));
+  const want=s.cars.map(c=>{const t=rbNext(s,c);return occ.has(rbKey(t))?null:t;});
+  const claims=want.reduce((m,t,i)=>t?m.set(rbKey(t),[...(m.get(rbKey(t))||[]),i]):m,new Map());
+  const moved=[...claims.values()].map(ids=>ids.length===1?ids[0]:ids.find(i=>s.cars[i].sp===priority)).sort((a,b)=>a-b);
+  const go=new Set(moved);
+  return {state:{...s,cars:s.cars.map((c,i)=>go.has(i)?{sp:c.sp,...want[i]}:c)},moved};
+}
+export const rbSig=s=>s.cars.map(c=>c.sp+rbKey(c)).sort().join(' ');
+export const gcd=(a,b)=>b?gcd(b,a%b):a;
+export const rbPeriod=({W,H})=>2*W*H/gcd(W,H);
+/** RB-F feasibility: ⌈nE/m⌉ + ⌈nN/m⌉ ≤ g with g = gcd(W,H), m = WH/g. */
+export function rbFeasible(W,H,nE,nN){const g=gcd(W,H),m=W*H/g;return Math.ceil(nE/m)+Math.ceil(nN/m)<=g;}
+/** RB-F construction (free_with): east cars on a-cells of the diagonals (x+y) mod g < i,
+ *  north cars on b-cells of the next j diagonals from i−1; the first n in row-major order. */
+export function rbFreeWith(W,H,nE,nN){
+  if(!rbFeasible(W,H,nE,nN))throw Error('outside the RB-F frontier');
+  const g=gcd(W,H),m=W*H/g,i=Math.ceil(nE/m),j=Math.ceil(nN/m);
+  const cells=Array.from({length:W*H},(_,n)=>[n%W,Math.floor(n/W)]);
+  const east=cells.filter(([x,y])=>(x+y)%g<i).slice(0,nE).map(([x,y])=>({sp:'E',k:'a',x,y}));
+  const north=cells.filter(([x,y])=>((x+y+1-i)%g+g)%g<j).slice(0,nN).map(([x,y])=>({sp:'N',k:'b',x,y}));
+  return {W,H,cars:[...east,...north]};
+}
+/** Free by recurrence: every car moves at every step and the state returns after one period. */
+export function rbRun(s,steps,priority='E'){
+  return Array.from({length:steps}).reduce(acc=>{const r=rbStep(acc.at(-1).state,priority);return [...acc,r];},[{state:s,moved:null}]);
+}

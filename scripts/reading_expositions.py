@@ -8,7 +8,7 @@ import exposition as editorial
 import theorems as th
 
 ROOT=Path(__file__).resolve().parents[1]
-TRAFFIC_FIGURES={"traffic-tick","traffic-stuck","traffic-blocker","traffic-least","traffic-free"}
+TRAFFIC_FIGURES={"traffic-tick","traffic-stuck","traffic-blocker","traffic-least","traffic-free","traffic-roundabout"}
 FIGURES={"",*TRAFFIC_FIGURES,"fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop","renewal-arithmetic","renewal-witness","renewal-saturation","renewal-ranks","renewal-mass"}
 STATUSES={"reviewed","draft"}
 DRAFT_NOTE="Every worked example is computed exactly and tested, but the text has not yet passed the human review of mathematical fidelity and teaching quality; statements and evidence remain on the linked research page."
@@ -45,7 +45,10 @@ TRAFFIC_CAPTIONS={
     "traffic-blocker":"A stuck state of both classes. The animation follows blockers from the car at (3, 0) until a cell repeats.",
     "traffic-least":"A full north column on the 4 × 3 torus: three cars, the least jam on this torus.",
     "traffic-free":"Eight cars on the 4 × 4 torus. The animation runs eight ticks: no car is delayed and the state returns to the start.",
+    "traffic-roundabout":"The three working cells of one roundabout. The animation runs 4 east and 4 north cars on the 4 × 2 roundabout torus for eight steps: every car moves at every step and the state returns to the start.",
 }
+ROUNDABOUT_CELLS='<table class="exposition-matrix"><caption>Cells of one roundabout intersection (x, y)</caption><thead><tr><th scope="col">Cell</th><th scope="col">Quadrant</th><th scope="col">Holds</th><th scope="col">Next cell</th></tr></thead><tbody><tr><th scope="row">a</th><td>south-west</td><td>east cars</td><td>c(x, y)</td></tr><tr><th scope="row">c</th><td>south-east</td><td>east or north</td><td>a(x+1, y) or b(x, y)</td></tr><tr><th scope="row">b</th><td>north-east</td><td>north cars</td><td>c(x, y+1)</td></tr></tbody></table>'
+
 def torus(rows):
     glyph={".":"","E":"→","N":"↑"}
     label={".":"empty","E":"east car","N":"north car"}
@@ -56,7 +59,7 @@ def torus(rows):
 def figure(kind):
     body=caption=""
     if kind in TRAFFIC_FIGURES:
-        body=torus(traffic_specimens()[kind]["rows"]);caption=TRAFFIC_CAPTIONS[kind]
+        body=ROUNDABOUT_CELLS if kind=="traffic-roundabout" else torus(traffic_specimens()[kind]["rows"]);caption=TRAFFIC_CAPTIONS[kind]
     elif kind=="fibonacci":
         body='<div class="iteration-rows">'+''.join(f'<div><span>n = {n}</span>{tiles(w)}</div>' for n,w in enumerate(["a","ab","aba","abaab","abaababa"]))+'</div>'
         caption="Each row applies the same rule to the preceding row."

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {readFileSync} from 'node:fs';
-import {tick,run,counts,stuck,undelayed,same,blockerPath,leastStuck,audit,cars,loadSpecimens,validateSpecimens,next,at} from '../scripts/traffic-model.mjs';
+import {tick,run,counts,stuck,undelayed,same,blockerPath,leastStuck,audit,cars,loadSpecimens,validateSpecimens,next,at,rbStep,rbSig,rbFreeWith,rbFeasible,rbRun,rbPeriod} from '../scripts/traffic-model.mjs';
 import {trafficScenes} from '../scripts/traffic-scenes.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -114,4 +114,45 @@ test('specimens refuse malformed states',()=>{
     d=>{d.specimens['traffic-least'].short=[];},
   ]){const bad=structuredClone(data);mutate(bad);assert.throws(()=>validateSpecimens(bad),/traffic/);}
   assert.deepEqual(next(['....'],[3,0],'E'),[0,0]);
+});
+
+// Fixture generated from the upstream Python kernel (bml/roundabout.py at the pinned revision).
+const upstream=JSON.parse(readFileSync(root+'tests/fixtures/roundabout-upstream.json','utf8'));
+
+test('roundabout step agrees with the upstream kernel under both merge priorities',()=>{
+  assert.equal(upstream.source.revision,data.source.revision);
+  assert.ok(new Set(upstream.steps.map(c=>c.priority)).size===2&&upstream.steps.length>=100);
+  for(const c of upstream.steps){
+    let s={W:c.W,H:c.H,cars:c.cars};
+    const frozen=JSON.stringify(s);
+    for(const [sig,moved] of c.steps){
+      const r=rbStep(s,c.priority);
+      assert.equal(rbSig(r.state),sig);assert.equal(r.moved.length,moved);
+      assert.deepEqual([r.state.cars.filter(x=>x.sp==='E').length,r.state.cars.filter(x=>x.sp==='N').length],
+        [s.cars.filter(x=>x.sp==='E').length,s.cars.filter(x=>x.sp==='N').length]);
+      s=r.state;
+    }
+    assert.equal(JSON.stringify({W:c.W,H:c.H,cars:c.cars}),frozen);
+  }
+});
+
+test('the RB-F construction matches upstream and certifies itself free by recurrence',()=>{
+  for(const f of upstream.free_with){
+    const s=rbFreeWith(f.W,f.H,f.nE,f.nN);
+    assert.equal(rbSig(s),f.sig);
+    assert.ok(f.free);
+    const P=rbPeriod(s), run=rbRun(s,P);
+    assert.ok(run.slice(1).every(r=>r.moved.length===s.cars.length));
+    assert.equal(rbSig(run[P].state),rbSig(s));
+  }
+  assert.ok(!rbFeasible(3,2,1,1),'coprime torus admits no two-species free state');
+  assert.throws(()=>rbFreeWith(3,2,1,1),/frontier/);
+});
+
+test('the roundabout specimen sits at capacity on the frontier boundary',()=>{
+  const r=S['traffic-roundabout'], s=rbFreeWith(r.W,r.H,r.east,r.north);
+  assert.equal(s.cars.length,r.W*r.H);
+  const g=2,m=r.W*r.H/g;
+  assert.equal(Math.ceil(r.east/m)+Math.ceil(r.north/m),g);
+  assert.equal(trafficScenes(data)['traffic-roundabout'].frames.length,2+rbPeriod(s));
 });
