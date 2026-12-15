@@ -5,14 +5,13 @@
   "source": {
     "repository": "larsbx/traffic-theory-research",
     "revision": "24f35bba5851bfc83b75b0ae7df80d60eceab966",
-    "files": ["formal/lean/BML/NetInstances.lean", "docs/research/2026-11-24-traffic-nets.md", "bml/model.py", "bml/roundabout.py", "docs/research/2026-11-24-roundabout-bml.md"]
+    "files": ["formal/lean/BML/NetInstances.lean", "docs/research/2026-11-24-traffic-nets.md", "bml/model.py"]
   },
   "specimens": {
     "traffic-tick": {"rows": ["....", "N...", ".EN.", "E..."], "ticks": 6},
     "traffic-stuck": {"rows": ["....", "....", "EEEE", "...."], "contrast": ["....", "..N.", "EEEE", "...."]},
     "traffic-blocker": {"rows": ["N..E", "..EN", ".EN.", "EN.E"], "start": [3, 0]},
     "traffic-least": {"rows": [".N..", ".N..", ".N.."], "row": ["....", "EEEE", "...."], "short": ["....", ".N..", ".N.."], "minimum": 3},
-    "traffic-free": {"rows": [".NE.", "E.N.", "E..N", "NE.."], "period": 2, "multiple": 4},
-    "traffic-roundabout": {"W": 4, "H": 2, "east": 4, "north": 4, "priority": "E"}
+    "traffic-free": {"rows": [".NE.", "E.N.", "E..N", "NE.."], "period": 2, "multiple": 4}
   }
 }

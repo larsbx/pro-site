@@ -361,10 +361,10 @@
         {
           "id": "roundabouts",
           "title": "What changes when intersections become roundabouts?",
-          "lead": "Replace every signal with a roundabout. Each intersection becomes a counter-clockwise ring of four quadrant cells; going straight crosses two of them, so the north-west quadrant is never used.",
-          "definition": "East cars cross the south-west cell a and the shared south-east cell c, then enter the next roundabout’s a. North cars cross c and the north-east cell b, then enter the next roundabout’s c. There are no signals: each step moves every car whose next cell is empty, and when two cars want c, exactly one moves. With every intersection a roundabout and no links, the free-flow capacity is exactly W·H, and the frontier result says which mixtures of east and north cars can flow freely together; follow the links for its exact scope.",
-          "formula": "capacity = W·H;   ⌈n_E/m⌉ + ⌈n_N/m⌉ ≤ g  ⇒  a free state with n_E east and n_N north cars exists   (g = gcd(W, H), m = WH/g)",
-          "figure": "traffic-roundabout",
+          "lead": "The same traffic-net rules describe richer layouts. On the mixed torus each intersection may be a roundabout, with a junction cell, two quadrant cells and, optionally, link cells.",
+          "definition": "When every intersection is a roundabout and there are no links, the research settles two questions exactly: the largest number of cars that can flow freely, and which mixtures of east and north cars can flow freely together. Follow the links for the exact statements and their scope.",
+          "formula": "",
+          "figure": "",
           "question": "On the 3 × 2 roundabout torus, can a free state contain both east and north cars?",
           "answer": "No. Here gcd(3, 2) = 1, and the frontier result says that when the dimensions are coprime every valid free state has at most one species.",
           "theorems": [

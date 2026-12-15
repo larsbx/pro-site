@@ -40,12 +40,9 @@ if the free run is ever delayed or the column stops being stuck.
 | `traffic-blocker` | 9-car stuck state, walk from (3, 0) repeats at i = 1, j = 9 ≤ 9 | blocker cycle |
 | `traffic-least` | 4 × 3: a 3-car column is stuck, a 4-car row is stuck, a 2-car column is not | MX-G with ℓ = 0 and no roundabouts |
 | `traffic-free` | 8 cars, half of 4 × 4, back to the start after 8 = 2 × 4 ticks, never delayed | free recurrence |
-| `traffic-roundabout` | one roundabout's cells a, c, b; then the RB-F construction with 4 E + 4 N on 4 × 2 (g = 2, m = 4), 8 = W·H cars, every car moving at every step and back at step 8 = 2·lcm(4, 2) | roundabout capacity and frontier |
 
-The roundabout kernel (`rbStep`, `rbFreeWith`, `rbRun` in `scripts/traffic-model.mjs`)
-follows `bml/roundabout.py`: cells a (south-west, east only), c (south-east, shared)
-and b (north-east, north only); no gates; the merge into c admits exactly one car.
-Its no-JavaScript fallback is a table of the three cells, not a state.
+Roundabout capacity (RB-C) and frontier (RB-F) are a prose topic with links
+only; no quadrant geometry is drawn yet.
 
 ## Verification
 
@@ -63,12 +60,6 @@ Its no-JavaScript fallback is a table of the three cells, not a state.
 - `tests/psc_animation_browser.py` runs the full per-frame player audit on every
   exposition: frame fit, contrast, controls, source anchors and the
   no-JavaScript fallback.
-
-- `tests/fixtures/roundabout-upstream.json` was generated from upstream
-  `bml/roundabout.py` at the pinned revision. It holds 160 random three-step runs
-  under both merge priorities, and 216 `free_with` constructions (every point on
-  the RB-F boundary for 2 ≤ W, H ≤ 5, plus a sample inside it), each one
-  `is_free`. The node tests replay all of them.
 
 These checks establish the finite specimen facts and the player's mechanics.
 They do not review the prose as teaching.

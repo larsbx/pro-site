@@ -1,7 +1,7 @@
 // Scenes for the traffic exposition. Every state, move, count and blocker in a
 // frame is computed by the exact kernel in traffic-model.mjs from the shared
 // specimens in data/traffic-specimens.json; nothing is drawn by hand.
-import {audit,tick,run,counts,stuck,undelayed,same,blockerPath,next,at,size,cars,rbFreeWith,rbRun,rbSig,rbPeriod,rbFeasible,gcd} from './traffic-model.mjs';
+import {audit,tick,run,counts,stuck,undelayed,same,blockerPath,next,at,size,cars} from './traffic-model.mjs';
 
 const paint={E:'#246b56',N:'#97541b'};
 const name={E:'east',N:'north'};
@@ -150,64 +150,6 @@ function freeScene({rows,period,multiple}){
     frames};
 }
 
-// ---- Roundabout torus -------------------------------------------------------------------
-const B=56, Q=18, G=2;
-function rbCell({H},k,x,y,ox=34,oy=22){
-  const cx=ox+x*B+B/2, cy=oy+(H-1-y)*B+B/2;
-  return k==='a'?[cx-Q-G,cy+G]:k==='c'?[cx+G,cy+G]:k==='b'?[cx+G,cy-Q-G]:[cx-Q-G,cy-Q-G];
-}
-function rbBoard(s,keys=[]){
-  const {W,H}=s, ox=34, oy=22;
-  let svg='';
-  for(let y=0;y<H;y++)svg+=`<rect x="${ox}" y="${oy+(H-1-y)*B+B/2-Q-G-3}" width="${W*B}" height="${2*(Q+G+3)}" fill="currentColor" opacity=".07"/>`;
-  for(let x=0;x<W;x++)svg+=`<rect x="${ox+x*B+B/2-Q-G-3}" y="${oy}" width="${2*(Q+G+3)}" height="${H*B}" fill="currentColor" opacity=".07"/>`;
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++)for(const k of ['n','a','c','b']){
-    const [px,py]=rbCell(s,k,x,y);
-    svg+=`<rect x="${px}" y="${py}" width="${Q}" height="${Q}" rx="4" fill="none" stroke="currentColor" stroke-opacity="${k==='n'?.25:.5}"${k==='n'?' stroke-dasharray="3 3"':''}/>`;
-  }
-  for(let x=0;x<W;x++)svg+=text(ox+x*B+B/2,oy+H*B+15,x,{size:12,anchor:'middle',opacity:.7});
-  for(let y=0;y<H;y++)svg+=text(ox-8,oy+(H-1-y)*B+B/2+4,y,{size:12,anchor:'end',opacity:.7});
-  return svg+s.cars.map((c,i)=>{
-    const [px,py]=rbCell(s,c.k,c.x,c.y);
-    return `<g data-motion="${keys[i]||'rb'+i}"><rect x="${px+2}" y="${py+2}" width="${Q-4}" height="${Q-4}" rx="3" fill="${paint[c.sp]}"/>`+
-      `<text x="${px+Q/2}" y="${py+Q/2+4}" font-size="11" text-anchor="middle" font-weight="700" fill="white">${c.sp==='E'?'→':'↑'}</text></g>`;
-  }).join('');
-}
-function anatomy(){
-  const z=66, l=60, t=34, gap=6, r=l+z+gap;   // left column x, top row y, right column x
-  const box=(x,y,label,sub,dash=false)=>`<rect x="${x}" y="${y}" width="${z}" height="${z}" rx="8" fill="none" stroke="currentColor" stroke-width="${dash?1.5:2.2}"${dash?' stroke-dasharray="5 4" stroke-opacity=".5"':''}/>`+
-    text(x+z/2,y+30,label,{size:dash?13:20,anchor:'middle',weight:dash?500:700,opacity:dash?.6:1})+text(x+z/2,y+50,sub,{size:12,anchor:'middle',opacity:.75});
-  const arrow=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="3"/><path d="${x2>x1?`M${x2} ${y2}l-9 -5v10z`:`M${x2} ${y2}l-5 9h10z`}" fill="${c}"/>`;
-  const lo=t+z+gap, ey=lo+z/2, nx=r+z/2;
-  return box(l,t,'NW','unused',true)+box(l,lo,'a','SW, east')+box(r,lo,'c','SE, both')+box(r,t,'b','NE, north')+
-    arrow(6,ey,l-4,ey,paint.E)+arrow(r+z+4,ey,r+z+40,ey,paint.E)+arrow(nx,lo+z+40,nx,lo+z+4,paint.N)+arrow(nx,t-4,nx,4,paint.N)+
-    `<rect x="${r-3}" y="${lo-3}" width="${z+6}" height="${z+6}" rx="10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/>`+
-    panel(286,['One roundabout','East: a → c → next a','North: c → b → next c','c is the only merge:','one car per step']);
-}
-function roundaboutScene({W,H,east,north,priority}){
-  if(!rbFeasible(W,H,east,north))throw Error('traffic-roundabout specimen outside the frontier');
-  const s0=rbFreeWith(W,H,east,north), P=rbPeriod(s0), run=rbRun(s0,P,priority), n=s0.cars.length, px=34+W*B+30;
-  if(run.slice(1).some(r=>r.moved.length!==n)||rbSig(run[P].state)!==rbSig(s0)||n!==W*H)throw Error('traffic-roundabout specimen no longer free at capacity');
-  const laps=s0.cars.map(()=>0), keys=[s0.cars.map((_,i)=>'rb'+i)];
-  run.slice(1).forEach((r,t)=>{const prev=run[t].state.cars;
-    keys.push(r.state.cars.map((c,i)=>{if(c.x<prev[i].x||c.y<prev[i].y)laps[i]++;return 'rb'+i+'-'+laps[i];}));});
-  const g=gcd(W,H), m=W*H/g;
-  return {title:'Free flow on a roundabout torus',viewBox:'0 0 480 220',
-    help:`Every intersection is a roundabout: east cars cross the south-west and south-east quadrants, north cars the south-east and north-east, and the north-west quadrant is unused. There are no signals; each step moves every car whose next cell is empty, and at the shared cell one car wins the merge. This run starts from the frontier construction with ${east} east and ${north} north cars: ${n} = W·H cars, the free-flow capacity.`,
-    frames:[
-      {svg:anatomy(),description:'One roundabout has three working cells. East cars cross a then c; north cars cross c then b; only c can be wanted by two cars at once.'},
-      ...run.map((r,t)=>{
-        const back=t===P;
-        const lines=t===0?[`${W} × ${H} roundabouts`,`${east} east + ${north} north`,`${n} cars = W·H`,`g = ${g}, m = ${m}`,`⌈${east}/${m}⌉ + ⌈${north}/${m}⌉ = ${Math.ceil(east/m)+Math.ceil(north/m)} ≤ g`]
-          :[back?`Step ${t}: the start`:`After step ${t}`,`Moved: ${r.moved.length} of ${n}`,back?`${P} = 2·lcm(${W}, ${H})`:'none held up'];
-        return {svg:rbBoard(r.state,keys[t])+panel(px,lines),
-          description:t===0?`Start: ${east} east and ${north} north cars on the ${W} × ${H} roundabout torus, ${n} cars for ${W*H} intersections. Mixing species is possible only because gcd(${W}, ${H}) = ${g} ≥ 2.`
-            :back?`After ${P} steps every car has moved at every step and the state is exactly the start, so the run is free for ever with ${n} cars, the capacity W·H.`
-            :`Step ${t}: all ${n} cars move; no car waits behind another.`};
-      }),
-    ]};
-}
-
 export function trafficScenes(data){
   const s=data.specimens;
   return {
@@ -216,6 +158,5 @@ export function trafficScenes(data){
     'traffic-blocker':blockerScene(s['traffic-blocker']),
     'traffic-least':leastScene(s['traffic-least']),
     'traffic-free':freeScene(s['traffic-free']),
-    'traffic-roundabout':roundaboutScene(s['traffic-roundabout']),
   };
 }
