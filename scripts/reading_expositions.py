@@ -126,15 +126,20 @@ def renewal_sources(kind):
     if kind=="renewal-ranks":
         files=("nonunit","tribonacci","identity")
         downloads=" · ".join(f'<a href="../data/psc-renewal-{name}.jsonl" download>{name.capitalize()} certificate (JSONL)</a>' for name in files)
-        return f'<p class="scope"><strong>Finite exact replay.</strong> {downloads} · <a href="../data/psc-renewal-replay.json">Source pins and SHA-256 receipts</a></p><p class="scope">Generated with the <a href="{oracle}">pinned research oracle</a> and independently checked here against all literal rows and ranks. The <a href="{native}">native Lean enumeration candidate</a> recorded local source-matched replay; fresh hosted acceptance remains separate. <a href="{pinned}">General G1 candidate and scope</a>.</p>'
+        return f'<p class="scope"><strong>Finite exact replay.</strong> {downloads} · <a href="../data/psc-renewal-replay.json">Source pins and SHA-256 receipts</a></p><p class="scope">Generated with the <a href="{oracle}">pinned research oracle</a> and independently checked here against all literal rows and ranks. The <a href="{native}">native Lean enumeration candidate</a> recorded local source-matched replay; fresh hosted acceptance remains separate. <a href="{pinned}">General G1 proof scope (historical source note)</a> · <a href="{repo}/actions/runs/49431355890">Accepted #733 G1 source replay</a>. The local enumeration evidence is not promoted by G1.</p>'
     return ""
 
 def closure_sources():
     repo="https://github.com/larsbx/pisot-substitution-conjecture-research"
     return (
-        '<p class="scope">Proof distinction: the external proof excludes persistent disjoint parents at rank greater than one. The extracted small-cycle argument only needs positive rank; it uses the actual history and separation hypotheses to obtain common positioned descendants by growth comparison. The native path then transports this ingredient, not the conclusion about spectrum.</p>'
-        f'<p class="scope"><a href="https://github.com/google-deepmind/formal-papers/tree/c563da3cfb34c6d5f92a43ef54308b0029b3ff4e/PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution">Pinned Liu–Liu / PaperLib proof</a> · <a href="{repo}/issues/44">Live native G1 correspondence</a> · <a href="{repo}/pull/722">Replay repair</a> · <a href="{repo}/issues/46">Constructive certificates</a></p>'
-        '<p class="scope">Status snapshot: December 12, 2026. The external theorem is accepted as an imported result; the #717/#722 general native endpoint is merged but not yet accepted by the complete cross-source Lean replay. A finite certificate replay never promotes that status.</p>'
+        '<p class="scope">Proof distinction: PaperLib uses the positive-rank small-cycle argument and growth comparison to obtain common positioned descendants. The native route transports the ingredient, not the spectral conclusion.</p>'
+        '<ol class="scope" data-psc-proof-boundary="true">'
+        '<li>Imported stationary theorem: <a href="https://github.com/google-deepmind/formal-papers/tree/c563da3cfb34c6d5f92a43ef54308b0029b3ff4e/PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution">Liu–Liu / PaperLib pinned proof</a>; separate trust boundary.</li>'
+        f'<li>Accepted direct ternary G1: <a href="{repo}/pull/733">#733 exact reviewed head c02d25e1a851437fb0ad833694cc0b98ef9ac0b1</a>; <a href="{repo}/actions/runs/49431355890">actual source replay</a>, 37 named standard-only receipts, all 46 applicable workflows passed. Fixed-block contraction and finite union of ordered swap seeds; includes nonunits.</li>'
+        f'<li>Accepted scoped intermediate and higher-moment crosswalk: <a href="{repo}/actions/runs/49431355526">intermediate replay</a> and <a href="{repo}/actions/runs/49431355627">higher-moment replay</a>. No arbitrary recurrent-carrier extraction.</li>'
+        f'<li>Open <a href="{repo}/issues/44">#44 / P0.2</a>: native shift, placed hull, suspension, topology, action and measure correspondence.</li>'
+        f'<li>Open <a href="{repo}/issues/46">#46</a>: complete deterministic producer, reflected serialized witnesses, effective bounds and refusal controls.</li></ol>'
+        f'<p class="scope">Status snapshot: December 15, 2026. Observed merged main <a href="{repo}/commit/524c41fa4ced0cb2951faa54dccf8d5a879ffd26">524c41fa</a>. The finite animation specimens have unchanged arithmetic and certificate identities. Independent specialist validation is separate.</p>'
     )
 
 def render(e,bundle,project_path,*,has_updates=False):

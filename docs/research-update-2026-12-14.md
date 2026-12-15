@@ -1,5 +1,7 @@
 # PSC and S-adic source review (2026-12-14 UTC)
 
+**Historical snapshot.** The PSC status below is superseded by the [15 December follow-up](#15-december-acceptance-follow-up-supersedes-the-psc-status-above). The S-adic review is unchanged.
+
 This review follows up on the drift recorded in the
 [14 December gap review](coverage-and-exposition-outlines-2026-12-14.md).
 It covers two programmes. Each was read at its public default-branch head,
@@ -69,3 +71,16 @@ spectral step is cited rather than kernel-checked.
   unchanged.
 - Recheck PSC once #733 and #732 resolve and the renewal checksum test is
   fixed upstream.
+
+## 15 December acceptance follow-up (supersedes the PSC status above)
+
+[#733](https://github.com/larsbx/pisot-substitution-conjecture-research/pull/733) merged exact reviewed head `c02d25e1a851437fb0ad833694cc0b98ef9ac0b1` as
+`524c41fa4ced0cb2951faa54dccf8d5a879ffd26` at 06:11 UTC. All 46 applicable workflows passed. The
+[actual PaperLib Lean 4.36 replay](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49431355890) rebuilt 31 native predecessors and emitted 37 named receipts using only
+`propext`, `Classical.choice`, and `Quot.sound` (job 152157034275, artifact
+16831443014, SHA-256 `d3d16f98e4c6bbe4b096cc8a19a10321bb4105850dcf446559a17f121ac94865`).
+The [intermediate](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49431355526) and [higher-moment](https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49431355627) continuations also passed; higher artifact 16831599685, SHA-256 `7d41c84acdd29c30a60deb677b7354e3495fa7d283025d098526c6599ad1329e`.
+
+Direct ternary mathematical G1 / seed-reachable renewal finiteness is accepted at its native PIP hypotheses, including nonunits. Fixed initial-block termination does not imply finiteness over all arbitrary input words. Imported stationary spectrum remains separate. [#44](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/44) stays open for full P0.2 native shift/hull/action/measure correspondence. [#46](https://github.com/larsbx/pisot-substitution-conjecture-research/issues/46) stays open for deterministic source-complete producers, complete serialized reflection, effective bounds, retained long-witness replay, indexed verification and refusal controls (#138/#139/#442).
+
+#732 remains open; acceptance of the higher-moment replay comes from #733. Earlier failed main results remain historical. Other programmes and review dates are unchanged. No canonical theorem-bank promotion or independent specialist review is asserted.

@@ -70,8 +70,8 @@ hosted native replay remains a separate acceptance obligation.
 
 The proof narrative now explicitly distinguishes the accepted external
 Liu–Liu/PaperLib stationary theorem (#711), the extracted positive-rank
-small-cycle/common-descendant argument and native ternary G1 candidate
-(#717/#722), and the exact finite witness extraction programme (#46).
+small-cycle/common-descendant argument and accepted direct ternary G1
+(#733, reviewed head `c02d25e1a851437fb0ad833694cc0b98ef9ac0b1`), and the exact finite witness extraction programme (#46). The 37-receipt cross-source replay is accepted; exact finite scene data and the distinct local enumeration candidate are unchanged.
 Full native hull/action/measure correspondence is separate. Neither a
 productive example nor a passing site build upgrades a mathematical claim.
 

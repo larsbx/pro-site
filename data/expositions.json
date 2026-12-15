@@ -5,10 +5,10 @@
       "id": "psc",
       "title": "Pisot substitutions: from words to spectrum",
       "project": "pisot",
-      "description": "The stationary Pisot substitution conjecture is closed by the imported Liu–Liu / PaperLib theorem. Follow the local coincidence mechanism and replay exact native finite certificates to see what this closure explains—and what remains to be verified.",
+      "description": "The stationary Pisot substitution conjecture is closed by the imported Liu–Liu / PaperLib theorem. Direct ternary G1 has an accepted native source replay. Follow exact finite certificates to distinguish the proof from the constructive work still open.",
       "audience": "A reader comfortable with strings and elementary algebra; no prior substitution dynamics is required.",
       "status": "reviewed",
-      "boundary": "The exact finite certificates establish their literal graph facts; the foundational sketches motivate definitions. Neither establishes the general PSC or a new native formalization. Research links retain the precise hypotheses and evidence boundaries of the canonical PSC record.",
+      "boundary": "The exact finite certificates establish their literal graph facts; foundational sketches motivate definitions. Neither establishes the general PSC or a new native formalization. Direct ternary G1 acceptance rests on #733, not on these animations. The imported theorem and #44/#46 retain separate boundaries.",
       "topics": [
         {
           "id": "substitution",
@@ -170,7 +170,7 @@
           "id": "renewal-finiteness",
           "title": "What makes the renewal computation finite?",
           "lead": "Begin with all six ordered swap seeds. Each round adds every literal irreducible child of every newly reached nonterminal pair. Coincidence singleton rows are terminal.",
-          "definition": "G1 asks for mathematical finiteness of this native seed-reachable carrier. In the direct source-bound ternary route, exact positioned common descendants give productive paths; native Pisot contraction supplies finite strict support and termination for each fixed initial balanced block. Uniting the finitely many seeds and restricting discrepancy preserves finiteness. The finite replay shown here is a complete certificate for this one rule; it is not the general G1 proof.",
+          "definition": "G1 is mathematical finiteness of the native seed-reachable ordered carrier. Under the stated primitive irreducible ternary Pisot hypotheses, #733 accepts the direct source-bound proof: exact positioned common descendants give productive paths and native Pisot contraction gives finite strict support and termination for each fixed initial balanced block. The finite union of swap seeds is finite; discrepancy restriction preserves finiteness. The animated graph is an exact specimen, not the general proof or an unrestricted bound over arbitrary starting words.",
           "formula": "R₀ = six seeds;  Rₙ₊₁ = Rₙ ∪ children(Rₙ)",
           "figure": "renewal-saturation",
           "question": "When can the algorithm certify that it has finished?",
@@ -188,7 +188,7 @@
           "formula": "h(s) = 0 at coincidence;  h(s) = 1 + min h(t) over productive children",
           "figure": "renewal-ranks",
           "question": "Does a finite productive specimen establish the stationary conjecture?",
-          "answer": "No. Its certificate checks the complete literal graph and selected hits for one substitution. The general stationary theorem is separately established in PaperLib; native general correspondence and certificate extraction have separate obligations.",
+          "answer": "No. It checks one complete literal graph and selected hits. General stationary spectrum is separately imported. The direct ternary G1 proof is accepted, but #44 full native dynamical correspondence and #46 complete executable certification remain open.",
           "theorems": [
             "stationary-import",
             "pds-necessary-conditions"
@@ -252,11 +252,11 @@
           "id": "frontier",
           "title": "What closes the conjecture, and what remains native research?",
           "lead": "The imported stationary theorem establishes unique invariant probability and dense dynamical eigenfunction span for the legal two-sided shift and positive Perron-length suspensions on every finite alphabet, including nonunits. The proof is attributed to Liu–Liu / PaperLib, not to the native finite computations.",
-          "definition": "The source-bound native G1 candidate extracts the actual common-descendant lemma from the imported proof, transports literal occurrence positions and labels into native packets, and applies native contraction and finite-carrier machinery. It is not a circular appeal to spectral completeness. The combined source replay remains pending. Full native hull/action/measure correspondence is separate, as are executable witness extraction, native A1′ (eventual equal-letter coincidence) and BH (integral boundary hitting) at their respective scopes.",
-          "formula": "Imported stationary PDS ≠ accepted native G1 ≠ executable general certificates",
+          "definition": "The accepted direct ternary G1 route extracts the common-descendant lemma from PaperLib, transports literal occurrence positions and labels, and applies native contraction and finite-carrier machinery. The #733 exact-head Lean 4.36 replay produced 37 standard-only receipts. This is not a circular appeal to spectral completeness. Full native hull/action/measure correspondence and executable witnesses, including A1′ and BH at their respective scopes, remain separate.",
+          "formula": "Imported stationary PDS ≠ accepted direct ternary G1 ≠ complete executable certificates",
           "figure": "",
-          "question": "Does the merged G1 source prove that all native verification is finished?",
-          "answer": "No. The ternary G1 route was merged before complete cross-source Lean acceptance. Its repaired replay, the full native hull correspondence, and constructive issue #46 remain distinct. Neither nonstationary closure nor independent all-alphabet native proof follows.",
+          "question": "Does accepted direct ternary G1 finish the native verification programme?",
+          "answer": "No. #44 stays open for P0.2 native shift/hull/action/measure correspondence; #46 stays open for source-complete producers, serialized certificates and effective bounds. Neither independent all-alphabet native proof nor nonstationary closure follows.",
           "theorems": [
             "stationary-import",
             "two-obstruction-completion",
