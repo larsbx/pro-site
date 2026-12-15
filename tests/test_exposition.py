@@ -124,7 +124,11 @@ class Exposition(unittest.TestCase):
     def test_traffic_draft_cites_every_traffic_result_and_is_labelled(self):
         traffic=next(e for e in ex.load() if e['id']=='traffic')
         keys={k for t in traffic['topics'] for k in t['theorems']}
-        self.assertEqual({'T-traffic-'+k for k in keys},{r['id'] for r in self.records if r['project']=='traffic'})
+        # Roundabout results are deliberately not explained here: the source model counts
+        # three cells per roundabout without turning, and fixes no shared space or time budget.
+        omitted={'T-traffic-roundabout-capacity','T-traffic-roundabout-frontier'}
+        self.assertEqual({'T-traffic-'+k for k in keys},{r['id'] for r in self.records if r['project']=='traffic'}-omitted)
+        self.assertNotIn('roundabouts',[t['id'] for t in traffic['topics']])
         self.assertEqual([t['figure'] for t in traffic['topics'] if t['figure']],sorted(ex.TRAFFIC_FIGURES,key=[t['figure'] for t in traffic['topics']].index))
         html=ex.render(traffic,self.catalog,'records/12.11.html')
         self.assertIn('data-exposition-status="draft"',html)

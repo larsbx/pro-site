@@ -2511,7 +2511,7 @@
       "project": "traffic",
       "proof_status": "lean",
       "repository": "larsbx/traffic-theory-research",
-      "scope": "The exact capacity belongs to the specified fully roundabout, link-free torus, not to arbitrary placement, intersections or street networks.",
+      "scope": "The exact capacity belongs to the specified fully roundabout, link-free torus, not to arbitrary placement, intersections or street networks. Model caveat: each roundabout is three cells (junction, east quadrant, north quadrant), the north-west quadrant is unused and cars never turn. The torus therefore has 3WH cells against BML's WH, and W·H free cars is a density of 1/3 per cell, below the source's BML free capacity (WH/g)·⌊2g/3⌋ for g ≥ 2, at least 1/2 per cell. The source fixes no common budget of space or time, so this result does not show that roundabouts carry more traffic than signals.",
       "sources": [
         {
           "blob_sha": "32fe1a3a046e08dfd7a4ad938e6fd99da61f4389",
@@ -2550,7 +2550,7 @@
       "project": "traffic",
       "proof_status": "lean",
       "repository": "larsbx/traffic-theory-research",
-      "scope": "At this catalogue pin, the displayed general-direction theorem is attainment; the reverse mixed-species exclusion is stated for coprime dimensions. Do not infer a general necessity result at this revision.",
+      "scope": "At this catalogue pin, the displayed general-direction theorem is attainment; the reverse mixed-species exclusion is stated for coprime dimensions. Do not infer a general necessity result at this revision. Model caveat: the same three-cell roundabout without turning, on a torus of 3WH cells. The frontier compares mixtures of east and north cars within this model only; it says nothing about roundabouts against signals at equal space or time.",
       "sources": [
         {
           "blob_sha": "32fe1a3a046e08dfd7a4ad938e6fd99da61f4389",

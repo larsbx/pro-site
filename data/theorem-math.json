@@ -1,7 +1,7 @@
 {
   "version": 1,
   "renderer": "KaTeX 0.19.1 / MathML only",
-  "source_sha256": "a723fe194dce7527023e726cd2c324901673db7519f7a1cff15602d0ccc13e6f",
+  "source_sha256": "506a469668accd9b669383d6517ae4b241ed15c350a49f89e9a72f34e4bd8e52",
   "expressions": [
     {
       "tex": "r\\ge4",

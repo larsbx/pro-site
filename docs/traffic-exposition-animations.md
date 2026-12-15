@@ -41,8 +41,12 @@ if the free run is ever delayed or the column stops being stuck.
 | `traffic-least` | 4 × 3: a 3-car column is stuck, a 4-car row is stuck, a 2-car column is not | MX-G with ℓ = 0 and no roundabouts |
 | `traffic-free` | 8 cars, half of 4 × 4, back to the start after 8 = 2 × 4 ticks, never delayed | free recurrence |
 
-Roundabout capacity (RB-C) and frontier (RB-F) are a prose topic with links
-only; no quadrant geometry is drawn yet.
+The roundabout results (RB-C, RB-F) are not part of this exposition. The source's
+roundabout has three cells per intersection, and cars never turn. Its capacity comparison
+with BML counts cars without dividing by the number of cells, and it fixes no
+shared budget of space or time. Per cell, W·H free cars is a density of 1/3, below
+BML's free capacity. The theorem records keep the statements and add this model
+caveat to their scope. The outline's recurrence section now uses a BML example.
 
 ## Verification
 

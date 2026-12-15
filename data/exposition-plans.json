@@ -236,9 +236,9 @@
         {
           "id": "recurrence",
           "question": "How can free flow be certified rather than simulated?",
-          "example": "Find the period of a free-flowing configuration on a roundabout torus.",
+          "example": "Find the period of a free-flowing configuration on a 4 × 4 BML torus.",
           "projects": ["traffic"],
-          "theorems": ["T-traffic-free-recurrence", "T-traffic-roundabout-capacity"]
+          "theorems": ["T-traffic-free-recurrence"]
         },
         {
           "id": "swarms",

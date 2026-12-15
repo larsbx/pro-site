@@ -45,14 +45,14 @@
     "record_sha256": "97f5721746b7fc255b88e21a18cc2adcafc93b4f605c4aa2e1cb1a3139703d7a"
   },
   "T-traffic-roundabout-capacity": {
-    "lead": "For the fully roundabout grid with no links, the maximum population that can move freely equals the number of intersections.",
+    "lead": "For the fully roundabout grid with no links, the maximum population that can move freely equals the number of intersections. That grid has three cells per intersection, so this is one car per three cells.",
     "idea": "The source supplies two complementary arguments: a bound already valid for an undelayed first tick, and an all-east-quadrant configuration attaining it.",
-    "record_sha256": "a180ea12c818f5c5f442642ad2bc28e55739ff02dbe6acba3c903ceeb4020d8f"
+    "record_sha256": "17c211fc65f9241e4f9b2c2a1f61f2e1506190e2bd4b71fc6d5f53be34979ce9"
   },
   "T-traffic-roundabout-frontier": {
     "lead": "The total capacity does not tell us which mixtures of eastbound and northbound cars can coexist. This result gives a sufficient packing condition and a necessity result when the dimensions are coprime.",
     "idea": "The common divisor determines how many diagonal witnesses are available; ceiling division counts the required groups of each species. The pinned result trims these witnesses to attain the requested counts.",
-    "record_sha256": "e2538e3ed18bd6dd62814c9cf8d546e52058f6f53e38586f1be75ade01be70cb"
+    "record_sha256": "507b678c1d9628b5bd90a44c181d75a1c93c37239700e8ad5d92d77308f4bbc4"
   },
   "T-ida-scope-descent": {
     "lead": "If two cases look identical after abstraction, can we still answer every relevant question about them? Exactly when the scope and answer agree whenever the abstraction agrees.",
