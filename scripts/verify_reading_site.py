@@ -56,7 +56,9 @@ def check(root):
                 assert any("/blob/dfc13b113f60560320f0aa0245b216c072be72e2/" in u for u in extras)
                 assert any("/blob/50113f2a02e14edd4bc5a9573eb54ec2651405a9/" in u for u in extras)
             elif t["id"]=="frontier":
-                assert all(any(u.endswith(suffix) for u in extras) for suffix in ("/issues/44","/issues/46","/pull/722"))
+                assert all(any(u.endswith(suffix) for u in extras) for suffix in ("/issues/44","/issues/46","/pull/733","/actions/runs/49431355890","/actions/runs/49431355526","/actions/runs/49431355627","/commit/524c41fa4ced0cb2951faa54dccf8d5a879ffd26"))
+                assert "37 named standard-only receipts" in n.text() and "46 applicable workflows passed" in n.text()
+                assert "Open #44 / P0.2" in n.text() and "Open #46" in n.text()
                 assert any("/tree/c563da3cfb34c6d5f92a43ef54308b0029b3ff4e/" in u for u in extras)
             else:assert not extras,(t["id"],extras)
             assert [u.split("#")[-1] for u in links]==["theorem-T-"+exposition["project"]+"-"+k for k in t["theorems"]]
