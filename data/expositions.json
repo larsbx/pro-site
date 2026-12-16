@@ -476,7 +476,7 @@
           "id": "approximate",
           "title": "What does an approximate fold gain?",
           "lead": "Fujimoto also divides by trial: guess a mark, fold each end over to it in turn, and the marks “settle at the 1/3 points; normally after about two rounds” (p. 55, our translation). How fast do they settle, and why?",
-          "definition": "Folding an end onto a mark creases at their midpoint. Whatever mark the process is heading for, the midpoint is half as far from it as the end was. So one fold halves the error, and a program of L such folds acts as y ↦ (N + y)/2ᴸ for an integer N fixed by the program: each fold contributes exactly one binary digit of the mark. Fujimoto’s thirds alternate ends, so each round of two folds divides the error by four.",
+          "definition": "Folding an end onto a mark creases at their midpoint. The ideal marks fit the same rule exactly: 1/3 is the midpoint of the end 0 and 2/3, and 2/3 is the midpoint of the end 1 and 1/3. The end is exact, so if a mark is off its ideal by an error e, the new mark is off its own ideal by e/2. A program of L such folds acts as y ↦ (N + y)/2ᴸ for an integer N fixed by the program: each fold contributes exactly one binary digit of the mark. Fujimoto’s thirds alternate ends, so each round of two folds divides the error by four.",
           "formula": "run of L folds:  y ↦ (N + y) / 2ᴸ",
           "figure": "fold-converge",
           "question": "The first guess is 9/10. How far from 2/3 is the mark after two complete rounds?",

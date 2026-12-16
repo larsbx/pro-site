@@ -131,7 +131,7 @@ function convergeScene({guess,limit,rounds:r,ratio:k}){
   fr.push(frame(body(marks.length-1)+panel(40,24,['Each round: error × '+show(parse(k)),e.join(' → ')]),
     `Each round of two folds multiplies the distance to 2/3 by exactly ${show(parse(k))}: ${e.join(', ')}. That is one binary digit per fold.`));
   return {title:'Fujimoto’s thirds settle at one bit per fold',viewBox:'0 0 480 180',
-    help:'A fold that brings an end onto a mark creases at their midpoint, halving the distance to wherever the marks are heading. Fujimoto’s thirds alternate ends, so each round of two folds divides the error by four.',
+    help:'A fold that brings an end onto a mark creases at their midpoint. The ideal marks 1/3 and 2/3 are midpoints of the same kind, and the end is exact, so each new mark carries half the previous mark’s error, each measured from its own ideal: 7/30 from 2/3, then 7/60 from 1/3, then 7/120 from 2/3. Each round of two folds divides the error by four.',
     frames:fr};
 }
 

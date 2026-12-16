@@ -53,6 +53,13 @@ test('a midpoint run is y ↦ (N + y)/2ᴸ, and binary rounds attain the 2⁻ᵈ
     // Affine in y with slope 2⁻ᴸ and an integer numerator.
     const L3=3*k,y=marks.at(-1),N=sub(mul(y,Q(2**L3)),g);assert.equal(N[1],1);
   }
+  // Each thirds fold halves the error measured from the new mark's own ideal (B → 2/3, A → 1/3),
+  // not the distance to a common target: from 9/10, A1 = 9/20 is 7/60 from 1/3.
+  for(const g of [Q(9,10),Q(1,2),Q(0)]){
+    const m=rounds('thirds',g,3),ideal=i=>i%2?Q(1,3):Q(2,3);
+    m.slice(1).forEach((x,i)=>assert.deepEqual(sub(x,ideal(i+1)),mul(Q(1,2),sub(m[i],ideal(i)))));
+  }
+  assert.deepEqual(sub(rounds('thirds',Q(9,10),1)[1],Q(1,3)),Q(7,60));
   // (3/8)⁴ ÷ (1/16)³ = 81 at a budget of 12 folds.
   assert.deepEqual(mul(Q(3**4,8**4),Q(16**3)),Q(81));
 });
