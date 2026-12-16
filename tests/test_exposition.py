@@ -95,7 +95,7 @@ class Exposition(unittest.TestCase):
 
     def test_exposition_catalogue_and_source_boundaries(self):
         entries=ex.load()
-        self.assertEqual([(e['id'],e['status']) for e in entries],[('psc','reviewed'),('traffic','draft')])
+        self.assertEqual([(e['id'],e['status']) for e in entries],[('psc','reviewed'),('traffic','draft'),('fujimoto','draft')])
         self.assertEqual([e['id'] for e in ex.reviewed_entries()],['psc'])
         self.assertIn('general PSC',entries[0]['boundary'])
         content=entries[0]
@@ -111,6 +111,12 @@ class Exposition(unittest.TestCase):
             lambda d:d['entries'][1].update(status='accepted'),
             lambda d:d['entries'][1].pop('boundary'),
             lambda d:d['entries'][1].update(boundary='This is obviously complete.'),
+            lambda d:d['entries'][2]['upstream'].update(revision='open-questions'),
+            lambda d:d['entries'][2]['upstream'].update(url='https://example.com'),
+            lambda d:d['entries'][2]['topics'][0]['lean'][0].update(path='../escape.lean'),
+            lambda d:d['entries'][2]['topics'][0]['lean'][0].update(line='104'),
+            lambda d:d['entries'][2].pop('upstream'),
+            lambda d:d['entries'][1]['topics'][0].update(lean=[{'path':'A.lean','line':1,'name':'a'}]),
         ):
             d=copy.deepcopy(raw);mutate(d)
             with TemporaryDirectory() as directory:
@@ -136,6 +142,24 @@ class Exposition(unittest.TestCase):
         psc=ex.render(next(e for e in ex.load() if e['id']=='psc'),self.catalog,'records/11.11.html')
         self.assertNotIn('data-exposition-status="draft"',psc)
         self.assertIn('#nonunit-arithmetic',psc)
+
+    def test_fujimoto_draft_separates_registered_and_branch_evidence(self):
+        fold=next(e for e in ex.load() if e['id']=='fujimoto')
+        self.assertEqual([t['figure'] for t in fold['topics']],sorted(ex.FOLD_FIGURES,key=[t['figure'] for t in fold['topics']].index))
+        # Only the two reviewed calibration theorems are cited from the register.
+        self.assertEqual({'T-fujimoto-'+k for t in fold['topics'] for k in t['theorems']},{r['id'] for r in self.records if r['project']=='fujimoto'})
+        self.assertTrue(all(t['lean'] for t in fold['topics']))
+        html=ex.render(fold,self.catalog,'records/fujimoto.html')
+        self.assertIn('data-exposition-status="draft"',html)
+        rev=fold['upstream']['revision']
+        self.assertEqual(html.count('data-upstream-lean="true"'),len(fold['topics']))
+        self.assertIn(f'https://github.com/larsbx/fujimoto-oragami-theory-research/blob/{rev}/FujimotoOrigami/ExactCost.lean#L175',html)
+        self.assertIn('not merged upstream or reviewed here',html)
+        for kind in ex.FOLD_FIGURES:
+            self.assertIn(f'data-psc-animation="{kind}"',html)
+        # The no-script fallback carries the specimen values the scene builders check.
+        self.assertIn('1 → 1/2 → 2/3 → 3/5 → 5/8 → 5/13',html)
+        self.assertIn('<td>−0.43</td>',html)
 
     def test_outlines_cite_only_reviewed_expositions(self):
         raw=json.loads((ROOT/'data/exposition-plans.json').read_text())

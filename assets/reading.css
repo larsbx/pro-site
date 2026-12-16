@@ -38,10 +38,10 @@ p{margin:.65em 0 1em}
 .equation math{margin-inline:auto;min-width:max-content;display:block;font-size:1.04em}
 .statement-prose math{font-size:1em}
 .motivation,.proof-idea{margin:.65rem 0 1rem}
-.scope,.verification,.source-line{font-size:.91rem;color:var(--reading-muted);line-height:1.55}
+.scope,.verification,.source-line,.upstream-line{font-size:.91rem;color:var(--reading-muted);line-height:1.55}
 .scope{margin:.65rem 0}
-.source-line{overflow-wrap:anywhere}
-.source-line a{color:var(--reading-link)}
+.source-line,.upstream-line{overflow-wrap:anywhere}
+.source-line a,.upstream-line a{color:var(--reading-link)}
 .research-paper{margin:-1.1rem 0 2.1rem;padding-left:.8rem;border-left:2px solid var(--line)}
 .research-paper p{margin:.35rem 0}
 .small,.muted,small{font-size:.88rem;color:var(--reading-muted)}

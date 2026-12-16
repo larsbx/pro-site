@@ -9,7 +9,8 @@ import theorems as th
 
 ROOT=Path(__file__).resolve().parents[1]
 TRAFFIC_FIGURES={"traffic-tick","traffic-stuck","traffic-blocker","traffic-least","traffic-free"}
-FIGURES={"",*TRAFFIC_FIGURES,"fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop","renewal-arithmetic","renewal-witness","renewal-saturation","renewal-ranks","renewal-mass"}
+FOLD_FIGURES={"fold-divide","fold-tree","fold-cost","fold-converge","fold-rates","fold-golden","fold-angles","fold-atlas","fold-mixed"}
+FIGURES={"",*TRAFFIC_FIGURES,*FOLD_FIGURES,"fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop","renewal-arithmetic","renewal-witness","renewal-saturation","renewal-ranks","renewal-mass"}
 STATUSES={"reviewed","draft"}
 DRAFT_NOTE="Every worked example is computed exactly and tested, but the text has not yet passed the human review of mathematical fidelity and teaching quality; statements and evidence remain on the linked research page."
 def esc(x):return html.escape(str(x),quote=True)
@@ -18,7 +19,12 @@ def load():
     editorial.require(set(data)=={"schema_version","entries"} and data["schema_version"]==1,"expositions schema")
     seen=set()
     for e in data["entries"]:
-        editorial.require(set(e)=={"id","title","project","status","description","audience","boundary","topics"},"exposition record fields")
+        base={"id","title","project","status","description","audience","boundary","topics"}
+        editorial.require(set(e) in (base,base|{"upstream"}),"exposition record fields")
+        upstream=e.get("upstream")
+        if upstream is not None:
+            editorial.require(set(upstream)=={"repository","revision","ref"} and re.fullmatch(r"larsbx/[A-Za-z0-9._-]+",upstream["repository"])
+                and re.fullmatch(r"[0-9a-f]{40}",upstream["revision"]) and re.fullmatch(r"[A-Za-z0-9._/-]+",upstream["ref"]),"exposition upstream pin: "+e["id"])
         editorial.require(e["status"] in STATUSES,"exposition status: "+str(e.get("id")))
         editorial.require(re.fullmatch(r"[a-z0-9-]+",e["id"]) and e["id"] not in seen,"duplicate or invalid exposition ID")
         seen.add(e["id"])
@@ -26,7 +32,11 @@ def load():
         ids=set()
         editorial.require(e["topics"],"empty exposition")
         for t in e["topics"]:
-            editorial.require(set(t)=={"id","title","lead","definition","formula","figure","question","answer","theorems"},"exposition topic fields")
+            fields={"id","title","lead","definition","formula","figure","question","answer","theorems"}
+            editorial.require(set(t) in (fields,fields|{"lean"}) and ("lean" not in t or upstream is not None),"exposition topic fields")
+            for ref in t.get("lean",()):
+                editorial.require(set(ref)=={"path","line","name"} and re.fullmatch(r"[A-Za-z0-9_/]+\.lean",ref["path"]) and type(ref["line"]) is int and ref["line"]>0
+                    and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*",ref["name"]),"unregistered Lean reference: "+e["id"]+"/"+t["id"])
             editorial.require(re.fullmatch(r"[a-z0-9-]+",t["id"]) and t["id"] not in ids,"duplicate or invalid topic ID")
             ids.add(t["id"])
             for key in ("title","lead","definition","question","answer"):
@@ -53,9 +63,37 @@ def torus(rows):
     head='<tr><td></td>'+''.join(f'<th scope="col">{x}</th>' for x in range(len(rows[0])))+'</tr>'
     body=''.join(f'<tr><th scope="row">{H-1-r}</th>'+''.join(f'<td class="traffic-{c}" aria-label="{label[c]}">{glyph[c]}</td>' for c in row)+'</tr>' for r,row in enumerate(rows))
     return f'<table class="exposition-matrix traffic-grid"><caption>Cells (x, y); y increases upward</caption><tbody>{body}</tbody><tfoot>{head}</tfoot></table>'
+def fold_specimens():return json.loads((ROOT/"data/fold-specimens.json").read_text())["specimens"]
+def table(caption,head,rows):
+    h="".join(f'<th scope="col">{esc(x)}</th>' for x in head)
+    b="".join("<tr>"+f'<th scope="row">{esc(r[0])}</th>'+"".join(f"<td>{esc(x)}</td>" for x in r[1:])+"</tr>" for r in rows)
+    return f'<table class="exposition-matrix"><caption>{esc(caption)}</caption><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table>'
+def fold_figure(kind):
+    """No-script fallback: the specimen's own exact values, which the scene builders and tests check against the kernel."""
+    s=fold_specimens()[kind]
+    if kind=="fold-divide":
+        return table("Crossing point on the base",("Mark a","P = 1/(1 + a)"),list(zip(s["marks"],s["points"]))),"The animation creases E to B and F to C on a 3 : 2 sheet for each mark, then turns a square half a turn to show method II."
+    if kind=="fold-tree":
+        return table("Cheapest construction",("Target","Folds","Digits of q/p"),[(s["target"],s["folds"],"["+"; ".join(map(str,s["cf"]))+"]")]),f'The animation grows the tree of division marks to depth {s["depth"]} and then highlights the only path to {s["target"]}.'
+    if kind=="fold-cost":
+        return '<p class="exposition-scroll">'+esc(" → ".join(s["chain"]))+'</p>',f'The animation draws each of the {len(s["chain"])-1} crossings on the unit edge; {s["target"]} has continued-fraction digits [{"; ".join(map(str,s["cf"]))}].'
+    if kind=="fold-converge":
+        return table("Fujimoto’s thirds",("First guess","Limit","Error per round"),[(s["guess"],s["limit"],"× "+s["ratio"])]),f'The animation folds the ends alternately for {s["rounds"]} rounds and shows the exact distance to the limit after every fold.'
+    if kind=="fold-rates":
+        return table("Error factor per round",("Round","Folds","Factor"),[(r["label"],r["folds"],r["ratio"]) for r in s["rounds"]]),f'The animation plots all three on a log scale up to {s["budget"]} folds, where the binary cycle is {s["advantage"]} times more accurate than Fujimoto’s fifths.'
+    if kind=="fold-golden":
+        return '<p class="exposition-scroll">'+esc(", ".join(s["ratios"]))+', …</p>',"The animation draws the cobweb of y = 1/(1 + x) against y = x, one fold at a time."
+    if kind=="fold-angles":
+        return table("Side division, p. 46",("Polygon","Mark","Error (°)","Proved bound (°)"),[(f'{r["n"]}-gon',r["mark"],r["error"],"exact" if r["error"]=="0.00" else "< "+r["bound"]) for r in s["rows"]]),"The animation draws each mark’s ray from O beside the true central angle."
+    if kind=="fold-atlas":
+        return table("Signed error of each construction",("Construction","Error (°)"),[(f'{r["polygon"]}, {r["how"]}',"exact" if r["error"]=="0.00" else r["error"]) for r in s["rows"]]),"The animation shows the errors as bars on a ±2° scale, one group of constructions at a time."
+    if kind=="fold-mixed":
+        return '<p class="exposition-scroll">'+esc(" → ".join(s["chain"]))+'</p>',f'The animation builds 1/{s["q"]} in {len(s["moves"])} halving and division steps, against {s["division"]} by division alone, then compares costs for every 1/q up to 64.'
 def figure(kind):
     body=caption=""
-    if kind in TRAFFIC_FIGURES:
+    if kind in FOLD_FIGURES:
+        body,caption=fold_figure(kind)
+    elif kind in TRAFFIC_FIGURES:
         body=torus(traffic_specimens()[kind]["rows"]);caption=TRAFFIC_CAPTIONS[kind]
     elif kind=="fibonacci":
         body='<div class="iteration-rows">'+''.join(f'<div><span>n = {n}</span>{tiles(w)}</div>' for n,w in enumerate(["a","ab","aba","abaab","abaababa"]))+'</div>'
@@ -137,6 +175,13 @@ def closure_sources():
         '<p class="scope">Status snapshot: December 12, 2026. The external theorem is accepted as an imported result; the #717/#722 general native endpoint is merged but not yet accepted by the complete cross-source Lean replay. A finite certificate replay never promotes that status.</p>'
     )
 
+def upstream_line(e,t):
+    """Pinned declarations on an upstream branch that the theorem register has not admitted."""
+    if not t.get("lean"):return ""
+    u=e["upstream"];base=f'https://github.com/{u["repository"]}/blob/{u["revision"]}/'
+    links=" · ".join(f'<a href="{esc(base+r["path"])}#L{r["line"]}"><code>{esc(r["name"])}</code></a>' for r in t["lean"])
+    return f'<p class="upstream-line" data-upstream-lean="true"><strong>Unregistered formalization</strong> (branch {esc(u["ref"])} at {esc(u["revision"][:7])}; not merged upstream or reviewed here): {links}</p>'
+
 def render(e,bundle,project_path,*,has_updates=False):
     topics=[]
     for t in e["topics"]:
@@ -148,6 +193,7 @@ def render(e,bundle,project_path,*,has_updates=False):
             refs.append(f'<a href="../{esc(project_path)}#{esc(th.anchor(row))}">{esc(row["title"])}</a>')
         formula=f'<p class="exposition-formula">{esc(t["formula"])}</p>' if t["formula"] else ""
         cite='<p class="source-line"><strong>Research and exact scope:</strong> '+' · '.join(refs)+'</p>' if refs else ""
+        cite+=upstream_line(e,t)
         boundary=closure_sources() if t["id"]=="frontier" else ""
         protected=' data-psc-proof-boundary="true"' if t["figure"].startswith("renewal-") or t["id"]=="frontier" else ""
         topics.append(f'<section id="{esc(t["id"])}" class="exposition-topic"{protected}><h2>{esc(t["title"])}</h2><p>{esc(t["lead"])}</p>{figure(t["figure"])}{renewal_sources(t["figure"])}<p>{esc(t["definition"])}</p>{formula}<details class="exposition-check"><summary>{esc(t["question"])}</summary><p>{esc(t["answer"])}</p></details>{cite}{boundary}</section>')

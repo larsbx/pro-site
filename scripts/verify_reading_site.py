@@ -58,6 +58,9 @@ def check(root):
             elif t["id"]=="frontier":
                 assert all(any(u.endswith(suffix) for u in extras) for suffix in ("/issues/44","/issues/46","/pull/722"))
                 assert any("/tree/c563da3cfb34c6d5f92a43ef54308b0029b3ff4e/" in u for u in extras)
+            elif t.get("lean"):
+                u=exposition["upstream"]
+                assert extras==[f'https://github.com/{u["repository"]}/blob/{u["revision"]}/{r["path"]}#L{r["line"]}' for r in t["lean"]],(t["id"],extras)
             else:assert not extras,(t["id"],extras)
             assert [u.split("#")[-1] for u in links]==["theorem-T-"+exposition["project"]+"-"+k for k in t["theorems"]]
         boundary=nodes_with(d,"data-exposition-boundary","true")

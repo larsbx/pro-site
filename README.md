@@ -76,6 +76,11 @@ full exposition review gate.
 
 ## Demonstrations and provenance
 
+- **Fujimoto folding exposition (draft)**: nine exact-state
+  [animations](docs/fujimoto-exposition-animations.md) hosting the white paper
+  *What folding paper computes*: the division map, exact fraction costs, one bit
+  per fold, the golden chain, the angle atlas and the open mixed-cost problem.
+  Its formal results are pinned to the unmerged `open-questions` branch.
 - **Traffic exposition animations (draft)**: five exact-state
   [illustrations](docs/traffic-exposition-animations.md) of BML ticks, jams,
   blocker loops, least jams and free-flow recurrence, computed from one shared
