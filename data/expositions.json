@@ -373,6 +373,327 @@
           ]
         }
       ]
+    },
+    {
+      "id": "fujimoto",
+      "title": "What folding paper computes",
+      "project": "fujimoto",
+      "status": "draft",
+      "description": "Shuzo Fujimoto’s booklet gives several ways to divide the edge of a sheet. They are one arithmetic map. Step through exact folds to see that every fraction can be folded exactly at a cost read off its continued fraction, that approximate folding gains at most one bit per fold, and that every angle in the booklet’s tables has a proved error sign.",
+      "audience": "A reader comfortable with fractions and coordinates; no origami, continued fractions or Lean is assumed.",
+      "boundary": "Every animated mark, path, ratio and angle is computed by the site’s exact kernel and checked by its tests, including an exhaustive search of mixed costs. The cited formal results are on an unmerged upstream branch and are not yet in the theorem register; only the two calibration theorems link to reviewed statements. Nothing here is a physical-accuracy claim.",
+      "upstream": {
+        "repository": "larsbx/fujimoto-oragami-theory-research",
+        "revision": "4ae07b592d24e3afdff94a2028bc26ae29237980",
+        "ref": "open-questions"
+      },
+      "topics": [
+        {
+          "id": "one-map",
+          "title": "Where do two creases cross?",
+          "lead": "Fujimoto’s booklet ねじり折り (I) gives three ways to divide an edge of a sheet: the inner-point, 45°-line and increasing methods. He remarks that on a square “methods I and II become one method” (p. 54, our translation). Why should folding by different routes land on the same marks?",
+          "definition": "Put a mark C on the base of a w × h sheet, a fraction a of the width from the corner B. Crease the diagonal from the top-left corner E to B, and crease from the top-right corner F to C. The two creases meet in exactly one point P, and P sits at the fraction 1/(1 + a) of the width and a/(1 + a) of the height. The same map gives the 45°-line method after a half-turn of a square, and gives the increasing method’s point. Call it φ(a) = 1/(1 + a): every result below is about this one map.",
+          "formula": "P = ( w / (1 + a),  h·a / (1 + a) ),    φ(a) = 1 / (1 + a)",
+          "figure": "fold-divide",
+          "question": "A crease reaches the mark C at a = 1/3. Before folding, predict where P lands on the base.",
+          "answer": "At 1/(1 + 1/3) = 3/4 of the base, and at height (1/3)/(4/3) = 1/4 of the side. Only a enters the answer, not w or h, so the prediction holds on any rectangle.",
+          "theorems": [],
+          "lean": [
+            {
+              "path": "FujimotoOrigami/TwistOrigami.lean",
+              "line": 104,
+              "name": "innerPoint"
+            },
+            {
+              "path": "FujimotoOrigami/TwistOrigami.lean",
+              "line": 111,
+              "name": "innerPoint_unique"
+            },
+            {
+              "path": "FujimotoOrigami/TwistOrigami.lean",
+              "line": 134,
+              "name": "fortyFive"
+            },
+            {
+              "path": "FujimotoOrigami/TwistOrigami.lean",
+              "line": 143,
+              "name": "innerPoint_eq_fortyFive"
+            },
+            {
+              "path": "FujimotoOrigami/TwistOrigami.lean",
+              "line": 158,
+              "name": "increasing"
+            }
+          ]
+        },
+        {
+          "id": "exact-tree",
+          "title": "Which fractions can be folded exactly?",
+          "lead": "Fujimoto notes that once you can divide an edge into 8, you can divide it into 8 + 1, 8 + 2, …, 8 + 7 (p. 53). A single crossing gives two marks at once. How far can that be pushed?",
+          "definition": "One crossing on a mark a yields the far point 1/(1 + a) and the near point a/(1 + a). Start from the full edge 1 and keep crossing. The first fold gives 1/2 either way. After that, far moves land in (1/2, 1) and near moves in (0, 1/2), and each move is one-to-one, so walking back up from any mark is forced. Every reduced fraction p/q in (0, 1] is reached, exactly, at one depth. Folding by division never has to approximate a rational mark.",
+          "formula": "a  ↦  1/(1 + a)  and  a/(1 + a),   starting from 1",
+          "figure": "fold-tree",
+          "question": "Is 3/7 in the tree, and at which depth?",
+          "answer": "Yes, at depth 4: 1 → 1/2 → 1/3 → 3/4 → 3/7. Reading the path backwards, each step undoes one move, and the next section turns that into a formula.",
+          "theorems": [],
+          "lean": [
+            {
+              "path": "FujimotoOrigami/ExactRegime.lean",
+              "line": 56,
+              "name": "phiReach_of_coprime"
+            },
+            {
+              "path": "FujimotoOrigami/ExactCost.lean",
+              "line": 71,
+              "name": "phiReach_unique"
+            }
+          ]
+        },
+        {
+          "id": "exact-cost",
+          "title": "How many folds does a fraction cost?",
+          "lead": "The tree says 3/7 needs four crossings. A reader planning a fold wants that count before starting, without drawing the tree.",
+          "definition": "Walk up from p/q to its parent: if 2p ≥ q the parent is (q − p)/p, otherwise p/(q − p). That is one step of the subtractive Euclidean algorithm. So the number of crossings is forced by arithmetic: write q/p as a continued fraction [a₀; a₁, …, aₖ]; the cost is a₀ + a₁ + … + aₖ − 1, and no construction is shorter. In particular 1/q costs q − 1.",
+          "formula": "cost(p/q) = a₀ + a₁ + … + aₖ − 1,   where  q/p = [a₀; a₁, …, aₖ]",
+          "figure": "fold-cost",
+          "question": "What does 1/5 cost, and what does 2/5 cost?",
+          "answer": "5/1 = [5], so 1/5 costs 5 − 1 = 4. 5/2 = [2; 2], so 2/5 costs 2 + 2 − 1 = 3: 1 → 1/2 → 2/3 → 2/5.",
+          "theorems": [],
+          "lean": [
+            {
+              "path": "FujimotoOrigami/ExactCost.lean",
+              "line": 175,
+              "name": "phiReach_count"
+            },
+            {
+              "path": "FujimotoOrigami/ExactCost.lean",
+              "line": 238,
+              "name": "phiReach_unit_iff"
+            }
+          ]
+        },
+        {
+          "id": "approximate",
+          "title": "What does an approximate fold gain?",
+          "lead": "Fujimoto also divides by trial: guess a mark, fold each end over to it in turn, and the marks “settle at the 1/3 points; normally after about two rounds” (p. 55, our translation). How fast do they settle, and why?",
+          "definition": "Folding an end onto a mark creases at their midpoint. Whatever mark the process is heading for, the midpoint is half as far from it as the end was. So one fold halves the error, and a program of L such folds acts as y ↦ (N + y)/2ᴸ for an integer N fixed by the program: each fold contributes exactly one binary digit of the mark. Fujimoto’s thirds alternate ends, so each round of two folds divides the error by four.",
+          "formula": "run of L folds:  y ↦ (N + y) / 2ᴸ",
+          "figure": "fold-converge",
+          "question": "The first guess is 9/10. How far from 2/3 is the mark after two complete rounds?",
+          "answer": "The first error is 9/10 − 2/3 = 7/30. Two rounds divide it by 4 · 4 = 16, giving 7/480. The frames show B2 = 109/160, and 109/160 − 2/3 = 7/480.",
+          "theorems": [],
+          "lean": [
+            {
+              "path": "FujimotoOrigami/BinaryFolds.lean",
+              "line": 84,
+              "name": "run_normal"
+            },
+            {
+              "path": "FujimotoOrigami/BinaryFolds.lean",
+              "line": 129,
+              "name": "odd_denominator_complete"
+            },
+            {
+              "path": "FujimotoOrigami/BinaryFolds.lean",
+              "line": 161,
+              "name": "cycle_length_dvd"
+            }
+          ]
+        },
+        {
+          "id": "one-bit",
+          "title": "Can any folding round beat one bit per fold?",
+          "lead": "If each midpoint fold gains one binary digit, a cleverer round might gain more, for example by creasing between two marks rather than onto an end.",
+          "definition": "It cannot. A round of depth d whose result depends on the guess multiplies the error by c/2ᵈ with c a positive integer, so it contracts by at least 2⁻ᵈ, and equality holds only for binary cycles. Every p/q with q odd is the limit of such a cycle. Fujimoto’s fifths round creases at 3/4 of the guess and then halves: it contracts by 3/8 every three folds, about 0.47 bits per fold, while the binary cycle AABB contracts by 1/16 every four.",
+          "formula": "after 12 folds:  (3/8)⁴ ÷ (1/16)³ = 81",
+          "figure": "fold-rates",
+          "question": "Both methods aim at 4/5. Which is better after 12 folds, and by how much?",
+          "answer": "Twelve folds are four fifths rounds or three AABB rounds. The errors shrink by (3/8)⁴ = 81/4096 and (1/16)³ = 1/4096, so the binary cycle is 81 times more accurate.",
+          "theorems": [
+            "binary-mark-error",
+            "matched-fifths"
+          ],
+          "lean": [
+            {
+              "path": "FujimotoOrigami/MidpointFolds.lean",
+              "line": 246,
+              "name": "rate_ge"
+            },
+            {
+              "path": "FujimotoOrigami/MidpointFolds.lean",
+              "line": 201,
+              "name": "binary_mark"
+            },
+            {
+              "path": "FujimotoOrigami/MidpointFolds.lean",
+              "line": 209,
+              "name": "cycle_complete"
+            },
+            {
+              "path": "FujimotoOrigami/BinaryFolds.lean",
+              "line": 191,
+              "name": "fifths_comparison"
+            }
+          ]
+        },
+        {
+          "id": "golden",
+          "title": "What happens if the division is chained?",
+          "lead": "Instead of starting each division from a fixed mark, feed the new mark back in: fold, then use the point just made as the next a.",
+          "definition": "Iterating φ from 0 gives 1, 1/2, 2/3, 3/5, 5/8, …: the ratios of consecutive Fibonacci numbers, Fₙ/Fₙ₊₁. The only fixed point of φ in [0, 1] is the golden section g = (√5 − 1)/2, which satisfies g² + g = 1. Each fold lands on the other side of g, and from any starting mark x ≥ 0 the distance to g shrinks by at least the factor g per fold.",
+          "formula": "|φⁿ(x) − g| ≤ gⁿ · |x − g|,   in particular  |Fₙ/Fₙ₊₁ − g| ≤ gⁿ⁺¹",
+          "figure": "fold-golden",
+          "question": "Is 8/13 above or below g?",
+          "answer": "Below. The marks alternate around g starting above it with 1, so the even-numbered marks 1/2, 3/5, 8/13 lie below g ≈ 0.618, and 8/13 ≈ 0.6154.",
+          "theorems": [],
+          "lean": [
+            {
+              "path": "FujimotoOrigami/FoldChain.lean",
+              "line": 33,
+              "name": "phi_iterate_zero"
+            },
+            {
+              "path": "FujimotoOrigami/FoldChain.lean",
+              "line": 77,
+              "name": "phi_alternates"
+            },
+            {
+              "path": "FujimotoOrigami/FoldChain.lean",
+              "line": 91,
+              "name": "phi_iterate_error"
+            },
+            {
+              "path": "FujimotoOrigami/FoldChain.lean",
+              "line": 103,
+              "name": "fib_ratio_error"
+            },
+            {
+              "path": "FujimotoOrigami/FoldChain.lean",
+              "line": 112,
+              "name": "phi_tendsto"
+            }
+          ]
+        },
+        {
+          "id": "side-angles",
+          "title": "How close are the booklet’s polygon angles?",
+          "lead": "Fujimoto tabulates his polygon constructions to two decimals: “pentagon 72° vs 71.57°; hexagon 60° vs 59.04°; heptagon 51.43° vs 52.13°” (p. 46, our translation). A table to two decimals shows the size of an error but proves neither its sign nor a bound.",
+          "definition": "Take half of a square, with centre O on the base. A mark at height f on the left side sees the base from O at the angle arctan(f/(1 − f)). The marks 3/4, 5/8 and 9/16 give arctan 3, arctan(5/3) and arctan(9/7), to be compared with the central angles 72°, 60° and 360°/7. Each comparison is an inequality between real numbers, proved without trigonometric tables by working with the minimal polynomials of cos 2π/5 and cos 2π/7. The mark 1/2 gives the octagon exactly.",
+          "formula": "0 < 72° − arctan 3 < 0.5°,   0 < 60° − arctan(5/3) < 1°,   0 < arctan(9/7) − 360°/7 < 0.75°",
+          "figure": "fold-angles",
+          "question": "Predict the sign: does the mark 9/16 overshoot or undershoot the heptagon?",
+          "answer": "It overshoots: arctan(9/7) ≈ 52.13° against 360°/7 ≈ 51.43°, an error of about +0.70°, inside the proved 0.75° bound.",
+          "theorems": [],
+          "lean": [
+            {
+              "path": "FujimotoOrigami/AngleDegrees.lean",
+              "line": 79,
+              "name": "pentagon_error"
+            },
+            {
+              "path": "FujimotoOrigami/AngleDegrees.lean",
+              "line": 105,
+              "name": "hexagon_error"
+            },
+            {
+              "path": "FujimotoOrigami/AngleDegrees.lean",
+              "line": 131,
+              "name": "heptagon_error"
+            },
+            {
+              "path": "FujimotoOrigami/TwistOrigami.lean",
+              "line": 384,
+              "name": "side_points"
+            }
+          ]
+        },
+        {
+          "id": "atlas",
+          "title": "Does every construction in the tables have a proved error?",
+          "lead": "The booklet has fourteen angle constructions: side division, 22.5° lines, and corners folded onto edges of 1:√2 sheets, 2:1 strips and squares.",
+          "definition": "Every one has a proved sign: five undershoot, six overshoot and three are exact. The inexact side-division and 22.5° line constructions also have proved degree bounds; the rectangle and strip constructions have proved signs only. One entry has a closed form: the nonagon from a square uses an angle β with sin β = 1/3 exactly, so Fujimoto’s 19.47° is arcsin(1/3).",
+          "formula": "",
+          "figure": "fold-atlas",
+          "question": "Which construction in the table is furthest off?",
+          "answer": "The heptagon from a 2:1 strip, at 2 arctan(1/2) ≈ 53.13° against 51.43°: an overshoot of about 1.70°. Its sign is proved; no degree bound is claimed.",
+          "theorems": [],
+          "lean": [
+            {
+              "path": "FujimotoOrigami/LineMethodDegrees.lean",
+              "line": 60,
+              "name": "line_five_error"
+            },
+            {
+              "path": "FujimotoOrigami/LineMethodDegrees.lean",
+              "line": 149,
+              "name": "line_seven_error"
+            },
+            {
+              "path": "FujimotoOrigami/LineMethod.lean",
+              "line": 55,
+              "name": "line_six"
+            },
+            {
+              "path": "FujimotoOrigami/LineMethod.lean",
+              "line": 66,
+              "name": "line_eight"
+            },
+            {
+              "path": "FujimotoOrigami/RectangleMethods.lean",
+              "line": 63,
+              "name": "pentagon_rect"
+            },
+            {
+              "path": "FujimotoOrigami/RectangleMethods.lean",
+              "line": 88,
+              "name": "heptagon_rect"
+            },
+            {
+              "path": "FujimotoOrigami/RectangleMethods.lean",
+              "line": 112,
+              "name": "nonagon_rect"
+            },
+            {
+              "path": "FujimotoOrigami/RectangleMethods.lean",
+              "line": 128,
+              "name": "decagon_rect"
+            },
+            {
+              "path": "FujimotoOrigami/RectangleMethods.lean",
+              "line": 152,
+              "name": "hendecagon_rect"
+            },
+            {
+              "path": "FujimotoOrigami/RectangleMethods.lean",
+              "line": 179,
+              "name": "nonagon_square"
+            }
+          ]
+        },
+        {
+          "id": "mixed",
+          "title": "What if halving is allowed as well?",
+          "lead": "Division alone makes 1/q in q − 1 folds, which grows quickly. Halving a mark is also a single fold, and reading a mark from the other end costs nothing.",
+          "definition": "With both moves, write q in binary. Starting from 1, halve once for each further binary digit, and after each 1 digit use the near move a ↦ a/(1 + a), which turns 1/m into 1/(m + 1). This reaches 1/q in ⌊log₂ q⌋ + popcount(q) − 1 steps, where popcount counts the 1 digits. No mixed construction can do better than log₂ q, because n steps only reach denominators up to 2ⁿ. So the cost lies between log₂ q and 2 log₂ q, an exponential saving. Whether the binary chain is always optimal is open.",
+          "formula": "log₂ q  ≤  mixed cost of 1/q  ≤  ⌊log₂ q⌋ + popcount(q) − 1  ≤  2 log₂ q",
+          "figure": "fold-mixed",
+          "question": "How many halving and division steps does the binary chain use for 1/12?",
+          "answer": "12 is 1100 in binary: three further digits mean three halvings, and one further 1 digit means one near move, so 4 steps: 1 → 1/2 → 1/3 → 1/6 → 1/12, against 11 by division alone. The site tests check by exhaustive search that no mixed construction of 1/q is shorter than the chain for q ≤ 127.",
+          "theorems": [],
+          "lean": [
+            {
+              "path": "FujimotoOrigami/ExactCost.lean",
+              "line": 278,
+              "name": "mixReach_unit"
+            },
+            {
+              "path": "FujimotoOrigami/ExactCost.lean",
+              "line": 354,
+              "name": "mixReach_unit_lower"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

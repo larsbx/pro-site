@@ -13,6 +13,8 @@ import {loadCertificates} from './psc-renewal-model.mjs';
 import {renewalScenes} from './psc-renewal-scenes.mjs';
 import {loadSpecimens} from './traffic-model.mjs';
 import {trafficScenes} from './traffic-scenes.mjs';
+import {loadSpecimens as loadFolds} from './fold-model.mjs';
+import {foldScenes} from './fold-scenes.mjs';
 const scenes={};
 for(const [filename,key] of groups){
   const source=readFileSync(resolve(root,'assets',filename),'utf8');
@@ -32,6 +34,7 @@ for(const [filename,key] of groups){
 const generated={
   renewal:renewalScenes(loadCertificates(root,resolve(root,'.astro-public/data'))),
   traffic:trafficScenes(loadSpecimens(root)),
+  fold:foldScenes(loadFolds(root)),
 };
 for(const [group,set] of Object.entries(generated))for(const [id,scene] of Object.entries(set)){
   if(id in scenes||!scene.title||!scene.help||scene.frames.length<3||scene.frames.length>12)throw Error('Invalid '+group+' scene '+id);
