@@ -25,7 +25,7 @@ register here. Instead:
 - only the two reviewed calibration theorems (`binary-mark-error`,
   `matched-fifths`) are cited through `theorems`.
 
-All 31 names were checked once against the pinned tree (each declaration starts
+All 33 names were checked once against the pinned tree (each declaration starts
 at the cited line; no `sorry` in `FujimotoOrigami/`). CI checks the shape of the
 pins, not the upstream bytes. Admitting the results to the register requires
 upstream to merge `open-questions`, a pin refresh, source-bound theorem notes and
@@ -47,6 +47,7 @@ Fujimoto quotations are English translations (marked *our translation*) of
 
 | figure | frames | shows | cited |
 | --- | ---: | --- | --- |
+| `fold-crease` | 12 | the physical folds: a 3 : 2 sheet creased E→B, then F→C, then square to the base through P; each flap turns over its crease and lands on its exact mirror image | `OnCrease`, `increasing` |
 | `fold-divide` | 8 | creases E→B, F→C on a 3 : 2 sheet for a = 1/2, 1/4, 3/4; square and half-turn (method II) | `innerPoint`, `innerPoint_eq_fortyFive`, … |
 | `fold-tree` | 6 | division tree to depth 4, unique path to 3/7 | `phiReach_of_coprime`, `phiReach_unique` |
 | `fold-cost` | 7 | 1 → 1/2 → 2/3 → 3/5 → 5/8 → 5/13, cost [2; 1, 1, 2] → 5 | `phiReach_count`, `phiReach_unit_iff` |
@@ -57,9 +58,23 @@ Fujimoto quotations are English translations (marked *our translation*) of
 | `fold-atlas` | 4 | all 14 table constructions: 5 under, 6 over, 3 exact | `line_five_error`, …, `nonagon_square` |
 | `fold-mixed` | 7 | 1/11 in 5 halving/division steps vs 10; cost chart to q = 64 | `mixReach_unit`, `mixReach_unit_lower` |
 
+## The physical fold
+
+`fold-crease` is the one scene that draws the paper moving. The flat and folded
+states are exact: the folded flap is the rational reflection of the sheet in the
+crease, and the crossing P and the mark 2/3 come from the kernel. The angles in
+between (45°–120°) are the same rotation drawn in an oblique view, so they are
+schematic; the coloured front and white back show which way the paper faces.
+The player tweens a `<polygon>`'s `points` vertex by vertex when both states
+have the same vertex count, which the scene guarantees by clipping the same
+sheet against the same crease in every frame of a fold.
+
 ## Verification
 
 - `tests/fold.test.mjs`:
+  - folds are exact reflections: the two landings, involution, the crease as
+    perpendicular bisector (Lean `OnCrease`), and flaps that keep their
+    vertices across frames so the player turns them smoothly;
   - inner point on EB and FC on several sheets, and the half-turn identity;
   - every fraction in the depth-9 tree appears once, at depth Σaᵢ − 1; all
     reduced p/q with q ≤ 40 have chain length Σaᵢ − 1; 1/q costs q − 1;
@@ -71,7 +86,7 @@ Fujimoto quotations are English translations (marked *our translation*) of
     q ≤ 127, matching the upstream report). This is finite evidence for the
     open conjecture, not a proof;
   - scene purity, bounds, distinct descriptions, motion keys, and refusal of
-    nine specimen mutations.
+    eleven specimen mutations.
 - `tests/test_exposition.py`: draft status, registered vs branch evidence,
   pin and reference shape mutations, fallback values.
 - `scripts/verify_reading_site.py`: each topic's branch links are exactly the

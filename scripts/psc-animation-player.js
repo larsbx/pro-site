@@ -82,13 +82,20 @@ function enhance(figure){
         node.setAttribute(attr,start);
         changes.push({node,attr,a,b,final});
       }
+      // A polygon keeps its vertex order across states, so its points move vertex by vertex.
+      const start=before.getAttribute('points'),final=node.getAttribute('points');
+      if(start&&final&&start!==final){
+        const a=start.trim().split(/[\s,]+/).map(Number),b=final.trim().split(/[\s,]+/).map(Number);
+        if(a.length===b.length&&a.length%2===0&&a.concat(b).every(Number.isFinite)){node.setAttribute('points',start);changes.push({node,attr:'points',a,b,final});}
+      }
     }
     if(!changes.length)return;
     moving=changes;
     const t0=performance.now();
     function tick(now){
       const t=Math.min(1,(now-t0)/350),s=t*t*(3-2*t);
-      for(const {node,attr,a,b,final} of changes)node.setAttribute(attr,t===1?final:String(a+(b-a)*s));
+      const at=(a,b)=>a+(b-a)*s;
+      for(const {node,attr,a,b,final} of changes)node.setAttribute(attr,t===1?final:Array.isArray(a)?a.map((v,i)=>at(v,b[i]).toFixed(2)).join(' '):String(at(a,b)));
       if(t<1)motion=requestAnimationFrame(tick);
       else{motion=null;moving=[];}
     }

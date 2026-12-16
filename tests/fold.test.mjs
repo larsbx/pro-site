@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {readFileSync} from 'node:fs';
 import {Q,parse,show,val,eq,add,sub,mul,far,near,half,ONE,innerPoint,cf,chain,moveOf,cost,tree,mixedChain,chainCost,mixedOptimum,rounds,ratio,golden,G,ATLAS,degrees,sideAngle,loadSpecimens} from '../scripts/fold-model.mjs';
-import {foldScenes} from '../scripts/fold-scenes.mjs';
+import {foldScenes,reflect} from '../scripts/fold-scenes.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const data=loadSpecimens(root);
@@ -91,6 +91,19 @@ test('mixed construction: the binary chain is optimal for every 1/q, q ≤ 64',(
   for(let q=1;q<=64;q++)assert.equal(best.get(q),chainCost(q),'q = '+q);
 });
 
+test('a fold is the exact reflection in its crease',()=>{
+  const pt=(x,y)=>[parse(x),parse(y)],d2=(p,q)=>add(mul(sub(p[0],q[0]),sub(p[0],q[0])),mul(sub(p[1],q[1]),sub(p[1],q[1])));
+  const E=pt('0','1'),B=pt('3/2','0'),F=pt('3/2','1'),C=pt('3/4','0');
+  assert.deepEqual(reflect(E,B,F),pt('15/26','-5/13'));
+  assert.deepEqual(reflect(F,C,B),pt('27/50','18/25'));
+  for(const [a,b,p] of [[E,B,F],[F,C,B],[E,B,pt('1/7','2/9')],[pt('1','0'),pt('1','1'),B]]){
+    const q=reflect(a,b,p);
+    assert.deepEqual(reflect(a,b,q),p);                        // folding twice restores the sheet
+    assert.deepEqual(d2(a,p),d2(a,q));assert.deepEqual(d2(b,p),d2(b,q)); // the crease is the bisector (Lean OnCrease)
+  }
+  assert.deepEqual(reflect(E,B,E),E);                          // the crease itself stays put
+});
+
 test('scenes are pure, bounded, distinct and cover the Fujimoto figure inventory',()=>{
   const scenes=foldScenes(data);
   assert.deepEqual(scenes,foldScenes(loadSpecimens(root)));
@@ -102,14 +115,24 @@ test('scenes are pure, bounded, distinct and cover the Fujimoto figure inventory
     for(const f of scene.frames)assert.doesNotMatch(f.svg,/<\/?(?:script|foreignObject|svg)\b|\bon[a-z]+\s*=|https?:|javascript:/i);
   }
   // The moving mark keeps its key across frames, so the player tweens it.
-  for(const id of ['fold-divide','fold-cost','fold-converge','fold-golden']){
+  for(const id of ['fold-crease','fold-divide','fold-cost','fold-converge','fold-golden']){
     const keys=scenes[id].frames.map(f=>new Set([...f.svg.matchAll(/data-motion="([^"]+)"/g)].map(m=>m[1])));
     assert.ok(keys.slice(1).some((k,i)=>[...k].some(x=>keys[i].has(x))),id);
   }
 });
 
+test('each flap keeps its vertices across a fold, so the player turns it smoothly',()=>{
+  const polys=f=>new Map([...f.svg.matchAll(/<polygon data-motion="([^"]+)" points="([^"]+)"/g)].map(m=>[m[1],m[2].trim().split(/\s+/).length]));
+  const fr=foldScenes(data)['fold-crease'].frames.map(polys);let moving=0;
+  for(let i=1;i<fr.length;i++)for(const [k,n] of fr[i])if(fr[i-1].has(k)){assert.equal(fr[i-1].get(k),n,k);moving++;}
+  for(const k of ['flap-eb','flap-fc','flap-drop'])assert.ok(fr.filter(m=>m.has(k)).length>=3,k);
+  assert.ok(moving>=10);
+});
+
 test('a specimen that stops showing its point is refused',()=>{
   for(const mutate of [
+    s=>{s['fold-crease'].landings.F[1]='-1/3';},
+    s=>{s['fold-crease'].base_mark='3/4';},
     s=>{s['fold-divide'].points[0]='3/5';},
     s=>{s['fold-tree'].folds=5;},
     s=>{s['fold-cost'].chain[2]='1/3';},
