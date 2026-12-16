@@ -185,17 +185,17 @@ function goldenScene({steps,ratios}){
 /* ---------- 7 · side division angles ---------- */
 function anglesScene({rows}){
   rows.forEach(r=>{const a=sideAngle(parse(r.mark))-360/r.n;need(degrees(a)===r.error&&Math.abs(a)<=+r.bound+1e-12,'fold-angles '+r.n);});
-  const O=[200,182],s=150,P=([x,y])=>[O[0]+s*x,O[1]-s*y];
+  const O=[160,182],s=135,P=([x,y])=>[O[0]+s*x,O[1]-s*y];
   const base=`<polygon points="${[P([-1,0]),P([1,0]),P([0,1])].map(p=>p.map(r2).join(',')).join(' ')}" fill="${C.paper}" stroke="${C.edge}" stroke-width="1.2"/>`
     +dot(O,{r:3.5,fill:C.crease})+text(O[0],O[1]+18,'O',{size:13,anchor:'middle'})+text(P([-1,0])[0]-4,O[1]+18,'B',{size:13,anchor:'end'});
   const ray=(deg,len)=>[O[0]-s*len*Math.cos(deg/D),O[1]-s*len*Math.sin(deg/D)];
-  const fr=[frame(base+panel(330,30,['Half a square','marks on the side BT']),'Half of a square: base B to the right corner, apex at the top, centre O of the base. Marks on the left side are at heights 1/2, 3/4, 5/8 and 9/16.')];
+  const fr=[frame(base+panel(305,30,['Half a square','marks on the side BT']),'Half of a square: base B to the right corner, apex at the top, centre O of the base. Marks on the left side are at heights 1/2, 3/4, 5/8 and 9/16.')];
   rows.forEach(r=>{const f=parse(r.mark),deg=sideAngle(f),truth=360/r.n,p=P([val(f)-1,val(f)]);
     let g=base+line(O,ray(truth,1.05),{stroke:'currentColor',width:1.2,dash:'4 3',opacity:.7})+line(O,p,{stroke:C.acc,width:2.4,motion:'ray'})+dot(p,{r:4.5,motion:'mark'});
-    g+=panel(330,30,[`${r.n}-gon, mark ${show(f)}`,`∠POB = ${deg.toFixed(2)}°`,`needed ${truth.toFixed(2)}°`,r.error==='0.00'?'exact':`error ${r.error}° (< ${r.bound}°)`]);
+    g+=panel(305,30,[`${r.n}-gon, mark ${show(f)}`,`∠POB = ${deg.toFixed(2)}°`,`needed ${truth.toFixed(2)}°`,r.error==='0.00'?'exact':`error ${r.error}°`,r.error==='0.00'?null:`bound < ${r.bound}°`]);
     fr.push(frame(g,r.error==='0.00'?`Mark ${show(f)} sees the base at exactly 45°, the central angle of the octagon.`:
       `Mark ${show(f)} sees the base at ${deg.toFixed(2)}° against the ${r.n}-gon’s ${truth.toFixed(2)}°: ${r.error[0]==='+'?'over':'under'} by ${r.error.slice(1)}°, inside the proved ${r.bound}° bound.`));});
-  fr.push(frame(base+rows.map(r=>line(O,P([val(parse(r.mark))-1,val(parse(r.mark))]),{stroke:C.acc,width:1.6})).join('')+panel(322,30,['All four marks','pentagon under, < 0.5°','hexagon under, < 1°','heptagon over, < 0.75°','octagon exact']),
+  fr.push(frame(base+rows.map(r=>line(O,P([val(parse(r.mark))-1,val(parse(r.mark))]),{stroke:C.acc,width:1.6})).join('')+panel(305,30,['All four marks','pentagon under, < 0.5°','hexagon under, < 1°','heptagon over, < 0.75°','octagon exact']),
     'All four side-division marks together. Each error’s sign and a degree bound are proved over the reals, with no trigonometric assumption.'));
   return {title:'Side division approximates polygon angles',viewBox:'0 0 480 210',
     help:'The angle a mark at height f sees from O is arctan(f/(1 − f)). Fujimoto’s table gives these to two decimals; here each is compared with the exact central angle 360°/n.',
