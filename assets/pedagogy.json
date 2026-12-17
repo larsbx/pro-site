@@ -62,7 +62,7 @@
   "poster-mandelbrot-wake": {
     "title": "Mandelbrot wake",
     "what": "A bounded escape-time backdrop for a rational wake and its exact doubling residues.",
-    "why": "Exact fractions describe the finite combinatorics; the raster, root location and ray strokes are numerical or schematic."
+    "why": "Exact fractions describe the finite combinatorics; the raster, root location and traced rays are numerical."
   },
   "poster-mandelbrot-atlas": {
     "title": "Ray address atlas",
@@ -241,7 +241,7 @@
   },
   "wake-raster": {
     "title": "Numerical wake backdrop",
-    "what": "The raster colors bounded escape-time computations; rays and the shown root location are schematic/numerical.",
+    "what": "The raster colors bounded escape-time computations; the rays are traced numerically by Newton's method, and the shown root location is numerical.",
     "why": "Use the exact fractions and cycle beside it for combinatorics; the image is not a membership or landing proof."
   },
   "wake-cycle": {
@@ -261,7 +261,7 @@
   },
   "wake-backdrop": {
     "title": "Numerical backdrop",
-    "what": "Toggle only the escape-time image and schematic ray drawing.",
+    "what": "Toggle only the escape-time image and the traced rays.",
     "why": "Hide the image and follow the residue cycle. The exact sequence remains unchanged, so its combinatorics does not depend on approximate placement."
   },
   "atlas-header": {

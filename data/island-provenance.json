@@ -305,7 +305,7 @@
   "scope": {
     "torus": "Source diagnostic; no covering-degree verdict.",
     "bml": "Finite seeded configurations; no real-road or general jamming claim.",
-    "mandelbrot-wake": "Exact rational data, imported landing relation; numerical raster/root and schematic curves.",
+    "mandelbrot-wake": "Exact rational data, imported landing relation; numerical raster/root and Newton-traced rays.",
     "mandelbrot-atlas": "Archived emitter sections and exact crosswalk names; numerical traces, centre-grouping, circle and raster placement only. Exclusion is not existence. Incidence rows do not emit a certificate or prove C1."
   },
   "atlas_artifact": {

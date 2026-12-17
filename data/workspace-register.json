@@ -3732,7 +3732,7 @@
           "id": "wake-view",
           "kind": "demo",
           "label": "Wake viewer",
-          "note": "Interactive numerical Mandelbrot backdrop, schematic characteristic rays and exact fractions.",
+          "note": "Interactive numerical Mandelbrot backdrop, Newton-traced characteristic rays and exact fractions.",
           "revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
           "url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/wake/templates/page.html"
         },

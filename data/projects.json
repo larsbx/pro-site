@@ -2823,7 +2823,7 @@
           "kind": "demo",
           "url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/wake/templates/page.html",
           "revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
-          "note": "Interactive numerical Mandelbrot backdrop, schematic characteristic rays and exact fractions.",
+          "note": "Interactive numerical Mandelbrot backdrop, Newton-traced characteristic rays and exact fractions.",
           "blob_sha": "68cb98ce415023e35a021bf84368da46fb0ce99f"
         },
         {

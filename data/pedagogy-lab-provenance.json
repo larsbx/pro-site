@@ -3,7 +3,7 @@
   "adaptation": "Presentation-only notebook theme, contextual journal, pedagogical help and embedded terminology; original scripts and model bytes retained.",
   "original_manifest": "data/demo-provenance.json",
   "component_inputs": {
-    "assets/pedagogy.json": "8f64a66c044cb88a88bbb0a5792212989f0fed2a5df44b2712b4016e547f521d",
+    "assets/pedagogy.json": "7aec6016af548d50d0b3fa955e8b9dbd85c5e938f51f9c1362f18e5de6c688df",
     "assets/pedagogy.js": "398c642f94fbc15b8edc7afb1e740f0ff3d82cb89d0dab335893ae8bd8490869",
     "assets/pedagogy.css": "087487294ce98a9bf804b70846bba9b4e340af9888cf1b8229e5ec2f49461990",
     "assets/fold-theme.css": "7695456b2f919d77fe92ff5c0db3a12e3213ec21ec1dd2b90727da2dcad8b6ef",
@@ -15,7 +15,7 @@
     "scripts/pedagogy.py": "2035ecc1cece93983dd0c5f663be16f91101ac029b2a2f87f0d58036b7a60099",
     "scripts/pedagogy_labs.py": "edd540a32490fa7498c79da3300a1ce161e4db7b432d8b35696a40ca4c5963ca",
     "scripts/glossary.py": "5959c8e08d33c6703ef0677e8ae92d68607dfb5a525fcd57dc9f332ad55f7375",
-    "data/glossary.json": "dc1f2369f0caec1bff0f1be98d71cc51c46874bc03e8d148fe2b2ed314309db6",
+    "data/glossary.json": "e9ea1b3539da88ca3798ba81ade18673cdc52264c72b85e488659c78d72dfe02",
     "data/help-glossary.json": "9d8882bf3f71d1301195304ed7cf691a2057cf0e090e34804961407cb8e8b956"
   },
   "demos": [
