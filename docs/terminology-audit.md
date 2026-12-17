@@ -8,7 +8,7 @@ Portfolio records (including evidence/source prose, the tangle taxonomy and its 
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-2837 source units across 51 projects, 10 demonstrations and 143 original help topics. 301 glossary entries: 282 uniquely matched, 19 supporting/background.
+2857 source units across 51 projects, 10 demonstrations and 143 original help topics. 301 glossary entries: 282 uniquely matched, 19 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
@@ -24,7 +24,7 @@ Counts are distinct matched entries per project context; a shared entry can occu
 
 | Project | Field | Specialized | Project-defined | External | Review | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| pisot | 37 | 12 | 7 | 6 | 0 | 62 |
+| pisot | 38 | 11 | 7 | 6 | 0 | 62 |
 | fujimoto | 30 | 13 | 7 | 6 | 0 | 56 |
 | traffic | 22 | 17 | 3 | 5 | 0 | 47 |
 | mandelbrot | 48 | 13 | 17 | 3 | 0 | 81 |
@@ -184,7 +184,7 @@ These are local label/notation/contract entries, not a claim that the underlying
 | DOWN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/26 |
 | F5 | 1 | Finite field of five elements; the tensor finite-model notation. | project/tensor-multiplication/source/cells/note |
 | FGT | 2 | Local obligation prefix (FGT-01 to FGT-07) for the finite-group-tensor-geometry research gates; an identifier, not a technical term. | project/finite-group-tensor-geometry/next |
-| G1 | 6 | PSC repository terminology for finiteness of the union of balanced-pair factors from all swap seeds; not a universal result. | project/pisot/claim/13/text |
+| G1 | 12 | PSC repository terminology for finiteness of the union of balanced-pair factors from all swap seeds; not a universal result. | project/pisot/boundary |
 | GREEN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/56 |
 | HERE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/61 |
 | HTTP | 2 | Hypertext Transfer Protocol; interface/testing label in software records. | project/tui-story/source/mcp/note |
@@ -204,12 +204,12 @@ These are local label/notation/contract entries, not a claim that the underlying
 | NEW | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/25 |
 | ON | 2 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/3 |
 | OORR | 1 | The sorted interleaving of two ordinary bonds and two ring stems. | typology/prediction/ring-rank/question |
-| P0 | 2 | Priority identifier in the post-stationary register, not a new mathematical object. | project/pisot/next |
-| P1 | 2 | Priority identifier in the post-stationary register, not a new mathematical object. | project/pisot/next |
+| P0 | 1 | Priority identifier in the post-stationary register, not a new mathematical object. | project/pisot/claim/25/text |
+| P1 | 1 | Priority identifier in the post-stationary register, not a new mathematical object. | project/pisot/claim/25/text |
 | P2 | 4 | Contextual notation: quadratic coefficient label in bulb-Ford, two-vertex path in Vizing-support. No shared sense asserted. | project/pisot/next |
 | P4 | 2 | Path graph on four vertices in the graph-product domination examples. | project/vizing-domination/highlight |
 | PAUSE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/11 |
-| PIP | 2 | Primitive irreducible Pisot substitution, with the incidence characteristic polynomial irreducible and its dominant eigenvalue Pisot. | project/pisot/claim/11/text |
+| PIP | 3 | Primitive irreducible Pisot substitution, with the incidence characteristic polynomial irreducible and its dominant eigenvalue Pisot. | project/pisot/claim/11/text |
 | PLACE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/167 |
 | Q3 | 4 | Three-dimensional hypercube graph, in the edge-subset enumeration. | project/hypercube-cycles/scope_note |
 | Q7 | 1 | Seven-dimensional hypercube graph, in the exact cycle-count correction. | project/graph-product-ring/claim/1/text |
@@ -263,5 +263,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `79de4dc71c4283947adf341a6cde9ab3d2ff4d0cb850c89d602d7fe31afed84f`
+Corpus digest: `deb8a0bf8d66e4ca1a25896bc1049a41fc87621cf4381b4fe0eb6dea0c3bcfc8`
 Glossary digest: `dc1f2369f0caec1bff0f1be98d71cc51c46874bc03e8d148fe2b2ed314309db6`
