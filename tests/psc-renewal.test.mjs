@@ -101,3 +101,15 @@ test('two-step rational mass loss checks every actual row against twice-inflated
   }
   assert.match(renewalScenes(fixtures)['renewal-mass'].frames.at(-1).description,/74\/75/);
 });
+
+
+test('accepted G1 is separate from exact finite animation evidence',()=>{
+  const scenes=renewalScenes(fixtures);
+  assert.match(scenes['renewal-witness'].help, /G1 source replay is accepted in #733/);
+  assert.match(scenes['renewal-saturation'].help, /#46 still requires/);
+  assert.match(scenes['renewal-ranks'].help, /#44.*#46.*remain open/);
+  const src=readFileSync(root+'scripts/reading_expositions.py','utf8');
+  assert.match(src,/49431355890/); assert.match(src,/37 named standard-only receipts/);
+  assert.match(src,/Open .*#44 \/ P0\.2/); assert.match(src,/Open .*#46/);
+  assert.doesNotMatch(src,/general native endpoint is merged but not yet accepted/);
+});
