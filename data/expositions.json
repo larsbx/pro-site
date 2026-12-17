@@ -694,6 +694,153 @@
           ]
         }
       ]
+    },
+    {
+      "id": "warehouse",
+      "title": "Warehouse floors: what depth buys and what it costs",
+      "project": "traffic",
+      "status": "draft",
+      "description": "A warehouse floor is cut into cells: robots drive on aisle cells and bins sit in storage cells, sometimes several deep. Deeper storage needs less aisle, but every bin behind another is slower to reach. The proofs here bound how little aisle a floor can have; the simulations price depth in picks; together they say when to use deep lanes, one-way loops, a reservation controller or robots driving on top of stacks.",
+      "audience": "A reader comfortable with grids, graphs and averages. No operations research or queueing theory is assumed. Proofs are sketched in full; simulation results are labelled as simulation wherever they appear.",
+      "boundary": "Figures that draw layouts are computed exactly from the shared specimens by the site kernel and checked by the site tests. Theorems W1, W2, W3, W5 and E have prose proofs in the linked research notes on an unmerged branch; none is formalized in Lean or reviewed here. Every pick rate is a snapshot of one simulation model on one 40 × 40 floor with 8 ports, ABC slotting and 10 ticks to move a bin. It is evidence about that model, not a theorem: aisle floors are one level high, dug-out bins are not put away, and nothing is calibrated against a real warehouse. No novelty is claimed.",
+      "upstream": {
+        "repository": "larsbx/traffic-theory-research",
+        "revision": "6bfe9e491a458ecc8fe433177455cae62fdaa332",
+        "ref": "ccr-9f4e6572-4jsg19"
+      },
+      "topics": [
+        {
+          "id": "layout",
+          "title": "What makes a layout usable?",
+          "lead": "Picture a floor of square cells. Robots drive on aisle cells and every other cell holds bins. A robot takes a bin only from a cell beside the aisle cell it stands on, and it must be able to drive there from a port.",
+          "definition": "A layout is accessible when its aisle cells form one connected region and every storage cell shares a side with an aisle cell. Its storage share s is the fraction of cells that hold bins. The simplest accessible layout makes every third row an aisle and joins the rows with one column.",
+          "formula": "s = storage cells ÷ all cells;   accessible ⇔ the aisle is connected and every storage cell touches it",
+          "figure": "wh-access",
+          "question": "Every third row of a wide floor is aisle, joined by one column. About what share is storage?",
+          "answer": "About 2/3. Each aisle row serves the row above it and the row below, so two rows in three hold bins. The joining column costs one cell in three of its rows, and that cost vanishes as the floor gets wider.",
+          "theorems": [],
+          "notes": [
+            {
+              "path": "docs/research/2026-11-30-warehouse-layouts.md",
+              "name": "Warehouse floors, §0"
+            }
+          ]
+        },
+        {
+          "id": "neighbours",
+          "title": "Do more neighbours mean more storage?",
+          "lead": "A hexagon touches six cells and a square four. If one aisle cell could serve all its neighbours, hexagons would store far more. They do not, because an aisle has to continue somewhere.",
+          "definition": "Grow the aisle as a breadth-first tree from a port. When aisle cell v is reached from its parent u, the only cells v can newly serve are its neighbours that are neither u nor neighbours of u. Away from dead ends one of these carries the aisle on. With Δ neighbours per cell and t neighbours shared by two adjacent cells, each aisle cell adds at most k = Δ − 2 − t storage cells. This is Theorem W1, proved in the research note and checked by exhaustive search on small floors.",
+          "formula": "s ≤ k ⁄ (k + 1):   square Δ = 4, t = 0, k = 2;   hexagon Δ = 6, t = 2, k = 2;   triangle Δ = 3, t = 0, k = 1",
+          "figure": "wh-charge",
+          "question": "Squares and hexagons share the bound 2/3. Where do the hexagon’s two extra neighbours go?",
+          "answer": "Both are also neighbours of the parent u, so they were already served before the aisle reached v. Extra neighbours shorten travel across open floor rather than saving aisle, which is why hexagons return in the last section, where robots drive on open floor.",
+          "theorems": [],
+          "notes": [
+            {
+              "path": "docs/research/2026-11-30-warehouse-layouts.md",
+              "name": "Theorem W1"
+            }
+          ]
+        },
+        {
+          "id": "depth",
+          "title": "Why do long cells store more?",
+          "lead": "Make each storage cell a 1 × k brick entered from one end: a lane holding k bins one behind another. An aisle cell now serves whole lanes, and the 2/3 of the previous section no longer applies.",
+          "definition": "In the comb, rows of horizontal 1 × k aisle bars alternate with two rows of vertical bricks, so each bar serves 2k bricks. Its storage share is exactly 2k/(2k + 1), and W5, the general form of W1, shows that no layout of this tiling does better. Theorem E covers every tiling by convex cells of equal area A and diameter at most D: the aisle share is at least 0.171 · A/D². So only elongation, the ratio D²/A, can push the aisle share down; the number of sides changes only the constant.",
+          "formula": "comb:  s = 2k ⁄ (2k + 1),  so 2/3 at k = 1 and 8/9 at k = 4;   every such tiling:  aisle share ≥ 4 ⁄ (7π + 2) · A ⁄ D²",
+          "figure": "wh-comb",
+          "question": "Is 2/3 the most that a floor of identical cells can store?",
+          "answer": "Only for cells of depth one, such as squares and hexagons. Identical 1 × 4 bricks arranged as a comb store 8/9 of the floor. The ceiling of W1 is about how many new cells an aisle cell can serve, and a long cell lets it serve more.",
+          "theorems": [],
+          "notes": [
+            {
+              "path": "docs/research/2026-12-17-tiling-elongation.md",
+              "name": "Theorem E and the comb"
+            },
+            {
+              "path": "docs/research/2026-12-01-warehouse-tilings.md",
+              "name": "Theorem W5"
+            }
+          ]
+        },
+        {
+          "id": "dig-cost",
+          "title": "What does depth cost a robot?",
+          "lead": "A bin at the back of a lane sits behind others. To take it, a robot moves the bins in front out and back again, and meanwhile it blocks its aisle cell for everyone behind it.",
+          "definition": "The simulation charges 2h(d − 1) extra ticks for a bin at depth d, with h = 10 ticks to move one bin. Fast-moving goods are placed in the cheapest cells, near a port and at the front of a lane (ABC slotting). With 64 robots that cannot pass each other, running round a one-way loop on one 40 × 40 floor, deeper combs store more bins and pick fewer. This prices the gain of the previous section; it is measured in one model, not proved.",
+          "formula": "dig(d) = 2h(d − 1);   lane depth 1 → 4:  bins 988 → 1292,  picks per 1000 ticks 637 → 338   (simulated)",
+          "figure": "wh-depth",
+          "question": "From lane depth 2 to depth 4, which changes more: bins stored or picks?",
+          "answer": "Picks. Bins rise 10%, from 1178 to 1292, while picks fall 39%, from 558 to 338. Deep lanes pay only where storage, not throughput, is the binding demand.",
+          "theorems": [],
+          "notes": [
+            {
+              "path": "docs/research/2026-12-17-tiling-elongation.md",
+              "name": "§6, simulation of lane depth"
+            }
+          ]
+        },
+        {
+          "id": "one-way",
+          "title": "Should aisles be one-way?",
+          "lead": "Two robots meeting head-on in a one-cell aisle block each other, and neither moves until one backs out. How costly that is decides the traffic rules.",
+          "definition": "In a gridlock every robot’s next cell is occupied, so following blockers traces a closed loop in the directed aisle graph. The smallest gridlock therefore has as many robots as the shortest directed cycle (Theorem W3). Two-way aisles have cycles of length 2. A one-way loop round the floor removes them. In the simulation, with robots that decide locally, the loop wins when a head-on meeting costs 30 ticks and loses when it costs 2. A reservation controller books each whole trip in space and time before it starts, so meetings are planned away and two-way aisles win.",
+          "formula": "least gridlock = length of the shortest directed cycle in the aisle graph   (two-way aisles: 2)",
+          "figure": "wh-oneway",
+          "question": "A central controller books every robot’s route in advance. Should the aisles be one-way?",
+          "answer": "No. With reservations nothing meets head-on, and two-way aisles keep their shorter routes: on single-depth rows, 990 picks per 1000 ticks against 647 round a one-way loop. One-way loops are the remedy for robots that decide locally and pay heavily to pass.",
+          "theorems": [],
+          "notes": [
+            {
+              "path": "docs/research/2026-11-30-warehouse-layouts.md",
+              "name": "Theorem W3"
+            },
+            {
+              "path": "docs/research/2026-12-17-tiling-elongation.md",
+              "name": "§6 and §8, traffic rules and the controller"
+            }
+          ]
+        },
+        {
+          "id": "stack-grid",
+          "title": "Why put the robots on top of the stacks?",
+          "lead": "Remove the floor aisles altogether. Fill every cell with a stack of H bins and let robots drive on the stack tops, digging down for the bin they need. The top is open floor, and every cell is road.",
+          "definition": "On open floor hexagons pay: a shortest path over hexagons averages 2√3/π ≈ 1.10 times the straight line, against 4/π ≈ 1.27 over squares (Theorem W2). The simulated stack grid runs one-way lanes along all three hexagon axes, under the reservation controller. A bin at depth d costs 2h(d − 1) ticks to dig and 2λd² to lift. The comparison is the best aisle floor on the same footprint, which is one level high.",
+          "formula": "lift(d) = 2λd²;   λ = 2, 64 robots:  4-bin stacks 6504 bins, 1088 picks;   best aisle floor 1008 bins, 1058 picks   (simulated)",
+          "figure": "wh-stack",
+          "question": "Stacks 16 high hold 26 times the bins of the best aisle floor. Do they pick as fast?",
+          "answer": "ANSWER16",
+          "theorems": [],
+          "notes": [
+            {
+              "path": "docs/research/2026-11-30-warehouse-layouts.md",
+              "name": "Theorem W2 and model W4"
+            },
+            {
+              "path": "docs/research/2026-12-17-tiling-elongation.md",
+              "name": "§7 and §8, the stack grid"
+            }
+          ]
+        },
+        {
+          "id": "scope",
+          "title": "What is settled, and what is not?",
+          "lead": "The results above are of three kinds that should not be mixed: proofs about layouts, exact checks on small floors, and simulations of one model.",
+          "definition": "Proved on paper: W1, W2, W3, W5 and Theorem E. Checked exactly: W1 by exhaustive search on small floors, and the comb’s share and bound in the figures above. Simulated: every pick rate. Open: the best constant in Theorem E lies between 0.171 and 17/36 ≈ 0.472. Not modelled: aisle floors racked several levels high, putting dug-out bins away, and a controller proved never to stall.",
+          "formula": "",
+          "figure": "",
+          "question": "Does the simulation show that stack grids beat aisle floors in real warehouses?",
+          "answer": "No. It compares one-level aisle floors with stacks on one footprint under one robot model. It shows which levers matter in that model: lane depth, how robots are controlled, and where they drive. Calibration against a real system remains to be done.",
+          "theorems": [],
+          "notes": [
+            {
+              "path": "docs/research/2026-12-17-tiling-elongation.md",
+              "name": "Open questions"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

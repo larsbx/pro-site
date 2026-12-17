@@ -85,6 +85,12 @@ full exposition review gate.
   [illustrations](docs/traffic-exposition-animations.md) of BML ticks, jams,
   blocker loops, least jams and free-flow recurrence, computed from one shared
   specimen file and awaiting exposition review.
+- **Warehouse exposition (draft)**: six
+  [illustrations](docs/warehouse-exposition.md) of accessible layouts, the
+  neighbour count of Theorem W1, the comb and its exact bound, and labelled
+  simulation snapshots of lane depth, one-way traffic and stack grids. The
+  proofs are upstream research notes on an unmerged branch, outside the theorem
+  register.
 - **PSC exposition animations**: eighteen dependency-free, source-scoped
   [interactive illustrations](docs/psc-exposition-animations.md) from letter
   replacement to literal overlap, defects and the geometry of the shift.

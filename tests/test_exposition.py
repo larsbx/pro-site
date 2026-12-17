@@ -95,7 +95,7 @@ class Exposition(unittest.TestCase):
 
     def test_exposition_catalogue_and_source_boundaries(self):
         entries=ex.load()
-        self.assertEqual([(e['id'],e['status']) for e in entries],[('psc','reviewed'),('traffic','draft'),('fujimoto','draft')])
+        self.assertEqual([(e['id'],e['status']) for e in entries],[('psc','reviewed'),('traffic','draft'),('warehouse','draft'),('fujimoto','draft')])
         self.assertEqual([e['id'] for e in ex.reviewed_entries()],['psc'])
         self.assertIn('general PSC',entries[0]['boundary'])
         content=entries[0]
@@ -160,6 +160,28 @@ class Exposition(unittest.TestCase):
         # The no-script fallback carries the specimen values the scene builders check.
         self.assertIn('1 → 1/2 → 2/3 → 3/5 → 5/8 → 5/13',html)
         self.assertIn('<td>−0.43</td>',html)
+
+    def test_warehouse_draft_labels_simulation_and_branch_notes(self):
+        wh=next(e for e in ex.load() if e['id']=='warehouse')
+        self.assertEqual([t['figure'] for t in wh['topics'] if t['figure']],sorted(ex.WAREHOUSE_FIGURES,key=[t['figure'] for t in wh['topics']].index))
+        # Nothing here is in the theorem register; every topic cites its research note on the pinned branch.
+        self.assertTrue(all(not t['theorems'] and t['notes'] for t in wh['topics']))
+        html=ex.render(wh,self.catalog,'records/12.11.html')
+        rev=wh['upstream']['revision']
+        self.assertEqual(html.count('data-upstream-note="true"'),len(wh['topics']))
+        self.assertIn(f'https://github.com/larsbx/traffic-theory-research/blob/{rev}/docs/research/2026-12-17-tiling-elongation.md',html)
+        self.assertIn('data-exposition-status="draft"',html)
+        # Simulated numbers carry their label in the no-script fallback; the specimen pin matches the entry.
+        self.assertEqual(html.count('Simulation snapshot, not a theorem.'),3)
+        spec=json.loads((ROOT/'data/warehouse-specimens.json').read_text())
+        self.assertEqual(spec['source']['revision'],rev)
+        for kind in ex.WAREHOUSE_FIGURES:
+            self.assertIn(f'data-psc-animation="{kind}"',html)
+        bad=copy.deepcopy(wh);bad['topics'][0]['notes']=[{'path':'../escape.md','name':'x'}]
+        raw=json.loads((ROOT/'data/expositions.json').read_text());raw['entries'][-1]=bad
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'data').mkdir();(root/'data/expositions.json').write_text(json.dumps(raw))
+            with patch.object(ex,'ROOT',root), self.assertRaisesRegex(ValueError,'unregistered research note'): ex.load()
 
     def test_outlines_cite_only_reviewed_expositions(self):
         raw=json.loads((ROOT/'data/exposition-plans.json').read_text())

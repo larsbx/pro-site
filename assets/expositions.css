@@ -79,3 +79,4 @@
   .exposition-figure[data-psc-ready]>.psc-static[hidden],.exposition-figure[data-psc-ready]>figcaption[hidden]{display:block!important}
 }
 .plan-status{border-left:3px solid var(--reading-muted);padding:.4rem .8rem;background:var(--soft)}
+.warehouse-grid td{width:1.5rem;height:1.5rem;font-size:.7rem}.warehouse-grid td.warehouse-A{background:#97541b}.warehouse-grid td.warehouse-S{background:#246b56}

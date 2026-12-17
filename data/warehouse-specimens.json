@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "semantics": "A floor is a set of cells; each is aisle (A, robots drive on it) or storage (S, bins). A layout is accessible when its aisle cells are connected and every storage cell shares a side with an aisle cell.",
+  "orientation": "rows are listed top to bottom as drawn; the last row is y = 0",
+  "source": {
+    "repository": "larsbx/traffic-theory-research",
+    "revision": "6bfe9e491a458ecc8fe433177455cae62fdaa332",
+    "ref": "ccr-9f4e6572-4jsg19",
+    "files": [
+      "docs/research/2026-11-30-warehouse-layouts.md",
+      "docs/research/2026-12-01-warehouse-tilings.md",
+      "docs/research/2026-12-17-tiling-elongation.md",
+      "docs/research/data/2026-12-17-warehouse-perimeter.json",
+      "docs/research/data/2026-12-17-warehouse-oneway.json",
+      "docs/research/data/2026-12-17-warehouse-controller.json"
+    ]
+  },
+  "specimens": {
+    "wh-access": {
+      "rows": [
+        "SSSSSSSSS",
+        "AAAAAAAAA",
+        "SSSSSSSSS",
+        "SSSSSSSSS",
+        "AAAAAAAAA",
+        "SSSSSSSSS",
+        "SSSSSSSSS",
+        "AAAAAAAAA",
+        "SSSSSSSSS"
+      ],
+      "connected": [
+        "ASSSSSSSS",
+        "AAAAAAAAA",
+        "ASSSSSSSS",
+        "ASSSSSSSS",
+        "AAAAAAAAA",
+        "ASSSSSSSS",
+        "ASSSSSSSS",
+        "AAAAAAAAA",
+        "ASSSSSSSS"
+      ],
+      "sparse": [
+        "ASSSSSSSS",
+        "AAAAAAAAA",
+        "ASSSSSSSS",
+        "ASSSSSSSS",
+        "ASSSSSSSS",
+        "ASSSSSSSS",
+        "ASSSSSSSS",
+        "AAAAAAAAA",
+        "ASSSSSSSS"
+      ]
+    },
+    "wh-charge": {"lattices": ["square", "hexagon", "triangle"]},
+    "wh-comb": {"depths": [1, 2, 3, 4]},
+    "wh-depth": {
+      "setting": "64 robots that decide locally, one-way loop round the whole floor, a head-on meeting costs 30 ticks, h = 10 ticks per bin moved, 8 ports, ABC slotting, 40 × 40 floor",
+      "rows": [
+        {"depth": 1, "bins": 988, "picks": 637},
+        {"depth": 2, "bins": 1178, "picks": 558},
+        {"depth": 3, "bins": 1254, "picks": 458},
+        {"depth": 4, "bins": 1292, "picks": 338}
+      ]
+    },
+    "wh-oneway": {
+      "setting": "single-depth rows of squares (988 bins), 64 robots, 8 ports, ABC slotting, h = 10",
+      "rows": [
+        {"control": "local rules, meeting costs 2 ticks", "two_way": 1034, "loop": 636},
+        {"control": "local rules, meeting costs 30 ticks", "two_way": 103, "loop": 636},
+        {"control": "reservation controller", "two_way": 990, "loop": 647}
+      ]
+    },
+    "wh-stack": {
+      "setting": "hexagonal stack grid on the same footprint, 64 robots under the reservation controller, h = 10, ABC slotting, 8 ports; lift 2λd² ticks for a bin at depth d",
+      "aisle": {"floor": "hexagon aisle rows, two-way, reservation controller", "bins": 1008, "picks": 1058},
+      "rows": [
+        {"height": 1, "bins": 1626, "picks_no_lift": 1636, "picks_lift": 1450},
+        {"height": 4, "bins": 6504, "picks_no_lift": 1276, "picks_lift": 1088},
+        {"height": 16, "bins": 26016, "picks_no_lift": 659, "picks_lift": 0}
+      ]
+    }
+  }
+}

@@ -9,8 +9,9 @@ import theorems as th
 
 ROOT=Path(__file__).resolve().parents[1]
 TRAFFIC_FIGURES={"traffic-tick","traffic-stuck","traffic-blocker","traffic-least","traffic-free"}
+WAREHOUSE_FIGURES={"wh-access","wh-charge","wh-comb","wh-depth","wh-oneway","wh-stack"}
 FOLD_FIGURES={"fold-divide","fold-tree","fold-cost","fold-converge","fold-rates","fold-golden","fold-angles","fold-atlas","fold-mixed"}
-FIGURES={"",*TRAFFIC_FIGURES,*FOLD_FIGURES,"fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop","renewal-arithmetic","renewal-witness","renewal-saturation","renewal-ranks","renewal-mass"}
+FIGURES={"",*TRAFFIC_FIGURES,*FOLD_FIGURES,*WAREHOUSE_FIGURES,"fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop","renewal-arithmetic","renewal-witness","renewal-saturation","renewal-ranks","renewal-mass"}
 STATUSES={"reviewed","draft"}
 DRAFT_NOTE="Every worked example is computed exactly and tested, but the text has not yet passed the human review of mathematical fidelity and teaching quality; statements and evidence remain on the linked research page."
 def esc(x):return html.escape(str(x),quote=True)
@@ -33,7 +34,10 @@ def load():
         editorial.require(e["topics"],"empty exposition")
         for t in e["topics"]:
             fields={"id","title","lead","definition","formula","figure","question","answer","theorems"}
-            editorial.require(set(t) in (fields,fields|{"lean"}) and ("lean" not in t or upstream is not None),"exposition topic fields")
+            editorial.require(set(t)-fields<={"lean","notes"} and fields<=set(t) and (not set(t)&{"lean","notes"} or upstream is not None),"exposition topic fields")
+            for ref in t.get("notes",()):
+                editorial.require(set(ref)=={"path","name"} and re.fullmatch(r"docs/research/[A-Za-z0-9_.-]+\.md",ref["path"]),"unregistered research note: "+e["id"]+"/"+t["id"])
+                editorial.prose(ref["name"],e["id"]+"/"+t["id"]+"/notes",limit=10)
             for ref in t.get("lean",()):
                 editorial.require(set(ref)=={"path","line","name"} and re.fullmatch(r"[A-Za-z0-9_/]+\.lean",ref["path"]) and type(ref["line"]) is int and ref["line"]>0
                     and re.fullmatch(r"[A-Za-z_][A-Za-z0-9_']*",ref["name"]),"unregistered Lean reference: "+e["id"]+"/"+t["id"])
@@ -48,6 +52,29 @@ def load():
 def path(e):return "expositions/"+e["id"]+".html"
 def reviewed_entries():return [e for e in load() if e["status"]=="reviewed"]
 def tiles(word):return '<span class="exposition-word" role="img" aria-label="'+esc(" ".join(word))+'">'+''.join(f'<span class="letter-{c}" aria-hidden="true">{c}</span>' for c in word)+'</span>'
+def warehouse_specimens():return json.loads((ROOT/"data/warehouse-specimens.json").read_text())["specimens"]
+def floor_table(rows):
+    label={"A":"aisle","S":"storage"}
+    H=len(rows)
+    body=''.join(f'<tr><th scope="row">{H-1-r}</th>'+''.join(f'<td class="warehouse-{c}" aria-label="{label[c]}">{c}</td>' for c in row)+'</tr>' for r,row in enumerate(rows))
+    return f'<table class="exposition-matrix traffic-grid warehouse-grid"><caption>A: aisle, S: storage; rows top to bottom</caption><tbody>{body}</tbody></table>'
+SIMULATED="Simulation snapshot, not a theorem."
+def warehouse_figure(kind):
+    s=warehouse_specimens()[kind]
+    if kind=="wh-access":
+        return floor_table(s["connected"]),"Every third row aisle, joined by column 0: accessible, with 48 of 81 cells storing bins. The animation also shows the rows unjoined and a layout with unreachable cells."
+    if kind=="wh-charge":
+        rows=[("Square",4,0,2,"2/3"),("Hexagon",6,2,2,"2/3"),("Triangle",3,0,1,"1/2")]
+        return table("Theorem W1: Δ neighbours, t shared, k = Δ − 2 − t",["Cells","Δ","t","k","Share ≤"],rows),"Each aisle cell adds at most k storage cells. The animation shows the count on each lattice."
+    if kind=="wh-comb":
+        return table("The comb of 1 × k bricks",["Depth k","Bricks per bar","Storage share"],[(k,2*k,f"{2*k}/{2*k+1}") for k in s["depths"]]),"Exact shares; the animation draws each comb and the W5 bound that it attains."
+    if kind=="wh-depth":
+        return table("Lane depth against bins and picks per 1000 ticks",["Depth","Bins","Picks"],[(r["depth"],r["bins"],r["picks"]) for r in s["rows"]]),SIMULATED+" "+s["setting"][0].upper()+s["setting"][1:]+"."
+    if kind=="wh-oneway":
+        return table("Picks per 1000 ticks: two-way aisles against a one-way loop",["Control","Two-way","Loop"],[(r["control"],r["two_way"],r["loop"]) for r in s["rows"]]),SIMULATED+" "+s["setting"][0].upper()+s["setting"][1:]+"."
+    if kind=="wh-stack":
+        a=s["aisle"]
+        return table("Stack height against bins and picks per 1000 ticks",["Height","Bins","No lift","λ = 2"],[(r["height"],r["bins"],r["picks_no_lift"],r["picks_lift"]) for r in s["rows"]]+[("Aisles",a["bins"],a["picks"],a["picks"])]),SIMULATED+" "+s["setting"][0].upper()+s["setting"][1:]+"."
 def traffic_specimens():return json.loads((ROOT/"data/traffic-specimens.json").read_text())["specimens"]
 TRAFFIC_CAPTIONS={
     "traffic-tick":"Starting state. The animation computes six ticks exactly and counts each class after every tick.",
@@ -93,6 +120,8 @@ def figure(kind):
     body=caption=""
     if kind in FOLD_FIGURES:
         body,caption=fold_figure(kind)
+    elif kind in WAREHOUSE_FIGURES:
+        body,caption=warehouse_figure(kind)
     elif kind in TRAFFIC_FIGURES:
         body=torus(traffic_specimens()[kind]["rows"]);caption=TRAFFIC_CAPTIONS[kind]
     elif kind=="fibonacci":
@@ -176,11 +205,17 @@ def closure_sources():
     )
 
 def upstream_line(e,t):
-    """Pinned declarations on an upstream branch that the theorem register has not admitted."""
-    if not t.get("lean"):return ""
-    u=e["upstream"];base=f'https://github.com/{u["repository"]}/blob/{u["revision"]}/'
-    links=" · ".join(f'<a href="{esc(base+r["path"])}#L{r["line"]}"><code>{esc(r["name"])}</code></a>' for r in t["lean"])
-    return f'<p class="upstream-line" data-upstream-lean="true"><strong>Unregistered formalization</strong> (branch {esc(u["ref"])} at {esc(u["revision"][:7])}; not merged upstream or reviewed here): {links}</p>'
+    """Pinned declarations and research notes on an upstream branch that the theorem register has not admitted."""
+    if not (t.get("lean") or t.get("notes")):return ""
+    u=e["upstream"];base=f'https://github.com/{u["repository"]}/blob/{u["revision"]}/';where=f'branch {esc(u["ref"])} at {esc(u["revision"][:7])}; not merged upstream or reviewed here'
+    out=""
+    if t.get("lean"):
+        links=" · ".join(f'<a href="{esc(base+r["path"])}#L{r["line"]}"><code>{esc(r["name"])}</code></a>' for r in t["lean"])
+        out+=f'<p class="upstream-line" data-upstream-lean="true"><strong>Unregistered formalization</strong> ({where}): {links}</p>'
+    if t.get("notes"):
+        links=" · ".join(f'<a href="{esc(base+r["path"])}">{esc(r["name"])}</a>' for r in t["notes"])
+        out+=f'<p class="upstream-line" data-upstream-note="true"><strong>Research note, not in the theorem register</strong> ({where}): {links}</p>'
+    return out
 
 def render(e,bundle,project_path,*,has_updates=False):
     topics=[]
