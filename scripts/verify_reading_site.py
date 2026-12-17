@@ -8,6 +8,7 @@ import reading_expositions as ex
 import research_updates as updates
 import tangle_typology
 import isnad_surfaces
+import visuals
 import build,portfolio_index as idx,theorems as th,research_papers as papers,pedagogy as ped
 from verify_pedagogy import Document
 
@@ -20,14 +21,14 @@ def check(root):
     def all_anchors(d):return [n.a["id"] for n in d.nodes if "id" in n.a]
     def class_nodes(d,name):return [n for n in d.nodes if name in n.classes]
     main=doc("index.html")
-    assert [n.text() for n in main.nodes if n.tag=="h1"]==["Expositions","Formalized Islamic Sciences","Mathematics","Pedagogy"]
+    assert [n.text() for n in main.nodes if n.tag=="h1"]==["Expositions","Formalized Islamic Sciences","Mathematics","Pedagogy","Visuals"]
     assert [n.text() for n in main.nodes if n.tag=="h2"]==sorted([label for label,_ in r.MATHEMATICS],key=str.casefold)
     assert not any(n.tag in ("header","footer","p") for n in main.nodes)
     assert [n.a.get("aria-label") for n in main.nodes if n.tag=="nav"]==["Index"]
     assert len([n for n in main.nodes if n.tag=="nav"])==1
     by=r.project_data(data)
     plans=ex.load_plans(r.AREAS)
-    expected=[ex.path(e) for e in ex.load()]+[ex.plan_path(x) for x in plans]+[r.route(index,p) for p in sorted(r.ISLAMIC_SCIENCES,key=lambda p:r.reading_title(by,p).casefold())]+[r.route(index,p) for _,names in sorted(r.MATHEMATICS,key=lambda item:item[0].casefold()) for p in sorted(names,key=lambda p:r.reading_title(by,p).casefold())]+[r.route(index,p) for p in sorted(r.PEDAGOGY,key=lambda p:r.reading_title(by,p).casefold())]
+    expected=[ex.path(e) for e in ex.load()]+[ex.plan_path(x) for x in plans]+[r.route(index,p) for p in sorted(r.ISLAMIC_SCIENCES,key=lambda p:r.reading_title(by,p).casefold())]+[r.route(index,p) for _,names in sorted(r.MATHEMATICS,key=lambda item:item[0].casefold()) for p in sorted(names,key=lambda p:r.reading_title(by,p).casefold())]+[r.route(index,p) for p in sorted(r.PEDAGOGY,key=lambda p:r.reading_title(by,p).casefold())]+[visuals.PATH]
     hrefs=[n.a["href"] for n in main.nodes if n.tag=="a"]
     # Hosted rewrite removes .html; the hierarchy and membership are invariant.
     canonical=lambda u:u.removesuffix(".html").removeprefix("/")
@@ -202,5 +203,37 @@ def check(root):
             assert all(ref in ids for ref in refs),(path,n.tag,refs)
             descriptions+=len(refs)
     papers.verify_staged(root)
+    check_visuals(root,data,index,doc,nodes_with)
     print(f"Reading workspace verified: {len(expected)} unique contents destinations, {len(all_statements)} exact theorem statements, four distinct live experiments, one PSC paper, {descriptions} inline description references.")
+def check_visuals(root,data,index,doc,nodes_with):
+    """One page lists every visual exactly once, and every link on it reaches a real page and anchor."""
+    d=doc(visuals.PATH)
+    assert [n.text() for n in d.nodes if n.tag=="h1"]==["Visuals"]
+    demos=[n.a["data-visual-demo"] for n in nodes_with(d,"data-visual-demo")]
+    listed=[e["target"] for _,_,e in idx.entries(index) if e["kind"]=="demo" and e["target"] not in visuals.OMITTED]
+    assert sorted(demos)==sorted(listed) and len(demos)==len(set(demos)),demos
+    assert set(visuals.OMITTED)<={e["target"] for _,_,e in idx.entries(index) if e["kind"]=="demo"}
+    cards={n.a["data-visual-card"] for n in nodes_with(d,"data-visual-card")}
+    surfaces=json.loads((ROOT/isnad_surfaces.MANIFEST).read_text())["surfaces"]
+    assert {s["id"] for s in surfaces}<=cards
+    assert {"exposition-"+e["id"] for e in ex.load() if any(t["figure"] for t in e["topics"])}<=cards
+    stills=visuals.stills()["stills"]
+    assert {s["id"] for s in stills}|{"atlas-snapshots"}<=cards
+    for s in stills:
+        home=doc(r.project_path(index,s["project"]))
+        section=nodes_with(home,"id","visual-"+s["id"])
+        assert len(section)==1,s["id"]
+        assert [x.a["src"] for x in home.nodes if x.tag=="img" and section[0] in list(x.parents())]==["../"+s["image"]],s["id"]
+        assert (root/s["image"]).is_file(),s["image"]
+    anchors={}
+    for n in d.nodes:
+        href=n.a.get("href","") if n.tag=="a" else ""
+        if not href or "://" in href:continue
+        path,_,frag=href.partition("#")
+        assert (root/path).is_file(),href
+        if frag:
+            ids=anchors.setdefault(path,{x.a["id"] for x in doc(path).nodes if "id" in x.a})
+            assert frag in ids,href
+    for n in d.nodes:
+        if n.tag=="img":assert (root/n.a["src"]).is_file(),n.a["src"]
 if __name__=="__main__":check(Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/"dist")

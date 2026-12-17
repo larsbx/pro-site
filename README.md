@@ -76,6 +76,21 @@ full exposition review gate.
 
 ## Demonstrations and provenance
 
+- **Visuals** (`visuals.html`): every experiment, animation, gallery and
+  drawing in one place, as navigation. `scripts/visuals.py` derives each card
+  from the decimal index, posters and help, the expositions and the atlas and
+  Isnad manifests; `python3 scripts/verify_reading_site.py dist` checks that
+  every demo is listed once and every link reaches a real page and anchor.
+- **Math-vizops stills**: `data/vizops-stills.json` pins two ManimGL frames
+  (the C1 claim graph and the PSC object catalogue) by digest, with the
+  commit-pinned source record each transcribes; they appear on the Mandelbrot
+  and Pisot pages.
+- **Rays and wakes (draft exposition)**: the pictures and ray paths in
+  `assets/wake/` are numerical, rendered by hand with
+  `python3 scripts/render_wake_context.py` (numpy) and bound by digest in
+  `data/wake-context.json`; the build refuses them if the renderer changes.
+  Orbits and characteristic pairs come from the vendored exact wake data.
+
 - **Fujimoto folding exposition (draft)**: nine exact-state
   [animations](docs/fujimoto-exposition-animations.md) hosting the white paper
   *What folding paper computes*: the division map, exact fraction costs, one bit

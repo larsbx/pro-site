@@ -95,7 +95,7 @@ class Exposition(unittest.TestCase):
 
     def test_exposition_catalogue_and_source_boundaries(self):
         entries=ex.load()
-        self.assertEqual([(e['id'],e['status']) for e in entries],[('psc','reviewed'),('traffic','draft'),('fujimoto','draft')])
+        self.assertEqual([(e['id'],e['status']) for e in entries],[('psc','reviewed'),('wakes','draft'),('traffic','draft'),('fujimoto','draft')])
         self.assertEqual([e['id'] for e in ex.reviewed_entries()],['psc'])
         self.assertIn('general PSC',entries[0]['boundary'])
         content=entries[0]
@@ -160,6 +160,29 @@ class Exposition(unittest.TestCase):
         # The no-script fallback carries the specimen values the scene builders check.
         self.assertIn('1 → 1/2 → 2/3 → 3/5 → 5/8 → 5/13',html)
         self.assertIn('<td>−0.43</td>',html)
+
+    def test_wake_draft_binds_its_pictures_and_exact_fallbacks(self):
+        wake=next(e for e in ex.load() if e['id']=='wakes')
+        self.assertEqual([t['figure'] for t in wake['topics'] if t['figure']],['wake-bulbs','wake-rays','wake-doubling','wake-rotation'])
+        html=ex.render(wake,self.catalog,'records/11.13.html')
+        self.assertIn('data-exposition-status="draft"',html)
+        for kind in ex.WAKE_FIGURES:
+            self.assertIn(f'data-psc-animation="{kind}"',html)
+        # The no-script tables carry the exact orbit and the rotation by three places.
+        for cell in ('<td>2 × 41 = 82</td>','<td>2 × 84 = 168</td><td>41/127</td>','<th scope="row">41/127</th><td>2</td><td>82/127</td><td>5</td>'):
+            self.assertIn(cell,html)
+        self.assertEqual({r['image'] for r in ex.wake_context()['images']},{'assets/wake/set.png','assets/wake/zoom.png'})
+        with TemporaryDirectory() as directory:
+            root=Path(directory)
+            for name in ('data/wake-context.json','assets/wake/set.png','assets/wake/zoom.png','scripts/render_wake_context.py'):
+                (root/name).parent.mkdir(parents=True,exist_ok=True);(root/name).write_bytes((ROOT/name).read_bytes())
+            with patch.object(ex,'ROOT',root):
+                ex.wake_context()
+                (root/'scripts/render_wake_context.py').write_text('# changed renderer\n')
+                with self.assertRaisesRegex(ValueError,'predate their renderer'):ex.wake_context()
+                (root/'scripts/render_wake_context.py').write_bytes((ROOT/'scripts/render_wake_context.py').read_bytes())
+                (root/'assets/wake/zoom.png').write_bytes(b'not the rendered picture')
+                with self.assertRaisesRegex(ValueError,'digest'):ex.wake_context()
 
     def test_outlines_cite_only_reviewed_expositions(self):
         raw=json.loads((ROOT/'data/exposition-plans.json').read_text())

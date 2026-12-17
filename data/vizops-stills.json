@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "repository": "larsbx/math-vizops",
+  "revision": "5181a6742236a93649d229c519d0fb64d3d69b7c",
+  "render_boundary": "Each still is one ManimGL frame that transcribes a source record at the stated digest. It depicts what that record said; it computes no status and authorizes nothing.",
+  "stills": [
+    {
+      "id": "c1-claim-graph",
+      "project": "mandelbrot",
+      "title": "C1 claim relationship graph",
+      "image": "assets/vizops/c1-claim-graph.png",
+      "path": "wiki/images/c1-claim-graph.png",
+      "sha256": "df98b6d67e112c3377d2189dbdaaf4c534787703b824677be7f66bb295c6f17f",
+      "size": [
+        1280,
+        720
+      ],
+      "alt": "Claim graph: eight required blocks in the middle column feed C1 and the assumption set on the right; two theorem-backed claims on the left have no edges.",
+      "source": {
+        "repository": "larsbx/finite-mandelbrot-research",
+        "revision": "099bd7b977cb1ad5e26e929803993f1d08429759",
+        "path": "docs/C1_claim_relationship_graph.json",
+        "sha256": "b4d96a197b174917a100ff844ed7548a778a68a60d35edf9385fee5dfcb87bf0"
+      },
+      "what": "Each box is one claim in the plan for C1: the conjecture that any two distinct boundary points of the Mandelbrot set are separated by some entry of a finite, machine-checkable catalogue of landing ray pairs. Solid lines run from the eight blocks C1 needs into C1; column and colour give each claim's recorded status.",
+      "why": "Separating points by ray pairs is the classical way to describe the set's shape, and C1's global form is as strong as MLC, the local connectivity of the Mandelbrot set. The graph shows where the route stands: seven blocks are scaffolded, one is the open frontier, and none is proved yet."
+    },
+    {
+      "id": "psc-object-catalogue",
+      "project": "pisot",
+      "title": "Mathematical-object catalogue",
+      "image": "assets/vizops/psc-object-catalogue.png",
+      "path": "wiki/images/psc-object-catalogue.png",
+      "sha256": "ab97f1aca5dbcfe7157fd6fec3f3d7feb8b8092061aeb242a584d2f8a76610a3",
+      "size": [
+        1280,
+        720
+      ],
+      "alt": "Catalogue graph: 22 objects in four columns, substitution dynamics, finite-state objects, exact algebra, and certificates, with the declared relations between them.",
+      "source": {
+        "repository": "larsbx/pisot-substitution-conjecture-research",
+        "revision": "e44cf97994e7ff0b694b442c1187349be6aa19a7",
+        "path": "docs/catalogues/mathematical_objects.toml",
+        "sha256": "d85858b63948dd7293ddc52acdbc31e54467ad44bb7a7d44796152fdc016b74d"
+      },
+      "what": "The 22 objects this research is written in, from substitutions and their tilings, through finite automata, to exact algebra and certificates, with the relations the catalogue declares between them.",
+      "why": "Twelve of the 22 objects are finite-state. That is the method in one picture: questions about spectrum become questions about overlap and coincidence automata, which a finite computation can settle and an independent checker can replay."
+    }
+  ]
+}
