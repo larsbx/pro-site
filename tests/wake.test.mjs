@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
-import {loadWake,orbit,rotation,closest,wakeScenes} from '../scripts/wake-scenes.mjs';
+import {loadWake,orbit,rotation,closest,wakeScenes,PANEL_X,PANEL_CHARS} from '../scripts/wake-scenes.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const data=loadWake(root);
@@ -39,4 +39,11 @@ test('wake scenes are bounded, local and describe every frame',()=>{
     }
   }
   assert.match(scenes['wake-doubling'].frames.at(-1).description,/2 × 84 = 168 = 127 \+ 41/);
+});
+
+test('side-panel lines fit the panel whatever the fallback font',()=>{
+  const at=new RegExp(`<text x="${PANEL_X}"[^>]*>([^<]*)</text>`,'g');
+  const lines=Object.values(wakeScenes(data)).flatMap(s=>s.frames.flatMap(f=>[...f.svg.matchAll(at)].map(m=>m[1])));
+  assert.ok(lines.length>20);
+  for(const l of lines) assert.ok([...l].length<=PANEL_CHARS,l);
 });

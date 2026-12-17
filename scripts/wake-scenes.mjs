@@ -119,7 +119,9 @@ const dot=(v,den,{hot=false,name=true,lift=0}={})=>{const [x,y]=onCircle(v,den),
   return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${hot?AMBER:GREEN}"/>`+(name?text(lx,ly+5,v,{size:13,anchor:side(lx),weight:650}):'');};
 const chord=(u,v,den,colour='currentColor')=>{const [x1,y1]=onCircle(u,den,R-8),[x2,y2]=onCircle(v,den,R-8);
   return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${colour}" stroke-opacity=".55" stroke-width="1.6"/>`;};
-const panel=lines=>lines.map((l,i)=>text(322,40+i*26,l,{size:i===0?16:15,weight:i===0?650:500})).join('');
+// The side panel is 158 units wide; lines stay within PANEL_CHARS so they fit under any fallback font.
+export const PANEL_X=322, PANEL_CHARS=14;
+const panel=lines=>lines.map((l,i)=>text(PANEL_X,40+i*26,l,{size:i===0?15:14,weight:i===0?650:500})).join('');
 /** Push a label further out when its true angle crowds a neighbour's, so close angles stay legible. */
 function lifts(values,den){
   const sorted=[...values].sort((a,b)=>a-b), out=new Map();
@@ -129,14 +131,14 @@ function lifts(values,den){
 
 function doublingScene(r){
   const cycle=orbit(r), den=r.den;
-  const frames=[{svg:circle+dot(cycle[0],den)+panel([`Start at ${cycle[0]}/${den}`,'Angles in turns;','doubling drops','whole turns.']),
+  const frames=[{svg:circle+dot(cycle[0],den)+panel([`Start: ${cycle[0]}/${den}`,'In turns,','doubling drops','whole turns.']),
     description:`Start at the angle ${cycle[0]}/${den} of a turn. Doubling sends θ to 2θ and drops any whole turn.`}];
   for(let k=1;k<=r.q;k++){
     const prev=cycle[k-1], cur=cycle[k%r.q], twice=2*prev, wrapped=twice>=den;
     const sum=wrapped?`2 × ${prev} = ${twice} = ${den} + ${cur}`:`2 × ${prev} = ${twice}`;
     const shown=[...cycle,cycle[0]].slice(0,k+1), lift=lifts(cycle,den);
     const svg=circle+shown.slice(1).map((v,i)=>chord(shown[i],v,den)).join('')+cycle.slice(0,Math.min(k+1,r.q)).map(v=>dot(v,den,{hot:v===r.lo||v===r.hi,lift:lift.get(v)})).join('')+
-      panel([k<r.q?`Doubling ${k}`:`Doubling ${k}:`,`2 × ${prev} = ${twice}`,...(wrapped?[`= ${den} + ${cur}`]:[]),`→ ${cur}/${den}`,...(k<r.q?[]:['back to the start'])]);
+      panel([k<r.q?`Doubling ${k}`:`Doubling ${k}:`,`2 × ${prev} = ${twice}`,...(wrapped?[`= ${den} + ${cur}`]:[]),`→ ${cur}/${den}`,...(k<r.q?[]:['back to start'])]);
     frames.push({svg,description:k<r.q?`Doubling ${k}: ${sum}, so the angle is ${cur}/${den}.`:`Doubling ${k}: ${sum}. After ${r.q} doublings the angle is ${cur}/${den} again, so it lies on a ${r.q}-cycle; its denominator is 2${sup(r.q)} − 1 = ${den}.`});
   }
   return {title:`Doubling ${r.lo}/${r.den} seven times`,viewBox:'0 0 480 300',
@@ -160,10 +162,10 @@ function rotationScene(r,small){
   return {title:`The ${r.q}-cycle turns by ${r.p}/${r.q}`,viewBox:'0 0 480 300',
     help:`The circular order, the rotation by ${step} places and the closest pair are computed exactly from the orbit and checked against the vendored data for p/q = ${r.p}/${r.q} and ${small.p}/${small.q}. Which rays land at a root is imported theory; the arithmetic only identifies the pair.`,
     frames:[
-      {svg:draw(r,false,false)+panel(['The same seven','angles, in order','round the circle,','evenly spaced','by place.']),description:`The same ${r.q} angles in order around the circle, ${order} in ${r.den}ths, drawn evenly spaced so that only their order shows.`},
-      {svg:draw(r,true,false)+panel([`Doubling moves`,`every angle ${step}`,`places along:`,`a rotation by ${step}/${r.q}.`]),description:`Doubling moves every angle exactly ${step} places along the circular order, wrapping round: a rotation by ${step}/${r.q}, the same turn the ${r.p}/${r.q} bulb's cycle makes.`},
-      {svg:draw(r,false,true)+arc(r,lo,hi)+panel([`Closest neighbours:`,`${lo}/${r.den} and ${hi}/${r.den}`,`gap 1/${r.den} of a turn`]),description:`The closest neighbours are ${lo}/${r.den} and ${hi}/${r.den}, ${hi-lo}/${r.den} of a turn apart: the angles of the two rays at the root. Their gap is the wake's share of all angles.`},
-      {svg:draw(small,true,true)+arc(small,slo,shi)+panel([`The ${small.p}/${small.q} bulb:`,s.sorted.map(v=>`${v}/${small.den}`).join(', '),`move ${s.step} place each;`,`closest: ${slo}/${small.den}, ${shi}/${small.den}`]),
+      {svg:draw(r,false,false)+panel([`Same ${r.q} angles`,'in order round','the circle,','evenly spaced.']),description:`The same ${r.q} angles in order around the circle, ${order} in ${r.den}ths, drawn evenly spaced so that only their order shows.`},
+      {svg:draw(r,true,false)+panel([`Doubling moves`,`each angle ${step}`,`places along:`,`a ${step}/${r.q} turn.`]),description:`Doubling moves every angle exactly ${step} places along the circular order, wrapping round: a rotation by ${step}/${r.q}, the same turn the ${r.p}/${r.q} bulb's cycle makes.`},
+      {svg:draw(r,false,true)+arc(r,lo,hi)+panel([`Closest pair:`,`${lo}/${r.den}, ${hi}/${r.den}`,`gap 1/${r.den}`]),description:`The closest neighbours are ${lo}/${r.den} and ${hi}/${r.den}, ${hi-lo}/${r.den} of a turn apart: the angles of the two rays at the root. Their gap is the wake's share of all angles.`},
+      {svg:draw(small,true,true)+arc(small,slo,shi)+panel([`The ${small.p}/${small.q} bulb:`,s.sorted.map(v=>`${v}/${small.den}`).join(', '),`move ${s.step} place;`,`closest pair:`,`${slo}/${small.den}, ${shi}/${small.den}`]),
         description:`The same rule for the ${small.p}/${small.q} bulb: ${s.sorted.map(v=>`${v}/${small.den}`).join(', ')} each move ${s.step} place, a rotation by ${s.step}/${small.q}, and the closest pair ${slo}/${small.den}, ${shi}/${small.den} gives the two rays at its root.`},
     ]};
 }
