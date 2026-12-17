@@ -230,6 +230,9 @@ def check_visuals(root,data,index,doc,nodes_with):
         href=n.a.get("href","") if n.tag=="a" else ""
         if not href or "://" in href:continue
         path,_,frag=href.partition("#")
+        # Hosted output links to /, /visuals and the like; resolve as the server does.
+        path=path.lstrip("/") or "index.html"
+        if not (root/path).is_file() and (root/(path+".html")).is_file():path+=".html"
         assert (root/path).is_file(),href
         if frag:
             ids=anchors.setdefault(path,{x.a["id"] for x in doc(path).nodes if "id" in x.a})
