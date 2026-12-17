@@ -76,14 +76,15 @@ test('specimens show their points and the simulation snapshot is consistent',()=
   assert.ok(unserved(S['wh-access'].sparse).length>0);
   const d=S['wh-depth'].rows;
   for(let i=1;i<d.length;i++){assert.ok(d[i].bins>d[i-1].bins);assert.ok(d[i].picks<d[i-1].picks);}
-  const st=S['wh-stack'].rows;
-  for(const r of st){assert.ok(r.picks_lift<=r.picks_no_lift);assert.equal(r.bins,1626*r.height);}
+  for(const r of S['wh-stack'].rows){assert.equal(r.hexagonal.bins,1626*r.height);assert.equal(r.racks.bins,988*r.height);}
+  const pz=S['wh-puzzle'];assert.equal(pz.frames.length,pz.ticks.length);
+  assert.ok(S['wh-frontier'].points.every(p=>p.bins>0&&p.picks>0));
   assert.throws(()=>validateSpecimens({...data,source:{...data.source,revision:'main'}}));
 });
 
 test('scenes: 3–12 frames, distinct descriptions, simulation frames labelled',()=>{
   const scenes=warehouseScenes(data);
-  assert.deepEqual(Object.keys(scenes),['wh-access','wh-charge','wh-comb','wh-depth','wh-oneway','wh-stack']);
+  assert.deepEqual(Object.keys(scenes),['wh-access','wh-comb','wh-depth','wh-stack','wh-puzzle','wh-frontier']);
   for(const [id,s] of Object.entries(scenes)){
     assert.ok(s.frames.length>=3&&s.frames.length<=12,id);
     assert.equal(new Set(s.frames.map(f=>f.description)).size,s.frames.length,id);

@@ -1,7 +1,7 @@
 // Scenes for the warehouse exposition. Layout frames are computed by the exact kernel in
 // warehouse-model.mjs from data/warehouse-specimens.json; result frames draw the simulation
 // snapshot in that file, which is labelled as simulation on every frame that shows it.
-import {size,cells,share,connected,unserved,accessible,charge,combPeriod,combFacts} from './warehouse-model.mjs';
+import {size,cells,share,connected,unserved,accessible,combPeriod,combFacts} from './warehouse-model.mjs';
 
 const paint={A:'#97541b',S:'#246b56'};
 const text=(x,y,v,{size=15,anchor='start',weight=500,opacity=1}={})=>
@@ -40,52 +40,8 @@ function accessScene({rows,connected:joined,sparse}){
       {svg:floor(sparse,{ring:c.gaps})+panel(px,24,['Drop the middle row',`Storage: ${c.storage} of ${c.all}`,`${c.gaps.length} cells touch`,'no aisle: not','accessible'])+legend(px,176),
         description:`Without the middle aisle row, ${c.gaps.length} outlined storage cells have no aisle beside them. More storage on paper, but those bins cannot be reached.`},
       {svg:floor(joined)+panel(px,24,['On a wide floor','rows of storage: 2 in 3','the column\'s cost','shrinks to nothing','share → 2/3'])+legend(px,176),
-        description:'On a floor W cells wide the joining column costs about one cell in 3 of its rows, so the share approaches 2/3 as W grows. The next section proves no layout of square cells beats 2/3.'},
+        description:'On a floor W cells wide the joining column costs about one cell in 3 of its rows, so the share approaches 2/3 as W grows. Theorem W1 proves that no layout of single square or hexagonal cells beats 2/3.'},
     ]};
-}
-
-// ---- Lattice charge (Theorem W1) -----------------------------------------------
-const R=24;
-const centre={
-  square:([x,y])=>[x*2*R,-y*2*R],
-  hexagon:([q,r])=>[Math.sqrt(3)*R*(q+r/2),-1.5*R*r],
-  triangle:([x,y])=>[x*R*1.15,-y*R*2+((x+y)%2===0?R*.33:-R*.33)],
-};
-function shape(name,p,fill,{opacity=1,stroke=false}={}){
-  const [cx,cy]=centre[name](p), pts=[];
-  if(name==='square')for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]])pts.push([cx+a*R*.94,cy+b*R*.94]);
-  if(name==='hexagon')for(let i=0;i<6;i++){const t=Math.PI/180*(60*i-30);pts.push([cx+R*.97*Math.cos(t),cy+R*.97*Math.sin(t)]);}
-  if(name==='triangle'){const up=(p[0]+p[1])%2===0, s=R*1.12, h=s*Math.sqrt(3)*.98;
-    const base=up?cy+h/3:cy-h/3, apex=up?cy-2*h/3:cy+2*h/3;pts.push([cx-s,base],[cx+s,base],[cx,apex]);}
-  return `<polygon points="${pts.map(([x,y])=>x.toFixed(1)+','+y.toFixed(1)).join(' ')}" fill="${fill}" fill-opacity="${opacity}"${stroke?' stroke="currentColor" stroke-width="2.2"':' stroke="currentColor" stroke-opacity=".35"'}/>`;
-}
-function chargeBoard(c,stage,ox,oy){
-  const same=(a,b)=>a.join()===b.join(), on=(list,p)=>list.some(q=>same(q,p));
-  const shown=[c.u,...c.neighbours.filter(p=>!same(p,c.u))];
-  const g=shown.map(p=>{
-    if(same(p,c.u))return shape(c.name,p,paint.A);
-    if(stage===0)return shape(c.name,p,'currentColor',{opacity:.12});
-    if(on(c.shared,p))return shape(c.name,p,'currentColor',{opacity:.12});
-    if(same(p,c.fresh[0]))return shape(c.name,p,paint.A,{opacity:.55,stroke:true});
-    return shape(c.name,p,paint.S,{opacity:.75,stroke:true});
-  }).join('')+shape(c.name,c.v,paint.A);
-  const label=(p,v)=>{const [x,y]=centre[c.name](p);return text(x,y+5,v,{size:13,anchor:'middle',weight:700});};
-  return `<g transform="translate(${ox},${oy})">${g}${label(c.u,'u')}${label(c.v,'v')}</g>`;
-}
-function chargeScene({lattices}){
-  const facts=lattices.map(charge), title={square:'Squares',hexagon:'Hexagons',triangle:'Triangles'};
-  const bound=c=>`${c.k}/${c.k+1}`;
-  const frames=facts.flatMap(c=>[
-    {svg:chargeBoard(c,0,110,105)+panel(250,40,[title[c.name]+': aisle u → v',`v has Δ = ${c.delta} neighbours`,`shared with u: t = ${c.t}`,'plus u itself']),
-      description:`${title[c.name]}: the aisle reaches v from u. v has ${c.delta} neighbours; u is one of them and ${c.t} more are also neighbours of u.`},
-    {svg:chargeBoard(c,1,110,105)+panel(250,40,[`New cells: Δ − 1 − t = ${c.k+1}`,'one carries the aisle on',`${c.k} can be storage`,`share ≤ k/(k+1) = ${bound(c)}`]),
-      description:`${title[c.name]}: only ${c.k+1} cells are new to v. If the aisle continues, one of them is aisle, so v adds at most k = ${c.k} storage cells and the share is at most ${bound(c)}.`},
-  ]);
-  frames.push({svg:panel(30,40,['Theorem W1 (proved)','square:  k = 2, share ≤ 2/3','hexagon:  k = 2, share ≤ 2/3','triangle:  k = 1, share ≤ 1/2','More neighbours, same bound.']),
-    description:'Summary: squares and hexagons share the bound 2/3, triangles 1/2. A hexagon’s two extra neighbours are already served by the previous aisle cell.'});
-  return {title:'Why six neighbours do not beat four',viewBox:'0 0 480 200',
-    help:'Grow the aisle as a breadth-first tree. Aisle cell v, reached from u, can only newly serve its neighbours that are neither u nor neighbours of u, and one of those must carry the aisle further. Each figure is computed from the lattice’s neighbour rule.',
-    frames};
 }
 
 // ---- The comb ------------------------------------------------------------------
@@ -130,7 +86,7 @@ function bars(items,{x0=30,y0=176,height=120,width=34,gap=18,max}){
 }
 const SIM='Simulated, not proved';
 
-function depthScene({rows}){
+function depthScene({setting,rows}){
   if(rows.some((r,i)=>i&&(r.bins<=rows[i-1].bins||r.picks>=rows[i-1].picks)))throw Error('wh-depth snapshot no longer trades bins for picks');
   const maxB=Math.max(...rows.map(r=>r.bins)), maxP=Math.max(...rows.map(r=>r.picks));
   const lane=d=>Array.from({length:d},(_,i)=>`<rect x="400" y="${150-i*22}" width="40" height="20" fill="${paint.S}" opacity="${i===d-1?.95:.45}"/>`).join('')+
@@ -141,58 +97,84 @@ function depthScene({rows}){
       text(20,26,'bins stored',{size:13,weight:650})+text(200,26,'picks per 1000 ticks',{size:13,weight:650})+text(20,46,SIM,{size:11,opacity:.75})+lane(r.depth),
       description:`${SIM}. Lane depth ${r.depth}: ${r.bins} bins and ${r.picks} picks per 1000 ticks. The back bin costs ${2*10*(r.depth-1)} extra ticks to dig out.`};});
   const a=rows[0], b=rows.at(-1);
-  frames.push({svg:panel(30,40,['From depth 1 to depth '+b.depth,`bins: ${a.bins} → ${b.bins} (+${pct(b.bins-a.bins,a.bins)})`,`picks: ${a.picks} → ${b.picks} (−${pct(a.picks-b.picks,a.picks)})`,'Depth buys storage','and charges throughput.'])+text(30,170,SIM+'; robots decide locally.',{size:12,opacity:.75}),
+  frames.push({svg:panel(30,40,['From depth 1 to depth '+b.depth,`bins: ${a.bins} → ${b.bins} (+${pct(b.bins-a.bins,a.bins)})`,`picks: ${a.picks} → ${b.picks} (−${pct(a.picks-b.picks,a.picks)})`,'Depth buys storage','and charges throughput.'])+text(30,170,SIM+'.',{size:12,opacity:.75}),
     description:`${SIM}. From depth 1 to ${b.depth}, bins rise ${pct(b.bins-a.bins,a.bins)} and picks fall ${pct(a.picks-b.picks,a.picks)}.`});
   return {title:'What lane depth costs in picks',viewBox:'0 0 480 200',
-    help:'Snapshot of a simulation on one 40 × 40 floor: 64 robots that cannot pass each other, a one-way loop round the floor, 10 ticks to move one bin. The numbers are measurements of that model, not theorems.',
+    help:'Snapshot of a simulation: '+setting+'. The numbers are measurements of that model, not theorems.',
     frames};
 }
 
-function onewayScene({rows}){
-  const corridor=(x,y,arrows)=>Array.from({length:6},(_,i)=>`<rect x="${x+i*26}" y="${y}" width="24" height="24" fill="${paint.A}" opacity=".9"/>`).join('')+arrows;
-  const bot=(x,y,dir)=>`<circle cx="${x+12}" cy="${y+12}" r="9" fill="white" stroke="currentColor" stroke-width="2"/>`+text(x+12,y+17,dir,{size:13,anchor:'middle',weight:700}).replace('fill="currentColor"','fill="#222"');
-  const frames=[
-    {svg:corridor(30,70,bot(30+2*26,70,'→')+bot(30+3*26,70,'←'))+panel(220,40,['Two-way aisle','each robot’s next cell','holds the other:','a loop of 2 robots','= gridlock']),
-      description:'Two robots meet head-on in a one-cell two-way aisle. Each one’s next cell holds the other, a directed cycle of length 2, so neither can move until one backs out.'},
-    {svg:corridor(30,70,bot(30+26,70,'→')+bot(30+3*26,70,'→'))+panel(220,40,['One-way aisle','robots follow','each other:','no cycle of length 2']),
-      description:'In a one-way aisle every robot moves the same way. A gridlock now needs robots all round a whole directed loop, the shortest directed cycle of the aisle graph (Theorem W3).'},
-  ];
-  const max=Math.max(...rows.flatMap(r=>[r.two_way,r.loop]));
-  for(const r of rows)frames.push({svg:bars([{value:r.two_way,label:'two-way',color:paint.A},{value:r.loop,label:'one-way loop',color:paint.S}],{x0:60,width:60,gap:60,max,height:110})+
-      text(30,26,r.control,{size:14,weight:650})+text(30,46,SIM+'; 64 robots, single-depth rows',{size:11,opacity:.75}),
-    description:`${SIM}. ${r.control[0].toUpperCase()+r.control.slice(1)}: two-way aisles pick ${r.two_way}, the one-way loop ${r.loop} per 1000 ticks.`});
-  return {title:'Head-on meetings and one-way loops',viewBox:'0 0 480 200',
-    help:'The first two frames illustrate Theorem W3: a gridlock’s blockers form a directed cycle of the aisle graph. The remaining frames are a simulation snapshot: whether one-way traffic pays depends on how robots are controlled.',
-    frames};
+const paintOf={racks:paint.A,hexagonal:paint.S,square:'#3d5f9a',puzzle:'#7a4f9a'};
+const nameOf={racks:'racks',hexagonal:'hex stack grid',square:'square stack grid',puzzle:'puzzle storage'};
+
+function stackScene({setting,rows}){
+  const kinds=['racks','hexagonal','square'];
+  for(const r of rows)if(!(r.hexagonal.bins>r.racks.bins&&r.square.bins>r.racks.bins))throw Error('wh-stack: stack grids no longer store more');
+  const maxB=Math.max(...rows.flatMap(r=>kinds.map(k=>r[k].bins))), maxP=Math.max(...rows.flatMap(r=>kinds.map(k=>r[k].picks)));
+  const pair=r=>bars(kinds.map(k=>({value:r[k].bins,label:k==='hexagonal'?'hex':k,color:paintOf[k]})),{x0:20,width:40,gap:14,max:maxB,height:110})+
+    bars(kinds.map(k=>({value:Math.round(r[k].picks),label:k==='hexagonal'?'hex':k,color:paintOf[k]})),{x0:250,width:40,gap:14,max:maxP,height:110})+
+    text(20,26,'bins stored',{size:13,weight:650})+text(250,26,'picks per 1000 ticks',{size:13,weight:650});
+  const frames=[{svg:panel(30,40,['Same footprint, same height','racks: aisles, every bin at a face','stack grid: no aisles, digging','same 64 robots, same lift speed','which stores more, and picks faster?']),
+    description:'Single-depth racks and stack grids on the same 40 × 40 footprint and the same height. Racks give up floor to aisles but never dig; stack grids use every cell but dig for buried bins.'}];
+  for(const r of rows)frames.push({svg:pair(r)+text(20,46,`${SIM}; ${r.height} level${r.height>1?'s':''} high`,{size:11,opacity:.75}),
+    description:`${SIM}. ${r.height} level${r.height>1?'s':''} high: racks hold ${r.racks.bins} bins and pick ${Math.round(r.racks.picks)} per 1000 ticks; the hexagonal stack grid holds ${r.hexagonal.bins} and picks ${Math.round(r.hexagonal.picks)}; the square one holds ${r.square.bins} and picks ${Math.round(r.square.picks)}.`});
+  const lo=rows[0], hi=rows.at(-1);
+  frames.push({svg:panel(30,40,['The trade in this model',`stack grids store ${(lo.hexagonal.bins/lo.racks.bins).toFixed(2)}× the bins at every height`,`their pick lead: +${pct(lo.hexagonal.picks-lo.racks.picks,lo.racks.picks)} at height ${lo.height}`,`and +${pct(hi.hexagonal.picks-hi.racks.picks,hi.racks.picks)} at height ${hi.height}, inside the seed spread`,'digging eats the lead as stacks grow'])+text(30,176,SIM+'.',{size:12,opacity:.75}),
+    description:`${SIM}. The hexagonal stack grid stores ${(lo.hexagonal.bins/lo.racks.bins).toFixed(2)} times the bins of racks of the same height. Its pick lead shrinks from ${pct(lo.hexagonal.picks-lo.racks.picks,lo.racks.picks)} at height ${lo.height} to ${pct(hi.hexagonal.picks-hi.racks.picks,hi.racks.picks)} at height ${hi.height}, because buried bins must be dug out.`});
+  return {title:'Racks against stack grids of the same height',viewBox:'0 0 480 200',help:'Snapshot of a simulation: '+setting+'. The numbers are measurements of that model, not theorems.',frames};
 }
 
-function stackScene({aisle,rows}){
-  const stack=(x,h)=>Array.from({length:Math.min(h,16)},(_,i)=>`<rect x="${x}" y="${170-i*9}" width="26" height="8" fill="${paint.S}" opacity="${i===0?.95:.55}"/>`).join('')+
-    `<circle cx="${x+13}" cy="${160-Math.min(h,16)*9}" r="7" fill="white" stroke="currentColor" stroke-width="2"/>`;
-  const max=Math.max(aisle.picks,...rows.flatMap(r=>[r.picks_no_lift,r.picks_lift]));
-  const frames=[
-    {svg:panel(30,40,['Robots on top of the stacks','every cell holds a stack','the top is open floor','hexagons: path ≈ 1.10 × straight','squares: path ≈ 1.27 × straight']),
-      description:'Fill every cell with a stack and let robots drive on top. The top is open floor, where hexagonal cells make paths about 1.10 times the straight line against 1.27 for squares (Theorem W2).'},
-  ];
-  for(const r of rows)frames.push({svg:stack(420,r.height)+bars([{value:aisle.picks,label:'aisle floor',color:paint.A},{value:r.picks_no_lift,label:'no lift',color:paint.S},{value:r.picks_lift,label:'lift λ = 2',color:paint.S}],{x0:40,width:56,gap:40,max,height:110})+
-      text(30,26,`Stacks ${r.height} high: ${r.bins} bins (aisle floor ${aisle.bins})`,{size:14,weight:650})+text(30,46,SIM+'; 64 robots, reservation controller',{size:11,opacity:.75}),
-    description:`${SIM}. Stacks ${r.height} high hold ${r.bins} bins. They pick ${r.picks_no_lift} per 1000 ticks without lift time and ${r.picks_lift} with λ = 2; the best aisle floor picks ${aisle.picks} with ${aisle.bins} bins.`});
-  const mid=rows.find(r=>r.picks_lift>=aisle.picks*0.95&&r.height>1);
-  frames.push({svg:panel(30,40,['In this model',mid?`${mid.height}-bin stacks: ${(mid.bins/aisle.bins).toFixed(1)}× the bins`:'no stack height matches',mid?`at ${pct(mid.picks_lift,aisle.picks)} of the aisle floor’s picks`:'','taller stacks trade','picks for storage'])+text(30,170,SIM+'; aisle floors one level high.',{size:12,opacity:.75}),
-    description:`${SIM}. ${mid?`Stacks ${mid.height} high store ${(mid.bins/aisle.bins).toFixed(1)} times the bins of the best aisle floor at ${pct(mid.picks_lift,aisle.picks)} of its pick rate.`:'No stack height matches the aisle floor.'} Taller stacks store more and pick less.`});
-  return {title:'Stacks with robots on top',viewBox:'0 0 480 200',
-    help:'Snapshot of a simulation on the same footprint: a hexagonal grid of stacks with one-way lanes along all three axes, 64 robots booked by a reservation controller, 10 ticks to move a bin and 2λd² ticks to lift one from depth d. Aisle floors here are one level high.',
-    frames};
+function puzzleScene({setting,width,height,port,ticks,frames:boards}){
+  const px=26, ox=14, oy=14;
+  const board=rows=>rows.map((row,r)=>[...row].map((c,x)=>{
+    const X=ox+x*px, Y=oy+r*px, isPort=x===port[0]&&height-1-r===port[1];
+    const fill=c==='.'?'none':c==='T'?'#c2402a':paintOf.puzzle;
+    return `<rect x="${X+1}" y="${Y+1}" width="${px-2}" height="${px-2}" rx="3" fill="${fill}" opacity="${c==='B'?.55:.95}" stroke="currentColor" stroke-opacity="${c==='.'?.5:0}" stroke-dasharray="${c==='.'?'3 2':''}"/>`+
+      (isPort?`<rect x="${X-2}" y="${Y-2}" width="${px+4}" height="${px+4}" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/>`:'');
+  }).join('')).join('');
+  const find=(rows,ch)=>rows.flatMap((row,r)=>[...row].map((c,x)=>c===ch?[x,height-1-r]:null)).filter(Boolean);
+  const gap=rows=>find(rows,'.').length;
+  if(boards.some(b=>gap(b)!==gap(boards[0])||find(b,'T').length!==1))throw Error('wh-puzzle frames lose a bin or an escort');
+  const end=find(boards.at(-1),'T')[0];
+  if(end[0]!==port[0]||end[1]!==port[1])throw Error('wh-puzzle: the target does not reach the port');
+  const right=ox+width*px+20;
+  const frames=boards.map((b,i)=>{
+    const [x,y]=find(b,'T')[0], d=Math.abs(x-port[0])+Math.abs(y-port[1]);
+    return {svg:board(b)+panel(right,30,[`Tick ${ticks[i]}`,`target at (${x}, ${y})`,`${d} cell${d===1?'':'s'} from the port`,`${gap(b)} empty cells`])+
+      text(right,150,'computed by the simulator',{size:11,opacity:.75}),
+      description:i===0?`A ${width} × ${height} floor of conveyor cells with ${gap(b)} empty cells and a port on the left edge (outlined). The red target bin is at (${x}, ${y}), ${d} cells from the port.`:
+        d===0?`Tick ${ticks[i]}: the target reaches the port. No robot drove anywhere: bins shifted into empty cells, one step per tick, until a path opened.`:
+        `Tick ${ticks[i]}: the target is at (${x}, ${y}), ${d} cells from the port. Bins between an empty cell and the target shift together so the target can step.`};
+  });
+  return {title:'Puzzle storage: bins move, not robots',viewBox:'0 0 480 160',help:'Every cell is a conveyor that holds at most one bin; a few are empty. '+setting+'.',frames};
+}
+
+function frontierScene({setting,points}){
+  const W=480,H=200,l=52,r=16,t=20,b=34;
+  const maxB=Math.max(...points.map(p=>p.bins))*1.05, maxP=Math.max(...points.map(p=>p.picks))*1.1;
+  const X=v=>l+(W-l-r)*Math.log(v/500)/Math.log(maxB/500), Y=v=>H-b-(H-t-b)*v/maxP;
+  const axes=`<line x1="${l}" y1="${H-b}" x2="${W-r}" y2="${H-b}" stroke="currentColor" opacity=".5"/><line x1="${l}" y1="${t}" x2="${l}" y2="${H-b}" stroke="currentColor" opacity=".5"/>`+
+    [1000,2000,5000,10000].filter(v=>v<maxB).map(v=>text(X(v),H-b+15,v>=1000?v/1000+'k':v,{size:11,anchor:'middle'})).join('')+
+    text((l+W-r)/2,H-4,'bins stored (log scale)',{size:12,anchor:'middle'})+text(8,t+4,'picks',{size:12})+
+    [500,1000,1500].filter(v=>v<maxP).map(v=>text(l-6,Y(v)+4,v,{size:11,anchor:'end'})).join('');
+  const order=['racks','hexagonal','square','puzzle'];
+  const dot=(p,faded)=>`<circle cx="${X(p.bins).toFixed(1)}" cy="${Y(p.picks).toFixed(1)}" r="6" fill="${paintOf[p.design]}" opacity="${faded?.25:.9}"/>`+(faded?'':X(p.bins)>W-80?text(X(p.bins)-8,Y(p.picks)-7,p.label,{size:10,anchor:'end'}):text(X(p.bins)+8,Y(p.picks)-7,p.label,{size:10}));
+  const best=points.filter(p=>!points.some(q=>q!==p&&q.bins>=p.bins&&q.picks>=p.picks&&(q.bins>p.bins||q.picks>p.picks)));
+  const frames=order.map((d,i)=>({svg:axes+points.filter(p=>order.indexOf(p.design)<i).map(p=>dot(p,true)).join('')+points.filter(p=>p.design===d).map(p=>dot(p,false)).join('')+text(W-r,t+4,nameOf[d],{size:13,anchor:'end',weight:650}),
+    description:`${SIM}. ${nameOf[d][0].toUpperCase()+nameOf[d].slice(1)}: `+points.filter(p=>p.design===d).map(p=>`${p.label}, ${p.bins} bins and ${Math.round(p.picks)} picks`).join('; ')+'.'}));
+  frames.push({svg:axes+points.map(p=>dot(p,!best.includes(p))).join('')+text(W-r,t+4,'not beaten on both counts',{size:13,anchor:'end',weight:650}),
+    description:`${SIM}. Designs that no other design beats on both bins and picks: `+best.map(p=>`${nameOf[p.design]} ${p.label}`).join(', ')+'.'});
+  return {title:'Bins against picks for every design',viewBox:`0 0 ${W} ${H}`,help:'Snapshot of a simulation: '+setting+'. Up and to the right is better on both counts.',frames};
 }
 
 export function warehouseScenes(data){
   const s=data.specimens;
   return {
     'wh-access':accessScene(s['wh-access']),
-    'wh-charge':chargeScene(s['wh-charge']),
     'wh-comb':combScene(s['wh-comb']),
     'wh-depth':depthScene(s['wh-depth']),
-    'wh-oneway':onewayScene(s['wh-oneway']),
     'wh-stack':stackScene(s['wh-stack']),
+    'wh-puzzle':puzzleScene(s['wh-puzzle']),
+    'wh-frontier':frontierScene(s['wh-frontier']),
   };
 }
