@@ -69,7 +69,7 @@ function pathScene(g){
         `State ${e.child} is (${child.u}, ${child.v}); its independently reconstructed least selected distance to coincidence is ${g.hit[e.child]}. ${i===0?'It is reachable from an ordered seed.':'Rank decreased by one.'}`});
   }
   return {title:'Literal certificate: follow a coincidence witness',viewBox:'0 0 480 215',
-    help:'Tracks have indexed letters, not physical tile widths. Dashed lines mark exact zero returns. Only the selected child occurrence is colored after inflation; repeated identical children at different positions remain different edges. This is a complete source-checked finite specimen, not the universal PaperLib common-descendant argument.',frames};
+    help:'Tracks have indexed letters, not physical tile widths. Dashed lines mark exact zero returns. Only the selected child occurrence is colored after inflation; repeated identical children at different positions remain different edges. This is a complete source-checked finite specimen, not the universal PaperLib common-descendant argument. The separate direct ternary G1 source replay is accepted in #733.',frames};
 }
 function saturationScene(g){
   const byDepth=g.states.map((_,i)=>i).sort((a,b)=>g.depth[a]-g.depth[b]||a-b);
@@ -91,7 +91,7 @@ function saturationScene(g){
       `Round ${n}: ${fresh} newly reached state(s), ${known} total. ${checkedRows} prior rows checked; ${processed} literal child occurrences inspected. Unfilled cells are states reached later in this certificate.`};
   });
   return {title:'Reachable-state certificate: exhaust the literal rows',viewBox:'0 0 480 220',
-    help:'Each cell is one ordered pair in the complete 136-state certificate, arranged by least discovery depth. Amber marks the new states in that round; green marks older states; unfilled outlines are future states in this known specimen. The final round checks all rows, including empty terminal rows. Stopping at a cap is not evidence of closure.',frames};
+    help:'Each cell is one ordered pair in the complete 136-state certificate, arranged by least discovery depth. Amber marks the new states in that round; green marks older states; unfilled outlines are future states in this known specimen. The final round checks all rows, including empty terminal rows. Stopping at a cap is not evidence of closure. Accepted direct ternary G1 is a separate mathematical theorem; #46 still requires complete executable certification.',frames};
 }
 function ranks(g,heading){
   const counts=new Map();for(const h of g.hit)counts.set(h,(counts.get(h)||0)+1);
@@ -120,7 +120,7 @@ function rankScene(c){
   svg+=text(14,201,'Each selected edge lowers the rank by 1',18);
   const desc=h=>[...new Set(h)].sort((a,b)=>a-b).map(r=>`${r<0?'no path':'rank '+r}: ${h.filter(x=>x===r).length}`).join('; ');
   return {title:'Finiteness is not productivity',viewBox:'0 0 480 230',
-    help:'Rank is least path length to a terminal equal-letter singleton, reconstructed by reverse BFS over all literal occurrences. Rank zero is a coincidence; -1 means no path. These are exact per-specimen certificates. A selected path is not a guarantee about every infinite continuation.',
+    help:'Rank is least path length to a terminal equal-letter singleton, reconstructed by reverse BFS over all literal occurrences. Rank zero is a coincidence; -1 means no path. These are exact per-specimen certificates. A selected path is not a guarantee about every infinite continuation. Direct ternary G1 is accepted; #44 native dynamical correspondence and #46 constructive certification remain open.',
     frames:[
       {svg:ranks(g,'Nonunit family: 1 / 0112 / 001'),description:`All ${g.states.length} ordered states have a hit: ${desc(g.hit)}. Maximum least coincidence depth is ${g.summary.max_coincidence_depth}.`},
       {svg,description:`A maximum-rank witness is ${ids.map(id=>{const s=g.states[id];return '('+s.u+', '+s.v+')';}).join(' → ')}. Its ranks are ${ids.map(id=>g.hit[id]).join(' → ')}.`},

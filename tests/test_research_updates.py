@@ -16,7 +16,7 @@ class ResearchUpdates(unittest.TestCase):
         self.assertEqual(set(self.review["observations"]),set(reading.ACTIVE))
         self.assertEqual(set(self.review["sections"]),{"pisot","s-adic-pisot","fujimoto","langlands","school-ops","mandelbrot"})
         self.assertEqual(sum(len(s["claims"]) for s in self.review["sections"].values()),19)
-        self.assertEqual({k:v["review_date"] for k,v in self.review["sections"].items() if v["review_date"]!=self.review["date"]},{"pisot":"2026-12-14","s-adic-pisot":"2026-12-14","mandelbrot":"2026-12-14"})
+        self.assertEqual({k:v["review_date"] for k,v in self.review["sections"].items() if v["review_date"]!=self.review["date"]},{"pisot":"2026-12-15","s-adic-pisot":"2026-12-14","mandelbrot":"2026-12-14"})
         b=theorems.validate(self.data)
         for src in b["sources"].values():
             proj=next(p for p in self.data["projects"] if p["id"]==src["project"])
@@ -69,6 +69,13 @@ class ResearchUpdates(unittest.TestCase):
         self.assertEqual(sources["main-lean-failure"]["state"],"failure")
         self.assertEqual(sources["g1-native-pr"]["state"],"merged")
         self.assertEqual(sources["main-checks-1214"]["state"],"failure")
+        self.assertEqual(self.review["sections"]["pisot"]["head"],"524c41fa4ced0cb2951faa54dccf8d5a879ffd26")
+        self.assertEqual(sources["g1-acceptance-1215"]["revision"],"c02d25e1a851437fb0ad833694cc0b98ef9ac0b1")
+        self.assertEqual(sources["g1-acceptance-1215"]["state"],"merged")
+        for key in ("g1-replay-1215","intermediate-replay-1215","higher-replay-1215"):
+            self.assertEqual(sources[key]["revision"],"c02d25e1a851437fb0ad833694cc0b98ef9ac0b1")
+            self.assertEqual(sources[key]["state"],"success")
+        self.assertEqual(next(c for c in p["claims"] if c["title"]=="Native G1 from PaperLib: source replay accepted")["kind"],"receipt")
         hawala=by["hawala"]
         self.assertEqual(hawala["revision"],"9910e30a4b91e82cd6a2a75bc294591449580524")
         self.assertTrue(all(s["revision"]==hawala["revision"] for s in hawala["sources"]))

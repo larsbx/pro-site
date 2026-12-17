@@ -103,7 +103,7 @@
       "deck": "Exact symbolic and geometric methods for the spectral behavior of substitution systems, with particular attention to non-unimodular families.",
       "overview": [
         "Replace each letter in a word by a fixed finite word, then repeat. The research asks when the resulting sequences have a regular spectral structure, and uses exact overlap certificates to connect the words to that structure.",
-        "Liu–Liu establish stationary pure discrete spectrum; the pinned PaperLib theorem is independently replayed with the PSC incidence and word adapter. Native work now extracts literal witnesses, effective bounds and structural distinctions.",
+        "Liu–Liu establish stationary pure discrete spectrum. The pinned PaperLib theorem has its separate word and incidence replay; direct ternary G1 now has its accepted source-bound replay (#733). Native work continues on full dynamical correspondence and effective certificates.",
         "The determinant-two family σₖ = (1, 01ᵏ2, 001) has a native spectral proof for every k ≥ 1. Its canonical greedy comparator is not topologically shift-conjugate."
       ],
       "highlight": "For every integer k ≥ 1, the two-sided legal shift of the substitution 0 ↦ 1, 1 ↦ 01ᵏ2, 2 ↦ 001 has pure discrete spectrum for every invariant Borel probability.",
@@ -341,74 +341,88 @@
         {
           "title": "Quantitative route reaches balanced words and C4 rank one",
           "kind": "receipt",
-          "text": "Merged #716 takes the uniform Best–Peres swap estimate as an explicit hypothesis and extends it from adjacent swaps to arbitrary balanced literal words and positive-interior integral packets. It excludes child-closed sets of noncoincident balanced blocks and gives coincidence rank one for the native compatible-history factor. The dedicated replay passed at the observed main head. This is an archive continuation, not proof-bank promotion, general H4 or nonstationary PSC.",
+          "text": "Merged #716 takes the uniform Best–Peres swap estimate as an explicit hypothesis and extends it from adjacent swaps to arbitrary balanced literal words and positive-interior integral packets. It excludes child-closed sets of noncoincident balanced blocks and gives coincidence rank one for the native compatible-history factor. The earlier dedicated replay passed at main fd23f3c; the same scoped gate passed again on the accepted #733 head. This is an archive continuation, not proof-bank promotion, general H4 or nonstationary PSC.",
           "sources": [
             "c4-quant",
-            "c4-quant-replay"
+            "c4-quant-replay",
+            "g1-acceptance-1215",
+            "quant-replay-1215"
           ]
         },
         {
           "title": "Best–Peres source metric bound to native termination",
           "kind": "receipt",
-          "text": "Merged #720 identifies the pinned Best–Peres word, tag, longest-common-subsequence and aligned-metric definitions with the native ones, and concludes literal balanced-pair termination with coincidence for a fixed irreducible balanced block. The aligned estimate remains an explicit proposition carrying four literature inputs, and the two sides are separate kernel checks at different Lean versions. #719 repaired the field-binding proof term. The dedicated replay passed at the observed main head.",
+          "text": "Merged #720 identifies the pinned Best–Peres word, tag, longest-common-subsequence and aligned-metric definitions with the native ones, and concludes literal balanced-pair termination with coincidence for a fixed irreducible balanced block. The aligned estimate remains an explicit proposition carrying four literature inputs, and the two sides are separate kernel checks at different Lean versions. #719 repaired the field-binding proof term. The earlier dedicated replay passed at main fd23f3c; the same scoped gate passed again on the accepted #733 head.",
           "sources": [
             "bp-source-binding",
-            "bp-source-replay"
+            "bp-source-replay",
+            "g1-acceptance-1215",
+            "bp-replay-1215"
           ]
         },
         {
-          "title": "Native G1 from PaperLib: merged, not yet replayed",
-          "kind": "open",
-          "text": "Merged #717 proposes a direct route from PaperLib's common-descendant statement to finiteness of the ordered balanced-pair carrier for primitive irreducible ternary Pisot substitutions, including nonunits. It was merged before its required Lean 4.36 cross-source replay; repairs #722, #727 and #730 followed. At review no run of that replay had succeeded, and repair #733 was open. It remains a candidate.",
+          "title": "Native G1 from PaperLib: source replay accepted",
+          "kind": "receipt",
+          "text": "Accepted #733 proves mathematical finiteness of the actual seed-reachable ordered balanced-pair carrier for fixed primitive irreducible ternary Pisot substitutions, including nonunits, under the stated native PIP hypotheses. It transports the positioned common-descendant lemma and applies native contraction to each fixed block, then takes the finite union of swap seeds. Exact PaperLib 4.36 replay: 31 native predecessors and 37 standard-only receipts. This is not full native dynamical correspondence or a complete executable certificate.",
           "sources": [
             "g1-native",
             "g1-native-pr",
-            "g1-repair-pr"
+            "g1-repair-pr",
+            "g1-scope-1215",
+            "g1-acceptance-1215",
+            "g1-replay-1215"
           ]
         },
         {
           "title": "PaperLib chain and higher-moment crosswalk",
-          "kind": "draft",
-          "text": "#729 maps PaperLib word chains to native ordered reductions and first moments; #731 extends the dictionary to prefix moments of degrees three to five and excludes growth of complete literal strict carriers. Both were merged before their dedicated replays passed, and #732 corrects #731's source pin. Neither changes a canonical claim status.",
+          "kind": "receipt",
+          "text": "The intermediate and higher-moment replays passed on the accepted #733 head. The dictionary binds ordered word chains and first moments, symmetric prefix projections of degrees three to five, and exclusion for complete literal strict carriers at the stated hypotheses. It does not recover the full ordered tensor, extract arbitrary recurrent carriers, or remove Best–Peres premises. #732 remains an open historical pin-correction PR; acceptance is from #733.",
           "sources": [
             "paperlib-intermediate",
             "paperlib-higher",
-            "higher-pin-pr"
+            "higher-pin-pr",
+            "higher-scope-1215",
+            "g1-acceptance-1215",
+            "intermediate-replay-1215",
+            "higher-replay-1215"
           ]
         },
         {
           "title": "Ordered renewal certificates",
           "kind": "certificate",
-          "text": "#718 exports ordered renewal certificates for literal ternary substitutions whose first-return graph is completely explored, and retains a 48,020-letter first-return witness. #728 reflects the exact root bracket and literal packet premises into the renewal bounds in Lean. Both dedicated replays passed at their PR heads. Complete finite enumeration and universal termination remain open under #46.",
+          "text": "Earlier exact ordered renewal and packet-premise replays are retained; #733 supplies mathematical seed-reachable finiteness and the scoped packet reflection gate passed again. The complete producer, effective bounds, exact serialization and retained 48,020-letter first-return witness replay remain under #46.",
           "sources": [
             "renewal-cert",
             "renewal-replay",
             "renewal-premises",
-            "renewal-premise-replay"
+            "renewal-premise-replay",
+            "g1-acceptance-1215",
+            "packet-reflection-1215"
           ]
         },
         {
-          "title": "Main checks at the observed head",
+          "title": "Exact reviewed #733 head: all applicable gates passed",
           "kind": "check",
-          "text": "At the observed head the main research workflow failed: a data-integrity test rejected the checksum file of the renewal evidence packet, and the Lean proof-bank job was cancelled when its runner shut down. The C4 quantitative and Best–Peres replays succeeded on the same head.",
+          "text": "All 46 applicable workflows succeeded on the exact reviewed head, including native G1, intermediate and higher moments, Best–Peres, C4, proof bank and full research checks. A superseded duplicate Show Your Work run was cancelled; its replacement passed. The earlier main failure is retained as history, not the current acceptance status.",
           "sources": [
             "main-checks-1214",
-            "c4-quant-replay",
-            "bp-source-replay"
+            "g1-acceptance-1215",
+            "research-checks-1215"
           ]
         },
         {
           "title": "Obligations after the stationary import",
           "kind": "open",
-          "text": "The obligation register now puts acceptance of the native G1 replay first, then native correspondence, the quantitative source bridge and complete constructive certification under #46. #715 groups the successor questions into six programmes with entry gates and keeps the existing S-adic repository. Consolidating thirteen trackers into seven adds no theorem.",
+          "text": "Direct ternary G1 is accepted. #44 remains open for P0.2: actual native legal shift, placed hull and Perron suspension topology, action, Borel and invariant-measure correspondence. #46 retains deterministic producer provenance, complete serialized packet/rank/closure and algebraic reflection, effective bounds, long-witness replay, indexed verification and refusal controls; it consolidates #138/#139/#442. General potential-overlap and nonstationary results retain separate scopes.",
           "sources": [
             "post-stationary-1214",
-            "successor-register"
+            "successor-register",
+            "g1-acceptance-1215"
           ]
         }
       ],
-      "boundary": "The stationary theorem is imported, not a native universal proof. Native hull and measure correspondence, constructive witness extraction, general C4/H4 and nonstationary transfer retain their own hypotheses and gates. Independent human validation remains pending.",
-      "next": "Prioritize native carrier and measure correspondence (P0), exact first-hit and contraction witnesses (P1), and independent topology, ordered defects and nonstationary extensions (P2).",
+      "boundary": "The stationary theorem is separately imported, not a native universal proof. Direct ternary G1 is source-replay accepted under its stated hypotheses. Full native hull and measure correspondence (#44), complete constructive certification (#46), general C4/H4 and nonstationary transfer retain their own gates. Independent human validation remains pending.",
+      "next": "Complete P0.2 native carrier/action/measure correspondence (#44) and the source-complete effective certificate producer (#46); retain independent topology, ordered defects and nonstationary objectives (P2).",
       "stack": [
         "Lean 4",
         "Mathlib",
@@ -837,7 +851,7 @@
           "revision": "7edc651a8c84d2f2032477c9d0b40f2091fcac3f",
           "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/pull/733",
           "state": "open",
-          "note": "Open at review; its dedicated replays were queued."
+          "note": "Historical 14 December observation: open at head 7edc651a with replays queued. Superseded by accepted head c02d25e1; see g1-acceptance-1215."
         },
         {
           "id": "paperlib-intermediate",
@@ -928,6 +942,96 @@
           "blob_sha": "183d27a05cc63791960009681fe7ad9621d0339c",
           "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/psc-post-stationary-obligations-2026-12-12.md",
           "note": "Updated priorities and tracker consolidation."
+        },
+        {
+          "id": "g1-acceptance-1215",
+          "kind": "pull-request",
+          "label": "Accepted native G1 and cross-source continuation (#733)",
+          "revision": "c02d25e1a851437fb0ad833694cc0b98ef9ac0b1",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/pull/733",
+          "state": "merged",
+          "note": "Exact reviewed head accepted 2026-12-15; merged main 524c41fa4ced0cb2951faa54dccf8d5a879ffd26. All 46 applicable workflows succeeded. Earlier unsuccessful attempts are retained."
+        },
+        {
+          "id": "g1-replay-1215",
+          "kind": "workflow",
+          "label": "Native G1 source-bound replay",
+          "revision": "c02d25e1a851437fb0ad833694cc0b98ef9ac0b1",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49431355890",
+          "state": "success",
+          "note": "Job 152157034275; PaperLib Lean 4.36; 31 native predecessors; 37 named standard-only receipts. Artifact 16831443014; SHA-256 d3d16f98e4c6bbe4b096cc8a19a10321bb4105850dcf446559a17f121ac94865. Independent native geometry job 152157034739 passed."
+        },
+        {
+          "id": "intermediate-replay-1215",
+          "kind": "workflow",
+          "label": "PaperLib intermediate correspondence",
+          "revision": "c02d25e1a851437fb0ad833694cc0b98ef9ac0b1",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49431355526",
+          "state": "success",
+          "note": "Successful dedicated replay at exact reviewed head."
+        },
+        {
+          "id": "higher-replay-1215",
+          "kind": "workflow",
+          "label": "PaperLib higher Laurent moments and literal strict exclusion",
+          "revision": "c02d25e1a851437fb0ad833694cc0b98ef9ac0b1",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49431355627",
+          "state": "success",
+          "note": "Job 152157034857; artifact 16831599685; SHA-256 7d41c84acdd29c30a60deb677b7354e3495fa7d283025d098526c6599ad1329e."
+        },
+        {
+          "id": "quant-replay-1215",
+          "kind": "workflow",
+          "label": "C4 quantitative realization at reviewed head",
+          "revision": "c02d25e1a851437fb0ad833694cc0b98ef9ac0b1",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49431355975",
+          "state": "success",
+          "note": "Same-head replay; uniform estimate remains a hypothesis."
+        },
+        {
+          "id": "bp-replay-1215",
+          "kind": "workflow",
+          "label": "Best–Peres metric correspondence at reviewed head",
+          "revision": "c02d25e1a851437fb0ad833694cc0b98ef9ac0b1",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49431355643",
+          "state": "success",
+          "note": "Same-head replay; retains separate literature inputs."
+        },
+        {
+          "id": "research-checks-1215",
+          "kind": "workflow",
+          "label": "PSC research checks at reviewed head",
+          "revision": "c02d25e1a851437fb0ad833694cc0b98ef9ac0b1",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49431355869",
+          "state": "success",
+          "note": "Successful exact-head workflow, including full Lean job 152263873009 after runner shutdowns."
+        },
+        {
+          "id": "packet-reflection-1215",
+          "kind": "workflow",
+          "label": "Native exact packet premise reflection",
+          "revision": "c02d25e1a851437fb0ad833694cc0b98ef9ac0b1",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/actions/runs/49431355685",
+          "state": "success",
+          "note": "Same-head scoped replay; does not establish a complete canonical producer."
+        },
+        {
+          "id": "g1-scope-1215",
+          "kind": "proof",
+          "label": "Native G1 proof and exact scope at reviewed head",
+          "revision": "c02d25e1a851437fb0ad833694cc0b98ef9ac0b1",
+          "blob_sha": "feb6ebe8e60f2d3a81802a09db3131c32857cf18",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/c02d25e1a851437fb0ad833694cc0b98ef9ac0b1/docs/psc-native-g1-correspondence-2026-12-12.md",
+          "note": "Source document retains historical candidate wording; acceptance is recorded separately in #733 and its replay."
+        },
+        {
+          "id": "higher-scope-1215",
+          "kind": "proof",
+          "label": "Higher moment crosswalk at reviewed head",
+          "revision": "c02d25e1a851437fb0ad833694cc0b98ef9ac0b1",
+          "blob_sha": "f3c0894b746ed8d768e0eec66317266fd388b695",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/c02d25e1a851437fb0ad833694cc0b98ef9ac0b1/docs/psc-paperlib-higher-moments-2026-12-13.md",
+          "note": "Historical candidate prose; actual acceptance is the same-head replay, not this note alone."
         }
       ],
       "demos": [
