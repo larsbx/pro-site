@@ -21,7 +21,7 @@ assert.match(exposition,/Pisot substitutions: from words to spectrum/);
 const pscCatalogue=JSON.parse(await readFile("data/expositions.json","utf8")).entries.find(e=>e.id==="psc");
 assert.equal((exposition.match(/class="exposition-topic"/g)||[]).length,pscCatalogue.topics.length);
 const pscPage=parse(exposition), boundaries=pscPage.querySelectorAll("[data-psc-proof-boundary]");
-assert.equal(boundaries.length,7); // header, five new certificate topics, and frontier
+assert.equal(boundaries.length,8); // header, five certificate topics, frontier, and its status list
 for(const section of boundaries){
   assert.equal(section.getAttribute("data-ow-protected"),"true");
   for(const node of section.querySelectorAll("[data-ow-element]")){
