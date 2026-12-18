@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {place,pieces,clip,rect,spin,transition,duration,covered} from '../scripts/fold3d-geometry.mjs';
-import {loadSpecimens,parse,val} from '../scripts/fold-model.mjs';
+import {loadSpecimens,parse,val,rounds} from '../scripts/fold-model.mjs';
 import {foldScenes} from '../scripts/fold-scenes.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -13,7 +13,7 @@ const area=poly=>Math.abs(poly.reduce((a,p,i)=>{const q=poly[(i+1)%poly.length];
 const dist=(p,q)=>Math.hypot(...p.map((x,i)=>x-q[i]));
 
 test('the fold scenes that show paper are exactly the two that fold a sheet',()=>{
-  assert.deepEqual(paperScenes.map(([id])=>id).sort(),['fold-crease','fold-divide']);
+  assert.deepEqual(paperScenes.map(([id])=>id).sort(),['fold-converge','fold-crease','fold-divide']);
   for(const [id,s] of paperScenes)assert.equal(s.three.states.length,s.frames.length,id);
 });
 
@@ -24,6 +24,15 @@ test('at 180° every flap point lands on the exact landing of the drawn frames',
   assert.ok(close(landing(st[3].fold,[1.5,1]).slice(0,2),exact(spec.landings.F)));
   assert.ok(close(landing(st[7].fold,[1.5,0]).slice(0,2),exact(spec.landings.B)));
   assert.ok(close(landing(st[10].fold,[1.5,0]).slice(0,2),[.5,0]));          // B onto the base
+});
+
+test('each thirds fold lands its end exactly on the previous mark',()=>{
+  const st=scenes['fold-converge'].three.states,xs=rounds('thirds',parse(data.specimens['fold-converge'].guess),data.specimens['fold-converge'].rounds).map(val);
+  for(let i=1;i<xs.length;i++){
+    const end=i%2?[0,.08]:[1,.08],landed=place(end,{...st[i].via,angle:180});
+    assert.ok(Math.abs(landed[0]-xs[i-1])<1e-12&&Math.abs(st[i].via.a[0]-xs[i])<1e-15,`step ${i}`);
+    assert.equal(st[i].creases.length,i);assert.equal(st[i].creases.at(-1)[4],1);   // the new crease is the highlighted one
+  }
 });
 
 test('a fold is a rigid turn about its crease, rising off the table',()=>{

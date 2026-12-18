@@ -235,20 +235,36 @@ function convergeScene({guess,limit,rounds:r,ratio:k}){
     +text(X(Q(0)),y0+50,'A',{size:13,anchor:'middle'})+text(X(ONE),y0+50,'B',{size:13,anchor:'middle'});
   const body=i=>{const m=marks[i];let s=strip;marks.slice(0,i).forEach(p=>s+=line([X(p),y0-26],[X(p),y0+26],{stroke:C.crease,width:1.2,opacity:.45}));
     return s+line([X(m),y0-26],[X(m),y0+26],{stroke:C.acc,width:2.6,motion:'crease'})+dot([X(m),i%2===0?y0-26:y0+26],{r:4.5,motion:'tip'});};
+  const pnl=[];
   const fr=marks.map((m,i)=>{
     const top=i%2===0,name=(top?'B':'A')+Math.ceil(i/2);
     let s=body(i);
     const target=top?L:sub(ONE,L),err=abs(sub(m,target));
-    s+=panel(40,24,[`${name} = ${show(m)}`,`distance to ${show(target)}: ${show(err)}`]);
+    pnl.push([`${name} = ${show(m)}`,`distance to ${show(target)}: ${show(err)}`]);
+    s+=panel(40,24,pnl.at(-1));
     return frame(s,i===0?`First guess B0 = ${show(m)}, ${show(err)} from the two-thirds point.`:
       top?`Fold end B over to A${Math.ceil(i/2)} and crease at its midpoint: B${Math.ceil(i/2)} = ${show(m)}, now ${show(err)} from 2/3.`:
       `Fold end A over to B${Math.ceil(i/2)-1} and crease at its midpoint: A${Math.ceil(i/2)} = ${show(m)}, ${show(err)} from 1/3.`);
   });
   const e=Bs.map(b=>show(abs(sub(b,L))));
-  fr.push(frame(body(marks.length-1)+panel(40,24,['Each round: error × '+show(parse(k)),e.join(' → ')]),
+  pnl.push(['Each round: error × '+show(parse(k)),e.join(' → ')]);
+  fr.push(frame(body(marks.length-1)+panel(40,24,pnl.at(-1)),
     `Each round of two folds multiplies the distance to 2/3 by exactly ${show(parse(k))}: ${e.join(', ')}. That is one binary digit per fold.`));
-  return {title:'Fujimoto’s thirds settle at one bit per fold',viewBox:'0 0 480 180',
-    help:'A fold that brings an end onto a mark creases at their midpoint. The ideal marks 1/3 and 2/3 are midpoints of the same kind, and the end is exact, so each new mark carries half the previous mark’s error, each measured from its own ideal: 7/30 from 2/3, then 7/60 from 1/3, then 7/120 from 2/3. Each round of two folds divides the error by four.',
+  // The same steps on a paper strip: each mark is made by folding an end onto
+  // the previous mark and back; the crease is at their midpoint.
+  const H=.16,xs=marks.map(val);
+  const strip3=(i,via)=>({w:1,h:H,creases:xs.slice(1,i+1).map((x,j)=>[x,0,x,H,...(j===i-1?[1]:[])]),fold:null,
+    ...(via?{via:{a:[xs[i],0],b:[xs[i],H],sgn:i%2?1:-1}}:{}),
+    marks:[{p:[xs[0],H/2]},...(i?[{p:[xs[i],H/2],accent:true}]:[])],
+    pins:[{p:[0,H/2],text:'A',kind:'corner',paper:true},{p:[1,H/2],text:'B',kind:'corner',paper:true},
+      {p:[1/3,0],text:'1/3',kind:'edge',paper:true},{p:[2/3,0],text:'2/3',kind:'edge',paper:true},
+      {p:[xs[i],H],text:i?(i%2?'A':'B')+Math.ceil(i/2):'B0',kind:'edge',paper:true}],
+    panel:pnl[i]});
+  const states=[...xs.map((_,i)=>strip3(i,i>0)),strip3(xs.length-1,false)];
+  // Each paper fold lands the folded end exactly on the previous mark.
+  need(states.every((st,i)=>!st.via||Math.abs((i%2?0:1)+2*(st.via.a[0]-(i%2?0:1))-xs[i-1])<1e-12),'fold-converge paper');
+  return {title:'Fujimoto’s thirds settle at one bit per fold',viewBox:'0 0 480 180',step:3200,three:{states,view:[-.08,-1,.95]},
+    help:'A fold that brings an end onto a mark creases at their midpoint. The ideal marks 1/3 and 2/3 are midpoints of the same kind, and the end is exact, so each new mark carries half the previous mark’s error, each measured from its own ideal: 7/30 from 2/3, then 7/60 from 1/3, then 7/120 from 2/3. Each round of two folds divides the error by four. Where the browser supports WebGL the strip is paper: each step folds an end onto the last mark and back, leaving the new crease in red.',
     frames:fr};
 }
 

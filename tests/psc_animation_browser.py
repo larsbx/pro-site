@@ -136,7 +136,7 @@ def examine_frames(page, expected=FIGURES):
 
 # Scenes that fold a sheet also mount the three.js paper view (scripts/fold-3d.js);
 # tests/fold3d.test.mjs pins the same set from the scene data.
-PAPER = {'fold-crease', 'fold-divide'}
+PAPER = {'fold-converge', 'fold-crease', 'fold-divide'}
 
 
 def paper_view(page):

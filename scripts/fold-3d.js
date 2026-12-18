@@ -74,7 +74,7 @@ export function mount(stage,spec){
       fibres(g,W,H,PAPER[name],k=>name==='front'?`rgba(${k<.5?150:255},${k<.5?110:240},${k<.5?0:170},.18)`:`rgba(${k<.5?190:255},${k<.5?180:255},${k<.5?160:250},.3)`,name==='front'?3:5);
       const P=([x,y])=>[x/s.w*W,H-y/s.h*H];
       for(const c of s.creases){const [a,b]=[P([c[0],c[1]]),P([c[2],c[3]])],n=[b[1]-a[1],a[0]-b[0]],l=Math.hypot(...n),o=[n[0]/l*2.6,n[1]/l*2.6];
-        g.lineCap='round';g.strokeStyle=PAPER.crease;g.lineWidth=4.2;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();
+        g.lineCap='round';g.strokeStyle=c[4]?'rgba(200,55,27,.8)':PAPER.crease;g.lineWidth=4.2;g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();
         g.strokeStyle=PAPER.shine;g.lineWidth=2.2;g.beginPath();g.moveTo(a[0]+o[0],a[1]+o[1]);g.lineTo(b[0]+o[0],b[1]+o[1]);g.stroke();}
       g.strokeStyle='rgba(60,45,10,.22)';g.lineWidth=5;g.strokeRect(0,0,W,H);
       if(name==='front')for(const m of s.marks){const [x,y]=P(m.p);g.fillStyle=m.accent?PAPER.accent:PAPER.pencil;g.globalAlpha=.88;
@@ -104,7 +104,7 @@ export function mount(stage,spec){
       for(const {poly} of pieces(s.w,s.h,f&&{...f,angle:ang}))for(const p of poly)reach.push(spin(place(p,f&&{...f,angle:ang}),s.w,s.h,t));
     for(const pin of s.pins)if(!pin.paper)reach.push([pin.p[0],pin.p[1],0]);}
   const lo=[0,1,2].map(i=>Math.min(...reach.map(p=>p[i]))),hi=[0,1,2].map(i=>Math.max(...reach.map(p=>p[i])));
-  const centre=new Vector3((lo[0]+hi[0])/2,(lo[1]+hi[1])/2,hi[2]/3),look=new Vector3(-.22,-1,1.35).normalize();
+  const centre=new Vector3((lo[0]+hi[0])/2,(lo[1]+hi[1])/2,hi[2]/3),look=new Vector3(...(spec.view||[-.22,-1,1.35])).normalize();
   const corners=[...new Map(reach.map(p=>[p.map(v=>v.toFixed(3)).join(),new Vector3(...p)])).values()];
   sun.position.set(centre.x-1.4,centre.y-1.1,3.2);sun.target.position.copy(centre);
   const sc=sun.shadow.camera;sc.left=sc.bottom=-3;sc.right=sc.top=3;sc.near=.5;sc.far=9;sc.updateProjectionMatrix();

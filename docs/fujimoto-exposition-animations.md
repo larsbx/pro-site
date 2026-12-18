@@ -60,11 +60,15 @@ Fujimoto quotations are English translations (marked *our translation*) of
 
 ## Paper view (three.js)
 
-`fold-crease` and `fold-divide` fold a sheet, so where WebGL is available they
-are shown as paper: a kami sheet (coloured front, white back, fibre grain and a
+`fold-crease`, `fold-divide` and `fold-converge` fold paper, so where WebGL is
+available they are shown as paper: a kami sheet (coloured front, white back, fibre grain and a
 bump map) on a cutting mat, lit by a low sun with soft shadows. Flaps turn
 continuously about their crease lines; each crease of `fold-divide` is made by
-folding over and back, and its last step spins the square half a turn. Creases
+folding over and back, and its last step spins the square half a turn. In `fold-converge` a strip is folded end onto
+the last mark and back, Fujimoto's trial division of thirds; the newest crease
+is red, earlier creases stay, and each folded end lands exactly on the previous
+mark (tested). A scene may set `three.view`, the camera direction; the strip
+uses a more frontal view than the sheets. Creases
 are pressed into both faces of the paper, pencil marks sit on the front, and
 labels follow the corners and marks.
 
