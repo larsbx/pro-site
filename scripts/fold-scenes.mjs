@@ -71,35 +71,52 @@ function creaseScene({width,mark,landings,crossing,base_mark}){
     const hidden=cover&&inside(cover,[val(Cm[0]),val(Cm[1])]),lb=deg===180?{B:[-14,-6],F:[8,6]}:{B:[4,16],F:[4,-4]};
     return g+lbl(id,A,'A',-14,16)+lbl(m,B,'B',...lb.B)+lbl(m,F,'F',...lb.F)+lbl(id,E,'E',-14,-4)+(hidden?'':dot(scr(id(Cm)),{r:4,fill:C.crease,motion:'c'})+lbl(id,Cm,'C',-4,18))+marks;
   };
-  const px=300,P=p=>scr([val(p[0]),val(p[1]),0]);
-  const fr=[];
-  fr.push(frame(draw('eb',0,0)+panel(px,32,['A 3 : 2 sheet',`mark C at BC = ${show(a)} · AB`,'Fold 1: bring F over','a crease from E to B']),
-    `A flat 3 : 2 sheet ABFE with a mark C on the base, ${show(a)} of the width from B. The first fold will crease from corner E to corner B.`));
-  fr.push(frame(draw('eb',60,0)+panel(px,32,['Fold 1, lifting','the corner F rises','the crease line EB','stays on the table']),
-    'The triangle EBF lifts off the table, turning about the line from E to B; the rest of the sheet does not move.'));
-  fr.push(frame(draw('eb',95,0)+panel(px,32,['Fold 1, turning over','past upright, the white','back of the paper','comes into view']),
-    'The flap has turned past upright, so its white back now faces up.'));
-  fr.push(frame(draw('eb',180,0)+dot(P(pt(landings.F)),{r:4,motion:'land'})+panel(px,32,['Fold 1, flat',`F lands at (${landings.F.join(', ')})`,'the mirror image of F','in the line EB']),
-    `Pressed flat, the corner F lands at (${landings.F.join(', ')}), its exact mirror image in the line EB, below the base of the sheet.`));
-  fr.push(frame(draw('fc',0,1,'eb')+panel(px,32,['Unfold','the crease EB stays','Fold 2: bring B over','a crease from F to C']),
-    'Unfolding leaves the crease from E to B. The second fold will crease from corner F to the mark C.'));
-  fr.push(frame(draw('fc',45,1)+panel(px,32,['Fold 2, lifting','the triangle FCB','carries part of','the first crease']),
-    'The triangle FCB lifts, turning about the line from F to C, and carries the lower part of the first crease with it.'));
-  fr.push(frame(draw('fc',120,1)+panel(px,32,['Fold 2, turning over','the flap shows its back','as it passes upright','toward the sheet']),
-    'The triangle FCB has turned past upright and shows its white back as it comes down over the sheet.'));
-  fr.push(frame(draw('fc',180,1)+dot(P(pt(landings.B)),{r:4,motion:'land'})+panel(px,32,['Fold 2, flat',`B lands at (${landings.B.join(', ')})`,'the mirror image of B','in the line FC']),
-    `Pressed flat, the corner B lands at (${landings.B.join(', ')}), its exact mirror image in the line FC.`));
-  fr.push(frame(draw('drop',0,2,'fc')+dot(P(Pt),{motion:'p'})+lbl(at(folds.drop,0),Pt,'P',10,4,{weight:650})+panel(px,32,['Unfold','two creases cross at P',`P = (${crossing.join(', ')})`,'Fold 3: a crease through P','square to the base']),
-    `Unfolding shows both creases. They cross at P = (${crossing.join(', ')}). The third fold creases through P, square to the base.`));
-  fr.push(frame(draw('drop',90,2)+panel(px,32,['Fold 3, upright','the right-hand strip','stands on the line','through P']),
-    'The strip to the right of P stands upright on the vertical line through P, carrying the ends of both creases.'));
-  fr.push(frame(draw('drop',180,2)+panel(px,32,['Fold 3, flat','B lands on the base','and F on the top edge','the crease marks AB']),
-    'Pressed flat, the strip lies over the sheet: B lands on the base and F on the top edge, both reflected in the line through P.'));
-  fr.push(frame(draw('drop',0,3,'drop')+dot(P(Pf),{r:5,motion:'foot'})+lbl(at(folds.drop,0),Pf,base_mark+' of AB',0,36,{weight:650,fill:C.acc,anchor:'middle'})+panel(px,32,['Unfold: three creases',`the third meets AB`,`at ${base_mark} of its length`,`= 1/(1 + ${show(a)})`]),
-    `Unfolded, the sheet keeps three creases. The third meets the base at ${base_mark} of AB, which is 1/(1 + ${show(a)}): two folds and a pinch divide the edge.`));
-  return {title:'Folding the sheet',viewBox:'0 0 480 210',
-    help:'Each flap turns about its crease line. The flat and folded states are exact: a folded corner lands on its mirror image in the crease, computed in rationals. In between, the same rotation is drawn in an oblique view, the coloured front and white back showing which way the paper faces.',
-    frames:fr};
+  const px=300,P=p=>scr([val(p[0]),val(p[1]),0]),Lf=pt(landings.F),Lb=pt(landings.B);
+  // One table drives both renderings: [fold, angle, creases made, previous flap, panel, description, extras].
+  const steps=[
+    ['eb',0,0,null,['A 3 : 2 sheet',`mark C at BC = ${show(a)} · AB`,'Fold 1: bring F over','a crease from E to B'],
+      `A flat 3 : 2 sheet ABFE with a mark C on the base, ${show(a)} of the width from B. The first fold will crease from corner E to corner B.`],
+    ['eb',60,0,null,['Fold 1, lifting','the corner F rises','the crease line EB','stays on the table'],
+      'The triangle EBF lifts off the table, turning about the line from E to B; the rest of the sheet does not move.'],
+    ['eb',95,0,null,['Fold 1, turning over','past upright, the white','back of the paper','comes into view'],
+      'The flap has turned past upright, so its white back now faces up.'],
+    ['eb',180,0,null,['Fold 1, flat',`F lands at (${landings.F.join(', ')})`,'the mirror image of F','in the line EB'],
+      `Pressed flat, the corner F lands at (${landings.F.join(', ')}), its exact mirror image in the line EB, below the base of the sheet.`,{land:Lf}],
+    ['fc',0,1,'eb',['Unfold','the crease EB stays','Fold 2: bring B over','a crease from F to C'],
+      'Unfolding leaves the crease from E to B. The second fold will crease from corner F to the mark C.'],
+    ['fc',45,1,null,['Fold 2, lifting','the triangle FCB','carries part of','the first crease'],
+      'The triangle FCB lifts, turning about the line from F to C, and carries the lower part of the first crease with it.'],
+    ['fc',120,1,null,['Fold 2, turning over','the flap shows its back','as it passes upright','toward the sheet'],
+      'The triangle FCB has turned past upright and shows its white back as it comes down over the sheet.'],
+    ['fc',180,1,null,['Fold 2, flat',`B lands at (${landings.B.join(', ')})`,'the mirror image of B','in the line FC'],
+      `Pressed flat, the corner B lands at (${landings.B.join(', ')}), its exact mirror image in the line FC.`,{land:Lb}],
+    ['drop',0,2,'fc',['Unfold','two creases cross at P',`P = (${crossing.join(', ')})`,'Fold 3: a crease through P','square to the base'],
+      `Unfolding shows both creases. They cross at P = (${crossing.join(', ')}). The third fold creases through P, square to the base.`,{p:true}],
+    ['drop',90,2,null,['Fold 3, upright','the right-hand strip','stands on the line','through P'],
+      'The strip to the right of P stands upright on the vertical line through P, carrying the ends of both creases.',{p:true}],
+    ['drop',180,2,null,['Fold 3, flat','B lands on the base','and F on the top edge','the crease marks AB'],
+      'Pressed flat, the strip lies over the sheet: B lands on the base and F on the top edge, both reflected in the line through P.',{p:true}],
+    ['drop',0,3,'drop',['Unfold: three creases',`the third meets AB`,`at ${base_mark} of its length`,`= 1/(1 + ${show(a)})`],
+      `Unfolded, the sheet keeps three creases. The third meets the base at ${base_mark} of AB, which is 1/(1 + ${show(a)}): two folds and a pinch divide the edge.`,{p:true,foot:true}],
+  ];
+  const id0=at(folds.drop,0);
+  const svgOf=([k,deg,done,prev,lines,,x={}])=>draw(k,deg,done,prev)
+    +(x.land?dot(P(x.land),{r:4,motion:'land'}):'')
+    +(x.p&&!x.foot&&!deg?dot(P(Pt),{motion:'p'})+lbl(id0,Pt,'P',10,4,{weight:650}):'')
+    +(x.foot?dot(P(Pf),{r:5,motion:'foot'})+lbl(id0,Pf,base_mark+' of AB',0,36,{weight:650,fill:C.acc,anchor:'middle'}):'')
+    +panel(px,32,lines);
+  const v2=p=>[val(p[0]),val(p[1])],line2=(p,q)=>[...v2(p),...v2(q)];
+  const corners=[[A,'A'],[B,'B'],[F,'F'],[E,'E']].map(([p,text])=>({p:v2(p),text,kind:'corner',paper:true}));
+  const stateOf=([k,deg,done,,lines,,x={}])=>({w:val(w),h:1,creases:made.slice(0,done).map(([p,q])=>line2(p,q)),
+    fold:{a:v2(folds[k].a),b:v2(folds[k].b),sgn:folds[k].sgn,angle:deg},
+    marks:[{p:v2(Cm)},...(x.p?[{p:v2(Pt)}]:[]),...(x.foot?[{p:v2(Pf),accent:true}]:[])],
+    pins:[...corners,{p:v2(Cm),text:'C',kind:'edge',paper:true},...(x.p?[{p:v2(Pt),text:'P',kind:'point',paper:true}]:[]),
+      ...(x.land?[{p:v2(x.land),text:'',kind:'land',paper:false}]:[]),
+      ...(x.foot?[{p:v2(Pf),text:base_mark+' of AB',kind:'edge',paper:true}]:[])],
+    panel:lines});
+  return {title:'Folding the sheet',viewBox:'0 0 480 210',step:2400,
+    help:'Each flap turns about its crease line. The flat and folded states are exact: a folded corner lands on its mirror image in the crease, computed in rationals. Where the browser supports WebGL the sheet is shown as paper on a cutting mat, turning continuously; the drawn frames are the same states.',
+    frames:steps.map(st=>frame(svgOf(st),st[5])),three:{states:steps.map(stateOf)}};
 }
 
 /* ---------- 1 · one map: the inner point ---------- */
@@ -135,8 +152,26 @@ function divideScene({marks,points}){
   fr.push(frame(rect(ONE)+line(P([Q(0),ONE]),P([ONE,Q(0)]),{dash:'7 5'})+line(P([Q(0),Q(0)]),P([a,ONE]))+dot(P(turned),{motion:'p'})
     +text(P([a,ONE])[0],P([a,ONE])[1]-6,'E′',{anchor:'middle'})+panel(px-60,40,['Half-turn: method II',`45° line meets B to E′`,`at (${show(turned[0])}, ${show(turned[1])})`,'the same point, turned']),
     `Turn the square half a turn. P lands at (${show(turned[0])}, ${show(turned[1])}), on the 45° line and on the line from the corner to E′ at ${show(a)} along the top: method II.`));
-  return {title:'Two creases divide an edge',viewBox:'0 0 480 210',
-    help:'Every frame is computed exactly from the inner-point formula P = (w/(1+a), h·a/(1+a)). Change a and the crossing moves, but it always marks 1/(1 + a) of the edge. On a square, a half-turn carries Fujimoto’s method I onto method II.',
+  // The same states as paper: each crease is made by folding over and back.
+  const v2=p=>[val(p[0]),val(p[1])];
+  const paper=(a,w,stage,lines,{via=null,turn=0}={})=>{
+    const E=[Q(0),ONE],B=[w,Q(0)],F=[w,ONE],A=[Q(0),Q(0)],Cm=[mul(sub(ONE,a),w),Q(0)],Pt=innerPoint(a,w,ONE),Pf=[Pt[0],Q(0)],top=[Pt[0],ONE];
+    const cr=[[E,B,F],[F,Cm,B],[Pf,top,B]].map(([p,q,r])=>({line:[...v2(p),...v2(q)],fold:{a:v2(p),b:v2(q),sgn:Math.sign(val(V.cross(V.sub(q,p),V.sub(r,p))))}}));
+    return {w:val(w),h:1,turn,creases:cr.slice(0,stage).map(c=>c.line),fold:null,via:via===null?undefined:cr[via].fold,
+      marks:[{p:v2(Cm)},...(stage>=2?[{p:v2(Pt)}]:[]),...(stage>=3?[{p:v2(Pf),accent:true}]:[])],
+      pins:[...[[A,'A'],[B,'B'],[F,'F'],[E,'E']].map(([p,text])=>({p:v2(p),text,kind:'corner',paper:true})),{p:v2(Cm),text:'C',kind:'edge',paper:true},
+        ...(stage>=2?[{p:v2(Pt),text:'P',kind:'point',paper:true}]:[]),...(stage>=3?[{p:v2(Pf),text:show(far(a))+' of AB',kind:'edge',paper:true}]:[])],
+      panel:lines};
+  };
+  const states=[paper(a0,Q(3,2),0,['A 3 : 2 sheet',`Mark C with BC = ${show(a0)} · AB`]),
+    paper(a0,Q(3,2),1,['Crease 1','diagonal E to B'],{via:0}),
+    paper(a0,Q(3,2),2,['Crease 2','F to C','they cross at P'],{via:1}),
+    ...as.map((a,i)=>paper(a,Q(3,2),3,[`a = ${show(a)}`,`P sits at ${show(far(a))} of AB`,`height ${show(near(a))} of AE`,`1/(1 + a) = ${show(far(a))}`],i?{}:{via:2})),
+    paper(a0,ONE,3,['Square sheet',`P = (${show(Pt[0])}, ${show(Pt[1])})`,'Fujimoto: methods I and II','“become one method”']),
+    paper(a0,ONE,3,['Half-turn: method II',`45° line meets B to E′`,`at (${show(turned[0])}, ${show(turned[1])})`,'the same point, turned'],{turn:180})];
+  need(states.length===fr.length,'fold-divide paper states');
+  return {title:'Two creases divide an edge',viewBox:'0 0 480 210',step:3200,three:{states},
+    help:'Every frame is computed exactly from the inner-point formula P = (w/(1+a), h·a/(1+a)). Change a and the crossing moves, but it always marks 1/(1 + a) of the edge. On a square, a half-turn carries Fujimoto’s method I onto method II. Where the browser supports WebGL each crease is made by folding real-looking paper over and back, and the half-turn spins the sheet.',
     frames:fr};
 }
 const add2=(a,b)=>Q(a[0]*b[1]+a[1]*b[0],a[1]*b[1]);

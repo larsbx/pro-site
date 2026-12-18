@@ -58,20 +58,36 @@ Fujimoto quotations are English translations (marked *our translation*) of
 | `fold-atlas` | 4 | all 14 table constructions: 5 under, 6 over, 3 exact | `line_five_error`, …, `nonagon_square` |
 | `fold-mixed` | 7 | 1/11 in 5 halving/division steps vs 10; cost chart to q = 64 | `mixReach_unit`, `mixReach_unit_lower` |
 
-## The physical fold
+## Paper view (three.js)
 
-`fold-crease` is the one scene that draws the paper moving. The flat and folded
-states are exact: the folded flap is the rational reflection of the sheet in the
-crease, and the crossing P and the mark 2/3 come from the kernel. The angles in
-between (45°–120°) are the same rotation drawn in an oblique view, so they are
-schematic; the coloured front and white back show which way the paper faces.
-The player tweens a `<polygon>`'s `points` vertex by vertex when both states
-have the same vertex count, which the scene guarantees by clipping the same
-sheet against the same crease in every frame of a fold.
+`fold-crease` and `fold-divide` fold a sheet, so where WebGL is available they
+are shown as paper: a kami sheet (coloured front, white back, fibre grain and a
+bump map) on a cutting mat, lit by a low sun with soft shadows. Flaps turn
+continuously about their crease lines; each crease of `fold-divide` is made by
+folding over and back, and its last step spins the square half a turn. Creases
+are pressed into both faces of the paper, pencil marks sit on the front, and
+labels follow the corners and marks.
+
+| file | role |
+| --- | --- |
+| `scripts/fold3d-geometry.mjs` | pure: clipping a sheet at a crease, rigid turn about it (lands on the mirror image at 180°), spin, covered marks, timed transitions between states |
+| `scripts/fold-3d.js` | the three.js stage: procedural paper and mat textures, lighting, camera framing, labels |
+| `scripts/build_fold3d.mjs` | bundles it with three.js (already a site dependency) into the classic script `assets/fold-3d.js` via rolldown; deterministic, loads from file://, no external requests |
+| `scripts/fold-scenes.mjs` | each paper scene carries `three.states`, one per drawn frame, built from the same exact values; `step` is its Play interval |
+
+The drawn SVG frames stay the exact, tested record and the fallback: the player
+mounts the paper view only when a scene has `three` states and WebGL is
+available, and keeps the SVG (hidden) otherwise. Any one-step move animates the
+paper unless the reader prefers reduced motion, which sets each state at once.
+The flat and folded states agree with the kernel's rational landings to 1e-9;
+in-between angles are rendering, not claims.
 
 ## Verification
 
 - `tests/fold.test.mjs`:
+  - `tests/fold3d.test.mjs`: paper landings match the exact landings, every
+    fold is a rigid turn that tiles the sheet and rises off the table, and each
+    step's motion ends on its state and finishes before Play moves on;
   - folds are exact reflections: the two landings, involution, the crease as
     perpendicular bisector (Lean `OnCrease`), and flaps that keep their
     vertices across frames so the player turns them smoothly;
@@ -91,7 +107,10 @@ sheet against the same crease in every frame of a fold.
   pin and reference shape mutations, fallback values.
 - `scripts/verify_reading_site.py`: each topic's branch links are exactly the
   pinned URLs; `tests/psc_animation_browser.py` audits every frame (fit,
-  contrast, controls, no-JS fallback) as for the other expositions.
+  contrast, controls, no-JS fallback) as for the other expositions, and the
+  paper views at every step and viewport (canvas shows paper, labels on the
+  canvas, panel present), their motion with and without reduced motion, and
+  loading from file://.
 
 These checks establish the specimen arithmetic and the player's mechanics.
 They do not review the prose as teaching, and they do not re-check the Lean.

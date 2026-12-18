@@ -38,6 +38,7 @@ const generated={
 };
 for(const [group,set] of Object.entries(generated))for(const [id,scene] of Object.entries(set)){
   if(id in scenes||!scene.title||!scene.help||scene.frames.length<3||scene.frames.length>12)throw Error('Invalid '+group+' scene '+id);
+  if(scene.three&&(!Array.isArray(scene.three.states)||scene.three.states.length!==scene.frames.length))throw Error('Invalid '+group+' paper states '+id);
   for(const frame of scene.frames)if(!frame.description||!frame.svg||/<\/?(?:script|foreignObject|svg)\b|\bon[a-z]+\s*=|(?:https?:|javascript:)/i.test(frame.svg))throw Error('Invalid '+group+' frame '+id);
   scenes[id]=scene;
 }
