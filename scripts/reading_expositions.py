@@ -9,7 +9,7 @@ import theorems as th
 
 ROOT=Path(__file__).resolve().parents[1]
 TRAFFIC_FIGURES={"traffic-tick","traffic-stuck","traffic-blocker","traffic-least","traffic-free"}
-WAREHOUSE_FIGURES={"wh-access","wh-comb","wh-depth","wh-stack"}
+WAREHOUSE_FIGURES={"wh-access","wh-comb","wh-depth","wh-stack","wh-time"}
 FOLD_FIGURES={"fold-divide","fold-tree","fold-cost","fold-converge","fold-rates","fold-golden","fold-angles","fold-atlas","fold-mixed"}
 FIGURES={"",*TRAFFIC_FIGURES,*FOLD_FIGURES,*WAREHOUSE_FIGURES,"fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop","renewal-arithmetic","renewal-witness","renewal-saturation","renewal-ranks","renewal-mass"}
 STATUSES={"reviewed","draft"}
@@ -70,6 +70,10 @@ def warehouse_figure(kind):
     if kind=="wh-stack":
         cell=lambda r,k:f'{r[k]["bins"]} / {r[k]["picks"]}' if r.get(k) else "—"
         return table("Same height, same footprint: bins / picks per 1000 ticks",["Height","Racks","Grid, static","Grid, dynamic"],[(r["height"],cell(r,"racks"),cell(r,"static"),cell(r,"dynamic")) for r in s["rows"]]),SIMULATED+" "+s["setting"][0].upper()+s["setting"][1:]+"."
+    if kind=="wh-time":
+        pc=lambda t,k:f'{round(100*t[k]/sum(t.values()))}%'
+        cell=lambda t:" / ".join(pc(t,k) for k in ("drive","bin","wait","port"))
+        return table("Share of robot time: driving / at the bin / waiting on route / at a port",["Height","Racks","Stack grid"],[(r["height"],cell(r["racks"]["time"]),cell(r["grid"]["time"])) for r in s["rows"]]),SIMULATED+" "+s["setting"][0].upper()+s["setting"][1:]+"."
 def traffic_specimens():return json.loads((ROOT/"data/traffic-specimens.json").read_text())["specimens"]
 TRAFFIC_CAPTIONS={
     "traffic-tick":"Starting state. The animation computes six ticks exactly and counts each class after every tick.",

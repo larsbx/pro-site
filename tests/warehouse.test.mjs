@@ -78,12 +78,20 @@ test('specimens show their points and the simulation snapshot is consistent',()=
   for(let i=1;i<d.length;i++){assert.ok(d[i].bins>d[i-1].bins);assert.ok(d[i].picks<d[i-1].picks);}
   for(const r of S['wh-stack'].rows){assert.equal(r.static.bins,1592*r.height);assert.equal(r.racks.bins,988*r.height);
     if(r.dynamic)assert.ok(r.dynamic.bins<r.static.bins);}
+  const T=S['wh-time'], share=t=>t.bin/(t.drive+t.bin+t.wait+t.port);
+  assert.deepEqual(T.rows.map(r=>r.height),S['wh-stack'].rows.map(r=>r.height).filter(h=>h>1));
+  for(const r of T.rows)for(const d of ['racks','grid']){
+    assert.equal(r[d].robots.length,64);
+    for(const [x,y,st] of r[d].robots){assert.ok(T.floors[d][39-y][x]!=='S'||d==='grid',`${d} robot on rack storage`);assert.match(st,/^[rbwp]$/);}
+  }
+  for(let i=1;i<T.rows.length;i++)assert.ok(share(T.rows[i].grid.time)>share(T.rows[i-1].grid.time),'grid digs more as stacks grow');
+  assert.ok(share(T.rows.at(-1).grid.time)>share(T.rows.at(-1).racks.time),'at 16 high the grid spends more time at the bin');
   assert.throws(()=>validateSpecimens({...data,source:{...data.source,revision:'main'}}));
 });
 
 test('scenes: 3–12 frames, distinct descriptions, simulation frames labelled',()=>{
   const scenes=warehouseScenes(data);
-  assert.deepEqual(Object.keys(scenes),['wh-access','wh-comb','wh-depth','wh-stack']);
+  assert.deepEqual(Object.keys(scenes),['wh-access','wh-comb','wh-depth','wh-stack','wh-time']);
   for(const [id,s] of Object.entries(scenes)){
     assert.ok(s.frames.length>=3&&s.frames.length<=12,id);
     assert.equal(new Set(s.frames.map(f=>f.description)).size,s.frames.length,id);

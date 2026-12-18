@@ -14,7 +14,8 @@ review of mathematical fidelity and teaching quality) before promotion.
 - **Point:** aisles cap single-cell storage at 2/3, so storing much more means
   reaching bins that are not at a face. Racks go up and never bury a bin; a
   square stack grid removes the aisles and digs. The draft compares the two from
-  1 to 16 levels high, with static and dynamic slotting.
+  1 to 16 levels high, with static and dynamic slotting, and a laboratory shows
+  the mechanism: where robot time goes as the height grows.
 
 ## Argument, topic by topic
 
@@ -22,11 +23,10 @@ review of mathematical fidelity and teaching quality) before promotion.
 | --- | --- | --- |
 | layout | accessible layouts; every third row aisle gives 2/3 | exact |
 | depth | single cells cap at 2/3; lanes k deep reach 2k/(2k + 1) | proved (W1, E); comb exact |
-| dig-cost | deep floor lanes trade picks for bins badly | simulated |
-| standard | racks L levels high: more bins, no digging | simulated |
+| dig-cost | deep lanes trade picks for bins badly; racks go up instead and are the benchmark | simulated |
 | stack-grid | 1.61× the bins of racks; with static slotting the pick lead ends at about 8 high | simulated |
-| index | dynamic slotting through the bin index lifts the grid 5–39%, more the taller the stacks | simulated |
-| verdict | the grid leads on picks up to 8 high; racks lead at 16 high | simulated |
+| index | dynamic slotting lifts the grid 5–39%; with it the grid leads to 8 high, racks from 12 (crossover about 10–11) | simulated |
+| time | laboratory: vary the height; the grid's share of robot time at the bin grows, racks' barely; transfer to equal storage | simulated |
 | scope | what is proved, checked, simulated and not modelled | — |
 
 ## Evidence kinds
@@ -41,7 +41,8 @@ review of mathematical fidelity and teaching quality) before promotion.
   specimen stops showing its point.
 - **Simulated (snapshot):** every pick rate, the mean of three seeds copied from
   the upstream data files listed in `data/warehouse-specimens.json` at the
-  pinned revision. Every frame and fallback table that shows a pick rate says so.
+  pinned revision, and the laboratory's time shares and robot snapshots, one
+  seed per height. Every frame and fallback table that shows them says so.
 
 ## Files
 
@@ -60,7 +61,9 @@ review of mathematical fidelity and teaching quality) before promotion.
     small square floors, exhaustively, and k = Δ − 2 − t on three lattices;
   - the comb for k = 1 to 6: every brick touches a bar, κ = 2k + 1, exact share,
     and the torus tiles cover every cell once;
-  - the snapshot's trade-offs, scene shape, purity and labels.
+  - the snapshot's trade-offs, scene shape, purity and labels;
+  - the laboratory: 64 robots per snapshot, none on rack storage, and the
+    grid's share of time at the bin rising with height.
 - `tests/test_exposition.py`: the draft's figures, notes, pin agreement and
   simulation labels in the fallback; a bad note path is rejected.
 - `tests/psc_animation_browser.py` runs the per-frame player audit on this

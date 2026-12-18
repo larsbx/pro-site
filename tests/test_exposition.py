@@ -172,7 +172,7 @@ class Exposition(unittest.TestCase):
         self.assertIn(f'https://github.com/larsbx/traffic-theory-research/blob/{rev}/docs/research/2026-12-17-tiling-elongation.md',html)
         self.assertIn('data-exposition-status="draft"',html)
         # Simulated numbers carry their label in the no-script fallback; the specimen pin matches the entry.
-        self.assertEqual(html.count('Simulation snapshot, not a theorem.'),2)
+        self.assertEqual(html.count('Simulation snapshot, not a theorem.'),3)
         spec=json.loads((ROOT/'data/warehouse-specimens.json').read_text())
         self.assertEqual(spec['source']['revision'],rev)
         for kind in ex.WAREHOUSE_FIGURES:

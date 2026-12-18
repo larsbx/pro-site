@@ -700,12 +700,12 @@
       "title": "Warehouse floors: racks against stack grids",
       "project": "traffic",
       "status": "draft",
-      "description": "The standard warehouse stores bins in racks along aisles, and the aisles cost floor. A stack grid removes them: bins sit in stacks under every cell and robots drive on top. This draft asks when the stack grid stores more without picking slower. Proofs say why depth must be cheap; simulations compare the two designs from 1 to 16 levels high.",
+      "description": "The standard warehouse stores bins in racks along aisles, and the aisles cost floor. A stack grid removes them: bins sit in stacks under every cell and robots drive on top, digging for buried bins. This draft asks when the stack grid stores more without picking slower. Proofs say why depth must be cheap; simulations compare the two designs from 1 to 16 levels high, and a laboratory shows where robot time goes.",
       "audience": "A reader comfortable with grids, graphs and averages. No operations research or queueing theory is assumed. Proofs are sketched; every simulated number is labelled as simulation where it appears.",
       "boundary": "Figures that draw layouts are computed exactly from the shared specimens by the site kernel and checked by the site tests. Theorems W1 and E have prose proofs in the linked research notes on an unmerged branch; neither is formalized in Lean or reviewed here. Every pick rate comes from one simulation model on one 40 × 40 footprint, averaged over three seeds; it is evidence about that model, not a theorem, and nothing is calibrated against a real warehouse or priced. No novelty is claimed.",
       "upstream": {
         "repository": "larsbx/traffic-theory-research",
-        "revision": "84c4b09b155274362186567bdf171ee286ed217a",
+        "revision": "29a39f1611177cf4ac92e736f516f8fcee2e1935",
         "ref": "ccr-9f4e6572-4jsg19"
       },
       "topics": [
@@ -730,7 +730,7 @@
           "id": "depth",
           "title": "What can beat a storage share of 2/3?",
           "lead": "With one bin per cell, at most 2/3 of the floor can store bins: an aisle cell can newly serve at most two cells while the aisle carries on (Theorem W1). The cap moves only if a storage cell holds more than one bin.",
-          "definition": "Make each storage cell a 1 × k lane entered from one end, holding k bins one behind another. In the comb, rows of 1 × k aisle bars alternate with two rows of lanes, so each bar serves 2k lanes. Its storage share is 2k/(2k + 1), and Theorem W5 shows no layout of that tiling does better. Theorem E extends this to every tiling by equal convex cells: only elongation, not the number of sides, lowers the aisle share.",
+          "definition": "Make each storage cell a 1 × k lane entered from one end, holding k bins one behind another. In the comb, rows of 1 × k aisle bars alternate with two rows of lanes, so each bar serves 2k lanes and the storage share is 2k/(2k + 1); the last frame shows why no layout of that tiling does better. Theorem E extends the point to every tiling by equal convex cells: elongation, not the number of sides, lowers the aisle share.",
           "formula": "single cells:  s ≤ 2/3;   lanes k deep (comb):  s = 2k ⁄ (2k + 1),  so 8/9 at k = 4",
           "figure": "wh-comb",
           "question": "What has to change for a floor to store much more than 2/3?",
@@ -749,13 +749,13 @@
         },
         {
           "id": "dig-cost",
-          "title": "What does depth cost a robot?",
-          "lead": "A bin at the back of a lane sits behind others. To take it, a robot moves the bins in front aside and back again, and meanwhile it blocks the aisle for others.",
-          "definition": "The simulation charges 2h(d − 1) extra ticks for a bin at depth d, with h = 10 ticks to move one bin. Fast-moving goods sit in the cheapest slots, near a port and at the front of a lane (ABC slotting). With 64 robots booked by a reservation controller on one 40 × 40 floor, deeper lanes store more bins and pick fewer. This prices the gain of the previous section in one model; it is not proved.",
-          "formula": "dig(d) = 2h(d − 1);   lane depth 1 → 4:  bins 988 → 1330,  picks per 1000 ticks 974 → 481   (simulated)",
+          "title": "Why build up rather than deep?",
+          "lead": "A bin at the back of a lane sits behind others. To take it, a robot moves the bins in front aside and back again, and meanwhile it blocks the aisle. Racks avoid this by going up: each level is another face on the same aisle, so every bin stays at the front.",
+          "definition": "The simulation charges 2h(d − 1) ticks to dig out a bin at lane depth d, with h = 10 ticks per bin moved, and 2λl ticks to climb to rack level l, with λ = 2 ticks per level. Fast-moving goods sit in the cheapest slots (ABC slotting), and 64 robots are booked by a reservation controller on one 40 × 40 floor. The lane runs charge no climb, so their depth-1 floor picks 974 per 1000 ticks against 908 for one rack level. The figure shows lanes; racks are the benchmark for everything after it.",
+          "formula": "lanes, depth 1 → 4:  bins 988 → 1330,  picks 974 → 481;   racks, 1 → 16 levels:  bins 988 → 15808,  picks 908 → 641   (simulated, per 1000 ticks)",
           "figure": "wh-depth",
-          "question": "From single-depth racks to lanes four deep, which changes more: bins stored or picks?",
-          "answer": "Picks. Bins rise 35% while picks fall 51%. Deep floor lanes are a poor way to store more, which is why the standard warehouse builds racks upwards instead.",
+          "question": "Lanes four deep add 35% more bins; racks 16 levels high add 1500%. Which loses more picks?",
+          "answer": "The lanes: they lose 51% of their picks, racks 29%. A buried bin costs every bin above it, a high rack bin only its climb. So racks of the same height, on the same floor, robots and λ, are the standard a challenger has to beat.",
           "theorems": [],
           "notes": [
             {
@@ -765,31 +765,14 @@
           ]
         },
         {
-          "id": "standard",
-          "title": "What is the standard to beat?",
-          "lead": "Racks avoid digging by going up. Each level is another face on the same aisle, so every bin is still at the front, and a robot only has to lift its gripper.",
-          "definition": "The benchmark is single-depth racks L levels high, with the floor plan of the first section. A rack bin on level l costs 2λl ticks of climbing and nothing else, with λ ticks per level. A challenger must store more than racks of the same height on the same footprint, with the same 64 robots and the same λ, without picking slower.",
-          "formula": "rack bin on level l:  2λl;   λ = 2, 64 robots:  1, 8, 16 levels → 988, 7904, 15808 bins and 908, 718, 641 picks per 1000 ticks   (simulated)",
-          "figure": "",
-          "question": "Racks 16 levels high store 16 times the bins of one level. Why do they not pick 16 times slower?",
-          "answer": "Because no bin is buried. Each extra level adds only the climb to reach it, so picks fall 29% from 1 to 16 levels, against 51% for lanes four deep on one level.",
-          "theorems": [],
-          "notes": [
-            {
-              "path": "docs/research/2026-12-17-warehouse-challengers.md",
-              "name": "§1–§3"
-            }
-          ]
-        },
-        {
           "id": "stack-grid",
           "title": "Can a stack grid beat racks of the same height?",
           "lead": "Remove the aisles. Fill every square cell with a stack of H bins and let robots drive on the stack tops, digging down for the bin they need. Every cell is storage and every cell is road.",
-          "definition": "With static slotting every bin has a fixed slot. A bin at depth d from the top costs 2h(d − 1) ticks to move the bins above it aside and back, and 2λd² to climb, since every bin above is lifted too. Racks never dig. The simulation compares the two at heights 1, 4, 8, 12 and 16 on the same footprint, robots, controller and λ = 2, averaged over three seeds.",
+          "definition": "With static slotting every bin keeps a fixed slot. A bin at depth d from the top costs 2h(d − 1) ticks to move the bins above it aside and back, and 2λd² to climb, since every bin above is lifted too. The figure compares racks and the grid at heights 1 to 16, averaged over three seeds; the dynamic bars belong to the next section.",
           "formula": "stack bin at depth d:  2h(d − 1) + 2λd²;   4 high:  grid 6368 bins, 1080 picks;   racks 3952 bins, 805 picks   (simulated)",
           "figure": "wh-stack",
           "question": "The grid stores 1.61 times the bins of racks at every height. Does its pick lead last as stacks grow?",
-          "answer": "No. It picks 57% faster at 1 high and 34% faster at 4 high, ties at 8 high (700 against 718, inside the spread between seeds), picks 504 against 679 at 12 high and 358 against 641 at 16 high. Buried bins cost more the deeper they sit, and a rack bin is never buried.",
+          "answer": "No. With static slotting it picks 57% faster at 1 high and 34% faster at 4 high, ties at 8 high (700 against 718, inside the spread between seeds) and falls behind above that. Buried bins cost more the deeper they sit, and a rack bin is never buried.",
           "theorems": [],
           "notes": [
             {
@@ -803,10 +786,10 @@
           "title": "What does a known location for every bin buy?",
           "lead": "The controller knows where every bin is. Static slotting uses that only to find bins. A stack grid can also let bins move, because the index still finds them wherever they go.",
           "definition": "Dynamic slotting keeps 5% of slots free. Bins dug out of a stack are set once onto neighbouring stacks with room instead of being put back, and a picked bin returns to the top of the stack with room nearest a port. Popular bins collect on top of stacks near the ports by themselves. For racks the same rule sends a bin to the cheapest free slot. The return trip is not simulated under either policy.",
-          "formula": "dynamic dig:  h(d − 1) + λd²;   grid picks, static → dynamic:  4 high 1080 → 1131,  8 high 700 → 820,  12 high 504 → 626,  16 high 358 → 496   (simulated)",
+          "formula": "dynamic dig:  h(d − 1) + λd²;   picks, grid dynamic vs racks:  4 high 1131 vs 805,  8 high 820 vs 718,  12 high 626 vs 679,  16 high 496 vs 641   (simulated)",
           "figure": "",
-          "question": "Why does dynamic slotting help the stack grid more the taller its stacks, and racks not at all?",
-          "answer": "Tall stacks bury more bins, so keeping popular bins on top saves more digging: the gain is 5%, 17%, 24% and 39% at 4, 8, 12 and 16 high. Racks bury nothing and already slot fast movers in the cheapest places; dynamic slotting changes their picks by 1–3%, down.",
+          "question": "Dynamic slotting lifts the grid's picks 5%, 17%, 24% and 39% at 4, 8, 12 and 16 high, and racks not at all. Why?",
+          "answer": "Tall stacks bury more bins, so keeping popular bins on top saves more digging. Racks bury nothing and already slot fast movers in the cheapest places; dynamic slotting changes their picks by 1–3%, down. Even so, with its better slotting each, the grid leads at 8 high (820 against 718) and racks lead at 12 high (679 against 626): the pick rates cross at about 10–11 high, by linear interpolation.",
           "theorems": [],
           "notes": [
             {
@@ -816,19 +799,19 @@
           ]
         },
         {
-          "id": "verdict",
-          "title": "Where does each design win?",
-          "lead": "Put the two designs side by side at each height, each with its better slotting: dynamic for the grid, static for racks.",
-          "definition": "The grid holds 1.53 times the bins of racks with its 5% headroom. It picks 40% faster at 4 high (1131 against 805) and 14% faster at 8 high (820 against 718). At 12 high racks pick 8% faster (679 against 626), and at 16 high 29% faster (641 against 496). Interpolating between 8 and 12 high, the pick rates cross at about 10–11 high in this model.",
-          "formula": "8 high:  grid 12099 bins, 820 picks;  racks 7904 bins, 718 picks;   12 high:  grid 18149 bins, 626 picks;  racks 11856 bins, 679 picks;   16 high:  grid 24198 bins, 496 picks;  racks 15808 bins, 641 picks   (simulated)",
-          "figure": "",
-          "question": "A site needs the most storage on a fixed floor and can accept a lower pick rate. Which design does this model favour?",
-          "answer": "The stack grid at 16 high: 1.53 times the bins of 16-level racks at 77% of their picks. Where throughput matters more, the grid up to about 10 high gives both more bins and more picks. Neither answer prices the grid frame, the racks or the robots.",
+          "id": "time",
+          "title": "Laboratory: where does robot time go?",
+          "lead": "The crossover needs a mechanism, not only two curves. Predict before stepping through the figure: as the height grows, which share of robot time grows fastest, and in which design?",
+          "definition": "Fixed: the footprint, 64 robots, the controller, λ = 2, h = 10, ABC demand, racks with static slotting and the grid with dynamic slotting. Varied: the height, 4 to 16. Observed: each robot's state at one tick after warm-up, and the share of all robot time spent driving, at the bin (lifting, and for the grid moving bins aside), waiting on a route, and at a port. One seed per height; the pick rates elsewhere average three.",
+          "formula": "",
+          "figure": "wh-time",
+          "question": "Transfer: a site needs about 15 000 bins on this floor. Racks need 16 levels for 15 808 bins. Which grid height first stores that many, and how do its picks compare?",
+          "answer": "12 high is the first measured grid height with more: 18 149 bins at 626 picks per 1000 ticks, against 641 for 16-level racks. Compared at equal storage rather than equal height, the grid stores 15% more at 2% fewer picks, with four fewer levels. This compares two simulated points; it prices neither the frame nor the robots.",
           "theorems": [],
           "notes": [
             {
               "path": "docs/research/2026-12-17-warehouse-challengers.md",
-              "name": "§4, findings"
+              "name": "§5, where robot time goes"
             }
           ]
         },
@@ -836,7 +819,7 @@
           "id": "scope",
           "title": "What is settled, and what is not?",
           "lead": "The results above are of three kinds that should not be mixed: proofs about layouts, exact checks on small floors, and simulations of one model.",
-          "definition": "Proved on paper: W1 and Theorem E. Checked exactly: W1 by exhaustive search on small floors, and the comb’s share in the figures. Simulated: every pick rate. Not modelled: return trips for picked bins, port service time, aisles wider than one cell, and any cost.",
+          "definition": "Proved on paper: W1 and Theorem E. Checked exactly: W1 by exhaustive search on small floors, and the comb’s share in the figures. Simulated: every pick rate and time share, in one model on one footprint. Not modelled: the trip that puts a picked bin away, port service time, aisles wider than one cell, and any cost.",
           "formula": "",
           "figure": "",
           "question": "Which omission most favours the stack grid?",

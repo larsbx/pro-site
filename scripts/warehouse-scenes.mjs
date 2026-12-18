@@ -125,6 +125,44 @@ function stackScene({setting,rows}){
   return {title:'Racks against a square stack grid',viewBox:'0 0 480 200',help:'Snapshot of a simulation: '+setting+'. The numbers are measurements of that model, not theorems.',frames};
 }
 
+
+// ---- Where robot time goes -------------------------------------------------------
+const TIME=[['drive','driving','#2f7d5b'],['bin','at the bin','#b5482a'],['wait','waiting on route','#8a8f98'],['port','at a port','#3d5f9a']];
+const shares=t=>{const all=TIME.reduce((a,[k])=>a+t[k],0);return Object.fromEntries(TIME.map(([k])=>[k,t[k]/all]));};
+function snapshot(rows,robots,ox,oy,px){
+  const H=rows.length;
+  const cellsSvg=rows.flatMap((r,y)=>[...r].map((c,x)=>c==='S'?'':
+    `<rect x="${ox+x*px}" y="${oy+y*px}" width="${px}" height="${px}" fill="${c==='P'?'#3d5f9a':paint.A}" opacity="${c==='P'?.9:.35}"/>`)).join('');
+  const colour=Object.fromEntries(TIME.map(([k,,c])=>[k[0]==='d'?'r':k[0],c]));
+  return `<rect x="${ox}" y="${oy}" width="${rows[0].length*px}" height="${H*px}" fill="${paint.S}" opacity=".16"/>`+cellsSvg+
+    robots.map(([x,y,s])=>`<circle cx="${ox+(x+.5)*px}" cy="${oy+(H-1-y+.5)*px}" r="${px*.62}" fill="${colour[s]}"/>`).join('');
+}
+function shareBar(t,x,y,w){
+  let at=x;
+  return TIME.map(([k,,c])=>{const v=t[k]*w, r=`<rect x="${at}" y="${y}" width="${v}" height="12" fill="${c}"/>`;at+=v;return r;}).join('');
+}
+function timeScene({setting,floors,rows}){
+  for(const r of rows)for(const d of ['racks','grid'])if(Math.abs(TIME.reduce((a,[k])=>a+shares(r[d].time)[k],0)-1)>1e-9||!r[d].robots.length)throw Error('wh-time row');
+  const bin=r=>({racks:shares(r.racks.time).bin,grid:shares(r.grid.time).bin});
+  if(rows.some((r,i)=>i&&bin(r).grid<=bin(rows[i-1]).grid))throw Error('wh-time: the grid no longer spends more time at the bin as stacks grow');
+  const px=3.6, key=TIME.map(([,l,c],i)=>`<circle cx="${330}" cy="${120+i*18}" r="5" fill="${c}"/>`+text(342,124+i*18,l,{size:12})).join('');
+  const pc=v=>Math.round(100*v)+'%';
+  const frames=[{svg:panel(30,40,['Predict, then step through','one input varies: the height','left racks, right the stack grid','a dot is a robot, coloured by','what it is doing at that tick'])+key,
+    description:'Laboratory. Before stepping on, predict: as the height grows from 4 to 16, which share of robot time grows fastest, and in which design? Each later frame shows every robot on both floors at one tick, coloured by what it is doing, and how all robot time splits over the run.'}];
+  for(const r of rows){
+    const a=shares(r.racks.time), b=shares(r.grid.time);
+    frames.push({svg:snapshot(floors.racks,r.racks.robots,10,30,px)+snapshot(floors.grid,r.grid.robots,168,30,px)+
+      text(10,22,`racks, ${r.height} levels`,{size:12,weight:650})+text(168,22,`stack grid, ${r.height} high`,{size:12,weight:650})+
+      text(330,22,'robot time',{size:12,weight:650})+text(330,44,'racks',{size:11})+shareBar(a,330,50,140)+text(330,80,'grid',{size:11})+shareBar(b,330,86,140)+key+
+      text(10,192,`${SIM}; at the bin: racks ${pc(a.bin)}, grid ${pc(b.bin)}`,{size:11,opacity:.75}),
+      description:`${SIM}. ${r.height} high. Racks spend ${pc(a.drive)} of robot time driving, ${pc(a.bin)} at the bin lifting, ${pc(a.wait)} waiting on a route and ${pc(a.port)} at a port. The stack grid spends ${pc(b.drive)} driving, ${pc(b.bin)} at the bin lifting and moving bins aside, ${pc(b.wait)} waiting and ${pc(b.port)} at a port.`});
+  }
+  const lo=rows[0], hi=rows.at(-1);
+  frames.push({svg:panel(30,40,['Explain',`at the bin, ${lo.height} → ${hi.height} high:`,`racks ${pc(bin(lo).racks)} → ${pc(bin(hi).racks)}`,`grid ${pc(bin(lo).grid)} → ${pc(bin(hi).grid)}`,'buried bins: digging grows','with depth; climbs alone do not'])+text(30,176,SIM+'.',{size:12,opacity:.75}),
+    description:`${SIM}. From ${lo.height} to ${hi.height} high, the share of robot time spent at the bin rises from ${pc(bin(lo).racks)} to ${pc(bin(hi).racks)} for racks and from ${pc(bin(lo).grid)} to ${pc(bin(hi).grid)} for the stack grid. A rack bin costs only its climb; a buried stack bin also costs moving every bin above it, and that cost overtakes the grid's shorter drives between 8 and 12 high.`});
+  return {title:'Laboratory: where robot time goes',viewBox:'0 0 480 200',help:'Snapshot of a simulation: '+setting+'. The numbers are measurements of that model, not theorems.',frames};
+}
+
 export function warehouseScenes(data){
   const s=data.specimens;
   return {
@@ -132,5 +170,6 @@ export function warehouseScenes(data){
     'wh-comb':combScene(s['wh-comb']),
     'wh-depth':depthScene(s['wh-depth']),
     'wh-stack':stackScene(s['wh-stack']),
+    'wh-time':timeScene(s['wh-time']),
   };
 }
