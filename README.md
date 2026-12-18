@@ -85,12 +85,11 @@ full exposition review gate.
   [illustrations](docs/traffic-exposition-animations.md) of BML ticks, jams,
   blocker loops, least jams and free-flow recurrence, computed from one shared
   specimen file and awaiting exposition review.
-- **Warehouse exposition (draft)**: six
+- **Warehouse exposition (draft)**: four
   [illustrations](docs/warehouse-exposition.md) of accessible layouts, the comb
-  and its exact bound, and labelled simulation snapshots comparing racks with
-  two challengers, stack grids and puzzle storage, on one footprint. The proofs
-  are upstream research notes on an unmerged branch, outside the theorem
-  register.
+  and its exact bound, and labelled simulation snapshots comparing racks with a
+  square stack grid from 1 to 16 levels high. The proofs are upstream research
+  notes on an unmerged branch, outside the theorem register.
 - **PSC exposition animations**: eighteen dependency-free, source-scoped
   [interactive illustrations](docs/psc-exposition-animations.md) from letter
   replacement to literal overlap, defects and the geometry of the shift.

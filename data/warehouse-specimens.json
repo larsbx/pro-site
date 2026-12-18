@@ -4,14 +4,14 @@
  "orientation": "rows are listed top to bottom as drawn; the last row is y = 0",
  "source": {
   "repository": "larsbx/traffic-theory-research",
-  "revision": "52bcdf353e734553b585814c76a173691a888a65",
+  "revision": "10cd819ada537b724fb598714375b0d1abaacfef",
   "ref": "ccr-9f4e6572-4jsg19",
   "files": [
    "docs/research/2026-11-30-warehouse-layouts.md",
-   "docs/research/2026-12-01-warehouse-tilings.md",
    "docs/research/2026-12-17-tiling-elongation.md",
    "docs/research/2026-12-17-warehouse-challengers.md",
-   "docs/research/data/2026-12-17-warehouse-challengers.json"
+   "docs/research/data/2026-12-17-warehouse-challengers.json",
+   "docs/research/data/2026-12-17-warehouse-indexed.json"
   ]
  },
  "specimens": {
@@ -79,7 +79,7 @@
    ]
   },
   "wh-stack": {
-   "setting": "one 40 × 40 footprint, 64 robots booked by a reservation controller, ABC slotting, 8 ports, 10 ticks to move one bin aside, 2 ticks per level climbed; racks are single-depth along two-way aisles, stack grids are open floor; mean of three seeds",
+   "setting": "one 40 × 40 footprint, 64 robots booked by a reservation controller, ABC demand, 8 ports, 10 ticks to move one bin aside, 2 ticks per level climbed; racks are single-depth along two-way aisles; dynamic slotting keeps 5% of slots free, leaves dug-out bins on neighbouring stacks and returns picked bins to the top of a stack near a port; mean of three seeds",
    "rows": [
     {
      "height": 1,
@@ -87,14 +87,11 @@
       "bins": 988,
       "picks": 908
      },
-     "hexagonal": {
-      "bins": 1626,
-      "picks": 1514
-     },
-     "square": {
+     "static": {
       "bins": 1592,
       "picks": 1430
-     }
+     },
+     "dynamic": null
     },
     {
      "height": 4,
@@ -102,13 +99,13 @@
       "bins": 3952,
       "picks": 805
      },
-     "hexagonal": {
-      "bins": 6504,
-      "picks": 1130
-     },
-     "square": {
+     "static": {
       "bins": 6368,
-      "picks": 1064
+      "picks": 1080
+     },
+     "dynamic": {
+      "bins": 6050,
+      "picks": 1131
      }
     },
     {
@@ -117,189 +114,29 @@
       "bins": 7904,
       "picks": 718
      },
-     "hexagonal": {
-      "bins": 13008,
-      "picks": 722
-     },
-     "square": {
+     "static": {
       "bins": 12736,
-      "picks": 698
+      "picks": 700
+     },
+     "dynamic": {
+      "bins": 12099,
+      "picks": 820
      }
-    }
-   ]
-  },
-  "wh-puzzle": {
-   "setting": "The frames show a retrieval on a small 8 × 5 floor with 3 empty cells, computed by the simulator with chained moves: the bins between an empty cell and the target shift together in one tick",
-   "width": 8,
-   "height": 5,
-   "port": [
-    0,
-    2
-   ],
-   "escorts": 3,
-   "ticks": [
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    26
-   ],
-   "frames": [
-    [
-     "BBBBBBBB",
-     "BBBBBB.B",
-     "B.BBBBBB",
-     "BBBB.BBB",
-     "BBBBTBBB"
-    ],
-    [
-     "BBBBBBBB",
-     "BBBBBB.B",
-     "B.BBBBBB",
-     "BBBBTBBB",
-     "BBBB.BBB"
-    ],
-    [
-     "BBBBBBBB",
-     "BBBBBB.B",
-     "B.BBBBBB",
-     "BBB.TBBB",
-     "BBBBBBBB"
-    ],
-    [
-     "BBBBBBBB",
-     "BBBBBB.B",
-     "B.BBBBBB",
-     "BBBT.BBB",
-     "BBBBBBBB"
-    ],
-    [
-     "BBBBBBBB",
-     "BBBBBB.B",
-     "BBBBBBBB",
-     "BB.T.BBB",
-     "BBBBBBBB"
-    ],
-    [
-     "BBBBBBBB",
-     "BBBBBB.B",
-     "BBBBBBBB",
-     "BBT..BBB",
-     "BBBBBBBB"
-    ],
-    [
-     "BBBBBBBB",
-     "BBBBBB.B",
-     "BB.BBBBB",
-     "BBTB.BBB",
-     "BBBBBBBB"
-    ],
-    [
-     "BBBBBBBB",
-     "BBBBBB.B",
-     "BBTBBBBB",
-     "BB.B.BBB",
-     "BBBBBBBB"
-    ],
-    [
-     "BBBBBBBB",
-     "BBBBBB.B",
-     "B.TBBBBB",
-     "BBBB.BBB",
-     "BBBBBBBB"
-    ],
-    [
-     "BBBBBBBB",
-     "BBBBBB.B",
-     "BT.BBBBB",
-     "BBBB.BBB",
-     "BBBBBBBB"
-    ],
-    [
-     "BBBBBBBB",
-     "BBBBBB.B",
-     ".TBBBBBB",
-     "BBBB.BBB",
-     "BBBBBBBB"
-    ],
-    [
-     "BBBBBBBB",
-     "BBBBBB.B",
-     "T.BBBBBB",
-     "BBBB.BBB",
-     "BBBBBBBB"
-    ]
-   ]
-  },
-  "wh-frontier": {
-   "setting": "one 40 × 40 footprint, 64 movers (robots, or retrievals in flight for puzzle storage), 2 ticks per level climbed, the other settings as above; mean of three seeds",
-   "points": [
-    {
-     "design": "racks",
-     "label": "1 level",
-     "bins": 988,
-     "picks": 908
     },
     {
-     "design": "racks",
-     "label": "4 levels",
-     "bins": 3952,
-     "picks": 805
-    },
-    {
-     "design": "racks",
-     "label": "8 levels",
-     "bins": 7904,
-     "picks": 718
-    },
-    {
-     "design": "hexagonal",
-     "label": "1 high",
-     "bins": 1626,
-     "picks": 1514
-    },
-    {
-     "design": "hexagonal",
-     "label": "4 high",
-     "bins": 6504,
-     "picks": 1130
-    },
-    {
-     "design": "hexagonal",
-     "label": "8 high",
-     "bins": 13008,
-     "picks": 722
-    },
-    {
-     "design": "square",
-     "label": "1 high",
-     "bins": 1592,
-     "picks": 1430
-    },
-    {
-     "design": "square",
-     "label": "4 high",
-     "bins": 6368,
-     "picks": 1064
-    },
-    {
-     "design": "square",
-     "label": "8 high",
-     "bins": 12736,
-     "picks": 698
-    },
-    {
-     "design": "puzzle",
-     "label": "80 empty",
-     "bins": 1520,
-     "picks": 808
+     "height": 16,
+     "racks": {
+      "bins": 15808,
+      "picks": 641
+     },
+     "static": {
+      "bins": 25472,
+      "picks": 358
+     },
+     "dynamic": {
+      "bins": 24198,
+      "picks": 496
+     }
     }
    ]
   }

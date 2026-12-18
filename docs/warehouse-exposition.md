@@ -1,43 +1,37 @@
 # Warehouse exposition (draft)
 
 `expositions/warehouse.html` explains the warehouse-floor research in
-`larsbx/traffic-theory-research` as one question: which designs can compete
-with racks along aisles? It is `status: draft` in `data/expositions.json`, so it
-renders with the draft note, cannot be cited by an outline's `builds_on`, and
-needs the full exposition review gate (human review of mathematical fidelity
-and teaching quality) before promotion.
+`larsbx/traffic-theory-research` as one question: when does a stack grid store
+more than racks along aisles without picking slower? It is `status: draft` in
+`data/expositions.json`, so it renders with the draft note, cannot be cited by
+an outline's `builds_on`, and needs the full exposition review gate (human
+review of mathematical fidelity and teaching quality) before promotion.
 
 ## Reader and point
 
 - **Reader:** comfortable with grids, graphs and averages; no operations
   research or queueing theory.
-- **Point:** aisles cap single-cell storage at 2/3, so a challenger must store
-  bins behind or above others and make that depth cheap. Racks do it by going
-  up; the draft compares two challengers, stack grids (hexagonal and square)
-  and puzzle storage, with racks of the same height on the same footprint, fleet
-  and lift speed.
+- **Point:** aisles cap single-cell storage at 2/3, so storing much more means
+  reaching bins that are not at a face. Racks go up and never bury a bin; a
+  square stack grid removes the aisles and digs. The draft compares the two from
+  1 to 16 levels high, with static and dynamic slotting.
 
 ## Argument, topic by topic
 
 | topic | claim | evidence |
 | --- | --- | --- |
 | layout | accessible layouts; every third row aisle gives 2/3 | exact |
-| depth | single cells cap at 2/3 whatever the shape; lanes k deep reach 2k/(2k + 1) | proved (W1, W5, E); comb exact |
+| depth | single cells cap at 2/3; lanes k deep reach 2k/(2k + 1) | proved (W1, E); comb exact |
 | dig-cost | deep floor lanes trade picks for bins badly | simulated |
 | standard | racks L levels high: more bins, no digging | simulated |
-| stack-grid | 1.65× the bins of racks at every height; pick lead shrinks to a tie at 8 high | simulated |
-| shape | hexagons pick 3–6% faster than squares on a stack grid, less than W2's 13% | proved (W2) and simulated |
-| puzzle | more bins than one-level racks at 89% of the picks; loses to the 1-high stack grid | simulated |
-| frontier | only hexagonal stack grids are not beaten on both counts | simulated |
-| scope | what is proved, checked, simulated, not modelled and withdrawn | — |
-
-An earlier version of this draft used hexagon aisle rows as the aisle
-baseline and drew a basketweave. Neither is a warehouse design; both are
-withdrawn, and the scope topic says so.
+| stack-grid | 1.61× the bins of racks; with static slotting the pick lead ends at about 8 high | simulated |
+| index | dynamic slotting through the bin index lifts the grid 5–39%, more the taller the stacks | simulated |
+| verdict | the grid leads on picks up to 8 high; racks lead at 16 high | simulated |
+| scope | what is proved, checked, simulated and not modelled | — |
 
 ## Evidence kinds
 
-- **Proved (prose, upstream notes):** W1, W2, W5, Theorem E and the comb's exact
+- **Proved (prose, upstream notes):** W1, Theorem E and the comb's exact
   share. None is in Lean or the theorem register; each topic links its note on
   the pinned branch through the `notes` field, rendered as *Research note, not in
   the theorem register*.
@@ -46,16 +40,14 @@ withdrawn, and the scope topic says so.
   2k/(2k + 1) on a 4 × 3 torus of periods. The scene builders throw if a
   specimen stops showing its point.
 - **Simulated (snapshot):** every pick rate, the mean of three seeds copied from
-  `docs/research/data/2026-12-17-warehouse-challengers.json` at the pinned
-  revision. Every frame and fallback table that shows a pick rate says so. The
-  puzzle figure is a trace from the simulator: it checks that bins and empty
-  cells are conserved and that the target ends at the port.
+  the upstream data files listed in `data/warehouse-specimens.json` at the
+  pinned revision. Every frame and fallback table that shows a pick rate says so.
 
 ## Files
 
 | file | role |
 | --- | --- |
-| `data/warehouse-specimens.json` | floors, comb depths, the puzzle trace and the simulation snapshot, with the source pin |
+| `data/warehouse-specimens.json` | floors, comb depths and the simulation snapshot, with the source pin |
 | `scripts/warehouse-model.mjs` | pure kernel: `accessible`, `unserved`, `charge`, `combFacts`, `tileGraph` |
 | `scripts/warehouse-scenes.mjs` | builds every frame and description from the kernel and the snapshot |
 | `scripts/reading_expositions.py` | no-JavaScript fallback tables from the same JSON; the `notes` field |
