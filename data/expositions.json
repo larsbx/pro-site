@@ -389,6 +389,29 @@
       },
       "topics": [
         {
+          "id": "one-fold",
+          "title": "What does one fold do?",
+          "lead": "Every construction in the booklet is a sequence of folds, and every fold does the same thing: one side of a crease turns over onto the other. Step through the three folds of the inner-point method on a 3 : 2 sheet before reading what they compute.",
+          "definition": "A fold is a reflection. The crease is a line; each point on the moving side lands on its mirror image in that line, and points on the crease stay put. A crease through two points is fixed by them, and a crease that carries a point p onto a point q is the perpendicular bisector of p and q. Unfolding leaves the crease on the sheet, two creases meet in one point, and a third fold square to an edge carries that point down to the edge.",
+          "formula": "fold in the line through a and b:   p ↦ 2c − p,   c = a + ((p − a)·u / u·u) u,   u = b − a",
+          "figure": "fold-crease",
+          "question": "The first fold turns F = (3/2, 1) over the crease from E = (0, 1) to B = (3/2, 0). Before stepping through it, predict where F lands.",
+          "answer": "Its foot on the crease is c = (27/26, 4/13), so F lands at 2c − F = (15/26, −5/13), below the base. Every coordinate stays rational, because the crease runs through rational points.",
+          "theorems": [],
+          "lean": [
+            {
+              "path": "FujimotoOrigami/TwistOrigami.lean",
+              "line": 80,
+              "name": "OnCrease"
+            },
+            {
+              "path": "FujimotoOrigami/TwistOrigami.lean",
+              "line": 158,
+              "name": "increasing"
+            }
+          ]
+        },
+        {
           "id": "one-map",
           "title": "Where do two creases cross?",
           "lead": "Fujimoto’s booklet ねじり折り (I) gives three ways to divide an edge of a sheet: the inner-point, 45°-line and increasing methods. He remarks that on a square “methods I and II become one method” (p. 54, our translation). Why should folding by different routes land on the same marks?",

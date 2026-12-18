@@ -25,7 +25,7 @@ register here. Instead:
 - only the two reviewed calibration theorems (`binary-mark-error`,
   `matched-fifths`) are cited through `theorems`.
 
-All 31 names were checked once against the pinned tree (each declaration starts
+All 33 names were checked once against the pinned tree (each declaration starts
 at the cited line; no `sorry` in `FujimotoOrigami/`). CI checks the shape of the
 pins, not the upstream bytes. Admitting the results to the register requires
 upstream to merge `open-questions`, a pin refresh, source-bound theorem notes and
@@ -47,6 +47,7 @@ Fujimoto quotations are English translations (marked *our translation*) of
 
 | figure | frames | shows | cited |
 | --- | ---: | --- | --- |
+| `fold-crease` | 12 | the physical folds: a 3 : 2 sheet creased E→B, then F→C, then square to the base through P; each flap turns over its crease and lands on its exact mirror image | `OnCrease`, `increasing` |
 | `fold-divide` | 8 | creases E→B, F→C on a 3 : 2 sheet for a = 1/2, 1/4, 3/4; square and half-turn (method II) | `innerPoint`, `innerPoint_eq_fortyFive`, … |
 | `fold-tree` | 6 | division tree to depth 4, unique path to 3/7 | `phiReach_of_coprime`, `phiReach_unique` |
 | `fold-cost` | 7 | 1 → 1/2 → 2/3 → 3/5 → 5/8 → 5/13, cost [2; 1, 1, 2] → 5 | `phiReach_count`, `phiReach_unit_iff` |
@@ -57,9 +58,43 @@ Fujimoto quotations are English translations (marked *our translation*) of
 | `fold-atlas` | 4 | all 14 table constructions: 5 under, 6 over, 3 exact | `line_five_error`, …, `nonagon_square` |
 | `fold-mixed` | 7 | 1/11 in 5 halving/division steps vs 10; cost chart to q = 64 | `mixReach_unit`, `mixReach_unit_lower` |
 
+## Paper view (three.js)
+
+`fold-crease`, `fold-divide` and `fold-converge` fold paper, so where WebGL is
+available they are shown as paper: a kami sheet (coloured front, white back, fibre grain and a
+bump map) on a cutting mat, lit by a low sun with soft shadows. Flaps turn
+continuously about their crease lines; each crease of `fold-divide` is made by
+folding over and back, and its last step spins the square half a turn. In `fold-converge` a strip is folded end onto
+the last mark and back, Fujimoto's trial division of thirds; the newest crease
+is red, earlier creases stay, and each folded end lands exactly on the previous
+mark (tested). A scene may set `three.view`, the camera direction; the strip
+uses a more frontal view than the sheets. Creases
+are pressed into both faces of the paper, pencil marks sit on the front, and
+labels follow the corners and marks.
+
+| file | role |
+| --- | --- |
+| `scripts/fold3d-geometry.mjs` | pure: clipping a sheet at a crease, rigid turn about it (lands on the mirror image at 180°), spin, covered marks, timed transitions between states |
+| `scripts/fold-3d.js` | the three.js stage: procedural paper and mat textures, lighting, camera framing, labels |
+| `scripts/build_fold3d.mjs` | bundles it with three.js (already a site dependency) into the classic script `assets/fold-3d.js` via rolldown; deterministic, loads from file://, no external requests |
+| `scripts/fold-scenes.mjs` | each paper scene carries `three.states`, one per drawn frame, built from the same exact values; `step` is its Play interval |
+
+The drawn SVG frames stay the exact, tested record and the fallback: the player
+mounts the paper view only when a scene has `three` states and WebGL is
+available, and keeps the SVG (hidden) otherwise. Any one-step move animates the
+paper unless the reader prefers reduced motion, which sets each state at once.
+The flat and folded states agree with the kernel's rational landings to 1e-9;
+in-between angles are rendering, not claims.
+
 ## Verification
 
 - `tests/fold.test.mjs`:
+  - `tests/fold3d.test.mjs`: paper landings match the exact landings, every
+    fold is a rigid turn that tiles the sheet and rises off the table, and each
+    step's motion ends on its state and finishes before Play moves on;
+  - folds are exact reflections: the two landings, involution, the crease as
+    perpendicular bisector (Lean `OnCrease`), and flaps that keep their
+    vertices across frames so the player turns them smoothly;
   - inner point on EB and FC on several sheets, and the half-turn identity;
   - every fraction in the depth-9 tree appears once, at depth Σaᵢ − 1; all
     reduced p/q with q ≤ 40 have chain length Σaᵢ − 1; 1/q costs q − 1;
@@ -71,12 +106,15 @@ Fujimoto quotations are English translations (marked *our translation*) of
     q ≤ 127, matching the upstream report). This is finite evidence for the
     open conjecture, not a proof;
   - scene purity, bounds, distinct descriptions, motion keys, and refusal of
-    nine specimen mutations.
+    eleven specimen mutations.
 - `tests/test_exposition.py`: draft status, registered vs branch evidence,
   pin and reference shape mutations, fallback values.
 - `scripts/verify_reading_site.py`: each topic's branch links are exactly the
   pinned URLs; `tests/psc_animation_browser.py` audits every frame (fit,
-  contrast, controls, no-JS fallback) as for the other expositions.
+  contrast, controls, no-JS fallback) as for the other expositions, and the
+  paper views at every step and viewport (canvas shows paper, labels on the
+  canvas, panel present), their motion with and without reduced motion, and
+  loading from file://.
 
 These checks establish the specimen arithmetic and the player's mechanics.
 They do not review the prose as teaching, and they do not re-check the Lean.

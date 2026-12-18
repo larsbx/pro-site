@@ -79,3 +79,19 @@
   .exposition-figure[data-psc-ready]>.psc-static[hidden],.exposition-figure[data-psc-ready]>figcaption[hidden]{display:block!important}
 }
 .plan-status{border-left:3px solid var(--reading-muted);padding:.4rem .8rem;background:var(--soft)}
+
+/* Paper view of fold scenes (scripts/fold-3d.js); the drawn frames remain the fallback. */
+.psc-3d .psc-stage>svg{display:none}
+.psc-3d .psc-stage{padding:0;overflow:hidden;place-items:stretch}
+.fold3d{display:flex;align-items:center;width:100%;min-width:0}
+.fold3d-view{position:relative;flex:none;line-height:0}
+.fold3d-view canvas{display:block;border-radius:4px 0 0 4px}
+.fold3d-labels{position:absolute;inset:0;pointer-events:none;line-height:1.15;overflow:hidden}
+.fold3d-pin{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:650;white-space:nowrap;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 4px rgba(0,0,0,.5)}
+.fold3d-pin.fold3d-point{color:#1b2350;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 2px #fff}
+.fold3d-dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#c8371b;box-shadow:0 0 0 2px #fff,0 1px 3px rgba(0,0,0,.5)}
+.fold3d-dot.fold3d-point{display:none}
+.fold3d-panel{flex:1;min-width:0;display:flex;flex-direction:column;gap:.3rem;padding:.6rem 1rem;color:var(--reading-ink);font-size:.95rem;line-height:1.35}
+.fold3d-panel strong{font-size:1.05rem}
+.fold3d-narrow{flex-direction:column;align-items:stretch}
+.fold3d-narrow .fold3d-view canvas{border-radius:4px 4px 0 0}

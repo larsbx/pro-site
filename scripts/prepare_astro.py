@@ -37,6 +37,8 @@ for dir in ("assets","data","demos"):
 subprocess.run([sys.executable,str(ROOT/"scripts/prepare_psc_certificates.py")],cwd=ROOT,check=True)
 # Reviewed PSC scenes become one local classic player (also works from file://).
 subprocess.run(["node",str(ROOT/"scripts/build_psc_animations.mjs"),str(public/"assets/psc-animations.js")],cwd=ROOT,check=True)
+# The paper view for fold scenes: three.js bundled into one local classic script.
+subprocess.run(["node",str(ROOT/"scripts/build_fold3d.mjs"),str(public/"assets/fold-3d.js")],cwd=ROOT,check=True)
 # Explicit byte-bound public research manuscript assets.
 research_papers.stage(public)
 # Stage the exact manifest-bound picture inventory. Never copy arbitrary

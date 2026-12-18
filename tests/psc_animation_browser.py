@@ -134,6 +134,54 @@ def examine_frames(page, expected=FIGURES):
         slider.evaluate("el=>{el.value='0';el.dispatchEvent(new Event('input',{bubbles:true}));}")
 
 
+# Scenes that fold a sheet also mount the three.js paper view (scripts/fold-3d.js);
+# tests/fold3d.test.mjs pins the same set from the scene data.
+PAPER = {'fold-converge', 'fold-crease', 'fold-divide'}
+
+
+def paper_view(page):
+    """The paper view replaces the drawn frame at every step, shows real pixels and keeps labels on the canvas."""
+    for name in sorted(PAPER):
+        figure = page.locator(f'figure[data-psc-animation="{name}"]')
+        expect(figure).to_have_attribute('data-psc3d', 'ready')
+        expect(figure.locator('.fold3d canvas')).to_be_visible()
+        expect(figure.locator('.psc-stage svg')).to_be_hidden()
+        slider = figure.get_by_role('slider')
+        for index in range(int(slider.get_attribute('max')) + 1):
+            slider.evaluate("(el,val)=>{el.value=val;el.dispatchEvent(new Event('input',{bubbles:true}));}", str(index))
+            expect(figure).to_have_attribute('data-psc-step', str(index))
+            assert figure.locator('.fold3d-panel strong').inner_text().strip(), (name, index)
+            report = figure.locator('.fold3d').evaluate("""root=>{
+              const c=root.querySelector('canvas'),r=c.getBoundingClientRect(),t=document.createElement('canvas');
+              t.width=96;t.height=Math.round(96*c.height/c.width);const g=t.getContext('2d');g.drawImage(c,0,0,t.width,t.height);
+              const d=g.getImageData(0,0,t.width,t.height).data,tones=new Set();let paper=0;
+              for(let i=0;i<d.length;i+=4){tones.add((d[i]>>4)+'.'+(d[i+1]>>4)+'.'+(d[i+2]>>4));if((d[i]>180&&d[i+1]>130&&d[i+2]<120)||(d[i]>200&&d[i+1]>195&&d[i+2]>175))paper++;/* kami front or white back */}
+              const out=[...root.querySelectorAll('.fold3d-pin')].map(e=>[e.textContent,e.getBoundingClientRect()])
+                .filter(([,b])=>b.left<r.left-2||b.top<r.top-2||b.right>r.right+2||b.bottom>r.bottom+2).map(([t])=>t);
+              return {tones:tones.size,paper:paper/(d.length/4),out,labels:root.querySelectorAll('.fold3d-pin').length};}""")
+            assert report['tones'] > 20 and report['paper'] > .04, (name, index, report)
+            assert not report['out'] and report['labels'] >= 4, (name, index, page.viewport_size, report)
+            visible_bounds(page)
+        slider.evaluate("el=>{el.value='0';el.dispatchEvent(new Event('input',{bubbles:true}));}")
+
+
+def paper_motion(page, reduced):
+    """Without reduced motion a step turns the flap through intermediate angles; with it, the state is set at once."""
+    figure = page.locator('figure[data-psc-animation="fold-crease"]')
+    expect(figure).to_have_attribute('data-psc3d', 'ready')
+    stage = figure.locator('.fold3d')
+    figure.get_by_role('button', name='Next step:', exact=False).click()
+    if reduced:
+        expect(stage).not_to_have_attribute('data-moving', 'true')
+    else:
+        expect(stage).to_have_attribute('data-moving', 'true')
+        page.clock.run_for(300)
+        assert 0 < int(stage.get_attribute('data-fold-angle')) < 60, stage.get_attribute('data-fold-angle')
+        page.clock.run_for(800)
+        expect(stage).not_to_have_attribute('data-moving', 'true')
+    expect(stage).to_have_attribute('data-fold-angle', '60')
+
+
 def transport(page, observer=True):
     first = page.locator('[data-psc-animation="fibonacci"]')
     second = page.locator('[data-psc-animation="matrix"]')
@@ -280,9 +328,11 @@ def run():
                     page.goto(base + 'expositions/' + other['id'] + '.html')
                     expect(page.locator('.exposition-topic')).to_have_count(len(other['topics']))
                     examine_frames(page, figures_of(other))
+                    if PAPER <= figures_of(other):
+                        paper_view(page)
                     controls_contrast(page)
                     source_links(page, other)
-                print(f'{width}x{height}: all {len(FIGURES)} PSC figures and {sum(len(figures_of(o)) for o in OTHERS)} others, every frame, controls, source anchors, contrast and fit; observer={observer}', flush=True)
+                print(f'{width}x{height}: all {len(FIGURES)} PSC figures and {sum(len(figures_of(o)) for o in OTHERS)} others, every frame, controls, source anchors, contrast and fit; {len(PAPER)} paper views at every step; observer={observer}', flush=True)
                 context.close()
             context = browser.new_context(java_script_enabled=False, viewport={'width': 320, 'height': 740})
             context.route('**/*', route)
@@ -318,6 +368,9 @@ def run():
                 page.locator('[data-psc-animation="fibonacci"]').get_by_role('button', name='Next step:', exact=False).click()
                 expect(page.locator('[data-psc-animation="fibonacci"]')).to_have_attribute('data-psc-step', '1')
                 motion_probe(page, reduced=preference == 'reduce')
+                # The paper view is a classic local script too, mounted from file://.
+                page.goto((DIST / 'expositions/fujimoto.html').as_uri())
+                paper_motion(page, reduced=preference == 'reduce')
                 context.close()
             browser.close()
     finally:
@@ -326,7 +379,7 @@ def run():
         thread.join(timeout=3)
     assert not denied, denied
     assert not errors, errors
-    print('All exposition browser acceptance checks passed: authored morph, reduced motion, no observer, touch, keyboard, no JS, file://, no external requests or JS errors.')
+    print('All exposition browser acceptance checks passed: authored morph, paper view (WebGL), reduced motion, no observer, touch, keyboard, no JS, file://, no external requests or JS errors.')
 
 
 if __name__ == '__main__':

@@ -9,7 +9,7 @@ import theorems as th
 
 ROOT=Path(__file__).resolve().parents[1]
 TRAFFIC_FIGURES={"traffic-tick","traffic-stuck","traffic-blocker","traffic-least","traffic-free"}
-FOLD_FIGURES={"fold-divide","fold-tree","fold-cost","fold-converge","fold-rates","fold-golden","fold-angles","fold-atlas","fold-mixed"}
+FOLD_FIGURES={"fold-crease","fold-divide","fold-tree","fold-cost","fold-converge","fold-rates","fold-golden","fold-angles","fold-atlas","fold-mixed"}
 WAKE_FIGURES={"wake-bulbs","wake-rays","wake-doubling","wake-rotation"}
 FIGURES={"",*TRAFFIC_FIGURES,*FOLD_FIGURES,*WAKE_FIGURES,"fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop","renewal-arithmetic","renewal-witness","renewal-saturation","renewal-ranks","renewal-mass"}
 STATUSES={"reviewed","draft"}
@@ -72,6 +72,8 @@ def table(caption,head,rows):
 def fold_figure(kind):
     """No-script fallback: the specimen's own exact values, which the scene builders and tests check against the kernel."""
     s=fold_specimens()[kind]
+    if kind=="fold-crease":
+        return table("Where each folded corner lands",("Fold","Corner","Lands at"),[("E to B","F","("+", ".join(s["landings"]["F"])+")"),("F to C","B","("+", ".join(s["landings"]["B"])+")"),("through P, square to AB","P = ("+", ".join(s["crossing"])+")",s["base_mark"]+" of AB")]),f'The animation folds a 3 : 2 sheet three times, turning each flap over its crease, and unfolds it to leave creases that mark {s["base_mark"]} of the base.'
     if kind=="fold-divide":
         return table("Crossing point on the base",("Mark a","P = 1/(1 + a)"),list(zip(s["marks"],s["points"]))),"The animation creases E to B and F to C on a 3 : 2 sheet for each mark, then turns a square half a turn to show method II."
     if kind=="fold-tree":
