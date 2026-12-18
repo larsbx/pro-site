@@ -48,8 +48,8 @@
       "project": "finite-kernels",
       "repository": "larsbx/finite-math-kernels",
       "baseline": "1848ecc80c7095451b8e7d2a789818df3807be3a",
-      "head": "1848ecc80c7095451b8e7d2a789818df3807be3a",
-      "changed": false
+      "head": "8ffbc19ab0c27642e8c038f9afbb758c2d5d0768",
+      "changed": true
     },
     {
       "project": "school-ops",
@@ -285,6 +285,17 @@
         "Core audit at the observed head"
       ],
       "review_date": "2026-12-14"
+    },
+    {
+      "project": "finite-kernels",
+      "head": "8ffbc19ab0c27642e8c038f9afbb758c2d5d0768",
+      "claims": [
+        "Stepanov certificates over finite fields",
+        "Genus two at p = 3 without Stepanov's lemma",
+        "Where the computed certificates stop",
+        "Hosted checks at the Stepanov review head"
+      ],
+      "review_date": "2026-12-18"
     }
   ]
 }

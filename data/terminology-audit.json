@@ -3,7 +3,7 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "2aa6de69445e1335eda613bd5f312c89c66cdca234673a4e9d8936bd1c2c0c2e",
+  "corpus_sha256": "b544d997947a8b08f5c859d7bca82dd008ad88a0135bd05bf6f26a416bce98a2",
   "glossary_sha256": "e9ea1b3539da88ca3798ba81ade18673cdc52264c72b85e488659c78d72dfe02",
   "scope": "Portfolio records (including evidence/source prose, the tangle taxonomy and its reviewed argument guides), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
@@ -11,7 +11,7 @@
     "projects": 51,
     "demos": 10,
     "help_topics": 143,
-    "source_units": 2875,
+    "source_units": 2893,
     "entries": 301,
     "observed": 282,
     "background": 19,
@@ -71,7 +71,7 @@
       "external": 3,
       "field": 20,
       "project": 2,
-      "specialized": 10
+      "specialized": 11
     },
     "spruce-goose": {
       "external": 3,
@@ -620,6 +620,7 @@
       "finite-state",
       "finite-vs-unbounded",
       "frontier-polyglot",
+      "gate",
       "graph",
       "invariant",
       "lean",
@@ -2003,8 +2004,8 @@
       ]
     },
     "ci": {
-      "units": 53,
-      "occurrences": 58,
+      "units": 59,
+      "occurrences": 66,
       "projects": [
         "biz-kit",
         "estate",
@@ -3341,8 +3342,8 @@
       ]
     },
     "finite-certificate": {
-      "units": 83,
-      "occurrences": 85,
+      "units": 88,
+      "occurrences": 92,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -3386,8 +3387,8 @@
       ]
     },
     "finite-field": {
-      "units": 11,
-      "occurrences": 11,
+      "units": 12,
+      "occurrences": 12,
       "projects": [
         "finite-kernels",
         "mandelbrot"
@@ -3463,7 +3464,7 @@
         {
           "unit": "project/finite-kernels/boundary",
           "surface": "search cap",
-          "excerpt": "A finite computed fact is not a proof of the consumer's theorem. A search cap is not a negative result; consumers must identify and justify their theorem adapters."
+          "excerpt": "A finite computed fact is not a proof of the consumer's theorem. A search cap is not a negative result; consumers must identify and justify their theorem adapters. The Stepanov experiment certifies bounds for the stated curves, primes and fields only. It assumes the rationality of the zeta function,"
         },
         {
           "unit": "project/euler-powers/overview/2",
@@ -3661,8 +3662,8 @@
       ]
     },
     "frontier-polyglot": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "finite-kernels"
       ],
@@ -3673,9 +3674,19 @@
           "excerpt": "The CI and Frontier polyglot workflows completed successfully at inspected main."
         },
         {
+          "unit": "project/finite-kernels/claim/7/text",
+          "surface": "Frontier polyglot",
+          "excerpt": "The CI, Frontier polyglot and Julia oracle workflows passed at the reviewed head. The Stepanov experiment is not part of these workflows; its 53 tests are run by hand."
+        },
+        {
           "unit": "project/finite-kernels/source/polyglot/label",
           "surface": "Frontier polyglot",
           "excerpt": "Frontier polyglot"
+        },
+        {
+          "unit": "project/finite-kernels/source/polyglot-1218/label",
+          "surface": "Frontier polyglot",
+          "excerpt": "Frontier polyglot at reviewed head"
         }
       ]
     },
@@ -3723,13 +3734,14 @@
       ]
     },
     "gate": {
-      "units": 61,
-      "occurrences": 62,
+      "units": 62,
+      "occurrences": 63,
       "projects": [
         "biz-kit",
         "crypto-composer",
         "estate",
         "finite-group-tensor-geometry",
+        "finite-kernels",
         "hawala",
         "ida",
         "langlands",
@@ -5468,8 +5480,8 @@
       ]
     },
     "oracle": {
-      "units": 16,
-      "occurrences": 16,
+      "units": 18,
+      "occurrences": 18,
       "projects": [
         "even-cycle-calculus",
         "finite-kernels",
@@ -5492,14 +5504,14 @@
           "excerpt": "The documented packages provide finite arithmetic, exact matrix operations, polynomials, finite graph/automata tools and orbit replay. Python reference implementations are explicitly subordinate where they overlap Mojo."
         },
         {
-          "unit": "project/hawala/scope_note",
-          "surface": "reference model",
-          "excerpt": "Experimental, non-operational reference model; hosted proof checks pass."
+          "unit": "project/finite-kernels/claim/7/text",
+          "surface": "oracle",
+          "excerpt": "The CI, Frontier polyglot and Julia oracle workflows passed at the reviewed head. The Stepanov experiment is not part of these workflows; its 53 tests are run by hand."
         },
         {
-          "unit": "project/even-cycle-calculus/overview/2",
-          "surface": "oracles",
-          "excerpt": "The method isolates collisions in the folded distinguished coordinate, then compares exact finite word counts with graph and matching oracles."
+          "unit": "project/finite-kernels/source/julia-1218/label",
+          "surface": "oracle",
+          "excerpt": "Julia oracle parallel gate at reviewed head"
         }
       ]
     },
@@ -5841,8 +5853,8 @@
       ]
     },
     "polynomial": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 6,
+      "occurrences": 6,
       "projects": [
         "finite-kernels",
         "mandelbrot"
@@ -6045,8 +6057,8 @@
       ]
     },
     "proof": {
-      "units": 243,
-      "occurrences": 276,
+      "units": 244,
+      "occurrences": 278,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -6816,14 +6828,19 @@
       ]
     },
     "residue": {
-      "units": 8,
-      "occurrences": 10,
+      "units": 9,
+      "occurrences": 11,
       "projects": [
         "finite-kernels",
         "mandelbrot",
         "math-vizops"
       ],
       "examples": [
+        {
+          "unit": "project/finite-kernels/claim/4/text",
+          "surface": "modulo",
+          "excerpt": "An experiment outside the tested packages computes Stepanov's auxiliary polynomial for curves y² = f(x) over 𝔽_q. It solves the vanishing conditions modulo p, takes the kernel element R of least degree and checks exactly in 𝔽_p[x] that V^M divides R, where V is the product of x − a over the points b"
+        },
         {
           "unit": "help/poster-field-orbit/what",
           "surface": "residues",
@@ -6838,11 +6855,6 @@
           "unit": "help/orbit-prime/what",
           "surface": "residues",
           "excerpt": "Choose the modulus, so the state space is the p residues of a prime field."
-        },
-        {
-          "unit": "help/orbit-metrics/what",
-          "surface": "residues",
-          "excerpt": "μ counts the steps before the cycle; λ is the cycle length; visited counts distinct residues."
         }
       ]
     },
@@ -8001,7 +8013,7 @@
         {
           "unit": "project/finite-kernels/boundary",
           "surface": "theorem adapters",
-          "excerpt": "A finite computed fact is not a proof of the consumer's theorem. A search cap is not a negative result; consumers must identify and justify their theorem adapters."
+          "excerpt": "A finite computed fact is not a proof of the consumer's theorem. A search cap is not a negative result; consumers must identify and justify their theorem adapters. The Stepanov experiment certifies bounds for the stated curves, primes and fields only. It assumes the rationality of the zeta function,"
         },
         {
           "unit": "help/atlas-gates/what",
@@ -8138,8 +8150,8 @@
       ]
     },
     "trace": {
-      "units": 79,
-      "occurrences": 88,
+      "units": 80,
+      "occurrences": 90,
       "projects": [
         "biz-kit",
         "estate",

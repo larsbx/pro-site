@@ -14,9 +14,9 @@ class ResearchUpdates(unittest.TestCase):
 
     def test_reviewed_coverage_and_canonical_theorem_pins(self):
         self.assertEqual(set(self.review["observations"]),set(reading.ACTIVE))
-        self.assertEqual(set(self.review["sections"]),{"pisot","s-adic-pisot","fujimoto","langlands","school-ops","mandelbrot"})
-        self.assertEqual(sum(len(s["claims"]) for s in self.review["sections"].values()),19)
-        self.assertEqual({k:v["review_date"] for k,v in self.review["sections"].items() if v["review_date"]!=self.review["date"]},{"pisot":"2026-12-15","s-adic-pisot":"2026-12-14","mandelbrot":"2026-12-14"})
+        self.assertEqual(set(self.review["sections"]),{"pisot","s-adic-pisot","fujimoto","langlands","school-ops","mandelbrot","finite-kernels"})
+        self.assertEqual(sum(len(s["claims"]) for s in self.review["sections"].values()),23)
+        self.assertEqual({k:v["review_date"] for k,v in self.review["sections"].items() if v["review_date"]!=self.review["date"]},{"pisot":"2026-12-15","s-adic-pisot":"2026-12-14","mandelbrot":"2026-12-14","finite-kernels":"2026-12-18"})
         b=theorems.validate(self.data)
         for src in b["sources"].values():
             proj=next(p for p in self.data["projects"] if p["id"]==src["project"])
