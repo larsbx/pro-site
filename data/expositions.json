@@ -705,7 +705,7 @@
       "boundary": "Figures that draw layouts are computed exactly from the shared specimens by the site kernel and checked by the site tests. Theorems W1 and E have prose proofs in the linked research notes on an unmerged branch; neither is formalized in Lean or reviewed here. Every pick rate comes from one simulation model on one 40 × 40 footprint, averaged over three seeds; it is evidence about that model, not a theorem, and nothing is calibrated against a real warehouse or priced. No novelty is claimed.",
       "upstream": {
         "repository": "larsbx/traffic-theory-research",
-        "revision": "10cd819ada537b724fb598714375b0d1abaacfef",
+        "revision": "84c4b09b155274362186567bdf171ee286ed217a",
         "ref": "ccr-9f4e6572-4jsg19"
       },
       "topics": [
@@ -785,11 +785,11 @@
           "id": "stack-grid",
           "title": "Can a stack grid beat racks of the same height?",
           "lead": "Remove the aisles. Fill every square cell with a stack of H bins and let robots drive on the stack tops, digging down for the bin they need. Every cell is storage and every cell is road.",
-          "definition": "With static slotting every bin has a fixed slot. A bin at depth d from the top costs 2h(d − 1) ticks to move the bins above it aside and back, and 2λd² to climb, since every bin above is lifted too. Racks never dig. The simulation compares the two at heights 1, 4, 8 and 16 on the same footprint, robots, controller and λ = 2, averaged over three seeds.",
+          "definition": "With static slotting every bin has a fixed slot. A bin at depth d from the top costs 2h(d − 1) ticks to move the bins above it aside and back, and 2λd² to climb, since every bin above is lifted too. Racks never dig. The simulation compares the two at heights 1, 4, 8, 12 and 16 on the same footprint, robots, controller and λ = 2, averaged over three seeds.",
           "formula": "stack bin at depth d:  2h(d − 1) + 2λd²;   4 high:  grid 6368 bins, 1080 picks;   racks 3952 bins, 805 picks   (simulated)",
           "figure": "wh-stack",
           "question": "The grid stores 1.61 times the bins of racks at every height. Does its pick lead last as stacks grow?",
-          "answer": "No. It picks 57% faster at 1 high and 34% faster at 4 high, ties at 8 high (700 against 718, inside the spread between seeds) and picks 358 against 641 at 16 high. Buried bins cost more the deeper they sit, and a rack bin is never buried.",
+          "answer": "No. It picks 57% faster at 1 high and 34% faster at 4 high, ties at 8 high (700 against 718, inside the spread between seeds), picks 504 against 679 at 12 high and 358 against 641 at 16 high. Buried bins cost more the deeper they sit, and a rack bin is never buried.",
           "theorems": [],
           "notes": [
             {
@@ -803,10 +803,10 @@
           "title": "What does a known location for every bin buy?",
           "lead": "The controller knows where every bin is. Static slotting uses that only to find bins. A stack grid can also let bins move, because the index still finds them wherever they go.",
           "definition": "Dynamic slotting keeps 5% of slots free. Bins dug out of a stack are set once onto neighbouring stacks with room instead of being put back, and a picked bin returns to the top of the stack with room nearest a port. Popular bins collect on top of stacks near the ports by themselves. For racks the same rule sends a bin to the cheapest free slot. The return trip is not simulated under either policy.",
-          "formula": "dynamic dig:  h(d − 1) + λd²;   grid picks, static → dynamic:  4 high 1080 → 1131,  8 high 700 → 820,  16 high 358 → 496   (simulated)",
+          "formula": "dynamic dig:  h(d − 1) + λd²;   grid picks, static → dynamic:  4 high 1080 → 1131,  8 high 700 → 820,  12 high 504 → 626,  16 high 358 → 496   (simulated)",
           "figure": "",
           "question": "Why does dynamic slotting help the stack grid more the taller its stacks, and racks not at all?",
-          "answer": "Tall stacks bury more bins, so keeping popular bins on top saves more digging: the gain is 5%, 17% and 39% at 4, 8 and 16 high. Racks bury nothing and already slot fast movers in the cheapest places; dynamic slotting changes their picks by 1–3%, down.",
+          "answer": "Tall stacks bury more bins, so keeping popular bins on top saves more digging: the gain is 5%, 17%, 24% and 39% at 4, 8, 12 and 16 high. Racks bury nothing and already slot fast movers in the cheapest places; dynamic slotting changes their picks by 1–3%, down.",
           "theorems": [],
           "notes": [
             {
@@ -819,11 +819,11 @@
           "id": "verdict",
           "title": "Where does each design win?",
           "lead": "Put the two designs side by side at each height, each with its better slotting: dynamic for the grid, static for racks.",
-          "definition": "The grid holds 1.53 times the bins of racks with its 5% headroom. It picks 40% faster at 4 high (1131 against 805) and 14% faster at 8 high (820 against 718). At 16 high racks pick 29% faster (641 against 496). The crossover lies between 8 and 16 high in this model.",
-          "formula": "8 high:  grid 12099 bins, 820 picks;  racks 7904 bins, 718 picks;   16 high:  grid 24198 bins, 496 picks;  racks 15808 bins, 641 picks   (simulated)",
+          "definition": "The grid holds 1.53 times the bins of racks with its 5% headroom. It picks 40% faster at 4 high (1131 against 805) and 14% faster at 8 high (820 against 718). At 12 high racks pick 8% faster (679 against 626), and at 16 high 29% faster (641 against 496). Interpolating between 8 and 12 high, the pick rates cross at about 10–11 high in this model.",
+          "formula": "8 high:  grid 12099 bins, 820 picks;  racks 7904 bins, 718 picks;   12 high:  grid 18149 bins, 626 picks;  racks 11856 bins, 679 picks;   16 high:  grid 24198 bins, 496 picks;  racks 15808 bins, 641 picks   (simulated)",
           "figure": "",
           "question": "A site needs the most storage on a fixed floor and can accept a lower pick rate. Which design does this model favour?",
-          "answer": "The stack grid at 16 high: 1.53 times the bins of 16-level racks at 77% of their picks. Where throughput matters more, the grid at about 8 high gives both more bins and more picks. Neither answer prices the grid frame, the racks or the robots.",
+          "answer": "The stack grid at 16 high: 1.53 times the bins of 16-level racks at 77% of their picks. Where throughput matters more, the grid up to about 10 high gives both more bins and more picks. Neither answer prices the grid frame, the racks or the robots.",
           "theorems": [],
           "notes": [
             {

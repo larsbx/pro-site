@@ -118,9 +118,10 @@ function stackScene({setting,rows}){
     description:'Single-depth racks and a square stack grid on the same 40 × 40 footprint and the same height. Racks give up floor to aisles but never dig; the stack grid uses every cell but digs for buried bins, with static or dynamic slotting.'}];
   for(const r of rows)frames.push({svg:chart(r)+text(20,46,`${SIM}; ${r.height} level${r.height>1?'s':''} high`,{size:11,opacity:.75}),
     description:`${SIM}. ${r.height} level${r.height>1?'s':''} high, per 1000 ticks. ${say(r)}.`});
-  const top=rows.at(-1), lead=r=>pct((r.dynamic??r.static).picks-r.racks.picks,r.racks.picks);
-  frames.push({svg:panel(30,40,['The trade in this model',`the grid stores ${(top.static.bins/top.racks.bins).toFixed(2)}× the bins of racks`,`pick lead at ${rows[0].height} high: ${lead(rows[0])}`,`at ${top.height} high: ${Math.round(top.dynamic.picks)} against ${Math.round(top.racks.picks)}`,'dynamic slotting pays more as stacks grow'])+text(30,176,SIM+'.',{size:12,opacity:.75}),
-    description:`${SIM}. The stack grid stores ${(top.static.bins/top.racks.bins).toFixed(2)} times the bins of racks. Its pick lead is ${lead(rows[0])} at ${rows[0].height} high; at ${top.height} high it picks ${Math.round(top.dynamic.picks)} against ${Math.round(top.racks.picks)} for racks with dynamic slotting.`});
+  const top=rows.at(-1), best=r=>(r.dynamic??r.static).picks, lead=r=>pct(best(r)-r.racks.picks,r.racks.picks);
+  const ahead=rows.filter(r=>best(r)>r.racks.picks).at(-1), behind=rows.find(r=>best(r)<r.racks.picks);
+  frames.push({svg:panel(30,40,['The trade in this model',`the grid stores ${(top.static.bins/top.racks.bins).toFixed(2)}× the bins of racks`,`pick lead at ${rows[0].height} high: ${lead(rows[0])}`,`at ${top.height} high: ${Math.round(top.dynamic.picks)} against ${Math.round(top.racks.picks)}`,`grid leads up to ${ahead.height} high, racks from ${behind.height}`])+text(30,176,SIM+'.',{size:12,opacity:.75}),
+    description:`${SIM}. The stack grid stores ${(top.static.bins/top.racks.bins).toFixed(2)} times the bins of racks. Its pick lead is ${lead(rows[0])} at ${rows[0].height} high; with dynamic slotting it still leads at ${ahead.height} high, racks lead from ${behind.height} high, and at ${top.height} high the grid picks ${Math.round(top.dynamic.picks)} against ${Math.round(top.racks.picks)} for racks.`});
   return {title:'Racks against a square stack grid',viewBox:'0 0 480 200',help:'Snapshot of a simulation: '+setting+'. The numbers are measurements of that model, not theorems.',frames};
 }
 
