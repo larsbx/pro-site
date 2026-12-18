@@ -298,6 +298,33 @@ def motion_probe(page, reduced):
     assert x2() == target, 'pause must retain the final geometry of the current state'
 
 
+# CI's Chromium falls back to DejaVu Sans, about 17% wider than the local
+# default; measure once in it so a local run catches what CI would. WebGL is
+# disabled so the drawn fallback frames of the paper views are measured too.
+WIDE_FONT = """
+HTMLCanvasElement.prototype.getContext = (get => function (kind, ...rest) {
+  return /webgl/.test(kind) ? null : get.call(this, kind, ...rest);
+})(HTMLCanvasElement.prototype.getContext);
+addEventListener('DOMContentLoaded', () => {
+  const style = document.createElement('style');
+  style.textContent = '.psc-stage svg, .psc-stage svg text { font-family: "DejaVu Sans", sans-serif !important }';
+  document.head.append(style);
+});
+"""
+
+
+def wide_font_fit(browser, base, route):
+    context = browser.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce')
+    context.add_init_script(WIDE_FONT)
+    context.route('**/*', route)
+    page = context.new_page()
+    for entry in [ENTRY, *OTHERS]:
+        page.goto(base + 'expositions/' + entry['id'] + '.html')
+        examine_frames(page, figures_of(entry))
+    print(f'1440x900 in DejaVu Sans without WebGL: every frame of {len(ENTRIES)} expositions fits', flush=True)
+    context.close()
+
+
 def run():
     assert (DIST / 'expositions/psc.html').is_file(), 'Build the Astro dist first.'
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(DIST)))
@@ -317,6 +344,7 @@ def run():
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE') or None,
                                          args=['--no-sandbox', '--disable-dev-shm-usage'])
+            wide_font_fit(browser, base, route)
             for width, height, observer in [(1440, 900, True), (390, 844, True), (320, 740, False)]:
                 context = browser.new_context(viewport={'width': width, 'height': height},
                                               has_touch=width<600, is_mobile=width<600,

@@ -68,9 +68,9 @@ function vertexScene({n,ratio,ratios,sectors:angles,probe,path}){
   const P2=pattern({n,r:frac(ratios[0])}),P4=pattern({n,r:frac(ratios[1])});
   const steps=[
     [pat(0),['Two hexagons','outer radius 1',`inner radius r = ${ratio}`,'(Fujimoto, p. 6)'],`Two concentric regular hexagons: the sheet, of radius 1, and a centre hexagon of radius ${ratio}.`],
-    [pat(1),['Radial pleat creases','from each inner corner','straight out to','the outer corner'],'From each corner of the centre hexagon a crease runs straight out to the matching outer corner.'],
-    [pat(2),['The second crease',`each outer edge is marked`,`at the fraction r = ${ratio}`,'every pleat (shaded) is','a parallelogram'],`Each outer edge is marked at the fraction ${ratio}; a crease from the next inner corner to that mark completes the pleat. Every pleat is a parallelogram, for every ratio.`],
-    [vertex(-1),['One inner vertex','four creases a, b, c, d',`sectors ${secs.join('°, ')}°`,'pleat, centre, pleat, wedge'],`At an inner vertex four creases meet, cutting sectors of ${secs.join(', ')} degrees: pleat k, the centre, pleat k − 1 and the wedge.`],
+    [pat(1),['Radial creases','from each inner corner','straight out to','the outer corner'],'From each corner of the centre hexagon a crease runs straight out to the matching outer corner.'],
+    [pat(2),['The second crease','mark each outer edge',`at the fraction r = ${ratio}`,'every pleat (shaded) is','a parallelogram'],`Each outer edge is marked at the fraction ${ratio}; a crease from the next inner corner to that mark completes the pleat. Every pleat is a parallelogram, for every ratio.`],
+    [vertex(-1),['One inner vertex','four creases a, b, c, d','sectors of',`${secs.join('°, ')}°:`,'pleat, centre,','pleat, wedge'],`At an inner vertex four creases meet, cutting sectors of ${secs.join(', ')} degrees: pleat k, the centre, pleat k − 1 and the wedge.`],
     [vertex(0),['A test point z','folding flat would','reflect it in each','crease in turn'],'A test point z in the first sector. Folding the vertex flat reflects the paper in each crease in turn.'],
     [vertex(1),['Reflect in a',`z moves to ${path[1]<0?path[1]+360:path[1]}°`,'into the wedge'],'Reflected in crease a, the point moves into the wedge.'],
     [vertex(2),['Reflect in b',`now at ${path[2]}°`,'in pleat k − 1'],'Reflected in crease b, it lands in the sector of pleat k − 1.'],
@@ -94,7 +94,7 @@ function collapseScene({n,ratios,order,mv,maekawa:mk,widths}){
   const S=screen([150,128],92);
   const W=p=>width(p).toFixed(3);
   const steps=[
-    [P[0],0,['Mountains and valleys',`order ${order} at every vertex:`,'solid creases fold away,','dashed ones toward you'],`The crease pattern with its mountain folds solid and valley folds dashed, read from layer order ${order} at every inner vertex.`],
+    [P[0],0,['Fold directions',`order ${order} at every vertex:`,'solid creases fold away,','dashed ones toward you'],`The crease pattern with its mountain folds solid and valley folds dashed, read from layer order ${order} at every inner vertex.`],
     [P[0],.3,['Collapsing','each pleat turns under','the centre about','its inner edge'],'Each pleat starts to turn under the centre hexagon about the inner edge it shares with it, and each wedge turns about its own crease.'],
     [P[0],.7,['Nearly flat','the wedges swing round','as the pleats tuck under'],'The pleats are nearly under the centre; the wedges swing round with them.'],
     [P[0],1,['Folded flat','the centre lies on top',`${mv.split('').join(' ')} at every vertex:`,`#M − #V = ${mk}`],`Folded flat. The centre hexagon lies on top and every inner vertex has the assignment ${mv.split('').join(' ')}, so the number of mountains minus valleys is ${mk}.`],
@@ -168,9 +168,9 @@ function zureScene({n,ratio,phis,betas,widths}){
   const S=screen([150,128],92);
   const steps=[
     [P[0],0,['Square pleats','φ = 0°: the inner edges','pushed straight out',`β = ${betas[0]}°, width ${widths[0]}`],'Pleats square to the outer edges, with the centre hexagon not turned: each pleat is an inner edge pushed straight out.'],
-    [P[1],0,[`Turn the centre: φ = ${phis[1]}°`,'pleats stay square','to the outer edges',`β = ${betas[1]}°, width ${widths[1].toFixed(3)}`],`The centre hexagon turned by ${phis[1]} degrees; the pleats stay square to the outer edges, so the sector angle grows to ${betas[1]} degrees and the pleats narrow.`],
+    [P[1],0,['Turn the centre',`by φ = ${phis[1]}°: pleats`,'stay square to the','outer edges',`β = ${betas[1]}°, width ${widths[1].toFixed(3)}`],`The centre hexagon turned by ${phis[1]} degrees; the pleats stay square to the outer edges, so the sector angle grows to ${betas[1]} degrees and the pleats narrow.`],
     [P[2],0,[`φ = ${phis[2]}°`,`β = 90° + φ = ${betas[2]}°`,`width r·cos φ = ${widths[2].toFixed(3)}`],`At ${phis[2]} degrees the sector angle is ${betas[2]} degrees and the pleat width is r cos φ.`],
-    [P[3],0,['Fujimoto’s ずれ (p. 14)',`φ = ${phis[3]}°: the pleats leave`,'the centre radially:',`the basic vertex, β = ${betas[3]}°`],`At ${phis[3]} degrees the centre’s corners face the midpoints of the outer edges, and each pleat leaves its inner corner radially: this is the basic vertex, with β = ${betas[3]} degrees.`],
+    [P[3],0,['Fujimoto’s ずれ',`φ = ${phis[3]}°: the pleats leave`,'the centre radially:','the basic vertex,',`β = ${betas[3]}° (p. 14)`],`At ${phis[3]} degrees the centre’s corners face the midpoints of the outer edges, and each pleat leaves its inner corner radially: this is the basic vertex, with β = ${betas[3]} degrees.`],
     [P[3],.5,['Collapsing the ずれ','the same moves as','the basic twist'],'Collapsing the shifted twist: each pleat turns under the centre exactly as in the basic twist.'],
     [P[3],1,['Folded flat','same angles, layers','and pleat width as the','basic twist; the pleats','end at edge midpoints'],'Folded flat, the shifted twist has the same vertex angles, layer order and pleat width as the basic twist; its pleats are shorter because they end at the midpoints of the outer edges.'],
     [basic,1,['The basic twist',`same r = ${ratio}, φ = 0`,'the vertex is identical:','ずれ turns the outer','polygon, not the vertex'],'The basic twist with the same ratio, folded: the vertex is identical. The shift turns the outer polygon, not the vertex.'],
@@ -208,7 +208,7 @@ function gluingScene({triangle,square,band}){
     [pat(tri,S)+edges(tri,S,E),['At B₂ they differ','again: B₂B₀ is','a mountain'],'At B₂ the types differ again, so the edge from B₂ back to B₀ is a mountain.'],
     [pat(tri,S)+edges(tri,S,E,0),['Back at B₀: both','edges are mountains ✕','types must alternate','round an odd cycle'],'Back at B₀ both of its inner edges are mountains, but they must differ. Types that alternate cannot close up round three edges, so this triangle twist cannot fold flat.'],
     [pat(sq,Sq)+edges(sq,Sq,['M','M','M','M']),['A square twist',`β = ${square.beta}° again; now`,`2θ = 180° − 2θ = ${2*sq.theta}°:`,'orders A and B apply,','one edge type: it glues'],`A square twist with the same sector angle. Now orders A and B apply, which give both inner edges at a vertex the same type, and making every inner edge a mountain glues.`],
-    [chart(),['Only the triangle fails','n odd and','180° − 2θ < β < 2θ;','for n ≥ 4 that','range is empty'],'For each polygon from 3 to 8 sides, the pleat angles that glue round the centre. Only the triangle has a failing range, between 60 and 120 degrees; for four or more sides the range is empty.'],
+    [chart(),['Only n = 3 fails','n odd and','180° − 2θ < β < 2θ;','for n ≥ 4 that','range is empty'],'For each polygon from 3 to 8 sides, the pleat angles that glue round the centre. Only the triangle has a failing range, between 60 and 120 degrees; for four or more sides the range is empty.'],
   ];
   return {title:'Gluing round the centre',viewBox:'0 0 480 245',
     help:'Neighbouring inner vertices share an inner edge, so its mountain or valley type must agree from both ends. In the alternating range each vertex needs two different types, which cannot close up round an odd cycle. The chart is recomputed by searching every choice of layer order at every vertex.',
@@ -241,8 +241,8 @@ function tessellationScene({frames:specs}){
       lines.push(`${NAME[ci]} + ${NAME[cj]} = ${fsum(sp.ratios[ci],sp.ratios[cj])} ${match?'✓':'✕'}`);});
     return [g,lines];};
   const texts=[
-    [['Two twists side by side','each marks the shared','edge at its own ratio,','read the other way'],'Two twists meet along an edge. Each marks the edge where its pleat leaves, at its own ratio, but they traverse the edge in opposite directions, so with equal ratios of one third the marks miss.'],
-    [['Complementary ratios','the marks meet exactly','when r + s = 1'],'With ratios one third and two thirds the marks meet: they agree exactly when the ratios add to 1.'],
+    [['Two twists meet','each marks the shared','edge at its own ratio,','read the other way'],'Two twists meet along an edge. Each marks the edge where its pleat leaves, at its own ratio, but they traverse the edge in opposite directions, so with equal ratios of one third the marks miss.'],
+    [['Ratios that add to 1','the marks meet exactly','when r + s = 1'],'With ratios one third and two thirds the marks meet: they agree exactly when the ratios add to 1.'],
     [['A third twist','t must be 1 − r and','1 − s: with t = 2/3','s + t misses'],'A third twist touching both. Matching the first needs t = 1 − r = 2/3, but matching the second needs t = 1 − s = 1/3: with t = 2/3 one edge fails.'],
     [['Or t = 1/3','now r + t misses: three','mutual neighbours','cannot all pair up'],'With t = 1/3 the other edge fails. Three mutually adjacent cells give three complement equations.'],
     [['All ratios ½','the only solution;','every cell lies in','such a triple'],'With every ratio one half all three edges match. It is the only solution, and since every cell of the hexagonal carrier lies in such a triple, direct matching forces ratio one half everywhere. This is necessary for a tessellation, not a proof that it folds.'],

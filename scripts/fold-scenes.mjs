@@ -79,13 +79,13 @@ function creaseScene({width,mark,landings,crossing,base_mark}){
       'The triangle FCB has turned past upright and shows its white back as it comes down over the sheet.'],
     ['fc',180,1,null,['Fold 2, flat',`B lands at (${landings.B.join(', ')})`,'the mirror image of B','in the line FC'],
       `Pressed flat, the corner B lands at (${landings.B.join(', ')}), its exact mirror image in the line FC.`,{land:Lb}],
-    ['drop',0,2,'fc',['Unfold','two creases cross at P',`P = (${crossing.join(', ')})`,'Fold 3: a crease through P','square to the base'],
+    ['drop',0,2,'fc',['Unfold','two creases cross at P',`P = (${crossing.join(', ')})`,'Fold 3 goes through P,','square to the base'],
       `Unfolding shows both creases. They cross at P = (${crossing.join(', ')}). The third fold creases through P, square to the base.`,{p:true}],
     ['drop',90,2,null,['Fold 3, upright','the right-hand strip','stands on the line','through P'],
       'The strip to the right of P stands upright on the vertical line through P, carrying the ends of both creases.',{p:true}],
     ['drop',180,2,null,['Fold 3, flat','B lands on the base','and F on the top edge','the crease marks AB'],
       'Pressed flat, the strip lies over the sheet: B lands on the base and F on the top edge, both reflected in the line through P.',{p:true}],
-    ['drop',0,3,'drop',['Unfold: three creases',`the third meets AB`,`at ${base_mark} of its length`,`= 1/(1 + ${show(a)})`],
+    ['drop',0,3,'drop',['Three creases',`the third meets AB`,`at ${base_mark} of its length`,`= 1/(1 + ${show(a)})`],
       `Unfolded, the sheet keeps three creases. The third meets the base at ${base_mark} of AB, which is 1/(1 + ${show(a)}): two folds and a pinch divide the edge.`,{p:true,foot:true}],
   ];
   const id0=at(folds.drop,0);
