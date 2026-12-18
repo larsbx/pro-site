@@ -63,7 +63,7 @@ def run():
                         expect(page.locator('[data-atlas-snapshot]')).to_have_count(29)
                 page.goto(base)
                 expect(page.locator('#expositions > ul > li:not(.exposition-outline):not(.exposition-draft)')).to_have_count(1)
-                expect(page.locator('#expositions > ul > li.exposition-draft .outline-status')).to_have_text(['draft', 'draft', 'draft'])
+                expect(page.locator('#expositions > ul > li.exposition-draft .outline-status')).to_have_text(['draft', 'draft', 'draft', 'draft'])
                 page.locator('#exposition-psc > a').click()
                 expect(page.locator('h1')).to_have_text('Pisot substitutions: from words to spectrum')
                 expect(page.locator('.exposition-topic')).to_have_count(PSC_TOPICS)

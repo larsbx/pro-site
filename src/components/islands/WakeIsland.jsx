@@ -1,5 +1,6 @@
 import {useEffect,useMemo,useRef,useState} from "preact/hooks";
 import dataset from "../../generated/wake-data.json";
+import traced from "../../generated/wake-rays.json";
 import wakePoster from "../../generated/wake-background.png?inline";
 import {wakeBackground,drawWake} from "../../lib/wake.mjs";
 import "../../styles/islands.css";
@@ -27,12 +28,12 @@ export default function WakeIsland(){
   const available=useMemo(()=>choices(row.q),[row.q]);
   useEffect(()=>{
     if(!showRaster||!canvas.current)return;
-    try{if(!bg.current)bg.current=wakeBackground(canvas.current);drawWake(canvas.current,row,bg.current);}catch{ /* static diagnostic raster is retained */ }
+    try{if(!bg.current)bg.current=wakeBackground(canvas.current);drawWake(canvas.current,row,bg.current,traced[row.p+"/"+row.q]);}catch{ /* static diagnostic raster is retained */ }
   },[row,showRaster]);
   const setQ=q=>{const a=choices(q);setRow(a.find(v=>v.p===row.p)||a[Math.floor((a.length-1)/2)]);};
   return <div class="live-island wake-island" aria-label="Math-vizops Mandelbrot wake">
     <div class="wake-plots" data-ped-visual-group>
-      {showRaster&&<div class="ped-visual"><canvas {...describe("wake-raster")} ref={canvas} width="700" height="470" class="wake-raster" style={{backgroundImage:"url("+wakePoster+")"}} role="img" aria-label="Math-vizops numerical Mandelbrot raster and schematic wake rays"/><Help topic="wake-raster"/></div>}
+      {showRaster&&<div class="ped-visual"><canvas {...describe("wake-raster")} ref={canvas} width="700" height="470" class="wake-raster" style={{backgroundImage:"url("+wakePoster+")"}} role="img" aria-label={`Numerical Mandelbrot raster with the Newton-traced rays at ${row.lo}/${row.den} and ${row.hi}/${row.den} meeting at the ${row.p}/${row.q} root`}/><Help topic="wake-raster"/></div>}
       <div class="cycle-panel ped-visual"><Cycle row={row}/><div class="wake-exact" {...describe("wake-cycle")}><strong>{row.p}/{row.q}</strong><span>θ− {row.lo}/{row.den}</span><span>θ+ {row.hi}/{row.den}</span><code>{row.word.toString(2).padStart(row.q,"0")}</code></div><Help topic="wake-cycle"/></div>
     </div>
     <div class="island-controls">
@@ -41,6 +42,6 @@ export default function WakeIsland(){
       <HelpField topic="wake-backdrop" klass="ped-check"><label class="check-control"><input {...describe("wake-backdrop")} type="checkbox" checked={showRaster} onChange={e=>setShowRaster(e.currentTarget.checked)}/> Numerical backdrop</label></HelpField>
       <a href="https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/wake/build.py" target="_blank" rel="noopener noreferrer">Source</a>
     </div>
-    <p class="island-scope">Exact wake fractions. Imported landing relation; numerical root and schematic rays.</p>
+    <p class="island-scope">Exact wake fractions. Imported landing relation; numerical root and Newton-traced rays.</p>
   </div>;
 }

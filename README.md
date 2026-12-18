@@ -91,6 +91,15 @@ full exposition review gate.
   `python3 scripts/render_wake_context.py` (numpy) and bound by digest in
   `data/wake-context.json`; the build refuses them if the renderer changes.
   Orbits and characteristic pairs come from the vendored exact wake data.
+- **Wake lab rays**: the lab on the Mandelbrot page draws both characteristic
+  rays of every p/q bulb with q ≤ 12, traced by the same Newton tracer. They are
+  rendered by hand with `python3 scripts/render_wake_lab_rays.py` into
+  `data/wake-lab-rays.json`; `scripts/prepare_islands.py` refuses that file if
+  either renderer changed, a row is missing, or a ray does not end within one
+  pixel of its bulb's root.
+- **Why compute the Mandelbrot set exactly? (draft exposition)**: the
+  motivation for the finite Mandelbrot research. Its polynomial facts are
+  recomputed exactly by `tests/test_finite_mandelbrot_exposition.py`.
 
 - **Fujimoto folding exposition (draft)**: nine exact-state
   [animations](docs/fujimoto-exposition-animations.md) hosting the white paper

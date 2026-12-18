@@ -3,8 +3,8 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "b51eef3939e28df27697a72a47297dd9b2e9bff449846278d9188ebe6cb86bff",
-  "glossary_sha256": "dc1f2369f0caec1bff0f1be98d71cc51c46874bc03e8d148fe2b2ed314309db6",
+  "corpus_sha256": "2aa6de69445e1335eda613bd5f312c89c66cdca234673a4e9d8936bd1c2c0c2e",
+  "glossary_sha256": "e9ea1b3539da88ca3798ba81ade18673cdc52264c72b85e488659c78d72dfe02",
   "scope": "Portfolio records (including evidence/source prose, the tangle taxonomy and its reviewed argument guides), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
   "counts": {
@@ -3080,7 +3080,7 @@
         {
           "unit": "project/math-vizops/source/wake-view/note",
           "surface": "backdrop",
-          "excerpt": "Interactive numerical Mandelbrot backdrop, schematic characteristic rays and exact fractions."
+          "excerpt": "Interactive numerical Mandelbrot backdrop, Newton-traced characteristic rays and exact fractions."
         },
         {
           "unit": "help/poster-mandelbrot-wake/what",
@@ -3090,7 +3090,7 @@
         {
           "unit": "help/poster-mandelbrot-wake/why",
           "surface": "raster",
-          "excerpt": "Exact fractions describe the finite combinatorics; the raster, root location and ray strokes are numerical or schematic."
+          "excerpt": "Exact fractions describe the finite combinatorics; the raster, root location and traced rays are numerical."
         },
         {
           "unit": "help/wake-raster/title",
@@ -6478,7 +6478,7 @@
         {
           "unit": "project/math-vizops/source/wake-view/note",
           "surface": "exact fractions",
-          "excerpt": "Interactive numerical Mandelbrot backdrop, schematic characteristic rays and exact fractions."
+          "excerpt": "Interactive numerical Mandelbrot backdrop, Newton-traced characteristic rays and exact fractions."
         },
         {
           "unit": "project/finite-swarm/stack/2",
@@ -6586,7 +6586,7 @@
         {
           "unit": "project/math-vizops/source/wake-view/note",
           "surface": "characteristic rays",
-          "excerpt": "Interactive numerical Mandelbrot backdrop, schematic characteristic rays and exact fractions."
+          "excerpt": "Interactive numerical Mandelbrot backdrop, Newton-traced characteristic rays and exact fractions."
         }
       ]
     },

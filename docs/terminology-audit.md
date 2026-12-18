@@ -263,5 +263,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `b51eef3939e28df27697a72a47297dd9b2e9bff449846278d9188ebe6cb86bff`
-Glossary digest: `dc1f2369f0caec1bff0f1be98d71cc51c46874bc03e8d148fe2b2ed314309db6`
+Corpus digest: `2aa6de69445e1335eda613bd5f312c89c66cdca234673a4e9d8936bd1c2c0c2e`
+Glossary digest: `e9ea1b3539da88ca3798ba81ade18673cdc52264c72b85e488659c78d72dfe02`

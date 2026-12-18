@@ -95,7 +95,7 @@ class Exposition(unittest.TestCase):
 
     def test_exposition_catalogue_and_source_boundaries(self):
         entries=ex.load()
-        self.assertEqual([(e['id'],e['status']) for e in entries],[('psc','reviewed'),('wakes','draft'),('traffic','draft'),('fujimoto','draft')])
+        self.assertEqual([(e['id'],e['status']) for e in entries],[('psc','reviewed'),('wakes','draft'),('traffic','draft'),('fujimoto','draft'),('finite-mandelbrot','draft')])
         self.assertEqual([e['id'] for e in ex.reviewed_entries()],['psc'])
         self.assertIn('general PSC',entries[0]['boundary'])
         content=entries[0]
