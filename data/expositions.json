@@ -5,10 +5,10 @@
       "id": "psc",
       "title": "Pisot substitutions: from words to spectrum",
       "project": "pisot",
-      "description": "The stationary Pisot substitution conjecture is closed by the imported Liu–Liu / PaperLib theorem. Follow the local coincidence mechanism and replay exact native finite certificates to see what this closure explains—and what remains to be verified.",
+      "description": "The stationary Pisot substitution conjecture is closed by the imported Liu–Liu / PaperLib theorem. Direct ternary G1 has an accepted native source replay. Follow exact finite certificates to distinguish the proof from the constructive work still open.",
       "audience": "A reader comfortable with strings and elementary algebra; no prior substitution dynamics is required.",
       "status": "reviewed",
-      "boundary": "The exact finite certificates establish their literal graph facts; the foundational sketches motivate definitions. Neither establishes the general PSC or a new native formalization. Research links retain the precise hypotheses and evidence boundaries of the canonical PSC record.",
+      "boundary": "The exact finite certificates establish their literal graph facts; foundational sketches motivate definitions. Neither establishes the general PSC or a new native formalization. Direct ternary G1 acceptance rests on #733, not on these animations. The imported theorem and #44/#46 retain separate boundaries.",
       "topics": [
         {
           "id": "substitution",
@@ -170,7 +170,7 @@
           "id": "renewal-finiteness",
           "title": "What makes the renewal computation finite?",
           "lead": "Begin with all six ordered swap seeds. Each round adds every literal irreducible child of every newly reached nonterminal pair. Coincidence singleton rows are terminal.",
-          "definition": "G1 asks for mathematical finiteness of this native seed-reachable carrier. In the direct source-bound ternary route, exact positioned common descendants give productive paths; native Pisot contraction supplies finite strict support and termination for each fixed initial balanced block. Uniting the finitely many seeds and restricting discrepancy preserves finiteness. The finite replay shown here is a complete certificate for this one rule; it is not the general G1 proof.",
+          "definition": "G1 is mathematical finiteness of the native seed-reachable ordered carrier. Under the stated primitive irreducible ternary Pisot hypotheses, #733 accepts the direct source-bound proof: exact positioned common descendants give productive paths and native Pisot contraction gives finite strict support and termination for each fixed initial balanced block. The finite union of swap seeds is finite; discrepancy restriction preserves finiteness. The animated graph is an exact specimen, not the general proof or an unrestricted bound over arbitrary starting words.",
           "formula": "R₀ = six seeds;  Rₙ₊₁ = Rₙ ∪ children(Rₙ)",
           "figure": "renewal-saturation",
           "question": "When can the algorithm certify that it has finished?",
@@ -188,7 +188,7 @@
           "formula": "h(s) = 0 at coincidence;  h(s) = 1 + min h(t) over productive children",
           "figure": "renewal-ranks",
           "question": "Does a finite productive specimen establish the stationary conjecture?",
-          "answer": "No. Its certificate checks the complete literal graph and selected hits for one substitution. The general stationary theorem is separately established in PaperLib; native general correspondence and certificate extraction have separate obligations.",
+          "answer": "No. It checks one complete literal graph and selected hits. General stationary spectrum is separately imported. The direct ternary G1 proof is accepted, but #44 full native dynamical correspondence and #46 complete executable certification remain open.",
           "theorems": [
             "stationary-import",
             "pds-necessary-conditions"
@@ -252,11 +252,11 @@
           "id": "frontier",
           "title": "What closes the conjecture, and what remains native research?",
           "lead": "The imported stationary theorem establishes unique invariant probability and dense dynamical eigenfunction span for the legal two-sided shift and positive Perron-length suspensions on every finite alphabet, including nonunits. The proof is attributed to Liu–Liu / PaperLib, not to the native finite computations.",
-          "definition": "The source-bound native G1 candidate extracts the actual common-descendant lemma from the imported proof, transports literal occurrence positions and labels into native packets, and applies native contraction and finite-carrier machinery. It is not a circular appeal to spectral completeness. The combined source replay remains pending. Full native hull/action/measure correspondence is separate, as are executable witness extraction, native A1′ (eventual equal-letter coincidence) and BH (integral boundary hitting) at their respective scopes.",
-          "formula": "Imported stationary PDS ≠ accepted native G1 ≠ executable general certificates",
+          "definition": "The accepted direct ternary G1 route extracts the common-descendant lemma from PaperLib, transports literal occurrence positions and labels, and applies native contraction and finite-carrier machinery. The #733 exact-head Lean 4.36 replay produced 37 standard-only receipts. This is not a circular appeal to spectral completeness. Full native hull/action/measure correspondence and executable witnesses, including A1′ and BH at their respective scopes, remain separate.",
+          "formula": "Imported stationary PDS ≠ accepted direct ternary G1 ≠ complete executable certificates",
           "figure": "",
-          "question": "Does the merged G1 source prove that all native verification is finished?",
-          "answer": "No. The ternary G1 route was merged before complete cross-source Lean acceptance. Its repaired replay, the full native hull correspondence, and constructive issue #46 remain distinct. Neither nonstationary closure nor independent all-alphabet native proof follows.",
+          "question": "Does accepted direct ternary G1 finish the native verification programme?",
+          "answer": "No. #44 stays open for P0.2 native shift/hull/action/measure correspondence; #46 stays open for source-complete producers, serialized certificates and effective bounds. Neither independent all-alphabet native proof nor nonstationary closure follows.",
           "theorems": [
             "stationary-import",
             "two-obstruction-completion",
@@ -715,6 +715,160 @@
               "name": "mixReach_unit_lower"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "wakes",
+      "title": "Rays and wakes: where fractions meet the Mandelbrot set",
+      "project": "mandelbrot",
+      "status": "draft",
+      "description": "Why do the fractions 41/127 and 42/127 belong to the 3/7 bulb of the Mandelbrot set? Start from the picture, follow two external rays to the bulb’s root, then see that doubling angles modulo 127 picks out exactly these two.",
+      "audience": "Readers who know complex numbers and have seen pictures of the Mandelbrot set, but not external rays or its finite combinatorics.",
+      "boundary": "The pictures and ray paths are numerical display aids. The doubling orbit, its rotation and the two characteristic fractions are exact, computed from the vendored rational_dynamics_py. That these two rays land together at the root is the Douady–Hubbard theorem, imported and not proved here. Nothing here bears on C1 or on local connectivity beyond illustrating the kind of separator they concern.",
+      "topics": [
+        {
+          "id": "bulbs",
+          "title": "Where is the 3/7 bulb?",
+          "lead": "Iterate z ↦ z² + c starting from z = 0. For some complex numbers c the orbit stays bounded, and the Mandelbrot set is the set of all such c. Its picture has a heart-shaped body with smaller discs, called bulbs, attached all round it. Each bulb carries a fraction; this exposition follows one of them, 3/7, from the picture to a computation with whole numbers.",
+          "definition": "In the main cardioid the orbit of 0 settles onto one attracting point. In the p/q bulb, with p/q in lowest terms, it settles onto a cycle of q points, and each step of the cycle turns p/q of a revolution around the point the cycle surrounds. The bulbs sit around the cardioid in the order of their fractions, so the 3/7 bulb lies between the 1/3 bulb at the top and the 1/2 disc on the left. It touches the cardioid at a single point, its root.",
+          "formula": "M = {c ∈ ℂ : the orbit 0, c, c² + c, … of z ↦ z² + c stays bounded}.",
+          "figure": "wake-bulbs",
+          "question": "Predict: inside the 2/5 bulb, how many points does the orbit cycle through, and where on the cardioid is that bulb?",
+          "answer": "Five points, turning 2/5 of a revolution at each step. Since 1/3 < 2/5 < 3/7, its bulb sits between the 1/3 and 3/7 bulbs.",
+          "theorems": []
+        },
+        {
+          "id": "rays",
+          "title": "Which rays reach the root?",
+          "lead": "A picture cannot settle where one piece of the set ends and the next begins. Douady and Hubbard named points of the set from the outside: curves called external rays come in from infinity and end on the set, and a ray’s angle is an exact address.",
+          "definition": "The outside of the set can be mapped conformally onto the outside of the unit disc. The radial lines of the disc become external rays, each labelled by its angle, measured in whole turns. A ray at a rational angle lands at a single point of the set. Exactly two rays land at the root of the 3/7 bulb, at angles 41/127 and 42/127. With the root they cut the plane in two; the side holding the bulb and everything growing from it is the 3/7 wake.",
+          "formula": "θ₋ = 41/127 and θ₊ = 42/127; the wake receives the angles strictly between them.",
+          "figure": "wake-rays",
+          "question": "Do the drawn rays prove that 41/127 and 42/127 land at the root?",
+          "answer": "No. The traced paths are numerical and stop just short of the root; the landing is the Douady–Hubbard theorem, which this page imports.",
+          "theorems": []
+        },
+        {
+          "id": "doubling",
+          "title": "Why the denominator 127?",
+          "lead": "Far from the set, z ↦ z² + c behaves like z ↦ z², and squaring a complex number doubles its angle. So the dynamics acts on external angles by doubling, θ ↦ 2θ with whole turns dropped. The angles that matter for a cycle of 7 points are the ones that come back after 7 doublings.",
+          "definition": "An angle returns after q doublings exactly when 2^q θ − θ is a whole number, that is, when θ is a fraction with denominator 2^q − 1. For q = 7 the denominator is 127. In binary, doubling shifts the digits one place left, so these are the angles whose binary digits repeat every 7 places: 41/127 = 0.0101001 0101001 … and 42/127 = 0.0101010 0101010 ….",
+          "formula": "41 → 82 → 37 → 74 → 21 → 42 → 84 → 41, in 127ths, under θ ↦ 2θ mod 1.",
+          "figure": "wake-doubling",
+          "question": "Predict the denominator for the 1/3 bulb, and the orbit of 1/7 under doubling.",
+          "answer": "2³ − 1 = 7. Doubling gives 1/7 → 2/7 → 4/7 → 8/7, which is 1/7 again once the whole turn is dropped.",
+          "theorems": []
+        },
+        {
+          "id": "rotation",
+          "title": "Why 41 and 42, and not another pair?",
+          "lead": "There are 126 nonzero fractions with denominator 127, and doubling sorts them into eighteen cycles of seven. The 3/7 bulb needs the one cycle that moves the way the bulb’s own orbit does: three sevenths of the way round at every step.",
+          "definition": "List the orbit in order around the circle: 21, 37, 41, 42, 74, 82, 84. Doubling moves every one of them exactly 3 places along, wrapping round, which is a rotation by 3/7. Among the seven, 41 and 42 are the closest neighbours, 1/127 of a turn apart: they are the angles of the two rays at the root, and 1/127 is the share of all angles that enter the 3/7 wake. Which bulb, where it is attached and how wide its wake is all come from arithmetic modulo 127.",
+          "formula": "Places 0, 1, …, 6 move to places +3 mod 7; θ₊ − θ₋ = 1/127.",
+          "figure": "wake-rotation",
+          "question": "For the 1/3 bulb, use the orbit 1/7, 2/7, 4/7. Which two rays land at its root?",
+          "answer": "1/7 and 2/7. Doubling moves each of the three angles one place round, a rotation by 1/3, and 1/7 and 2/7 are the closest neighbours.",
+          "theorems": []
+        },
+        {
+          "id": "exact",
+          "title": "What is exact here, and why the research cares",
+          "lead": "The fractions, the orbit, its rotation and the closest pair are finite facts about whole numbers and are checked exactly. The pictures and the landing statement are of a different kind. That split is why this example belongs to the finite Mandelbrot research.",
+          "definition": "The vendored rational_dynamics_py computes the doubling orbit modulo 2^q − 1 and the characteristic pair for every p/q with q up to 12; the wake experiment on the research page lets you vary p and q. The research asks for more: its conjecture C1 says that any two distinct boundary points of the set are separated by a landing pair of rays that appears at some finite stage of a machine-checkable catalogue. The 3/7 pair is the model case of such a separator.",
+          "formula": "",
+          "figure": "",
+          "question": "Which statements on this page would change if the pictures were computed at a different resolution?",
+          "answer": "Only the pictures, the ray paths and the drawn root. The fractions, the orbit, the rotation and the closest pair are exact and would not change.",
+          "theorems": []
+        }
+      ]
+    },
+    {
+      "id": "finite-mandelbrot",
+      "title": "Why compute the Mandelbrot set exactly?",
+      "project": "mandelbrot",
+      "status": "draft",
+      "description": "Every picture of the Mandelbrot set is a numerical approximation, and its boundary, the part that matters most, is where pictures are least reliable. This exposition shows which facts about the set are finite and can be checked exactly, a classical proof that works modulo 2, and the one analytic question, local connectivity, that finite data cannot settle on its own. That split is the motivation for the finite Mandelbrot research.",
+      "audience": "Readers who know complex numbers and have seen pictures of the Mandelbrot set; no complex analysis is assumed.",
+      "boundary": "The factorizations, the checks modulo 2 and 5 and the root counts are exact and can be repeated with any computer algebra system. Decimal root values are rounded display aids, and the pictures are numerical. Gleason's lemma is classical. The pinched-disc model, the density of preperiodic points, Shishikura's and Yoccoz's theorems and Schleicher's fibre criterion are cited from the literature, not proved here. Nothing here proves MLC or the research conjecture C1.",
+      "topics": [
+        {
+          "id": "pictures",
+          "title": "Can a picture of the set be wrong?",
+          "lead": "A picture of the Mandelbrot set colours each pixel c by iterating z ↦ z² + c from 0 for a fixed number of steps. Once the orbit leaves the disc of radius 2 it escapes to infinity, so that pixel is certainly outside. An orbit that is still inside after a thousand steps might leave after a million. One answer can be certified after finitely many steps; the other never can. The pictures in the rays-and-wakes exposition were made this way.",
+          "definition": "This asymmetry is worst at the boundary, which is the interesting part of the set. Shishikura proved that the boundary has Hausdorff dimension 2, as rough as a planar curve can be, so near it every pixel painted as inside is a guess. The finite research asks which statements about the set a finite computation can certify anyway, and keeps them apart from those it cannot.",
+          "formula": "|zₙ| > 2 for some n  ⟹  c ∉ M.",
+          "figure": "",
+          "question": "Predict: for c = −2 the orbit is 0, −2, 2, 2, 2, … . Is −2 in the set, and could iterating ever certify that?",
+          "answer": "Yes, the orbit stays bounded, so −2 is in M. Iterating alone never certifies this, but the orbit is fixed after two steps, a finite fact about the whole number −2 that can be checked exactly. The next topic is about such points.",
+          "theorems": []
+        },
+        {
+          "id": "exact-points",
+          "title": "Which points can be known exactly?",
+          "lead": "Some parameters have orbits that repeat exactly. Write Q₀ = 0 and Qₙ₊₁ = Qₙ² + c, so Qₙ(c) is the n-th orbit point written as a polynomial in c with whole-number coefficients. If Qₙ(c) = 0, the orbit returns to 0 after n steps and repeats forever. If Qₘ₊ₖ(c) = Qₘ(c), the orbit becomes periodic after m steps.",
+          "definition": "Such parameters are roots of explicit integer polynomials: algebraic numbers that exact arithmetic can name and check. For example Q₃ = c(c³ + 2c² + c + 1). The root 0 is the centre of the main cardioid; the cubic's roots, about −1.7549 and −0.1226 ± 0.7449i, are the centres of the airplane component and of the 1/3 and 2/3 bulbs. Parameters whose orbits become periodic only after a delay lie on the boundary itself and are dense in it.",
+          "formula": "Q₀ = 0,  Qₙ₊₁(c) = Qₙ(c)² + c,  Q₃(c) = c(c³ + 2c² + c + 1).",
+          "figure": "",
+          "question": "Predict how many roots Q₄ has, counted with multiplicity, and how many of them are centres of period-four components.",
+          "answer": "Eight, since Qₙ has degree 2ⁿ⁻¹. The centres of period one and two, c = 0 and c = −1, are among them, because their orbits also return to 0 at step four. The other six are centres of period-four components, provided the eight roots are distinct; the next topic proves they are.",
+          "theorems": []
+        },
+        {
+          "id": "gleason",
+          "title": "A proof by arithmetic modulo 2",
+          "lead": "Are the roots of Qₙ distinct? If two centres coincided, counting components by counting roots would fail. Gleason settled this with a short argument that never looks at a picture: it reduces the coefficients modulo 2.",
+          "definition": "Differentiate the recursion: Q′ₙ₊₁ = 2Qₙ Q′ₙ + 1. So Q′ₙ = 1 + 2g for an integer polynomial g. Suppose c were a repeated root, so Qₙ(c) = 0 and Q′ₙ(c) = 0. Because Qₙ is monic with integer coefficients, c is an algebraic integer, hence so is g(c). But 1 + 2g(c) = 0 gives g(c) = −1/2, which is not an algebraic integer. So all 2ⁿ⁻¹ roots are distinct.",
+          "formula": "Q′ₙ(c) ≡ 1 (mod 2),  so Qₙ and Q′ₙ have no common root.",
+          "figure": "",
+          "question": "For orbits that become periodic after a delay, the polynomial is Qₘ₊ₖ − Qₘ, with derivative Q′ₘ₊ₖ − Q′ₘ. What is that derivative modulo 2, and does Gleason's argument still work?",
+          "answer": "It is 1 − 1 = 0 modulo 2, so the shortcut fails. The research instead checks each such factor modulo another prime; the last topic uses 5. That certifies squarefreeness for the particular polynomial checked, not for all of them at once.",
+          "theorems": []
+        },
+        {
+          "id": "pinched-disc",
+          "title": "Fractions describe the whole set, if it is locally connected",
+          "lead": "Exact points are isolated facts. What ties them together is combinatorics: external rays at rational angles land on the boundary, sometimes two at the same point, as the rays at 41/127 and 42/127 do at the root of the 3/7 bulb. The exposition on rays and wakes follows that example step by step.",
+          "definition": "Douady and Thurston described a model built from such landing pairs alone: take a closed disc and pinch together boundary points whose angles' rays land together, the rational pairs determining the rest as limits. If the Mandelbrot set is locally connected, it is homeomorphic to this model, so its topology is fixed by rational data that finite arithmetic computes. Whether it is locally connected is the MLC conjecture, open since the 1980s. Yoccoz proved it at every parameter that is not infinitely renormalizable.",
+          "formula": "MLC  ⟹  M ≅ D̄ / ∼,  where ∼ pinches the angles of rays that land together.",
+          "figure": "",
+          "question": "If the set is locally connected, does a picture of it carry topological information that the rational landing pairs do not?",
+          "answer": "No: the pinched-disc model then is the set, up to homeomorphism. Geometry, such as the sizes of bulbs, is extra information. Without MLC the model can merge points that the set keeps apart, and that gap is exactly what finite data cannot close on its own.",
+          "theorems": []
+        },
+        {
+          "id": "programme",
+          "title": "What the finite research does with this",
+          "lead": "The finite Mandelbrot research takes this split as its design. What can be observed at finite resolution is recorded as exact certificates: integer polynomials, rational boxes, ray fractions and landing pairs, each checked by a theorem kernel. Analytic statements, such as that a pair of rays lands together, are imported as named theorems rather than recomputed.",
+          "definition": "One obligation remains, the research conjecture C1: any two distinct boundary points are separated by a landing pair of rays that appears at some finite stage of an enumerated catalogue, with a finite certificate a machine can check. Schleicher showed that local connectivity at a point amounts to its fibre, what such ray pairs cannot cut away, being that point alone. So C1 is a finite form of the MLC question, not a way around it. It is the research's priority-zero objective and is open.",
+          "formula": "C1: if A ≠ B are boundary points, some finite stage k of the catalogue certifies a ray pair separating A from B.",
+          "figure": "",
+          "question": "Why can C1 not be proved by checking more and more pairs of boundary points?",
+          "answer": "There are uncountably many boundary points and each check covers finitely many pairs. A proof needs one finite argument that covers all of them at once, and that argument is what the open proof blocks of C1 are meant to supply.",
+          "theorems": []
+        },
+        {
+          "id": "seven-points",
+          "title": "A finished certificate: seven exact points",
+          "lead": "A small finished piece shows the method at work. Which parameters make the orbit reach a fixed point after exactly four steps? They solve Q₅ = Q₄, but that equation also catches every orbit that got there sooner, so it has to be cleaned.",
+          "definition": "Over the integers, Q₅ − Q₄ = c⁵(c + 2)(c³ + 2c² + 2c + 2)F₇, of degree 16. The factor c is the cardioid's centre, c + 2 gives c = −2, fixed after two steps, and the cubic is exactly the part of Q₄ − Q₃ whose orbits are fixed after three. Reducing modulo 5 shows that F₇ is squarefree and shares no root with the other factors. So exactly seven parameters, one real near −1.8929, have orbits fixed after exactly four steps.",
+          "formula": "Q₅ − Q₄ = c⁵(c + 2)(c³ + 2c² + 2c + 2)(c⁷ + 4c⁶ + 6c⁵ + 6c⁴ + 6c³ + 4c² + 2c + 2).",
+          "figure": "",
+          "question": "Check the claim about c = −2 by hand: compute Q₁ to Q₅ at c = −2. After how many steps is the orbit fixed?",
+          "answer": "The values are −2, 2, 2, 2, 2. The orbit is fixed from Q₂ on, so c = −2 is fixed after two steps, not four, and the factor c + 2 is discarded.",
+          "theorems": []
+        },
+        {
+          "id": "scope",
+          "title": "What this shows, and what it does not",
+          "lead": "The seven points are certified exactly: their polynomial, their number and their orbit type. The certificate does not locate them in the picture beyond a numerical estimate, and it says nothing by itself about the boundary near them.",
+          "definition": "That is the general shape of the research. Finite certificates accumulate exact facts: centres, preperiodic points, ray fractions, and landing pairs taken from the literature. The analytic question, whether such facts separate every pair of boundary points, is isolated as C1 and remains open. If C1 is proved, the result is a proof of MLC whose finite parts are machine-checked and whose analytic imports are named; until then, the research is a precise record of what is known exactly.",
+          "formula": "",
+          "figure": "",
+          "question": "Which of these would change if the pictures on this site were recomputed at higher resolution: the count of seven points, the decimal −1.8929, the colour of a pixel next to the boundary?",
+          "answer": "Only the pixel colour. The count is exact, and −1.8929 is a rounding of an exact algebraic number that a finer computation would only refine.",
+          "theorems": []
         }
       ]
     }

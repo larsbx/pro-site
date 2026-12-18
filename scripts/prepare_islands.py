@@ -19,6 +19,10 @@ from prepare_atlas import prepare_atlas
 ROOT=Path(__file__).resolve().parent.parent
 GEN=ROOT/"src/generated"
 GEN.mkdir(parents=True,exist_ok=True)
+# The wake lab's complex window (xmin, xmax, ymin, ymax) and canvas size, shared
+# with scripts/render_wake_lab_rays.py so traced rays and raster agree.
+LAB_VIEW=(-2.15,0.8,-1.15,1.15)
+LAB_SIZE=(700,470)
 
 def verify_sources():
     manifest=json.loads((ROOT/"data/island-provenance.json").read_text())
@@ -97,6 +101,22 @@ def torus():
     # Do not overwrite the locally maintained CSS or rendering adapter.
     (GEN/"torus-poster.svg").write_text(poster)
 
+def traced_rays(rows,m=None):
+    """Check data/wake-lab-rays.json against this view, the rows and its renderers; return {p/q: [θ₋ ray, θ₊ ray]}."""
+    m=m or json.loads((ROOT/"data/wake-lab-rays.json").read_text())
+    assert m["schema"]=="wake-lab-rays/1" and tuple(m["view"])==LAB_VIEW and tuple(m["size"])==LAB_SIZE, "wake lab rays: view"
+    for path,digest in m["renderers"].items():
+        assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest, f"wake lab rays predate their renderer {path}; rerun scripts/render_wake_lab_rays.py"
+    assert set(m["renderers"])=={"scripts/render_wake_lab_rays.py","scripts/render_wake_context.py"}
+    assert set(m["rays"])=={f'{r["p"]}/{r["q"]}' for r in rows}, "wake lab rays: rows"
+    pixel=(LAB_VIEW[1]-LAB_VIEW[0])/LAB_SIZE[0]
+    for r in rows:
+        lam=complex(math.cos(2*math.pi*r["p"]/r["q"]),math.sin(2*math.pi*r["p"]/r["q"])); root=lam/2-lam*lam/4
+        pair=m["rays"][f'{r["p"]}/{r["q"]}']
+        # Numerical sanity, not a landing proof: each traced ray ends within a pixel of its bulb's root.
+        assert len(pair)==2 and all(len(ray)>=2 and abs(complex(*ray[-1])-root)<pixel for ray in pair), f'wake lab rays: {r["p"]}/{r["q"]}'
+    return m["rays"]
+
 def wake():
     base=ROOT/"vendor/math-vizops"
     pins=tomllib.loads((base/"vendored.toml").read_text())
@@ -118,26 +138,45 @@ def wake():
         assert gcd(r["p"],r["q"])==1 and r["den"]==2**r["q"]-1
         assert len(r["cycle"])==r["q"] and {(2*v)%r["den"] for v in r["cycle"]}==set(r["cycle"])
         assert r["hi"]-r["lo"]==1
+    write_json("wake-rays.json",traced_rays(rows))
     write_json("wake-data.json",{"rows":rows,"pin":pkg["commit"],"source":"https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/wake/build.py"})
     # Reuse the source's bounded escape-time backdrop and selected-root overlay.
     template=(base/"vizops/wake/templates/page.html").read_text()
     bg=template[template.index("function drawBackground(){"):template.index("function render(){")]
     overlay=template[template.index(" var row=exact(p,q)"):template.index(" var word=row.word")]
     overlay=overlay.replace(" var row=exact(p,q),nums=row.cycle,M=row.den,lo=row.lo,hi=row.hi,t=2*Math.PI*p/q;"," var p=row.p,q=row.q,nums=row.cycle,M=row.den,lo=row.lo,hi=row.hi,t=2*Math.PI*p/q;")
-    common='''const ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height;
-var xmin=-2.15,xmax=.8,ymin=-1.15,ymax=1.15;
-function sx(x){return(x-xmin)/(xmax-xmin)*W}function sy(y){return(ymax-y)/(ymax-ymin)*H}
-'''
+    schematic=("ctx.save();ctx.lineWidth=3;ctx.setLineDash([9,7]);ctx.strokeStyle='#e3b341';\n"
+        " ctx.beginPath();ctx.moveTo(W-28,35);ctx.bezierCurveTo(W*.78,H*.12,W*.70,H*.18,rx,ry);ctx.stroke();\n"
+        " ctx.beginPath();ctx.moveTo(W-20,H-45);ctx.bezierCurveTo(W*.78,H*.82,W*.66,H*.55,rx,ry);ctx.stroke();ctx.restore();")
+    labels="ctx.fillStyle='#e3b341';ctx.fillText('θ₋ = '+lo+'/'+M,W-155,31);ctx.fillText('θ₊ = '+hi+'/'+M,W-155,H-26);"
+    assert overlay.count(schematic)==1 and overlay.count(labels)==1, "math-vizops wake overlay changed; review the traced-ray replacement"
+    # The template's hand-drawn curves are replaced by the traced polylines; each ends at the drawn root.
+    overlay=overlay.replace(schematic,"ctx.save();ctx.lineWidth=2.5;ctx.lineJoin='round';\n"
+        " rays.forEach(function(ray,k){ctx.strokeStyle=RAY_INK[k];ctx.beginPath();ray.forEach(function(z,i){i?ctx.lineTo(sx(z[0]),sy(z[1])):ctx.moveTo(sx(z[0]),sy(z[1]))});ctx.lineTo(rx,ry);ctx.stroke()});ctx.restore();"
+        # a dark halo keeps the root's labels legible where a ray passes under them
+        "ctx.shadowColor='rgba(0,0,0,.9)';ctx.shadowBlur=4;")
+    overlay=overlay.replace(labels,"ctx.fillStyle=RAY_INK[0];ctx.fillText('θ₋ = '+lo+'/'+M,12,24);ctx.fillStyle=RAY_INK[1];ctx.fillText('θ₊ = '+hi+'/'+M,12,42);"
+        "ctx.fillStyle='#c9d1d9';ctx.fillText('Newton-traced rays',12,60);")
+    coordinate="ctx.fillText('c ≈ '+cr.toFixed(6)+(ci<0?' − ':' + ')+Math.abs(ci).toFixed(6)+'i',Math.min(W-205,rx+12),Math.max(38,ry+7));"
+    assert overlay.count(coordinate)==1, "math-vizops wake overlay changed; review the coordinate label"
+    # Near the right edge the template's label sat on the root and its ray; put it below-left instead.
+    overlay=overlay.replace(coordinate,"var label='c ≈ '+cr.toFixed(6)+(ci<0?' − ':' + ')+Math.abs(ci).toFixed(6)+'i',lw=ctx.measureText(label).width,fits=rx+12+lw<=W-6;"
+        "ctx.fillText(label,fits?rx+12:rx-12-lw,fits?Math.max(38,ry+7):ry+24);")
+    common=('const ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height;\n'
+        'var xmin={},xmax={},ymin={},ymax={};\n'.format(*LAB_VIEW)
+        +'function sx(x){return(x-xmin)/(xmax-xmin)*W}function sy(y){return(ymax-y)/(ymax-ymin)*H}\n')
     (ROOT/"src/lib/wake.mjs").write_text('''// Numerical display-aid functions adapted from the pinned math-vizops template.
+// Ray polylines come from data/wake-lab-rays.json via src/generated/wake-rays.json.
+const RAY_INK=['#e3b341','#79c0ff'];
 export function wakeBackground(canvas){
-'''+common+'var background=null;\n'+bg+'drawBackground();return background;\n}\nexport function drawWake(canvas,row,background){\n'+common+'if(!ctx)return;if(background)ctx.putImageData(background,0,0);\n'+overlay+'\n}\n')
+'''+common+'var background=null;\n'+bg+'drawBackground();return background;\n}\nexport function drawWake(canvas,row,background,rays){\n'+common+'if(!ctx)return;if(background)ctx.putImageData(background,0,0);\n'+overlay+'\n}\n')
     # Small static raster for the pre-hydration first frame. Same numerical display rule,
     # not a membership certificate. PNG encoding uses only the standard library.
-    W,H=350,235; pixels=bytearray()
+    W,H=350,235; pixels=bytearray(); xmin,xmax,ymin,ymax=LAB_VIEW
     for yy in range(H):
-        pixels.append(0);ci=1.15-(yy/H)*2.3
+        pixels.append(0);ci=ymax-(yy/H)*(ymax-ymin)
         for xx in range(W):
-            cr=-2.15+(xx/W)*2.95;zr=zi=0;it=0
+            cr=xmin+(xx/W)*(xmax-xmin);zr=zi=0;it=0
             while it<85 and zr*zr+zi*zi<=4:
                 nr=zr*zr-zi*zi+cr;zi=2*zr*zi+ci;zr=nr;it+=1
             v=18 if it==85 else math.floor(30+150*it/85)

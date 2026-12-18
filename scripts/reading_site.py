@@ -19,10 +19,12 @@ import isnad_surfaces
 import reading_expositions as expositions
 import research_updates
 import tangle_typology
+import visuals
 
 ROOT=Path(__file__).resolve().parents[1]
 # Deliberately explicit intellectual organization: no repository-category
 # recursion, duplicated lab directory, or secondary contribution register.
+# The Visuals page is navigation to each visual's home, not a lab directory.
 MATHEMATICS=(
     ("Substitution dynamics",("pisot","s-adic-pisot")),
     ("Number theory",("pisot-vijayaraghavan","golden-normality","euler-powers","langlands")),
@@ -39,6 +41,9 @@ AREAS=dict(MATHEMATICS)|{"Pedagogy":PEDAGOGY,"Formalized Islamic Sciences":ISLAM
 DISPLAY={"isnad-graph":"Isnad Atlas and Chronicle","school-ops":"Curriculum and assessment","finite-kernels":"Exact finite computation","llm-kernel":"Exact speculative sampling","lean-goose":"Bounded formal expression checking","novelty-lab":"Mathematical novelty and review","langlands":"Finite Langlands computations"}
 METHODS={"normalization":("02.14","Certified finite normalization","normalization.html"),"glossary":("02.13","Glossary","glossary.html")}
 ACTIVE=tuple(p for _,names in MATHEMATICS for p in names if p not in METHODS)+PEDAGOGY+ISLAMIC_SCIENCES
+# Where each demo index entry is read: a local lab page, or its home section.
+LOCAL_LABS={"substitution":"pisot","field-orbit":"finite-kernels"}
+LAB_TARGETS={"bml":"records/11.12.html#bml-torus","gridlock-city":"records/11.12.html#bml-torus","upstream-orbit":"records/11.11.html#rauzy-torus","mandelbrot-wake":"records/11.13.html#wake-cycles","mandelbrot-atlas":"records/11.13.html#ray-address-atlas","fold-lab":"demos/guided/fold-lab.html","paper-motifs":"demos/guided/mechanical-metamaterials.html","evidence-gate":"index.html"}
 PSC_ROUTES=(
     ("Imported stationary theorem",("stationary-import",)),
     ("P0: backward transfer and seed productivity",("two-obstruction-completion","occurrence-path-lift","pds-necessary-conditions")),
@@ -83,6 +88,7 @@ def toc(data,index):
         ("formalized-islamic-sciences","Formalized Islamic Sciences",f'<ul>{"".join(row(p) for p in alphabetical(by,ISLAMIC_SCIENCES))}</ul>'),
         ("mathematics","Mathematics",math),
         ("pedagogy","Pedagogy",f'<ul>{"".join(row(p) for p in alphabetical(by,PEDAGOGY))}</ul>'),
+        ("visuals","Visuals",f'<ul><li id="visuals-all">{link(visuals.PATH,"Every experiment, animation and drawing")}</li></ul>'),
     )
     body='<nav id="projects" aria-label="Index">'+''.join(f'<section class="contents-discipline" id="{esc(ident)}"><h1>{esc(title)}</h1>{content}</section>' for ident,title,content in disciplines)+'</nav>'
     return page("Index",body,home=True)
@@ -188,14 +194,14 @@ def experiments(pid,index):
     if pid=="isnad-graph":
         return isnad_surfaces.links(prefix="../")
     if pid=="pisot":
-        return '<section class="experiments" id="project-visuals"><h2>Experiments</h2><p>'+link("../lab-41.11.html","Literal substitution explorer")+'</p>'+island("torus","rauzy-torus","Rauzy torus diagnostic","Explore the parameter-dependent symbolic and geometric realization; the displayed trajectories are diagnostic, not a proof of the general conjecture.")+'</section>'
+        return '<section class="experiments" id="project-visuals"><h2>Experiments</h2><p>'+link("../lab-41.11.html","Literal substitution explorer")+'</p>'+island("torus","rauzy-torus","Rauzy torus diagnostic","Explore the parameter-dependent symbolic and geometric realization; the displayed trajectories are diagnostic, not a proof of the general conjecture.")+visuals.subject_stills(pid)+'</section>'
     if pid=="traffic":
         return '<section class="experiments" id="project-visuals"><h2>Experiment</h2>'+island("bml","bml-torus","BML cellular automaton","Vary density and transition rule to observe free flow, blocking and gridlock. The torus and street modes are finite simulations, not real-road predictions.")+'</section>'
     if pid=="mandelbrot":
         gallery=atlas_gallery.record_gallery()
         # Keep every verified snapshot on one canonical subject page. The
         # old gallery uses native more-details, not a modal.
-        return '<section class="experiments" id="project-visuals"><h2>Experiments</h2>'+island("wake","wake-cycles","Rational wake cycles","The doubling orbit and characteristic fractions are exact; the background image is numerical.")+'<section class="experiment" id="ray-address-atlas"><h3>Ray address atlas</h3><p>Exact source-emitted rows and numerical parameter-plane placements are kept distinct.</p>'+gallery+'<!--ASTRO_ISLAND:atlas-->'+note_topics(ped.page_keys('<!--ASTRO_ISLAND:atlas-->'+gallery))+'</section></section>'
+        return '<section class="experiments" id="project-visuals"><h2>Experiments</h2>'+island("wake","wake-cycles","Rational wake cycles","The doubling orbit and characteristic fractions are exact; the background image is numerical.")+'<section class="experiment" id="ray-address-atlas"><h3>Ray address atlas</h3><p>Exact source-emitted rows and numerical parameter-plane placements are kept distinct.</p>'+gallery+'<!--ASTRO_ISLAND:atlas-->'+note_topics(ped.page_keys('<!--ASTRO_ISLAND:atlas-->'+gallery))+'</section>'+visuals.subject_stills(pid)+'</section>'
     if pid=="finite-kernels":
         return '<section class="experiments" id="project-visuals"><h2>Experiment</h2><p>'+link("../lab-41.12.html","Prime-field orbit explorer")+'</p></section>'
     if pid=="fujimoto":
@@ -320,14 +326,14 @@ def write_pages(data,index,pages,public):
         else:content=redirect_page(name,"../index.html",prefix="../",note="This historical project is outside the current research and pedagogy index.")
         write("records/"+e["id"]+".html",content)
     write("workspace.html",workspace_alias(data,index))
+    write(visuals.PATH,page("Visuals",visuals.render(data,index),extra_css=("reading-labs.css","visuals.css")))
     write("metadata.html",redirect_page("Contents","index.html"))
     write("glossary.html",glossary(data,index));write("normalization.html",normalization(data,index))
-    lab_targets={"bml":"records/11.12.html#bml-torus","gridlock-city":"records/11.12.html#bml-torus","upstream-orbit":"records/11.11.html#rauzy-torus","mandelbrot-wake":"records/11.13.html#wake-cycles","mandelbrot-atlas":"records/11.13.html#ray-address-atlas","fold-lab":"demos/guided/fold-lab.html","paper-motifs":"demos/guided/mechanical-metamaterials.html","evidence-gate":"index.html"}
     for _,_,e in idx.entries(index):
         if e["kind"]!="demo":continue
         d=e["target"]
-        if d in ("substitution","field-orbit"):content=local_lab(data,index,d,{"substitution":"pisot","field-orbit":"finite-kernels"}[d])
-        else:content=redirect_page(idx.title_for(e,data),lab_targets[d])
+        if d in LOCAL_LABS:content=local_lab(data,index,d,LOCAL_LABS[d])
+        else:content=redirect_page(idx.title_for(e,data),LAB_TARGETS[d])
         write("lab-"+e["id"]+".html",content)
     # Preserve local, verbatim Lean excerpts for offline reading without
     # repeating hundreds of lines of code in the human-facing pages.

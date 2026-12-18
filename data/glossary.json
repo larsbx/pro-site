@@ -7915,7 +7915,7 @@
         "wake fractions"
       ],
       "definition": "The region separated by characteristic co-landing parameter rays of a component.",
-      "portfolio_use": "The wake viewer shows exact characteristic fractions and schematic ray strokes; no new landing theorem is asserted.",
+      "portfolio_use": "The wake viewer shows exact characteristic fractions and numerically traced rays; no new landing theorem is asserted.",
       "field_sources": [
         "ray-field"
       ],

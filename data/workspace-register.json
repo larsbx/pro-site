@@ -404,7 +404,7 @@
       "kind": "obligation",
       "project": "pisot",
       "repository": "larsbx/pisot-substitution-conjecture-research",
-      "scope": "The stationary theorem is imported, not a native universal proof. Native hull and measure correspondence, constructive witness extraction, general C4/H4 and nonstationary transfer retain their own hypotheses and gates. Independent human validation remains pending.",
+      "scope": "The stationary theorem is separately imported, not a native universal proof. Direct ternary G1 is source-replay accepted under its stated hypotheses. Full native hull and measure correspondence (#44), complete constructive certification (#46), general C4/H4 and nonstationary transfer retain their own gates. Independent human validation remains pending.",
       "sources": [
         {
           "blob_sha": "d2bad8b5f1265c731967255b52521752c0e6c636",
@@ -783,9 +783,27 @@
           "note": "Updated priorities and tracker consolidation.",
           "revision": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
           "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/fd23f3c080c213cc4358dc2c8ba23f2926cde177/docs/psc-post-stationary-obligations-2026-12-12.md"
+        },
+        {
+          "blob_sha": "feb6ebe8e60f2d3a81802a09db3131c32857cf18",
+          "id": "g1-scope-1215",
+          "kind": "proof",
+          "label": "Native G1 proof and exact scope at reviewed head",
+          "note": "Source document retains historical candidate wording; acceptance is recorded separately in #733 and its replay.",
+          "revision": "c02d25e1a851437fb0ad833694cc0b98ef9ac0b1",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/c02d25e1a851437fb0ad833694cc0b98ef9ac0b1/docs/psc-native-g1-correspondence-2026-12-12.md"
+        },
+        {
+          "blob_sha": "f3c0894b746ed8d768e0eec66317266fd388b695",
+          "id": "higher-scope-1215",
+          "kind": "proof",
+          "label": "Higher moment crosswalk at reviewed head",
+          "note": "Historical candidate prose; actual acceptance is the same-head replay, not this note alone.",
+          "revision": "c02d25e1a851437fb0ad833694cc0b98ef9ac0b1",
+          "url": "https://github.com/larsbx/pisot-substitution-conjecture-research/blob/c02d25e1a851437fb0ad833694cc0b98ef9ac0b1/docs/psc-paperlib-higher-moments-2026-12-13.md"
         }
       ],
-      "statement": "Prioritize native carrier and measure correspondence (P0), exact first-hit and contraction witnesses (P1), and independent topology, ordered defects and nonstationary extensions (P2).",
+      "statement": "Complete P0.2 native carrier/action/measure correspondence (#44) and the source-complete effective certificate producer (#46); retain independent topology, ordered defects and nonstationary objectives (P2).",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
     },
@@ -3257,7 +3275,7 @@
       "kind": "obligation",
       "project": "biz-kit",
       "repository": "larsbx/biz-kit",
-      "scope": "The certificate is for a closed two-person, two-workspace, two-task model with nonnegative unbounded counters. No general Quint semantics, full runtime refinement, operational approval, real financial settlement or production deployment is claimed. Other inspected platform gates were failing or pending. Authority is not created by a proof or an assistant.",
+      "scope": "The certificate is for a closed two-person, two-workspace, two-task model with nonnegative unbounded counters. No general Quint semantics, full runtime refinement, operational approval, real financial settlement or production deployment is claimed. Other inspected platform gates were failing or pending. Authority is not created by a proof or an assistant. The marketplace components run with a test payment adapter and demo keys only; no live provider, hosted storefront or real sale is claimed.",
       "sources": [
         {
           "blob_sha": "cb3b8cd88ae8aa23106d26589de5d616ec9fbce0",
@@ -3312,9 +3330,36 @@
           "note": "Pure model; no Elixir equivalence or runtime enforcement.",
           "revision": "b03f0510daffc8159fcd0b9c7d39ca0480493569",
           "url": "https://github.com/larsbx/biz-kit/blob/b03f0510daffc8159fcd0b9c7d39ca0480493569/formal/lean/ResearchConsent.md"
+        },
+        {
+          "blob_sha": "ef40eaed908fc5564d96381ddcb0834f89bd1d02",
+          "id": "owned-1217",
+          "kind": "source",
+          "label": "Owned software, membership and marketplace decision",
+          "note": "Rules, components and the five phase gates.",
+          "revision": "a5d177697c242949effece98b2d4609d73ade8bf",
+          "url": "https://github.com/larsbx/biz-kit/blob/a5d177697c242949effece98b2d4609d73ade8bf/docs/architecture/2026-12-09-owned-software-membership-marketplace.md"
+        },
+        {
+          "blob_sha": "82684d6413d44d0ad4c052815d579f0160c7f2d2",
+          "id": "links-1217",
+          "kind": "source",
+          "label": "Formal-link registry",
+          "note": "Twelve linked modules; ten at stage I6.",
+          "revision": "a5d177697c242949effece98b2d4609d73ade8bf",
+          "url": "https://github.com/larsbx/biz-kit/blob/a5d177697c242949effece98b2d4609d73ade8bf/formal/link/links.json"
+        },
+        {
+          "blob_sha": "888d428c90f27f7b0da7c4e6f970c05d53db1bf8",
+          "id": "gates-1217",
+          "kind": "source",
+          "label": "Licensing, listing and standalone-sale gate tests",
+          "note": "In-process gates; homes are separate states in one process.",
+          "revision": "a5d177697c242949effece98b2d4609d73ade8bf",
+          "url": "https://github.com/larsbx/biz-kit/blob/a5d177697c242949effece98b2d4609d73ade8bf/apps/storefront_host/test/phases/c2_c3_test.exs"
         }
       ],
-      "statement": "Extend verified correspondence within declared language/model boundaries; review platform acceptance independently of formal-link progress.",
+      "statement": "Extend verified correspondence within declared language/model boundaries; review platform acceptance independently of formal-link progress; finish the marketplace's offline-release and federation gates across separately running installations.",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
     },
@@ -3714,7 +3759,7 @@
           "id": "wake-view",
           "kind": "demo",
           "label": "Wake viewer",
-          "note": "Interactive numerical Mandelbrot backdrop, schematic characteristic rays and exact fractions.",
+          "note": "Interactive numerical Mandelbrot backdrop, Newton-traced characteristic rays and exact fractions.",
           "revision": "ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6",
           "url": "https://github.com/larsbx/math-vizops/blob/ab2bf4a830b98bdc700a04c7b8ef6bbe4d070ef6/vizops/wake/templates/page.html"
         },

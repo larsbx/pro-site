@@ -14,14 +14,14 @@ const env={ASSETS:{async fetch(r){
   catch(error){if(error.code==="ENOENT")return new Response("Not found",{status:404});throw error;}
 }}};
 const index=await (await worker.fetch(new Request("https://workspace.test/"),env)).text();
-assert.deepEqual([...index.matchAll(/<h1\b[^>]*>([^<]*)<\/h1>/g)].map(m=>m[1]),["Expositions","Formalized Islamic Sciences","Mathematics","Pedagogy"]);
+assert.deepEqual([...index.matchAll(/<h1\b[^>]*>([^<]*)<\/h1>/g)].map(m=>m[1]),["Expositions","Formalized Islamic Sciences","Mathematics","Pedagogy","Visuals"]);
 assert.match(index, /aria-label="Index"/);
 const exposition=await (await worker.fetch(new Request("https://workspace.test/expositions/psc"),env)).text();
 assert.match(exposition,/Pisot substitutions: from words to spectrum/);
 const pscCatalogue=JSON.parse(await readFile("data/expositions.json","utf8")).entries.find(e=>e.id==="psc");
 assert.equal((exposition.match(/class="exposition-topic"/g)||[]).length,pscCatalogue.topics.length);
 const pscPage=parse(exposition), boundaries=pscPage.querySelectorAll("[data-psc-proof-boundary]");
-assert.equal(boundaries.length,7); // header, five new certificate topics, and frontier
+assert.equal(boundaries.length,8); // header, five certificate topics, frontier, and its status list
 for(const section of boundaries){
   assert.equal(section.getAttribute("data-ow-protected"),"true");
   for(const node of section.querySelectorAll("[data-ow-element]")){
@@ -57,11 +57,14 @@ assert.equal((await worker.fetch(new Request("https://workspace.test/api/blog",{
 assert.equal((await readdir("dist/client/records")).length,51);
 console.log("Worker routing, assets and fail-closed blog API verified.");
 const manifests=await readdir("dist/client/assets/editor-manifests");
-assert.equal(manifests.length,81);
+assert.equal(manifests.length,84);
 assert.ok(manifests.includes("expositions--psc.html.json"));
 assert.ok(manifests.includes("expositions--traffic.html.json"));
 assert.ok(manifests.includes("expositions--fujimoto.html.json"));
 assert.ok(manifests.includes("metadata.html.json"));
+assert.ok(manifests.includes("visuals.html.json"));
+assert.ok(manifests.includes("expositions--wakes.html.json"));
+assert.ok(manifests.includes("expositions--finite-mandelbrot.html.json"));
 assert.ok(manifests.includes("lab-41.11.html.json"));
 let elements=0;
 for(const file of manifests){

@@ -20,7 +20,7 @@
     "astro": "7.4.14",
     "d3": "7.9.0",
     "katex": "0.19.1",
-    "preact": "10.26.9",
+    "preact": "10.29.8",
     "preact-render-to-string": "6.7.0",
     "three": "0.170.0"
   }

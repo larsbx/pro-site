@@ -6,7 +6,7 @@
       "project": "pisot",
       "repository": "larsbx/pisot-substitution-conjecture-research",
       "baseline": "25d3a971170cb02af32b1b82df157fd46a979ce2",
-      "head": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+      "head": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
       "changed": true
     },
     {
@@ -230,17 +230,17 @@
   "sections": [
     {
       "project": "pisot",
-      "head": "fd23f3c080c213cc4358dc2c8ba23f2926cde177",
+      "head": "524c41fa4ced0cb2951faa54dccf8d5a879ffd26",
       "claims": [
         "Quantitative route reaches balanced words and C4 rank one",
         "Best–Peres source metric bound to native termination",
-        "Native G1 from PaperLib: merged, not yet replayed",
+        "Native G1 from PaperLib: source replay accepted",
         "PaperLib chain and higher-moment crosswalk",
         "Ordered renewal certificates",
-        "Main checks at the observed head",
+        "Exact reviewed #733 head: all applicable gates passed",
         "Obligations after the stationary import"
       ],
-      "review_date": "2026-12-14"
+      "review_date": "2026-12-15"
     },
     {
       "project": "s-adic-pisot",

@@ -8,6 +8,7 @@ import build,portfolio_index as idx
 import atlas_gallery
 import research_papers
 import reading_site
+import visuals
 import isnad_surfaces
 
 ROOT=Path(__file__).resolve().parent.parent
@@ -52,6 +53,10 @@ for row in gallery["snapshots"]:
 for f in (ROOT/"demos/guided").glob("*.html"):
     shutil.copyfile(f,public/"demos/guided"/f.name)
 shutil.copyfile(ROOT/"src/generated/wake-background.png",public/"assets/wake-background.png")
+# The math-vizops stills, each verified against its pinned digest.
+visuals.stage(public)
+# The wake exposition's numerical pictures, each verified against its digest.
+reading_site.expositions.stage(public)
 for filename in ("atlas-exact.json","atlas-data.json"):
     shutil.copyfile(ROOT/"src/generated"/filename,public/"data"/filename)
 print("Astro content and public assets staged.")

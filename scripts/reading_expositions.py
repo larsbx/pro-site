@@ -3,14 +3,15 @@
 Each entry is reviewed or a draft; a draft is labelled as such wherever it
 appears and is never cited as a reviewed exposition by an outline."""
 from pathlib import Path
-import html,json,re
+import hashlib,html,json,re
 import exposition as editorial
 import theorems as th
 
 ROOT=Path(__file__).resolve().parents[1]
 TRAFFIC_FIGURES={"traffic-tick","traffic-stuck","traffic-blocker","traffic-least","traffic-free"}
 FOLD_FIGURES={"fold-crease","fold-divide","fold-tree","fold-cost","fold-converge","fold-rates","fold-golden","fold-angles","fold-atlas","fold-mixed"}
-FIGURES={"",*TRAFFIC_FIGURES,*FOLD_FIGURES,"fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop","renewal-arithmetic","renewal-witness","renewal-saturation","renewal-ranks","renewal-mass"}
+WAKE_FIGURES={"wake-bulbs","wake-rays","wake-doubling","wake-rotation"}
+FIGURES={"",*TRAFFIC_FIGURES,*FOLD_FIGURES,*WAKE_FIGURES,"fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop","renewal-arithmetic","renewal-witness","renewal-saturation","renewal-ranks","renewal-mass"}
 STATUSES={"reviewed","draft"}
 DRAFT_NOTE="Every worked example is computed exactly and tested, but the text has not yet passed the human review of mathematical fidelity and teaching quality; statements and evidence remain on the linked research page."
 def esc(x):return html.escape(str(x),quote=True)
@@ -91,9 +92,46 @@ def fold_figure(kind):
         return table("Signed error of each construction",("Construction","Error (°)"),[(f'{r["polygon"]}, {r["how"]}',"exact" if r["error"]=="0.00" else r["error"]) for r in s["rows"]]),"The animation shows the errors as bars on a ±2° scale, one group of constructions at a time."
     if kind=="fold-mixed":
         return '<p class="exposition-scroll">'+esc(" → ".join(s["chain"]))+'</p>',f'The animation builds 1/{s["q"]} in {len(s["moves"])} halving and division steps, against {s["division"]} by division alone, then compares costs for every 1/q up to 64.'
+WAKE_CONTEXT="data/wake-context.json"
+def wake_context():
+    """The wake pictures and ray paths: numerical, rendered by hand, bound here by digest."""
+    data=json.loads((ROOT/WAKE_CONTEXT).read_text())
+    editorial.require(data.get("schema")=="wake-context/1","wake context schema")
+    editorial.require(data["renderer_sha256"]==hashlib.sha256((ROOT/"scripts/render_wake_context.py").read_bytes()).hexdigest(),"wake pictures predate their renderer; rerun scripts/render_wake_context.py")
+    for row in data["images"]:
+        editorial.require(hashlib.sha256((ROOT/row["image"]).read_bytes()).hexdigest()==row["sha256"],"wake picture digest: "+row["image"])
+    editorial.require([r["angle"] for r in data["rays"]]==["41/127","42/127"],"wake rays")
+    return data
+def stage(public):
+    for row in wake_context()["images"]:
+        target=public/row["image"];target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes((ROOT/row["image"]).read_bytes())
+def wake_row(p,q):
+    """The exact row from the vendored rational_dynamics_py, with its doubling orbit from the smaller angle."""
+    row=next(r for r in json.loads((ROOT/"src/generated/wake-data.json").read_text())["rows"] if (r["p"],r["q"])==(p,q))
+    orbit=[row["lo"]]
+    for _ in range(q-1):orbit.append(2*orbit[-1]%row["den"])
+    editorial.require(2*orbit[-1]%row["den"]==row["lo"],"wake orbit does not close")
+    return row,orbit
+def wake_figure(kind):
+    images={r["id"]:r for r in wake_context()["images"]}
+    picture=lambda i,alt:f'<img src="../{esc(images[i]["image"])}" width="{images[i]["size"][0]}" height="{images[i]["size"][1]}" loading="lazy" decoding="async" alt="{esc(alt)}">'
+    row,orbit=wake_row(3,7);den=row["den"]
+    if kind=="wake-bulbs":
+        return picture("set","Escape-time picture of the Mandelbrot set: the main cardioid with bulbs attached around it."),"Numerical picture of the set. The animation labels the main cardioid and the 1/2, 1/3, 2/3, 2/5 and 3/7 bulbs, then boxes the 3/7 bulb."
+    if kind=="wake-rays":
+        return picture("zoom","Enlargement of the 3/7 bulb where it touches the main cardioid."),"Enlargement of the 3/7 bulb. The animation draws the numerically traced rays at 41/127 and 42/127 into its root."
+    if kind=="wake-doubling":
+        steps=[(f"{a}/{den}",f"2 × {a} = {2*a}",f"{2*a%den}/{den}") for a in orbit]
+        return table("Doubling modulo 127",("Angle","Double","Angle after dropping whole turns"),steps),"After seven doublings the angle 41/127 returns, so it lies on a 7-cycle. The animation steps round the circle of angles."
+    if kind=="wake-rotation":
+        order=sorted(orbit);place={v:i for i,v in enumerate(order)}
+        rows=[(f"{v}/{den}",str(place[v]),f"{2*v%den}/{den}",str(place[2*v%den])) for v in order]
+        return table("Circular order and doubling",("Angle","Place","Doubled","Place"),rows),"Each doubling moves every angle three places along: a rotation by 3/7. The animation highlights the closest pair, 41/127 and 42/127, and repeats the count for the 1/3 bulb."
 def figure(kind):
     body=caption=""
-    if kind in FOLD_FIGURES:
+    if kind in WAKE_FIGURES:
+        body,caption=wake_figure(kind)
+    elif kind in FOLD_FIGURES:
         body,caption=fold_figure(kind)
     elif kind in TRAFFIC_FIGURES:
         body=torus(traffic_specimens()[kind]["rows"]);caption=TRAFFIC_CAPTIONS[kind]
@@ -166,15 +204,20 @@ def renewal_sources(kind):
     if kind=="renewal-ranks":
         files=("nonunit","tribonacci","identity")
         downloads=" · ".join(f'<a href="../data/psc-renewal-{name}.jsonl" download>{name.capitalize()} certificate (JSONL)</a>' for name in files)
-        return f'<p class="scope"><strong>Finite exact replay.</strong> {downloads} · <a href="../data/psc-renewal-replay.json">Source pins and SHA-256 receipts</a></p><p class="scope">Generated with the <a href="{oracle}">pinned research oracle</a> and independently checked here against all literal rows and ranks. The <a href="{native}">native Lean enumeration candidate</a> recorded local source-matched replay; fresh hosted acceptance remains separate. <a href="{pinned}">General G1 candidate and scope</a>.</p>'
+        return f'<p class="scope"><strong>Finite exact replay.</strong> {downloads} · <a href="../data/psc-renewal-replay.json">Source pins and SHA-256 receipts</a></p><p class="scope">Generated with the <a href="{oracle}">pinned research oracle</a> and independently checked here against all literal rows and ranks. The <a href="{native}">native Lean enumeration candidate</a> recorded local source-matched replay; fresh hosted acceptance remains separate. <a href="{pinned}">General G1 proof scope (historical source note)</a> · <a href="{repo}/actions/runs/49431355890">Accepted #733 G1 source replay</a>. The local enumeration evidence is not promoted by G1.</p>'
     return ""
 
 def closure_sources():
     repo="https://github.com/larsbx/pisot-substitution-conjecture-research"
     return (
-        '<p class="scope">Proof distinction: the external proof excludes persistent disjoint parents at rank greater than one. The extracted small-cycle argument only needs positive rank; it uses the actual history and separation hypotheses to obtain common positioned descendants by growth comparison. The native path then transports this ingredient, not the conclusion about spectrum.</p>'
-        f'<p class="scope"><a href="https://github.com/google-deepmind/formal-papers/tree/c563da3cfb34c6d5f92a43ef54308b0029b3ff4e/PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution">Pinned Liu–Liu / PaperLib proof</a> · <a href="{repo}/issues/44">Live native G1 correspondence</a> · <a href="{repo}/pull/722">Replay repair</a> · <a href="{repo}/issues/46">Constructive certificates</a></p>'
-        '<p class="scope">Status snapshot: December 12, 2026. The external theorem is accepted as an imported result; the #717/#722 general native endpoint is merged but not yet accepted by the complete cross-source Lean replay. A finite certificate replay never promotes that status.</p>'
+        '<p class="scope">Proof distinction: PaperLib uses the positive-rank small-cycle argument and growth comparison to obtain common positioned descendants. The native route transports the ingredient, not the spectral conclusion.</p>'
+        '<ol class="scope" data-psc-proof-boundary="true">'
+        '<li>Imported stationary theorem: <a href="https://github.com/google-deepmind/formal-papers/tree/c563da3cfb34c6d5f92a43ef54308b0029b3ff4e/PaperLib/Dynamics/SymbolicDynamics/PisotSubstitution">Liu–Liu / PaperLib pinned proof</a>; separate trust boundary.</li>'
+        f'<li>Accepted direct ternary G1: <a href="{repo}/pull/733">#733 exact reviewed head c02d25e1a851437fb0ad833694cc0b98ef9ac0b1</a>; <a href="{repo}/actions/runs/49431355890">actual source replay</a>, 37 named standard-only receipts, all 46 applicable workflows passed. Fixed-block contraction and finite union of ordered swap seeds; includes nonunits.</li>'
+        f'<li>Accepted scoped intermediate and higher-moment crosswalk: <a href="{repo}/actions/runs/49431355526">intermediate replay</a> and <a href="{repo}/actions/runs/49431355627">higher-moment replay</a>. No arbitrary recurrent-carrier extraction.</li>'
+        f'<li>Open <a href="{repo}/issues/44">#44 / P0.2</a>: native shift, placed hull, suspension, topology, action and measure correspondence.</li>'
+        f'<li>Open <a href="{repo}/issues/46">#46</a>: complete deterministic producer, reflected serialized witnesses, effective bounds and refusal controls.</li></ol>'
+        f'<p class="scope">Status snapshot: December 15, 2026. Observed merged main <a href="{repo}/commit/524c41fa4ced0cb2951faa54dccf8d5a879ffd26">524c41fa</a>. The finite animation specimens have unchanged arithmetic and certificate identities. Independent specialist validation is separate.</p>'
     )
 
 def upstream_line(e,t):

@@ -1,0 +1,12 @@
+/* Visuals: one navigable index of every visual; each card links to its home page. */
+.visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 1.5rem}
+.visual-card{min-width:0;display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:.9rem}
+.visual-thumb{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--soft);border-radius:4px;margin-bottom:.6rem}
+.visual-thumb svg,.visual-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.visual-text h3{margin:0 0 .2rem;font-size:1.05rem}
+.visual-kind{margin:0 0 .5rem;font-size:.82rem;color:var(--reading-muted);text-transform:uppercase;letter-spacing:.04em}
+.visual-text p{margin:.35rem 0;font-size:.94rem;line-height:1.5}
+.visual-figures{margin:.4rem 0 .6rem;padding-inline-start:1.2rem;font-size:.94rem}
+@media(max-width:640px){.visual-grid{grid-template-columns:1fr}}
+.visual-wide{grid-template-columns:1fr}
+.visual-wide .visual-figures{columns:2 18rem;column-gap:2rem}

@@ -54,8 +54,9 @@ record IDs and evidence pins are retained, with 37 additional records. See
 [the coverage and contribution review](docs/repository-coverage-2026-12-09.md),
 [the 14 December gap review](docs/coverage-and-exposition-outlines-2026-12-14.md),
 which records upstream changes not yet reflected on the site, and
-[the 14 December PSC and S-adic source review](docs/research-update-2026-12-14.md)
-and [the Mandelbrot, Hawala and Biz-kit review](docs/research-update-2026-12-14b.md).
+[the 14 December PSC and S-adic source review](docs/research-update-2026-12-14.md),
+[the Mandelbrot, Hawala and Biz-kit review](docs/research-update-2026-12-14b.md),
+and [the Biz-kit owned-software review](docs/research-update-2026-12-17.md).
 
 The standalone preview inlines CSS, JS, and downloadable catalogue data.
 Its links to the older research laboratories point to the pinned upstream
@@ -75,6 +76,30 @@ not reviewed expositions: promotion to `data/expositions.json` requires the
 full exposition review gate.
 
 ## Demonstrations and provenance
+
+- **Visuals** (`visuals.html`): every experiment, animation, gallery and
+  drawing in one place, as navigation. `scripts/visuals.py` derives each card
+  from the decimal index, posters and help, the expositions and the atlas and
+  Isnad manifests; `python3 scripts/verify_reading_site.py dist` checks that
+  every demo is listed once and every link reaches a real page and anchor.
+- **Math-vizops stills**: `data/vizops-stills.json` pins two ManimGL frames
+  (the C1 claim graph and the PSC object catalogue) by digest, with the
+  commit-pinned source record each transcribes; they appear on the Mandelbrot
+  and Pisot pages.
+- **Rays and wakes (draft exposition)**: the pictures and ray paths in
+  `assets/wake/` are numerical, rendered by hand with
+  `python3 scripts/render_wake_context.py` (numpy) and bound by digest in
+  `data/wake-context.json`; the build refuses them if the renderer changes.
+  Orbits and characteristic pairs come from the vendored exact wake data.
+- **Wake lab rays**: the lab on the Mandelbrot page draws both characteristic
+  rays of every p/q bulb with q ≤ 12, traced by the same Newton tracer. They are
+  rendered by hand with `python3 scripts/render_wake_lab_rays.py` into
+  `data/wake-lab-rays.json`; `scripts/prepare_islands.py` refuses that file if
+  either renderer changed, a row is missing, or a ray does not end within one
+  pixel of its bulb's root.
+- **Why compute the Mandelbrot set exactly? (draft exposition)**: the
+  motivation for the finite Mandelbrot research. Its polynomial facts are
+  recomputed exactly by `tests/test_finite_mandelbrot_exposition.py`.
 
 - **Fujimoto folding exposition (draft)**: nine exact-state
   [animations](docs/fujimoto-exposition-animations.md) hosting the white paper
