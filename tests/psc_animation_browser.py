@@ -136,7 +136,9 @@ def examine_frames(page, expected=FIGURES):
 
 # Scenes that fold a sheet also mount the three.js paper view (scripts/fold-3d.js);
 # tests/fold3d.test.mjs pins the same set from the scene data.
-PAPER = {'fold-converge', 'fold-crease', 'fold-divide'}
+PAPER = {'fold-converge', 'fold-crease', 'fold-divide', 'twist-collapse', 'twist-zure'}
+# Twist collapses carry their words in the panel, not in pins on the paper.
+TWIST = {'twist-collapse', 'twist-zure'}
 
 
 def paper_view(page):
@@ -160,7 +162,7 @@ def paper_view(page):
                 .filter(([,b])=>b.left<r.left-2||b.top<r.top-2||b.right>r.right+2||b.bottom>r.bottom+2).map(([t])=>t);
               return {tones:tones.size,paper:paper/(d.length/4),out,labels:root.querySelectorAll('.fold3d-pin').length};}""")
             assert report['tones'] > 20 and report['paper'] > .04, (name, index, report)
-            assert not report['out'] and report['labels'] >= 4, (name, index, page.viewport_size, report)
+            assert not report['out'] and (report['labels'] == 0 if name in TWIST else report['labels'] >= 4), (name, index, page.viewport_size, report)
             visible_bounds(page)
         slider.evaluate("el=>{el.value='0';el.dispatchEvent(new Event('input',{bubbles:true}));}")
 
@@ -180,6 +182,20 @@ def paper_motion(page, reduced):
         page.clock.run_for(800)
         expect(stage).not_to_have_attribute('data-moving', 'true')
     expect(stage).to_have_attribute('data-fold-angle', '60')
+    # A twist collapses through intermediate states too: 0.3 of the way is 54 on the same scale.
+    twist = page.locator('figure[data-psc-animation="twist-collapse"]')
+    expect(twist).to_have_attribute('data-psc3d', 'ready')
+    stage = twist.locator('.fold3d')
+    twist.get_by_role('button', name='Next step:', exact=False).click()
+    if reduced:
+        expect(stage).not_to_have_attribute('data-moving', 'true')
+    else:
+        expect(stage).to_have_attribute('data-moving', 'true')
+        page.clock.run_for(500)
+        assert 0 < int(stage.get_attribute('data-fold-angle')) < 54, stage.get_attribute('data-fold-angle')
+        page.clock.run_for(1500)
+        expect(stage).not_to_have_attribute('data-moving', 'true')
+    expect(stage).to_have_attribute('data-fold-angle', '54')
 
 
 def transport(page, observer=True):
@@ -282,6 +298,33 @@ def motion_probe(page, reduced):
     assert x2() == target, 'pause must retain the final geometry of the current state'
 
 
+# CI's Chromium falls back to DejaVu Sans, about 17% wider than the local
+# default; measure once in it so a local run catches what CI would. WebGL is
+# disabled so the drawn fallback frames of the paper views are measured too.
+WIDE_FONT = """
+HTMLCanvasElement.prototype.getContext = (get => function (kind, ...rest) {
+  return /webgl/.test(kind) ? null : get.call(this, kind, ...rest);
+})(HTMLCanvasElement.prototype.getContext);
+addEventListener('DOMContentLoaded', () => {
+  const style = document.createElement('style');
+  style.textContent = '.psc-stage svg, .psc-stage svg text { font-family: "DejaVu Sans", sans-serif !important }';
+  document.head.append(style);
+});
+"""
+
+
+def wide_font_fit(browser, base, route):
+    context = browser.new_context(viewport={'width': 1440, 'height': 900}, reduced_motion='reduce')
+    context.add_init_script(WIDE_FONT)
+    context.route('**/*', route)
+    page = context.new_page()
+    for entry in [ENTRY, *OTHERS]:
+        page.goto(base + 'expositions/' + entry['id'] + '.html')
+        examine_frames(page, figures_of(entry))
+    print(f'1440x900 in DejaVu Sans without WebGL: every frame of {len(ENTRIES)} expositions fits', flush=True)
+    context.close()
+
+
 def run():
     assert (DIST / 'expositions/psc.html').is_file(), 'Build the Astro dist first.'
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(DIST)))
@@ -301,6 +344,7 @@ def run():
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_EXECUTABLE') or None,
                                          args=['--no-sandbox', '--disable-dev-shm-usage'])
+            wide_font_fit(browser, base, route)
             for width, height, observer in [(1440, 900, True), (390, 844, True), (320, 740, False)]:
                 context = browser.new_context(viewport={'width': width, 'height': height},
                                               has_touch=width<600, is_mobile=width<600,

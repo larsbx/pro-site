@@ -12,12 +12,12 @@
   "T-fujimoto-binary-mark-error": {
     "lead": "Each midpoint fold halves the previous mark error but may introduce a new error. The theorem bounds the total error after any number of folds.",
     "idea": "Subtract the ideal update from the perturbed one. The absolute error is at most half the previous error plus the new residual bound; iterating this inequality gives a geometric sum.",
-    "record_sha256": "b27d42bedf77fc0ef3e815a7725d8a3611b4909780eee64d68227c34ed886d1c"
+    "record_sha256": "ce86dce681964047ac52af3690aa68de0c8775466c9ff148502589682a0f3fd5"
   },
   "T-fujimoto-matched-fifths": {
     "lead": "Two ways of marking four fifths use different numbers of folds per round. Compare their error bounds after the same number of folds, not after the same number of rounds.",
     "idea": "A twelve-fold block contains three binary rounds or four midpoint rounds. Compose each recurrence over its block and compare the coefficients before inducting over blocks.",
-    "record_sha256": "f7129d24a24d00f1aa84e6aa061932a04419fadb4bd7cba7e8845edb41b94b4f"
+    "record_sha256": "74e81e3e82fd1cd66e5afeeef028f659f43fd05fbfa7905e5bb466324c425c5b"
   },
   "T-traffic-gridlock-criterion": {
     "lead": "A car may be waiting for a signal rather than trapped behind another car. Under the specified gate and merge assumptions, a state that remains unchanged through a full fair window is exactly a stuck state.",
@@ -572,5 +572,30 @@
     "lead": "What does a finite set of attested cases license about a feature proposed as the basis of an analogy?",
     "idea": "The guarded check only evaluates when coverage is certified and every row is attested; a positive answer unfolds to feature consistency on those rows. An explicit witness shows two consistent features disagreeing elsewhere.",
     "record_sha256": "81d407768cbc440d84fe87b7087ea8c314d6ac061267f40c8003b0a1e49ffae8"
+  },
+  "T-fujimoto-twist-kawasaki": {
+    "lead": "A twist pattern folds only if each inner vertex can be folded flat on its own. Kawasaki's condition says the four creases there are compatible, whatever the ratio or the pleat direction.",
+    "idea": "Two reflections make a rotation. The four crease directions pair into two rotations, by the inverse square of ω and by its square, which cancel. The ratio r scales the vertex but never enters the angles.",
+    "record_sha256": "48add864e71e2f6cda8265b22d1d6a52d3b4922c08a99eb9a3dd219caf8e67ff"
+  },
+  "T-fujimoto-twist-layer-orders": {
+    "lead": "Knowing a vertex is flat-foldable is not enough: one must say which sheet lies on top. There are 24 ways to stack four sectors, and only eight work.",
+    "idea": "Lay the sectors alternately face up and face down along the fold line. A stacking fails when a crease would pass through a layer covering its folded position, and each such failure happens on an explicit range of β.",
+    "record_sha256": "32233033c5bf22a61b2982dd4b5a535d18d8f3ed87a16d228b978bc8d351da28"
+  },
+  "T-fujimoto-twist-shift-law": {
+    "lead": "The ratio OB : OA changes how wide the pleats are, but not how the vertex folds. Fujimoto's shifted (ずれ) twist looks different, yet folds like the basic one.",
+    "idea": "Rotate the difference of neighbouring inner vertices into the pleat's frame; its imaginary part is the width, and the power of ω cancels. For the ずれ hexagon the perpendicular pleat direction is a positive real number.",
+    "record_sha256": "44946123c4dfdf6a33bc83abc4ce2de78c96d7a209623948e71538f2386bb1fb"
+  },
+  "T-fujimoto-twist-gluing": {
+    "lead": "Every vertex folds flat on its own, but neighbours share an inner edge, and both must give it the same mountain or valley. Going round the centre, the choices have to close up.",
+    "idea": "In one range of β the edge types must stay constant round the cycle; in the other they must alternate. An alternating pattern cannot close round an odd cycle, and only the triangle meets that range.",
+    "record_sha256": "1ee085ac2a842f972932f73e41e468c54e3b4c1dd31e292256505440255fc99a"
+  },
+  "T-fujimoto-tessellation-half": {
+    "lead": "Twists placed side by side must meet where their pleats leave the shared edge. Read from either cell, the exit mark has to land on the same point.",
+    "idea": "Two cells traverse a shared edge in opposite directions, so matching marks need complementary ratios. Three mutually adjacent hexagons give three complement equations, whose only solution is one half.",
+    "record_sha256": "ab80b9e4c3c08e9986178e6dadf439aafa31432cc60e56d76ee777cb82f2933a"
   }
 }

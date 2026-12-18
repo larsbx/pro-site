@@ -6,19 +6,8 @@ import {Q,parse,show,val,eq,add,sub,abs,mul,far,near,half,ONE,innerPoint,cf,chai
 
 const sci=x=>{if(x>=1e-3)return x.toPrecision(2);const e=Math.floor(Math.log10(x));return `${(x/10**e).toFixed(1)} × 10${String(e).replace('-','⁻').replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d])}`;};
 const sup=n=>String(n).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
-const C={back:'#fffaf0',lift:'#e6bd22',paper:'#f4cf34',edge:'#a8860c',crease:'#26307a',acc:'#c8371b',ok:'#11805a',muted:'currentColor'};
-const r2=x=>Math.round(x*100)/100;
-const text=(x,y,v,{size=15,anchor='start',weight=500,opacity=1,fill='currentColor'}={})=>
-  `<text x="${r2(x)}" y="${r2(y)}" font-size="${size}" text-anchor="${anchor}" font-weight="${weight}" fill="${fill}"${opacity<1?` opacity="${opacity}"`:''}>${v}</text>`;
-const line=(a,b,{stroke=C.crease,width=2,dash='',opacity=1,motion=''}={})=>
-  `<line${motion?` data-motion="${motion}"`:''} x1="${r2(a[0])}" y1="${r2(a[1])}" x2="${r2(b[0])}" y2="${r2(b[1])}" stroke="${stroke}" stroke-width="${width}"${dash?` stroke-dasharray="${dash}"`:''}${opacity<1?` stroke-opacity="${opacity}"`:''} stroke-linecap="round"/>`;
-const dot=(p,{r=5,fill=C.acc,motion=''}={})=>`<circle${motion?` data-motion="${motion}"`:''} cx="${r2(p[0])}" cy="${r2(p[1])}" r="${r}" fill="${fill}"/>`;
-const poly=(pts,{fill='none',stroke='currentColor',width=1.5,opacity=1}={})=>
-  `<polyline points="${pts.map(p=>p.map(r2).join(',')).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"${opacity<1?` stroke-opacity="${opacity}"`:''} stroke-linejoin="round"/>`;
-const sheet=(x,y,w,h)=>`<rect x="${r2(x)}" y="${r2(y)}" width="${r2(w)}" height="${r2(h)}" fill="${C.paper}" stroke="${C.edge}" stroke-width="1.2"/>`;
-const panel=(x,y,lines)=>lines.filter(l=>l!=null).map((l,i)=>text(x,y+i*22,l,{size:i===0?16:14,weight:i===0?650:500})).join('');
-const need=(ok,what)=>{if(!ok)throw Error(what+' specimen no longer shows its point');};
-const frame=(svg,description)=>({svg,description});
+import {C,r2,text,line,dot,poly,sheet,panel,need,frame} from './svg-kit.mjs';
+import {twistScenes} from './twist-scenes.mjs';
 
 /* ---------- 0 · the physical fold ---------- */
 // A fold turns one side of the crease line over in space. At 0° and 180° the
@@ -90,13 +79,13 @@ function creaseScene({width,mark,landings,crossing,base_mark}){
       'The triangle FCB has turned past upright and shows its white back as it comes down over the sheet.'],
     ['fc',180,1,null,['Fold 2, flat',`B lands at (${landings.B.join(', ')})`,'the mirror image of B','in the line FC'],
       `Pressed flat, the corner B lands at (${landings.B.join(', ')}), its exact mirror image in the line FC.`,{land:Lb}],
-    ['drop',0,2,'fc',['Unfold','two creases cross at P',`P = (${crossing.join(', ')})`,'Fold 3: a crease through P','square to the base'],
+    ['drop',0,2,'fc',['Unfold','two creases cross at P',`P = (${crossing.join(', ')})`,'Fold 3 goes through P,','square to the base'],
       `Unfolding shows both creases. They cross at P = (${crossing.join(', ')}). The third fold creases through P, square to the base.`,{p:true}],
     ['drop',90,2,null,['Fold 3, upright','the right-hand strip','stands on the line','through P'],
       'The strip to the right of P stands upright on the vertical line through P, carrying the ends of both creases.',{p:true}],
     ['drop',180,2,null,['Fold 3, flat','B lands on the base','and F on the top edge','the crease marks AB'],
       'Pressed flat, the strip lies over the sheet: B lands on the base and F on the top edge, both reflected in the line through P.',{p:true}],
-    ['drop',0,3,'drop',['Unfold: three creases',`the third meets AB`,`at ${base_mark} of its length`,`= 1/(1 + ${show(a)})`],
+    ['drop',0,3,'drop',['Three creases',`the third meets AB`,`at ${base_mark} of its length`,`= 1/(1 + ${show(a)})`],
       `Unfolded, the sheet keeps three creases. The third meets the base at ${base_mark} of AB, which is 1/(1 + ${show(a)}): two folds and a pinch divide the edge.`,{p:true,foot:true}],
   ];
   const id0=at(folds.drop,0);
@@ -389,5 +378,6 @@ export function foldScenes(data){
     'fold-angles':anglesScene(s['fold-angles']),
     'fold-atlas':atlasScene(s['fold-atlas']),
     'fold-mixed':mixedScene(s['fold-mixed']),
+    ...twistScenes(s),
   };
 }

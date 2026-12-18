@@ -14,8 +14,10 @@ class ResearchUpdates(unittest.TestCase):
 
     def test_reviewed_coverage_and_canonical_theorem_pins(self):
         self.assertEqual(set(self.review["observations"]),set(reading.ACTIVE))
-        self.assertEqual(set(self.review["sections"]),{"pisot","s-adic-pisot","fujimoto","langlands","school-ops","mandelbrot"})
-        self.assertEqual(sum(len(s["claims"]) for s in self.review["sections"].values()),19)
+        self.assertEqual(set(self.review["sections"]),{"pisot","s-adic-pisot","langlands","school-ops","mandelbrot"})
+        # Fujimoto was re-pinned to the observed main (05750ca), so it has no pending recent section.
+        self.assertFalse(self.review["observations"]["fujimoto"]["changed"])
+        self.assertEqual(sum(len(s["claims"]) for s in self.review["sections"].values()),17)
         self.assertEqual({k:v["review_date"] for k,v in self.review["sections"].items() if v["review_date"]!=self.review["date"]},{"pisot":"2026-12-15","s-adic-pisot":"2026-12-14","mandelbrot":"2026-12-14"})
         b=theorems.validate(self.data)
         for src in b["sources"].values():

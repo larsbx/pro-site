@@ -8,12 +8,15 @@ import {foldScenes} from '../scripts/fold-scenes.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const data=loadSpecimens(root),scenes=foldScenes(data);
 const paperScenes=Object.entries(scenes).filter(([,s])=>s.three);
+// Sheet scenes fold a rectangle; twist scenes (tests/twist.test.mjs) collapse a polygon.
+const sheetScenes=paperScenes.filter(([,s])=>s.three.states.every(st=>st.kind!=='twist'));
 const close=(p,q,eps=1e-9)=>p.every((x,i)=>Math.abs(x-q[i])<=eps);
 const area=poly=>Math.abs(poly.reduce((a,p,i)=>{const q=poly[(i+1)%poly.length];return a+p[0]*q[1]-p[1]*q[0];},0))/2;
 const dist=(p,q)=>Math.hypot(...p.map((x,i)=>x-q[i]));
 
-test('the fold scenes that show paper are exactly the two that fold a sheet',()=>{
-  assert.deepEqual(paperScenes.map(([id])=>id).sort(),['fold-converge','fold-crease','fold-divide']);
+test('the scenes that show paper are the three that fold a sheet and the two twist collapses',()=>{
+  assert.deepEqual(sheetScenes.map(([id])=>id).sort(),['fold-converge','fold-crease','fold-divide']);
+  assert.deepEqual(paperScenes.map(([id])=>id).sort(),['fold-converge','fold-crease','fold-divide','twist-collapse','twist-zure']);
   for(const [id,s] of paperScenes)assert.equal(s.three.states.length,s.frames.length,id);
 });
 
@@ -36,7 +39,7 @@ test('each thirds fold lands its end exactly on the previous mark',()=>{
 });
 
 test('a fold is a rigid turn about its crease, rising off the table',()=>{
-  for(const [id,s] of paperScenes)for(const st of s.three.states){
+  for(const [id,s] of sheetScenes)for(const st of s.three.states){
     const fold=st.fold||st.via;if(!fold)continue;
     const [fixed,flap]=pieces(st.w,st.h,{...fold,angle:1});
     assert.ok(Math.abs(area(fixed.poly)+area(flap.poly)-st.w*st.h)<1e-12,id);   // the two parts tile the sheet
@@ -54,7 +57,7 @@ test('a fold is a rigid turn about its crease, rising off the table',()=>{
 });
 
 test('every step’s motion ends on its state and finishes before Play moves on',()=>{
-  for(const [id,s] of paperScenes){
+  for(const [id,s] of sheetScenes){
     const st=s.three.states;
     for(let i=1;i<st.length;i++)for(const [a,b] of [[st[i-1],st[i]],[st[i],{...st[i-1],via:null}]]){
       const segs=transition(a,b);
