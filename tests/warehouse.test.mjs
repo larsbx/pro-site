@@ -105,3 +105,55 @@ test('scenes: 3–12 frames, distinct descriptions, simulation frames labelled',
   const figures=catalogue.entries.find(e=>e.id==='warehouse').topics.map(t=>t.figure).filter(Boolean);
   assert.deepEqual(figures,Object.keys(scenes));
 });
+
+// ---- 3D layer: the pure geometry draws exactly the cells of each frame's model --------------
+import {build,frame,replayTick,LEVEL} from '../scripts/warehouse-3d-model.mjs';
+import {existsSync} from 'node:fs';
+
+test('3D models: every layout frame has one, and its geometry accounts for every cell',()=>{
+  const scenes=warehouseScenes(data);
+  const withModel=Object.entries(scenes).flatMap(([id,s])=>s.frames.filter(f=>f.model).map(f=>[id,f.model]));
+  assert.deepEqual([...new Set(withModel.map(([id])=>id))],['wh-access','wh-comb','wh-stack','wh-time']);
+  assert.equal(scenes['wh-access'].frames.every(f=>f.model),true);
+  assert.equal(scenes['wh-comb'].frames.every(f=>f.model),true);
+  for(const [id,m] of withModel){
+    const g=build(m), count=(rows,c)=>rows.join('').split('').filter(x=>x===c).length;
+    if(m.type==='floor'){
+      assert.equal(g.crates.length,count(m.rows,'S'),id);assert.equal(g.tiles.length,count(m.rows,'A'),id);
+      assert.equal(g.crates.filter(c=>c[6]==='mark').length,m.ring.filter(([x,y])=>m.rows[m.rows.length-1-y][x]==='S').length,id);
+    }
+    if(m.type==='comb'){
+      const area=m.tiles.reduce((a,t)=>a+t.w*t.h,0);
+      assert.equal(g.crates.length+g.tiles.length,area,id);assert.equal(area,m.width*m.height,id);
+      assert.equal(g.crates.length/area,2*m.k/(2*m.k+1),id+': drawn share is the comb share');
+    }
+    if(m.type==='compare'){
+      const racks=count(m.floors.racks,'S'), grid=count(m.floors.grid,'S');
+      assert.equal(g.crates.length,racks+grid*m.height,id);
+      assert.ok(g.crates.filter(c=>c[6]==='rack').every(c=>Math.abs(c[3]-m.height*LEVEL)<1e-12),id);
+      if(m.robots){assert.equal(g.robots.length,128,id);
+        for(const [x,y,z,s] of g.robots)assert.equal(y,x>=g.offset.grid?m.height*LEVEL:0,id+': robots on stack tops or the rack floor');}
+    }
+    const f=frame(g.bounds);assert.equal(f.corners.length,8);assert.ok(f.direction[1]>0&&f.direction[2]>0);
+  }
+});
+
+test('3D replay: every recorded tick is a legal state and its first tick is the drawn snapshot',()=>{
+  const path=new URL('../data/warehouse-robots.json',import.meta.url);
+  assert.ok(existsSync(path),'robot replay data');
+  const R=JSON.parse(readFileSync(path,'utf8')), T=S['wh-time'], W=T.floors.racks[0].length;
+  assert.equal(R.source.revision,data.source.revision);
+  for(const r of T.rows){
+    const run=R['h'+r.height];
+    for(const side of ['racks','grid']){
+      const ticks=run[side].state.length;
+      assert.ok(ticks>=60,'at least ten seconds of replay');
+      assert.equal(run[side].at.length,ticks*64);
+      assert.deepEqual(replayTick(run[side],0,W),r[side].robots,side+' '+r.height);
+      for(let t=0;t<ticks;t++)for(const [x,y,s] of replayTick(run[side],t,W)){
+        assert.match(s,/^[rbwp]$/);
+        assert.notEqual(T.floors[side][39-y][x],side==='racks'?'S':'#',`${side} robot on storage at tick ${t}`);
+      }
+    }
+  }
+});

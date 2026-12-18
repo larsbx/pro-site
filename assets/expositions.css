@@ -80,3 +80,9 @@
 }
 .plan-status{border-left:3px solid var(--reading-muted);padding:.4rem .8rem;background:var(--soft)}
 .warehouse-grid td{width:1.5rem;height:1.5rem;font-size:.7rem}.warehouse-grid td.warehouse-A{background:#97541b}.warehouse-grid td.warehouse-S{background:#246b56}
+/* Warehouse 3D layer: same frame, drawn in three.js; the SVG returns whenever it is absent. */
+.psc-stage .wh3d{position:relative;width:100%}
+.psc-stage .wh3d canvas{display:block;width:100%;height:auto;aspect-ratio:2.4/1;cursor:grab}
+.wh3d-labels span{position:absolute;top:.35rem;font-size:.8rem;font-weight:650;padding:.05rem .35rem;border-radius:3px;background:color-mix(in srgb,var(--surface) 80%,transparent)}
+.wh3d-motion{margin:.4rem 0 0}
+.wh3d-motion[hidden]{display:none}

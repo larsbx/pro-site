@@ -705,7 +705,7 @@
       "boundary": "Figures that draw layouts are computed exactly from the shared specimens by the site kernel and checked by the site tests. Theorems W1 and E have prose proofs in the linked research notes on an unmerged branch; neither is formalized in Lean or reviewed here. Every pick rate comes from one simulation model on one 40 × 40 footprint, averaged over three seeds; it is evidence about that model, not a theorem, and nothing is calibrated against a real warehouse or priced. No novelty is claimed.",
       "upstream": {
         "repository": "larsbx/traffic-theory-research",
-        "revision": "29a39f1611177cf4ac92e736f516f8fcee2e1935",
+        "revision": "118312f4798ebee5d269bd7414710f51f0f2617c",
         "ref": "ccr-9f4e6572-4jsg19"
       },
       "topics": [

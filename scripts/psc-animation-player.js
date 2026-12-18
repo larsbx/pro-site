@@ -111,6 +111,9 @@ function enhance(figure){
     play.textContent=timer!==null?'Pause':(index===scene.frames.length-1?'Replay':'Play');
     play.title=timer!==null?'Pause on this step':'Play the sequence; stops at the end';
     figure.dataset.pscStep=String(index);
+    // An optional 3D layer (e.g. warehouse-3d.js) follows the current frame through this event.
+    figure.pscFrame=frame;
+    figure.dispatchEvent(new CustomEvent('psc:frame',{detail:{index,frame,animate}}));
   }
   function pause(){
     if(timer!==null){clearInterval(timer);timer=null;}

@@ -4,7 +4,7 @@
  "orientation": "rows are listed top to bottom as drawn; the last row is y = 0",
  "source": {
   "repository": "larsbx/traffic-theory-research",
-  "revision": "29a39f1611177cf4ac92e736f516f8fcee2e1935",
+  "revision": "118312f4798ebee5d269bd7414710f51f0f2617c",
   "ref": "ccr-9f4e6572-4jsg19",
   "files": [
    "docs/research/2026-11-30-warehouse-layouts.md",

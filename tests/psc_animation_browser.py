@@ -104,7 +104,7 @@ def examine_frames(page, expected=FIGURES):
         expect(figure.locator('.psc-static')).to_be_hidden()
         expect(figure.locator('figcaption')).to_be_hidden()
         expect(figure.get_by_role('button', name='Help', exact=True)).to_have_attribute('aria-expanded', 'false')
-        heights = player.locator('.psc-control, .psc-scrub').evaluate_all('els=>els.map(e=>e.getBoundingClientRect().height)')
+        heights = player.locator('.psc-control, .psc-scrub').evaluate_all("els=>els.filter(e=>!e.closest('[hidden]')).map(e=>e.getBoundingClientRect().height)")
         assert all(h >= 43.5 for h in heights), (name, 'control target height', heights)
         assert figure.locator('.psc-notes').inner_text().strip() or figure.locator('.psc-notes').text_content().strip(), name
         count = int(slider.get_attribute('max')) + 1

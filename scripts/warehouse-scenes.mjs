@@ -17,7 +17,7 @@ function floor(s,{ring=[]}={}){
   return cells(s).map(([c,[x,y]])=>{
     const X=gx+x*cellPx, Y=gy+(H-1-y)*cellPx;
     return `<rect x="${X+1}" y="${Y+1}" width="${cellPx-2}" height="${cellPx-2}" rx="2" fill="${paint[c]}" opacity="${c==='A'?.9:.75}"/>`+
-      (rings.has(x+','+y)?`<rect x="${X}" y="${Y}" width="${cellPx}" height="${cellPx}" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>`:'');
+      (rings.has(x+','+y)?`<rect x="${X}" y="${Y}" width="${cellPx}" height="${cellPx}" rx="3" fill="none" stroke="#d9a03a" stroke-width="2.8"/>`:'');
   }).join('');
 }
 const legend=(x,y)=>`<rect x="${x}" y="${y-11}" width="12" height="12" fill="${paint.A}"/>`+text(x+18,y,'aisle',{size:13})+
@@ -31,45 +31,46 @@ function accessScene({rows,connected:joined,sparse}){
   return {title:'An accessible layout on a 9 × 9 floor',viewBox:'0 0 480 200',
     help:'Robots drive on aisle cells and take bins from a storage cell beside them. A layout is accessible when the aisle is one connected region and every storage cell touches it. Every check in these frames is computed from the drawn floor.',
     frames:[
-      {svg:floor(all)+panel(px,24,['A 9 × 9 floor','81 cells, all storage','No robot can reach','the middle cells.'])+legend(px,176),
+      {model:{type:'floor',rows:all,ring:[]},svg:floor(all)+panel(px,24,['A 9 × 9 floor','81 cells, all storage','No robot can reach','the middle cells.'])+legend(px,176),
         description:'A 9 × 9 floor with every cell used for storage. Robots have nowhere to drive.'},
-      {svg:floor(rows)+panel(px,24,['Every third row aisle',`Storage: ${a.storage} of ${a.all}`,'Every storage cell','touches an aisle: yes','Aisle connected: no'])+legend(px,176),
+      {model:{type:'floor',rows,ring:[]},svg:floor(rows)+panel(px,24,['Every third row aisle',`Storage: ${a.storage} of ${a.all}`,'Every storage cell','touches an aisle: yes','Aisle connected: no'])+legend(px,176),
         description:`Rows 1, 4 and 7 become aisle. Each of the ${a.storage} storage cells touches an aisle row, but the three rows are separate, so a robot cannot get from one to another.`},
-      {svg:floor(joined,{ring:[[0,8],[0,6],[0,5],[0,3],[0,2],[0,0]]})+panel(px,24,['Add one column','Aisle connected: yes',`Storage: ${b.storage} of ${b.all}`,`Share ${pct(b.storage,b.all)}: accessible`])+legend(px,176),
+      {model:{type:'floor',rows:joined,ring:[[0,8],[0,6],[0,5],[0,3],[0,2],[0,0]]},svg:floor(joined,{ring:[[0,8],[0,6],[0,5],[0,3],[0,2],[0,0]]})+panel(px,24,['Add one column','Aisle connected: yes',`Storage: ${b.storage} of ${b.all}`,`Share ${pct(b.storage,b.all)}: accessible`])+legend(px,176),
         description:`Column 0 joins the rows. The layout is accessible, with ${b.storage} of ${b.all} cells storing bins, ${pct(b.storage,b.all)}. The column costs six cells.`},
-      {svg:floor(sparse,{ring:c.gaps})+panel(px,24,['Drop the middle row',`Storage: ${c.storage} of ${c.all}`,`${c.gaps.length} cells touch`,'no aisle: not','accessible'])+legend(px,176),
-        description:`Without the middle aisle row, ${c.gaps.length} outlined storage cells have no aisle beside them. More storage on paper, but those bins cannot be reached.`},
-      {svg:floor(joined)+panel(px,24,['On a wide floor','rows of storage: 2 in 3','the column\'s cost','shrinks to nothing','share → 2/3'])+legend(px,176),
+      {model:{type:'floor',rows:sparse,ring:c.gaps},svg:floor(sparse,{ring:c.gaps})+panel(px,24,['Drop the middle row',`Storage: ${c.storage} of ${c.all}`,`${c.gaps.length} cells touch`,'no aisle: not','accessible'])+legend(px,176),
+        description:`Without the middle aisle row, ${c.gaps.length} highlighted storage cells have no aisle beside them. More storage on paper, but those bins cannot be reached.`},
+      {model:{type:'floor',rows:joined,ring:[]},svg:floor(joined)+panel(px,24,['On a wide floor','rows of storage: 2 in 3','the column\'s cost','shrinks to nothing','share → 2/3'])+legend(px,176),
         description:'On a floor W cells wide the joining column costs about one cell in 3 of its rows, so the share approaches 2/3 as W grows. Theorem W1 proves that no layout of single square cells beats 2/3.'},
     ]};
 }
 
 // ---- The comb ------------------------------------------------------------------
-/** Draw two rows of comb periods; with focus, outline bar v (period 1, row 1) and the κ tiles it newly serves. */
-function combDraw(k,ox,oy,{focus=false}={}){
-  const p=combPeriod(k), periods=Math.max(2,Math.floor(8/k)), rows=2;
-  const unit=Math.min(16,Math.floor(176/(rows*p.height)),Math.floor(200/(periods*p.width)));
-  let svg='';
+/** Two rows of comb periods as rectangles; with focus, mark bar v (period 1, row 1: ring 2) and the κ tiles it newly serves (ring 1). */
+function combTiles(k,{focus=false}={}){
+  const p=combPeriod(k), periods=Math.max(2,Math.floor(8/k)), rows=2, out=[];
   const lower=i=>i>=1&&i<=k, upper=i=>i>k;
-  const ring=(a,b,i)=>focus&&((a===1&&b===1&&(i===0||lower(i)))||(a===1&&b===0&&upper(i))||(a===2&&b===1&&i===0));
+  const ring=(a,b,i)=>!focus?0:a===1&&b===1&&i===0?2:((a===1&&b===1&&lower(i))||(a===1&&b===0&&upper(i))||(a===2&&b===1&&i===0))?1:0;
   for(let a=0;a<periods;a++)for(let b=0;b<rows;b++)p.tiles.forEach((t,i)=>{
     const xs=t.cells.map(c=>c[0]), ys=t.cells.map(c=>c[1]);
-    const x0=Math.min(...xs)+a*p.width, y0=Math.min(...ys)+b*p.height, w=Math.max(...xs)-Math.min(...xs)+1, h=Math.max(...ys)-Math.min(...ys)+1;
-    const Y=oy-(y0+h)*unit;
-    svg+=`<rect x="${ox+x0*unit+1}" y="${Y+1}" width="${w*unit-2}" height="${h*unit-2}" rx="2" fill="${t.kind==='bar'?paint.A:paint.S}" opacity="${t.kind==='bar'?.9:.75}"`+
-      (ring(a,b,i)?` stroke="currentColor" stroke-width="${a===1&&b===1&&i===0?3.2:1.8}"`:'')+'/>';
+    out.push({kind:t.kind,x:Math.min(...xs)+a*p.width,y:Math.min(...ys)+b*p.height,w:Math.max(...xs)-Math.min(...xs)+1,h:Math.max(...ys)-Math.min(...ys)+1,ring:ring(a,b,i)});
   });
-  return svg;
+  return {width:periods*p.width,height:rows*p.height,tiles:out};
 }
+function combDraw(k,ox,oy,opts){
+  const {width,height,tiles}=combTiles(k,opts), unit=Math.min(16,Math.floor(176/height),Math.floor(200/width));
+  return tiles.map(t=>`<rect x="${ox+t.x*unit+1}" y="${oy-(t.y+t.h)*unit+1}" width="${t.w*unit-2}" height="${t.h*unit-2}" rx="2" fill="${t.kind==='bar'?paint.A:paint.S}" opacity="${t.kind==='bar'?.9:.75}"`+
+    (t.ring?` stroke="${t.ring===2?'#f0c04a':'#d9a03a'}" stroke-width="${t.ring===2?3.4:2.2}"`:'')+'/>').join('');
+}
+const combModel=(k,opts)=>({type:'comb',k,...combTiles(k,opts)});
 function combScene({depths}){
   const facts=depths.map(combFacts);
   if(facts.some(f=>!f.served||f.kappa!==2*f.k+1||Math.abs(f.storage-f.exact[0]/f.exact[1])>1e-12))throw Error('wh-comb facts');
   const frames=facts.map(f=>{
-    return {svg:combDraw(f.k,12,190)+panel(230,36,[`Comb of 1 × ${f.k} bricks`,`each bar serves ${2*f.k} bricks`,`storage = ${frac(f.exact)}`,`≈ ${pct(f.exact[0],f.exact[1])} of the floor`])+legend(230,176),
+    return {model:combModel(f.k),svg:combDraw(f.k,12,190)+panel(230,36,[`Comb of 1 × ${f.k} bricks`,`each bar serves ${2*f.k} bricks`,`storage = ${frac(f.exact)}`,`≈ ${pct(f.exact[0],f.exact[1])} of the floor`])+legend(230,176),
       description:`Depth ${f.k}: each horizontal aisle bar touches the ends of ${f.k===1?'1 brick':f.k+' bricks'} above and ${f.k} below. Storage is exactly ${frac(f.exact)} of the floor, about ${pct(f.exact[0],f.exact[1])}.`};});
   const last=facts.at(-1);
-  frames.push({svg:combDraw(last.k,12,190,{focus:true})+panel(230,36,['No better layout here',`thick outline: bar v; thin: the`,`κ = ${last.kappa} tiles new to v (W5)`,`storage ≤ 1 − 1/${last.kappa} = ${frac(last.exact)}`]),
-    description:`For the 1 × ${last.k} comb, bar v (thick outline) newly touches the ${last.kappa} thinly outlined tiles: its ${2*last.k} bricks and the next bar. W5 then caps storage at 1 − 1/${last.kappa} = ${frac(last.exact)}, which the comb attains.`});
+  frames.push({model:combModel(last.k,{focus:true}),svg:combDraw(last.k,12,190,{focus:true})+panel(230,36,['No better layout here',`bright: bar v; amber: the`,`κ = ${last.kappa} tiles new to v (W5)`,`storage ≤ 1 − 1/${last.kappa} = ${frac(last.exact)}`]),
+    description:`For the 1 × ${last.k} comb, bar v (brightest) newly touches the ${last.kappa} highlighted tiles: its ${2*last.k} bricks and the next bar. W5 then caps storage at 1 − 1/${last.kappa} = ${frac(last.exact)}, which the comb attains.`});
   return {title:'Deeper lanes, less aisle',viewBox:'0 0 480 200',
     help:'Rows of horizontal aisle bars alternate with two rows of vertical bricks. The storage shares and the bound κ are computed exactly from the tiling on a torus of four by three periods.',
     frames};
@@ -106,7 +107,7 @@ function depthScene({setting,rows}){
 
 const KINDS=[['racks','racks',paint.A],['static','grid, static','#3d5f9a'],['dynamic','grid, dynamic','#5b86c9']];
 
-function stackScene({setting,rows}){
+function stackScene({setting,rows},floors){
   for(const r of rows)if(!(r.static.bins>r.racks.bins))throw Error('wh-stack: the stack grid no longer stores more');
   const present=r=>KINDS.filter(([k])=>r[k]);
   const maxB=Math.max(...rows.flatMap(r=>present(r).map(([k])=>r[k].bins))), maxP=Math.max(...rows.flatMap(r=>present(r).map(([k])=>r[k].picks)));
@@ -114,7 +115,7 @@ function stackScene({setting,rows}){
     bars(present(r).map(([k,label,color])=>({value:Math.round(r[k].picks),label:k==='racks'?'racks':k,color})),{x0:250,width:44,gap:14,max:maxP,height:110})+
     text(20,26,'bins stored',{size:13,weight:650})+text(250,26,'picks per 1000 ticks',{size:13,weight:650});
   const say=r=>present(r).map(([k,label])=>`${label}: ${r[k].bins} bins, ${Math.round(r[k].picks)} picks`).join('; ');
-  const frames=[{svg:panel(30,40,['Same footprint, same height','racks: aisles, every bin at a face','stack grid: no aisles, digging','static or dynamic slotting','same 64 robots, same lift speed']),
+  const frames=[{model:{type:'compare',height:4,floors,labels:['racks, 4 levels','stack grid, 4 high']},svg:panel(30,40,['Same footprint, same height','racks: aisles, every bin at a face','stack grid: no aisles, digging','static or dynamic slotting','same 64 robots, same lift speed']),
     description:'Single-depth racks and a square stack grid on the same 40 × 40 footprint and the same height. Racks give up floor to aisles but never dig; the stack grid uses every cell but digs for buried bins, with static or dynamic slotting.'}];
   for(const r of rows)frames.push({svg:chart(r)+text(20,46,`${SIM}; ${r.height} level${r.height>1?'s':''} high`,{size:11,opacity:.75}),
     description:`${SIM}. ${r.height} level${r.height>1?'s':''} high, per 1000 ticks. ${say(r)}.`});
@@ -151,7 +152,7 @@ function timeScene({setting,floors,rows}){
     description:'Laboratory. Before stepping on, predict: as the height grows from 4 to 16, which share of robot time grows fastest, and in which design? Each later frame shows every robot on both floors at one tick, coloured by what it is doing, and how all robot time splits over the run.'}];
   for(const r of rows){
     const a=shares(r.racks.time), b=shares(r.grid.time);
-    frames.push({svg:snapshot(floors.racks,r.racks.robots,10,30,px)+snapshot(floors.grid,r.grid.robots,168,30,px)+
+    frames.push({model:{type:'compare',height:r.height,floors,labels:[`racks, ${r.height} levels`,`stack grid, ${r.height} high`],robots:{racks:r.racks.robots,grid:r.grid.robots},replay:`h${r.height}`,shares:{racks:a,grid:b}},svg:snapshot(floors.racks,r.racks.robots,10,30,px)+snapshot(floors.grid,r.grid.robots,168,30,px)+
       text(10,22,`racks, ${r.height} levels`,{size:12,weight:650})+text(168,22,`stack grid, ${r.height} high`,{size:12,weight:650})+
       text(330,22,'robot time',{size:12,weight:650})+text(330,44,'racks',{size:11})+shareBar(a,330,50,140)+text(330,80,'grid',{size:11})+shareBar(b,330,86,140)+key+
       text(10,192,`${SIM}; at the bin: racks ${pc(a.bin)}, grid ${pc(b.bin)}`,{size:11,opacity:.75}),
@@ -169,7 +170,7 @@ export function warehouseScenes(data){
     'wh-access':accessScene(s['wh-access']),
     'wh-comb':combScene(s['wh-comb']),
     'wh-depth':depthScene(s['wh-depth']),
-    'wh-stack':stackScene(s['wh-stack']),
+    'wh-stack':stackScene(s['wh-stack'],s['wh-time'].floors),
     'wh-time':timeScene(s['wh-time']),
   };
 }

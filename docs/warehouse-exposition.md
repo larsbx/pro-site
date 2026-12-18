@@ -53,6 +53,29 @@ review of mathematical fidelity and teaching quality) before promotion.
 | `scripts/warehouse-scenes.mjs` | builds every frame and description from the kernel and the snapshot |
 | `scripts/reading_expositions.py` | no-JavaScript fallback tables from the same JSON; the `notes` field |
 
+## 3D layer
+
+`assets/warehouse-3d.js` (built by `scripts/build_warehouse_3d.mjs` with vite from
+`scripts/warehouse-3d.mjs`, three.js 0.170.0 as pinned in `package.json`) is
+loaded only on this exposition. It is a progressive layer over the same player:
+
+- Frames of `wh-access`, `wh-comb`, the first frame of `wh-stack` and the four
+  height frames of `wh-time` carry a pure `model`. The player sets
+  `figure.pscFrame` and dispatches `psc:frame`; the layer draws the model and
+  hides the SVG. Frames without a model (charts, text panels) keep their SVG.
+- `scripts/warehouse-3d-model.mjs` turns a model into instance lists without
+  three.js, so `tests/warehouse.test.mjs` checks that every cell is drawn once
+  and the comb's drawn share is exactly 2k/(2k + 1).
+- Racks are drawn as translucent columns so robots in the aisles stay visible;
+  stacks bin by bin. Highlighted cells are amber in both 3D and SVG.
+- In `wh-time` the robots replay 120 recorded ticks
+  (`data/warehouse-robots.json`, written by `scripts/sync_warehouse_robots.py`
+  from the pinned upstream run); the first tick equals the specimen snapshot,
+  and the test checks every tick puts no rack robot on storage. Motion starts
+  paused under reduced motion and has its own Pause/Play button.
+- Without WebGL, JavaScript, the replay file (e.g. over `file://`) or on any
+  error, the SVG frames and descriptions remain unchanged.
+
 ## Verification
 
 - `tests/warehouse.test.mjs`:

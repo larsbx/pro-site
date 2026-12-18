@@ -308,7 +308,7 @@ def write_pages(data,index,pages,public):
     write("index.html",toc(data,index))
     for exposition in expositions.load():
         assert exposition["project"] in ACTIVE
-        write(expositions.path(exposition),page(exposition["title"],expositions.render(exposition,b,project_path(index,exposition["project"]),has_updates=exposition["project"] in research_updates.validate(data)["sections"]),prefix="../",extra_css=("expositions.css",),extra_scripts=("psc-animations.js",),reading_class="exposition-main"))
+        write(expositions.path(exposition),page(exposition["title"],expositions.render(exposition,b,project_path(index,exposition["project"]),has_updates=exposition["project"] in research_updates.validate(data)["sections"]),prefix="../",extra_css=("expositions.css",),extra_scripts=("psc-animations.js",)+(("warehouse-3d.js",) if exposition["id"]=="warehouse" else ()),reading_class="exposition-main"))
     by=project_data(data)
     for plan in expositions.load_plans(AREAS):
         write(expositions.plan_path(plan),page(plan["title"],expositions.render_plan(plan,b,lambda pid:route(index,pid),lambda pid:reading_title(by,pid)),prefix="../",extra_css=("expositions.css",),reading_class="exposition-main"))
