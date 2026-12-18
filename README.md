@@ -54,8 +54,9 @@ record IDs and evidence pins are retained, with 37 additional records. See
 [the coverage and contribution review](docs/repository-coverage-2026-12-09.md),
 [the 14 December gap review](docs/coverage-and-exposition-outlines-2026-12-14.md),
 which records upstream changes not yet reflected on the site, and
-[the 14 December PSC and S-adic source review](docs/research-update-2026-12-14.md)
-and [the Mandelbrot, Hawala and Biz-kit review](docs/research-update-2026-12-14b.md).
+[the 14 December PSC and S-adic source review](docs/research-update-2026-12-14.md),
+[the Mandelbrot, Hawala and Biz-kit review](docs/research-update-2026-12-14b.md),
+and [the Biz-kit owned-software review](docs/research-update-2026-12-17.md).
 
 The standalone preview inlines CSS, JS, and downloadable catalogue data.
 Its links to the older research laboratories point to the pinned upstream

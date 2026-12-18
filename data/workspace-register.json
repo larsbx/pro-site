@@ -3275,7 +3275,7 @@
       "kind": "obligation",
       "project": "biz-kit",
       "repository": "larsbx/biz-kit",
-      "scope": "The certificate is for a closed two-person, two-workspace, two-task model with nonnegative unbounded counters. No general Quint semantics, full runtime refinement, operational approval, real financial settlement or production deployment is claimed. Other inspected platform gates were failing or pending. Authority is not created by a proof or an assistant.",
+      "scope": "The certificate is for a closed two-person, two-workspace, two-task model with nonnegative unbounded counters. No general Quint semantics, full runtime refinement, operational approval, real financial settlement or production deployment is claimed. Other inspected platform gates were failing or pending. Authority is not created by a proof or an assistant. The marketplace components run with a test payment adapter and demo keys only; no live provider, hosted storefront or real sale is claimed.",
       "sources": [
         {
           "blob_sha": "cb3b8cd88ae8aa23106d26589de5d616ec9fbce0",
@@ -3330,9 +3330,36 @@
           "note": "Pure model; no Elixir equivalence or runtime enforcement.",
           "revision": "b03f0510daffc8159fcd0b9c7d39ca0480493569",
           "url": "https://github.com/larsbx/biz-kit/blob/b03f0510daffc8159fcd0b9c7d39ca0480493569/formal/lean/ResearchConsent.md"
+        },
+        {
+          "blob_sha": "ef40eaed908fc5564d96381ddcb0834f89bd1d02",
+          "id": "owned-1217",
+          "kind": "source",
+          "label": "Owned software, membership and marketplace decision",
+          "note": "Rules, components and the five phase gates.",
+          "revision": "a5d177697c242949effece98b2d4609d73ade8bf",
+          "url": "https://github.com/larsbx/biz-kit/blob/a5d177697c242949effece98b2d4609d73ade8bf/docs/architecture/2026-12-09-owned-software-membership-marketplace.md"
+        },
+        {
+          "blob_sha": "82684d6413d44d0ad4c052815d579f0160c7f2d2",
+          "id": "links-1217",
+          "kind": "source",
+          "label": "Formal-link registry",
+          "note": "Twelve linked modules; ten at stage I6.",
+          "revision": "a5d177697c242949effece98b2d4609d73ade8bf",
+          "url": "https://github.com/larsbx/biz-kit/blob/a5d177697c242949effece98b2d4609d73ade8bf/formal/link/links.json"
+        },
+        {
+          "blob_sha": "888d428c90f27f7b0da7c4e6f970c05d53db1bf8",
+          "id": "gates-1217",
+          "kind": "source",
+          "label": "Licensing, listing and standalone-sale gate tests",
+          "note": "In-process gates; homes are separate states in one process.",
+          "revision": "a5d177697c242949effece98b2d4609d73ade8bf",
+          "url": "https://github.com/larsbx/biz-kit/blob/a5d177697c242949effece98b2d4609d73ade8bf/apps/storefront_host/test/phases/c2_c3_test.exs"
         }
       ],
-      "statement": "Extend verified correspondence within declared language/model boundaries; review platform acceptance independently of formal-link progress.",
+      "statement": "Extend verified correspondence within declared language/model boundaries; review platform acceptance independently of formal-link progress; finish the marketplace's offline-release and federation gates across separately running installations.",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
     },

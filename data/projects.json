@@ -2325,10 +2325,44 @@
             "commerce-ci-1214",
             "probes-ci-1214"
           ]
+        },
+        {
+          "title": "Owned software with an optional membership",
+          "kind": "design",
+          "text": "A business pays once for the right to install, run and modify its Biz-kit release line on its own machines, for ever; a recurring membership pays only for the network around it: the community, professional guidance and the right to sell on the marketplace. Anyone can buy what members sell, including a business with no Biz-kit, and the buyer keeps a signed proof of purchase that checks out offline. A business that never joins, or stops paying, keeps a working system.",
+          "sources": [
+            "owned-1217"
+          ]
+        },
+        {
+          "title": "Eight marketplace components linked to their models",
+          "kind": "implementation",
+          "text": "The licence, membership, entitlement, listing, packaging, payment, storefront and guidance components are at stage I6 of module induction: a Quint model, a Lean proof that its invariant holds in every reachable state, a replay of the real Elixir code through the model's committed traces, and hand mutants the replay must catch. The replay covers those traces, not every history, and signatures are assumed unforgeable.",
+          "sources": [
+            "links-1217",
+            "formal-ci-1217"
+          ]
+        },
+        {
+          "title": "Three marketplace phase gates at the reviewed head",
+          "kind": "check",
+          "text": "The storefront host's workflow passed at the reviewed head, including three phase-gate tests: a home whose membership lapsed keeps every local command; a truthful listing is sold and installed by a second home; and a buyer with no Biz-kit buys a standalone product. The homes are separate states in one test process, not separately running installations, and payments use a test adapter.",
+          "sources": [
+            "gates-1217",
+            "host-ci-1217"
+          ]
+        },
+        {
+          "title": "Separately running homes",
+          "kind": "open",
+          "text": "Two phase gates remain: a packaged release that installs and runs with networking disabled, and two independently run homes that discover and buy from each other without a central service. Neither is on the reviewed head.",
+          "sources": [
+            "owned-1217"
+          ]
         }
       ],
-      "boundary": "The certificate is for a closed two-person, two-workspace, two-task model with nonnegative unbounded counters. No general Quint semantics, full runtime refinement, operational approval, real financial settlement or production deployment is claimed. Other inspected platform gates were failing or pending. Authority is not created by a proof or an assistant.",
-      "next": "Extend verified correspondence within declared language/model boundaries; review platform acceptance independently of formal-link progress.",
+      "boundary": "The certificate is for a closed two-person, two-workspace, two-task model with nonnegative unbounded counters. No general Quint semantics, full runtime refinement, operational approval, real financial settlement or production deployment is claimed. Other inspected platform gates were failing or pending. Authority is not created by a proof or an assistant. The marketplace components run with a test payment adapter and demo keys only; no live provider, hosted storefront or real sale is claimed.",
+      "next": "Extend verified correspondence within declared language/model boundaries; review platform acceptance independently of formal-link progress; finish the marketplace's offline-release and federation gates across separately running installations.",
       "stack": [
         "Elixir/OTP",
         "Lean",
@@ -2435,6 +2469,51 @@
           "url": "https://github.com/larsbx/biz-kit/actions/runs/49294840939",
           "state": "failure",
           "note": "Executable pure-core conformance probes failed."
+        },
+        {
+          "id": "owned-1217",
+          "kind": "source",
+          "label": "Owned software, membership and marketplace decision",
+          "revision": "a5d177697c242949effece98b2d4609d73ade8bf",
+          "blob_sha": "ef40eaed908fc5564d96381ddcb0834f89bd1d02",
+          "url": "https://github.com/larsbx/biz-kit/blob/a5d177697c242949effece98b2d4609d73ade8bf/docs/architecture/2026-12-09-owned-software-membership-marketplace.md",
+          "note": "Rules, components and the five phase gates."
+        },
+        {
+          "id": "links-1217",
+          "kind": "source",
+          "label": "Formal-link registry",
+          "revision": "a5d177697c242949effece98b2d4609d73ade8bf",
+          "blob_sha": "82684d6413d44d0ad4c052815d579f0160c7f2d2",
+          "url": "https://github.com/larsbx/biz-kit/blob/a5d177697c242949effece98b2d4609d73ade8bf/formal/link/links.json",
+          "note": "Twelve linked modules; ten at stage I6."
+        },
+        {
+          "id": "gates-1217",
+          "kind": "source",
+          "label": "Licensing, listing and standalone-sale gate tests",
+          "revision": "a5d177697c242949effece98b2d4609d73ade8bf",
+          "blob_sha": "888d428c90f27f7b0da7c4e6f970c05d53db1bf8",
+          "url": "https://github.com/larsbx/biz-kit/blob/a5d177697c242949effece98b2d4609d73ade8bf/apps/storefront_host/test/phases/c2_c3_test.exs",
+          "note": "In-process gates; homes are separate states in one process."
+        },
+        {
+          "id": "formal-ci-1217",
+          "kind": "workflow",
+          "label": "Formal links at reviewed head",
+          "revision": "a5d177697c242949effece98b2d4609d73ade8bf",
+          "url": "https://github.com/larsbx/biz-kit/actions/runs/50130805031",
+          "state": "success",
+          "note": "Module-induction workflow passed."
+        },
+        {
+          "id": "host-ci-1217",
+          "kind": "workflow",
+          "label": "Storefront host workflow at reviewed head",
+          "revision": "a5d177697c242949effece98b2d4609d73ade8bf",
+          "url": "https://github.com/larsbx/biz-kit/actions/runs/50130804912",
+          "state": "success",
+          "note": "Host tests, including the three phase-gate tests, passed."
         }
       ],
       "demos": [

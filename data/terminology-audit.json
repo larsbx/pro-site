@@ -3,7 +3,7 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "3cd14ac4e98e6bbd6ec9eb8b36008f15a72b69678165b62fa15f70e3ca7857a2",
+  "corpus_sha256": "2aa6de69445e1335eda613bd5f312c89c66cdca234673a4e9d8936bd1c2c0c2e",
   "glossary_sha256": "e9ea1b3539da88ca3798ba81ade18673cdc52264c72b85e488659c78d72dfe02",
   "scope": "Portfolio records (including evidence/source prose, the tangle taxonomy and its reviewed argument guides), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
@@ -11,7 +11,7 @@
     "projects": 51,
     "demos": 10,
     "help_topics": 143,
-    "source_units": 2857,
+    "source_units": 2875,
     "entries": 301,
     "observed": 282,
     "background": 19,
@@ -87,7 +87,7 @@
     },
     "biz-kit": {
       "external": 4,
-      "field": 13,
+      "field": 16,
       "project": 6,
       "specialized": 9
     },
@@ -705,10 +705,13 @@
       "finite-vs-unbounded",
       "gate",
       "gate-example-ids",
+      "invariant",
       "lean",
       "module-induction",
+      "mutation-testing",
       "proof",
       "quint-tool",
+      "reachable-state",
       "receipt",
       "refinement",
       "settlement",
@@ -1490,8 +1493,8 @@
       ]
     },
     "attestation": {
-      "units": 10,
-      "occurrences": 11,
+      "units": 11,
+      "occurrences": 12,
       "projects": [
         "biz-kit",
         "estate",
@@ -1501,6 +1504,11 @@
         "workflo"
       ],
       "examples": [
+        {
+          "unit": "project/biz-kit/claim/7/text",
+          "surface": "signatures",
+          "excerpt": "The licence, membership, entitlement, listing, packaging, payment, storefront and guidance components are at stage I6 of module induction: a Quint model, a Lean proof that its invariant holds in every reachable state, a replay of the real Elixir code through the model's committed traces, and hand mu"
+        },
         {
           "unit": "project/workflo/boundary",
           "surface": "signing",
@@ -1515,11 +1523,6 @@
           "unit": "project/hawala/overview/2",
           "surface": "signature",
           "excerpt": "The public project explores how independent peers can record accepted obligations and replay evidence without treating a signature as proof of physical fulfillment. Its reference accounting component checks exact integer double-entry invariants, independently for each currency."
-        },
-        {
-          "unit": "project/sprucegoose-platform/claim/2/text",
-          "surface": "signatures",
-          "excerpt": "The selected move to Biz-kit does not itself change live service authority or permit fabrication of historical signatures."
         }
       ]
     },
@@ -2000,8 +2003,8 @@
       ]
     },
     "ci": {
-      "units": 50,
-      "occurrences": 55,
+      "units": 53,
+      "occurrences": 58,
       "projects": [
         "biz-kit",
         "estate",
@@ -2941,8 +2944,8 @@
       ]
     },
     "elixir-tool": {
-      "units": 4,
-      "occurrences": 5,
+      "units": 5,
+      "occurrences": 6,
       "projects": [
         "biz-kit"
       ],
@@ -2963,9 +2966,9 @@
           "excerpt": "The formal-link registry now lists eleven modules, up from four; each of the seven new entries adds a Quint obligation, a Lean twin and a Lean agreement module. #459 adds a pure Lean model of the FieldWitness consent transition. The AssistantEffects certificate sources are byte-identical to the cata"
         },
         {
-          "unit": "project/biz-kit/source/consent-1214/note",
+          "unit": "project/biz-kit/claim/7/text",
           "surface": "Elixir",
-          "excerpt": "Pure model; no Elixir equivalence or runtime enforcement."
+          "excerpt": "The licence, membership, entitlement, listing, packaging, payment, storefront and guidance components are at stage I6 of module induction: a Quint model, a Lean proof that its invariant holds in every reachable state, a replay of the real Elixir code through the model's committed traces, and hand mu"
         }
       ]
     },
@@ -3720,8 +3723,8 @@
       ]
     },
     "gate": {
-      "units": 53,
-      "occurrences": 54,
+      "units": 61,
+      "occurrences": 62,
       "projects": [
         "biz-kit",
         "crypto-composer",
@@ -4339,10 +4342,11 @@
       ]
     },
     "invariant": {
-      "units": 24,
-      "occurrences": 24,
+      "units": 25,
+      "occurrences": 25,
       "projects": [
         "arborescent-tangles",
+        "biz-kit",
         "estate",
         "finite-group-tensor-geometry",
         "finite-kernels",
@@ -4371,9 +4375,9 @@
           "excerpt": "Clifford-even algebra provides an optional substrate for finite-state symmetry and representation-invariance experiments. Algebraic invariants may not supply or alter normative facts."
         },
         {
-          "unit": "project/estate/claim/2/text",
+          "unit": "project/biz-kit/claim/7/text",
           "surface": "invariant",
-          "excerpt": "The formal scope declares nine deterministic tests plus 1,000 seeded traces of at most 40 transitions; a designated incorrect transition must violate the invariant. A bounded simulation is not an unbounded proof."
+          "excerpt": "The licence, membership, entitlement, listing, packaging, payment, storefront and guidance components are at stage I6 of module induction: a Quint model, a Lean proof that its invariant holds in every reachable state, a replay of the real Elixir code through the model's committed traces, and hand mu"
         }
       ]
     },
@@ -4670,8 +4674,8 @@
       ]
     },
     "lean": {
-      "units": 118,
-      "occurrences": 121,
+      "units": 119,
+      "occurrences": 122,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -5091,8 +5095,8 @@
       ]
     },
     "module-induction": {
-      "units": 6,
-      "occurrences": 7,
+      "units": 9,
+      "occurrences": 11,
       "projects": [
         "biz-kit"
       ],
@@ -5113,9 +5117,9 @@
           "excerpt": "The formal-link registry now lists eleven modules, up from four; each of the seven new entries adds a Quint obligation, a Lean twin and a Lean agreement module. #459 adds a pure Lean model of the FieldWitness consent transition. The AssistantEffects certificate sources are byte-identical to the cata"
         },
         {
-          "unit": "project/biz-kit/source/induction/label",
-          "surface": "Module induction",
-          "excerpt": "Module induction"
+          "unit": "project/biz-kit/claim/7/text",
+          "surface": "I6",
+          "excerpt": "The licence, membership, entitlement, listing, packaging, payment, storefront and guidance components are at stage I6 of module induction: a Quint model, a Lean proof that its invariant holds in every reachable state, a replay of the real Elixir code through the model's committed traces, and hand mu"
         }
       ]
     },
@@ -5230,9 +5234,10 @@
       ]
     },
     "mutation-testing": {
-      "units": 3,
-      "occurrences": 3,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
+        "biz-kit",
         "dispatch-client",
         "spruce-goose"
       ],
@@ -5246,6 +5251,11 @@
           "unit": "project/spruce-goose/source/readme/note",
           "surface": "mutant",
           "excerpt": "Tests, mutant controls and no-proof disclaimer."
+        },
+        {
+          "unit": "project/biz-kit/claim/7/text",
+          "surface": "mutants",
+          "excerpt": "The licence, membership, entitlement, listing, packaging, payment, storefront and guidance components are at stage I6 of module induction: a Quint model, a Lean proof that its invariant holds in every reachable state, a replay of the real Elixir code through the model's committed traces, and hand mu"
         },
         {
           "unit": "project/dispatch-client/claim/2/text",
@@ -6035,8 +6045,8 @@
       ]
     },
     "proof": {
-      "units": 241,
-      "occurrences": 274,
+      "units": 243,
+      "occurrences": 276,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -6371,8 +6381,8 @@
       ]
     },
     "quint-tool": {
-      "units": 24,
-      "occurrences": 24,
+      "units": 25,
+      "occurrences": 25,
       "projects": [
         "biz-kit",
         "estate",
@@ -6626,10 +6636,11 @@
       ]
     },
     "reachable-state": {
-      "units": 4,
-      "occurrences": 4,
+      "units": 5,
+      "occurrences": 5,
       "projects": [
         "arborescent-tangles",
+        "biz-kit",
         "estate",
         "fujimoto"
       ],
@@ -6640,6 +6651,11 @@
           "excerpt": "The research formalizes constructions from Shuzo Fujimoto's folding work in Lean and Mathlib: division, contraction methods, exact rational reachability, polygon geometry and local twist-fold conditions. The arithmetic and geometry have distinct hypotheses."
         },
         {
+          "unit": "project/biz-kit/claim/7/text",
+          "surface": "reachable state",
+          "excerpt": "The licence, membership, entitlement, listing, packaging, payment, storefront and guidance components are at stage I6 of module induction: a Quint model, a Lean proof that its invariant holds in every reachable state, a replay of the real Elixir code through the model's committed traces, and hand mu"
+        },
+        {
           "unit": "project/estate/claim/1/text",
           "surface": "reachable-state",
           "excerpt": "The model's unbounded reachable-state theorems require both current passed observations for verification and preserve initial domain authority. Source and policy revisions invalidate prior verification."
@@ -6648,11 +6664,6 @@
           "unit": "project/arborescent-tangles/claim/10/title",
           "surface": "reachability",
           "excerpt": "Qualified formal class reachability"
-        },
-        {
-          "unit": "normalization/estate/how",
-          "surface": "reachable-state",
-          "excerpt": "Separate bounded seeded tests from unbounded reachable-state theorems about the evidence lifecycle."
         }
       ]
     },
@@ -8127,8 +8138,8 @@
       ]
     },
     "trace": {
-      "units": 78,
-      "occurrences": 83,
+      "units": 79,
+      "occurrences": 88,
       "projects": [
         "biz-kit",
         "estate",
