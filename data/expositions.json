@@ -379,13 +379,13 @@
       "title": "What folding paper computes",
       "project": "fujimoto",
       "status": "draft",
-      "description": "Shuzo Fujimoto’s booklet gives several ways to divide the edge of a sheet. They are one arithmetic map. Step through exact folds to see that every fraction can be folded exactly at a cost read off its continued fraction, that approximate folding gains at most one bit per fold, and that every angle in the booklet’s tables has a proved error sign.",
+      "description": "Shuzo Fujimoto’s booklet gives several ways to divide the edge of a sheet. They are one arithmetic map. Step through exact folds to see that every fraction can be folded exactly at a cost read off its continued fraction, that approximate folding gains at most one bit per fold, and that every angle in the booklet’s tables has a proved error sign. A second part turns to the folds the booklet is named for: which twist corners fold flat, how their layers stack, and when twists close up round a centre or tile a sheet.",
       "audience": "A reader comfortable with fractions and coordinates; no origami, continued fractions or Lean is assumed.",
-      "boundary": "Every animated mark, path, ratio and angle is computed by the site’s exact kernel and checked by its tests, including an exhaustive search of mixed costs. The cited formal results are on an unmerged upstream branch and are not yet in the theorem register; only the two calibration theorems link to reviewed statements. Nothing here is a physical-accuracy claim.",
+      "boundary": "Every animated mark, path, ratio, angle and crease is computed by the site’s kernels and checked by their tests, including an exhaustive search of mixed costs and a re-enumeration of all 24 layer orders. The twist and calibration theorems link to registered statements at upstream main; the other cited Lean results are not yet in the register. The twist collapse between its flat and folded states is illustrative. Nothing here is a physical-accuracy claim.",
       "upstream": {
         "repository": "larsbx/fujimoto-oragami-theory-research",
-        "revision": "4ae07b592d24e3afdff94a2028bc26ae29237980",
-        "ref": "open-questions"
+        "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+        "ref": "main"
       },
       "topics": [
         {
@@ -714,6 +714,85 @@
               "line": 354,
               "name": "mixReach_unit_lower"
             }
+          ]
+        },
+        {
+          "id": "twist-vertex",
+          "title": "Why does a twist fold flat at each corner?",
+          "lead": "The booklet is called Twist Origami. Its main subject is not dividing an edge but the twist fold, in which a centre polygon turns while pleats lock it in place (pp. 6–9). A twist can fold flat only if every point where creases meet can fold flat on its own.",
+          "definition": "Draw two concentric regular n-gons: the sheet, of radius 1, and a centre of radius r. Crease from each inner corner Bₖ straight out to the outer corner, and from Bₖ₊₁ to the mark Dₖ at the fraction r along the outer edge; every pleat is then a parallelogram. At an inner corner four creases cut sectors of β, 180° − 2θ, 180° − β and 2θ, where θ = 180°/n. Folding the corner flat reflects the paper in each crease in turn, so it can fold flat only if the four reflections return every point to itself. For a twist they do, for every n, every ratio r and every pleat direction.",
+          "formula": "ρ_d ∘ ρ_c ∘ ρ_b ∘ ρ_a = identity,   sectors β, 180° − 2θ, 180° − β, 2θ",
+          "figure": "twist-vertex",
+          "question": "At a corner that folds flat, alternate sectors add up to 180°. Do they at a corner of the hexagon twist?",
+          "answer": "Yes. The sectors are 120°, 120°, 60° and 60°, so both alternate sums are 120° + 60° = 180°. In the frames the four reflections return the test point exactly to where it started, and the ratio r never enters.",
+          "theorems": [
+            "twist-kawasaki"
+          ]
+        },
+        {
+          "id": "twist-collapse",
+          "title": "What does the folded twist look like?",
+          "lead": "Knowing that each corner can fold flat says nothing yet about the whole sheet. Collapse the hexagon twist and follow where every face goes.",
+          "definition": "Hold the centre hexagon still. Each pleat turns under the centre about its inner edge, a mountain fold, and each wedge turns again about its radial crease. At every inner corner the two inner edges and one pleat crease are mountains and the other pleat crease is a valley: three to one. Changing r scales the centre and the pleats, which are strips of width r · sin(360°/n), but no angle or layer order changes. The flat and folded states are exact. Real paper bends while it collapses, so the frames in between are illustrative.",
+          "formula": "pleat width = r · sin(360°/n),   #M − #V = 2 at every inner corner",
+          "figure": "twist-collapse",
+          "question": "The hexagon twist is folded with r = 1/2 instead of 1/3. How wide are its pleats?",
+          "answer": "r · sin 60° = (1/2)(√3/2) = √3/4 ≈ 0.433, half as wide again as the 0.289 of r = 1/3. The fifth frame folds this ratio; the angles at every inner corner are unchanged.",
+          "theorems": [
+            "twist-layer-orders",
+            "twist-shift-law"
+          ]
+        },
+        {
+          "id": "twist-layers",
+          "title": "Which layer goes on top?",
+          "lead": "A flat-folded corner is a stack of four layers. The same creases can be stacked in different orders, and some orders would force a crease to pass through a layer. Which stackings work?",
+          "definition": "Lay the four sectors along one line, alternately face up and face down: pleat k, the centre P, pleat k − 1 and the wedge W. Of the 24 stackings only four, and their reversals, can ever fold: A when β ≥ 2θ, B when β ≤ 180° − 2θ, C when β ≥ 180° − 2θ and D when β ≤ 2θ. Every other stacking forces a crease through a layer lying across it. Since B or C always applies, every pleat angle folds. Each valid stacking has three creases of one kind and one of the other, so #M − #V = ±2, as Maekawa’s theorem requires.",
+          "formula": "A: β ≥ 2θ;  B: β ≤ 180° − 2θ;  C: β ≥ 180° − 2θ;  D: β ≤ 2θ",
+          "figure": "twist-layers",
+          "question": "For the hexagon, 2θ = 60°. With β = 90°, which orders fold?",
+          "answer": "A, since 90° ≥ 60°, and B, since 90° ≤ 120°, with their reversals: four stackings. C needs β ≥ 120°; the frames show its crease a passing through pleat k − 1. D needs β ≤ 60°.",
+          "theorems": [
+            "twist-layer-orders"
+          ]
+        },
+        {
+          "id": "twist-zure",
+          "title": "What does Fujimoto’s shifted twist change?",
+          "lead": "Fujimoto’s ずれ (shifted) twists (p. 14) look different: the centre hexagon is turned so that its corners face the middles of the outer edges. Is this a new kind of fold?",
+          "definition": "Turn the centre by an angle φ and keep each pleat square to its outer edge. The pleat then meets the inner edge at β = 90° + φ, and its width is r · |ω − 1| · cos φ with ω = e^{2πi/n}; for the hexagon |ω − 1| = 1. At Fujimoto’s φ = 30° = θ each pleat leaves its inner corner radially, so β = 90° + θ: the shifted twist has exactly the basic corner. Only the places where the pleats meet the boundary move, to the midpoints of the outer edges.",
+          "formula": "β = 90° + φ,   width = r · |ω − 1| · cos φ",
+          "figure": "twist-zure",
+          "question": "With r = 1/4, how wide are the pleats of the shifted hexagon?",
+          "answer": "r · cos 30° = (1/4)(√3/2) = √3/8 ≈ 0.217, which is r · sin 60°, the basic width. The last frame folds the basic twist with the same ratio for comparison.",
+          "theorems": [
+            "twist-shift-law"
+          ]
+        },
+        {
+          "id": "twist-gluing",
+          "title": "Can every twist fold round its centre?",
+          "lead": "Each inner corner can fold flat on its own. But neighbouring corners share an inner edge, which must be a mountain or a valley for both of them. Do the choices always close up round the centre?",
+          "definition": "The stacking at a corner fixes the types of its two inner edges: orders A and B give them the same type, C and D opposite types. If 2θ < β < 180° − 2θ, only A and B fold, so every inner edge has one type. If 180° − 2θ < β < 2θ, only C and D fold, so the types alternate round the centre, which is impossible round an odd number of edges. So the corners glue unless n is odd and β lies strictly between 180° − 2θ and 2θ. That range is empty for n ≥ 4; for the triangle it is 60° < β < 120°.",
+          "formula": "the corners glue  ⇔  not (n odd and 180° − 2θ < β < 2θ)",
+          "figure": "twist-gluing",
+          "question": "A pentagon twist has θ = 36°. Is there a pleat angle at which it cannot glue?",
+          "answer": "No. The bad range would be 108° < β < 72°, which is empty. Only the triangle has a bad range, 60° < β < 120°; the last frame charts n = 3 to 8.",
+          "theorems": [
+            "twist-gluing"
+          ]
+        },
+        {
+          "id": "twist-tessellation",
+          "title": "Can twists tile a sheet?",
+          "lead": "Twists can also be folded side by side into tessellations. Neighbouring twists share an edge, where a pleat from each must come out at the same point.",
+          "definition": "A basic twist of ratio r leaves each outer edge at the fraction r along it, read in its own direction round the cell. Its neighbour reads the shared edge the other way, so the two exits coincide exactly when the ratios add to 1. On the regular hexagonal carrier every cell lies in a triangle of three mutually adjacent cells, and the equations r + s = 1, s + t = 1 and r + t = 1 force r = s = t = 1/2. So directly matched hexagonal twists all have ratio ½. This condition is only necessary: whether such a tessellation folds flat as a whole is open.",
+          "formula": "r + s = 1,  s + t = 1,  r + t = 1   ⇒   r = s = t = 1/2",
+          "figure": "twist-tessellation",
+          "question": "Could the ratios alternate between 1/3 and 2/3 from cell to cell?",
+          "answer": "No. Every pair of neighbours would need different values, but three mutually adjacent cells cannot alternate between two values. The third and fourth frames show the edge that fails.",
+          "theorems": [
+            "tessellation-half"
           ]
         }
       ]

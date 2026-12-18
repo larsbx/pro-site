@@ -12,9 +12,9 @@
     {
       "project": "fujimoto",
       "repository": "larsbx/fujimoto-oragami-theory-research",
-      "baseline": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
-      "head": "f55215556db2f0ce2e360447fae0924a7a35d931",
-      "changed": true
+      "baseline": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+      "head": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+      "changed": false
     },
     {
       "project": "traffic",
@@ -253,14 +253,6 @@
         "Fixed families, not the general conjecture"
       ],
       "review_date": "2026-12-14"
-    },
-    {
-      "project": "fujimoto",
-      "head": "f55215556db2f0ce2e360447fae0924a7a35d931",
-      "claims": [
-        "Refine correlated-width error without losing state information",
-        "Three-way conditional Pareto decision"
-      ]
     },
     {
       "project": "langlands",
