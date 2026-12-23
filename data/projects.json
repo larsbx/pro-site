@@ -2460,16 +2460,26 @@
           ]
         },
         {
-          "title": "Separately running homes",
-          "kind": "open",
-          "text": "Two phase gates remain: a packaged release that installs and runs with networking disabled, and two independently run homes that discover and buy from each other without a central service. Neither is on the reviewed head.",
+          "title": "Five phase gates across separately running homes",
+          "kind": "check",
+          "text": "At the later head 1d3cbf6, six days after the in-process gates above, the storefront host's workflow passed all five phase gates as scripts that start each home as its own operating-system process: a packaged release installs, checks its licence and runs with networking switched off; a home whose membership lapsed keeps every local command; a truthful listing is sold to and installed by a second home; a buyer with no Biz-kit buys a standalone product and checks its proof of purchase with the downloaded verifier page; and two homes discover and buy from each other through their signed feeds, while a third process posing as a seller under the wrong key is refused. Everything runs on one machine, with a test payment adapter and demo keys.",
           "sources": [
-            "owned-1217"
+            "gates-1223",
+            "host-ci-1223"
+          ]
+        },
+        {
+          "title": "Membership certificates and the remaining marketplace work",
+          "kind": "open",
+          "text": "A home now proves its membership to another with a certificate signed by the vendor's key, but that key is a demo key, and when a certificate can be revoked early is one of seven questions the decision leaves to the owner. Serving and installing a standalone product over HTTP, a live payment provider and a hosted storefront are not built.",
+          "sources": [
+            "owned-1223",
+            "member-1223"
           ]
         }
       ],
       "boundary": "The certificate is for a closed two-person, two-workspace, two-task model with nonnegative unbounded counters. No general Quint semantics, full runtime refinement, operational approval, real financial settlement or production deployment is claimed. Other inspected platform gates were failing or pending. Authority is not created by a proof or an assistant. The marketplace components run with a test payment adapter and demo keys only; no live provider, hosted storefront or real sale is claimed.",
-      "next": "Extend verified correspondence within declared language/model boundaries; review platform acceptance independently of formal-link progress; finish the marketplace's offline-release and federation gates across separately running installations.",
+      "next": "Extend verified correspondence within declared language/model boundaries; review platform acceptance independently of formal-link progress; settle the marketplace decision's open questions, starting with how membership certificates are issued and revoked.",
       "stack": [
         "Elixir/OTP",
         "Lean",
@@ -2621,6 +2631,42 @@
           "url": "https://github.com/larsbx/biz-kit/actions/runs/50130804912",
           "state": "success",
           "note": "Host tests, including the three phase-gate tests, passed."
+        },
+        {
+          "id": "owned-1223",
+          "kind": "source",
+          "label": "Owned software decision at 1d3cbf6",
+          "revision": "1d3cbf6d7fd976a1e3a22b1009c19ad62321a362",
+          "blob_sha": "d4460969d927fd8bae525ec624db826beec731b8",
+          "url": "https://github.com/larsbx/biz-kit/blob/1d3cbf6d7fd976a1e3a22b1009c19ad62321a362/docs/architecture/2026-12-09-owned-software-membership-marketplace.md",
+          "note": "The five phase gates and the seven questions left to the owner."
+        },
+        {
+          "id": "member-1223",
+          "kind": "source",
+          "label": "Membership certificate",
+          "revision": "1d3cbf6d7fd976a1e3a22b1009c19ad62321a362",
+          "blob_sha": "d2de3b6dcfdbcd7f8834fdd283b640c8e2de1f1b",
+          "url": "https://github.com/larsbx/biz-kit/blob/1d3cbf6d7fd976a1e3a22b1009c19ad62321a362/apps/storefront_host/lib/storefront_host/member_cert.ex",
+          "note": "Issues and checks the vendor-signed certificate one home shows another."
+        },
+        {
+          "id": "gates-1223",
+          "kind": "source",
+          "label": "Two-home federation gate script",
+          "revision": "1d3cbf6d7fd976a1e3a22b1009c19ad62321a362",
+          "blob_sha": "ba1ba7014a3a1fe5ff1c78107dec0768226d9da7",
+          "url": "https://github.com/larsbx/biz-kit/blob/1d3cbf6d7fd976a1e3a22b1009c19ad62321a362/scripts/federation-two-homes.sh",
+          "note": "Starts each home, and an impostor seller, as its own process; the other gate scripts sit beside it."
+        },
+        {
+          "id": "host-ci-1223",
+          "kind": "workflow",
+          "label": "Storefront host workflow at 1d3cbf6",
+          "revision": "1d3cbf6d7fd976a1e3a22b1009c19ad62321a362",
+          "url": "https://github.com/larsbx/biz-kit/actions/runs/51333825109",
+          "state": "success",
+          "note": "Jobs c0-offline-release, c1-separate-homes, c2-c3-separate-homes, c4-federation and the host tests passed."
         }
       ],
       "demos": [
