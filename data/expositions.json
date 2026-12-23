@@ -950,6 +950,94 @@
           "theorems": []
         }
       ]
+    },
+    {
+      "id": "stepanov",
+      "title": "Counting points: the Riemann hypothesis over a finite field",
+      "project": "finite-kernels",
+      "status": "draft",
+      "description": "Over a finite field the Riemann hypothesis is a theorem, and Stepanov gave it an elementary proof. This exposition counts the points of a curve, places two numbers derived from that count on a circle, explains why a polynomial with many zeros bounds the count, and shows how passing to larger fields removes the constant in that bound. It then reports how far an exact computer check of the argument goes before it needs a lemma or more memory.",
+      "audience": "Readers who know modular arithmetic and complex numbers; no algebraic geometry is assumed.",
+      "boundary": "The point counts, the recurrences, the power sums and the root-location checks are exact and are recomputed by this site's tests. The bounds Uₙ, the candidate counts and the costs are cited from the pinned finite-math-kernels records, not recomputed here. The theorems of Hasse and Weil, Stepanov's method and the rationality of the zeta function are classical and cited. The experiment assumes that rationality, and its parameter-count tier assumes Stepanov's lemma. Nothing here proves a new result about curves or bears on the Riemann hypothesis for the Riemann zeta function.",
+      "topics": [
+        {
+          "id": "counting",
+          "title": "Counting points on a curve",
+          "lead": "Take the curve y² = x³ + x + 1 and count its solutions with x and y in the integers modulo a prime p, adding one point at infinity. For p = 5 the squares are 0, 1 and 4. The values of x³ + x + 1 at x = 0, 1, 2, 3, 4 are 1, 3, 1, 1, 4. Four of them are nonzero squares and give two points each; 3 is not a square and gives none. With the point at infinity there are nine points.",
+          "definition": "The count is always close to p + 1, and the difference is called the trace: the number of points is p + 1 − a_p, so a₅ = −3. Hasse proved in the 1930s that |a_p| ≤ 2√p for every curve of this kind and every prime, and Weil extended the bound to curves of every genus. These bounds are the Riemann hypothesis over a finite field. Unlike the original hypothesis about the zeros of the Riemann zeta function, they are proved.",
+          "formula": "#E(𝔽_p) = p + 1 − a_p,  |a_p| ≤ 2√p.",
+          "figure": "",
+          "question": "Predict: by Hasse's bound, which point counts are possible for a curve of this kind at p = 5?",
+          "answer": "2√5 is about 4.47, so the trace is an integer between −4 and 4 and the count lies between 2 and 10. Nine is one of the allowed values. The bound limits how far the count can stray from p + 1; it does not predict the count.",
+          "theorems": []
+        },
+        {
+          "id": "circle",
+          "title": "Where the circle comes in",
+          "lead": "The trace is the sum of two numbers α and ᾱ, the roots of x² − a_p x + p, and their product is p. When the roots are complex conjugates, each has absolute value √p, so α/√p lies on the unit circle. For p = 5 the roots are (−3 ± i√11)/2, and |α|² = (9 + 11)/4 = 5.",
+          "definition": "Hasse's bound therefore says that the two roots are not real. Real roots need a_p² ≥ 4p, and equality is impossible because 4p is not a square. When a_p² > 4p, the real roots have product p and are distinct, so one of them exceeds √p in absolute value. This is the picture the work started from. For the Riemann zeta function, the hypothesis says that its zeros ρ, sent to w = 1 − 1/ρ, lie on the unit circle. Over a finite field the same statement is about the roots α, and it can be proved.",
+          "formula": "x² − a_p x + p = (x − α)(x − ᾱ),  |α| = √p  ⟺  a_p² < 4p.",
+          "figure": "",
+          "question": "Predict: which integers a satisfy a² > 4 · 5 and |a| ≤ 5? These are the traces a computer would have to rule out at p = 5.",
+          "answer": "Only 5 and −5, since 25 > 20 and 16 < 20. Ruling out these two candidates without counting any points is the job of the next two topics.",
+          "theorems": []
+        },
+        {
+          "id": "stepanov",
+          "title": "A polynomial that vanishes too often",
+          "lead": "Stepanov found an elementary proof of the bound in 1969. Write f(x) = x³ + x + 1. Apart from the roots of f, every x modulo p makes f(x) a nonzero square or a non-square. Call these two sets S₊ and S₋. Each square value gives two points and each non-square value none, so the trace is |S₋| − |S₊|. If both sets have about p/2 elements, the trace is small.",
+          "definition": "To bound |S_ε|, build a polynomial R from x, x^p and g = f^((p−1)/2) that vanishes to order at least M at every point of S_ε. On S_ε, x^p = x and g = ε. So the vanishing conditions are linear equations whose number does not depend on S_ε. With more unknowns than equations a nonzero solution exists, and Stepanov's lemma shows that it gives a nonzero R. A nonzero polynomial has at most deg R roots counted with multiplicity, so M|S_ε| ≤ deg R. Taking M near √p gives |S_ε| ≤ p/2 + C√p.",
+          "formula": "M · |S_ε| ≤ deg R,  so  |S_ε| ≤ p/2 + C√p.",
+          "figure": "",
+          "question": "Why does it matter that the number of equations does not depend on S_ε?",
+          "answer": "The aim is to bound |S_ε| without knowing it. If each point of S_ε added equations, a large S_ε could leave the system without a nonzero solution, and the argument would say nothing. Because the number of equations is fixed in advance, R exists whatever S_ε is, and its degree then limits how large S_ε can be.",
+          "theorems": []
+        },
+        {
+          "id": "amplification",
+          "title": "Raising to the n-th power",
+          "lead": "Stepanov's constant C is larger than the true one, so the bound alone cannot rule out a = ±5 at p = 5: the certified bound over 𝔽₅ is U₁ = 5. The remedy is to pass to the field with q = pⁿ elements. There the trace is αⁿ + ᾱⁿ, and it follows from a alone by the recurrence sₙ = a sₙ₋₁ − p sₙ₋₂.",
+          "definition": "If the roots were real, one would exceed √p, and sₙ would grow like |α|ⁿ. Stepanov's bound over 𝔽_q grows only like C√q = C p^(n/2), so for some n, |sₙ| > Uₙ, and the candidate is ruled out. For a = 5: s₁ = 5, s₂ = 15 and s₃ = 50, while the certified bound over 𝔽₁₂₅ is U₃ = 26. The candidate −5 gives s₃ = −50 and falls at the same step. So the roots are conjugate and |α| = √5, and no point was counted.",
+          "formula": "s₀ = 2,  s₁ = a,  sₙ = a sₙ₋₁ − p sₙ₋₂;  |sₙ| > Uₙ rules a out.",
+          "figure": "",
+          "question": "With the true trace a₅ = −3, compute s₂ and s₃. Is |s₃| within U₃ = 26?",
+          "answer": "s₂ = 9 − 10 = −1 and s₃ = 3 + 15 = 18. Since 18 ≤ 26, it is within the bound, as it must be: 18 is the true trace over 𝔽₁₂₅, and a correct bound never excludes the true value.",
+          "theorems": []
+        },
+        {
+          "id": "two-tiers",
+          "title": "Two ways to obtain the bound",
+          "lead": "The bound Uₙ can be obtained in two ways. The certified tier computes R. It solves the linear system modulo p, assembles R, and checks exactly that V^M divides R, where V = gcd(x^q − x, g − ε) is the product of x − a over S_ε. The theorem tier only compares the numbers of unknowns and equations, and relies on Stepanov's lemma that a nonzero solution gives a nonzero R.",
+          "definition": "The certified tier assumes nothing beyond the derivation, but its cost grows with q. At q = 6561 one certificate has 216,348 unknowns and takes about 40 minutes and 8.5 GB. The theorem tier needs only integer arithmetic for any n, but rests on the lemma, which is proved in the source and not checked by the code. Both tiers take one input as given: the rationality of the zeta function, which makes every sₙ follow from finitely many traces.",
+          "formula": "Certified: V^M | R in 𝔽_p[x] and deg V = |S_ε|.  Theorem: more unknowns than equations ⟹ |S_ε| ≤ ⌊degree bound / M⌋.",
+          "figure": "",
+          "question": "The certified tier sometimes gives a smaller bound than the parameter count. How can a computed R do better?",
+          "answer": "The parameter count bounds the degree of every R the construction can produce. The code takes the kernel vector of least degree, and that R can have lower degree than the bound allows. At q = 6561 this decided a case: deg R = 220,500 gave U₈ = 444, where the count alone gives 732.",
+          "theorems": []
+        },
+        {
+          "id": "higher-genus",
+          "title": "Higher genus, and where the computer stops",
+          "lead": "In genus g the single trace becomes g free coefficients of the L-polynomial. The candidates are the integer choices that obey the bounds for n ≤ g but put some root off the circle; an exact Sturm-sequence test identifies them. For y² = x⁵ + 2x⁴ + 1 at p = 3 the certified tier rules out every candidate. The last pair, (±1, −3), falls at q = 6561, where |s₈| = 607 exceeds U₈ = 444.",
+          "definition": "At p = 5 and 7 the certified tier stops with 4 and 48 candidates left. The four at p = 5 first fall at n = 9 and 13 even under the best bound the parameter count allows, beyond any feasible memory; at q = 78,125 the certified U₇ = 6006 excludes none. With the lemma assumed, the theorem tier is conclusive for every curve and prime tested, in genus 1, 2 and 3. Its hardest case, at p = 7 in genus 3, has a root pair about 0.95% outside the circle and needs n = 310.",
+          "formula": "L(T) = 1 + c₁T + … + c_{2g}T^{2g} = ∏(1 − αᵢT),  sₙ = Σ αᵢⁿ.",
+          "figure": "",
+          "question": "At p = 3 the candidate (1, −3) is L(T) = 1 + T − 3T² + 3T³ + 9T⁴. Why must its power sums eventually exceed every bound of the form C · 3^(n/2)?",
+          "answer": "Its reversed polynomial is x²h(x + 3/x) with h(t) = t² + t − 9. Since h(−2√3) = 3 − 2√3 < 0 and h(t) is positive for large negative t, h has a root below −2√3. That root gives a real α with |α| > √3, so |sₙ| grows like |α|ⁿ, faster than 3^(n/2).",
+          "theorems": []
+        },
+        {
+          "id": "scope",
+          "title": "What this shows, and what it does not",
+          "lead": "Each conclusive row is an exact certificate that one curve satisfies the Riemann hypothesis over one prime field. Weil's theorem already covers every curve, so nothing new is proved about curves. The interest is the method: which parts of an argument of this kind a computer can carry out and check exactly, and where it needs a lemma or more memory than it has.",
+          "definition": "Nothing here bears on the Riemann hypothesis for the Riemann zeta function. Over a finite field the circle picture is a theorem with an elementary proof, which makes this setting a laboratory for the structure of such arguments: an auxiliary polynomial with many zeros, a degree count, and amplification through powers. The experiment sits outside the kernel's tested packages and promotes no claim.",
+          "formula": "",
+          "figure": "",
+          "question": "Which of these could ten times more memory change: the result at p = 3, the 4 candidates left at p = 5, or the 48 at p = 7?",
+          "answer": "Not p = 3, which is already conclusive, and not p = 5, where even the best bound the parameter count allows first succeeds at n = 9 and 13. At p = 7 it could: the parameters that minimise the bound at q = 16,807 need about 70 GB and would lower U₅ from 1378 to 1164.",
+          "theorems": []
+        }
+      ]
     }
   ]
 }

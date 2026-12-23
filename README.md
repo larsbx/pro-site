@@ -56,7 +56,8 @@ record IDs and evidence pins are retained, with 37 additional records. See
 which records upstream changes not yet reflected on the site, and
 [the 14 December PSC and S-adic source review](docs/research-update-2026-12-14.md),
 [the Mandelbrot, Hawala and Biz-kit review](docs/research-update-2026-12-14b.md),
-and [the Biz-kit owned-software review](docs/research-update-2026-12-17.md).
+[the Biz-kit owned-software review](docs/research-update-2026-12-17.md),
+and [the Stepanov experiment review](docs/research-update-2026-12-18.md).
 
 The standalone preview inlines CSS, JS, and downloadable catalogue data.
 Its links to the older research laboratories point to the pinned upstream
@@ -100,6 +101,12 @@ full exposition review gate.
 - **Why compute the Mandelbrot set exactly? (draft exposition)**: the
   motivation for the finite Mandelbrot research. Its polynomial facts are
   recomputed exactly by `tests/test_finite_mandelbrot_exposition.py`.
+- **Counting points: the Riemann hypothesis over a finite field (draft
+  exposition)**: the motivation for the Stepanov experiment in
+  finite-math-kernels (record 21.12). Its point counts, power sums and
+  root-location checks are recomputed in integer arithmetic by
+  `tests/test_stepanov_exposition.py`; its bounds and run costs are cited from
+  the pinned upstream README, not recomputed.
 
 - **Folding workbook** (`folding.html`): every model of Fujimoto's booklet
   *Twist Origami 2* (1983), one page each, with written steps, redrawn diagrams

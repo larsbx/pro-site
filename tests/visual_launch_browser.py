@@ -6,7 +6,9 @@ import os,threading,json
 from playwright.sync_api import sync_playwright,expect
 
 ROOT=Path(__file__).resolve().parents[1]
-PSC_TOPICS=len(next(e for e in json.loads((ROOT/"data/expositions.json").read_text())["entries"] if e["id"]=="psc")["topics"])
+EXPOSITIONS=json.loads((ROOT/"data/expositions.json").read_text())["entries"]
+PSC_TOPICS=len(next(e for e in EXPOSITIONS if e["id"]=="psc")["topics"])
+DRAFTS=sum(e["status"]=="draft" for e in EXPOSITIONS)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
     def handle(self):
@@ -63,7 +65,7 @@ def run():
                         expect(page.locator('[data-atlas-snapshot]')).to_have_count(29)
                 page.goto(base)
                 expect(page.locator('#expositions > ul > li:not(.exposition-outline):not(.exposition-draft)')).to_have_count(1)
-                expect(page.locator('#expositions > ul > li.exposition-draft .outline-status')).to_have_text(['draft', 'draft', 'draft', 'draft'])
+                expect(page.locator('#expositions > ul > li.exposition-draft .outline-status')).to_have_text(['draft']*DRAFTS)
                 page.locator('#exposition-psc > a').click()
                 expect(page.locator('h1')).to_have_text('Pisot substitutions: from words to spectrum')
                 expect(page.locator('.exposition-topic')).to_have_count(PSC_TOPICS)

@@ -95,10 +95,10 @@ class Exposition(unittest.TestCase):
 
     def test_exposition_catalogue_and_source_boundaries(self):
         entries=ex.load()
-        self.assertEqual([(e['id'],e['status']) for e in entries],[('psc','reviewed'),('wakes','draft'),('traffic','draft'),('fujimoto','draft'),('finite-mandelbrot','draft')])
+        self.assertEqual([(e['id'],e['status']) for e in entries],[('stepanov','draft'),('psc','reviewed'),('wakes','draft'),('traffic','draft'),('fujimoto','draft'),('finite-mandelbrot','draft')])
         self.assertEqual([e['id'] for e in ex.reviewed_entries()],['psc'])
-        self.assertIn('general PSC',entries[0]['boundary'])
-        content=entries[0]
+        content=next(e for e in entries if e['id']=='psc')
+        self.assertIn('general PSC',content['boundary'])
         self.assertEqual(len(content['topics']),20)
         keys={key for t in content['topics'] for key in t['theorems']}
         self.assertEqual({'T-pisot-'+k for k in keys},{r['id'] for r in self.records if r['project']=='pisot'})
