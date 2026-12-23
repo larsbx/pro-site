@@ -113,6 +113,15 @@ def exposition_cards():
     return cards
 
 
+def folding_cards():
+    import folding_book as book
+    ms = book.models()
+    groups = "".join(f'<li><a href="{book.PATH}#{g}">{esc(t)}</a></li>' for g, t, _ in book.GROUPS)
+    body = (f'<p>All {len(ms)} models and constructions of Shuzo Fujimoto’s second twist-origami booklet: every step in words, diagrams and a paper animation.</p>'
+            f'<ul class="visual-figures">{groups}</ul><p class="scope">Most states are computed from their creases. Shapes that are only drawn after the booklet’s figures are marked, and the movement between states is approximate.</p>')
+    return [card("folding", book.TITLE, book.PATH, f'{len(ms)} step-by-step models', body)]
+
+
 def gallery_cards(index):
     import reading_site as r
     man = atlas_gallery.manifest()
@@ -141,6 +150,7 @@ def render(data, index):
     sections = (
         ("visual-experiments", "Interactive experiments", experiment_cards(data, index)),
         ("visual-expositions", "Expositions with stepped figures", exposition_cards()),
+        ("visual-folding", "Folding workbook", folding_cards()),
         ("visual-galleries", "Galleries", gallery_cards(index)),
         ("visual-stills", "Research records, drawn", still_cards(index)),
     )
@@ -148,7 +158,7 @@ def render(data, index):
             '<p class="project-intro">Every experiment, animation, gallery and drawing on this site, in one place. '
             'Each entry says what it shows and what it does not establish, and links to the page where it is explained; '
             'that page remains its home.</p>'
-            + "".join(f'<section id="{ident}"><h2>{esc(title)}</h2><div class="visual-grid{" visual-wide" if ident=="visual-expositions" else ""}">{"".join(cards)}</div></section>'
+            + "".join(f'<section id="{ident}"><h2>{esc(title)}</h2><div class="visual-grid{" visual-wide" if ident in ("visual-expositions","visual-folding") else ""}">{"".join(cards)}</div></section>'
                       for ident, title, cards in sections if cards)
             + '</article>')
     return body

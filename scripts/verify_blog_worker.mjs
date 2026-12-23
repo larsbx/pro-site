@@ -57,7 +57,10 @@ assert.equal((await worker.fetch(new Request("https://workspace.test/api/blog",{
 assert.equal((await readdir("dist/client/records")).length,51);
 console.log("Worker routing, assets and fail-closed blog API verified.");
 const manifests=await readdir("dist/client/assets/editor-manifests");
-assert.equal(manifests.length,84);
+// The folding workbook adds one page per model and its index.
+const folding=JSON.parse(await readFile('src/generated/folding.json','utf8'));
+assert.equal(manifests.length,84+folding.length+1);
+assert.ok(manifests.includes('folding.html.json')&&folding.every(m=>manifests.includes(`folding--${m.id}.html.json`)));
 assert.ok(manifests.includes("expositions--psc.html.json"));
 assert.ok(manifests.includes("expositions--traffic.html.json"));
 assert.ok(manifests.includes("expositions--fujimoto.html.json"));

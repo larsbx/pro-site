@@ -101,6 +101,10 @@ full exposition review gate.
   motivation for the finite Mandelbrot research. Its polynomial facts are
   recomputed exactly by `tests/test_finite_mandelbrot_exposition.py`.
 
+- **Folding workbook** (`folding.html`): every model of Fujimoto's booklet
+  *Twist Origami 2* (1983), one page each, with written steps, redrawn diagrams
+  and a paper animation. The models are [folding programs](docs/folding-workbook.md)
+  in `scripts/folding/`; pages and scenes are generated from them.
 - **Fujimoto folding exposition (draft)**: nine exact-state
   [animations](docs/fujimoto-exposition-animations.md) hosting the white paper
   *What folding paper computes*: the division map, exact fraction costs, one bit

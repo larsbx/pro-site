@@ -11,11 +11,12 @@ const make=(tag,className,text)=>{
 let active=null;
 // Scenes with a fold program also get a paper view, loaded beside this script.
 const scriptBase=document.currentScript&&document.currentScript.src||location.href;
-let stageLoader=null;
-const loadPaper=()=>stageLoader||(stageLoader=new Promise((resolve,reject)=>{
-  if(window.FoldStage)return resolve(window.FoldStage);
-  const tag=document.createElement('script');tag.src=new URL('fold-3d.js',scriptBase).href;tag.async=true;
-  tag.onload=()=>window.FoldStage?resolve(window.FoldStage):reject(Error('paper view missing'));
+const loaders={};
+const FOLD={file:'fold-3d.js',name:'FoldStage'};
+const loadPaper=({file,name})=>loaders[name]||(loaders[name]=new Promise((resolve,reject)=>{
+  if(window[name])return resolve(window[name]);
+  const tag=document.createElement('script');tag.src=new URL(file,scriptBase).href;tag.async=true;
+  tag.onload=()=>window[name]?resolve(window[name]):reject(Error('paper view missing'));
   tag.onerror=()=>reject(Error('paper view did not load'));
   document.head.append(tag);
 }));
@@ -44,10 +45,10 @@ function enhance(figure){
     node.title=tip;
     return node;
   };
-  const previous=button('Previous','Previous step: '+scene.title,'Go to the preceding exact state');
+  const previous=button('Previous','Previous step: '+scene.title,'Go to the preceding state');
   const play=button('Play',null,'Play the sequence from the current step; stops at the end');
   play.classList.add('psc-play');
-  const next=button('Next','Next step: '+scene.title,'Go to the next exact state');
+  const next=button('Next','Next step: '+scene.title,'Go to the next state');
   const help=button('Help',null,'What changes, what to notice, and the scope of this example');
   help.classList.add('psc-help');
   help.setAttribute('aria-expanded','false');
@@ -169,7 +170,7 @@ function enhance(figure){
   figure.insertBefore(shell,caption);
   if(scene.three&&typeof window.WebGLRenderingContext==='function'){
     figure.dataset.psc3d='loading';
-    loadPaper().then(stage3=>{paper=stage3.mount(stage,scene.three);figure.classList.add('psc-3d');figure.dataset.psc3d='ready';paper.show(index,false);})
+    loadPaper(scene.stage||FOLD).then(stage3=>{paper=stage3.mount(stage,scene.three);figure.classList.add('psc-3d');figure.dataset.psc3d='ready';paper.show(index,false);})
       .catch(error=>{paper=null;figure.dataset.psc3d='fallback';console.warn('Paper view unavailable; showing drawn frames:',error.message);});
   }
   // No hidden fallback until all controls and the first state exist.
