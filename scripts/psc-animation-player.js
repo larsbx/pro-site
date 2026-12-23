@@ -9,6 +9,16 @@ const make=(tag,className,text)=>{
   return element;
 };
 let active=null;
+// Scenes with a fold program also get a paper view, loaded beside this script.
+const scriptBase=document.currentScript&&document.currentScript.src||location.href;
+let stageLoader=null;
+const loadPaper=()=>stageLoader||(stageLoader=new Promise((resolve,reject)=>{
+  if(window.FoldStage)return resolve(window.FoldStage);
+  const tag=document.createElement('script');tag.src=new URL('fold-3d.js',scriptBase).href;tag.async=true;
+  tag.onload=()=>window.FoldStage?resolve(window.FoldStage):reject(Error('paper view missing'));
+  tag.onerror=()=>reject(Error('paper view did not load'));
+  document.head.append(tag);
+}));
 function enhance(figure){
   const key=figure.dataset.pscAnimation;
   const scene=scenes[key];
@@ -61,6 +71,7 @@ function enhance(figure){
   shell.append(stage,toolbar,progress,description,notes);
   let index=0, timer=null, motion=null;
   let moving=[];
+  let paper=null;
   function settle(){
     if(motion!==null)cancelAnimationFrame(motion);
     motion=null;
@@ -82,13 +93,20 @@ function enhance(figure){
         node.setAttribute(attr,start);
         changes.push({node,attr,a,b,final});
       }
+      // A polygon keeps its vertex order across states, so its points move vertex by vertex.
+      const start=before.getAttribute('points'),final=node.getAttribute('points');
+      if(start&&final&&start!==final){
+        const a=start.trim().split(/[\s,]+/).map(Number),b=final.trim().split(/[\s,]+/).map(Number);
+        if(a.length===b.length&&a.length%2===0&&a.concat(b).every(Number.isFinite)){node.setAttribute('points',start);changes.push({node,attr:'points',a,b,final});}
+      }
     }
     if(!changes.length)return;
     moving=changes;
     const t0=performance.now();
     function tick(now){
       const t=Math.min(1,(now-t0)/350),s=t*t*(3-2*t);
-      for(const {node,attr,a,b,final} of changes)node.setAttribute(attr,t===1?final:String(a+(b-a)*s));
+      const at=(a,b)=>a+(b-a)*s;
+      for(const {node,attr,a,b,final} of changes)node.setAttribute(attr,t===1?final:Array.isArray(a)?a.map((v,i)=>at(v,b[i]).toFixed(2)).join(' '):String(at(a,b)));
       if(t<1)motion=requestAnimationFrame(tick);
       else{motion=null;moving=[];}
     }
@@ -98,6 +116,7 @@ function enhance(figure){
     settle();
     const old=animate&&!reduced.matches ?
       new Map(Array.from(svg.querySelectorAll('[data-motion]'),n=>[n.dataset.motion,n])) : new Map();
+    const from=index;
     index=Math.max(0,Math.min(scene.frames.length-1,target));
     const frame=scene.frames[index];
     svg.innerHTML=frame.svg;
@@ -111,6 +130,8 @@ function enhance(figure){
     play.textContent=timer!==null?'Pause':(index===scene.frames.length-1?'Replay':'Play');
     play.title=timer!==null?'Pause on this step':'Play the sequence; stops at the end';
     figure.dataset.pscStep=String(index);
+    // The paper view animates any one-step move (Play, Next, Previous, slider), unless motion is reduced.
+    if(paper)paper.show(index,!reduced.matches,index>from);
   }
   function pause(){
     if(timer!==null){clearInterval(timer);timer=null;}
@@ -131,7 +152,7 @@ function enhance(figure){
         // Keep the final authored geometry, without another repeat.
         pause();
       }
-    },1450);
+    },scene.step||1450);
     play.textContent='Pause';
     play.title='Pause on this step';
   }
@@ -146,6 +167,11 @@ function enhance(figure){
   play.addEventListener('click',()=>timer!==null?pause():start());
   render(0);
   figure.insertBefore(shell,caption);
+  if(scene.three&&typeof window.WebGLRenderingContext==='function'){
+    figure.dataset.psc3d='loading';
+    loadPaper().then(stage3=>{paper=stage3.mount(stage,scene.three);figure.classList.add('psc-3d');figure.dataset.psc3d='ready';paper.show(index,false);})
+      .catch(error=>{paper=null;figure.dataset.psc3d='fallback';console.warn('Paper view unavailable; showing drawn frames:',error.message);});
+  }
   // No hidden fallback until all controls and the first state exist.
   base.hidden=true;caption.hidden=true;figure.dataset.pscReady='true';
   return player;

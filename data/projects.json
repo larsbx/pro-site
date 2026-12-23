@@ -1056,7 +1056,7 @@
       "maturity": "formal",
       "repo": "larsbx/fujimoto-oragami-theory-research",
       "visibility": "public",
-      "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+      "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
       "featured": false,
       "deck": "Formal folding geometry, exact fold-program arithmetic, and calibration of reference marks, alongside interactive paper-motif studies.",
       "overview": [
@@ -1078,6 +1078,15 @@
           "text": "For a binary sequence of N half-folds, the proved error envelope is 2⁻ᴺ E₀ + 2ε(1 − 2⁻ᴺ) under exact endpoints and the stated residual model. Matched 12-fold blocks distinguish the ideal gain comparison from bounded error.",
           "sources": [
             "calibration"
+          ]
+        },
+        {
+          "kind": "theorem",
+          "title": "Twist folds: local flatness, layer orders and gluing",
+          "text": "Every inner vertex of a Fujimoto twist satisfies Kawasaki for every n ≥ 3, ratio and pleat direction. Its folded states are exactly four layer orders and their reversals, each with #M − #V = ±2. The vertices glue around the centre unless n is odd and π − 2π/n < β < 2π/n. Direct edge matching in a hexagonal tessellation forces ratio ½. Global layer order and whole-sheet folding remain open.",
+          "sources": [
+            "twist-regime",
+            "twist-junctions"
           ]
         },
         {
@@ -1140,10 +1149,10 @@
           "id": "calibration",
           "label": "Manufacturing calibration",
           "kind": "proof",
-          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/research/manufacturing-calibration.md",
-          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/manufacturing-calibration.md",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
           "note": "Perturbation hypotheses, matched budgets and replay.",
-          "blob_sha": "3309e225ecfa3ac8da25ebccb6f9ec832dedbce3"
+          "blob_sha": "407888d0d22188a4cc913cb189988669f22b7b99"
         },
         {
           "id": "sweep",
@@ -1167,8 +1176,8 @@
           "id": "lean-run",
           "label": "Lean build",
           "kind": "workflow",
-          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/actions/runs/47803054953",
-          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/actions/runs/49950303067",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
           "state": "success",
           "note": "Run conclusion observed at the inspected main revision."
         },
@@ -1234,6 +1243,24 @@
           "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/actions/runs/48347054698",
           "state": "success",
           "note": "Six hosted jobs passed, including both 8,524-state default catalogues and refinement controls."
+        },
+        {
+          "id": "twist-regime",
+          "label": "Twist folds: local theory",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/finite-regime.md",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "note": "§6 D: Kawasaki for every pleat direction, the four layer orders, the shift law and gluing around the centre; global layer order open.",
+          "blob_sha": "ab4a4b9c3fa7da7f73813b5f415a5ecfd76b7d3b"
+        },
+        {
+          "id": "twist-junctions",
+          "label": "Twist tessellation: direct matching",
+          "kind": "proof",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/spectre-fujimoto.md",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "note": "§2: reversed edge marks match only at complementary ratios, forcing the uniform half ratio; a necessary condition, not a folding.",
+          "blob_sha": "90cc36ad5ff6c7d389b40ab4a41c441758b0b725"
         }
       ],
       "demos": [

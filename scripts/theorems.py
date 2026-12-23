@@ -107,6 +107,18 @@ def validate_math(manifest, records, source_digest):
     return result
 
 
+def open_namespace(lines):
+    # Nested `namespace A` / `namespace B` blocks open `A.B`; `end B` closes only a namespace.
+    stack = []
+    for line in lines:
+        m = re.match(r"^namespace ([A-Za-z0-9_.']+)\s*$", line)
+        if m:
+            stack.append(m.group(1))
+        elif stack and line.strip() == "end " + stack[-1]:
+            stack.pop()
+    return ".".join(stack)
+
+
 def source_url(source, ref=None):
     url = f'https://github.com/{source["repository"]}/blob/{source["revision"]}/{source["path"]}'
     if ref is not None:
@@ -183,7 +195,7 @@ def validate(data, catalogue=None, snapshot=None, manifest=None):
                 declaration=LEANDCL.match(lines[key][a-1])
                 require(declaration is not None and ref["name"].endswith("."+declaration.group(1)), "declaration name/range mismatch: "+rid)
                 namespace=ref["name"][:-(len(declaration.group(1))+1)]
-                require("namespace "+namespace in lines[key][:a-1], "declaration namespace mismatch: "+rid)
+                require(open_namespace(lines[key][:a-1]) == namespace, "declaration namespace mismatch: "+rid)
                 require(lines[key][b-1].strip() and (b==len(lines[key]) or not lines[key][b].strip() or not lines[key][b][0].isspace()), "incomplete declaration body: "+rid)
                 if ref["role"]=="formalization":
                     require(not re.search(r"\b(?:sorry|admit)\b", excerpt(source,ref)), "unfinished declaration: "+rid)

@@ -3,7 +3,7 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "b544d997947a8b08f5c859d7bca82dd008ad88a0135bd05bf6f26a416bce98a2",
+  "corpus_sha256": "554d7b6bbda4deae1f0d6aac9ecb54d13c8a777154174621bb850e6bbbf503d6",
   "glossary_sha256": "e9ea1b3539da88ca3798ba81ade18673cdc52264c72b85e488659c78d72dfe02",
   "scope": "Portfolio records (including evidence/source prose, the tangle taxonomy and its reviewed argument guides), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
@@ -11,7 +11,7 @@
     "projects": 51,
     "demos": 10,
     "help_topics": 143,
-    "source_units": 2893,
+    "source_units": 2899,
     "entries": 301,
     "observed": 282,
     "background": 19,
@@ -1326,12 +1326,12 @@
           "excerpt": "Direct ternary G1 is accepted. #44 remains open for P0.2: actual native legal shift, placed hull and Perron suspension topology, action, Borel and invariant-measure correspondence. #46 retains deterministic producer provenance, complete serialized packet/rank/closure and algebraic reflection, effect"
         },
         {
-          "unit": "project/fujimoto/claim/5/text",
+          "unit": "project/fujimoto/claim/6/text",
           "surface": "admitted",
           "excerpt": "For a fixed admitted fold word and positive width band [l,u], the rational error enclosure narrows around the attained true absolute maximum Mₜ. The Lean refinement proves aₙ ≤ aₙ₊₁ ≤ Mₜ ≤ bₙ₊₁ ≤ bₙ and bₙ − aₙ ≤ t(1−t)(u−l)/2ⁿ in the fractional model. Equality and overlapping enclosures need separa"
         },
         {
-          "unit": "project/fujimoto/claim/6/text",
+          "unit": "project/fujimoto/claim/7/text",
           "surface": "refusal",
           "excerpt": "The checker distinguishes a certified robust optimum, universal refusal, and unresolved comparison with a possible safe witness. A nondominated candidate has no competitor improving one objective without worsening another. An interval overlap is not dominance. Both default 8,524-state catalogues rep"
         },
@@ -3855,12 +3855,12 @@
           "excerpt": "Identical source blob at reviewed PSC main; prior pin retained."
         },
         {
-          "unit": "project/fujimoto/claim/2/text",
+          "unit": "project/fujimoto/claim/3/text",
           "surface": "revision",
           "excerpt": "The laboratory's 96 reference cases span four polygon counts, three radius ratios, four angle presets and two handednesses. Its dedicated replay and browser jobs passed at the lab integration revision."
         },
         {
-          "unit": "project/fujimoto/claim/3/text",
+          "unit": "project/fujimoto/claim/4/text",
           "surface": "revision",
           "excerpt": "The named Lean workflow completed successfully at the inspected main revision."
         }
@@ -3897,8 +3897,8 @@
       ]
     },
     "graph": {
-      "units": 93,
-      "occurrences": 100,
+      "units": 94,
+      "occurrences": 101,
       "projects": [
         "arborescent-tangles",
         "cartesian-support-rank",
@@ -3926,6 +3926,11 @@
           "excerpt": "The archived written route identifies the ordinary-hull comparison and its inflation-equivariant graph cohomology obligation. It separates recalled foundation checks from missing candidate source bytes and the fresh source-bound closure. It does not replace the earlier edge-sum endpoint or promote f"
         },
         {
+          "unit": "project/fujimoto/claim/2/text",
+          "surface": "vertices",
+          "excerpt": "Every inner vertex of a Fujimoto twist satisfies Kawasaki for every n ≥ 3, ratio and pleat direction. Its folded states are exactly four layer orders and their reversals, each with #M − #V = ±2. The vertices glue around the centre unless n is odd and π − 2π/n < β < 2π/n. Direct edge matching in a he"
+        },
+        {
           "unit": "project/finite-kernels/overview/2",
           "surface": "graphs",
           "excerpt": "The shared primitives also cover matrices, automata, graphs and substitution operations. Their consumers include exact dynamics and substitution research."
@@ -3934,11 +3939,6 @@
           "unit": "project/finite-kernels/claim/1/text",
           "surface": "graph",
           "excerpt": "The documented packages provide finite arithmetic, exact matrix operations, polynomials, finite graph/automata tools and orbit replay. Python reference implementations are explicitly subordinate where they overlap Mojo."
-        },
-        {
-          "unit": "project/math-vizops/overview/3",
-          "surface": "graph",
-          "excerpt": "The separate wake viewer retains the vendored rational-dynamics table. Both surfaces use numerical Mandelbrot backdrops; the atlas also displays traced positions and graph layouts."
         }
       ]
     },
@@ -4628,31 +4628,31 @@
       ]
     },
     "layer-order": {
-      "units": 6,
-      "occurrences": 6,
+      "units": 8,
+      "occurrences": 8,
       "projects": [
         "fujimoto"
       ],
       "examples": [
         {
-          "unit": "project/fujimoto/claim/4/title",
+          "unit": "project/fujimoto/claim/2/text",
+          "surface": "Global layer order",
+          "excerpt": "Every inner vertex of a Fujimoto twist satisfies Kawasaki for every n ≥ 3, ratio and pleat direction. Its folded states are exactly four layer orders and their reversals, each with #M − #V = ±2. The vertices glue around the centre unless n is odd and π − 2π/n < β < 2π/n. Direct edge matching in a he"
+        },
+        {
+          "unit": "project/fujimoto/claim/5/title",
           "surface": "layer-order",
           "excerpt": "Global layer-order frontier"
         },
         {
-          "unit": "project/fujimoto/claim/4/text",
+          "unit": "project/fujimoto/claim/5/text",
           "surface": "layer ordering",
           "excerpt": "The merged global twist SAT exploration is explicitly numerical and exploratory. A positive local gluing result or an explored layer ordering does not establish whole-sheet continuous rigid folding."
         },
         {
-          "unit": "help/poster-paper-motifs/why",
+          "unit": "project/fujimoto/source/twist-regime/note",
           "surface": "global layer order",
-          "excerpt": "Change the number of polygon sides and compare the local crease and gluing geometry. Local matching does not establish global layer order, continuous motion, thickness or structural safety."
-        },
-        {
-          "unit": "help/motif-policy/what",
-          "surface": "layer order",
-          "excerpt": "Automatic selects a source witness; A/B or alternating C/D test a specific order. Reverse flips the layer order and M/V assignment."
+          "excerpt": "§6 D: Kawasaki for every pleat direction, the four layer orders, the shift law and gluing around the centre; global layer order open."
         }
       ]
     },
@@ -4805,7 +4805,7 @@
           "excerpt": "A manufacturing calibration model tracks additive mark residuals through finite fold sequences. The paper-motif lab compares nonstructural 7-, 9-, 12- and 30-sided specimens; its source-bound local witness is not a motion simulation or proof of global folding."
         },
         {
-          "unit": "project/fujimoto/claim/4/text",
+          "unit": "project/fujimoto/claim/5/text",
           "surface": "local gluing result",
           "excerpt": "The merged global twist SAT exploration is explicitly numerical and exploratory. A positive local gluing result or an explored layer ordering does not establish whole-sheet continuous rigid folding."
         },
@@ -5380,7 +5380,7 @@
       ],
       "examples": [
         {
-          "unit": "project/fujimoto/claim/4/text",
+          "unit": "project/fujimoto/claim/5/text",
           "surface": "numerical",
           "excerpt": "The merged global twist SAT exploration is explicitly numerical and exploratory. A positive local gluing result or an explored layer ordering does not establish whole-sheet continuous rigid folding."
         },
@@ -5809,12 +5809,22 @@
       ]
     },
     "pleat": {
-      "units": 7,
-      "occurrences": 8,
+      "units": 9,
+      "occurrences": 10,
       "projects": [
         "fujimoto"
       ],
       "examples": [
+        {
+          "unit": "project/fujimoto/claim/2/text",
+          "surface": "pleat direction",
+          "excerpt": "Every inner vertex of a Fujimoto twist satisfies Kawasaki for every n ≥ 3, ratio and pleat direction. Its folded states are exactly four layer orders and their reversals, each with #M − #V = ±2. The vertices glue around the centre unless n is odd and π − 2π/n < β < 2π/n. Direct edge matching in a he"
+        },
+        {
+          "unit": "project/fujimoto/source/twist-regime/note",
+          "surface": "pleat direction",
+          "excerpt": "§6 D: Kawasaki for every pleat direction, the four layer orders, the shift law and gluing around the centre; global layer order open."
+        },
         {
           "unit": "help/motif-ratio/why",
           "surface": "pleat width",
@@ -5824,16 +5834,6 @@
           "unit": "help/motif-direction/title",
           "surface": "Pleat direction",
           "excerpt": "Pleat direction"
-        },
-        {
-          "unit": "help/motif-focus/what",
-          "surface": "pleat width",
-          "excerpt": "The selected drawing, metrics and local result show the pleat width, geometry and local order/shared-edge checks."
-        },
-        {
-          "unit": "imported/demos/mechanical-metamaterials.html/21",
-          "surface": "Pleat direction",
-          "excerpt": "Pleat direction (sector β)"
         }
       ]
     },
@@ -6782,7 +6782,7 @@
       ],
       "examples": [
         {
-          "unit": "project/fujimoto/claim/5/text",
+          "unit": "project/fujimoto/claim/6/text",
           "surface": "refinement",
           "excerpt": "For a fixed admitted fold word and positive width band [l,u], the rational error enclosure narrows around the attained true absolute maximum Mₜ. The Lean refinement proves aₙ ≤ aₙ₊₁ ≤ Mₜ ≤ bₙ₊₁ ≤ bₙ and bₙ − aₙ ≤ t(1−t)(u−l)/2ⁿ in the fractional model. Equality and overlapping enclosures need separa"
         },
@@ -6900,7 +6900,7 @@
           "excerpt": "No physical accuracy data, structural safety, continuous foldability or global nonintersection claim. The coupon experiment is proposed; the calibration conclusions are conditional mathematical bounds."
         },
         {
-          "unit": "project/fujimoto/claim/4/text",
+          "unit": "project/fujimoto/claim/5/text",
           "surface": "continuous rigid folding",
           "excerpt": "The merged global twist SAT exploration is explicitly numerical and exploratory. A positive local gluing result or an explored layer ordering does not establish whole-sheet continuous rigid folding."
         },
@@ -7104,7 +7104,7 @@
       ],
       "examples": [
         {
-          "unit": "project/fujimoto/claim/4/text",
+          "unit": "project/fujimoto/claim/5/text",
           "surface": "SAT",
           "excerpt": "The merged global twist SAT exploration is explicitly numerical and exploratory. A positive local gluing result or an explored layer ordering does not establish whole-sheet continuous rigid folding."
         },
@@ -7152,7 +7152,7 @@
       ],
       "examples": [
         {
-          "unit": "project/fujimoto/claim/2/text",
+          "unit": "project/fujimoto/claim/3/text",
           "surface": "angle presets",
           "excerpt": "The laboratory's 96 reference cases span four polygon counts, three radius ratios, four angle presets and two handednesses. Its dedicated replay and browser jobs passed at the lab integration revision."
         },
@@ -7870,12 +7870,12 @@
       ],
       "examples": [
         {
-          "unit": "project/fujimoto/claim/2/title",
+          "unit": "project/fujimoto/claim/3/title",
           "surface": "Finite sweep",
           "excerpt": "Finite sweep and interactive replay"
         },
         {
-          "unit": "project/fujimoto/claim/2/text",
+          "unit": "project/fujimoto/claim/3/text",
           "surface": "96 reference cases",
           "excerpt": "The laboratory's 96 reference cases span four polygon counts, three radius ratios, four angle presets and two handednesses. Its dedicated replay and browser jobs passed at the lab integration revision."
         },
@@ -8359,7 +8359,7 @@
       ],
       "examples": [
         {
-          "unit": "project/fujimoto/claim/2/text",
+          "unit": "project/fujimoto/claim/3/text",
           "surface": "radius ratios",
           "excerpt": "The laboratory's 96 reference cases span four polygon counts, three radius ratios, four angle presets and two handednesses. Its dedicated replay and browser jobs passed at the lab integration revision."
         },

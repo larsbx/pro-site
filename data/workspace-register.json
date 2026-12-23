@@ -2089,13 +2089,13 @@
       "scope": "Modeled and local results only; not a physical or continuous-folding proof.",
       "sources": [
         {
-          "blob_sha": "3309e225ecfa3ac8da25ebccb6f9ec832dedbce3",
+          "blob_sha": "407888d0d22188a4cc913cb189988669f22b7b99",
           "id": "calibration",
           "kind": "proof",
           "label": "Manufacturing calibration",
           "note": "Perturbation hypotheses, matched budgets and replay.",
-          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
-          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/research/manufacturing-calibration.md"
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/manufacturing-calibration.md"
         },
         {
           "blob_sha": "470db2dbebb495bb3bb759fb05ee7cf6afa22753",
@@ -2133,13 +2133,13 @@
       "scope": "No physical accuracy data, structural safety, continuous foldability or global nonintersection claim. The coupon experiment is proposed; the calibration conclusions are conditional mathematical bounds.",
       "sources": [
         {
-          "blob_sha": "3309e225ecfa3ac8da25ebccb6f9ec832dedbce3",
+          "blob_sha": "407888d0d22188a4cc913cb189988669f22b7b99",
           "id": "calibration",
           "kind": "proof",
           "label": "Manufacturing calibration",
           "note": "Perturbation hypotheses, matched budgets and replay.",
-          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
-          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/research/manufacturing-calibration.md"
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/manufacturing-calibration.md"
         },
         {
           "blob_sha": "470db2dbebb495bb3bb759fb05ee7cf6afa22753",
@@ -2194,6 +2194,24 @@
           "note": "Actual objective and finite strict acceptance/refusal theorem source.",
           "revision": "f55215556db2f0ce2e360447fae0924a7a35d931",
           "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/f55215556db2f0ce2e360447fae0924a7a35d931/FujimotoOrigami/CalibrationWidthActual.lean"
+        },
+        {
+          "blob_sha": "ab4a4b9c3fa7da7f73813b5f415a5ecfd76b7d3b",
+          "id": "twist-regime",
+          "kind": "proof",
+          "label": "Twist folds: local theory",
+          "note": "§6 D: Kawasaki for every pleat direction, the four layer orders, the shift law and gluing around the centre; global layer order open.",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/finite-regime.md"
+        },
+        {
+          "blob_sha": "90cc36ad5ff6c7d389b40ab4a41c441758b0b725",
+          "id": "twist-junctions",
+          "kind": "proof",
+          "label": "Twist tessellation: direct matching",
+          "note": "§2: reversed edge marks match only at complementary ratios, forcing the uniform half ratio; a necessary condition, not a folding.",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/spectre-fujimoto.md"
         }
       ],
       "statement": "Isolate unresolved stationary points and equality or Pareto ties with exact certificates; keep global overlap and continuous-foldability obligations separate from the conditional calibration model.",
@@ -2211,16 +2229,16 @@
       "scope": "Exact endpoints and bounded additive mark residuals; errors can be correlated or adversarial. This is a mathematical mark-error envelope, not a physical folding, thickness, angular-error, or manufacturing-accuracy claim.",
       "sources": [
         {
-          "blob_sha": "3309e225ecfa3ac8da25ebccb6f9ec832dedbce3",
+          "blob_sha": "407888d0d22188a4cc913cb189988669f22b7b99",
           "label": "research/manufacturing-calibration.md · lines 5–9",
-          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
-          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/research/manufacturing-calibration.md#L5-L9"
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/manufacturing-calibration.md#L5-L9"
         },
         {
           "blob_sha": "1d34dd615205fe3bd5ecaf8926056ebefe9e3bc8",
           "label": "Fujimoto.Calibration.binary_program_bound",
-          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
-          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/FujimotoOrigami/ManufacturingCalibration.lean#L130-L136"
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/ManufacturingCalibration.lean#L130-L136"
         }
       ],
       "statement": "Let \\(K\\) be a linearly ordered field, and let \\(w\\) be a binary fold program of length \\(N\\). The ideal update is \\(x_{i+1}=(b_i+x_i)/2\\), with exact endpoint \\(b_i\\in\\{0,1\\}\\); the perturbed update is \\(z_{i+1}=(b_i+z_i)/2+\\eta_i\\), in chronological last-fold-first order.\n\nAssume \\(|z_0-x_0|\\le E_0\\) and \\(|\\eta_i|\\le\\varepsilon\\) for every \\(0\\le i<N\\). Then\n\n\\[|z_N-x_N|\\le 2^{-N}E_0+2\\varepsilon\\bigl(1-2^{-N}\\bigr).\\]",
@@ -2238,39 +2256,288 @@
       "scope": "Compares the modeled upper envelopes at equal complete crease budgets. A smaller upper envelope does not imply every realized binary run is more accurate than every midpoint run.",
       "sources": [
         {
-          "blob_sha": "3309e225ecfa3ac8da25ebccb6f9ec832dedbce3",
+          "blob_sha": "407888d0d22188a4cc913cb189988669f22b7b99",
           "label": "research/manufacturing-calibration.md · lines 11–29",
-          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
-          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/research/manufacturing-calibration.md#L11-L29"
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/manufacturing-calibration.md#L11-L29"
         },
         {
           "blob_sha": "1d34dd615205fe3bd5ecaf8926056ebefe9e3bc8",
           "label": "Fujimoto.Calibration.fifths_twelve_difference",
-          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
-          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/FujimotoOrigami/ManufacturingCalibration.lean#L219-L221"
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/ManufacturingCalibration.lean#L219-L221"
         },
         {
           "blob_sha": "1d34dd615205fe3bd5ecaf8926056ebefe9e3bc8",
           "label": "Fujimoto.Calibration.fifths_matched_blocks",
-          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
-          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/FujimotoOrigami/ManufacturingCalibration.lean#L223-L230"
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/ManufacturingCalibration.lean#L223-L230"
         },
         {
           "blob_sha": "1d34dd615205fe3bd5ecaf8926056ebefe9e3bc8",
           "label": "Fujimoto.Calibration.fifths_binary_block_trajectory",
-          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
-          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/FujimotoOrigami/ManufacturingCalibration.lean#L232-L240"
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/ManufacturingCalibration.lean#L232-L240"
         },
         {
           "blob_sha": "1d34dd615205fe3bd5ecaf8926056ebefe9e3bc8",
           "label": "Fujimoto.Calibration.fifths_midpoint_block_trajectory",
-          "revision": "3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada",
-          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/3d7762ff0ee83ca9cdfae310fd4b35374c6c2ada/FujimotoOrigami/ManufacturingCalibration.lean#L242-L250"
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/ManufacturingCalibration.lean#L242-L250"
         }
       ],
       "statement": "Let \\(E_0,\\varepsilon\\ge0\\). Write \\(e_b(j)=|z_b(j)-4/5|\\) and \\(e_m(j)=|z_m(j)-4/5|\\) for the errors of the binary four-fold and midpoint three-fold rounds after \\(j\\) rounds. Suppose both initial errors are at most \\(E_0\\) and, for every round \\(j\\),\n\n\\[\\begin{aligned}e_b(j+1)&\\le\\tfrac1{16}e_b(j)+\\tfrac{15}{8}\\varepsilon,\\\\e_m(j+1)&\\le\\tfrac38 e_m(j)+\\tfrac74\\varepsilon.\\end{aligned}\\]\n\nFor \\(r\\in\\mathbb N\\) complete twelve-fold blocks, define envelopes by the recurrences\n\n\\[\\begin{aligned}B_0=M_0&=E_0,\\\\B_{r+1}&=\\tfrac1{4096}B_r+\\tfrac{4095}{2048}\\varepsilon,\\\\M_{r+1}&=\\tfrac{81}{4096}M_r+\\tfrac{5621}{2048}\\varepsilon.\\end{aligned}\\]\n\nThen \\(e_b(3r)\\le B_r\\), \\(e_m(4r)\\le M_r\\), and \\(B_r\\le M_r\\). In particular the one-block envelope difference is\n\n\\[M_1-B_1=\\tfrac5{256}E_0+\\tfrac{763}{1024}\\varepsilon.\\]",
       "status": "Lean source pinned",
       "title": "Matched fifths calibration envelopes"
+    },
+    {
+      "freshness": "upstream changed; review needed",
+      "id": "T-fujimoto-twist-kawasaki",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "fujimoto",
+      "proof_status": "lean",
+      "repository": "larsbx/fujimoto-oragami-theory-research",
+      "scope": "Kawasaki's local condition at one inner vertex, in the vertex's own frame. It does not order layers, check overlaps between distant faces, or show that the whole sheet folds.",
+      "sources": [
+        {
+          "blob_sha": "ab4a4b9c3fa7da7f73813b5f415a5ecfd76b7d3b",
+          "label": "research/finite-regime.md · lines 215–220",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/finite-regime.md#L215-L220"
+        },
+        {
+          "blob_sha": "ab4a4b9c3fa7da7f73813b5f415a5ecfd76b7d3b",
+          "label": "research/finite-regime.md · lines 238–239",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/finite-regime.md#L238-L239"
+        },
+        {
+          "blob_sha": "0589249b54d894f3e5a5bda58bee57572aa86459",
+          "label": "Fujimoto.twist_vertex_flat_gen",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/Twist.lean#L57-L69"
+        },
+        {
+          "blob_sha": "0589249b54d894f3e5a5bda58bee57572aa86459",
+          "label": "Fujimoto.twist_vertex_flat",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/Twist.lean#L74-L76"
+        },
+        {
+          "blob_sha": "0589249b54d894f3e5a5bda58bee57572aa86459",
+          "label": "Fujimoto.twist_parallelogram",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/Twist.lean#L114-L116"
+        }
+      ],
+      "statement": "Let \\(\\omega\\in\\mathbb C\\) satisfy \\(\\bar\\omega=\\omega^{-1}\\) and \\(\\omega\\ne1\\), and let \\(r\\in\\mathbb C\\). Put \\(A_k=\\omega^k\\), \\(B_k=r\\omega^k\\) and \\(D_k=A_k+r(A_{k+1}-A_k)\\). Then every pleat \\(B_kA_kD_kB_{k+1}\\) is a parallelogram:\n\n\\[D_k-B_{k+1}=A_k-B_k.\\]\n\nWrite \\(\\rho_u(z)=(u/\\bar u)\\,\\bar z\\) for the reflection in the line through \\(0\\) with direction \\(u\\ne0\\). For every pleat direction \\(\\delta\\ne0\\) and every \\(z\\in\\mathbb C\\), reflecting in the four creases at an inner vertex in cyclic order is the identity:\n\n\\[\\rho_{\\bar\\omega\\delta}\\circ\\rho_{\\bar\\omega-1}\\circ\\rho_{\\omega-1}\\circ\\rho_{\\delta}(z)=z.\\]\n\nThe basic pattern is \\(\\delta=1\\); for \\(\\omega=e^{2\\pi i/n}\\) this holds for every \\(n\\ge3\\) and every ratio \\(r\\).",
+      "status": "Lean source pinned",
+      "title": "Twist vertices are locally flat-foldable"
+    },
+    {
+      "freshness": "upstream changed; review needed",
+      "id": "T-fujimoto-twist-layer-orders",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "fujimoto",
+      "proof_status": "lean",
+      "repository": "larsbx/fujimoto-oragami-theory-research",
+      "scope": "One degree-4 vertex in the standard cross-section model. Layer orders at different vertices are not yet constrained against each other here.",
+      "sources": [
+        {
+          "blob_sha": "ab4a4b9c3fa7da7f73813b5f415a5ecfd76b7d3b",
+          "label": "research/finite-regime.md · lines 223–232",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/finite-regime.md#L223-L232"
+        },
+        {
+          "blob_sha": "ab4a4b9c3fa7da7f73813b5f415a5ecfd76b7d3b",
+          "label": "research/finite-regime.md · lines 240–250",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/finite-regime.md#L240-L250"
+        },
+        {
+          "blob_sha": "355dc0c4c81083f383a0aa12b36a97d85631408b",
+          "label": "Fujimoto.flat_A_iff",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistFolding.lean#L144-L149"
+        },
+        {
+          "blob_sha": "355dc0c4c81083f383a0aa12b36a97d85631408b",
+          "label": "Fujimoto.flat_B_iff",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistFolding.lean#L152-L158"
+        },
+        {
+          "blob_sha": "355dc0c4c81083f383a0aa12b36a97d85631408b",
+          "label": "Fujimoto.flat_C_iff",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistFolding.lean#L162-L168"
+        },
+        {
+          "blob_sha": "355dc0c4c81083f383a0aa12b36a97d85631408b",
+          "label": "Fujimoto.flat_D_iff",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistFolding.lean#L199-L206"
+        },
+        {
+          "blob_sha": "355dc0c4c81083f383a0aa12b36a97d85631408b",
+          "label": "Fujimoto.flat_classification",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistFolding.lean#L222-L252"
+        },
+        {
+          "blob_sha": "355dc0c4c81083f383a0aa12b36a97d85631408b",
+          "label": "Fujimoto.flat_maekawa",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistFolding.lean#L256-L264"
+        },
+        {
+          "blob_sha": "355dc0c4c81083f383a0aa12b36a97d85631408b",
+          "label": "Fujimoto.twist_folded_state",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistFolding.lean#L279-L280"
+        },
+        {
+          "blob_sha": "355dc0c4c81083f383a0aa12b36a97d85631408b",
+          "label": "Fujimoto.twist_mv",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistFolding.lean#L284-L287"
+        }
+      ],
+      "statement": "Let \\(0<\\theta\\), \\(2\\theta<\\pi\\) and \\(0<\\beta<\\pi\\). Around an inner vertex the sectors are pleat \\(k\\) (angle \\(\\beta\\)), the inner polygon (\\(\\pi-2\\theta\\)), pleat \\(k-1\\) (\\(\\pi-\\beta\\)) and the wedge (\\(2\\theta\\)); for an \\(n\\)-gon, \\(\\theta=\\pi/n\\). In the folded cross-section model, with layers a permutation of \\(1,\\dots,4\\), the vertex folds flat if and only if its layer order is one of four orders, or the reversal of one, on that order's range:\n\n\\[\\begin{aligned}\\text{A}&:\\ \\beta\\ge2\\theta, & \\text{B}&:\\ \\beta\\le\\pi-2\\theta,\\\\ \\text{C}&:\\ \\beta\\ge\\pi-2\\theta, & \\text{D}&:\\ \\beta\\le2\\theta.\\end{aligned}\\]\n\nSince B or C always applies, every pleat angle folds flat. Every valid folded state has\n\n\\[\\#M-\\#V=\\pm2.\\]\n\nFor the basic pattern \\(\\beta=\\pi/2+\\theta\\) and \\(\\theta\\le\\pi/2\\), order A is valid, with the radial pleat and both inner edges mountains and the other pleat a valley.",
+      "status": "Lean source pinned",
+      "title": "Folded states of a twist vertex"
+    },
+    {
+      "freshness": "upstream changed; review needed",
+      "id": "T-fujimoto-twist-shift-law",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "fujimoto",
+      "proof_status": "lean",
+      "repository": "larsbx/fujimoto-oragami-theory-research",
+      "scope": "Exact plane geometry of the crease pattern. The folded state's independence from r follows because the vertex model depends only on θ and β.",
+      "sources": [
+        {
+          "blob_sha": "ab4a4b9c3fa7da7f73813b5f415a5ecfd76b7d3b",
+          "label": "research/finite-regime.md · lines 233–236",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/finite-regime.md#L233-L236"
+        },
+        {
+          "blob_sha": "ab4a4b9c3fa7da7f73813b5f415a5ecfd76b7d3b",
+          "label": "research/finite-regime.md · lines 251–252",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/finite-regime.md#L251-L252"
+        },
+        {
+          "blob_sha": "355dc0c4c81083f383a0aa12b36a97d85631408b",
+          "label": "Fujimoto.pleat_width_gen",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistFolding.lean#L304-L313"
+        },
+        {
+          "blob_sha": "355dc0c4c81083f383a0aa12b36a97d85631408b",
+          "label": "Fujimoto.pleat_width",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistFolding.lean#L316-L318"
+        },
+        {
+          "blob_sha": "355dc0c4c81083f383a0aa12b36a97d85631408b",
+          "label": "Fujimoto.perpendicular_pleat",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistFolding.lean#L326-L337"
+        },
+        {
+          "blob_sha": "355dc0c4c81083f383a0aa12b36a97d85631408b",
+          "label": "Fujimoto.zure_radial",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistFolding.lean#L345-L352"
+        }
+      ],
+      "statement": "Let \\(\\bar\\omega=\\omega^{-1}\\), \\(\\delta\\in\\mathbb C\\), \\(r\\in\\mathbb R\\) and \\(B_k=r\\omega^k\\). The width of pleat \\(k\\) across its direction \\(\\omega^k\\delta\\), scaled by \\(|\\delta|\\), does not depend on \\(k\\):\n\n\\[\\operatorname{Im}\\bigl(\\overline{\\omega^k\\delta}\\,(B_{k+1}-B_k)\\bigr)=r\\,\\operatorname{Im}\\bigl(\\bar\\delta(\\omega-1)\\bigr).\\]\n\nFor the basic pattern \\(\\delta=1\\) this is \\(r\\operatorname{Im}\\omega=r\\sin(2\\pi/n)\\). If the inner polygon is turned by a unit \\(u\\) and the pleats are perpendicular to the outer edges, \\(\\delta=-i(\\omega-1)\\bar u\\), then\n\n\\[\\bar\\delta(\\omega-1)=i\\,u\\,\\lvert\\omega-1\\rvert^2.\\]\n\nIn Fujimoto's ずれ hexagon \\(u^2=\\omega\\) with \\(\\lvert u\\rvert=1\\), and \\(-i(u^2-1)\\bar u=2\\operatorname{Im}u\\) is real: the pleat leaves the inner vertex radially, so the vertex is the basic one.",
+      "status": "Lean source pinned",
+      "title": "The shift law and the ずれ twist"
+    },
+    {
+      "freshness": "upstream changed; review needed",
+      "id": "T-fujimoto-twist-gluing",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "fujimoto",
+      "proof_status": "lean",
+      "repository": "larsbx/fujimoto-oragami-theory-research",
+      "scope": "Gluing settles constraints between faces that meet at an inner vertex. Faces that overlap without sharing a vertex, and the whole sheet's layer order, are not covered.",
+      "sources": [
+        {
+          "blob_sha": "ab4a4b9c3fa7da7f73813b5f415a5ecfd76b7d3b",
+          "label": "research/finite-regime.md · lines 254–258",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/finite-regime.md#L254-L258"
+        },
+        {
+          "blob_sha": "e92ccfae621b69472ac89b75e38df903d1a1615d",
+          "label": "Fujimoto.edges_uniform",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistGluing.lean#L108-L118"
+        },
+        {
+          "blob_sha": "e92ccfae621b69472ac89b75e38df903d1a1615d",
+          "label": "Fujimoto.twist_gluable_iff",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistGluing.lean#L138-L162"
+        },
+        {
+          "blob_sha": "e92ccfae621b69472ac89b75e38df903d1a1615d",
+          "label": "Fujimoto.triangle_twist_obstruction",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistGluing.lean#L166-L170"
+        },
+        {
+          "blob_sha": "e92ccfae621b69472ac89b75e38df903d1a1615d",
+          "label": "Fujimoto.twist_gluable_of_le",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistGluing.lean#L173-L176"
+        }
+      ],
+      "statement": "Let \\(0<\\theta\\), \\(2\\theta<\\pi\\), \\(0<\\beta<\\pi\\) and \\(n>0\\). Neighbouring inner vertices share an inner edge, which must have one mountain/valley type from both ends. Vertices \\(0,\\dots,n-1\\) of a cycle, each folded flat, glue in this sense if and only if\n\n\\[\\neg\\bigl(\\pi-2\\theta<\\beta<2\\theta\\ \\wedge\\ n\\ \\text{odd}\\bigr).\\]\n\nIf \\(2\\theta<\\beta<\\pi-2\\theta\\), every inner edge of a glued cycle has the same type. If \\(\\theta\\le\\pi/4\\) every \\(\\beta\\) glues. In particular a triangle twist, \\(\\theta=\\pi/3\\), with \\(\\pi/3<\\beta<2\\pi/3\\) does not glue around its centre.",
+      "status": "Lean source pinned",
+      "title": "Which twists glue around the centre"
+    },
+    {
+      "freshness": "upstream changed; review needed",
+      "id": "T-fujimoto-tessellation-half",
+      "kind": "theorem",
+      "novelty": "Priority not established",
+      "project": "fujimoto",
+      "proof_status": "lean",
+      "repository": "larsbx/fujimoto-oragami-theory-research",
+      "scope": "A necessary condition on exit positions for directly matched basic cells. It is not a folding construction, and it does not show that the half-ratio tessellation folds.",
+      "sources": [
+        {
+          "blob_sha": "90cc36ad5ff6c7d389b40ab4a41c441758b0b725",
+          "label": "research/spectre-fujimoto.md · lines 63–70",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/spectre-fujimoto.md#L63-L70"
+        },
+        {
+          "blob_sha": "e4ac10e1e5838da450ece9b20706d3c25477af47",
+          "label": "Fujimoto.reversed_edgeMark_iff",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistTessellation.lean#L34-L42"
+        },
+        {
+          "blob_sha": "e4ac10e1e5838da450ece9b20706d3c25477af47",
+          "label": "Fujimoto.HexCarrier.all_complements_iff_half",
+          "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/FujimotoOrigami/TwistTessellation.lean#L91-L100"
+        }
+      ],
+      "statement": "Let \\(K\\) be a field and \\(D(a,b,r)=a+r(b-a)\\) the mark at ratio \\(r\\) on an edge from \\(a\\) to \\(b\\). If \\(a\\ne b\\), the two cells sharing an edge read it in opposite directions, and their marks agree exactly at complementary ratios:\n\n\\[D(a,b,r)=D(b,a,s)\\iff r+s=1.\\]\n\nIf \\(K\\) has characteristic zero and \\(r\\) assigns a ratio to every cell of the regular hexagonal carrier, direct matching on every edge holds if and only if\n\n\\[r(x)=\\tfrac12\\quad\\text{for every cell }x.\\]",
+      "status": "Lean source pinned",
+      "title": "Direct tessellation matching forces ratio one half"
     },
     {
       "freshness": "reviewed revision",

@@ -143,18 +143,23 @@ class Exposition(unittest.TestCase):
         self.assertNotIn('data-exposition-status="draft"',psc)
         self.assertIn('#nonunit-arithmetic',psc)
 
-    def test_fujimoto_draft_separates_registered_and_branch_evidence(self):
+    def test_fujimoto_draft_separates_registered_and_unregistered_evidence(self):
         fold=next(e for e in ex.load() if e['id']=='fujimoto')
         self.assertEqual([t['figure'] for t in fold['topics']],sorted(ex.FOLD_FIGURES,key=[t['figure'] for t in fold['topics']].index))
-        # Only the two reviewed calibration theorems are cited from the register.
+        # Every Fujimoto theorem in the register is cited, and every topic cites some formal source.
         self.assertEqual({'T-fujimoto-'+k for t in fold['topics'] for k in t['theorems']},{r['id'] for r in self.records if r['project']=='fujimoto'})
-        self.assertTrue(all(t['lean'] for t in fold['topics']))
+        self.assertTrue(all(t.get('lean') or t['theorems'] for t in fold['topics']))
+        twist=[t for t in fold['topics'] if t['figure'].startswith('twist-')]
+        self.assertEqual(len(twist),6)
+        self.assertTrue(all(t['theorems'] and not t.get('lean') for t in twist))
         html=ex.render(fold,self.catalog,'records/fujimoto.html')
         self.assertIn('data-exposition-status="draft"',html)
         rev=fold['upstream']['revision']
-        self.assertEqual(html.count('data-upstream-lean="true"'),len(fold['topics']))
+        self.assertEqual((fold['upstream']['ref'],rev),('main','05750caa3aa48a98fc6dfe1af6da400b9c70e7b3'))
+        self.assertEqual(html.count('data-upstream-lean="true"'),sum(bool(t.get('lean')) for t in fold['topics']))
         self.assertIn(f'https://github.com/larsbx/fujimoto-oragami-theory-research/blob/{rev}/FujimotoOrigami/ExactCost.lean#L175',html)
-        self.assertIn('not merged upstream or reviewed here',html)
+        self.assertIn('upstream main at 05750ca; not yet in this site’s theorem register',html)
+        self.assertNotIn('not merged upstream',html)
         for kind in ex.FOLD_FIGURES:
             self.assertIn(f'data-psc-animation="{kind}"',html)
         # The no-script fallback carries the specimen values the scene builders check.

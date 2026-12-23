@@ -859,6 +859,339 @@
       "formalization_note": "The per-round error hypotheses, recurrence bounds and comparison are separate Lean endpoints; no physical residual has been measured by this site update."
     },
     {
+      "id": "T-fujimoto-twist-kawasaki",
+      "project": "fujimoto",
+      "claim_title": "Twist folds: local flatness, layer orders and gluing",
+      "title": "Twist vertices are locally flat-foldable",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(\\omega\\in\\mathbb C\\) satisfy \\(\\bar\\omega=\\omega^{-1}\\) and \\(\\omega\\ne1\\), and let \\(r\\in\\mathbb C\\). Put \\(A_k=\\omega^k\\), \\(B_k=r\\omega^k\\) and \\(D_k=A_k+r(A_{k+1}-A_k)\\). Then every pleat \\(B_kA_kD_kB_{k+1}\\) is a parallelogram:"
+        },
+        {
+          "display": "D_k-B_{k+1}=A_k-B_k."
+        },
+        {
+          "text": "Write \\(\\rho_u(z)=(u/\\bar u)\\,\\bar z\\) for the reflection in the line through \\(0\\) with direction \\(u\\ne0\\). For every pleat direction \\(\\delta\\ne0\\) and every \\(z\\in\\mathbb C\\), reflecting in the four creases at an inner vertex in cyclic order is the identity:"
+        },
+        {
+          "display": "\\rho_{\\bar\\omega\\delta}\\circ\\rho_{\\bar\\omega-1}\\circ\\rho_{\\omega-1}\\circ\\rho_{\\delta}(z)=z."
+        },
+        {
+          "text": "The basic pattern is \\(\\delta=1\\); for \\(\\omega=e^{2\\pi i/n}\\) this holds for every \\(n\\ge3\\) and every ratio \\(r\\)."
+        }
+      ],
+      "scope": "Kawasaki's local condition at one inner vertex, in the vertex's own frame. It does not order layers, check overlaps between distant faces, or show that the whole sheet folds.",
+      "evidence": [
+        {
+          "source": "fujimoto:research/finite-regime.md",
+          "start_line": 215,
+          "end_line": 220
+        },
+        {
+          "source": "fujimoto:research/finite-regime.md",
+          "start_line": 238,
+          "end_line": 239
+        }
+      ],
+      "lean": [
+        {
+          "source": "fujimoto:FujimotoOrigami/Twist.lean",
+          "start_line": 57,
+          "end_line": 69,
+          "name": "Fujimoto.twist_vertex_flat_gen",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/Twist.lean",
+          "start_line": 74,
+          "end_line": 76,
+          "name": "Fujimoto.twist_vertex_flat",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/Twist.lean",
+          "start_line": 114,
+          "end_line": 116,
+          "name": "Fujimoto.twist_parallelogram",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The reflection identity is stated for any unit ω ≠ 1 and any direction δ ≠ 0; the pattern points are literal definitions twistA, twistB and twistD."
+    },
+    {
+      "id": "T-fujimoto-twist-layer-orders",
+      "project": "fujimoto",
+      "claim_title": "Twist folds: local flatness, layer orders and gluing",
+      "title": "Folded states of a twist vertex",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(0<\\theta\\), \\(2\\theta<\\pi\\) and \\(0<\\beta<\\pi\\). Around an inner vertex the sectors are pleat \\(k\\) (angle \\(\\beta\\)), the inner polygon (\\(\\pi-2\\theta\\)), pleat \\(k-1\\) (\\(\\pi-\\beta\\)) and the wedge (\\(2\\theta\\)); for an \\(n\\)-gon, \\(\\theta=\\pi/n\\). In the folded cross-section model, with layers a permutation of \\(1,\\dots,4\\), the vertex folds flat if and only if its layer order is one of four orders, or the reversal of one, on that order's range:"
+        },
+        {
+          "display": "\\begin{aligned}\\text{A}&:\\ \\beta\\ge2\\theta, & \\text{B}&:\\ \\beta\\le\\pi-2\\theta,\\\\ \\text{C}&:\\ \\beta\\ge\\pi-2\\theta, & \\text{D}&:\\ \\beta\\le2\\theta.\\end{aligned}"
+        },
+        {
+          "text": "Since B or C always applies, every pleat angle folds flat. Every valid folded state has"
+        },
+        {
+          "display": "\\#M-\\#V=\\pm2."
+        },
+        {
+          "text": "For the basic pattern \\(\\beta=\\pi/2+\\theta\\) and \\(\\theta\\le\\pi/2\\), order A is valid, with the radial pleat and both inner edges mountains and the other pleat a valley."
+        }
+      ],
+      "scope": "One degree-4 vertex in the standard cross-section model. Layer orders at different vertices are not yet constrained against each other here.",
+      "evidence": [
+        {
+          "source": "fujimoto:research/finite-regime.md",
+          "start_line": 223,
+          "end_line": 232
+        },
+        {
+          "source": "fujimoto:research/finite-regime.md",
+          "start_line": 240,
+          "end_line": 250
+        }
+      ],
+      "lean": [
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistFolding.lean",
+          "start_line": 144,
+          "end_line": 149,
+          "name": "Fujimoto.flat_A_iff",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistFolding.lean",
+          "start_line": 152,
+          "end_line": 158,
+          "name": "Fujimoto.flat_B_iff",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistFolding.lean",
+          "start_line": 162,
+          "end_line": 168,
+          "name": "Fujimoto.flat_C_iff",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistFolding.lean",
+          "start_line": 199,
+          "end_line": 206,
+          "name": "Fujimoto.flat_D_iff",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistFolding.lean",
+          "start_line": 222,
+          "end_line": 252,
+          "name": "Fujimoto.flat_classification",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistFolding.lean",
+          "start_line": 256,
+          "end_line": 264,
+          "name": "Fujimoto.flat_maekawa",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistFolding.lean",
+          "start_line": 279,
+          "end_line": 280,
+          "name": "Fujimoto.twist_folded_state",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistFolding.lean",
+          "start_line": 284,
+          "end_line": 287,
+          "name": "Fujimoto.twist_mv",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "The classification is proved by checking all 24 orders in each of the nine regions cut out by β ≶ 2θ and β ≶ π − 2θ."
+    },
+    {
+      "id": "T-fujimoto-twist-shift-law",
+      "project": "fujimoto",
+      "claim_title": "Twist folds: local flatness, layer orders and gluing",
+      "title": "The shift law and the ずれ twist",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(\\bar\\omega=\\omega^{-1}\\), \\(\\delta\\in\\mathbb C\\), \\(r\\in\\mathbb R\\) and \\(B_k=r\\omega^k\\). The width of pleat \\(k\\) across its direction \\(\\omega^k\\delta\\), scaled by \\(|\\delta|\\), does not depend on \\(k\\):"
+        },
+        {
+          "display": "\\operatorname{Im}\\bigl(\\overline{\\omega^k\\delta}\\,(B_{k+1}-B_k)\\bigr)=r\\,\\operatorname{Im}\\bigl(\\bar\\delta(\\omega-1)\\bigr)."
+        },
+        {
+          "text": "For the basic pattern \\(\\delta=1\\) this is \\(r\\operatorname{Im}\\omega=r\\sin(2\\pi/n)\\). If the inner polygon is turned by a unit \\(u\\) and the pleats are perpendicular to the outer edges, \\(\\delta=-i(\\omega-1)\\bar u\\), then"
+        },
+        {
+          "display": "\\bar\\delta(\\omega-1)=i\\,u\\,\\lvert\\omega-1\\rvert^2."
+        },
+        {
+          "text": "In Fujimoto's ずれ hexagon \\(u^2=\\omega\\) with \\(\\lvert u\\rvert=1\\), and \\(-i(u^2-1)\\bar u=2\\operatorname{Im}u\\) is real: the pleat leaves the inner vertex radially, so the vertex is the basic one."
+        }
+      ],
+      "scope": "Exact plane geometry of the crease pattern. The folded state's independence from r follows because the vertex model depends only on θ and β.",
+      "evidence": [
+        {
+          "source": "fujimoto:research/finite-regime.md",
+          "start_line": 233,
+          "end_line": 236
+        },
+        {
+          "source": "fujimoto:research/finite-regime.md",
+          "start_line": 251,
+          "end_line": 252
+        }
+      ],
+      "lean": [
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistFolding.lean",
+          "start_line": 304,
+          "end_line": 313,
+          "name": "Fujimoto.pleat_width_gen",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistFolding.lean",
+          "start_line": 316,
+          "end_line": 318,
+          "name": "Fujimoto.pleat_width",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistFolding.lean",
+          "start_line": 326,
+          "end_line": 337,
+          "name": "Fujimoto.perpendicular_pleat",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistFolding.lean",
+          "start_line": 345,
+          "end_line": 352,
+          "name": "Fujimoto.zure_radial",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "Widths are stated as the imaginary part of a rotated difference; the sine form uses ω = e^{2πi/n}."
+    },
+    {
+      "id": "T-fujimoto-twist-gluing",
+      "project": "fujimoto",
+      "claim_title": "Twist folds: local flatness, layer orders and gluing",
+      "title": "Which twists glue around the centre",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(0<\\theta\\), \\(2\\theta<\\pi\\), \\(0<\\beta<\\pi\\) and \\(n>0\\). Neighbouring inner vertices share an inner edge, which must have one mountain/valley type from both ends. Vertices \\(0,\\dots,n-1\\) of a cycle, each folded flat, glue in this sense if and only if"
+        },
+        {
+          "display": "\\neg\\bigl(\\pi-2\\theta<\\beta<2\\theta\\ \\wedge\\ n\\ \\text{odd}\\bigr)."
+        },
+        {
+          "text": "If \\(2\\theta<\\beta<\\pi-2\\theta\\), every inner edge of a glued cycle has the same type. If \\(\\theta\\le\\pi/4\\) every \\(\\beta\\) glues. In particular a triangle twist, \\(\\theta=\\pi/3\\), with \\(\\pi/3<\\beta<2\\pi/3\\) does not glue around its centre."
+        }
+      ],
+      "scope": "Gluing settles constraints between faces that meet at an inner vertex. Faces that overlap without sharing a vertex, and the whole sheet's layer order, are not covered.",
+      "evidence": [
+        {
+          "source": "fujimoto:research/finite-regime.md",
+          "start_line": 254,
+          "end_line": 258
+        }
+      ],
+      "lean": [
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistGluing.lean",
+          "start_line": 108,
+          "end_line": 118,
+          "name": "Fujimoto.edges_uniform",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistGluing.lean",
+          "start_line": 138,
+          "end_line": 162,
+          "name": "Fujimoto.twist_gluable_iff",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistGluing.lean",
+          "start_line": 166,
+          "end_line": 170,
+          "name": "Fujimoto.triangle_twist_obstruction",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistGluing.lean",
+          "start_line": 173,
+          "end_line": 176,
+          "name": "Fujimoto.twist_gluable_of_le",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "Gluable is an existence statement over layer tuples at each vertex of the cycle; the classification theorem supplies the possible tuples."
+    },
+    {
+      "id": "T-fujimoto-tessellation-half",
+      "project": "fujimoto",
+      "claim_title": "Twist folds: local flatness, layer orders and gluing",
+      "title": "Direct tessellation matching forces ratio one half",
+      "label": "Theorem",
+      "proof_status": "lean",
+      "statement": [
+        {
+          "text": "Let \\(K\\) be a field and \\(D(a,b,r)=a+r(b-a)\\) the mark at ratio \\(r\\) on an edge from \\(a\\) to \\(b\\). If \\(a\\ne b\\), the two cells sharing an edge read it in opposite directions, and their marks agree exactly at complementary ratios:"
+        },
+        {
+          "display": "D(a,b,r)=D(b,a,s)\\iff r+s=1."
+        },
+        {
+          "text": "If \\(K\\) has characteristic zero and \\(r\\) assigns a ratio to every cell of the regular hexagonal carrier, direct matching on every edge holds if and only if"
+        },
+        {
+          "display": "r(x)=\\tfrac12\\quad\\text{for every cell }x."
+        }
+      ],
+      "scope": "A necessary condition on exit positions for directly matched basic cells. It is not a folding construction, and it does not show that the half-ratio tessellation folds.",
+      "evidence": [
+        {
+          "source": "fujimoto:research/spectre-fujimoto.md",
+          "start_line": 63,
+          "end_line": 70
+        }
+      ],
+      "lean": [
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistTessellation.lean",
+          "start_line": 34,
+          "end_line": 42,
+          "name": "Fujimoto.reversed_edgeMark_iff",
+          "role": "formalization"
+        },
+        {
+          "source": "fujimoto:FujimotoOrigami/TwistTessellation.lean",
+          "start_line": 91,
+          "end_line": 100,
+          "name": "Fujimoto.HexCarrier.all_complements_iff_half",
+          "role": "formalization"
+        }
+      ],
+      "formalization_note": "Every cell of the carrier lies in a triangle of mutually adjacent cells, and the three complement equations force one half; no connectedness premise is used."
+    },
+    {
       "id": "T-traffic-gridlock-criterion",
       "project": "traffic",
       "claim_title": "Shared net invariants",

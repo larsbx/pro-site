@@ -1,7 +1,7 @@
 {
   "version": 1,
   "renderer": "KaTeX 0.19.1 / MathML only",
-  "source_sha256": "a723fe194dce7527023e726cd2c324901673db7519f7a1cff15602d0ccc13e6f",
+  "source_sha256": "f06da6e80619921115d27ecedf756b60eff8dd90a575821789622c6f8dff0c19",
   "expressions": [
     {
       "tex": "r\\ge4",
@@ -669,6 +669,291 @@
       "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>M</mi><mn>1</mn></msub><mo>−</mo><msub><mi>B</mi><mn>1</mn></msub><mo>=</mo><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mfrac><mn>5</mn><mn>256</mn></mfrac></mstyle><msub><mi>E</mi><mn>0</mn></msub><mo>+</mo><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mfrac><mn>763</mn><mn>1024</mn></mfrac></mstyle><mi>ε</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">M_1-B_1=\\tfrac5{256}E_0+\\tfrac{763}{1024}\\varepsilon.</annotation></semantics></math>"
     },
     {
+      "tex": "\\omega\\in\\mathbb C",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>ω</mi><mo>∈</mo><mi mathvariant=\"double-struck\">C</mi></mrow><annotation encoding=\"application/x-tex\">\\omega\\in\\mathbb C</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\bar\\omega=\\omega^{-1}",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>ω</mi><mo>ˉ</mo></mover><mo>=</mo><msup><mi>ω</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">\\bar\\omega=\\omega^{-1}</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\omega\\ne1",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>ω</mi><mo mathvariant=\"normal\">≠</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\omega\\ne1</annotation></semantics></math>"
+    },
+    {
+      "tex": "r\\in\\mathbb C",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>r</mi><mo>∈</mo><mi mathvariant=\"double-struck\">C</mi></mrow><annotation encoding=\"application/x-tex\">r\\in\\mathbb C</annotation></semantics></math>"
+    },
+    {
+      "tex": "A_k=\\omega^k",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>A</mi><mi>k</mi></msub><mo>=</mo><msup><mi>ω</mi><mi>k</mi></msup></mrow><annotation encoding=\"application/x-tex\">A_k=\\omega^k</annotation></semantics></math>"
+    },
+    {
+      "tex": "B_k=r\\omega^k",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>B</mi><mi>k</mi></msub><mo>=</mo><mi>r</mi><msup><mi>ω</mi><mi>k</mi></msup></mrow><annotation encoding=\"application/x-tex\">B_k=r\\omega^k</annotation></semantics></math>"
+    },
+    {
+      "tex": "D_k=A_k+r(A_{k+1}-A_k)",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mi>k</mi></msub><mo>=</mo><msub><mi>A</mi><mi>k</mi></msub><mo>+</mo><mi>r</mi><mo stretchy=\"false\">(</mo><msub><mi>A</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>A</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">D_k=A_k+r(A_{k+1}-A_k)</annotation></semantics></math>"
+    },
+    {
+      "tex": "B_kA_kD_kB_{k+1}",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>B</mi><mi>k</mi></msub><msub><mi>A</mi><mi>k</mi></msub><msub><mi>D</mi><mi>k</mi></msub><msub><mi>B</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding=\"application/x-tex\">B_kA_kD_kB_{k+1}</annotation></semantics></math>"
+    },
+    {
+      "tex": "D_k-B_{k+1}=A_k-B_k.",
+      "display": true,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>D</mi><mi>k</mi></msub><mo>−</mo><msub><mi>B</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>A</mi><mi>k</mi></msub><mo>−</mo><msub><mi>B</mi><mi>k</mi></msub><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">D_k-B_{k+1}=A_k-B_k.</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\rho_u(z)=(u/\\bar u)\\,\\bar z",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>ρ</mi><mi>u</mi></msub><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mo stretchy=\"false\">(</mo><mi>u</mi><mi mathvariant=\"normal\">/</mi><mover accent=\"true\"><mi>u</mi><mo>ˉ</mo></mover><mo stretchy=\"false\">)</mo><mtext> </mtext><mover accent=\"true\"><mi>z</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\rho_u(z)=(u/\\bar u)\\,\\bar z</annotation></semantics></math>"
+    },
+    {
+      "tex": "0",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math>"
+    },
+    {
+      "tex": "u\\ne0",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>u</mi><mo mathvariant=\"normal\">≠</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">u\\ne0</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\delta\\ne0",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>δ</mi><mo mathvariant=\"normal\">≠</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\delta\\ne0</annotation></semantics></math>"
+    },
+    {
+      "tex": "z\\in\\mathbb C",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>z</mi><mo>∈</mo><mi mathvariant=\"double-struck\">C</mi></mrow><annotation encoding=\"application/x-tex\">z\\in\\mathbb C</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\rho_{\\bar\\omega\\delta}\\circ\\rho_{\\bar\\omega-1}\\circ\\rho_{\\omega-1}\\circ\\rho_{\\delta}(z)=z.",
+      "display": true,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><msub><mi>ρ</mi><mrow><mover accent=\"true\"><mi>ω</mi><mo>ˉ</mo></mover><mi>δ</mi></mrow></msub><mo>∘</mo><msub><mi>ρ</mi><mrow><mover accent=\"true\"><mi>ω</mi><mo>ˉ</mo></mover><mo>−</mo><mn>1</mn></mrow></msub><mo>∘</mo><msub><mi>ρ</mi><mrow><mi>ω</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>∘</mo><msub><mi>ρ</mi><mi>δ</mi></msub><mo stretchy=\"false\">(</mo><mi>z</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>z</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\rho_{\\bar\\omega\\delta}\\circ\\rho_{\\bar\\omega-1}\\circ\\rho_{\\omega-1}\\circ\\rho_{\\delta}(z)=z.</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\delta=1",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>δ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\delta=1</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\omega=e^{2\\pi i/n}",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>ω</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>π</mi><mi>i</mi><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">\\omega=e^{2\\pi i/n}</annotation></semantics></math>"
+    },
+    {
+      "tex": "n\\ge3",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">n\\ge3</annotation></semantics></math>"
+    },
+    {
+      "tex": "r",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>r</mi></mrow><annotation encoding=\"application/x-tex\">r</annotation></semantics></math>"
+    },
+    {
+      "tex": "0<\\theta",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>θ</mi></mrow><annotation encoding=\"application/x-tex\">0&lt;\\theta</annotation></semantics></math>"
+    },
+    {
+      "tex": "2\\theta<\\pi",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mi>θ</mi><mo>&lt;</mo><mi>π</mi></mrow><annotation encoding=\"application/x-tex\">2\\theta&lt;\\pi</annotation></semantics></math>"
+    },
+    {
+      "tex": "0<\\beta<\\pi",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>β</mi><mo>&lt;</mo><mi>π</mi></mrow><annotation encoding=\"application/x-tex\">0&lt;\\beta&lt;\\pi</annotation></semantics></math>"
+    },
+    {
+      "tex": "k",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\beta",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>β</mi></mrow><annotation encoding=\"application/x-tex\">\\beta</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\pi-2\\theta",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>π</mi><mo>−</mo><mn>2</mn><mi>θ</mi></mrow><annotation encoding=\"application/x-tex\">\\pi-2\\theta</annotation></semantics></math>"
+    },
+    {
+      "tex": "k-1",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">k-1</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\pi-\\beta",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>π</mi><mo>−</mo><mi>β</mi></mrow><annotation encoding=\"application/x-tex\">\\pi-\\beta</annotation></semantics></math>"
+    },
+    {
+      "tex": "2\\theta",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mi>θ</mi></mrow><annotation encoding=\"application/x-tex\">2\\theta</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\theta=\\pi/n",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>π</mi><mi mathvariant=\"normal\">/</mi><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">\\theta=\\pi/n</annotation></semantics></math>"
+    },
+    {
+      "tex": "1,\\dots,4",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo separator=\"true\">,</mo><mo>…</mo><mo separator=\"true\">,</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">1,\\dots,4</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\begin{aligned}\\text{A}&:\\ \\beta\\ge2\\theta, & \\text{B}&:\\ \\beta\\le\\pi-2\\theta,\\\\ \\text{C}&:\\ \\beta\\ge\\pi-2\\theta, & \\text{D}&:\\ \\beta\\le2\\theta.\\end{aligned}",
+      "display": true,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mtable rowspacing=\"0.25em\" columnalign=\"right left right left\" columnspacing=\"0em 1em 0em\"><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mtext>A</mtext></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mrow></mrow><mo>:</mo><mtext> </mtext><mi>β</mi><mo>≥</mo><mn>2</mn><mi>θ</mi><mo separator=\"true\">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mtext>B</mtext></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mrow></mrow><mo>:</mo><mtext> </mtext><mi>β</mi><mo>≤</mo><mi>π</mi><mo>−</mo><mn>2</mn><mi>θ</mi><mo separator=\"true\">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mtext>C</mtext></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mrow></mrow><mo>:</mo><mtext> </mtext><mi>β</mi><mo>≥</mo><mi>π</mi><mo>−</mo><mn>2</mn><mi>θ</mi><mo separator=\"true\">,</mo></mrow></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mtext>D</mtext></mstyle></mtd><mtd><mstyle scriptlevel=\"0\" displaystyle=\"true\"><mrow><mrow></mrow><mo>:</mo><mtext> </mtext><mi>β</mi><mo>≤</mo><mn>2</mn><mi>θ</mi><mi mathvariant=\"normal\">.</mi></mrow></mstyle></mtd></mtr></mtable><annotation encoding=\"application/x-tex\">\\begin{aligned}\\text{A}&amp;:\\ \\beta\\ge2\\theta, &amp; \\text{B}&amp;:\\ \\beta\\le\\pi-2\\theta,\\\\ \\text{C}&amp;:\\ \\beta\\ge\\pi-2\\theta, &amp; \\text{D}&amp;:\\ \\beta\\le2\\theta.\\end{aligned}</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\#M-\\#V=\\pm2.",
+      "display": true,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">#</mi><mi>M</mi><mo>−</mo><mi mathvariant=\"normal\">#</mi><mi>V</mi><mo>=</mo><mo>±</mo><mn>2.</mn></mrow><annotation encoding=\"application/x-tex\">\\#M-\\#V=\\pm2.</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\beta=\\pi/2+\\theta",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>β</mi><mo>=</mo><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn><mo>+</mo><mi>θ</mi></mrow><annotation encoding=\"application/x-tex\">\\beta=\\pi/2+\\theta</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\theta\\le\\pi/2",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>θ</mi><mo>≤</mo><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">\\theta\\le\\pi/2</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\delta\\in\\mathbb C",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>δ</mi><mo>∈</mo><mi mathvariant=\"double-struck\">C</mi></mrow><annotation encoding=\"application/x-tex\">\\delta\\in\\mathbb C</annotation></semantics></math>"
+    },
+    {
+      "tex": "r\\in\\mathbb R",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>r</mi><mo>∈</mo><mi mathvariant=\"double-struck\">R</mi></mrow><annotation encoding=\"application/x-tex\">r\\in\\mathbb R</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\omega^k\\delta",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>ω</mi><mi>k</mi></msup><mi>δ</mi></mrow><annotation encoding=\"application/x-tex\">\\omega^k\\delta</annotation></semantics></math>"
+    },
+    {
+      "tex": "|\\delta|",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"normal\">∣</mi><mi>δ</mi><mi mathvariant=\"normal\">∣</mi></mrow><annotation encoding=\"application/x-tex\">|\\delta|</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\operatorname{Im}\\bigl(\\overline{\\omega^k\\delta}\\,(B_{k+1}-B_k)\\bigr)=r\\,\\operatorname{Im}\\bigl(\\bar\\delta(\\omega-1)\\bigr).",
+      "display": true,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">Im</mi><mo>⁡</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mover accent=\"true\"><mrow><msup><mi>ω</mi><mi>k</mi></msup><mi>δ</mi></mrow><mo stretchy=\"true\">‾</mo></mover><mtext> </mtext><mo stretchy=\"false\">(</mo><msub><mi>B</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>B</mi><mi>k</mi></msub><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mo>=</mo><mi>r</mi><mtext> </mtext><mi mathvariant=\"normal\">Im</mi><mo>⁡</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mover accent=\"true\"><mi>δ</mi><mo>ˉ</mo></mover><mo stretchy=\"false\">(</mo><mi>ω</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\operatorname{Im}\\bigl(\\overline{\\omega^k\\delta}\\,(B_{k+1}-B_k)\\bigr)=r\\,\\operatorname{Im}\\bigl(\\bar\\delta(\\omega-1)\\bigr).</annotation></semantics></math>"
+    },
+    {
+      "tex": "r\\operatorname{Im}\\omega=r\\sin(2\\pi/n)",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>r</mi><mi mathvariant=\"normal\">Im</mi><mo>⁡</mo><mi>ω</mi><mo>=</mo><mi>r</mi><mi>sin</mi><mo>⁡</mo><mo stretchy=\"false\">(</mo><mn>2</mn><mi>π</mi><mi mathvariant=\"normal\">/</mi><mi>n</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">r\\operatorname{Im}\\omega=r\\sin(2\\pi/n)</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\delta=-i(\\omega-1)\\bar u",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>δ</mi><mo>=</mo><mo>−</mo><mi>i</mi><mo stretchy=\"false\">(</mo><mi>ω</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mover accent=\"true\"><mi>u</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\delta=-i(\\omega-1)\\bar u</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\bar\\delta(\\omega-1)=i\\,u\\,\\lvert\\omega-1\\rvert^2.",
+      "display": true,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mover accent=\"true\"><mi>δ</mi><mo>ˉ</mo></mover><mo stretchy=\"false\">(</mo><mi>ω</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mi>i</mi><mtext> </mtext><mi>u</mi><mtext> </mtext><mo stretchy=\"false\">∣</mo><mi>ω</mi><mo>−</mo><mn>1</mn><msup><mo stretchy=\"false\">∣</mo><mn>2</mn></msup><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\bar\\delta(\\omega-1)=i\\,u\\,\\lvert\\omega-1\\rvert^2.</annotation></semantics></math>"
+    },
+    {
+      "tex": "u^2=\\omega",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>=</mo><mi>ω</mi></mrow><annotation encoding=\"application/x-tex\">u^2=\\omega</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\lvert u\\rvert=1",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">∣</mo><mi>u</mi><mo stretchy=\"false\">∣</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">\\lvert u\\rvert=1</annotation></semantics></math>"
+    },
+    {
+      "tex": "-i(u^2-1)\\bar u=2\\operatorname{Im}u",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mi>i</mi><mo stretchy=\"false\">(</mo><msup><mi>u</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mover accent=\"true\"><mi>u</mi><mo>ˉ</mo></mover><mo>=</mo><mn>2</mn><mi mathvariant=\"normal\">Im</mi><mo>⁡</mo><mi>u</mi></mrow><annotation encoding=\"application/x-tex\">-i(u^2-1)\\bar u=2\\operatorname{Im}u</annotation></semantics></math>"
+    },
+    {
+      "tex": "n>0",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">n&gt;0</annotation></semantics></math>"
+    },
+    {
+      "tex": "0,\\dots,n-1",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo separator=\"true\">,</mo><mo>…</mo><mo separator=\"true\">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">0,\\dots,n-1</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\neg\\bigl(\\pi-2\\theta<\\beta<2\\theta\\ \\wedge\\ n\\ \\text{odd}\\bigr).",
+      "display": true,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">¬</mi><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">(</mo><mi>π</mi><mo>−</mo><mn>2</mn><mi>θ</mi><mo>&lt;</mo><mi>β</mi><mo>&lt;</mo><mn>2</mn><mi>θ</mi><mtext> </mtext><mo>∧</mo><mtext> </mtext><mi>n</mi><mtext> odd</mtext><mo fence=\"true\" stretchy=\"true\" minsize=\"1.2em\" maxsize=\"1.2em\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\neg\\bigl(\\pi-2\\theta&lt;\\beta&lt;2\\theta\\ \\wedge\\ n\\ \\text{odd}\\bigr).</annotation></semantics></math>"
+    },
+    {
+      "tex": "2\\theta<\\beta<\\pi-2\\theta",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mi>θ</mi><mo>&lt;</mo><mi>β</mi><mo>&lt;</mo><mi>π</mi><mo>−</mo><mn>2</mn><mi>θ</mi></mrow><annotation encoding=\"application/x-tex\">2\\theta&lt;\\beta&lt;\\pi-2\\theta</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\theta\\le\\pi/4",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>θ</mi><mo>≤</mo><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">\\theta\\le\\pi/4</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\theta=\\pi/3",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>θ</mi><mo>=</mo><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">\\theta=\\pi/3</annotation></semantics></math>"
+    },
+    {
+      "tex": "\\pi/3<\\beta<2\\pi/3",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>3</mn><mo>&lt;</mo><mi>β</mi><mo>&lt;</mo><mn>2</mn><mi>π</mi><mi mathvariant=\"normal\">/</mi><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">\\pi/3&lt;\\beta&lt;2\\pi/3</annotation></semantics></math>"
+    },
+    {
+      "tex": "D(a,b,r)=a+r(b-a)",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo separator=\"true\">,</mo><mi>b</mi><mo separator=\"true\">,</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>a</mi><mo>+</mo><mi>r</mi><mo stretchy=\"false\">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">D(a,b,r)=a+r(b-a)</annotation></semantics></math>"
+    },
+    {
+      "tex": "a",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi></mrow><annotation encoding=\"application/x-tex\">a</annotation></semantics></math>"
+    },
+    {
+      "tex": "a\\ne b",
+      "display": false,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi><mo mathvariant=\"normal\">≠</mo><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">a\\ne b</annotation></semantics></math>"
+    },
+    {
+      "tex": "D(a,b,r)=D(b,a,s)\\iff r+s=1.",
+      "display": true,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>D</mi><mo stretchy=\"false\">(</mo><mi>a</mi><mo separator=\"true\">,</mo><mi>b</mi><mo separator=\"true\">,</mo><mi>r</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mi>D</mi><mo stretchy=\"false\">(</mo><mi>b</mi><mo separator=\"true\">,</mo><mi>a</mi><mo separator=\"true\">,</mo><mi>s</mi><mo stretchy=\"false\">)</mo><mtext>  </mtext><mo>⟺</mo><mtext>  </mtext><mi>r</mi><mo>+</mo><mi>s</mi><mo>=</mo><mn>1.</mn></mrow><annotation encoding=\"application/x-tex\">D(a,b,r)=D(b,a,s)\\iff r+s=1.</annotation></semantics></math>"
+    },
+    {
+      "tex": "r(x)=\\tfrac12\\quad\\text{for every cell }x.",
+      "display": true,
+      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>r</mi><mo stretchy=\"false\">(</mo><mi>x</mi><mo stretchy=\"false\">)</mo><mo>=</mo><mstyle scriptlevel=\"0\" displaystyle=\"false\"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mspace width=\"1em\"/><mtext>for every cell </mtext><mi>x</mi><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">r(x)=\\tfrac12\\quad\\text{for every cell }x.</annotation></semantics></math>"
+    },
+    {
       "tex": "\\mathcal N",
       "display": false,
       "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi mathvariant=\"script\">N</mi></mrow><annotation encoding=\"application/x-tex\">\\mathcal N</annotation></semantics></math>"
@@ -727,11 +1012,6 @@
       "tex": "\\exists i,j\\in\\mathbb N,\\quad i<j\\le |L|,\\qquad A_s^i(p)=A_s^j(p).",
       "display": true,
       "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi mathvariant=\"normal\">∃</mi><mi>i</mi><mo separator=\"true\">,</mo><mi>j</mi><mo>∈</mo><mi mathvariant=\"double-struck\">N</mi><mo separator=\"true\">,</mo><mspace width=\"1em\"/><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>≤</mo><mi mathvariant=\"normal\">∣</mi><mi>L</mi><mi mathvariant=\"normal\">∣</mi><mo separator=\"true\">,</mo><mspace width=\"2em\"/><msubsup><mi>A</mi><mi>s</mi><mi>i</mi></msubsup><mo stretchy=\"false\">(</mo><mi>p</mi><mo stretchy=\"false\">)</mo><mo>=</mo><msubsup><mi>A</mi><mi>s</mi><mi>j</mi></msubsup><mo stretchy=\"false\">(</mo><mi>p</mi><mo stretchy=\"false\">)</mo><mi mathvariant=\"normal\">.</mi></mrow><annotation encoding=\"application/x-tex\">\\exists i,j\\in\\mathbb N,\\quad i&lt;j\\le |L|,\\qquad A_s^i(p)=A_s^j(p).</annotation></semantics></math>"
-    },
-    {
-      "tex": "k",
-      "display": false,
-      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math>"
     },
     {
       "tex": "t\\in\\mathbb N",
@@ -1022,11 +1302,6 @@
       "tex": "g",
       "display": false,
       "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>g</mi></mrow><annotation encoding=\"application/x-tex\">g</annotation></semantics></math>"
-    },
-    {
-      "tex": "a",
-      "display": false,
-      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a</mi></mrow><annotation encoding=\"application/x-tex\">a</annotation></semantics></math>"
     },
     {
       "tex": "z",
@@ -2172,11 +2447,6 @@
       "tex": "o",
       "display": false,
       "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>o</mi></mrow><annotation encoding=\"application/x-tex\">o</annotation></semantics></math>"
-    },
-    {
-      "tex": "r",
-      "display": false,
-      "mathml": "<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>r</mi></mrow><annotation encoding=\"application/x-tex\">r</annotation></semantics></math>"
     },
     {
       "tex": "RO",

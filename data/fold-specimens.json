@@ -1,45 +1,489 @@
 {
   "schema_version": 1,
-  "semantics": "Marks are fractions of a unit edge. A division fold sends a mark a to the crossing point 1/(1+a) (far move) or a/(1+a) (near move). A halving fold sends a to a/2; reading a mark from the other end (a to 1 - a) is free.",
+  "semantics": "Marks are fractions of a unit edge. A division fold sends a mark a to the crossing point 1/(1+a) (far move) or a/(1+a) (near move). A halving fold sends a to a/2; reading a mark from the other end (a to 1 - a) is free. Twist specimens: angles are degrees; ratios are fractions of the outer radius; the crease pattern is computed in floating point and checked to 1e-9.",
   "source": {
     "repository": "larsbx/fujimoto-oragami-theory-research",
-    "revision": "4ae07b592d24e3afdff94a2028bc26ae29237980",
-    "ref": "open-questions",
-    "files": ["FujimotoOrigami/TwistOrigami.lean", "FujimotoOrigami/ExactRegime.lean", "FujimotoOrigami/ExactCost.lean", "FujimotoOrigami/BinaryFolds.lean", "FujimotoOrigami/MidpointFolds.lean", "FujimotoOrigami/FoldChain.lean", "FujimotoOrigami/AngleDegrees.lean", "FujimotoOrigami/LineMethodDegrees.lean", "FujimotoOrigami/RectangleMethods.lean", "research/finite-regime.md"]
+    "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
+    "ref": "main",
+    "files": [
+      "FujimotoOrigami/TwistOrigami.lean",
+      "FujimotoOrigami/ExactRegime.lean",
+      "FujimotoOrigami/ExactCost.lean",
+      "FujimotoOrigami/BinaryFolds.lean",
+      "FujimotoOrigami/MidpointFolds.lean",
+      "FujimotoOrigami/FoldChain.lean",
+      "FujimotoOrigami/AngleDegrees.lean",
+      "FujimotoOrigami/LineMethodDegrees.lean",
+      "FujimotoOrigami/RectangleMethods.lean",
+      "research/finite-regime.md",
+      "FujimotoOrigami/Twist.lean",
+      "FujimotoOrigami/TwistFolding.lean",
+      "FujimotoOrigami/TwistGluing.lean",
+      "FujimotoOrigami/TwistTessellation.lean",
+      "research/spectre-fujimoto.md"
+    ]
   },
   "specimens": {
-    "fold-divide": {"marks": ["1/2", "1/4", "3/4"], "points": ["2/3", "4/5", "4/7"]},
-    "fold-tree": {"depth": 4, "target": "3/7", "cf": [2, 3], "folds": 4},
-    "fold-cost": {"target": "5/13", "cf": [2, 1, 1, 2], "chain": ["1", "1/2", "2/3", "3/5", "5/8", "5/13"]},
-    "fold-converge": {"guess": "9/10", "limit": "2/3", "rounds": 3, "ratio": "1/4"},
-    "fold-rates": {"budget": 12, "rounds": [
-      {"name": "thirds", "label": "Fujimoto thirds", "folds": 2, "ratio": "1/4"},
-      {"name": "fifths", "label": "Fujimoto fifths", "folds": 3, "ratio": "3/8"},
-      {"name": "binary", "label": "binary AABB", "folds": 4, "ratio": "1/16"}
-    ], "advantage": 81},
-    "fold-golden": {"steps": 8, "ratios": ["0", "1", "1/2", "2/3", "3/5", "5/8", "8/13", "13/21", "21/34"]},
-    "fold-angles": {"rows": [
-      {"mark": "3/4", "n": 5, "page": 46, "error": "−0.43", "bound": "0.5"},
-      {"mark": "5/8", "n": 6, "page": 46, "error": "−0.96", "bound": "1"},
-      {"mark": "9/16", "n": 7, "page": 46, "error": "+0.70", "bound": "0.75"},
-      {"mark": "1/2", "n": 8, "page": 46, "error": "0.00", "bound": "0"}
-    ]},
-    "fold-atlas": {"rows": [
-      {"polygon": "Pentagon", "how": "side division, p. 46", "n": 5, "error": "−0.43"},
-      {"polygon": "Hexagon", "how": "side division, p. 46", "n": 6, "error": "−0.96"},
-      {"polygon": "Heptagon", "how": "side division, p. 46", "n": 7, "error": "+0.70"},
-      {"polygon": "Octagon", "how": "side division, p. 46", "n": 8, "error": "0.00"},
-      {"polygon": "Pentagon", "how": "22.5° line 5, p. 39", "n": 5, "error": "−0.29"},
-      {"polygon": "Hexagon", "how": "22.5° line 6, p. 39", "n": 6, "error": "0.00"},
-      {"polygon": "Heptagon", "how": "22.5° line 7, p. 39", "n": 7, "error": "+0.37"},
-      {"polygon": "Octagon", "how": "22.5° line 8, p. 43", "n": 8, "error": "0.00"},
-      {"polygon": "Pentagon", "how": "1:√2 sheet, p. 48", "n": 5, "error": "−0.35"},
-      {"polygon": "Heptagon", "how": "2:1 strip, p. 50", "n": 7, "error": "+1.70"},
-      {"polygon": "Nonagon", "how": "1:√2 sheet, p. 50", "n": 9, "error": "+0.10"},
-      {"polygon": "Nonagon", "how": "square, p. 44", "n": 9, "error": "+0.13"},
-      {"polygon": "Decagon", "how": "1:√2 sheet, p. 51", "n": 10, "error": "−0.74"},
-      {"polygon": "11-gon", "how": "2:1 strip, p. 51", "n": 11, "error": "+0.13"}
-    ]},
-    "fold-mixed": {"q": 11, "chain": ["1", "1/2", "1/4", "1/5", "1/10", "1/11"], "moves": ["half", "half", "near", "half", "near"], "division": 10, "checked": 127}
+    "fold-crease": {
+      "width": "3/2",
+      "mark": "1/2",
+      "landings": {
+        "F": [
+          "15/26",
+          "-5/13"
+        ],
+        "B": [
+          "27/50",
+          "18/25"
+        ]
+      },
+      "crossing": [
+        "1",
+        "1/3"
+      ],
+      "base_mark": "2/3"
+    },
+    "fold-divide": {
+      "marks": [
+        "1/2",
+        "1/4",
+        "3/4"
+      ],
+      "points": [
+        "2/3",
+        "4/5",
+        "4/7"
+      ]
+    },
+    "fold-tree": {
+      "depth": 4,
+      "target": "3/7",
+      "cf": [
+        2,
+        3
+      ],
+      "folds": 4
+    },
+    "fold-cost": {
+      "target": "5/13",
+      "cf": [
+        2,
+        1,
+        1,
+        2
+      ],
+      "chain": [
+        "1",
+        "1/2",
+        "2/3",
+        "3/5",
+        "5/8",
+        "5/13"
+      ]
+    },
+    "fold-converge": {
+      "guess": "9/10",
+      "limit": "2/3",
+      "rounds": 3,
+      "ratio": "1/4"
+    },
+    "fold-rates": {
+      "budget": 12,
+      "rounds": [
+        {
+          "name": "thirds",
+          "label": "Fujimoto thirds",
+          "folds": 2,
+          "ratio": "1/4"
+        },
+        {
+          "name": "fifths",
+          "label": "Fujimoto fifths",
+          "folds": 3,
+          "ratio": "3/8"
+        },
+        {
+          "name": "binary",
+          "label": "binary AABB",
+          "folds": 4,
+          "ratio": "1/16"
+        }
+      ],
+      "advantage": 81
+    },
+    "fold-golden": {
+      "steps": 8,
+      "ratios": [
+        "0",
+        "1",
+        "1/2",
+        "2/3",
+        "3/5",
+        "5/8",
+        "8/13",
+        "13/21",
+        "21/34"
+      ]
+    },
+    "fold-angles": {
+      "rows": [
+        {
+          "mark": "3/4",
+          "n": 5,
+          "page": 46,
+          "error": "−0.43",
+          "bound": "0.5"
+        },
+        {
+          "mark": "5/8",
+          "n": 6,
+          "page": 46,
+          "error": "−0.96",
+          "bound": "1"
+        },
+        {
+          "mark": "9/16",
+          "n": 7,
+          "page": 46,
+          "error": "+0.70",
+          "bound": "0.75"
+        },
+        {
+          "mark": "1/2",
+          "n": 8,
+          "page": 46,
+          "error": "0.00",
+          "bound": "0"
+        }
+      ]
+    },
+    "fold-atlas": {
+      "rows": [
+        {
+          "polygon": "Pentagon",
+          "how": "side division, p. 46",
+          "n": 5,
+          "error": "−0.43"
+        },
+        {
+          "polygon": "Hexagon",
+          "how": "side division, p. 46",
+          "n": 6,
+          "error": "−0.96"
+        },
+        {
+          "polygon": "Heptagon",
+          "how": "side division, p. 46",
+          "n": 7,
+          "error": "+0.70"
+        },
+        {
+          "polygon": "Octagon",
+          "how": "side division, p. 46",
+          "n": 8,
+          "error": "0.00"
+        },
+        {
+          "polygon": "Pentagon",
+          "how": "22.5° line 5, p. 39",
+          "n": 5,
+          "error": "−0.29"
+        },
+        {
+          "polygon": "Hexagon",
+          "how": "22.5° line 6, p. 39",
+          "n": 6,
+          "error": "0.00"
+        },
+        {
+          "polygon": "Heptagon",
+          "how": "22.5° line 7, p. 39",
+          "n": 7,
+          "error": "+0.37"
+        },
+        {
+          "polygon": "Octagon",
+          "how": "22.5° line 8, p. 43",
+          "n": 8,
+          "error": "0.00"
+        },
+        {
+          "polygon": "Pentagon",
+          "how": "1:√2 sheet, p. 48",
+          "n": 5,
+          "error": "−0.35"
+        },
+        {
+          "polygon": "Heptagon",
+          "how": "2:1 strip, p. 50",
+          "n": 7,
+          "error": "+1.70"
+        },
+        {
+          "polygon": "Nonagon",
+          "how": "1:√2 sheet, p. 50",
+          "n": 9,
+          "error": "+0.10"
+        },
+        {
+          "polygon": "Nonagon",
+          "how": "square, p. 44",
+          "n": 9,
+          "error": "+0.13"
+        },
+        {
+          "polygon": "Decagon",
+          "how": "1:√2 sheet, p. 51",
+          "n": 10,
+          "error": "−0.74"
+        },
+        {
+          "polygon": "11-gon",
+          "how": "2:1 strip, p. 51",
+          "n": 11,
+          "error": "+0.13"
+        }
+      ]
+    },
+    "fold-mixed": {
+      "q": 11,
+      "chain": [
+        "1",
+        "1/2",
+        "1/4",
+        "1/5",
+        "1/10",
+        "1/11"
+      ],
+      "moves": [
+        "half",
+        "half",
+        "near",
+        "half",
+        "near"
+      ],
+      "division": 10,
+      "checked": 127
+    },
+    "twist-vertex": {
+      "n": 6,
+      "ratio": "1/3",
+      "ratios": [
+        "1/2",
+        "1/4"
+      ],
+      "sectors": [
+        120,
+        120,
+        60,
+        60
+      ],
+      "probe": {
+        "radius": 0.8,
+        "angle": 35
+      },
+      "path": [
+        35,
+        -35,
+        275,
+        205,
+        35
+      ]
+    },
+    "twist-collapse": {
+      "n": 6,
+      "ratios": [
+        "1/3",
+        "1/2",
+        "1/4"
+      ],
+      "order": "A",
+      "mv": "MMVM",
+      "maekawa": 2,
+      "widths": {
+        "1/3": 0.2887,
+        "1/2": 0.433,
+        "1/4": 0.2165
+      }
+    },
+    "twist-layers": {
+      "theta": 30,
+      "cases": [
+        {
+          "beta": 120,
+          "order": "A",
+          "valid": true,
+          "mv": "MMVM"
+        },
+        {
+          "beta": 120,
+          "order": "C",
+          "valid": true,
+          "mv": "VMVV"
+        },
+        {
+          "beta": 120,
+          "order": "D",
+          "valid": false,
+          "crease": "d",
+          "sheet": "pleat k"
+        },
+        {
+          "beta": 90,
+          "order": "C",
+          "valid": false,
+          "crease": "a",
+          "sheet": "pleat k − 1"
+        },
+        {
+          "beta": 90,
+          "order": "B",
+          "valid": true,
+          "mv": "MMMV"
+        },
+        {
+          "beta": 45,
+          "order": "A",
+          "valid": false,
+          "crease": "b",
+          "sheet": "wedge"
+        },
+        {
+          "beta": 45,
+          "order": "D",
+          "valid": true,
+          "mv": "MVVV"
+        }
+      ],
+      "counts": [
+        [
+          30,
+          4
+        ],
+        [
+          60,
+          6
+        ],
+        [
+          90,
+          4
+        ],
+        [
+          120,
+          6
+        ],
+        [
+          150,
+          4
+        ]
+      ]
+    },
+    "twist-zure": {
+      "n": 6,
+      "ratio": "1/4",
+      "phis": [
+        0,
+        10,
+        20,
+        30
+      ],
+      "betas": [
+        90,
+        100,
+        110,
+        120
+      ],
+      "widths": [
+        0.25,
+        0.2462,
+        0.2349,
+        0.2165
+      ]
+    },
+    "twist-gluing": {
+      "triangle": {
+        "n": 3,
+        "beta": 90,
+        "gluable": false,
+        "edges": [
+          "M",
+          "V",
+          "M"
+        ]
+      },
+      "square": {
+        "n": 4,
+        "beta": 90,
+        "gluable": true
+      },
+      "band": [
+        60,
+        120
+      ]
+    },
+    "twist-tessellation": {
+      "frames": [
+        {
+          "ratios": [
+            "1/3",
+            "1/3",
+            null
+          ],
+          "match": [
+            false,
+            null,
+            null
+          ]
+        },
+        {
+          "ratios": [
+            "1/3",
+            "2/3",
+            null
+          ],
+          "match": [
+            true,
+            null,
+            null
+          ]
+        },
+        {
+          "ratios": [
+            "1/3",
+            "2/3",
+            "2/3"
+          ],
+          "match": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "ratios": [
+            "1/3",
+            "2/3",
+            "1/3"
+          ],
+          "match": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "ratios": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "match": [
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    }
   }
 }

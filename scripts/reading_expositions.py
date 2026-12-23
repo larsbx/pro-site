@@ -9,7 +9,8 @@ import theorems as th
 
 ROOT=Path(__file__).resolve().parents[1]
 TRAFFIC_FIGURES={"traffic-tick","traffic-stuck","traffic-blocker","traffic-least","traffic-free"}
-FOLD_FIGURES={"fold-divide","fold-tree","fold-cost","fold-converge","fold-rates","fold-golden","fold-angles","fold-atlas","fold-mixed"}
+FOLD_FIGURES={"fold-crease","fold-divide","fold-tree","fold-cost","fold-converge","fold-rates","fold-golden","fold-angles","fold-atlas","fold-mixed",
+    "twist-vertex","twist-collapse","twist-layers","twist-zure","twist-gluing","twist-tessellation"}
 WAKE_FIGURES={"wake-bulbs","wake-rays","wake-doubling","wake-rotation"}
 FIGURES={"",*TRAFFIC_FIGURES,*FOLD_FIGURES,*WAKE_FIGURES,"fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop","renewal-arithmetic","renewal-witness","renewal-saturation","renewal-ranks","renewal-mass"}
 STATUSES={"reviewed","draft"}
@@ -72,6 +73,8 @@ def table(caption,head,rows):
 def fold_figure(kind):
     """No-script fallback: the specimen's own exact values, which the scene builders and tests check against the kernel."""
     s=fold_specimens()[kind]
+    if kind=="fold-crease":
+        return table("Where each folded corner lands",("Fold","Corner","Lands at"),[("E to B","F","("+", ".join(s["landings"]["F"])+")"),("F to C","B","("+", ".join(s["landings"]["B"])+")"),("through P, square to AB","P = ("+", ".join(s["crossing"])+")",s["base_mark"]+" of AB")]),f'The animation folds a 3 : 2 sheet three times, turning each flap over its crease, and unfolds it to leave creases that mark {s["base_mark"]} of the base.'
     if kind=="fold-divide":
         return table("Crossing point on the base",("Mark a","P = 1/(1 + a)"),list(zip(s["marks"],s["points"]))),"The animation creases E to B and F to C on a 3 : 2 sheet for each mark, then turns a square half a turn to show method II."
     if kind=="fold-tree":
@@ -90,6 +93,19 @@ def fold_figure(kind):
         return table("Signed error of each construction",("Construction","Error (°)"),[(f'{r["polygon"]}, {r["how"]}',"exact" if r["error"]=="0.00" else r["error"]) for r in s["rows"]]),"The animation shows the errors as bars on a ±2° scale, one group of constructions at a time."
     if kind=="fold-mixed":
         return '<p class="exposition-scroll">'+esc(" → ".join(s["chain"]))+'</p>',f'The animation builds 1/{s["q"]} in {len(s["moves"])} halving and division steps, against {s["division"]} by division alone, then compares costs for every 1/q up to 64.'
+    if kind=="twist-vertex":
+        return table("Sectors at an inner corner of the hexagon twist",("Crease pair","Sector","Angle"),[("a to b","pleat k",f'{s["sectors"][0]}°'),("b to c","centre",f'{s["sectors"][1]}°'),("c to d","pleat k − 1",f'{s["sectors"][2]}°'),("d to a","wedge",f'{s["sectors"][3]}°')]),f'The animation draws the hexagon twist with r = {s["ratio"]}, then reflects a test point in the four creases at one inner corner and shows it return; the angles are the same for r = {" and ".join(s["ratios"])}.'
+    if kind=="twist-collapse":
+        return table("Pleat width r · sin 60°",("Ratio r","Width"),[(r,f'{w:.3f}') for r,w in s["widths"].items()]),f'The animation collapses the hexagon twist: order {s["order"]} at every inner corner, assignment {" ".join(s["mv"])}, #M − #V = {s["maekawa"]}.'
+    if kind=="twist-layers":
+        return table("Stackings at one corner of the hexagon (2θ = 60°)",("β","Order","Result"),[(f'{c["beta"]}°',c["order"],"folds flat, "+" ".join(c["mv"]) if c["valid"] else f'crease {c["crease"]} passes through {c["sheet"]}') for c in s["cases"]]),'The animation draws each stacking along the fold line and marks a crease that would pass through a layer, then charts the range of each order.'
+    if kind=="twist-zure":
+        return table("Pleats square to the outer edges, r = "+s["ratio"],("Turn φ","Sector angle β","Width r · cos φ"),[(f'{p}°',f'{b}°',f'{w:.4f}') for p,b,w in zip(s["phis"],s["betas"],s["widths"])]),'The animation turns the centre hexagon until the pleats leave it radially, then collapses the shifted twist and compares it with the basic one.'
+    if kind=="twist-gluing":
+        t=s["triangle"]
+        return table("Gluing round the centre",("Polygon","β","Glues?"),[("triangle",f'{t["beta"]}°',"no"),("square",f'{s["square"]["beta"]}°',"yes")]),f'The animation walks round the triangle twist, where the inner edges must alternate {", ".join(t["edges"])} and fail to close, then charts the failing range {s["band"][0]}° to {s["band"][1]}° for the triangle alone.'
+    if kind=="twist-tessellation":
+        return table("Edge marks between neighbouring twists",("r","s","t","Edges matched"),[(*[x or "–" for x in f["ratios"]],", ".join("yes" if m else "no" for m in f["match"] if m is not None)) for f in s["frames"]]),'The animation places hexagonal twists side by side and compares where their pleats leave each shared edge.'
 WAKE_CONTEXT="data/wake-context.json"
 def wake_context():
     """The wake pictures and ray paths: numerical, rendered by hand, bound here by digest."""
@@ -223,7 +239,8 @@ def upstream_line(e,t):
     if not t.get("lean"):return ""
     u=e["upstream"];base=f'https://github.com/{u["repository"]}/blob/{u["revision"]}/'
     links=" · ".join(f'<a href="{esc(base+r["path"])}#L{r["line"]}"><code>{esc(r["name"])}</code></a>' for r in t["lean"])
-    return f'<p class="upstream-line" data-upstream-lean="true"><strong>Unregistered formalization</strong> (branch {esc(u["ref"])} at {esc(u["revision"][:7])}; not merged upstream or reviewed here): {links}</p>'
+    where=f'upstream main at {esc(u["revision"][:7])}; not yet in this site’s theorem register' if u["ref"]=="main" else f'branch {esc(u["ref"])} at {esc(u["revision"][:7])}; not merged upstream or reviewed here'
+    return f'<p class="upstream-line" data-upstream-lean="true"><strong>Unregistered formalization</strong> ({where}): {links}</p>'
 
 def render(e,bundle,project_path,*,has_updates=False):
     topics=[]
