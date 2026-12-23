@@ -9,6 +9,7 @@ import research_updates as updates
 import tangle_typology
 import isnad_surfaces
 import visuals
+import folding_book
 import build,portfolio_index as idx,theorems as th,research_papers as papers,pedagogy as ped
 from verify_pedagogy import Document
 
@@ -28,7 +29,7 @@ def check(root):
     assert len([n for n in main.nodes if n.tag=="nav"])==1
     by=r.project_data(data)
     plans=ex.load_plans(r.AREAS)
-    expected=[ex.path(e) for e in ex.load()]+[ex.plan_path(x) for x in plans]+[r.route(index,p) for p in sorted(r.ISLAMIC_SCIENCES,key=lambda p:r.reading_title(by,p).casefold())]+[r.route(index,p) for _,names in sorted(r.MATHEMATICS,key=lambda item:item[0].casefold()) for p in sorted(names,key=lambda p:r.reading_title(by,p).casefold())]+[r.route(index,p) for p in sorted(r.PEDAGOGY,key=lambda p:r.reading_title(by,p).casefold())]+[visuals.PATH]
+    expected=[ex.path(e) for e in ex.load()]+[ex.plan_path(x) for x in plans]+[r.route(index,p) for p in sorted(r.ISLAMIC_SCIENCES,key=lambda p:r.reading_title(by,p).casefold())]+[r.route(index,p) for _,names in sorted(r.MATHEMATICS,key=lambda item:item[0].casefold()) for p in sorted(names,key=lambda p:r.reading_title(by,p).casefold())]+[r.route(index,p) for p in sorted(r.PEDAGOGY,key=lambda p:r.reading_title(by,p).casefold())]+[visuals.PATH,folding_book.PATH]
     hrefs=[n.a["href"] for n in main.nodes if n.tag=="a"]
     # Hosted rewrite removes .html; the hierarchy and membership are invariant.
     canonical=lambda u:u.removesuffix(".html").removeprefix("/")
@@ -206,7 +207,23 @@ def check(root):
             descriptions+=len(refs)
     papers.verify_staged(root)
     check_visuals(root,data,index,doc,nodes_with)
+    check_folding(root,doc,nodes_with)
     print(f"Reading workspace verified: {len(expected)} unique contents destinations, {len(all_statements)} exact theorem statements, four distinct live experiments, one PSC paper, {descriptions} inline description references.")
+def check_folding(root,doc,nodes_with):
+    """Every model of the booklet has one page; its steps read in order without the player."""
+    ms=folding_book.models();index=doc(folding_book.PATH)
+    assert sorted(n.a["data-folding-card"] for n in nodes_with(index,"data-folding-card"))==sorted(m["id"] for m in ms)
+    # Booklet pages 2–52 are covered without a gap.
+    assert {p for m in ms for p in m["pages"]}==set(range(2,53))
+    for m in ms:
+        d=doc(folding_book.path(m))
+        assert [n.text() for n in d.nodes if n.tag=="h1"]==[m["title"]]
+        rows=[n for n in d.nodes if "folding-step" in n.classes]
+        assert [n.a["id"] for n in rows]==[f"step-{i}" for i in range(1,len(m["steps"])+1)],m["id"]
+        assert [n.text() for n in d.nodes if "folding-text" in n.classes]==[s["text"] for s in m["steps"]],m["id"]
+        assert len([n for n in d.nodes if "folding-drawn" in n.classes])==folding_book.drawn(m)
+        assert (root/"assets/folding"/(m["id"]+".js")).is_file()
+    assert (root/"assets/folding-3d.js").is_file()
 def check_visuals(root,data,index,doc,nodes_with):
     """One page lists every visual exactly once, and every link on it reaches a real page and anchor."""
     d=doc(visuals.PATH)

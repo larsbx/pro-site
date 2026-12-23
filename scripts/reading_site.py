@@ -20,6 +20,7 @@ import reading_expositions as expositions
 import research_updates
 import tangle_typology
 import visuals
+import folding_book
 
 ROOT=Path(__file__).resolve().parents[1]
 # Deliberately explicit intellectual organization: no repository-category
@@ -88,7 +89,7 @@ def toc(data,index):
         ("formalized-islamic-sciences","Formalized Islamic Sciences",f'<ul>{"".join(row(p) for p in alphabetical(by,ISLAMIC_SCIENCES))}</ul>'),
         ("mathematics","Mathematics",math),
         ("pedagogy","Pedagogy",f'<ul>{"".join(row(p) for p in alphabetical(by,PEDAGOGY))}</ul>'),
-        ("visuals","Visuals",f'<ul><li id="visuals-all">{link(visuals.PATH,"Every experiment, animation and drawing")}</li></ul>'),
+        ("visuals","Visuals",f'<ul><li id="visuals-all">{link(visuals.PATH,"Every experiment, animation and drawing")}</li><li id="visuals-folding">{link(folding_book.PATH,folding_book.TITLE)}</li></ul>'),
     )
     body='<nav id="projects" aria-label="Index">'+''.join(f'<section class="contents-discipline" id="{esc(ident)}"><h1>{esc(title)}</h1>{content}</section>' for ident,title,content in disciplines)+'</nav>'
     return page("Index",body,home=True)
@@ -205,7 +206,7 @@ def experiments(pid,index):
     if pid=="finite-kernels":
         return '<section class="experiments" id="project-visuals"><h2>Experiment</h2><p>'+link("../lab-41.12.html","Prime-field orbit explorer")+'</p></section>'
     if pid=="fujimoto":
-        return '<section class="experiments" id="project-visuals"><h2>Experiments</h2><ul><li>'+link("../demos/guided/fold-lab.html","Fujimoto fold laboratory")+'</li><li>'+link("../demos/guided/mechanical-metamaterials.html","Paper-motif parameter laboratory")+'</li></ul></section>'
+        return '<section class="experiments" id="project-visuals"><h2>Experiments</h2><ul><li>'+link("../demos/guided/fold-lab.html","Fujimoto fold laboratory")+'</li><li>'+link("../demos/guided/mechanical-metamaterials.html","Paper-motif parameter laboratory")+'</li><li>'+link("../"+folding_book.PATH,folding_book.TITLE)+'</li></ul></section>'
     return ""
 
 def subject(data,index,pid,bundle):
@@ -327,6 +328,7 @@ def write_pages(data,index,pages,public):
         write("records/"+e["id"]+".html",content)
     write("workspace.html",workspace_alias(data,index))
     write(visuals.PATH,page("Visuals",visuals.render(data,index),extra_css=("reading-labs.css","visuals.css")))
+    folding_book.write(write,page)
     write("metadata.html",redirect_page("Contents","index.html"))
     write("glossary.html",glossary(data,index));write("normalization.html",normalization(data,index))
     for _,_,e in idx.entries(index):

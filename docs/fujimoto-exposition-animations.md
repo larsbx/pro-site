@@ -121,7 +121,8 @@ labels follow the corners and marks.
 | file | role |
 | --- | --- |
 | `scripts/fold3d-geometry.mjs` | pure: clipping a sheet at a crease, rigid turn about it (lands on the mirror image at 180°), spin, covered marks, timed transitions between states |
-| `scripts/fold-3d.js` | the three.js stage: procedural paper and mat textures, lighting, camera framing, labels |
+| `scripts/fold3d-paper.mjs` | procedural paper and mat textures, shared with the [folding workbook](folding-workbook.md) |
+| `scripts/fold-3d.js` | the three.js stage: lighting, camera framing, labels |
 | `scripts/build_fold3d.mjs` | bundles it with three.js (already a site dependency) into the classic script `assets/fold-3d.js` via rolldown; deterministic, loads from file://, no external requests |
 | `scripts/fold-scenes.mjs` | each paper scene carries `three.states`, one per drawn frame, built from the same exact values; `step` is its Play interval |
 

@@ -14,3 +14,4 @@ dist/
 .torus-review/
 .torus-bundle-*/
 review/
+src/generated/folding.json

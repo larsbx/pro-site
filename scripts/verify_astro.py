@@ -44,6 +44,9 @@ check(DIST/"normalization.html",0)
 check(DIST/"workspace.html",0)
 check(DIST/"metadata.html",0)
 for e in json.loads((ROOT/"data/expositions.json").read_text())["entries"]:check(DIST/"expositions"/(e["id"]+".html"),0)
+import folding_book
+check(DIST/"folding.html",0)
+for m in folding_book.models():check(DIST/folding_book.path(m),0)
 reading="contents-main" in (DIST/"index.html").read_text()
 for a in index["areas"]:
     for c in a["categories"]:
