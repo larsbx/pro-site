@@ -3320,7 +3320,7 @@
       "kind": "obligation",
       "project": "finite-kernels",
       "repository": "larsbx/finite-math-kernels",
-      "scope": "A finite computed fact is not a proof of the consumer's theorem. A search cap is not a negative result; consumers must identify and justify their theorem adapters.",
+      "scope": "A finite computed fact is not a proof of the consumer's theorem. A search cap is not a negative result; consumers must identify and justify their theorem adapters. The Stepanov experiment certifies bounds for the stated curves, primes and fields only. It assumes the rationality of the zeta function, adds nothing to Weil's theorem and bears on no statement about the Riemann zeta function.",
       "sources": [
         {
           "blob_sha": "13261457320d6b741843c1a563bc73005d8862d3",
@@ -3339,6 +3339,24 @@
           "note": "Finite task, roles, exact μ/λ computation and limits.",
           "revision": "1848ecc80c7095451b8e7d2a789818df3807be3a",
           "url": "https://github.com/larsbx/finite-math-kernels/blob/1848ecc80c7095451b8e7d2a789818df3807be3a/docs/polyglot-orbit-census-design.md"
+        },
+        {
+          "blob_sha": "e32c1725f761e375bb77f43e54adf8fc99e2f6ce",
+          "id": "stepanov-readme-1218",
+          "kind": "source",
+          "label": "Stepanov experiment: method, tiers and large-field runs",
+          "note": "Derivation, verification predicate, both tiers and the recorded runs up to q = 117,649.",
+          "revision": "8ffbc19ab0c27642e8c038f9afbb758c2d5d0768",
+          "url": "https://github.com/larsbx/finite-math-kernels/blob/8ffbc19ab0c27642e8c038f9afbb758c2d5d0768/experiments/stepanov_toy/README.md"
+        },
+        {
+          "blob_sha": "3a8d7f7fb01b75346b05175ac1accacb5bf14214",
+          "id": "stepanov-results-1218",
+          "kind": "source",
+          "label": "Stepanov experiment: generated results",
+          "note": "Certificates, amplification and theorem-tier tables written by report.py.",
+          "revision": "8ffbc19ab0c27642e8c038f9afbb758c2d5d0768",
+          "url": "https://github.com/larsbx/finite-math-kernels/blob/8ffbc19ab0c27642e8c038f9afbb758c2d5d0768/experiments/stepanov_toy/results.md"
         }
       ],
       "statement": "Improve reusable, source-bound certificate interfaces and formal correspondence before widening their accepted scope.",

@@ -1969,9 +1969,44 @@
             "ci",
             "polyglot"
           ]
+        },
+        {
+          "kind": "certificate",
+          "title": "Stepanov certificates over finite fields",
+          "text": "An experiment outside the tested packages computes Stepanov's auxiliary polynomial for curves y² = f(x) over 𝔽_q. It solves the vanishing conditions modulo p, takes the kernel element R of least degree and checks exactly in 𝔽_p[x] that V^M divides R, where V is the product of x − a over the points being counted. Each verified R bounds the number of points, and so the trace, over that field. Combined with powers q = pⁿ, these bounds exclude every trace that would put a Frobenius root off the circle of radius √p for y² = x³ + x + 1 at p = 3 to 17, without counting points over 𝔽_p.",
+          "sources": [
+            "stepanov-readme-1218",
+            "stepanov-results-1218"
+          ]
+        },
+        {
+          "kind": "certificate",
+          "title": "Genus two at p = 3 without Stepanov's lemma",
+          "text": "For y² = x⁵ + 2x⁴ + 1 at p = 3, computed and verified certificates up to q = 6561 exclude every integer L-polynomial that obeys the certified bounds for n ≤ 2 but violates the Riemann hypothesis. The last pair, (±1, −3), falls at q = 6561, where |s₈| = 607 exceeds the certified U₈ = 444; that certificate has 216,348 unknowns. This tier assumes the rationality of the zeta function but not Stepanov's lemma.",
+          "sources": [
+            "stepanov-readme-1218"
+          ]
+        },
+        {
+          "kind": "open",
+          "title": "Where the computed certificates stop",
+          "text": "For the same curve at p = 5 and 7, computed certificates leave 4 and 48 candidates. Runs at q = 15,625, 16,807, 78,125 and 117,649, each taking about an hour and 8.7 gigabytes per certificate, excluded two more at p = 7 and none at p = 5. At p = 5 the remaining candidates first fall at n = 9 and 13 even under the best bound the parameter count allows. With Stepanov's lemma assumed, the parameter count alone is conclusive for every curve and prime listed, up to genus 3.",
+          "sources": [
+            "stepanov-readme-1218"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Hosted checks at the Stepanov review head",
+          "text": "The CI, Frontier polyglot and Julia oracle workflows passed at the reviewed head. The Stepanov experiment is not part of these workflows; its 53 tests are run by hand.",
+          "sources": [
+            "ci-1218",
+            "polyglot-1218",
+            "julia-1218"
+          ]
         }
       ],
-      "boundary": "A finite computed fact is not a proof of the consumer's theorem. A search cap is not a negative result; consumers must identify and justify their theorem adapters.",
+      "boundary": "A finite computed fact is not a proof of the consumer's theorem. A search cap is not a negative result; consumers must identify and justify their theorem adapters. The Stepanov experiment certifies bounds for the stated curves, primes and fields only. It assumes the rationality of the zeta function, adds nothing to Weil's theorem and bears on no statement about the Riemann zeta function.",
       "next": "Improve reusable, source-bound certificate interfaces and formal correspondence before widening their accepted scope.",
       "stack": [
         "Mojo",
@@ -2015,6 +2050,51 @@
           "revision": "1848ecc80c7095451b8e7d2a789818df3807be3a",
           "state": "success",
           "note": "Named push workflow at inspected main."
+        },
+        {
+          "id": "stepanov-readme-1218",
+          "label": "Stepanov experiment: method, tiers and large-field runs",
+          "kind": "source",
+          "url": "https://github.com/larsbx/finite-math-kernels/blob/8ffbc19ab0c27642e8c038f9afbb758c2d5d0768/experiments/stepanov_toy/README.md",
+          "revision": "8ffbc19ab0c27642e8c038f9afbb758c2d5d0768",
+          "note": "Derivation, verification predicate, both tiers and the recorded runs up to q = 117,649.",
+          "blob_sha": "e32c1725f761e375bb77f43e54adf8fc99e2f6ce"
+        },
+        {
+          "id": "stepanov-results-1218",
+          "label": "Stepanov experiment: generated results",
+          "kind": "source",
+          "url": "https://github.com/larsbx/finite-math-kernels/blob/8ffbc19ab0c27642e8c038f9afbb758c2d5d0768/experiments/stepanov_toy/results.md",
+          "revision": "8ffbc19ab0c27642e8c038f9afbb758c2d5d0768",
+          "note": "Certificates, amplification and theorem-tier tables written by report.py.",
+          "blob_sha": "3a8d7f7fb01b75346b05175ac1accacb5bf14214"
+        },
+        {
+          "id": "ci-1218",
+          "label": "CI at reviewed head",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/finite-math-kernels/actions/runs/50226458325",
+          "revision": "8ffbc19ab0c27642e8c038f9afbb758c2d5d0768",
+          "state": "success",
+          "note": "Named push workflow; does not run the Stepanov experiment."
+        },
+        {
+          "id": "polyglot-1218",
+          "label": "Frontier polyglot at reviewed head",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/finite-math-kernels/actions/runs/50226458221",
+          "revision": "8ffbc19ab0c27642e8c038f9afbb758c2d5d0768",
+          "state": "success",
+          "note": "Named push workflow; does not run the Stepanov experiment."
+        },
+        {
+          "id": "julia-1218",
+          "label": "Julia oracle parallel gate at reviewed head",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/finite-math-kernels/actions/runs/50226458350",
+          "revision": "8ffbc19ab0c27642e8c038f9afbb758c2d5d0768",
+          "state": "success",
+          "note": "Named push workflow; does not run the Stepanov experiment."
         }
       ],
       "demos": [
