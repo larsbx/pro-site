@@ -22,6 +22,11 @@ npm run build
 npm run preview
 ```
 
+`overrides` in `package.json` moves `css-what` and `domutils` to patched releases
+that `svgo` and `vite-prerender-plugin` do not accept yet, with the `css-select`
+and `node-html-parser` versions that work with them. Remove an override once its
+parent package allows the patched version.
+
 For deployment to Sites, build the Worker artifact with `node scripts/build_blog_worker.mjs` after the static checks. The reading renderer lives in `scripts/reading_site.py`; run `python3 scripts/verify_reading_site.py dist` before packaging. The catalogue and pinned theorem source data remain authoritative.
 
 ## Update the content and rebuild
