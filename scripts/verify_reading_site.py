@@ -232,7 +232,12 @@ def check_folding(root,doc,nodes_with):
     # The fold-test sheets are the committed ones, linked from the index and from exactly the models they test.
     for target in folding_book.SHEETS.values():assert (root/target).read_bytes()==(folding_book.ROOT/"docs/folding-validation"/Path(target).name).read_bytes(),target
     links=lambda d,prefix:[n.a["href"] for n in d.nodes if n.tag=="a" and n.a.get("href","").endswith(".pdf")]==[prefix+t for t in folding_book.SHEETS.values()]
-    assert links(index,"") and {m["id"] for m in ms if links(doc(folding_book.path(m)),"../")}==set(folding_book.TESTED)
+    checks=doc(folding_book.CHECKS_PATH);warned={m["id"] for m in ms if m.get("caution")}
+    # Every state whose creases disagree has a warning on its page, and the checks page lists each drawn state once.
+    assert warned=={r["model"] for r in folding_book.CHECKED["rows"] if r["class"]=="conflict"}=={m["id"] for m in ms if any("folding-caution" in n.classes for n in doc(folding_book.path(m)).nodes)}
+    # The hosted copy writes the same links from the root and without .html.
+    assert sorted(n.a["href"].rsplit("/",1)[-1].replace(".html","") for n in checks.nodes if n.tag=="a" and "#step-" in n.a.get("href",""))==sorted(f'{r["model"]}#step-{r["step"]}' for r in folding_book.CHECKED["rows"])
+    assert links(checks,"../") and links(index,"") and {m["id"] for m in ms if links(doc(folding_book.path(m)),"../")}==set(folding_book.TESTED)
 def check_visuals(root,data,index,doc,nodes_with):
     """One page lists every visual exactly once, and every link on it reaches a real page and anchor."""
     d=doc(visuals.PATH)

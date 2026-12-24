@@ -11,7 +11,7 @@ const at=name=>new URL('../../../docs/folding-validation/'+name,import.meta.url)
 const seen=(r,obs)=>{const hits=obs.flatMap(o=>o.model===r.model&&o.round!=='C'?(o.steps||[]).filter(s=>s.step===r.step&&s.outcome!=='not tried').map(s=>`${s.outcome} (${o.round}, ${o.date})`):[]);return hits.length?hits.join('; '):'not folded';};
 const cell=v=>String(v).replace(/\|/g,'\\|');
 const table=(head,rows)=>[head,head.map(()=>'---'),...rows].map(r=>`| ${r.map(cell).join(' | ')} |`).join('\n');
-function markdown(rows,checks,obs){
+function markdown(rows,checks){
   const t=tally(rows),ends=tally(rows.filter(r=>r.final)),byModel=Map.groupBy(rows,r=>r.model);
   return `# The ${rows.length} drawn states
 
@@ -34,13 +34,13 @@ ${table(['check','method','claim','result'],checks.map(c=>[`\`${c.id}\``,c.metho
 
 ## States
 
-${[...byModel.values()].map(g=>`### ${g[0].title}\n\n${table(['step','shows','class','checks and notes','ask the folder','physical'],g.map(r=>[r.step+(r.final?' (final)':''),r.shows,CLASSES[r.class][0],[r.checks.map(c=>`\`${c}\``).join(', '),r.base?`base: step ${r.base}`:'',r.note||''].filter(Boolean).join('. ')||'none',r.ask,seen(r,obs)]))}`).join('\n\n')}
+${[...byModel.values()].map(g=>`### ${g[0].title}\n\n${table(['step','shows','class','checks and notes','ask the folder','physical'],g.map(r=>[r.step+(r.final?' (final)':''),r.shows,CLASSES[r.class][0],[r.checks.map(c=>`\`${c}\``).join(', '),r.base?`base: step ${r.base}`:'',r.note||''].filter(Boolean).join('. ')||'none',r.ask,r.physical]))}`).join('\n\n')}
 `;
 }
 export function files(observations=OBS){
   const bad=checkObservations(observations);if(bad.length)throw Error(bad.join('\n'));
-  const rows=inventory(),checks=results(),failed=checks.filter(c=>!c.ok);if(failed.length)throw Error(failed.map(c=>`${c.id}: ${c.detail}`).join('\n'));
-  return {'inventory.json':JSON.stringify({states:rows.length,tally:tally(rows),tested:SHEETS.map(s=>s.model),checks,rows},null,1)+'\n','inventory.md':markdown(rows,checks,observations.observations)};
+  const obs=observations.observations,rows=inventory().map(r=>({...r,physical:seen(r,obs)})),checks=results(),failed=checks.filter(c=>!c.ok);if(failed.length)throw Error(failed.map(c=>`${c.id}: ${c.detail}`).join('\n'));
+  return {'inventory.json':JSON.stringify({states:rows.length,tally:tally(rows),tested:SHEETS.map(s=>s.model),observations:obs.length,classes:Object.fromEntries(Object.entries(CLASSES).map(([k,[name,meaning]])=>[k,{name,meaning}])),checks,rows},null,1)+'\n','inventory.md':markdown(rows,checks)};
 }
 export const stale=()=>Object.entries(files()).filter(([n,text])=>{try{return readFileSync(at(n),'utf8')!==text;}catch{return true;}}).map(([n])=>n);
 if(process.argv[1]===fileURLToPath(import.meta.url)){

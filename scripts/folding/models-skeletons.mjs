@@ -96,7 +96,8 @@ export const tetrahedron=program({id:'concave-tetrahedron',title:'Regular tetrah
 
 export const cube=program({id:'concave-cube',title:'Cube with concave sides',jp:'じょうご型正６面体',pages:[40],group:'solids',paper:'Exactly 1 : √2',
   intro:'Twelve edges, each joined to the centre by a triangle. The six faces are square funnels. The proportion 1 : √2 must be exact here.',
-  check:'From the centre of a cube to a corner is √3/2 of the edge, so each triangle has sides √3 : √3 : 2.'},s=>{
+  check:'From the centre of a cube to a corner is √3/2 of the edge, so each triangle has sides √3 : √3 : 2.',
+  caution:'The creases shown in step 8 cannot carry all twelve edges of the cube once each: they make three unbroken runs of four edges, and a cube needs at least four runs. Expect to add or move creases before step 11.'},s=>{
   const W=sqrt(2),r=W/2,k=[[-r,-.5],[r,-.5],[r,.5],[-r,.5]],O=[0,0],B=[r,0],C=[r,.5],A=[0,.5],Q=[r/2,.25],lab=(p,t,off)=>({p,t,off}),L=[lab(A,'A',[-8,-3]),lab(O,'O',[-8,12]),lab(B,'B',[9,12]),lab(C,'C',[9,-3])];
   s.start(k,'Take a sheet with sides exactly 1 : √2, white side up.',{white:true})
    .fold([[0,-.5],[0,.5]],[-r,0],'Fold it in half.')

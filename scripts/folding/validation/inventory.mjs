@@ -5,7 +5,7 @@ import {models} from '../models.mjs';
 import {results,recheck} from './checks.mjs';
 
 export const CLASSES={
-  derived:['Now computed','The page shows a drawing. A crease pattern in this folder now produces the state from the sheet.'],
+  derived:['Now computed','The page shows a drawing. A crease pattern made for this check produces the state from the sheet.'],
   strained:['Between two states','Exact: no unstretched state exists here. The picture shows a movement in which paper must bend, so it can only be approximate.'],
   conflict:['Creases disagree','Exact: the creases printed just before do not lead to this state.'],
   base:['Computed base, drawn finish','The state underneath is computed and rechecked. The finishing folds are given in words only, so the final shape is a drawing.'],

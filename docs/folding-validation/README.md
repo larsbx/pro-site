@@ -139,6 +139,8 @@ node --test tests/folding-validation.test.mjs
 ```
 
 The test fails when the inventory or the PDFs are older than the source. The site
-build copies the committed PDFs to `assets/folding/`. The site's owner decided on
+build copies the committed PDFs to `assets/folding/` and renders `inventory.json` as
+`folding/checks.html`. The three disputed models carry a warning (`caution` in their
+program). The site's owner decided on
 24 December 2026 that instructions for whole booklet models may be published; the
 review of the workbook had left that open.

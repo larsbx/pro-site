@@ -17,6 +17,29 @@
   "gepetto",
   "six-pointed-star"
  ],
+ "observations": 0,
+ "classes": {
+  "derived": {
+   "name": "Now computed",
+   "meaning": "The page shows a drawing. A crease pattern made for this check produces the state from the sheet."
+  },
+  "strained": {
+   "name": "Between two states",
+   "meaning": "Exact: no unstretched state exists here. The picture shows a movement in which paper must bend, so it can only be approximate."
+  },
+  "conflict": {
+   "name": "Creases disagree",
+   "meaning": "Exact: the creases printed just before do not lead to this state."
+  },
+  "base": {
+   "name": "Computed base, drawn finish",
+   "meaning": "The state underneath is computed and rechecked. The finishing folds are given in words only, so the final shape is a drawing."
+  },
+  "figure": {
+   "name": "Figure only",
+   "meaning": "No crease data leads here. Nothing about the shape has been computed."
+  }
+ },
  "checks": [
   {
    "id": "wrap-4",
@@ -356,7 +379,8 @@
     "twist-5-1-4"
    ],
    "base": 16,
-   "ask": "Do the five loose corners fold outwards flat, and do they frame a pentagon?"
+   "ask": "Do the five loose corners fold outwards flat, and do they frame a pentagon?",
+   "physical": "not folded"
   },
   {
    "model": "star",
@@ -372,7 +396,8 @@
     "twist-5-1-4"
    ],
    "base": 16,
-   "ask": "Do the five loose corners fold outwards flat, and do they frame a pentagon?"
+   "ask": "Do the five loose corners fold outwards flat, and do they frame a pentagon?",
+   "physical": "not folded"
   },
   {
    "model": "star",
@@ -388,7 +413,8 @@
     "twist-5-1-4"
    ],
    "base": 16,
-   "ask": "Do the five loose corners fold outwards flat, and do they frame a pentagon?"
+   "ask": "Do the five loose corners fold outwards flat, and do they frame a pentagon?",
+   "physical": "not folded"
   },
   {
    "model": "basic-forms",
@@ -404,7 +430,8 @@
     "twist-6-1-2"
    ],
    "base": 2,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "basic-forms",
@@ -420,7 +447,8 @@
     "twist-6-1-3"
    ],
    "base": 5,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "basic-forms",
@@ -436,7 +464,8 @@
     "twist-6-1-2-shifted"
    ],
    "base": 8,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "basic-forms",
@@ -452,7 +481,8 @@
     "twist-6-3-8-shifted"
    ],
    "base": 11,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "basic-forms",
@@ -468,7 +498,8 @@
     "twist-6-1-4"
    ],
    "base": 14,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "basic-forms",
@@ -484,7 +515,8 @@
     "twist-6-1-4-shifted"
    ],
    "base": 17,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "other-polygons",
@@ -500,7 +532,8 @@
     "twist-3-1-4-shifted"
    ],
    "base": 3,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "other-polygons",
@@ -516,7 +549,8 @@
     "twist-4-1-4-shifted"
    ],
    "base": 7,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "other-polygons",
@@ -532,7 +566,8 @@
     "twist-5-1-4-shifted"
    ],
    "base": 11,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "other-polygons",
@@ -547,7 +582,8 @@
    "checks": [],
    "base": 15,
    "note": "The seven-sided twist is checked numerically only; its corners need cube roots.",
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "petals",
@@ -563,7 +599,8 @@
     "twist-6-1-2"
    ],
    "base": 11,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "petals",
@@ -579,7 +616,8 @@
     "twist-6-1-2"
    ],
    "base": 11,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "pinwheel",
@@ -595,7 +633,8 @@
     "twist-6-1-2"
    ],
    "base": 11,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "pinwheel",
@@ -611,7 +650,8 @@
     "twist-6-1-2"
    ],
    "base": 11,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "narcissus",
@@ -627,7 +667,8 @@
     "twist-6-1-3"
    ],
    "base": 11,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "narcissus",
@@ -643,7 +684,8 @@
     "twist-6-1-3"
    ],
    "base": 11,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "zinnia",
@@ -659,7 +701,8 @@
     "twist-6-1-4-shifted"
    ],
    "base": 12,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "zinnia",
@@ -675,7 +718,8 @@
     "twist-6-1-4-shifted"
    ],
    "base": 12,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "zinnia",
@@ -691,7 +735,8 @@
     "twist-6-1-4-shifted"
    ],
    "base": 12,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "zinnia",
@@ -707,7 +752,8 @@
     "twist-6-1-4-shifted"
    ],
    "base": 12,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "zinnia",
@@ -723,7 +769,8 @@
     "twist-6-1-4-shifted"
    ],
    "base": 12,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "dahlia",
@@ -739,7 +786,8 @@
     "twist-6-1-4-shifted"
    ],
    "base": 12,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "dahlia",
@@ -755,7 +803,8 @@
     "twist-6-1-4-shifted"
    ],
    "base": 12,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "dahlia",
@@ -771,7 +820,8 @@
     "twist-6-1-4-shifted"
    ],
    "base": 12,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "dahlia",
@@ -787,7 +837,8 @@
     "twist-6-1-4-shifted"
    ],
    "base": 12,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "dahlia",
@@ -803,7 +854,8 @@
     "twist-6-1-4-shifted"
    ],
    "base": 12,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "dahlia",
@@ -819,7 +871,8 @@
     "twist-6-1-4-shifted"
    ],
    "base": 12,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "decoration-belt",
@@ -835,7 +888,8 @@
     "twist-6-1-2"
    ],
    "note": "Each head is a checked twist. How the strip folds between two heads is not computed.",
-   "ask": "Does the strip between two heads fold narrow without a crease that is not shown?"
+   "ask": "Does the strip between two heads fold narrow without a crease that is not shown?",
+   "physical": "not folded"
   },
   {
    "model": "decoration-belt",
@@ -851,7 +905,8 @@
     "twist-6-1-2"
    ],
    "note": "Each head is a checked twist. How the strip folds between two heads is not computed.",
-   "ask": "Does the strip between two heads fold narrow without a crease that is not shown?"
+   "ask": "Does the strip between two heads fold narrow without a crease that is not shown?",
+   "physical": "not folded"
   },
   {
    "model": "arrowhead",
@@ -867,7 +922,8 @@
     "arrowhead-pleats"
    ],
    "note": "The three small twists stop inside the hexagon: their pleats are not carried to the edge.",
-   "ask": "Can the three twists close together? Where do their pleats run out?"
+   "ask": "Can the three twists close together? Where do their pleats run out?",
+   "physical": "not folded"
   },
   {
    "model": "arrowhead",
@@ -883,7 +939,8 @@
     "arrowhead-pleats"
    ],
    "note": "The three small twists stop inside the hexagon: their pleats are not carried to the edge.",
-   "ask": "Can the three twists close together? Where do their pleats run out?"
+   "ask": "Can the three twists close together? Where do their pleats run out?",
+   "physical": "not folded"
   },
   {
    "model": "arrowhead",
@@ -899,7 +956,8 @@
     "arrowhead-pleats"
    ],
    "note": "The three small twists stop inside the hexagon: their pleats are not carried to the edge.",
-   "ask": "Can the three twists close together? Where do their pleats run out?"
+   "ask": "Can the three twists close together? Where do their pleats run out?",
+   "physical": "not folded"
   },
   {
    "model": "leaf-amaranth",
@@ -915,7 +973,8 @@
     "twist-6-1-6"
    ],
    "base": 7,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "leaf-amaranth",
@@ -931,7 +990,8 @@
     "twist-6-1-6"
    ],
    "base": 7,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "leaf-amaranth",
@@ -947,7 +1007,8 @@
     "twist-6-1-6"
    ],
    "base": 7,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "leaf-amaranth",
@@ -963,7 +1024,8 @@
     "twist-6-1-6"
    ],
    "base": 7,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "leaf-amaranth",
@@ -979,7 +1041,8 @@
     "twist-6-1-6"
    ],
    "base": 7,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "leaf-amaranth",
@@ -995,7 +1058,8 @@
     "twist-6-1-6"
    ],
    "base": 7,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "ribbon",
@@ -1011,7 +1075,8 @@
     "free-ribbon"
    ],
    "note": "The creases just made fold flat only with other hands, and then into a different shape.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "ribbon",
@@ -1027,7 +1092,8 @@
     "free-ribbon"
    ],
    "note": "The creases just made fold flat only with other hands, and then into a different shape.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "ribbon",
@@ -1043,7 +1109,8 @@
     "free-ribbon"
    ],
    "note": "The creases just made fold flat only with other hands, and then into a different shape.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "ribbon",
@@ -1059,7 +1126,8 @@
     "free-ribbon"
    ],
    "note": "The creases just made fold flat only with other hands, and then into a different shape.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "ribbon",
@@ -1075,7 +1143,8 @@
     "free-ribbon"
    ],
    "note": "The creases just made fold flat only with other hands, and then into a different shape.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "ribbon",
@@ -1091,7 +1160,8 @@
     "twist-6-1-3-shifted"
    ],
    "base": 13,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1107,7 +1177,8 @@
    "class": "figure",
    "checks": [],
    "note": "Reverse folds and sinks on the stem; each would need its own crease pattern.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1123,7 +1194,8 @@
    "class": "figure",
    "checks": [],
    "note": "Reverse folds and sinks on the stem; each would need its own crease pattern.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1139,7 +1211,8 @@
    "class": "figure",
    "checks": [],
    "note": "Reverse folds and sinks on the stem; each would need its own crease pattern.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1155,7 +1228,8 @@
    "class": "figure",
    "checks": [],
    "note": "Reverse folds and sinks on the stem; each would need its own crease pattern.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1171,7 +1245,8 @@
    "class": "figure",
    "checks": [],
    "note": "Reverse folds and sinks on the stem; each would need its own crease pattern.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1187,7 +1262,8 @@
    "class": "figure",
    "checks": [],
    "note": "Reverse folds and sinks on the stem; each would need its own crease pattern.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1203,7 +1279,8 @@
    "class": "figure",
    "checks": [],
    "note": "Reverse folds and sinks on the stem; each would need its own crease pattern.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1221,7 +1298,8 @@
     "twist-6-1-4"
    ],
    "base": 24,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1239,7 +1317,8 @@
     "twist-6-1-4"
    ],
    "base": 24,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1257,7 +1336,8 @@
     "twist-6-1-4"
    ],
    "base": 24,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1275,7 +1355,8 @@
     "twist-6-1-4"
    ],
    "base": 24,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1293,7 +1374,8 @@
     "twist-6-1-4"
    ],
    "base": 24,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1311,7 +1393,8 @@
     "twist-6-1-4"
    ],
    "base": 24,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1329,7 +1412,8 @@
     "twist-6-1-4"
    ],
    "base": 24,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1347,7 +1431,8 @@
     "twist-6-1-4"
    ],
    "base": 24,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1365,7 +1450,8 @@
     "twist-6-1-4"
    ],
    "base": 24,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1383,7 +1469,8 @@
     "twist-6-1-4"
    ],
    "base": 24,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1401,7 +1488,8 @@
     "twist-6-1-4"
    ],
    "base": 24,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1419,7 +1507,8 @@
     "twist-6-1-4"
    ],
    "base": 24,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1437,7 +1526,8 @@
     "twist-6-1-4"
    ],
    "base": 24,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "rose-medallion",
@@ -1455,7 +1545,8 @@
     "twist-6-1-4"
    ],
    "base": 24,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "stem-and-leaves",
@@ -1471,7 +1562,8 @@
     "leaves-alone"
    ],
    "note": "The strengthened creases do not fold flat by themselves; the step does not say which older creases join in.",
-   "ask": "Which grid creases did you have to use besides the strengthened ones?"
+   "ask": "Which grid creases did you have to use besides the strengthened ones?",
+   "physical": "not folded"
   },
   {
    "model": "stem-and-leaves",
@@ -1487,7 +1579,8 @@
     "leaves-alone"
    ],
    "note": "The strengthened creases do not fold flat by themselves; the step does not say which older creases join in.",
-   "ask": "Which grid creases did you have to use besides the strengthened ones?"
+   "ask": "Which grid creases did you have to use besides the strengthened ones?",
+   "physical": "not folded"
   },
   {
    "model": "stem-and-leaves",
@@ -1503,7 +1596,8 @@
     "leaves-alone"
    ],
    "note": "The strengthened creases do not fold flat by themselves; the step does not say which older creases join in.",
-   "ask": "Which grid creases did you have to use besides the strengthened ones?"
+   "ask": "Which grid creases did you have to use besides the strengthened ones?",
+   "physical": "not folded"
   },
   {
    "model": "stem-and-leaves",
@@ -1519,7 +1613,8 @@
     "leaves-alone"
    ],
    "note": "The strengthened creases do not fold flat by themselves; the step does not say which older creases join in.",
-   "ask": "Which grid creases did you have to use besides the strengthened ones?"
+   "ask": "Which grid creases did you have to use besides the strengthened ones?",
+   "physical": "not folded"
   },
   {
    "model": "pudding-and-plate",
@@ -1535,7 +1630,8 @@
     "twist-8-1-2"
    ],
    "base": 11,
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "pudding-and-plate",
@@ -1550,7 +1646,8 @@
    "checks": [],
    "base": 11,
    "note": "Curved paper. Fujimoto’s point is that the finished surface has no creases.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "pudding-and-plate",
@@ -1565,7 +1662,8 @@
    "checks": [],
    "base": 11,
    "note": "Curved paper. Fujimoto’s point is that the finished surface has no creases.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "sakura",
@@ -1583,7 +1681,8 @@
    ],
    "base": 9,
    "note": "The base uses 0.618 for the golden ratio.",
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "sakura",
@@ -1601,7 +1700,8 @@
    ],
    "base": 9,
    "note": "The base uses 0.618 for the golden ratio.",
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "sakura",
@@ -1619,7 +1719,8 @@
    ],
    "base": 9,
    "note": "The base uses 0.618 for the golden ratio.",
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "sweet-bowl",
@@ -1632,7 +1733,8 @@
    "shows": "Detail.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "sweet-bowl",
@@ -1645,7 +1747,8 @@
    "shows": "Fold the fin over and tuck its tip behind the next side.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "sweet-bowl",
@@ -1658,7 +1761,8 @@
    "shows": "Work round the floor.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "sweet-bowl",
@@ -1671,7 +1775,8 @@
    "shows": "Finished.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "box",
@@ -1687,7 +1792,8 @@
     "tube-4"
    ],
    "base": 11,
-   "ask": "Where does the paper bend or buckle while you turn it?"
+   "ask": "Where does the paper bend or buckle while you turn it?",
+   "physical": "not folded"
   },
   {
    "model": "hexagonal-box",
@@ -1703,7 +1809,8 @@
     "tube-6"
    ],
    "base": 12,
-   "ask": "Where does the paper bend or buckle while you turn it?"
+   "ask": "Where does the paper bend or buckle while you turn it?",
+   "physical": "not folded"
   },
   {
    "model": "coffee-cup",
@@ -1719,7 +1826,8 @@
     "tube-6"
    ],
    "base": 10,
-   "ask": "Where does the paper bend or buckle while you turn it?"
+   "ask": "Where does the paper bend or buckle while you turn it?",
+   "physical": "not folded"
   },
   {
    "model": "coffee-cup",
@@ -1736,7 +1844,8 @@
    ],
    "base": 12,
    "note": "The cup is computed; the handle and the foot are drawn.",
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "cup-with-large-base",
@@ -1752,7 +1861,8 @@
     "tube-6"
    ],
    "base": 7,
-   "ask": "Where does the paper bend or buckle while you turn it?"
+   "ask": "Where does the paper bend or buckle while you turn it?",
+   "physical": "not folded"
   },
   {
    "model": "cup-with-large-base",
@@ -1767,7 +1877,8 @@
    "checks": [],
    "base": 7,
    "note": "The spread foot and the pleated rim are drawn.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "cup-with-large-base",
@@ -1781,7 +1892,8 @@
    "class": "figure",
    "checks": [],
    "note": "The spread foot and the pleated rim are drawn.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "cup-with-large-base",
@@ -1795,7 +1907,8 @@
    "class": "figure",
    "checks": [],
    "note": "The spread foot and the pleated rim are drawn.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "apple",
@@ -1808,7 +1921,8 @@
    "shows": "Fold the teeth one by one.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "apple",
@@ -1821,7 +1935,8 @@
    "shows": "Bend the sheet round so that the teeth meet in the middle.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "apple",
@@ -1834,7 +1949,8 @@
    "shows": "Leave the last tooth standing.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "apple",
@@ -1847,7 +1963,8 @@
    "shows": "Close the tube and press the top into a hollow.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "apple",
@@ -1860,7 +1977,8 @@
    "shows": "Turn upside down.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "apple",
@@ -1873,7 +1991,8 @@
    "shows": "Turn back and round out the sides with a finger.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "grapes",
@@ -1891,7 +2010,8 @@
    ],
    "base": 14,
    "note": "Part of the computed berry.",
-   "ask": "Which row did you fold behind, and does the sixth column slide into the other end?"
+   "ask": "Which row did you fold behind, and does the sixth column slide into the other end?",
+   "physical": "not folded"
   },
   {
    "model": "grapes",
@@ -1905,7 +2025,8 @@
    "class": "figure",
    "checks": [],
    "base": 14,
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "grapes",
@@ -1923,7 +2044,8 @@
    ],
    "base": 14,
    "note": "Part of the computed berry.",
-   "ask": "Which row did you fold behind, and does the sixth column slide into the other end?"
+   "ask": "Which row did you fold behind, and does the sixth column slide into the other end?",
+   "physical": "not folded"
   },
   {
    "model": "grapes",
@@ -1941,7 +2063,8 @@
    ],
    "base": 14,
    "note": "Part of the computed berry.",
-   "ask": "Which row did you fold behind, and does the sixth column slide into the other end?"
+   "ask": "Which row did you fold behind, and does the sixth column slide into the other end?",
+   "physical": "not folded"
   },
   {
    "model": "grapes",
@@ -1959,7 +2082,8 @@
    ],
    "base": 14,
    "note": "The small tab X that plugs into the stalk is not included.",
-   "ask": "Does the berry close with five triangles round the middle?"
+   "ask": "Does the berry close with five triangles round the middle?",
+   "physical": "not folded"
   },
   {
    "model": "grapes",
@@ -1974,7 +2098,8 @@
    "checks": [],
    "base": 22,
    "note": "A knotted strip.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "grapes",
@@ -1989,7 +2114,8 @@
    "checks": [],
    "base": 22,
    "note": "A knotted strip.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "grapes",
@@ -2006,7 +2132,8 @@
    ],
    "base": 22,
    "note": "Each berry is computed; how the bunch hangs is drawn.",
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "solids-on-a-plane",
@@ -2019,7 +2146,8 @@
    "shows": "Bring the four sides of one cross down.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "solids-on-a-plane",
@@ -2032,7 +2160,8 @@
    "shows": "Work across the sheet.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "solids-on-a-plane",
@@ -2045,7 +2174,8 @@
    "shows": "Close the three pleats round a triangle.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "solids-on-a-plane",
@@ -2058,7 +2188,8 @@
    "shows": "Repeat over the sheet.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "oil-tank",
@@ -2071,7 +2202,8 @@
    "shows": "Stand the walls up and twist the pleats round the foot.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "oil-tank",
@@ -2084,7 +2216,8 @@
    "shows": "Low tank.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "oil-tank",
@@ -2097,7 +2230,8 @@
    "shows": "Twist as before.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "oil-tank",
@@ -2110,7 +2244,8 @@
    "shows": "Pull the middle of the lid up to a point.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "oil-tank",
@@ -2123,7 +2258,8 @@
    "shows": "Or push the lid down into the tank.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "garden-stones",
@@ -2136,7 +2272,8 @@
    "shows": "Collapse the pattern from the middle outwards.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "garden-stones",
@@ -2149,7 +2286,8 @@
    "shows": "Push every stone up from below.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "tumbling-triangles",
@@ -2164,7 +2302,8 @@
    "checks": [],
    "base": 7,
    "note": "The solids are regular tetrahedra, but no map from the strip to the chain is given.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "tumbling-triangles",
@@ -2179,7 +2318,8 @@
    "checks": [],
    "base": 7,
    "note": "The solids are regular tetrahedra, but no map from the strip to the chain is given.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "tumbling-triangles",
@@ -2194,7 +2334,8 @@
    "checks": [],
    "base": 7,
    "note": "The solids are regular tetrahedra, but no map from the strip to the chain is given.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "tumbling-triangles",
@@ -2209,7 +2350,8 @@
    "checks": [],
    "base": 7,
    "note": "The solids are regular tetrahedra, but no map from the strip to the chain is given.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "tumbling-triangles",
@@ -2224,7 +2366,8 @@
    "checks": [],
    "base": 7,
    "note": "The solids are regular tetrahedra, but no map from the strip to the chain is given.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "rotation",
@@ -2240,7 +2383,8 @@
     "free-rotation"
    ],
    "note": "The creases just made fold flat only with other hands, and then into a different shape.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "rotation",
@@ -2256,7 +2400,8 @@
     "free-rotation"
    ],
    "note": "The creases just made fold flat only with other hands, and then into a different shape.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "rotation",
@@ -2272,7 +2417,8 @@
     "free-rotation"
    ],
    "note": "The creases just made fold flat only with other hands, and then into a different shape.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "concave-tetrahedron",
@@ -2286,7 +2432,8 @@
    "shows": "The packet looks like a bird with two raised wings.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "concave-tetrahedron",
@@ -2300,7 +2447,8 @@
    "shows": "Open G so that G and G′ move apart.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "concave-tetrahedron",
@@ -2317,7 +2465,8 @@
     "tetrahedron-closed"
    ],
    "note": "The closed form with its last edge open.",
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "concave-tetrahedron",
@@ -2335,7 +2484,8 @@
     "tetrahedron-flaps"
    ],
    "note": "The drawing leaves out four small flaps.",
-   "ask": "What becomes of the four narrow triangles at the middles of the sides?"
+   "ask": "What becomes of the four narrow triangles at the middles of the sides?",
+   "physical": "not folded"
   },
   {
    "model": "concave-cube",
@@ -2350,7 +2500,8 @@
    "checks": [
     "cube-creases"
    ],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "concave-cube",
@@ -2366,7 +2517,8 @@
     "cube-edges",
     "cube-creases"
    ],
-   "ask": "Do all twelve edges appear? Which edge is missing or doubled?"
+   "ask": "Do all twelve edges appear? Which edge is missing or doubled?",
+   "physical": "not folded"
   },
   {
    "model": "skeleton-complex-4",
@@ -2379,7 +2531,8 @@
    "shows": "Hold the paper on both sides and bend it round.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "skeleton-complex-4",
@@ -2392,7 +2545,8 @@
    "shows": "Go on bending until the two side edges overlap.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "skeleton-complex-4",
@@ -2405,7 +2559,8 @@
    "shows": "Slide the edges together.",
    "class": "figure",
    "checks": [],
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "skeletons",
@@ -2420,7 +2575,8 @@
    "checks": [],
    "base": 5,
    "note": "The skeleton of step 5 is computed; what stands on it is drawn.",
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "skeletons",
@@ -2435,7 +2591,8 @@
    "checks": [],
    "base": 5,
    "note": "The skeleton of step 5 is computed; what stands on it is drawn.",
-   "ask": "Which finishing folds did you make, and does the result look like the picture?"
+   "ask": "Which finishing folds did you make, and does the result look like the picture?",
+   "physical": "not folded"
   },
   {
    "model": "pinocchio",
@@ -2450,7 +2607,8 @@
    "checks": [
     "pinocchio-fits"
    ],
-   "ask": "Can the corner be drawn out for the cap once the five sides are folded in?"
+   "ask": "Can the corner be drawn out for the cap once the five sides are folded in?",
+   "physical": "not folded"
   },
   {
    "model": "pinocchio",
@@ -2464,7 +2622,8 @@
    "class": "figure",
    "checks": [],
    "note": "The five pleats of step 7 have no measured position.",
-   "ask": "Where does each pleat start, and how wide is it?"
+   "ask": "Where does each pleat start, and how wide is it?",
+   "physical": "not folded"
   },
   {
    "model": "pinocchio",
@@ -2478,7 +2637,8 @@
    "class": "figure",
    "checks": [],
    "note": "The five pleats of step 7 have no measured position.",
-   "ask": "Where does each pleat start, and how wide is it?"
+   "ask": "Where does each pleat start, and how wide is it?",
+   "physical": "not folded"
   },
   {
    "model": "pinocchio",
@@ -2492,7 +2652,8 @@
    "class": "figure",
    "checks": [],
    "note": "The five pleats of step 7 have no measured position.",
-   "ask": "Where does each pleat start, and how wide is it?"
+   "ask": "Where does each pleat start, and how wide is it?",
+   "physical": "not folded"
   },
   {
    "model": "pinocchio",
@@ -2506,7 +2667,8 @@
    "class": "figure",
    "checks": [],
    "note": "The five pleats of step 7 have no measured position.",
-   "ask": "Where does each pleat start, and how wide is it?"
+   "ask": "Where does each pleat start, and how wide is it?",
+   "physical": "not folded"
   },
   {
    "model": "pinocchio",
@@ -2520,7 +2682,8 @@
    "class": "figure",
    "checks": [],
    "note": "The five pleats of step 7 have no measured position.",
-   "ask": "Where does each pleat start, and how wide is it?"
+   "ask": "Where does each pleat start, and how wide is it?",
+   "physical": "not folded"
   },
   {
    "model": "pinocchio",
@@ -2534,7 +2697,8 @@
    "class": "figure",
    "checks": [],
    "note": "The five pleats of step 7 have no measured position.",
-   "ask": "Where does each pleat start, and how wide is it?"
+   "ask": "Where does each pleat start, and how wide is it?",
+   "physical": "not folded"
   },
   {
    "model": "pinocchio",
@@ -2548,7 +2712,8 @@
    "class": "figure",
    "checks": [],
    "note": "The five pleats of step 7 have no measured position.",
-   "ask": "Where does each pleat start, and how wide is it?"
+   "ask": "Where does each pleat start, and how wide is it?",
+   "physical": "not folded"
   },
   {
    "model": "fang-of-shark",
@@ -2564,7 +2729,8 @@
     "fang-rolled"
    ],
    "base": 6,
-   "ask": "Does the paper match the computed state?"
+   "ask": "Does the paper match the computed state?",
+   "physical": "not folded"
   },
   {
    "model": "fang-of-shark",
@@ -2580,7 +2746,8 @@
     "tube-6"
    ],
    "base": 6,
-   "ask": "Where does the paper bend or buckle while you turn it?"
+   "ask": "Where does the paper bend or buckle while you turn it?",
+   "physical": "not folded"
   },
   {
    "model": "fang-of-shark",
@@ -2596,7 +2763,8 @@
     "fang-closed"
    ],
    "base": 6,
-   "ask": "Does the band snap flat, and does the tooth stand up?"
+   "ask": "Does the band snap flat, and does the tooth stand up?",
+   "physical": "not folded"
   },
   {
    "model": "empty-can",
@@ -2612,7 +2780,8 @@
     "tube-6"
    ],
    "base": 8,
-   "ask": "Where does the paper bend or buckle while you turn it?"
+   "ask": "Where does the paper bend or buckle while you turn it?",
+   "physical": "not folded"
   },
   {
    "model": "gepetto",
@@ -2625,7 +2794,8 @@
    "shows": "Lift the centre square.",
    "class": "figure",
    "checks": [],
-   "ask": "Do the four sides hang from the centre square without extra folds?"
+   "ask": "Do the four sides hang from the centre square without extra folds?",
+   "physical": "not folded"
   },
   {
    "model": "gepetto",
@@ -2642,7 +2812,8 @@
     "gepetto-control"
    ],
    "note": "The control pattern folds flat, but it is our construction and not the booklet’s.",
-   "ask": "Which of the four pleats lies on top? Did one change hands?"
+   "ask": "Which of the four pleats lies on top? Did one change hands?",
+   "physical": "not folded"
   },
   {
    "model": "gepetto",
@@ -2656,7 +2827,8 @@
    "class": "figure",
    "checks": [],
    "note": "These steps start from the disputed twist of step 10.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "gepetto",
@@ -2670,7 +2842,8 @@
    "class": "figure",
    "checks": [],
    "note": "These steps start from the disputed twist of step 10.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "vase",
@@ -2684,7 +2857,8 @@
    "class": "figure",
    "checks": [],
    "base": 18,
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "vase",
@@ -2698,7 +2872,8 @@
    "class": "figure",
    "checks": [],
    "base": 18,
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "six-pointed-star",
@@ -2715,7 +2890,8 @@
     "star-hands"
    ],
    "base": 7,
-   "ask": "Which creases did you add, and which ones changed from mountain to valley?"
+   "ask": "Which creases did you add, and which ones changed from mountain to valley?",
+   "physical": "not folded"
   },
   {
    "model": "six-pointed-star",
@@ -2730,7 +2906,8 @@
    "checks": [],
    "base": 7,
    "note": "These steps start from the collapse of step 8.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   },
   {
    "model": "six-pointed-star",
@@ -2745,7 +2922,8 @@
    "checks": [],
    "base": 7,
    "note": "These steps start from the collapse of step 8.",
-   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?"
+   "ask": "Does the paper reach the shape in the picture without a fold the text does not mention?",
+   "physical": "not folded"
   }
  ]
 }

@@ -133,7 +133,8 @@ export const can=program({id:'empty-can',title:'An empty can',jp:'AN EMPTY CAN',
 });
 
 export const gepetto=program({id:'gepetto',title:'Gepetto',jp:'Gepetto',pages:[50],group:'puzzles',paper:'One square',credit:'By Shuzo Fujimoto. '+SHOW,
-  intro:'Pinocchio’s maker, from a square twist in the middle of a prepared sheet. One flap becomes the head, two become the arms, and the rest is the long coat.'},s=>{
+  intro:'Pinocchio’s maker, from a square twist in the middle of a prepared sheet. One flap becomes the head, two become the arms, and the rest is the long coat.',
+  caution:'With the mountains and valleys shown in step 8, the small square E cannot be twisted flat in step 10: each of its four pleats would have to lie over the next, all the way round. At least one crease has to change.'},s=>{
   const h=2,sq=[[-h,0],[0,-h],[h,0],[0,h]];
   s.start(sq,'Take a square, corner up.')
    .folds([[[[-1,-2],[-1,2]],[-h,0]],[[[1,-2],[1,2]],[h,0]]],'Fold the left and right corners to the centre.')
@@ -185,7 +186,8 @@ export const vase=program({id:'vase',title:'Vase',jp:'花びん',pages:[51],grou
 });
 
 export const star=program({id:'six-pointed-star',title:'Six-pointed star',jp:'星 (Fujimoto’s 6-pointed star)',pages:[52],group:'puzzles',paper:'One square',credit:'© S. Fujimoto, 1983. The booklet reprints an English page whose drawings were copied from his sketches.',
-  intro:'A square is trimmed to a rhombus of two equilateral triangles by folding. Collapsed and interlocked, it gives a solid star.'},s=>{
+  intro:'A square is trimmed to a rhombus of two equilateral triangles by folding. Collapsed and interlocked, it gives a solid star.',
+  caution:'The creases of step 7 cannot collapse as drawn in step 8. They also need an older crease, such as the long diagonal of step 5, and some mountains and valleys have to change.'},s=>{
   const q=sqrt(2),t=q/R3,sq=[[-q,0],[0,-q],[q,0],[0,q]],P=[-q,0],Q=[q,0],U=[0,t],V=[0,-t];
   s.start(sq,'Take a square, corner up.')
    .folds([[[P,U],[-.7,.65]],[[P,V],[-.7,-.65]]],'Fold two edges towards the horizontal diagonal so that the angle at the left corner becomes 60°. (Figure 1.)')
