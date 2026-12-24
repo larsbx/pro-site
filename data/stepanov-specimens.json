@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "semantics": "Curves y² = f(x) over the integers modulo a prime p; f is a coefficient list, constant term first. A trace a gives the power sums s₁ = a, s₂ = a² − 2p, sₙ = a sₙ₋₁ − p sₙ₋₂. In genus 2, c = (c₁, c₂) gives L(T) = 1 + c₁T + c₂T² + pc₁T³ + p²T⁴ and s lists Σαᵢⁿ for n = 1, 2, …. Every value except the bounds is exact and recomputed by the scene builder and the tests. The bounds Uₙ are cited from the source and not recomputed: certified bounds on |sₙ| from verified Stepanov certificates over the field with pⁿ elements.",
+  "source": {
+    "repository": "larsbx/finite-math-kernels",
+    "revision": "8ffbc19ab0c27642e8c038f9afbb758c2d5d0768",
+    "files": [
+      "experiments/stepanov_toy/README.md",
+      "experiments/stepanov_toy/results.md"
+    ]
+  },
+  "specimens": {
+    "stepanov-count": {
+      "p": 5,
+      "f": [1, 1, 0, 1],
+      "values": [1, 3, 1, 1, 4],
+      "squares": [1, 4],
+      "points": 9
+    },
+    "stepanov-circle": {
+      "p": 5,
+      "trace": -3,
+      "candidates": [5, -5]
+    },
+    "stepanov-amplify": {
+      "p": 5,
+      "candidate": 5,
+      "trace": -3,
+      "bounds": [5, 20, 26],
+      "s_candidate": [5, 15, 50],
+      "s_trace": [-3, -1, 18]
+    },
+    "stepanov-genus2": {
+      "p": 3,
+      "f": [1, 0, 0, 0, 2, 1],
+      "c": [1, -3],
+      "s": [-1, 7, -19, 7, -76, 91, -169, 607],
+      "bounds": {"7": 262, "8": 444}
+    }
+  }
+}

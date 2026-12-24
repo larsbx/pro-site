@@ -12,7 +12,8 @@ TRAFFIC_FIGURES={"traffic-tick","traffic-stuck","traffic-blocker","traffic-least
 FOLD_FIGURES={"fold-crease","fold-divide","fold-tree","fold-cost","fold-converge","fold-rates","fold-golden","fold-angles","fold-atlas","fold-mixed",
     "twist-vertex","twist-collapse","twist-layers","twist-zure","twist-gluing","twist-tessellation"}
 WAKE_FIGURES={"wake-bulbs","wake-rays","wake-doubling","wake-rotation"}
-FIGURES={"",*TRAFFIC_FIGURES,*FOLD_FIGURES,*WAKE_FIGURES,"fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop","renewal-arithmetic","renewal-witness","renewal-saturation","renewal-ranks","renewal-mass"}
+STEPANOV_FIGURES={"stepanov-count","stepanov-circle","stepanov-amplify","stepanov-genus2"}
+FIGURES={"",*TRAFFIC_FIGURES,*FOLD_FIGURES,*WAKE_FIGURES,*STEPANOV_FIGURES,"fibonacci","matrix","eigenvalues","language","tiling","frequency","residues","balanced","overlap","graph","defect","fibre","loop","renewal-arithmetic","renewal-witness","renewal-saturation","renewal-ranks","renewal-mass"}
 STATUSES={"reviewed","draft"}
 DRAFT_NOTE="Every worked example is computed exactly and tested, but the text has not yet passed the human review of mathematical fidelity and teaching quality; statements and evidence remain on the linked research page."
 def esc(x):return html.escape(str(x),quote=True)
@@ -141,9 +142,30 @@ def wake_figure(kind):
         order=sorted(orbit);place={v:i for i,v in enumerate(order)}
         rows=[(f"{v}/{den}",str(place[v]),f"{2*v%den}/{den}",str(place[2*v%den])) for v in order]
         return table("Circular order and doubling",("Angle","Place","Doubled","Place"),rows),"Each doubling moves every angle three places along: a rotation by 3/7. The animation highlights the closest pair, 41/127 and 42/127, and repeats the count for the 1/3 bulb."
+def stepanov_figure(kind):
+    """No-script fallback: the specimen's exact values, which the scene builder and both test suites recompute."""
+    s=json.loads((ROOT/"data/stepanov-specimens.json").read_text())["specimens"][kind]
+    sign=lambda n:str(n).replace("-","−")
+    if kind=="stepanov-count":
+        sq=set(s["squares"])
+        rows=[(x,v,"yes" if v in sq else "no",2 if v in sq else 0) for x,v in enumerate(s["values"])]
+        return table("y² = x³ + x + 1 modulo 5",("x","x³ + x + 1 mod 5","Nonzero square?","Points"),rows),f'With the point at infinity, {s["points"]} points, so a₅ = 6 − {s["points"]} = {sign(s["p"]+1-s["points"])}. The animation marks the points column by column.'
+    if kind=="stepanov-circle":
+        p=s["p"]
+        rows=[(sign(a),sign(a*a-4*p),"conjugate, on the circle" if a*a<4*p else "real, one outside") for a in (s["trace"],*s["candidates"])]
+        return table(f"Roots of x² − ax + {p}",("a","a² − 20","Roots"),rows),f"The animation draws the circle of radius √{p} and places the roots for each a."
+    if kind=="stepanov-amplify":
+        p=s["p"]
+        rows=[(i+1,p**(i+1),u,sign(c),sign(t)) for i,(u,c,t) in enumerate(zip(s["bounds"],s["s_candidate"],s["s_trace"]))]
+        return table("Power sums against the certified bounds",("n","q","Uₙ",f'sₙ for a = {s["candidate"]}',f'sₙ for a = {sign(s["trace"])}'),rows),f'|s₃| = {s["s_candidate"][2]} exceeds U₃ = {s["bounds"][2]}, so a = {s["candidate"]} is ruled out at n = 3. The animation adds one field at a time.'
+    if kind=="stepanov-genus2":
+        rows=[(n,sign(v),s["bounds"].get(str(n),"—")) for n,v in enumerate(s["s"],1)]
+        return table("Candidate (1, −3) at p = 3",("n","sₙ","Certified Uₙ"),rows),f'|s₈| = {s["s"][7]} exceeds U₈ = {s["bounds"]["8"]}, so the candidate is ruled out at q = 6561. The animation plots |sₙ| on a logarithmic scale.'
 def figure(kind):
     body=caption=""
-    if kind in WAKE_FIGURES:
+    if kind in STEPANOV_FIGURES:
+        body,caption=stepanov_figure(kind)
+    elif kind in WAKE_FIGURES:
         body,caption=wake_figure(kind)
     elif kind in FOLD_FIGURES:
         body,caption=fold_figure(kind)

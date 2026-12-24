@@ -107,12 +107,16 @@ full exposition review gate.
 - **Why compute the Mandelbrot set exactly? (draft exposition)**: the
   motivation for the finite Mandelbrot research. Its polynomial facts are
   recomputed exactly by `tests/test_finite_mandelbrot_exposition.py`.
-- **Counting points: the Riemann hypothesis over a finite field (draft
+- **Counting points: the Riemann hypothesis over a finite field (reviewed
   exposition)**: the motivation for the Stepanov experiment in
-  finite-math-kernels (record 21.12). Its point counts, power sums and
-  root-location checks are recomputed in integer arithmetic by
-  `tests/test_stepanov_exposition.py`; its bounds and run costs are cited from
-  the pinned upstream README, not recomputed.
+  finite-math-kernels (record 21.12), with four stepped figures (the nine
+  points modulo 5, the roots against the circle of radius √5, amplification
+  over 𝔽₁₂₅, a genus-two candidate meeting its certificate). Their exact
+  values live in `data/stepanov-specimens.json`; `scripts/stepanov-scenes.mjs`
+  refuses the file if any differs from its own recomputation, and
+  `tests/stepanov.test.mjs` and `tests/test_stepanov_exposition.py` recompute
+  them again. The bounds Uₙ and run costs are cited from the pinned upstream
+  README, not recomputed.
 
 - **Folding workbook** (`folding.html`): every model of Fujimoto's booklet
   *Twist Origami 2* (1983), one page each, with written steps, redrawn diagrams
