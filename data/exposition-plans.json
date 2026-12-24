@@ -259,7 +259,7 @@
       "title": "Finite certificates and how to trust them",
       "reader": "A reader of any programme here who wants to know what a certificate, a replay or a Lean declaration does and does not establish.",
       "point": "A finite result is trustworthy when an independent checker can replay its certificate, and it transfers beyond the finite case only through an explicit lifting argument.",
-      "builds_on": [],
+      "builds_on": ["stepanov"],
       "sections": [
         {
           "id": "normalization",
@@ -272,6 +272,13 @@
           "id": "oracles",
           "question": "What separates a canonical computation from an independent reference oracle?",
           "example": "Compute one prime-field orbit with the kernel and replay it with a separate checker.",
+          "projects": ["finite-kernels"],
+          "theorems": []
+        },
+        {
+          "id": "tiers",
+          "question": "When does a computed certificate settle a case that counting unknowns against equations cannot?",
+          "example": "For the genus-two candidate (1, −3) at q = 6561, compare the verified polynomial's bound U₈ = 444 and the parameter count's U₈ = 732 with |s₈| = 607.",
           "projects": ["finite-kernels"],
           "theorems": []
         },
