@@ -16,6 +16,7 @@ import {trafficScenes} from './traffic-scenes.mjs';
 import {loadSpecimens as loadFolds} from './fold-model.mjs';
 import {foldScenes} from './fold-scenes.mjs';
 import {loadWake,wakeScenes} from './wake-scenes.mjs';
+import {loadSpecimens as loadStepanov,stepanovScenes} from './stepanov-scenes.mjs';
 const scenes={};
 for(const [filename,key] of groups){
   const source=readFileSync(resolve(root,'assets',filename),'utf8');
@@ -37,6 +38,7 @@ const generated={
   traffic:trafficScenes(loadSpecimens(root)),
   fold:foldScenes(loadFolds(root)),
   wake:wakeScenes(loadWake(root)),
+  stepanov:stepanovScenes(loadStepanov(root)),
 };
 for(const [group,set] of Object.entries(generated))for(const [id,scene] of Object.entries(set)){
   if(id in scenes||!scene.title||!scene.help||scene.frames.length<3||scene.frames.length>12)throw Error('Invalid '+group+' scene '+id);
