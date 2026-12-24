@@ -33,5 +33,11 @@
 .folding-card svg{display:block;width:100%;height:auto;background:var(--soft);border-radius:4px;margin-bottom:.4rem}
 .folding-name{font-weight:600;line-height:1.3}
 .folding-meta{display:block;font-size:.84rem;color:var(--reading-muted)}
+/* What has been checked. */
+.folding-caution{border-left:3px solid #b32d14;background:var(--soft);padding:.7rem 1rem;max-width:46rem}
+.folding-prose table td:last-child{text-align:left;white-space:normal}.folding-prose th{text-align:left}
+.folding-states summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+.folding-method{display:block;font-size:.88rem;color:var(--reading-muted)}
+@media(max-width:640px){.folding-prose td,.folding-prose th{white-space:normal}}
 @media(max-width:640px){.folding-steps{grid-template-columns:1fr}.folding-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.folding-steps{grid-template-columns:1fr 1fr}.folding-step{break-inside:avoid}}

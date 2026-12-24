@@ -6,6 +6,7 @@ import subprocess
 import sys
 import build,portfolio_index as idx
 import atlas_gallery
+import folding_book
 import research_papers
 import reading_site
 import visuals
@@ -29,6 +30,8 @@ pages.mkdir(parents=True);public.mkdir(parents=True)
 isnad_surfaces.verify(ROOT)
 # Run the folding programs: page text and diagrams, one player script per model, and their paper view.
 subprocess.run(["node",str(ROOT/"scripts/folding/build.mjs"),str(ROOT/"src/generated/folding.json"),str(public/"assets")],cwd=ROOT,check=True)
+# The printable fold tests, committed as PDF.
+folding_book.stage(public)
 reading_site.write_pages(data,index,pages,public)
 # Only the known public-facing assets, no vendor, workspace or private data.
 for dir in ("assets","data","demos"):
