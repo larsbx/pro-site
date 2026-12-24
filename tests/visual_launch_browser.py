@@ -9,6 +9,7 @@ ROOT=Path(__file__).resolve().parents[1]
 EXPOSITIONS=json.loads((ROOT/"data/expositions.json").read_text())["entries"]
 PSC_TOPICS=len(next(e for e in EXPOSITIONS if e["id"]=="psc")["topics"])
 DRAFTS=sum(e["status"]=="draft" for e in EXPOSITIONS)
+REVIEWED=sum(e["status"]=="reviewed" for e in EXPOSITIONS)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
     def handle(self):
@@ -64,7 +65,7 @@ def run():
                         expect(a.locator('.atlas-inspector')).to_contain_text('563/1365')
                         expect(page.locator('[data-atlas-snapshot]')).to_have_count(29)
                 page.goto(base)
-                expect(page.locator('#expositions > ul > li:not(.exposition-outline):not(.exposition-draft)')).to_have_count(1)
+                expect(page.locator('#expositions > ul > li:not(.exposition-outline):not(.exposition-draft)')).to_have_count(REVIEWED)
                 expect(page.locator('#expositions > ul > li.exposition-draft .outline-status')).to_have_text(['draft']*DRAFTS)
                 page.locator('#exposition-psc > a').click()
                 expect(page.locator('h1')).to_have_text('Pisot substitutions: from words to spectrum')
@@ -100,10 +101,12 @@ def run():
                     expect(page.locator('#project-updates')).to_be_visible()
                     expect(page.locator('[data-research-update]')).to_have_count(count)
                     fitted()
-                # Fujimoto is reviewed at its observed main, so its page has no pending recent section.
+                # Fujimoto: the dated catalogue review and its grid, which scrolls inside its own region.
                 page.goto(base)
                 page.locator('#project-fujimoto > a').click()
-                expect(page.locator('#project-updates')).to_have_count(0)
+                expect(page.locator('[data-research-update]')).to_have_count(3)
+                expect(page.locator('#twist-catalogue td')).to_have_count(99)
+                fitted()
                 page.goto(base)
                 page.locator('#project-isnad-graph > a').click()
                 expect(page.locator('#isnad-surfaces')).to_have_count(1)

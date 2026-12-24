@@ -7,6 +7,7 @@ import reading_site as r
 import reading_expositions as ex
 import research_updates as updates
 import tangle_typology
+import twist_catalogue
 import isnad_surfaces
 import visuals
 import folding_book
@@ -148,6 +149,10 @@ def check(root):
         if pid=="pisot":
             assert len(statements)==18 and len(class_nodes(d,"proof-route"))==5
             assert len([n for n in d.nodes if n.tag=="a" and n.a.get("href","").removesuffix(".html").endswith("/expositions/psc")])==1
+        if pid==twist_catalogue.PROJECT:
+            grid=[n for n in d.nodes if n.a.get("id")=="twist-catalogue"]
+            cells=[n for n in d.nodes if n.tag=="td" and grid[0] in list(n.parents())]
+            assert len(grid)==1 and len(cells)==len(twist_catalogue.FAMILIES)*len(twist_catalogue.load()["finishes"])
         if pid==tangle_typology.PROJECT:
             axes=nodes_with(d,"data-tangle-axis")
             assert [x.a["data-tangle-axis"] for x in axes]==list(tangle_typology.AXIS_IDS)

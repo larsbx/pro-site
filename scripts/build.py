@@ -166,7 +166,8 @@ def validate(data, *, check_files=True):
     if check_files:
         visuals()
         theorem_bundle=th.validate(data)
-    import tangle_typology
+    import tangle_typology, twist_catalogue
+    twist_catalogue.validate(next(p for p in projects if p["id"]==twist_catalogue.PROJECT))
     tangle_typology.validate(next(p for p in projects if p["id"]==tangle_typology.PROJECT),theorem_bundle)
     return data
 
