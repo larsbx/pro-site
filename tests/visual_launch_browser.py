@@ -100,10 +100,12 @@ def run():
                     expect(page.locator('#project-updates')).to_be_visible()
                     expect(page.locator('[data-research-update]')).to_have_count(count)
                     fitted()
-                # Fujimoto is reviewed at its observed main, so its page has no pending recent section.
+                # Fujimoto: the dated catalogue review and its grid, which scrolls inside its own region.
                 page.goto(base)
                 page.locator('#project-fujimoto > a').click()
-                expect(page.locator('#project-updates')).to_have_count(0)
+                expect(page.locator('[data-research-update]')).to_have_count(3)
+                expect(page.locator('#twist-catalogue td')).to_have_count(99)
+                fitted()
                 page.goto(base)
                 page.locator('#project-isnad-graph > a').click()
                 expect(page.locator('#isnad-surfaces')).to_have_count(1)

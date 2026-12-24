@@ -62,7 +62,8 @@ which records upstream changes not yet reflected on the site, and
 [the 14 December PSC and S-adic source review](docs/research-update-2026-12-14.md),
 [the Mandelbrot, Hawala and Biz-kit review](docs/research-update-2026-12-14b.md),
 [the Biz-kit owned-software review](docs/research-update-2026-12-17.md),
-and [the Stepanov experiment review](docs/research-update-2026-12-18.md).
+[the Stepanov experiment review](docs/research-update-2026-12-18.md),
+and [the twist-fold catalogue review](docs/research-update-2026-12-24.md).
 
 The standalone preview inlines CSS, JS, and downloadable catalogue data.
 Its links to the older research laboratories point to the pinned upstream
@@ -122,6 +123,10 @@ full exposition review gate.
   *What folding paper computes*: the division map, exact fraction costs, one bit
   per fold, the golden chain, the angle atlas and the open mixed-cost problem.
   Its formal results are pinned to the unmerged `open-questions` branch.
+- **Twist-fold catalogue**: the base-by-finish grid on the Fujimoto page, drawn by
+  `scripts/twist_catalogue.py` from the byte-identical upstream
+  `data/upstream/twist-works.json`. The build refuses the file if it differs from
+  its pinned Git blob. The grid classifies works; it proves nothing about folding.
 - **Traffic exposition animations (draft)**: five exact-state
   [illustrations](docs/traffic-exposition-animations.md) of BML ticks, jams,
   blocker loops, least jams and free-flow recurrence, computed from one shared
