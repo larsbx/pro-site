@@ -224,6 +224,10 @@ def check_folding(root,doc,nodes_with):
         assert len([n for n in d.nodes if "folding-drawn" in n.classes])==folding_book.drawn(m)
         assert (root/"assets/folding"/(m["id"]+".js")).is_file()
     assert (root/"assets/folding-3d.js").is_file()
+    # The fold-test sheets are the committed ones, linked from the index and from exactly the models they test.
+    for target in folding_book.SHEETS.values():assert (root/target).read_bytes()==(folding_book.ROOT/"docs/folding-validation"/Path(target).name).read_bytes(),target
+    links=lambda d,prefix:[n.a["href"] for n in d.nodes if n.tag=="a" and n.a.get("href","").endswith(".pdf")]==[prefix+t for t in folding_book.SHEETS.values()]
+    assert links(index,"") and {m["id"] for m in ms if links(doc(folding_book.path(m)),"../")}==set(folding_book.TESTED)
 def check_visuals(root,data,index,doc,nodes_with):
     """One page lists every visual exactly once, and every link on it reaches a real page and anchor."""
     d=doc(visuals.PATH)

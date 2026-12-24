@@ -7,6 +7,7 @@ is an enhancement that reads the same steps.
 from __future__ import annotations
 import html
 import json
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,6 +35,20 @@ def picture(view, svg): return f'<svg viewBox="{view}" aria-hidden="true" focusa
 def drawn(m): return sum(s["drawn"] for s in m["steps"])
 
 
+# Printable tests exist for the models that depend most on interpretation; the sheets are made in scripts/folding/validation.
+TESTED = tuple(json.loads((ROOT / "docs/folding-validation/inventory.json").read_text(encoding="utf-8"))["tested"])
+SHEETS = {"A4": "assets/folding/fold-tests-a4.pdf", "US Letter": "assets/folding/fold-tests-letter.pdf"}
+
+
+def stage(public):
+    for target in SHEETS.values():
+        (public / target).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / "docs/folding-validation" / Path(target).name, public / target)
+
+
+def sheet_links(prefix=""): return " or ".join(f'<a href="{prefix}{esc(t)}">{esc(n)} (PDF)</a>' for n, t in SHEETS.items())
+
+
 def key():
     rows = "".join(f'<li><svg viewBox="0 0 48 10" width="48" height="10" aria-hidden="true"><line x1="1" y1="5" x2="47" y2="5" stroke="{c}" stroke-width="2"{f" stroke-dasharray={chr(34)}{d}{chr(34)}" if d else ""}/></svg> {esc(t)}</li>' for _, d, c, t in KEY)
     return f'<ul class="folding-key" aria-label="Lines in the diagrams">{rows}<li>An arrow with a dot at its tail: fold, crease and open again</li></ul>'
@@ -50,6 +65,12 @@ def scope(m):
     how = ("Every state of the paper on this page is computed from its creases." if not k else
            f'{n - k} of the {n} states are computed from the creases. {"One is" if k == 1 else f"{k} are"} drawn after the booklet’s figure and marked “drawn”; those shapes are a guide, not a measurement.')
     return how + " Computed means that no part of the sheet is stretched, cut or passed through itself in the state shown. The movement between two states is only approximate."
+
+
+def test(m):
+    if m["id"] not in TESTED: return ""
+    return ('<p class="folding-test">Whether real paper follows these steps is a separate question. The fold-test sheets have a printed crease pattern for this model and a page to record the result: '
+            f'{sheet_links("../")}.</p>')
 
 
 def steps(m):
@@ -72,7 +93,7 @@ def render(m, before, after):
             f'<div class="psc-static">{picture(m["viewBox"], m["steps"][-1]["svg"])}</div><figcaption>The last step. All steps follow below.</figcaption></figure></section>'
             f'<section aria-labelledby="steps"><h2 id="steps">Step by step</h2>{key()}{steps(m)}</section>'
             f'{table(m["table"]) if m.get("table") else ""}'
-            f'<section aria-labelledby="scope"><h2 id="scope">What is exact here</h2>{"<p>" + esc(m["check"]) + "</p>" if m.get("check") else ""}<p class="scope">{esc(scope(m))}</p></section>'
+            f'<section aria-labelledby="scope"><h2 id="scope">What is exact here</h2>{"<p>" + esc(m["check"]) + "</p>" if m.get("check") else ""}<p class="scope">{esc(scope(m))}</p>{test(m)}</section>'
             f'<p class="folding-source">After {esc(BOOK)}, {pages(m)}. The diagrams are redrawn and the instructions are written anew.</p>'
             f'<nav class="folding-turn" aria-label="Neighbouring models">{turn}</nav></article>')
 
@@ -88,7 +109,8 @@ def render_index(ms):
     body = "".join(f'<section id="{g}"><h2>{esc(t)}</h2><p>{esc(d)}</p><ul class="folding-cards">{"".join(card(m) for m in ms if m["group"] == g)}</ul></section>' for g, t, d in GROUPS)
     return (f'<article id="folding"><h1>{esc(TITLE)}</h1><p class="project-intro">Roll, crease and twist a sheet of paper, and it locks into a star, a box or a woven surface. '
             f'This workbook goes through all {len(ms)} models and constructions of the booklet by Shuzo Fujimoto (藤本修三). Each page has an animation and every step in words and pictures.</p>'
-            f'<p>Never folded a twist before? Begin with <a href="folding/{esc(ms[0]["id"])}.html">{esc(ms[0]["title"])}</a>. The basic forms after it explain why the pleats have to lie as they do.</p>{key()}{body}'
+            f'<p>Never folded a twist before? Begin with <a href="folding/{esc(ms[0]["id"])}.html">{esc(ms[0]["title"])}</a>. The basic forms after it explain why the pleats have to lie as they do.</p>'
+            f'<p class="folding-test">Help to test the hardest pages on real paper: print the fold-test sheets for the wraps, Pinocchio, Gepetto and the star, {sheet_links()}.</p>{key()}{body}'
             f'<p class="folding-source">Source: {esc(BOOK)}. The designs belong to their authors, who are named on each page. The diagrams here are redrawn and the instructions are written anew; the scanned pages are not reproduced.</p></article>')
 
 

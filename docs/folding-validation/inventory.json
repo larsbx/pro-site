@@ -1,13 +1,22 @@
 {
- "states": 162,
+ "states": 155,
  "tally": {
-  "computed": 7,
   "derived": 4,
   "strained": 6,
   "conflict": 3,
   "base": 65,
   "figure": 77
  },
+ "tested": [
+  "wrap-4",
+  "wrap-5",
+  "wrap-6",
+  "wrap-7",
+  "wrap-8",
+  "pinocchio",
+  "gepetto",
+  "six-pointed-star"
+ ],
  "checks": [
   {
    "id": "wrap-4",
@@ -166,42 +175,42 @@
   {
    "id": "box-13",
    "method": "exact",
-   "claim": "Step 13 of “Box” (closed bottom) comes from its creases without stretch or tear, although the page labels it “drawn”.",
+   "claim": "Step 13 of “Box” (closed bottom) comes from its creases without stretch or tear.",
    "ok": true,
    "detail": "20 faces"
   },
   {
    "id": "box-14",
    "method": "exact",
-   "claim": "Step 14 of “Box” (finished box) comes from its creases without stretch or tear, although the page labels it “drawn”.",
+   "claim": "Step 14 of “Box” (finished box) comes from its creases without stretch or tear.",
    "ok": true,
    "detail": "20 faces"
   },
   {
    "id": "hexagonal-box-14",
    "method": "exact",
-   "claim": "Step 14 of “Hexagonal box” (closed bottom) comes from its creases without stretch or tear, although the page labels it “drawn”.",
+   "claim": "Step 14 of “Hexagonal box” (closed bottom) comes from its creases without stretch or tear.",
    "ok": true,
    "detail": "28 faces"
   },
   {
    "id": "hexagonal-box-15",
    "method": "exact",
-   "claim": "Step 15 of “Hexagonal box” (finished box) comes from its creases without stretch or tear, although the page labels it “drawn”.",
+   "claim": "Step 15 of “Hexagonal box” (finished box) comes from its creases without stretch or tear.",
    "ok": true,
    "detail": "28 faces"
   },
   {
    "id": "coffee-cup-12",
    "method": "exact",
-   "claim": "Step 12 of “Coffee cup” (closed cup) comes from its creases without stretch or tear, although the page labels it “drawn”.",
+   "claim": "Step 12 of “Coffee cup” (closed cup) comes from its creases without stretch or tear.",
    "ok": true,
    "detail": "21 faces"
   },
   {
    "id": "empty-can-10",
    "method": "exact",
-   "claim": "Step 10 of “An empty can” (finished can) comes from its creases without stretch or tear, although the page labels it “drawn”.",
+   "claim": "Step 10 of “An empty can” (finished can) comes from its creases without stretch or tear.",
    "ok": true,
    "detail": "24 faces"
   },
@@ -243,9 +252,9 @@
   {
    "id": "berry-net",
    "method": "exact",
-   "claim": "The triangle grid drawn in step 10 of Grapes is too coarse: only 4½ triangles fit along the sheet, and the berry needs 5.",
+   "claim": "The triangle grid of Grapes has four rows with room for six triangles along the sheet, so the net of 5 × 3 rows fits. Every slanting crease of step 8 lies on that grid.",
    "ok": true,
-   "detail": "side 2/9 of the sheet length; five need 10/9"
+   "detail": "side 1/6 of the sheet length; five need 5/6"
   },
   {
    "id": "gepetto-printed",
@@ -262,16 +271,9 @@
    "detail": "9 faces, 28 overlapping pairs, 12 folded creases"
   },
   {
-   "id": "pinocchio-corner",
-   "method": "exact",
-   "claim": "Step 5 of Pinocchio puts the pentagon’s point under the middle of an edge of the drawn square, not under a corner as its text says.",
-   "ok": true,
-   "detail": "corners at (±1, ±1); the pentagon’s point lies on the line x = 0"
-  },
-  {
    "id": "pinocchio-fits",
    "method": "exact",
-   "claim": "Turned so that its point is under a corner, the same pentagon still lies inside the square.",
+   "claim": "The pentagon of step 5 of Pinocchio points at a corner of the square, as the text says, and lies inside it.",
    "ok": true,
    "detail": "radius 0.86 for a sheet of side 2"
   },
@@ -348,7 +350,6 @@
    ],
    "step": 17,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the five loose corners at the centre outwards along the creases shown, one after another.",
    "class": "base",
    "checks": [
@@ -365,7 +366,6 @@
    ],
    "step": 18,
    "final": false,
-   "label": "drawn here",
    "shows": "Flatten the folded corners so that they frame a small pentagon.",
    "class": "base",
    "checks": [
@@ -382,7 +382,6 @@
    ],
    "step": 19,
    "final": true,
-   "label": "drawn here",
    "shows": "Turn over.",
    "class": "base",
    "checks": [
@@ -399,7 +398,6 @@
    ],
    "step": 3,
    "final": false,
-   "label": "drawn here",
    "shows": "Finished work after more folding of the pleats.",
    "class": "base",
    "checks": [
@@ -416,7 +414,6 @@
    ],
    "step": 6,
    "final": false,
-   "label": "drawn here",
    "shows": "Finished work after more folding of the pleats.",
    "class": "base",
    "checks": [
@@ -433,7 +430,6 @@
    ],
    "step": 9,
    "final": false,
-   "label": "drawn here",
    "shows": "Finished work after more folding of the pleats.",
    "class": "base",
    "checks": [
@@ -450,7 +446,6 @@
    ],
    "step": 12,
    "final": false,
-   "label": "drawn here",
    "shows": "Finished work after more folding of the pleats.",
    "class": "base",
    "checks": [
@@ -467,7 +462,6 @@
    ],
    "step": 15,
    "final": false,
-   "label": "drawn here",
    "shows": "Finished work after more folding of the pleats.",
    "class": "base",
    "checks": [
@@ -484,7 +478,6 @@
    ],
    "step": 18,
    "final": false,
-   "label": "drawn here",
    "shows": "Finished work after more folding of the pleats.",
    "class": "base",
    "checks": [
@@ -501,7 +494,6 @@
    ],
    "step": 4,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the free edges behind to sharpen the points.",
    "class": "base",
    "checks": [
@@ -518,7 +510,6 @@
    ],
    "step": 8,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the free edges behind to sharpen the points.",
    "class": "base",
    "checks": [
@@ -535,7 +526,6 @@
    ],
    "step": 12,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the free edges behind to sharpen the points.",
    "class": "base",
    "checks": [
@@ -552,7 +542,6 @@
    ],
    "step": 16,
    "final": true,
-   "label": "drawn here",
    "shows": "Fold the free edges behind to sharpen the points.",
    "class": "base",
    "checks": [],
@@ -568,7 +557,6 @@
    ],
    "step": 12,
    "final": false,
-   "label": "drawn here",
    "shows": "Bring each corner of the front layer to the centre along the star-shaped creases.",
    "class": "base",
    "checks": [
@@ -585,7 +573,6 @@
    ],
    "step": 13,
    "final": true,
-   "label": "carried over",
    "shows": "Even out the six petals and press the centre.",
    "class": "base",
    "checks": [
@@ -602,7 +589,6 @@
    ],
    "step": 12,
    "final": false,
-   "label": "drawn here",
    "shows": "Now fold the corners to the centre on the slanting creases that join one corner to the next but one.",
    "class": "base",
    "checks": [
@@ -619,7 +605,6 @@
    ],
    "step": 13,
    "final": true,
-   "label": "carried over",
    "shows": "Sharpen the six blades, all leaning the same way round.",
    "class": "base",
    "checks": [
@@ -636,7 +621,6 @@
    ],
    "step": 12,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the corners of the inner hexagon to its centre, one after another, to make the cup of the narcissus.",
    "class": "base",
    "checks": [
@@ -653,7 +637,6 @@
    ],
    "step": 13,
    "final": true,
-   "label": "carried over",
    "shows": "Lift the cup slightly and leave the six outer petals flat.",
    "class": "base",
    "checks": [
@@ -670,7 +653,6 @@
    ],
    "step": 13,
    "final": false,
-   "label": "drawn here",
    "shows": "Open the first pleat and pull its corner outwards; squash it flat into a petal with a blunt end.",
    "class": "base",
    "checks": [
@@ -687,7 +669,6 @@
    ],
    "step": 14,
    "final": false,
-   "label": "drawn here",
    "shows": "Do the same with the next pleats.",
    "class": "base",
    "checks": [
@@ -704,7 +685,6 @@
    ],
    "step": 15,
    "final": false,
-   "label": "drawn here",
    "shows": "Go once round.",
    "class": "base",
    "checks": [
@@ -721,7 +701,6 @@
    ],
    "step": 16,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the corners of the central hexagon to the middle, then open their tips outwards into a small second ring.",
    "class": "base",
    "checks": [
@@ -738,7 +717,6 @@
    ],
    "step": 17,
    "final": true,
-   "label": "drawn here",
    "shows": "Finished.",
    "class": "base",
    "checks": [
@@ -755,7 +733,6 @@
    ],
    "step": 13,
    "final": false,
-   "label": "drawn here",
    "shows": "Open the edge of one pleat and swing it to the side, so that its corner stands free.",
    "class": "base",
    "checks": [
@@ -772,7 +749,6 @@
    ],
    "step": 14,
    "final": false,
-   "label": "drawn here",
    "shows": "Repeat all round.",
    "class": "base",
    "checks": [
@@ -789,7 +765,6 @@
    ],
    "step": 15,
    "final": false,
-   "label": "drawn here",
    "shows": "Push in at the arrows.",
    "class": "base",
    "checks": [
@@ -806,7 +781,6 @@
    ],
    "step": 16,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the corners of the central hexagon to the middle.",
    "class": "base",
    "checks": [
@@ -823,7 +797,6 @@
    ],
    "step": 17,
    "final": false,
-   "label": "drawn here",
    "shows": "Turn over.",
    "class": "base",
    "checks": [
@@ -840,7 +813,6 @@
    ],
    "step": 18,
    "final": true,
-   "label": "drawn here",
    "shows": "Turn back.",
    "class": "base",
    "checks": [
@@ -857,7 +829,6 @@
    ],
    "step": 6,
    "final": false,
-   "label": "drawn here",
    "shows": "Twist the hexagons one at a time, starting from one end.",
    "class": "base",
    "checks": [
@@ -874,7 +845,6 @@
    ],
    "step": 7,
    "final": true,
-   "label": "drawn here",
    "shows": "Fold the corners of every head as for the petals or the pinwheel.",
    "class": "base",
    "checks": [
@@ -891,7 +861,6 @@
    ],
    "step": 6,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold all three twists together, turning them the same way.",
    "class": "figure",
    "checks": [
@@ -908,7 +877,6 @@
    ],
    "step": 7,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the edges of the three small flaps behind so that they become pointed sepals.",
    "class": "figure",
    "checks": [
@@ -925,7 +893,6 @@
    ],
    "step": 8,
    "final": true,
-   "label": "drawn here",
    "shows": "Curve the three large petals along their creases.",
    "class": "figure",
    "checks": [
@@ -942,7 +909,6 @@
    ],
    "step": 8,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the raised pleats a second time so that a star stands round the central hexagon.",
    "class": "base",
    "checks": [
@@ -959,7 +925,6 @@
    ],
    "step": 9,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the outer edges behind.",
    "class": "base",
    "checks": [
@@ -976,7 +941,6 @@
    ],
    "step": 10,
    "final": false,
-   "label": "drawn here",
    "shows": "Open the pleats between the leaves and squash them.",
    "class": "base",
    "checks": [
@@ -993,7 +957,6 @@
    ],
    "step": 11,
    "final": false,
-   "label": "drawn here",
    "shows": "Repeat with the next layer, always from the outside inwards.",
    "class": "base",
    "checks": [
@@ -1010,7 +973,6 @@
    ],
    "step": 12,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the last small corners at the centre outwards.",
    "class": "base",
    "checks": [
@@ -1027,7 +989,6 @@
    ],
    "step": 13,
    "final": true,
-   "label": "drawn here",
    "shows": "Raise each ring a little and curve the leaves.",
    "class": "base",
    "checks": [
@@ -1044,7 +1005,6 @@
    ],
    "step": 7,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the pleats so that the rim stands on the central hexagon.",
    "class": "figure",
    "checks": [
@@ -1061,7 +1021,6 @@
    ],
    "step": 8,
    "final": false,
-   "label": "drawn here",
    "shows": "Lift the centre and open the first pocket.",
    "class": "figure",
    "checks": [
@@ -1078,7 +1037,6 @@
    ],
    "step": 9,
    "final": false,
-   "label": "drawn here",
    "shows": "Repeat all round.",
    "class": "figure",
    "checks": [
@@ -1095,7 +1053,6 @@
    ],
    "step": 10,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the edges of the centre inwards again and again until it closes into a round button.",
    "class": "figure",
    "checks": [
@@ -1112,7 +1069,6 @@
    ],
    "step": 11,
    "final": false,
-   "label": "drawn here",
    "shows": "Finished ribbon.",
    "class": "figure",
    "checks": [
@@ -1129,7 +1085,6 @@
    ],
    "step": 14,
    "final": true,
-   "label": "drawn here",
    "shows": "Squash the pleats into six blunt petals.",
    "class": "base",
    "checks": [
@@ -1148,7 +1103,6 @@
    ],
    "step": 8,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold in half again and reverse the free end round the outside, so that it stands up from the packet.",
    "class": "figure",
    "checks": [],
@@ -1165,7 +1119,6 @@
    ],
    "step": 9,
    "final": false,
-   "label": "drawn here",
    "shows": "Sink the outer corner.",
    "class": "figure",
    "checks": [],
@@ -1182,7 +1135,6 @@
    ],
    "step": 10,
    "final": false,
-   "label": "drawn here",
    "shows": "Tuck the remaining edge inside.",
    "class": "figure",
    "checks": [],
@@ -1199,7 +1151,6 @@
    ],
    "step": 11,
    "final": false,
-   "label": "drawn here",
    "shows": "Crimp inside at the base of the ribbon, so that it swings down.",
    "class": "figure",
    "checks": [],
@@ -1216,7 +1167,6 @@
    ],
    "step": 12,
    "final": false,
-   "label": "drawn here",
    "shows": "Open the packet.",
    "class": "figure",
    "checks": [],
@@ -1233,7 +1183,6 @@
    ],
    "step": 13,
    "final": false,
-   "label": "drawn here",
    "shows": "Reverse the ribbon once more so that it points straight out from the corner.",
    "class": "figure",
    "checks": [],
@@ -1250,7 +1199,6 @@
    ],
    "step": 14,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the two corners A and B in, to complete the hexagon.",
    "class": "figure",
    "checks": [],
@@ -1267,7 +1215,6 @@
    ],
    "step": 25,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the top flaps over to the other side, one after another round the centre.",
    "class": "base",
    "checks": [
@@ -1286,7 +1233,6 @@
    ],
    "step": 26,
    "final": false,
-   "label": "carried over",
    "shows": "Turn over.",
    "class": "base",
    "checks": [
@@ -1305,7 +1251,6 @@
    ],
    "step": 27,
    "final": false,
-   "label": "drawn here",
    "shows": "Lift each corner pocket and squash it.",
    "class": "base",
    "checks": [
@@ -1324,7 +1269,6 @@
    ],
    "step": 28,
    "final": false,
-   "label": "drawn here",
    "shows": "Six squashed corners stand between the six sides.",
    "class": "base",
    "checks": [
@@ -1343,7 +1287,6 @@
    ],
    "step": 29,
    "final": false,
-   "label": "drawn here",
    "shows": "The back is a wheel of twelve wedges.",
    "class": "base",
    "checks": [
@@ -1362,7 +1305,6 @@
    ],
    "step": 30,
    "final": false,
-   "label": "drawn here",
    "shows": "Narrow one wedge from both sides and squash its tip flat.",
    "class": "base",
    "checks": [
@@ -1381,7 +1323,6 @@
    ],
    "step": 31,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the small flap back to form a point.",
    "class": "base",
    "checks": [
@@ -1400,7 +1341,6 @@
    ],
    "step": 32,
    "final": false,
-   "label": "drawn here",
    "shows": "Repeat round the wheel.",
    "class": "base",
    "checks": [
@@ -1419,7 +1359,6 @@
    ],
    "step": 33,
    "final": false,
-   "label": "drawn here",
    "shows": "Squash and petal-fold the flaps between the points in the same way.",
    "class": "base",
    "checks": [
@@ -1438,7 +1377,6 @@
    ],
    "step": 34,
    "final": false,
-   "label": "drawn here",
    "shows": "Twelve double points are complete.",
    "class": "base",
    "checks": [
@@ -1457,7 +1395,6 @@
    ],
    "step": 35,
    "final": false,
-   "label": "drawn here",
    "shows": "Twist the central hexagon a little further, so that the flaps round it loosen.",
    "class": "base",
    "checks": [
@@ -1476,7 +1413,6 @@
    ],
    "step": 36,
    "final": false,
-   "label": "drawn here",
    "shows": "Swing the upper flaps across, each over its neighbour.",
    "class": "base",
    "checks": [
@@ -1495,7 +1431,6 @@
    ],
    "step": 37,
    "final": false,
-   "label": "drawn here",
    "shows": "Crumple the central layers unevenly with your fingertips to form the head of the rose.",
    "class": "base",
    "checks": [
@@ -1514,7 +1449,6 @@
    ],
    "step": 38,
    "final": true,
-   "label": "drawn here",
    "shows": "Complete.",
    "class": "base",
    "checks": [
@@ -1531,7 +1465,6 @@
    ],
    "step": 7,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold everything together.",
    "class": "figure",
    "checks": [
@@ -1548,7 +1481,6 @@
    ],
    "step": 8,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold both long sides to the middle to narrow the stem.",
    "class": "figure",
    "checks": [
@@ -1565,7 +1497,6 @@
    ],
    "step": 9,
    "final": false,
-   "label": "drawn here",
    "shows": "Turn over.",
    "class": "figure",
    "checks": [
@@ -1582,7 +1513,6 @@
    ],
    "step": 10,
    "final": true,
-   "label": "drawn here",
    "shows": "Fold the corners of every leaf behind to round them.",
    "class": "figure",
    "checks": [
@@ -1599,7 +1529,6 @@
    ],
    "step": 12,
    "final": false,
-   "label": "drawn here",
    "shows": "Open every pleat at its outer end, push at the arrow and squash it.",
    "class": "base",
    "checks": [
@@ -1616,7 +1545,6 @@
    ],
    "step": 13,
    "final": false,
-   "label": "drawn here",
    "shows": "Turn over and push the middle up from below.",
    "class": "figure",
    "checks": [],
@@ -1632,7 +1560,6 @@
    ],
    "step": 14,
    "final": true,
-   "label": "drawn here",
    "shows": "Variation.",
    "class": "figure",
    "checks": [],
@@ -1648,7 +1575,6 @@
    ],
    "step": 10,
    "final": false,
-   "label": "drawn here",
    "shows": "Open the five pleats on this side.",
    "class": "base",
    "checks": [
@@ -1667,7 +1593,6 @@
    ],
    "step": 11,
    "final": false,
-   "label": "drawn here",
    "shows": "Turn over.",
    "class": "base",
    "checks": [
@@ -1686,7 +1611,6 @@
    ],
    "step": 12,
    "final": true,
-   "label": "drawn here",
    "shows": "Fold the points of the star behind for the second version, with a small pentagon at the centre.",
    "class": "base",
    "checks": [
@@ -1705,7 +1629,6 @@
    ],
    "step": 14,
    "final": false,
-   "label": "drawn here",
    "shows": "Detail.",
    "class": "figure",
    "checks": [],
@@ -1719,7 +1642,6 @@
    ],
    "step": 15,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the fin over and tuck its tip behind the next side.",
    "class": "figure",
    "checks": [],
@@ -1733,7 +1655,6 @@
    ],
    "step": 16,
    "final": false,
-   "label": "drawn here",
    "shows": "Work round the floor.",
    "class": "figure",
    "checks": [],
@@ -1747,7 +1668,6 @@
    ],
    "step": 17,
    "final": true,
-   "label": "drawn here",
    "shows": "Finished.",
    "class": "figure",
    "checks": [],
@@ -1761,7 +1681,6 @@
    ],
    "step": 12,
    "final": false,
-   "label": "drawn here",
    "shows": "Hold the two rims and turn them against each other.",
    "class": "strained",
    "checks": [
@@ -1771,57 +1690,6 @@
    "ask": "Where does the paper bend or buckle while you turn it?"
   },
   {
-   "model": "box",
-   "title": "Box",
-   "page": [
-    20
-   ],
-   "step": 13,
-   "final": false,
-   "label": "carried over",
-   "shows": "Twist through a full 90° until the band lies flat across the tube.",
-   "class": "computed",
-   "checks": [
-    "box-13"
-   ],
-   "base": 11,
-   "ask": "Does the paper match the picture?"
-  },
-  {
-   "model": "box",
-   "title": "Box",
-   "page": [
-    20
-   ],
-   "step": 14,
-   "final": false,
-   "label": "carried over",
-   "shows": "Tuck the lower walls up inside the upper ones.",
-   "class": "computed",
-   "checks": [
-    "box-14"
-   ],
-   "base": 11,
-   "ask": "Does the paper match the picture?"
-  },
-  {
-   "model": "box",
-   "title": "Box",
-   "page": [
-    20
-   ],
-   "step": 15,
-   "final": true,
-   "label": "carried over",
-   "shows": "The finished box.",
-   "class": "computed",
-   "checks": [
-    "box-14"
-   ],
-   "base": 11,
-   "ask": "Does the paper match the picture?"
-  },
-  {
    "model": "hexagonal-box",
    "title": "Hexagonal box",
    "page": [
@@ -1829,7 +1697,6 @@
    ],
    "step": 13,
    "final": false,
-   "label": "drawn here",
    "shows": "Turn the lower rim against the upper one.",
    "class": "strained",
    "checks": [
@@ -1839,40 +1706,6 @@
    "ask": "Where does the paper bend or buckle while you turn it?"
   },
   {
-   "model": "hexagonal-box",
-   "title": "Hexagonal box",
-   "page": [
-    21
-   ],
-   "step": 14,
-   "final": false,
-   "label": "carried over",
-   "shows": "Continue to 120°.",
-   "class": "computed",
-   "checks": [
-    "hexagonal-box-14"
-   ],
-   "base": 12,
-   "ask": "Does the paper match the picture?"
-  },
-  {
-   "model": "hexagonal-box",
-   "title": "Hexagonal box",
-   "page": [
-    21
-   ],
-   "step": 15,
-   "final": true,
-   "label": "carried over",
-   "shows": "Tuck the lower walls up inside.",
-   "class": "computed",
-   "checks": [
-    "hexagonal-box-15"
-   ],
-   "base": 12,
-   "ask": "Does the paper match the picture?"
-  },
-  {
    "model": "coffee-cup",
    "title": "Coffee cup",
    "page": [
@@ -1880,7 +1713,6 @@
    ],
    "step": 11,
    "final": false,
-   "label": "drawn here",
    "shows": "Push the slanting creases in with a finger and twist the lower edge.",
    "class": "strained",
    "checks": [
@@ -1895,32 +1727,14 @@
    "page": [
     22
    ],
-   "step": 12,
-   "final": false,
-   "label": "carried over",
-   "shows": "Twist until the bottom closes.",
-   "class": "computed",
-   "checks": [
-    "coffee-cup-12"
-   ],
-   "base": 10,
-   "ask": "Does the paper match the picture?"
-  },
-  {
-   "model": "coffee-cup",
-   "title": "Coffee cup",
-   "page": [
-    22
-   ],
    "step": 13,
    "final": true,
-   "label": "drawn here",
    "shows": "Turn the handle outwards and open it.",
    "class": "base",
    "checks": [
     "coffee-cup-12"
    ],
-   "base": 10,
+   "base": 12,
    "note": "The cup is computed; the handle and the foot are drawn.",
    "ask": "Which finishing folds did you make, and does the result look like the picture?"
   },
@@ -1932,7 +1746,6 @@
    ],
    "step": 8,
    "final": false,
-   "label": "drawn here",
    "shows": "Twist the lower part.",
    "class": "strained",
    "checks": [
@@ -1949,7 +1762,6 @@
    ],
    "step": 9,
    "final": false,
-   "label": "drawn here",
    "shows": "Flatten the twist and fold along the line A, so that the gathered paper spreads into a wide foot.",
    "class": "figure",
    "checks": [],
@@ -1965,7 +1777,6 @@
    ],
    "step": 11,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold it the same way.",
    "class": "figure",
    "checks": [],
@@ -1980,7 +1791,6 @@
    ],
    "step": 12,
    "final": true,
-   "label": "drawn here",
    "shows": "Pull the pleats at the top open.",
    "class": "figure",
    "checks": [],
@@ -1995,7 +1805,6 @@
    ],
    "step": 12,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the teeth one by one.",
    "class": "figure",
    "checks": [],
@@ -2009,7 +1818,6 @@
    ],
    "step": 13,
    "final": false,
-   "label": "drawn here",
    "shows": "Bend the sheet round so that the teeth meet in the middle.",
    "class": "figure",
    "checks": [],
@@ -2023,7 +1831,6 @@
    ],
    "step": 14,
    "final": false,
-   "label": "drawn here",
    "shows": "Leave the last tooth standing.",
    "class": "figure",
    "checks": [],
@@ -2037,7 +1844,6 @@
    ],
    "step": 15,
    "final": false,
-   "label": "drawn here",
    "shows": "Close the tube and press the top into a hollow.",
    "class": "figure",
    "checks": [],
@@ -2051,7 +1857,6 @@
    ],
    "step": 16,
    "final": false,
-   "label": "drawn here",
    "shows": "Turn upside down.",
    "class": "figure",
    "checks": [],
@@ -2065,7 +1870,6 @@
    ],
    "step": 17,
    "final": true,
-   "label": "drawn here",
    "shows": "Turn back and round out the sides with a finger.",
    "class": "figure",
    "checks": [],
@@ -2079,7 +1883,6 @@
    ],
    "step": 15,
    "final": false,
-   "label": "drawn here",
    "shows": "Close five triangles round one point.",
    "class": "base",
    "checks": [
@@ -2088,7 +1891,7 @@
    ],
    "base": 14,
    "note": "Part of the computed berry.",
-   "ask": "Do five triangles fit along the sheet? The grid of step 10 has room for four and a half."
+   "ask": "Which row did you fold behind, and does the sixth column slide into the other end?"
   },
   {
    "model": "grapes",
@@ -2098,7 +1901,6 @@
    ],
    "step": 16,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the flap X in half and flatten it.",
    "class": "figure",
    "checks": [],
@@ -2113,7 +1915,6 @@
    ],
    "step": 17,
    "final": false,
-   "label": "drawn here",
    "shows": "Go round the middle row.",
    "class": "base",
    "checks": [
@@ -2122,7 +1923,7 @@
    ],
    "base": 14,
    "note": "Part of the computed berry.",
-   "ask": "Do five triangles fit along the sheet? The grid of step 10 has room for four and a half."
+   "ask": "Which row did you fold behind, and does the sixth column slide into the other end?"
   },
   {
    "model": "grapes",
@@ -2132,7 +1933,6 @@
    ],
    "step": 18,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold in the last triangles along the other edge.",
    "class": "base",
    "checks": [
@@ -2141,7 +1941,7 @@
    ],
    "base": 14,
    "note": "Part of the computed berry.",
-   "ask": "Do five triangles fit along the sheet? The grid of step 10 has room for four and a half."
+   "ask": "Which row did you fold behind, and does the sixth column slide into the other end?"
   },
   {
    "model": "grapes",
@@ -2151,7 +1951,6 @@
    ],
    "step": 19,
    "final": false,
-   "label": "drawn here",
    "shows": "The berry is closed, with a small point X to plug in.",
    "class": "derived",
    "checks": [
@@ -2170,7 +1969,6 @@
    ],
    "step": 23,
    "final": false,
-   "label": "drawn here",
    "shows": "Tie a loose knot in the strip and pull it flat.",
    "class": "figure",
    "checks": [],
@@ -2186,7 +1984,6 @@
    ],
    "step": 24,
    "final": false,
-   "label": "drawn here",
    "shows": "The layers beside the knot form pockets.",
    "class": "figure",
    "checks": [],
@@ -2202,7 +1999,6 @@
    ],
    "step": 25,
    "final": true,
-   "label": "drawn here",
    "shows": "Add berries at every knot until the bunch is full.",
    "class": "base",
    "checks": [
@@ -2220,7 +2016,6 @@
    ],
    "step": 3,
    "final": false,
-   "label": "drawn here",
    "shows": "Bring the four sides of one cross down.",
    "class": "figure",
    "checks": [],
@@ -2234,7 +2029,6 @@
    ],
    "step": 4,
    "final": false,
-   "label": "drawn here",
    "shows": "Work across the sheet.",
    "class": "figure",
    "checks": [],
@@ -2248,7 +2042,6 @@
    ],
    "step": 6,
    "final": false,
-   "label": "drawn here",
    "shows": "Close the three pleats round a triangle.",
    "class": "figure",
    "checks": [],
@@ -2262,7 +2055,6 @@
    ],
    "step": 7,
    "final": true,
-   "label": "drawn here",
    "shows": "Repeat over the sheet.",
    "class": "figure",
    "checks": [],
@@ -2276,7 +2068,6 @@
    ],
    "step": 7,
    "final": false,
-   "label": "drawn here",
    "shows": "Stand the walls up and twist the pleats round the foot.",
    "class": "figure",
    "checks": [],
@@ -2290,7 +2081,6 @@
    ],
    "step": 8,
    "final": false,
-   "label": "drawn here",
    "shows": "Low tank.",
    "class": "figure",
    "checks": [],
@@ -2304,7 +2094,6 @@
    ],
    "step": 10,
    "final": false,
-   "label": "drawn here",
    "shows": "Twist as before.",
    "class": "figure",
    "checks": [],
@@ -2318,7 +2107,6 @@
    ],
    "step": 11,
    "final": false,
-   "label": "drawn here",
    "shows": "Pull the middle of the lid up to a point.",
    "class": "figure",
    "checks": [],
@@ -2332,7 +2120,6 @@
    ],
    "step": 12,
    "final": true,
-   "label": "drawn here",
    "shows": "Or push the lid down into the tank.",
    "class": "figure",
    "checks": [],
@@ -2346,7 +2133,6 @@
    ],
    "step": 5,
    "final": false,
-   "label": "drawn here",
    "shows": "Collapse the pattern from the middle outwards.",
    "class": "figure",
    "checks": [],
@@ -2360,7 +2146,6 @@
    ],
    "step": 6,
    "final": true,
-   "label": "drawn here",
    "shows": "Push every stone up from below.",
    "class": "figure",
    "checks": [],
@@ -2374,7 +2159,6 @@
    ],
    "step": 8,
    "final": false,
-   "label": "drawn here",
    "shows": "Open everything and let go.",
    "class": "figure",
    "checks": [],
@@ -2390,7 +2174,6 @@
    ],
    "step": 9,
    "final": false,
-   "label": "drawn here",
    "shows": "Join two chains end to end.",
    "class": "figure",
    "checks": [],
@@ -2406,7 +2189,6 @@
    ],
    "step": 10,
    "final": false,
-   "label": "drawn here",
    "shows": "Use 1.",
    "class": "figure",
    "checks": [],
@@ -2422,7 +2204,6 @@
    ],
    "step": 11,
    "final": false,
-   "label": "drawn here",
    "shows": "Use 2.",
    "class": "figure",
    "checks": [],
@@ -2438,7 +2219,6 @@
    ],
    "step": 12,
    "final": true,
-   "label": "drawn here",
    "shows": "Use 4.",
    "class": "figure",
    "checks": [],
@@ -2454,7 +2234,6 @@
    ],
    "step": 5,
    "final": false,
-   "label": "drawn here",
    "shows": "Gather the box pleats in both directions.",
    "class": "figure",
    "checks": [
@@ -2471,7 +2250,6 @@
    ],
    "step": 6,
    "final": false,
-   "label": "drawn here",
    "shows": "Hold opposite edges and move your hands gently.",
    "class": "figure",
    "checks": [
@@ -2488,7 +2266,6 @@
    ],
    "step": 7,
    "final": true,
-   "label": "drawn here",
    "shows": "Move the other way and they turn back.",
    "class": "figure",
    "checks": [
@@ -2506,7 +2283,6 @@
    ],
    "step": 11,
    "final": false,
-   "label": "drawn here",
    "shows": "The packet looks like a bird with two raised wings.",
    "class": "figure",
    "checks": [],
@@ -2521,7 +2297,6 @@
    ],
    "step": 12,
    "final": false,
-   "label": "drawn here",
    "shows": "Open G so that G and G′ move apart.",
    "class": "figure",
    "checks": [],
@@ -2536,7 +2311,6 @@
    ],
    "step": 13,
    "final": false,
-   "label": "drawn here",
    "shows": "Bend the two ends round towards each other.",
    "class": "base",
    "checks": [
@@ -2554,7 +2328,6 @@
    ],
    "step": 14,
    "final": true,
-   "label": "drawn here",
    "shows": "Join J and K and hold them with adhesive tape.",
    "class": "derived",
    "checks": [
@@ -2572,7 +2345,6 @@
    ],
    "step": 10,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the whole piece flat once.",
    "class": "figure",
    "checks": [
@@ -2588,7 +2360,6 @@
    ],
    "step": 11,
    "final": true,
-   "label": "drawn here",
    "shows": "Open it into a cube and close the last edge.",
    "class": "conflict",
    "checks": [
@@ -2605,7 +2376,6 @@
    ],
    "step": 9,
    "final": false,
-   "label": "drawn here",
    "shows": "Hold the paper on both sides and bend it round.",
    "class": "figure",
    "checks": [],
@@ -2619,7 +2389,6 @@
    ],
    "step": 10,
    "final": false,
-   "label": "drawn here",
    "shows": "Go on bending until the two side edges overlap.",
    "class": "figure",
    "checks": [],
@@ -2633,7 +2402,6 @@
    ],
    "step": 11,
    "final": true,
-   "label": "drawn here",
    "shows": "Slide the edges together.",
    "class": "figure",
    "checks": [],
@@ -2647,7 +2415,6 @@
    ],
    "step": 6,
    "final": false,
-   "label": "drawn here",
    "shows": "Use.",
    "class": "base",
    "checks": [],
@@ -2663,7 +2430,6 @@
    ],
    "step": 7,
    "final": true,
-   "label": "drawn here",
    "shows": "Or use it as a stand for a flower.",
    "class": "base",
    "checks": [],
@@ -2679,14 +2445,11 @@
    ],
    "step": 6,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the paper in along the five sides.",
    "class": "figure",
    "checks": [
-    "pinocchio-corner",
     "pinocchio-fits"
    ],
-   "note": "Step 5 draws the pentagon 45° off its text.",
    "ask": "Can the corner be drawn out for the cap once the five sides are folded in?"
   },
   {
@@ -2697,7 +2460,6 @@
    ],
    "step": 7,
    "final": false,
-   "label": "drawn here",
    "shows": "Divide the distance from the centre to the sides into quarters.",
    "class": "figure",
    "checks": [],
@@ -2712,7 +2474,6 @@
    ],
    "step": 8,
    "final": false,
-   "label": "drawn here",
    "shows": "Pinch a pleat at every corner of the pentagon and lay all five the same way round.",
    "class": "figure",
    "checks": [],
@@ -2727,7 +2488,6 @@
    ],
    "step": 9,
    "final": false,
-   "label": "drawn here",
    "shows": "Twist the centre flat.",
    "class": "figure",
    "checks": [],
@@ -2742,7 +2502,6 @@
    ],
    "step": 10,
    "final": false,
-   "label": "drawn here",
    "shows": "Turn over.",
    "class": "figure",
    "checks": [],
@@ -2757,7 +2516,6 @@
    ],
    "step": 11,
    "final": false,
-   "label": "drawn here",
    "shows": "Leave the two lower pleats wide at the end.",
    "class": "figure",
    "checks": [],
@@ -2772,7 +2530,6 @@
    ],
    "step": 12,
    "final": false,
-   "label": "drawn here",
    "shows": "Turn over.",
    "class": "figure",
    "checks": [],
@@ -2787,7 +2544,6 @@
    ],
    "step": 13,
    "final": true,
-   "label": "drawn here",
    "shows": "Shape the head into a small box by pleating it on these creases, bend the arms, and open the feet.",
    "class": "figure",
    "checks": [],
@@ -2802,7 +2558,6 @@
    ],
    "step": 7,
    "final": false,
-   "label": "drawn here",
    "shows": "Bend the strip into a ring.",
    "class": "derived",
    "checks": [
@@ -2819,7 +2574,6 @@
    ],
    "step": 8,
    "final": false,
-   "label": "drawn here",
    "shows": "Hold the ring at both edges and twist.",
    "class": "strained",
    "checks": [
@@ -2836,7 +2590,6 @@
    ],
    "step": 9,
    "final": true,
-   "label": "drawn here",
    "shows": "Twist until the band closes flat.",
    "class": "derived",
    "checks": [
@@ -2853,7 +2606,6 @@
    ],
    "step": 9,
    "final": false,
-   "label": "drawn here",
    "shows": "Hold the upper wall and turn the lower edge.",
    "class": "strained",
    "checks": [
@@ -2863,23 +2615,6 @@
    "ask": "Where does the paper bend or buckle while you turn it?"
   },
   {
-   "model": "empty-can",
-   "title": "An empty can",
-   "page": [
-    49
-   ],
-   "step": 10,
-   "final": true,
-   "label": "carried over",
-   "shows": "Turn until the bottom is flat.",
-   "class": "computed",
-   "checks": [
-    "empty-can-10"
-   ],
-   "base": 8,
-   "ask": "Does the paper match the picture?"
-  },
-  {
    "model": "gepetto",
    "title": "Gepetto",
    "page": [
@@ -2887,7 +2622,6 @@
    ],
    "step": 9,
    "final": false,
-   "label": "drawn here",
    "shows": "Lift the centre square.",
    "class": "figure",
    "checks": [],
@@ -2901,7 +2635,6 @@
    ],
    "step": 10,
    "final": false,
-   "label": "drawn here",
    "shows": "Twist the square E a quarter turn.",
    "class": "conflict",
    "checks": [
@@ -2919,7 +2652,6 @@
    ],
    "step": 11,
    "final": false,
-   "label": "drawn here",
    "shows": "Turn over.",
    "class": "figure",
    "checks": [],
@@ -2934,7 +2666,6 @@
    ],
    "step": 12,
    "final": true,
-   "label": "drawn here",
    "shows": "Bend the arms down, give the chin a beard, and round the hem of the coat.",
    "class": "figure",
    "checks": [],
@@ -2949,7 +2680,6 @@
    ],
    "step": 19,
    "final": false,
-   "label": "drawn here",
    "shows": "Fold the sheet up like an accordion, and press the slanting creases in as you go.",
    "class": "figure",
    "checks": [],
@@ -2964,7 +2694,6 @@
    ],
    "step": 20,
    "final": true,
-   "label": "drawn here",
    "shows": "Flatten both ends for a moment and lay one over the other where the edges are double.",
    "class": "figure",
    "checks": [],
@@ -2979,7 +2708,6 @@
    ],
    "step": 8,
    "final": false,
-   "label": "drawn here",
    "shows": "Collapse.",
    "class": "conflict",
    "checks": [
@@ -2997,7 +2725,6 @@
    ],
    "step": 9,
    "final": false,
-   "label": "drawn here",
    "shows": "Two layers with points at the top and long tails below.",
    "class": "figure",
    "checks": [],
@@ -3013,7 +2740,6 @@
    ],
    "step": 10,
    "final": true,
-   "label": "drawn here",
    "shows": "The star has six points and a raised middle.",
    "class": "figure",
    "checks": [],

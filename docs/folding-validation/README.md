@@ -1,9 +1,9 @@
 # Checking the folding workbook
 
 **Reader:** maintains the [folding workbook](../folding-workbook.md) and wants
-to know how far its pictures can be trusted. **Point:** of the 162 states marked
-“drawn”, computation now settles 20; the rest need paper, and nobody has
-folded one for this record yet.
+to know how far its pictures can be trusted. **Point:** of the 155 states marked
+“drawn”, computation settles 13; the rest need paper, and nobody has folded one
+for this record yet.
 
 ## Three kinds of evidence
 
@@ -21,12 +21,15 @@ that reaches a shape does not show that the drawing's proportions are right.
 
 | class | states | finals | what is left to do |
 | --- | --- | --- | --- |
-| Already computed | 7 | 3 | nothing to compute: the label “drawn” is out of date |
 | Now computed | 4 | 2 | fang of shark 7 and 9, concave tetrahedron 14, grapes 19: could replace the drawings |
 | Between two states | 6 | 0 | exactly impossible without stretch; the picture can only suggest the movement |
 | Creases disagree | 3 | 1 | Gepetto 10, six-pointed star 8, concave cube 11: the printed creases need correcting |
 | Computed base, drawn finish | 65 | 15 | the last computed state is rechecked; the finishing folds exist only as words |
 | Figure only | 77 | 16 | no crease data leads there |
+
+The workbook was merged with 162 states marked “drawn”, 37 of them final. Seven
+were computed all along and had kept the label of the step before: box 13–15,
+hexagonal box 14–15, coffee cup 12 and empty can 10. They now count as computed.
 
 [`inventory.md`](inventory.md) has one row per state with its checks and the
 question a folder should answer. The classes are assigned by hand; the code
@@ -34,29 +37,33 @@ refuses a drawn state without a class, and a class whose checks fail.
 
 ## What the checks found
 
-Differences between the workbook and its own creases. The pages are unchanged.
+**Corrected on 24 December 2026**
 
-1. **Stale labels.** Box 13–15, hexagonal box 14–15, coffee cup 12 and empty can
-   10 are computed. `collapse` in `kernel.mjs` copies the `drawn` flag of the
-   step before.
-2. **Gepetto, step 8.** With the hands as printed, square E cannot stay flat and
-   twist flat: its four pleats would each have to lie over the next. The same
-   twist works when E is turned 45°. That pattern is ours, not the booklet's.
-3. **Six-pointed star, step 7.** The creases named there cannot fold by
-   themselves. With the long diagonal of step 5 they can, but not with the
-   mountains and valleys shown.
-4. **Concave cube, step 8.** The renewed creases form three runs of four edges. To
-   draw the twelve edges of a cube once takes at least four runs.
-5. **Pinocchio, step 5.** The text puts the pentagon's point under a corner of the
-   square; the picture puts it under the middle of an edge.
-6. **Grapes, step 10.** The grid has room for 4½ triangles along the sheet; a berry
-   needs five.
-7. **Wraps.** The square, hexagon and octagon are exactly regular. The pentagon is
-   off by 0.43° in one angle, as its page says. For the heptagon the text's
-   creases meet at 126.87°, the animation's at 128.57°.
+- **Stale labels:** the seven states above. `collapse` no longer copies the flag.
+- **Pinocchio, step 5:** the text puts the pentagon's point under a corner of the
+  square; the picture had it under the middle of an edge.
+- **Grapes, steps 10–14:** steps 5–9 divide the sheet into quarters, which gives six
+  triangles along it. The net was drawn in thirds, with room for only 4½ where the
+  berry needs five. It now uses the quarters. That the spare row is the one folded
+  behind in step 12 is our reading.
 
-Items 2–4 concern our redrawn creases. They do not show an error in Fujimoto's
-booklet, which was not consulted for this work.
+**Open: fold it, or compare the booklet, before changing the page**
+
+- **Gepetto, step 8.** With the hands as printed, square E cannot stay flat and
+  twist flat: its four pleats would each have to lie over the next. The same
+  twist works when E is turned 45°. That pattern is ours, not the booklet's.
+- **Six-pointed star, step 7.** The creases named there cannot fold by
+  themselves. With the long diagonal of step 5 they can, but not with the
+  mountains and valleys shown.
+- **Concave cube, step 8.** The renewed creases form three runs of four edges. To
+  draw the twelve edges of a cube once takes at least four runs.
+- **Heptagon wrap.** The text's creases meet at 126.87°, the animation's at 128.57°,
+  as its page says.
+
+The square, hexagon and octagon wraps are exactly regular. The pentagon is off by
+0.43° in one angle, as its page says. The open items concern our redrawn creases.
+They do not show an error in Fujimoto's booklet, which was not consulted for this
+work.
 
 ## How it is computed
 
@@ -101,8 +108,8 @@ the 100 mm bar.
 | B | the workbook's creases, printed | the crease pattern |
 | C | our control pattern, Gepetto only | the folding itself, not the workbook |
 
-Predictions are on the last pages, to be read after measuring. In Pinocchio's
-round B the pentagon is turned to match the text.
+Predictions are on the last pages, to be read after measuring. The site links the
+sheets from `folding.html` and from the eight models.
 
 ### Recording a result
 
@@ -131,6 +138,7 @@ NODE_PATH=$(npm root -g) node scripts/folding/validation/render.mjs   # needs Pl
 node --test tests/folding-validation.test.mjs
 ```
 
-The test fails when the inventory or the PDFs are older than the source. These
-files stay in `docs/`; the site build does not publish them. Whether instructions
-for whole booklet models may be published is still open from the workbook's own review.
+The test fails when the inventory or the PDFs are older than the source. The site
+build copies the committed PDFs to `assets/folding/`. The site's owner decided on
+24 December 2026 that instructions for whole booklet models may be published; the
+review of the workbook had left that open.

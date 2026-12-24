@@ -13,6 +13,7 @@ const X=geometry(EXACT),R=geometry(FLOAT),{PI}=Math,q=Q;
 export const model=id=>models.find(m=>m.id===id);
 export const after=(id,step)=>model(id).steps[step-1].after;
 const need=(ok,what)=>{if(!ok)throw Error(what);};
+const added=(id,step)=>after(id,step).marks.slice(after(id,step-1).marks.length);
 const near=(p,e,tol=1e-6)=>Math.hypot(...p.map((v,i)=>v-num(e[i])))<tol;
 const none=(bad,what)=>need(!bad.length,`${what}: ${bad.slice(0,3).join('; ')}`);
 const snapper=(kx,ky=kx)=>p=>[snap(p[0],kx),snap(p[1],ky)];
@@ -185,7 +186,7 @@ check('wrap-7','exact','The creases from M to the sheet’s corners meet at arcc
 for(const [n,a,b,s] of TWISTS)check(twistId(n,a,b,s),'exact',`The ${n}-sided twist at ${a}/${b}${s?', shifted,':''} folds flat: lengths kept, no tear, and a stacking in which no layer passes through another.`,()=>checkTwist(n,a,b,s));
 for(const n of [4,6])check('tube-'+n,'exact',`Between the open ${n===4?'square':'hexagonal'} ring and the closed bottom there is no unstretched state: the twist in between bends or buckles the paper.`,()=>checkTube(n));
 for(const [id,step,k,what] of [['box',13,2,'closed bottom'],['box',14,2,'finished box'],['hexagonal-box',14,3,'closed bottom'],['hexagonal-box',15,3,'finished box'],['coffee-cup',12,3,'closed cup'],['empty-can',10,3,'finished can']])
-  check(`${id}-${step}`,'exact',`Step ${step} of “${model(id).title}” (${what}) comes from its creases without stretch or tear, although the page labels it “drawn”.`,()=>{const f=exactSolid(after(id,step),snapper(k),p=>p.map(v=>snap(v,k)));return f.length+' faces';});
+  check(`${id}-${step}`,'exact',`Step ${step} of “${model(id).title}” (${what}) comes from its creases without stretch or tear.`,()=>{const f=exactSolid(after(id,step),snapper(k),p=>p.map(v=>snap(v,k)));return f.length+' faces';});
 check('fang-rolled','exact','Step 7 of the fang can be computed: the doubled triangle bends into a six-sided ring with the tall corner standing.',()=>exactSolid(fang(false),snapper(3),p=>p.map(v=>snap(v,3))).length+' faces');
 check('fang-closed','exact','Step 9 of the fang can be computed: the band closes flat after 120° and the tooth stands on it.',()=>exactSolid(fang(true),snapper(3),p=>p.map(v=>snap(v,3))).length+' faces');
 check('tetrahedron-closed','exact','The creases of steps 2–7 put the whole 1 : √2 sheet on the six edge-to-centre triangles of a regular tetrahedron.',()=>exactSolid(funnelTetrahedron(),snapper(2),p=>p.map(v=>snap(v,2))).length+' faces, every edge covered');
@@ -196,9 +197,11 @@ check('tetrahedron-flaps','exact','The four narrow triangles at the middles of t
 check('berry-closed','exact','A net of 5 × 3 rows of equal triangles closes into a regular icosahedron, with the ten edge triangles folded in half against the faces.',()=>{
   const h=mul(q(1,2),r3),st=berry(),of=p=>[snap(p[0],1),mul(q(Math.round(p[1]/(RT3/2))),h)];
   return exactSolid(st,of,(_,e,p)=>berryExact(Math.round(p[1]/(RT3/2)),Math.round(2*p[0]))).length+' faces';});
-check('berry-net','exact','The triangle grid drawn in step 10 of Grapes is too coarse: only 4½ triangles fit along the sheet, and the berry needs 5.',()=>{
-  // Sheet 1 × 1/√3 with three rows: height 1/(3√3), side 2/9.
-  const side=div(mul(q(2),div(q(1),mul(q(3),r3))),r3);need(isZero(sub(side,q(2,9))),'side');need(sign(sub(q(1),mul(q(5),side)))<0,'fits');return 'side 2/9 of the sheet length; five need 10/9';});
+check('berry-net','exact','The triangle grid of Grapes has four rows with room for six triangles along the sheet, so the net of 5 × 3 rows fits. Every slanting crease of step 8 lies on that grid.',()=>{
+  // Sheet 1 × 1/√3 in quarters: a row is 1/(4√3) high, so a triangle's side is 1/6.
+  const w=div(q(1),r3),row=mul(q(1,4),w),side=div(mul(q(2),row),r3);need(isZero(sub(side,q(1,6))),'side');need(sign(sub(q(1),mul(q(5),side)))>0,'five do not fit');
+  const grid=after('grapes',11).marks,rows=new Set(grid.filter(l=>Math.abs(l.a[1]-l.b[1])<1e-9).map(l=>Math.round(l.a[1]/num(row)))),on=(l,g)=>[l.a,l.b].every(([x,y])=>Math.abs(R.left(g.a,g.b,[y,x]))<1e-6);
+  need([1,2,3].every(k=>rows.has(k)),'rows');const fan=added('grapes',8).filter(l=>Math.abs(l.a[0]-l.b[0])>1e-6);need(fan.length>0&&fan.every(l=>grid.some(g=>on(l,g))),'a crease of step 8 is off the grid');return 'side 1/6 of the sheet length; five need 5/6';});
 check('gepetto-printed','exact','With the pleats square to the small square E and handed as printed, E cannot stay flat and twist flat: each pleat would have to lie over the next, all the way round. The other creases of step 8 cannot help.',()=>{
   const {outline,lines}=gepettoMarks();
   // At a corner of E: quarter 0 is E, then a strip, the wedge, the next strip.
@@ -210,11 +213,9 @@ check('gepetto-printed','exact','With the pleats square to the small square E an
   const drawn=model('gepetto').steps[7].todo.lines,has=(a,b)=>drawn.some(l=>near(l.a.slice(0,2),a)&&near(l.b.slice(0,2),b));need(has([q(0),q(0)],[q(2),q(2)])&&has(mid,[q(0),q(2)]),'step 8 has changed');
   need(!isZero(X.cross(diagonal,slant)),'the extra creases can fold');need(!isZero(X.dot(slant,pleat))&&!isZero(X.cross(slant,pleat)),'the slanting crease can cross a pleat');return `at each corner of E one strip must lie over the next (${orders.length} local order${orders.length>1?'s':''}); all four cover E, so the order would be a cycle. The kernel refuses it too`;});
 check('gepetto-control','exact','If E is turned 45°, so that its pleats run along its own diagonals, the same twist does fold flat.',()=>{const {outline}=gepettoMarks(true);return certify(exactFlat(controls.gepetto(),snapper(1)),outline.map(p=>p.map(v=>q(v))));});
-check('pinocchio-corner','exact','Step 5 of Pinocchio puts the pentagon’s point under the middle of an edge of the drawn square, not under a corner as its text says.',()=>{
-  const st=after('pinocchio',5),corners=outlineOf(st).map(snapper(1)),tip=st.marks[0].a;need(Math.abs(tip[0])<1e-9&&tip[1]>0,'tip');
-  need(!corners.some(c=>isZero(c[0])),'a corner is above the tip');need(corners.filter(c=>sign(sub(c[1],q(1)))===0).length===2,'edge');return 'corners at (±1, ±1); the pentagon’s point lies on the line x = 0';});
-check('pinocchio-fits','exact','Turned so that its point is under a corner, the same pentagon still lies inside the square.',()=>{
-  const r=q(43,50);let p=[q(0),r];for(let i=0;i<5;i++){const s=x=>sign(x)<0?neg(x):x;need(sign(sub(r2,add(s(p[0]),s(p[1]))))>0,'sticks out');p=turn(p,[C72,S72]);}return 'radius 0.86 for a sheet of side 2';});
+check('pinocchio-fits','exact','The pentagon of step 5 of Pinocchio points at a corner of the square, as the text says, and lies inside it.',()=>{
+  const st=after('pinocchio',5),r=q(43,50),corners=outlineOf(st).map(snapper(2)),tip=st.marks[0].a;need(corners.some(c=>X.same(c,[q(0),r2])),'no corner at the top');need(near(tip.slice(0,2),[q(0),r]),'tip');
+  let p=[q(0),r];for(let i=0;i<5;i++){need(X.inside(corners,p,true),'sticks out');p=turn(p,[C72,S72]);}return 'radius 0.86 for a sheet of side 2';});
 check('star-incomplete','exact','The creases named in step 7 of the six-pointed star cannot fold by themselves: at both triangle centres two creases meet at 120° and stop.',()=>{
   const c=[div(SQ2,q(3)),q(0)],U=[q(0),T6],V=[q(0),neg(T6)],a=X.minus(U,c),b=X.minus(V,c);need(!isZero(X.cross(a,b)),'straight');need(isZero(add(X.dot(a,b),mul(q(1,2),X.dot(a,a)))),'120°');
   const {outline,lines}=starMarks(false);need(refuses(()=>collapse(sheet(outline),lines.map(l=>({...l,k:'U'})),{root:[.85,.02],open:true})),'closes');return 'a corner where only two creases meet folds only if they form one straight line';});
@@ -234,7 +235,6 @@ check('cube-creases','numerical','None of the 32 slanting crease pieces renewed 
 check('stem-golden','numerical','The five-sided flower on a stem (Cherry blossom, Shooting star) stacks cleanly when the stem crease uses the golden ratio itself. The program’s rounded 0.618 lets a layer overrun a crease by an amount that vanishes at a tolerance of 0.0001.',()=>{
   const shut=reach=>{const s=stem(5,{len:2,ratio:1/3,reach});return collapse(sheet(s.box),s.lines,{root:s.c,open:true});},rounded=shut(.618);
   none(recheck(shut((Math.sqrt(5)-1)/2)),'golden ratio');need(recheck(rounded).length>0,'rounding no longer matters: retire this check');none(recheck(rounded,1e-4),'rounded');return 'clean at 1e-7 with the golden ratio, at 1e-4 with 0.618; harmless in paper';});
-const added=(id,step)=>after(id,step).marks.slice(after(id,step-1).marks.length);
 check('leaves-alone','numerical','The creases strengthened in step 6 of “Stem and leaves” do not fold flat by themselves, whatever their hands.',()=>{
   const lines=added('stem-and-leaves',6);need(refuses(()=>collapse(sheet(outlineOf(after('stem-and-leaves',6))),lines.map(l=>({...l,k:'U'})),{root:[1.01,.3],open:true})),'they fold');return `${lines.length} creases; the kernel finds no flat state`;});
 check('arrowhead-pleats','numerical','In the arrowhead pattern pleats of the three small twists stop in the middle of the paper.',()=>{

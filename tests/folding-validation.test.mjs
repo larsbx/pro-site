@@ -56,9 +56,13 @@ test('every named check holds',()=>{
 });
 test('the inventory covers each drawn state once and leaves nothing out',()=>{
   const rows=inventory(),drawn=models.flatMap(m=>m.steps.flatMap((s,i)=>s.after.drawn?[`${m.id} ${i+1}`]:[]));
-  assert.deepEqual(rows.map(r=>`${r.model} ${r.step}`),drawn);assert.equal(rows.length,162);assert.equal(rows.filter(r=>r.final).length,37);
-  assert.deepEqual(tally(rows),{computed:7,derived:4,strained:6,conflict:3,base:65,figure:77});
-  for(const r of rows){assert.ok(CLASSES[r.class]&&r.ask);if(['computed','derived','strained','conflict'].includes(r.class))assert.ok(r.checks.length,`${r.model} ${r.step} has no evidence`);}
+  assert.deepEqual(rows.map(r=>`${r.model} ${r.step}`),drawn);assert.equal(rows.length,155);assert.equal(rows.filter(r=>r.final).length,34);
+  assert.deepEqual(tally(rows),{derived:4,strained:6,conflict:3,base:65,figure:77});
+  for(const r of rows){assert.ok(CLASSES[r.class]&&r.ask);if(['derived','strained','conflict'].includes(r.class))assert.ok(r.checks.length,`${r.model} ${r.step} has no evidence`);}
+});
+test('a state computed after a drawing does not inherit its label',()=>{
+  for(const [id,...steps] of [['box',13,14,15],['hexagonal-box',14,15],['coffee-cup',12],['empty-can',10]])for(const s of steps)assert.ok(!after(id,s).drawn,`${id} ${s}`);
+  const {st,outline}=flatTwist(),t=twist(6,.25);assert.equal(collapse({...sheet(outline),drawn:true},t.lines,{root:[0,0],sym:6}).drawn,false);assert.ok(st.flat);
 });
 test('the sheets cover the eight models, true to size and inside the paper',()=>{
   assert.deepEqual(SHEETS.map(s=>s.model),['wrap-4','wrap-5','wrap-6','wrap-7','wrap-8','pinocchio','gepetto','six-pointed-star']);

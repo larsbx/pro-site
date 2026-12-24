@@ -41,9 +41,9 @@ const COVER=page('Fold tests for the Fujimoto workbook',`
 <h3>Print</h3><p>Print at <b>100 %</b>, single-sided; switch off “fit to page”. Every pattern page has a 100 mm bar. If the bar is not between 99.5 and 100.5 mm, print again.</p>${RULER}
 <h3>Fold in rounds, in this order</h3>${table(['Round','Paper','It tests'],[['A',esc(ROUNDS.A),'the instructions'],['B',esc(ROUNDS.B),'the crease pattern'],['C',esc(ROUNDS.C),'whether the idea works with other creases']])}
 <ol><li>Use a new sheet for every attempt.</li><li>After each step tick one box: <b>as shown</b>; <b>differs</b> (you got further, but it looks different); <b>stuck</b> (you could not do it). Leave the rest empty after “stuck”. A round has boxes only at the steps it covers.</li><li>Tick what the paper did, not what you think was meant. A failure is a result.</li><li>If you added a crease the text does not mention, that step “differs”. Draw the crease on the sheet.</li><li>Measure to the nearest half millimetre and the nearest degree.</li><li>Take a photograph of the result and of the sheet unfolded again.</li><li>Only then read the predictions on the last pages.</li></ol>
-<h3>Hand in</h3><p>Copy each round into <code>docs/folding-validation/observations.json</code>. The form is described in <code>docs/folding-validation/README.md</code>. Two people who fold independently are worth more than one person who folds twice.</p>
+<h3>Pass it on</h3><p>Results are collected in the project’s public repository, github.com/larsbx/pro-site, in <code>docs/folding-validation/observations.json</code>; the README beside it describes the form. Two people who fold independently are worth more than one person who folds twice.</p>
 <h3>Contents</h3><p>${SHEETS.map(s=>esc(model(s.model).title)).join(' · ')} · predictions</p>
-<p class="small">After Shuzo Fujimoto, 創造性を開発する ねじり折り (2), 1983, pages 46–52. Designs remain their authors’. The diagrams are redrawn and the instructions are written anew. For testing, not for distribution.</p>`,'cover');
+<p class="small">After Shuzo Fujimoto, 創造性を開発する ねじり折り (2), 1983, pages 46–52. Designs remain their authors’. The diagrams are redrawn and the instructions are written anew.</p>`,'cover');
 
 const shown=x=>x.predict==null?'no prediction':`${x.predict.toFixed(1)} ${x.unit}`;
 function answers(){

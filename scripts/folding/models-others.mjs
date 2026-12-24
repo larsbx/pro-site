@@ -88,7 +88,7 @@ export const pinocchio=program({id:'pinocchio',title:'Pinocchio',jp:'Pinocchio',
    .fold([[-1,1],[1,-1]],[-1,-1],'Fold it on the diagonal. Mark quarters on one short side.')
    .rotate(45,'Turn it so that the long side lies at the bottom.')
    .lines([],'Divide the half circle at the middle of the long side into five equal angles, using the convergent method. Pinch the first guess and correct it, as in the star on page 2.',{labels:[0,1,2,3,4].map(k=>({p:polar(.45,18+36*k),t:String(k+1)}))});
-  s.fresh(sheet(sq),'Open the square. Ten creases run out from the centre. Mark a regular pentagon on them, with one point under a corner of the square.',{lines:[...P.map((p,i)=>({a:p,b:P[(i+1)%5],k:'V'})),...P.map(p=>({a:[0,0],b:p,k:'M'})),...P.map((p,i)=>({a:[0,0],b:mid(p,P[(i+1)%5]),k:'V'}))]});
+  s.fresh(sheet(ngon(4,q,90)),'Open the square. Ten creases run out from the centre. Mark a regular pentagon on them, with one point under a corner of the square.',{lines:[...P.map((p,i)=>({a:p,b:P[(i+1)%5],k:'V'})),...P.map(p=>({a:[0,0],b:p,k:'M'})),...P.map((p,i)=>({a:[0,0],b:mid(p,P[(i+1)%5]),k:'V'}))]});
   const cap=[flat([[-.22,.72],[.02,1.18],[.46,1.0],[.2,.7]]),flat([[-.1,.78],[.08,1.06],[.32,.94]],{up:false})];
   s.draw([flat(P),flat([[-.42,.2],[-.8,.27],[-.5,-.7]],{up:false}),flat([[.42,.2],[.8,.27],[.5,-.7]],{up:false}),flat([[-.3,-.7],[.3,-.7],[0,-.2]],{up:false}),...cap],'Fold the paper in along the five sides. At the top, draw the corner of the square out again: it will be the cap.',{arrows:[{from:[0,.9],to:[.15,1.5],k:'M'}]});
   const ringLines=[.25,.5,.75].flatMap(k=>P.map((p,i)=>({a:scale(k,p),b:scale(k,P[(i+1)%5]),k:k===.5?'M':'V'})));

@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {results} from './checks.mjs';
 import {CLASSES,inventory,tally} from './inventory.mjs';
-import {checkObservations} from './protocol.mjs';
+import {SHEETS,checkObservations} from './protocol.mjs';
 
 const at=name=>new URL('../../../docs/folding-validation/'+name,import.meta.url),OBS=JSON.parse(readFileSync(at('observations.json'),'utf8'));
 /** What people reported for one step of the workbook. Round C uses our own pattern, so it says nothing about the workbook. */
@@ -40,7 +40,7 @@ ${[...byModel.values()].map(g=>`### ${g[0].title}\n\n${table(['step','shows','cl
 export function files(observations=OBS){
   const bad=checkObservations(observations);if(bad.length)throw Error(bad.join('\n'));
   const rows=inventory(),checks=results(),failed=checks.filter(c=>!c.ok);if(failed.length)throw Error(failed.map(c=>`${c.id}: ${c.detail}`).join('\n'));
-  return {'inventory.json':JSON.stringify({states:rows.length,tally:tally(rows),checks,rows},null,1)+'\n','inventory.md':markdown(rows,checks,observations.observations)};
+  return {'inventory.json':JSON.stringify({states:rows.length,tally:tally(rows),tested:SHEETS.map(s=>s.model),checks,rows},null,1)+'\n','inventory.md':markdown(rows,checks,observations.observations)};
 }
 export const stale=()=>Object.entries(files()).filter(([n,text])=>{try{return readFileSync(at(n),'utf8')!==text;}catch{return true;}}).map(([n])=>n);
 if(process.argv[1]===fileURLToPath(import.meta.url)){
