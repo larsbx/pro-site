@@ -1,0 +1,13 @@
+/* Base-by-finish grid on the Fujimoto subject page. */
+.twist-grid{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;margin:1rem 0}
+.twist-grid table{border-collapse:collapse;width:100%;min-width:760px;font-size:.88rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.twist-grid caption{caption-side:top;text-align:left;color:var(--reading-muted);padding-bottom:.5rem}
+.twist-grid th,.twist-grid td{border:1px solid var(--line);padding:.45rem .4rem;text-align:center}
+.twist-grid th{background:var(--soft);font-weight:600}
+.twist-grid th[scope=row]{text-align:left;white-space:nowrap}
+.twist-grid thead abbr{text-decoration:none}
+.twist-grid .twist-empty{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--soft) 5px 7px)}
+.twist-empty span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.twist-grid td{position:relative}
+.twist-finishes{columns:3;font-size:.9rem;color:var(--reading-muted);padding-left:1.7rem;margin:.6rem 0 1.2rem}
+@media(max-width:600px){.twist-finishes{columns:2}}

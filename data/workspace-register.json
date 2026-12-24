@@ -2212,6 +2212,24 @@
           "note": "§2: reversed edge marks match only at complementary ratios, forcing the uniform half ratio; a necessary condition, not a folding.",
           "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
           "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/05750caa3aa48a98fc6dfe1af6da400b9c70e7b3/research/spectre-fujimoto.md"
+        },
+        {
+          "blob_sha": "2ece463d2c6bb575f588f6fa4a65ac62d63f0a83",
+          "id": "twist-catalogue",
+          "kind": "source",
+          "label": "Twist-fold catalogue",
+          "note": "148 classified works with page references; inferred fields are listed per row.",
+          "revision": "27634a1a057cf55fcd60aff3b8ac4a02df044f30",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/27634a1a057cf55fcd60aff3b8ac4a02df044f30/catalogue/twist-works.json"
+        },
+        {
+          "blob_sha": "de9cec08e543140c47549f20ce0edf4319cf3863",
+          "id": "twist-catalogue-tests",
+          "kind": "source",
+          "label": "Twist-fold catalogue tests",
+          "note": "Numbering, reused range and base-to-finish tables; run by hand.",
+          "revision": "27634a1a057cf55fcd60aff3b8ac4a02df044f30",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/27634a1a057cf55fcd60aff3b8ac4a02df044f30/catalogue/test_catalogue.py"
         }
       ],
       "statement": "Isolate unresolved stationary points and equality or Pareto ties with exact certificates; keep global overlap and continuous-foldability obligations separate from the conditional calibration model.",

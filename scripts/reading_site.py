@@ -19,6 +19,7 @@ import isnad_surfaces
 import reading_expositions as expositions
 import research_updates
 import tangle_typology
+import twist_catalogue
 import visuals
 import folding_book
 
@@ -241,11 +242,13 @@ def subject(data,index,pid,bundle):
 <section class="context"><h2>Context</h2>{overview}</section>
 {developments}
 {result}
+{twist_catalogue.render(p) if pid==twist_catalogue.PROJECT else ""}
 {experiments(pid,index)}
 <section id="project-next"><h2>Open question</h2><p>{esc(p["next"])}</p><p class="scope">{esc(p["boundary"])}</p></section>
 <p class="source-line project-source">{source_link} · {"Historical catalogue baseline" if recent else "Reviewed catalogue revision"} <code>{esc(p["revision"][:12])}</code></p></article>'''
     css=("reading-labs.css",) if p["demos"] else ()
     if pid==tangle_typology.PROJECT:css+=("tangle-typology.css",)
+    if pid==twist_catalogue.PROJECT:css+=("twist-catalogue.css",)
     return page(title,body,prefix="../",extra_css=css)
 
 def local_lab(data,index,d,parent):
