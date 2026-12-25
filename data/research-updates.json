@@ -13,8 +13,8 @@
       "project": "fujimoto",
       "repository": "larsbx/fujimoto-oragami-theory-research",
       "baseline": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
-      "head": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
-      "changed": false
+      "head": "27634a1a057cf55fcd60aff3b8ac4a02df044f30",
+      "changed": true
     },
     {
       "project": "traffic",
@@ -288,6 +288,16 @@
         "Hosted checks at the Stepanov review head"
       ],
       "review_date": "2026-12-18"
+    },
+    {
+      "project": "fujimoto",
+      "head": "27634a1a057cf55fcd60aff3b8ac4a02df044f30",
+      "claims": [
+        "A catalogue of the booklet’s twist folds",
+        "How far does the folded rim stick out?",
+        "Lean build at the catalogue head"
+      ],
+      "review_date": "2026-12-24"
     }
   ]
 }

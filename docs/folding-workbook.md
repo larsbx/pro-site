@@ -41,3 +41,10 @@ page works without JavaScript, and without WebGL the drawings play instead.
 Edit its program and rebuild. Then run `node --test tests/folding.test.mjs`
 (geometry, every program, every motion) and, after `npm run build`,
 `python3 tests/folding_browser.py` (every state in a real browser).
+
+## How far the pictures are checked
+
+[Checking the folding workbook](folding-validation/README.md) lists every drawn
+state with what computation says about it, and has printable fold tests for the
+wraps, Pinocchio, Gepetto and the six-pointed star. Changing a model may make
+that inventory stale; its test says so.

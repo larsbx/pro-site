@@ -3,7 +3,7 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "ff11e75c954f8b4a79c44ca0f7bea334ed2bffc292c66544635a726218712d0f",
+  "corpus_sha256": "d3f59f00774b9e77134accc51be12e77f13682f85e5679919e3028bdab0beace",
   "glossary_sha256": "e9ea1b3539da88ca3798ba81ade18673cdc52264c72b85e488659c78d72dfe02",
   "scope": "Portfolio records (including evidence/source prose, the tangle taxonomy and its reviewed argument guides), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
@@ -11,7 +11,7 @@
     "projects": 51,
     "demos": 10,
     "help_topics": 143,
-    "source_units": 2909,
+    "source_units": 2921,
     "entries": 301,
     "observed": 282,
     "background": 19,
@@ -39,7 +39,7 @@
       "specialized": 11
     },
     "fujimoto": {
-      "external": 6,
+      "external": 7,
       "field": 30,
       "project": 7,
       "specialized": 13
@@ -392,6 +392,7 @@
       "pleat",
       "projection",
       "proof",
+      "python-tool",
       "rational",
       "reachable-state",
       "reference-mark",
@@ -2004,8 +2005,8 @@
       ]
     },
     "ci": {
-      "units": 61,
-      "occurrences": 68,
+      "units": 63,
+      "occurrences": 70,
       "projects": [
         "biz-kit",
         "estate",
@@ -2424,8 +2425,8 @@
       ]
     },
     "crease-pattern": {
-      "units": 8,
-      "occurrences": 8,
+      "units": 9,
+      "occurrences": 9,
       "projects": [
         "fujimoto"
       ],
@@ -2436,6 +2437,11 @@
           "excerpt": "Fold a sheet to mark a fraction of its width. How many creases are needed, and how does error carry from one mark to the next? The project separates exact mathematical fold programs from physical calibration."
         },
         {
+          "unit": "project/fujimoto/claim/9/text",
+          "surface": "crease pattern",
+          "excerpt": "For the ¼-shifted twist the booklet says (p. 20) that a folded rim edge sticks out by 45° on the square and 18° on the pentagon, lines up on the hexagon, and falls inside from the heptagon on. The expression 540°/n − 90° agrees with all four remarks. It is a fit: the square and pentagon fix it, and "
+        },
+        {
           "unit": "help/poster-fold-lab/what",
           "surface": "creases",
           "excerpt": "Construction creases and intersections realize mathematical division programs."
@@ -2444,11 +2450,6 @@
           "unit": "help/poster-paper-motifs/what",
           "surface": "crease patterns",
           "excerpt": "Matched polygonal twist crease patterns and local witnesses for 7, 9, 12 and 30 sides."
-        },
-        {
-          "unit": "imported/demos/fold-lab.html/19",
-          "surface": "creases",
-          "excerpt": "= k/n you already have creased. The red point is where the construction creases cross; folding through it gives the new division."
         }
       ]
     },
@@ -4686,8 +4687,8 @@
       ]
     },
     "lean": {
-      "units": 119,
-      "occurrences": 122,
+      "units": 123,
+      "occurrences": 126,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -6057,8 +6058,8 @@
       ]
     },
     "proof": {
-      "units": 245,
-      "occurrences": 279,
+      "units": 246,
+      "occurrences": 280,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -6291,13 +6292,14 @@
       ]
     },
     "python-tool": {
-      "units": 30,
-      "occurrences": 31,
+      "units": 31,
+      "occurrences": 32,
       "projects": [
         "estate",
         "euler-powers",
         "finite-group-tensor-geometry",
         "finite-kernels",
+        "fujimoto",
         "ida",
         "langlands",
         "lean-goose",
@@ -6317,6 +6319,11 @@
           "excerpt": "python-tests rejected the renewal packet checksum file; lean-proofs was cancelled by a runner shutdown."
         },
         {
+          "unit": "project/fujimoto/claim/10/text",
+          "surface": "Python",
+          "excerpt": "The Lean workflow passed at the reviewed head. It does not run the catalogue’s Python tests."
+        },
+        {
           "unit": "project/traffic/overview/3",
           "surface": "Python",
           "excerpt": "The work combines Lean theorems about conservation, blocker cycles and finite recurrence certificates with exact Python-to-Lean trace comparisons. More difficult asymptotic probability and density questions remain separate."
@@ -6325,11 +6332,6 @@
           "unit": "project/traffic/stack/3",
           "surface": "Python",
           "excerpt": "Python"
-        },
-        {
-          "unit": "project/traffic/claim/2/text",
-          "surface": "Python",
-          "excerpt": "The merged integration records 26,650 Python-to-Lean ticks, 2,213 Python tests and an axiom audit. These are the reported checks for that integration, not a general traffic prediction."
         }
       ]
     },
@@ -8333,8 +8335,8 @@
       ]
     },
     "twist-fold": {
-      "units": 2,
-      "occurrences": 2,
+      "units": 4,
+      "occurrences": 4,
       "projects": [
         "fujimoto"
       ],
@@ -8343,6 +8345,16 @@
           "unit": "project/fujimoto/overview/2",
           "surface": "twist-fold conditions",
           "excerpt": "The research formalizes constructions from Shuzo Fujimoto's folding work in Lean and Mathlib: division, contraction methods, exact rational reachability, polygon geometry and local twist-fold conditions. The arithmetic and geometry have distinct hypotheses."
+        },
+        {
+          "unit": "project/fujimoto/source/twist-catalogue/label",
+          "surface": "Twist-fold",
+          "excerpt": "Twist-fold catalogue"
+        },
+        {
+          "unit": "project/fujimoto/source/twist-catalogue-tests/label",
+          "surface": "Twist-fold",
+          "excerpt": "Twist-fold catalogue tests"
         },
         {
           "unit": "imported/demos/mechanical-metamaterials.html/4",

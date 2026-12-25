@@ -8,7 +8,7 @@ Portfolio records (including evidence/source prose, the tangle taxonomy and its 
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-2909 source units across 51 projects, 10 demonstrations and 143 original help topics. 301 glossary entries: 282 uniquely matched, 19 supporting/background.
+2921 source units across 51 projects, 10 demonstrations and 143 original help topics. 301 glossary entries: 282 uniquely matched, 19 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
@@ -25,7 +25,7 @@ Counts are distinct matched entries per project context; a shared entry can occu
 | Project | Field | Specialized | Project-defined | External | Review | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | pisot | 38 | 11 | 7 | 6 | 0 | 62 |
-| fujimoto | 30 | 13 | 7 | 6 | 0 | 56 |
+| fujimoto | 30 | 13 | 7 | 7 | 0 | 57 |
 | traffic | 22 | 17 | 3 | 5 | 0 | 47 |
 | mandelbrot | 48 | 13 | 17 | 3 | 0 | 81 |
 | ida | 14 | 6 | 5 | 3 | 0 | 28 |
@@ -263,5 +263,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `ff11e75c954f8b4a79c44ca0f7bea334ed2bffc292c66544635a726218712d0f`
+Corpus digest: `d3f59f00774b9e77134accc51be12e77f13682f85e5679919e3028bdab0beace`
 Glossary digest: `e9ea1b3539da88ca3798ba81ade18673cdc52264c72b85e488659c78d72dfe02`

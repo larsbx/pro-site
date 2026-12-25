@@ -239,7 +239,8 @@ export function collapse(st,creases,{root,sym=0,to=null,open=false,over=true,rou
   for(let i=1;i<keys;i++){const t=i/keys,r=relax(g,gather(g,tree(g,a0.map((a,j)=>a+(a1[j]-a)*t),rf)).P,rounds),q=align(g.faces[rf].map(v=>r.X[v]),g.faces[rf].map(v=>[...g.V[v],0]));
     worst=max(worst,r.strain);const fit=align(g.faces[rf].map(v=>[...g.V[v],0]),g.faces[rf].map(v=>lerp(P0[v],P1[v],t)));path.push(r.X.map(p=>fit(q(p))));}
   path.push(P1);
-  const next={...st,flat,outline,faces,over:null,cyclic:false,rank:undefined,strain:worst,
+  // Computed from its creases, whatever picture came before it.
+  const next={...st,drawn:false,flat,outline,faces,over:null,cyclic:false,rank:undefined,strain:worst,
     creased:g.edges.filter(e=>e.k==='M'||e.k==='V').map(e=>({a:g.V[e.u],b:g.V[e.v],k:e.k})),
     motion:{kind:'mesh',faces:g.faces,V:g.V,path}};
   if(order){next.over=order.over;next.rank=order.rank;next.cyclic=order.cyclic;

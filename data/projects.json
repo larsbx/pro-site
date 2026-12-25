@@ -1134,6 +1134,31 @@
             "width-actual",
             "width-refinement-ci"
           ]
+        },
+        {
+          "kind": "implementation",
+          "title": "A catalogue of the booklet’s twist folds",
+          "text": "The new catalogue has one row for each work or variant in Twist Origami I: 148 rows covering Nos. 1–112. Each gives the base twist, finish, modifiers, assembly and booklet page, and lists the fields that are inferred. It holds classifications and page numbers, not text from the booklet. Its nine tests, run by hand, check the numbering, the one range of numbers used twice, and five of the booklet’s own base-to-finish tables. They do not check that a work folds.",
+          "sources": [
+            "twist-catalogue",
+            "twist-catalogue-tests"
+          ]
+        },
+        {
+          "kind": "open",
+          "title": "How far does the folded rim stick out?",
+          "text": "For the ¼-shifted twist the booklet says (p. 20) that a folded rim edge sticks out by 45° on the square and 18° on the pentagon, lines up on the hexagon, and falls inside from the heptagon on. The expression 540°/n − 90° agrees with all four remarks. It is a fit: the square and pentagon fix it, and the other two are the only checks. No derivation from the crease pattern and no Lean proof exists yet.",
+          "sources": [
+            "twist-catalogue"
+          ]
+        },
+        {
+          "kind": "check",
+          "title": "Lean build at the catalogue head",
+          "text": "The Lean workflow passed at the reviewed head. It does not run the catalogue’s Python tests.",
+          "sources": [
+            "lean-run-1224"
+          ]
         }
       ],
       "boundary": "No physical accuracy data, structural safety, continuous foldability or global nonintersection claim. The coupon experiment is proposed; the calibration conclusions are conditional mathematical bounds.",
@@ -1261,6 +1286,33 @@
           "revision": "05750caa3aa48a98fc6dfe1af6da400b9c70e7b3",
           "note": "§2: reversed edge marks match only at complementary ratios, forcing the uniform half ratio; a necessary condition, not a folding.",
           "blob_sha": "90cc36ad5ff6c7d389b40ab4a41c441758b0b725"
+        },
+        {
+          "id": "twist-catalogue",
+          "label": "Twist-fold catalogue",
+          "kind": "source",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/27634a1a057cf55fcd60aff3b8ac4a02df044f30/catalogue/twist-works.json",
+          "revision": "27634a1a057cf55fcd60aff3b8ac4a02df044f30",
+          "note": "148 classified works with page references; inferred fields are listed per row.",
+          "blob_sha": "2ece463d2c6bb575f588f6fa4a65ac62d63f0a83"
+        },
+        {
+          "id": "twist-catalogue-tests",
+          "label": "Twist-fold catalogue tests",
+          "kind": "source",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/blob/27634a1a057cf55fcd60aff3b8ac4a02df044f30/catalogue/test_catalogue.py",
+          "revision": "27634a1a057cf55fcd60aff3b8ac4a02df044f30",
+          "note": "Numbering, reused range and base-to-finish tables; run by hand.",
+          "blob_sha": "de9cec08e543140c47549f20ce0edf4319cf3863"
+        },
+        {
+          "id": "lean-run-1224",
+          "label": "Lean build at reviewed head",
+          "kind": "workflow",
+          "url": "https://github.com/larsbx/fujimoto-oragami-theory-research/actions/runs/51237212132",
+          "revision": "27634a1a057cf55fcd60aff3b8ac4a02df044f30",
+          "state": "success",
+          "note": "Named push workflow; does not run the catalogue tests."
         }
       ],
       "demos": [

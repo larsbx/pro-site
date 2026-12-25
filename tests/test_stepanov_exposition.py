@@ -111,8 +111,30 @@ class StepanovExposition(unittest.TestCase):
                          + ((-1) ** (k - 1) * k * e[k] if k <= 2 else 0))
             self.assertEqual(s, traces(a, 5, 5))
 
-    def test_draft_boundary(self):
-        self.assertEqual(ENTRY["status"], "draft")
+    def test_specimens_recomputed_independently(self):
+        import json
+        spec = json.loads((ROOT / "data/stepanov-specimens.json").read_text())["specimens"]
+        c = spec["stepanov-count"]
+        self.assertEqual([(x ** 3 + x + 1) % 5 for x in range(5)], c["values"])
+        self.assertEqual(sorted(squares(5)), c["squares"])
+        self.assertEqual(points(5), c["points"])
+        k = spec["stepanov-circle"]
+        self.assertEqual(k["trace"], 5 + 1 - points(5))
+        self.assertEqual(k["candidates"], [a for a in range(5, -6, -1) if a * a > 20])
+        a = spec["stepanov-amplify"]
+        self.assertEqual(traces(a["candidate"], 5, 3)[1:], a["s_candidate"])
+        self.assertEqual(traces(a["trace"], 5, 3)[1:], a["s_trace"])
+        self.assertEqual([abs(v) > u for v, u in zip(a["s_candidate"], a["bounds"])], [False, False, True])
+        g = spec["stepanov-genus2"]
+        self.assertEqual(power_sums(*g["c"], 3, 8)[1:], g["s"])
+        self.assertLessEqual(abs(g["s"][6]), g["bounds"]["7"]); self.assertGreater(abs(g["s"][7]), g["bounds"]["8"])
+        figures = {t["id"]: t["figure"] for t in ENTRY["topics"] if t["figure"]}
+        self.assertEqual(figures, {"counting": "stepanov-count", "circle": "stepanov-circle", "amplification": "stepanov-amplify", "higher-genus": "stepanov-genus2"})
+
+    def test_reviewed_boundary(self):
+        self.assertEqual(ENTRY["status"], "reviewed")
+        self.assertIn("arXiv:2612.09198", ENTRY["boundary"])
+        self.assertIn("do not mention Stepanov's method", TOPIC["scope"]["definition"])
         self.assertEqual(ENTRY["project"], "finite-kernels")
         for phrase in ("cited from the pinned finite-math-kernels records", "assumes Stepanov's lemma", "bears on the Riemann hypothesis for the Riemann zeta function"):
             self.assertIn(phrase, ENTRY["boundary"])

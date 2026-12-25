@@ -140,11 +140,11 @@ export const grapes=program({id:'grapes',title:'Grapes',jp:'ぶどう',pages:[25
    .crease([[[w/2,0],[w,w/2/R3]],[w,0]],'Turn up the lower corner to make a 30° crease.')
    .crease([1,2,3,4,5].map(k=>{const y=k*w/2/R3,o=k%2;return [[[w/2,o?y+w/2/R3:y],[w,o?y:y+w/2/R3]],[w*.75,0]];}),'Fold the strip over and over along alternating slants, like a paper fan of triangles.',{show:2})
    .unfold('Open the sheet.')
-   .lines(triGrid(w,1,w/3*1.0,{along:'x'}),'Complete the net: rows of equal triangles.');
-  s.fresh(sheet(rect(1,w)),'Turn the sheet sideways. Three rows of triangles lie between the edges.',{lines:triGrid(1,w,w/3*2/R3)})
-   .fold([[0,w*.84],[1,w*.84]],[.5,w],'Fold the top edge behind.',{mountain:true})
-   .lines([0,1,2,3,4,5].map(k=>({a:[k*.2,w*.84],b:[k*.2+.1,w*.6],k:'M'})).concat([0,1,2,3,4].map(k=>({a:[k*.2+.1,w*.6],b:[k*.2+.2,w*.84],k:'M'}))),'Strengthen the zigzag below the edge.')
-   .crease([[[[1,0],[1-.18,w*.84]],[1,w*.8]]],'Crease the slanting line at the end. The end triangle will slide into the other end.');
+   .lines(triGrid(w,1,1/6,{along:'y'}),'Complete the net: four rows of equal triangles, six along each row.');
+  s.fresh(sheet(rect(1,w)),'Turn the sheet sideways. The berry needs three of the four rows, and five of the six triangles along.',{lines:triGrid(1,w,1/6)})
+   .fold([[0,w*.75],[1,w*.75]],[.5,w],'Fold the top row behind.',{mountain:true})
+   .lines([0,1,2,3,4,5].flatMap(k=>[{a:[k/6,w/2],b:[(k+.5)/6,w*.75],k:'M'},{a:[(k+.5)/6,w*.75],b:[(k+1)/6,w/2],k:'M'}]),'Strengthen the zigzag below the edge.')
+   .crease([[[[1,0],[.75,w*.75]],[1,w*.7]]],'Crease the slanting line at the end. The end triangle will slide into the other end.');
   const eye=[.25,-1,.55];
   s.draw(icosahedron({skip:i=>i%4===3||i===16||i===17||i===18}),'Close five triangles round one point. The sheet rises into a cap; the triangle X is left over between two of them.',{eye})
    .draw([flat([[0,0],[.5,.06],[.3,1]]),flat([[.5,.06],[.75,.2],[.3,1]],{up:false})],'Fold the flap X in half and flatten it. For berries with a stalk, leave X standing outside; for plain berries fold it inside.')

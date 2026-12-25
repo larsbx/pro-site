@@ -63,7 +63,8 @@ which records upstream changes not yet reflected on the site, and
 [the Mandelbrot, Hawala and Biz-kit review](docs/research-update-2026-12-14b.md),
 [the Biz-kit owned-software review](docs/research-update-2026-12-17.md),
 [the Biz-kit separately running homes review](docs/research-update-2026-12-23.md),
-and [the Stepanov experiment review](docs/research-update-2026-12-18.md).
+[the Stepanov experiment review](docs/research-update-2026-12-18.md),
+and [the twist-fold catalogue review](docs/research-update-2026-12-24.md).
 
 The standalone preview inlines CSS, JS, and downloadable catalogue data.
 Its links to the older research laboratories point to the pinned upstream
@@ -107,12 +108,16 @@ full exposition review gate.
 - **Why compute the Mandelbrot set exactly? (draft exposition)**: the
   motivation for the finite Mandelbrot research. Its polynomial facts are
   recomputed exactly by `tests/test_finite_mandelbrot_exposition.py`.
-- **Counting points: the Riemann hypothesis over a finite field (draft
+- **Counting points: the Riemann hypothesis over a finite field (reviewed
   exposition)**: the motivation for the Stepanov experiment in
-  finite-math-kernels (record 21.12). Its point counts, power sums and
-  root-location checks are recomputed in integer arithmetic by
-  `tests/test_stepanov_exposition.py`; its bounds and run costs are cited from
-  the pinned upstream README, not recomputed.
+  finite-math-kernels (record 21.12), with four stepped figures (the nine
+  points modulo 5, the roots against the circle of radius √5, amplification
+  over 𝔽₁₂₅, a genus-two candidate meeting its certificate). Their exact
+  values live in `data/stepanov-specimens.json`; `scripts/stepanov-scenes.mjs`
+  refuses the file if any differs from its own recomputation, and
+  `tests/stepanov.test.mjs` and `tests/test_stepanov_exposition.py` recompute
+  them again. The bounds Uₙ and run costs are cited from the pinned upstream
+  README, not recomputed.
 
 - **Folding workbook** (`folding.html`): every model of Fujimoto's booklet
   *Twist Origami 2* (1983), one page each, with written steps, redrawn diagrams
@@ -123,6 +128,10 @@ full exposition review gate.
   *What folding paper computes*: the division map, exact fraction costs, one bit
   per fold, the golden chain, the angle atlas and the open mixed-cost problem.
   Its formal results are pinned to the unmerged `open-questions` branch.
+- **Twist-fold catalogue**: the base-by-finish grid on the Fujimoto page, drawn by
+  `scripts/twist_catalogue.py` from the byte-identical upstream
+  `data/upstream/twist-works.json`. The build refuses the file if it differs from
+  its pinned Git blob. The grid classifies works; it proves nothing about folding.
 - **Traffic exposition animations (draft)**: five exact-state
   [illustrations](docs/traffic-exposition-animations.md) of BML ticks, jams,
   blocker loops, least jams and free-flow recurrence, computed from one shared
