@@ -3660,9 +3660,36 @@
           "note": "In-process gates; homes are separate states in one process.",
           "revision": "a5d177697c242949effece98b2d4609d73ade8bf",
           "url": "https://github.com/larsbx/biz-kit/blob/a5d177697c242949effece98b2d4609d73ade8bf/apps/storefront_host/test/phases/c2_c3_test.exs"
+        },
+        {
+          "blob_sha": "d4460969d927fd8bae525ec624db826beec731b8",
+          "id": "owned-1223",
+          "kind": "source",
+          "label": "Owned software decision at 1d3cbf6",
+          "note": "The five phase gates and the seven questions left to the owner.",
+          "revision": "1d3cbf6d7fd976a1e3a22b1009c19ad62321a362",
+          "url": "https://github.com/larsbx/biz-kit/blob/1d3cbf6d7fd976a1e3a22b1009c19ad62321a362/docs/architecture/2026-12-09-owned-software-membership-marketplace.md"
+        },
+        {
+          "blob_sha": "d2de3b6dcfdbcd7f8834fdd283b640c8e2de1f1b",
+          "id": "member-1223",
+          "kind": "source",
+          "label": "Membership certificate",
+          "note": "Issues and checks the vendor-signed certificate one home shows another.",
+          "revision": "1d3cbf6d7fd976a1e3a22b1009c19ad62321a362",
+          "url": "https://github.com/larsbx/biz-kit/blob/1d3cbf6d7fd976a1e3a22b1009c19ad62321a362/apps/storefront_host/lib/storefront_host/member_cert.ex"
+        },
+        {
+          "blob_sha": "ba1ba7014a3a1fe5ff1c78107dec0768226d9da7",
+          "id": "gates-1223",
+          "kind": "source",
+          "label": "Two-home federation gate script",
+          "note": "Starts each home, and an impostor seller, as its own process; the other gate scripts sit beside it.",
+          "revision": "1d3cbf6d7fd976a1e3a22b1009c19ad62321a362",
+          "url": "https://github.com/larsbx/biz-kit/blob/1d3cbf6d7fd976a1e3a22b1009c19ad62321a362/scripts/federation-two-homes.sh"
         }
       ],
-      "statement": "Extend verified correspondence within declared language/model boundaries; review platform acceptance independently of formal-link progress; finish the marketplace's offline-release and federation gates across separately running installations.",
+      "statement": "Extend verified correspondence within declared language/model boundaries; review platform acceptance independently of formal-link progress; settle the marketplace decision's open questions, starting with how membership certificates are issued and revoked.",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
     },

@@ -8,7 +8,7 @@ Portfolio records (including evidence/source prose, the tangle taxonomy and its 
 
 Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.
 
-2911 source units across 51 projects, 10 demonstrations and 143 original help topics. 301 glossary entries: 282 uniquely matched, 19 supporting/background.
+2921 source units across 51 projects, 10 demonstrations and 143 original help topics. 301 glossary entries: 282 uniquely matched, 19 supporting/background.
 
 | Classification | All entries | Matched entries |
 |---|---:|---:|
@@ -187,7 +187,7 @@ These are local label/notation/contract entries, not a claim that the underlying
 | G1 | 12 | PSC repository terminology for finiteness of the union of balanced-pair factors from all swap seeds; not a universal result. | project/pisot/boundary |
 | GREEN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/56 |
 | HERE | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/61 |
-| HTTP | 2 | Hypertext Transfer Protocol; interface/testing label in software records. | project/tui-story/source/mcp/note |
+| HTTP | 3 | Hypertext Transfer Protocol; interface/testing label in software records. | project/biz-kit/claim/10/text |
 | IDA | 1 | Islamic Deontic Algebra, the catalogued usul-al-fiqh-deontic-circuits project whose Lean modules taymiyyan-logic reuses. | project/taymiyyan-logic/source/readme/note |
 | IEEE | 1 | Publisher/professional association named in the city lab bibliography; not a local model term. | imported/demos/gridlock-city.html/202 |
 | IN | 1 | Ordinary user-interface wording; uppercase typography is not a distinct technical term. | imported/demos/gridlock-city.html/150 |
@@ -263,5 +263,5 @@ These are local label/notation/contract entries, not a claim that the underlying
 - Context filters show declared relevance as well as matches; project counts use matched units only.
 - No current proof, physical safety, legal authority, settlement, or numerical-to-exact inference is introduced.
 
-Corpus digest: `ad98702389b00304c4fb4dfbcc8ee49687ac3922a0833ef165425cea126cb8a8`
+Corpus digest: `d3f59f00774b9e77134accc51be12e77f13682f85e5679919e3028bdab0beace`
 Glossary digest: `e9ea1b3539da88ca3798ba81ade18673cdc52264c72b85e488659c78d72dfe02`

@@ -3,7 +3,7 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "ad98702389b00304c4fb4dfbcc8ee49687ac3922a0833ef165425cea126cb8a8",
+  "corpus_sha256": "d3f59f00774b9e77134accc51be12e77f13682f85e5679919e3028bdab0beace",
   "glossary_sha256": "e9ea1b3539da88ca3798ba81ade18673cdc52264c72b85e488659c78d72dfe02",
   "scope": "Portfolio records (including evidence/source prose, the tangle taxonomy and its reviewed argument guides), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
@@ -11,7 +11,7 @@
     "projects": 51,
     "demos": 10,
     "help_topics": 143,
-    "source_units": 2911,
+    "source_units": 2921,
     "entries": 301,
     "observed": 282,
     "background": 19,
@@ -1298,8 +1298,8 @@
       ]
     },
     "admission": {
-      "units": 39,
-      "occurrences": 39,
+      "units": 40,
+      "occurrences": 40,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -2005,8 +2005,8 @@
       ]
     },
     "ci": {
-      "units": 61,
-      "occurrences": 68,
+      "units": 63,
+      "occurrences": 70,
       "projects": [
         "biz-kit",
         "estate",
@@ -3343,8 +3343,8 @@
       ]
     },
     "finite-certificate": {
-      "units": 88,
-      "occurrences": 92,
+      "units": 93,
+      "occurrences": 98,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -3735,8 +3735,8 @@
       ]
     },
     "gate": {
-      "units": 62,
-      "occurrences": 63,
+      "units": 65,
+      "occurrences": 67,
       "projects": [
         "biz-kit",
         "crypto-composer",
@@ -6058,8 +6058,8 @@
       ]
     },
     "proof": {
-      "units": 245,
-      "occurrences": 279,
+      "units": 246,
+      "occurrences": 280,
       "projects": [
         "arborescent-tangles",
         "arithmetic-bicycle",
@@ -9061,9 +9061,13 @@
       ]
     },
     "HTTP": {
-      "units": 2,
+      "units": 3,
       "disposition": "Hypertext Transfer Protocol; interface/testing label in software records.",
       "examples": [
+        {
+          "unit": "project/biz-kit/claim/10/text",
+          "excerpt": "A home now proves its membership to another with a certificate signed by the vendor's key, but that key is a demo key, and when a certificate can be revoked early is one of seven questions the decision leaves to the owner. Serving and insta"
+        },
         {
           "unit": "project/tui-story/source/mcp/note",
           "excerpt": "Documented stdio and HTTP integration modes."

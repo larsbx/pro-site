@@ -62,6 +62,7 @@ which records upstream changes not yet reflected on the site, and
 [the 14 December PSC and S-adic source review](docs/research-update-2026-12-14.md),
 [the Mandelbrot, Hawala and Biz-kit review](docs/research-update-2026-12-14b.md),
 [the Biz-kit owned-software review](docs/research-update-2026-12-17.md),
+[the Biz-kit separately running homes review](docs/research-update-2026-12-23.md),
 [the Stepanov experiment review](docs/research-update-2026-12-18.md),
 and [the twist-fold catalogue review](docs/research-update-2026-12-24.md).
 
