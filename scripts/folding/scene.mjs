@@ -1,9 +1,8 @@
 // From a folding program to what the paper view plays: every state and motion
 // as plain rounded numbers, in one scale for as long as the paper stays the same.
-import {area,minus,segMinus,marksOn,pose,boxOf,sideOf,lerp,dist,dot,add,sub,scale,intersect} from './kernel.mjs';
-const {abs,max,sign}=Math,SIZE=2,HAIR=.006;
-const centre=P=>scale(1/P.length,P.reduce(add));
-const normal=P=>{const n=P.reduce((s,p,i)=>{const a=sub(p,P[0]),b=sub(P[(i+1)%P.length],P[0]);return add(s,[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]);},[0,0,0]);return scale(1/(Math.hypot(...n)||1),n);};
+import {area,minus,segMinus,marksOn,pose,boxOf,sideOf,lerp,dist} from './kernel.mjs';
+import {part} from './nest.mjs';
+const {abs,max,sign}=Math,SIZE=2;
 const r4=v=>Math.round(v*1e4)/1e4+0;
 const span=st=>{const {lo,hi}=boxOf(st);return max(...hi.map((h,i)=>h-lo[i]));};
 const pts=(P,k)=>P.map(p=>[0,1,2].map(i=>r4((p[i]||0)*k)));
@@ -25,19 +24,6 @@ function marks(st,k){
   return marksOn(st).flatMap(m=>{const f=st.faces[m.face],a=pose(f,m.a),b=pose(f,m.b);let ss=[[0,1]];
     if(flat)P.forEach((q,j)=>{if(j!==m.face&&st.over(j,m.face))ss=ss.flatMap(s=>segMinus(s,a,b,q));});
     return ss.map(([s,t])=>[lerp(a,b,s),lerp(a,b,t)]).filter(([u,v])=>dist(u,v)>1e-4).map(([u,v])=>[...pts([u,v],k).flat(),flat&&!st.cyclic?m.face:0]);});
-}
-/**
- * Doubled walls of a solid lie in one plane and would flicker. Move the inner
- * one by a hair: paper from lower down the sheet, or further along it, goes inside.
- */
-function part(st){
-  const F=st.faces.map(f=>{const n=normal(f.at),j=[0,1,2].reduce((b,i)=>abs(n[i])>abs(n[b])?i:b,0);return {n,j,d:dot(n,f.at[0]),c:centre(f.at),s:centre(f.poly)};}),mid=centre(st.faces.flatMap(f=>f.at));
-  const drop=(p,j)=>p.filter((_,i)=>i!==j),ccw=P=>area(P)<0?[...P].reverse():P;
-  const inside=(a,b)=>abs(a.s[1]-b.s[1])>1e-3?a.s[1]<b.s[1]:a.s[0]>b.s[0];
-  return st.faces.map((f,i)=>{const a=F[i];
-    const over=F.filter((b,j)=>{if(i===j)return false;const q=dot(a.n,b.n);if(abs(q)<1-1e-6||abs(a.d-sign(q)*b.d)>1e-4||!inside(a,b))return false;
-      const X=intersect(ccw(f.at.map(p=>drop(p,a.j))),ccw(st.faces[j].at.map(p=>drop(p,a.j))));return X.length>2&&abs(area(X))>1e-5;}).length;
-    const to=(dot(a.n,sub(mid,a.c))<0?-1:1)*over*HAIR;return over?{...f,at:f.at.map(p=>add(p,scale(to,a.n)))}:f;});
 }
 function state(st,k){
   const flat=isFlat(st),{lo,hi}=boxOf(st),faces=st.cyclic&&flat?visible(st):(flat?st.faces:part(st)).map((f,i)=>({at:wound(f,flat),up:f.up,z:flat?i:0,soft:f.soft}));

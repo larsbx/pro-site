@@ -101,6 +101,15 @@ export const pinocchio=program({id:'pinocchio',title:'Pinocchio',jp:'Pinocchio',
    .draw([...[10,48].flatMap(t=>limb(t<20?172:t,.2,1.15,.07,.1)),...[-52,235].flatMap(t=>limb(t,.2,.95,.09,.14)),...place([flat([[-.2,-.1],[.2,-.1],[.24,.1],[-.16,.1]])],{x:.63,y:-.86,turn:-20}),...place([flat([[-.24,-.1],[.16,-.1],[.2,.1],[-.2,.1]])],{x:-.6,y:-.84,turn:16}),flat(ngon(5,.45,96)),flat([[-.24,.52],[.12,.42],[.3,.72],[-.05,.86]]),flat([[-.24,.52],[-.05,.86],[-.02,1.06],[-.32,.78]],{up:false}),flat([[-.05,.86],[.3,.72],[.3,.9],[-.02,1.06]],{up:false})],'Shape the head into a small box by pleating it on these creases, bend the arms, and open the feet. Pinocchio is ready to dance.');
 });
 
+/**
+ * The doubled triangle bent round a six-sided ring, its lower rim turned by `deg`
+ * (0 open, 120 closed flat). The rims come together so that upright creases keep
+ * their length; in between, the slanting creases cannot.
+ */
+const FANG=(h=>{const b=R3,s=[-1,1],xs=[-3,-2,-1,0,1,2,3];return {lines:s.flatMap(q=>[...xs.map(x=>({a:[x,0],b:[x,q*h],k:'M'})),{a:[-h,q*b],b:[h,q*b],k:'V'},...[-4,...xs].map(x=>({a:[x,q*b],b:[x+1,0],k:'V'}))]).concat({a:[-h,0],b:[h,0],k:'V'}),
+  to:deg=>{const hex=(i,z,t=0)=>[...polar(1,60*(((i%6)+6)%6)+t),z],low=j=>hex(j,-sqrt(Math.max(0,3-4*sin(rad(deg/2))**2)),deg),mix=(P,w)=>P[0].map((_,k)=>P.reduce((t,p,i)=>t+w[i]*p[k],0));
+    return ([x,yy])=>{const y=Math.abs(yy),i=Math.min(3,Math.floor(x+1e-9)),u=x-i,v=y/b;if(y>=b-1e-9)return mix([hex(i,y-b),hex(i+1,y-b)],[1-u,u]);
+      return u+v<=1+1e-9?mix([low(i),low(i+1),hex(i,0)],[1-u-v,u,v]):mix([low(i+1),hex(i,0),hex(i+1,0)],[1-v,1-u,u+v-1]);};}};})(4);
 export const fang=program({id:'fang-of-shark',title:'A fang of shark',jp:'A FANG OF SHARK',pages:[49],group:'puzzles',paper:'One square',credit:'By Shuzo Fujimoto, 1981. '+SHOW,
   intro:'A triangle is rolled into a hexagonal ring and twisted shut. The spare corner stands up like a tooth.',
   check:'In columns of width 1, a band √3 high closes a six-sided ring exactly, as in the hexagonal box.'},s=>{
@@ -111,13 +120,11 @@ export const fang=program({id:'fang-of-shark',title:'A fang of shark',jp:'A FANG
    .crease([[[-h,b],[h,b]],[0,h]],'Crease a line across the triangle. Its height above the base is √3 columns.')
    .lines([-3,-2,-1,0,1,2].map(x=>({a:[x,b],b:[x+1,0],k:'V'})),'Crease the slanting line in every rectangle of the band, all in the same direction.')
    .fold([[-h,b],[h,b]],[0,h],'Fold the top corner down behind the band.',{mountain:true});
-  const eye=[-.45,-1,.6];
-  const tip=k=>[flat3([[-.5,.866,0],[.5,.866,0],[.35,.5*k,1.9]].map(p=>p)),flat3([[.5,.866,0],[1,0,0],[.35,.5*k,1.9]]),flat3([[-.5,.866,0],[-1,0,0],[.35,.5*k,1.9]])];
-  s.draw([...prism(6,1,1.1,{lid:false}),...tip(1.1).map(f=>({...f,at:f.at.map(p=>[p[0],p[1],p[2]+1.1])}))],'Bend the strip into a ring. Slide two columns at one end between the layers of two columns at the other end. The tall corner stands up at the back.',{eye})
-   .draw([...prism(6,1,.6,{lid:false,twist:40}),...tip(1.0).map(f=>({...f,at:f.at.map(p=>[p[0],p[1],p[2]+.6])}))],'Hold the ring at both edges and twist. The slanting creases fold in.',{eye})
-   .draw([flat3(ngon(6,1).map(p=>[...p,0])),...around(6,[[0,0,.03],[1,0,.03],[.5,.4,.03]],{up:false}),...tip(.7)],'Twist until the band closes flat. The finished fang stands on its six-sided root.',{eye});
+  const eye=[-1,-.35,.7],root=[.4,2.2],nest=p=>[p[0],Math.abs(p[1])];
+  s.collapse(FANG.lines.map(l=>l.a[0]!==l.b[0]&&l.a[1]!==l.b[1]?{...l,k:'F'}:l),'Bend the strip into a ring. Slide two columns at one end between the layers of two columns at the other end. The tall corner stands up at the back.',{eye,root,nest,open:true,to:FANG.to(0)});
+  s.draw(s.state.faces.map(f=>({...f,at:f.poly.map(FANG.to(60))})),'Hold the ring at both edges and twist. The slanting creases fold in.',{eye,nest,outline:s.state.outline})
+   .collapse(FANG.lines,'Twist until the band closes flat. The finished fang stands on its six-sided root.',{eye:[-1,-.35,.16],root,nest,to:FANG.to(120)});
 });
-
 export const can=program({id:'empty-can',title:'An empty can',jp:'AN EMPTY CAN',pages:[49],group:'puzzles',paper:'Half a square',credit:'By Shuzo Fujimoto, 1980. '+SHOW,
   intro:'An open can with a crumpled-looking bottom, twisted from half a square.',
   check:'Eight columns and height 4: the lower band is √3 high, so the six-sided ring closes exactly after 120°. The whole model is computed.'},s=>{

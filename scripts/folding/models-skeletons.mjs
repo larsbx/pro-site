@@ -3,7 +3,7 @@ import {program} from './program.mjs';
 import {rect,sheet,flat,flat3,polar,prism,skeleton,BCA,flowers,lathe,mid,add,sub,sqrt,tan,cos,sin,rad,facesOf} from './lib.mjs';
 import {bisector,meet} from './kernel.mjs';
 
-const R3=sqrt(3);
+const R3=sqrt(3),{abs,hypot}=Math;
 const TET=(a,b,c,d)=>[[a,b,c],[a,d,b],[a,c,d],[b,d,c]].map(t=>flat3(t));
 export const tumbling=program({id:'tumbling-triangles',title:'Tumbling triangles',jp:'グルグル三角',pages:[31],group:'surfaces',paper:'An ordinary sheet cut in half lengthwise',
   intro:'A strip rolled into a flat tube and folded in triangles springs up by itself into a chain of tetrahedra. Two chains make a ring that can be turned inside out for ever.',
@@ -70,8 +70,22 @@ export const convergent=program({id:'convergent-method',title:'The convergent me
 const hollow=(P,E,k=1)=>E.map(([i,j])=>flat3([[0,0,0],P[i],P[j]].map(p=>p.map(v=>v*k))));
 export const TETRA={P:[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]],E:[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]};
 const CUBE={P:[...Array(8)].map((_,i)=>[i&1?1:-1,i&2?1:-1,i&4?1:-1]),E:[...Array(8)].flatMap((_,i)=>[1,2,4].filter(b=>!(i&b)).map(b=>[i,i|b]))};
-const stand=(p)=>{ // turn a tetrahedron corner to the top
+export const stand=(p)=>{ // turn a tetrahedron corner to the top
   const u=1/sqrt(3),n=[u,u,u],x=[1/sqrt(2),-1/sqrt(2),0],y=[n[1]*x[2]-n[2]*x[1],n[2]*x[0]-n[0]*x[2],n[0]*x[1]-n[1]*x[0]],d=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);return [d(p,x),d(p,y),d(p,n)];};
+const LONG=sqrt(2)/2,EDGE=3*sqrt(2)/16; // half the long side, and where the creases meet the middle line, for a short side of 1
+/** Concave tetrahedron, step 14: the whole 1 : √2 sheet on the six edge-to-centre triangles, using only creases of steps 2–7. */
+const funnel=(()=>{
+  const T=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(p=>p.map(v=>v*EDGE)),is=(p,a,b)=>hypot(abs(p[0])-a,abs(p[1])-b)<1e-6,m=(a,b)=>a.map((v,i)=>(v+b[i])/2);
+  // The middle of a narrow triangle, laid in the plane of a corner's spoke and the edge V W.
+  const flap=(V,W)=>V.map((v,i)=>{const w=W[i]/EDGE+v/EDGE/3;return sqrt(2)*(25*v/EDGE+7.5*w)/144;});
+  const to=p=>{const [x,y]=p;
+    if(is(p,EDGE,0)||is(p,LONG-EDGE,.5))return [0,0,0];if(is(p,0,.375))return T[y>0?0:1];if(is(p,LONG,.125))return T[x>0?2:3];
+    if(is(p,0,0))return m(T[0],T[1]);if(is(p,LONG,.5))return m(T[2],T[3]);if(is(p,LONG,0))return flap(...x>0?[T[2],T[3]]:[T[3],T[2]]);if(is(p,0,.5))return flap(...y>0?[T[0],T[1]]:[T[1],T[0]]);
+    throw Error('unexpected corner '+p);};
+  const lines=[[1,1],[1,-1],[-1,1],[-1,-1]].flatMap(([sx,sy])=>{const G=[0,sy*.375],F=[sx*LONG,sy*.125],E=[sx*EDGE,0],H=[sx*(LONG-EDGE),sy*.5];return [[G,F],[G,E],[E,F],[G,H],[H,F]].map(([a,b])=>({a,b,k:'M'}));})
+    .concat({a:[0,-.5],b:[0,.5],k:'M'},{a:[-LONG,0],b:[-EDGE,0],k:'V'},{a:[EDGE,0],b:[LONG,0],k:'V'});
+  return {lines,to};
+})();
 export const tetrahedron=program({id:'concave-tetrahedron',title:'Regular tetrahedron with concave sides',jp:'じょうご型正４面体',pages:[38,39],group:'solids',paper:'A 1 : √2 rectangle, white side up',
   intro:'A solid whose faces are funnels: every face sinks to the common centre, and only the edges remain. The paper is folded white side up because its inside becomes the outside.',
   check:'In the 1 : √2 sheet the fold gives triangles with sides 0.459, 0.459 and 0.75. That is exactly the triangle between an edge and the centre of a regular tetrahedron (√6/4 : √6/4 : 1).'},s=>{
@@ -90,8 +104,8 @@ export const tetrahedron=program({id:'concave-tetrahedron',title:'Regular tetrah
   s.say('Fold the sheet in half with the centre A at the upper edge. The strong creases run from G to E, E′, F, F′, H and H′. Fold EF and E′F′, then lay F′H and FH′ on the creases beside them.')
    .draw([flat([[-1.5,.45],[-.95,.85],[-.45,.62],[0,.12]]),flat([[1.5,.45],[.95,.85],[.45,.62],[0,.12]]),flat([[-.5,.62],[.5,.62],[0,.1]],{up:false})],'The packet looks like a bird with two raised wings. G is at the bottom.',{white:true})
    .draw([flat3([[-1.4,0,.35],[0,-.55,0],[-.42,0,-.3]]),flat3([[1.4,0,.35],[0,-.55,0],[.42,0,-.3]]),flat3([[-1.4,0,.35],[0,.55,0],[-.42,0,-.3]]),flat3([[1.4,0,.35],[0,.55,0],[.42,0,-.3]]),flat3([[-.42,0,-.3],[0,-.55,0],[.42,0,-.3],[0,.55,0]])],'Open G so that G and G′ move apart. The bottom takes the shape of a boat.',{eye:[-.2,-1,.8]})
-   .draw(hollow(T,TETRA.E.slice(0,5)),'Bend the two ends round towards each other. The corners J and K meet.',{eye})
-   .draw(hollow(T,TETRA.E),'Join J and K and hold them with adhesive tape. Four sunken faces remain between six edges.',{eye});
+   .draw(hollow(T,TETRA.E.slice(0,5)),'Bend the two ends round towards each other. The corners J and K meet.',{eye,outline:k})
+   .collapse(funnel.lines.map(l=>({...l,quiet:true})),'Join J and K and hold them with adhesive tape. Four sunken faces remain between six edges. Four narrow flaps from the sides of the sheet are left over.',{eye,root:[.05,.05],nest:p=>p,bloom:true,open:true,to:p=>stand(funnel.to(p))});
 });
 
 export const cube=program({id:'concave-cube',title:'Cube with concave sides',jp:'じょうご型正６面体',pages:[40],group:'solids',paper:'Exactly 1 : √2',
