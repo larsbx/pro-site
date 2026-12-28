@@ -4,10 +4,10 @@
       "from": "G-mandelbrot-c1-BoundaryEqualitySoundness",
       "note": "C1/BoundaryEqualitySoundness; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-C1",
       "type": "implicative"
@@ -16,10 +16,10 @@
       "from": "G-mandelbrot-c1-ExitClosureForC1",
       "note": "C1/ExitClosureForC1; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-C1",
       "type": "implicative"
@@ -28,10 +28,10 @@
       "from": "G-mandelbrot-c1-FiberDefinitionAdapter",
       "note": "C1/FiberDefinitionAdapter; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-C1",
       "type": "implicative"
@@ -40,10 +40,10 @@
       "from": "G-mandelbrot-c1-ResidualClosureNoMissingLinks",
       "note": "C1/ResidualClosureNoMissingLinks; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-C1",
       "type": "implicative"
@@ -52,10 +52,10 @@
       "from": "G-mandelbrot-c1-SeparatorCatalogueCompleteness",
       "note": "C1/SeparatorCatalogueCompleteness; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-C1",
       "type": "implicative"
@@ -64,10 +64,10 @@
       "from": "G-mandelbrot-c1-SeparatorCatalogueSoundness",
       "note": "C1/SeparatorCatalogueSoundness; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-C1",
       "type": "implicative"
@@ -76,10 +76,10 @@
       "from": "G-mandelbrot-c1-TheoremTagImportSoundness",
       "note": "C1/TheoremTagImportSoundness; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-C1",
       "type": "implicative"
@@ -88,10 +88,10 @@
       "from": "G-mandelbrot-c1-TheoremTagPayloadInstances",
       "note": "C1/TheoremTagPayloadInstances; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-C1",
       "type": "implicative"
@@ -100,10 +100,10 @@
       "from": "G-mandelbrot-c1-BoundaryEqualitySoundness",
       "note": "assumption_sets; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-RequiredBlocksAssumed",
       "type": "part-whole"
@@ -112,10 +112,10 @@
       "from": "G-mandelbrot-c1-ExitClosureForC1",
       "note": "assumption_sets; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-RequiredBlocksAssumed",
       "type": "part-whole"
@@ -124,10 +124,10 @@
       "from": "G-mandelbrot-c1-FiberDefinitionAdapter",
       "note": "assumption_sets; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-RequiredBlocksAssumed",
       "type": "part-whole"
@@ -136,10 +136,10 @@
       "from": "G-mandelbrot-c1-ResidualClosureNoMissingLinks",
       "note": "assumption_sets; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-RequiredBlocksAssumed",
       "type": "part-whole"
@@ -148,10 +148,10 @@
       "from": "G-mandelbrot-c1-SeparatorCatalogueCompleteness",
       "note": "assumption_sets; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-RequiredBlocksAssumed",
       "type": "part-whole"
@@ -160,10 +160,10 @@
       "from": "G-mandelbrot-c1-SeparatorCatalogueSoundness",
       "note": "assumption_sets; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-RequiredBlocksAssumed",
       "type": "part-whole"
@@ -172,10 +172,10 @@
       "from": "G-mandelbrot-c1-TheoremTagImportSoundness",
       "note": "assumption_sets; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-RequiredBlocksAssumed",
       "type": "part-whole"
@@ -184,10 +184,10 @@
       "from": "G-mandelbrot-c1-TheoremTagPayloadInstances",
       "note": "assumption_sets; open",
       "source": {
-        "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+        "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
         "label": "docs/C1_claim_relationship_graph.json",
-        "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+        "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+        "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
       },
       "to": "G-mandelbrot-c1-RequiredBlocksAssumed",
       "type": "part-whole"
@@ -2558,7 +2558,7 @@
       "title": "Direct tessellation matching forces ratio one half"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-traffic-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -2599,7 +2599,7 @@
       "title": "Reusable formal traffic-net semantics"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "O-traffic-next",
       "kind": "obligation",
       "project": "traffic",
@@ -2648,7 +2648,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-traffic-gridlock-criterion",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2681,7 +2681,7 @@
       "title": "Complete, fair traffic nets: gridlock criterion"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-traffic-blocker-cycle",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2708,7 +2708,7 @@
       "title": "A repeated blocker within the occupied carrier"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-traffic-class-conservation",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2735,7 +2735,7 @@
       "title": "Per-class vehicle conservation"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-traffic-free-recurrence",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2768,7 +2768,7 @@
       "title": "Finite recurrence certificate for free flow"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-traffic-mixed-torus-gridlock",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2807,7 +2807,7 @@
       "title": "Least nonempty gridlock on a mixed torus (MX-G)"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-traffic-roundabout-capacity",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2846,7 +2846,7 @@
       "title": "Exact free-flow capacity of the roundabout torus (RB-C)"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-traffic-roundabout-frontier",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -2879,7 +2879,7 @@
       "title": "Roundabout torus species-frontier attainment and coprime restriction (RB-F)"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-mandelbrot-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -2912,7 +2912,7 @@
       "title": "Exact degree-seven critical-orbit certificate"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "O-mandelbrot-next",
       "kind": "obligation",
       "project": "mandelbrot",
@@ -2952,7 +2952,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-ida-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -2989,7 +2989,7 @@
       "title": "Fiber criterion for preserving exact scope tests"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "O-ida-next",
       "kind": "obligation",
       "project": "ida",
@@ -3083,7 +3083,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-ida-scope-descent",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -3122,7 +3122,7 @@
       "title": "Exact scope and answer preservation"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-ida-omission-window-erasure",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -3161,7 +3161,7 @@
       "title": "Erasing opportunity bounds loses the native observation"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-ida-omission-adequacy",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -3188,7 +3188,7 @@
       "title": "Conditional adequacy of covered omission observations"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-lean-goose-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -3221,7 +3221,7 @@
       "title": "Bounded independent Lean-style checking"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "O-lean-goose-next",
       "kind": "obligation",
       "project": "lean-goose",
@@ -3252,7 +3252,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "T-lean-goose-typed-weakening",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -3291,7 +3291,7 @@
       "title": "Transport under certified binder-context insertion"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "C-finite-kernels-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -3333,7 +3333,7 @@
       "title": "Exact orbit census and certificate contracts"
     },
     {
-      "freshness": "reviewed revision",
+      "freshness": "upstream changed; review needed",
       "id": "O-finite-kernels-next",
       "kind": "obligation",
       "project": "finite-kernels",
@@ -3382,7 +3382,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "C-spruce-goose-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -3415,7 +3415,7 @@
       "title": "Bidirectional worker-trace validation"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "O-spruce-goose-next",
       "kind": "obligation",
       "project": "spruce-goose",
@@ -3528,7 +3528,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "C-biz-kit-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -3573,7 +3573,7 @@
       "title": "Source-bound action and authority correspondence"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "O-biz-kit-next",
       "kind": "obligation",
       "project": "biz-kit",
@@ -3694,7 +3694,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "T-biz-kit-certified-assistant-body",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -3733,7 +3733,7 @@
       "title": "Exact extracted action-body correspondence"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "T-biz-kit-certified-reachable-image",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -3772,7 +3772,7 @@
       "title": "Nonnegative-counter closure and reachable-state correspondence"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "C-estate-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -3807,7 +3807,7 @@
       "title": "Separation of evidence, policy and authority"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "O-estate-next",
       "kind": "obligation",
       "project": "estate",
@@ -3838,7 +3838,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "T-estate-evidence-authority-invariants",
       "kind": "theorem",
       "novelty": "Priority not established",
@@ -3889,7 +3889,7 @@
       "title": "Reachable-state evidence safety and authority invariance"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-workflo-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -3913,7 +3913,7 @@
       "title": "Host-backed cooperative task boards"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-workflo-next",
       "kind": "obligation",
       "project": "workflo",
@@ -3935,7 +3935,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "C-hawala-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -3977,7 +3977,7 @@
       "title": "Bilateral obligation accounting reference"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "O-hawala-next",
       "kind": "obligation",
       "project": "hawala",
@@ -4017,7 +4017,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-math-vizops-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -4050,7 +4050,7 @@
       "title": "Exact ray-address data with numerical placement"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-math-vizops-next",
       "kind": "obligation",
       "project": "math-vizops",
@@ -6660,7 +6660,7 @@
       "title": "Observational soundness and underdetermination"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-lean-ocaml-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -6684,7 +6684,7 @@
       "title": "Bounded concurrent OCaml checking reference"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-lean-ocaml-next",
       "kind": "obligation",
       "project": "lean-ocaml",
@@ -6715,7 +6715,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-lean-rust-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -6739,7 +6739,7 @@
       "title": "Dependency-free bounded conversion reference"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-lean-rust-next",
       "kind": "obligation",
       "project": "lean-rust",
@@ -6866,7 +6866,7 @@
       "title": "Exact target law of finite speculative-correction masses"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-julia-oracles-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -6890,7 +6890,7 @@
       "title": "Independent bounded oracle contracts"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-julia-oracles-next",
       "kind": "obligation",
       "project": "julia-oracles",
@@ -6921,7 +6921,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-semantic-oracle-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -6945,7 +6945,7 @@
       "title": "Conflict-quarantining semantic pre-filter"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-semantic-oracle-next",
       "kind": "obligation",
       "project": "semantic-oracle",
@@ -6976,7 +6976,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "C-math-homelab-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -7000,7 +7000,7 @@
       "title": "Source-locked multi-program research workflow"
     },
     {
-      "freshness": "not checked",
+      "freshness": "upstream changed; review needed",
       "id": "O-math-homelab-next",
       "kind": "obligation",
       "project": "math-homelab",
@@ -7031,7 +7031,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-objective-review-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -7055,7 +7055,7 @@
       "title": "Independent domain review guidance"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-objective-review-next",
       "kind": "obligation",
       "project": "objective-review",
@@ -7086,7 +7086,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-tclmesh-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -7110,7 +7110,7 @@
       "title": "Hash-bound language and effect semantics"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-tclmesh-next",
       "kind": "obligation",
       "project": "tclmesh",
@@ -7150,7 +7150,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-tui-story-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -7174,7 +7174,7 @@
       "title": "Interactive semantic-relationship exploration"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-tui-story-next",
       "kind": "obligation",
       "project": "tui-story",
@@ -7205,7 +7205,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-the-bridge-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -7229,7 +7229,7 @@
       "title": "Atomic read-only ledger reconciliation"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-the-bridge-next",
       "kind": "obligation",
       "project": "the-bridge",
@@ -7260,7 +7260,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-crypto-composer-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -7284,7 +7284,7 @@
       "title": "Declarative composition constraints"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-crypto-composer-next",
       "kind": "obligation",
       "project": "crypto-composer",
@@ -7315,7 +7315,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-sprucegoose-platform-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -7339,7 +7339,7 @@
       "title": "Authority-separated orchestration history"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-sprucegoose-platform-next",
       "kind": "obligation",
       "project": "sprucegoose-platform",
@@ -7370,7 +7370,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-dispatch-client-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -7394,7 +7394,7 @@
       "title": "Source-aware declarations and durable offline intent"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-dispatch-client-next",
       "kind": "obligation",
       "project": "dispatch-client",
@@ -7434,7 +7434,7 @@
       "title": "Reviewed next step"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "C-senad-multisig-selected",
       "kind": "contribution",
       "novelty": "Priority not established",
@@ -7458,7 +7458,7 @@
       "title": "Algorithm-independent authorization quorum"
     },
     {
-      "freshness": "not checked",
+      "freshness": "reviewed revision",
       "id": "O-senad-multisig-next",
       "kind": "obligation",
       "project": "senad-multisig",
@@ -7498,10 +7498,10 @@
       "scope": "the final C1 proof object",
       "sources": [
         {
-          "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+          "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
           "label": "docs/C1_claim_relationship_graph.json",
-          "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+          "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
         }
       ],
       "statement": "accepted boundary equality implies equality in the adapter",
@@ -7518,10 +7518,10 @@
       "scope": "the final C1 proof object",
       "sources": [
         {
-          "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+          "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
           "label": "docs/C1_claim_relationship_graph.json",
-          "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+          "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
         }
       ],
       "statement": "the C1 proof object is accepted",
@@ -7538,10 +7538,10 @@
       "scope": "the final C1 proof object",
       "sources": [
         {
-          "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+          "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
           "label": "docs/C1_claim_relationship_graph.json",
-          "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+          "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
         }
       ],
       "statement": "every residual exit has a finite closing payload",
@@ -7558,10 +7558,10 @@
       "scope": "the final C1 proof object",
       "sources": [
         {
-          "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+          "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
           "label": "docs/C1_claim_relationship_graph.json",
-          "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+          "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
         }
       ],
       "statement": "persistent finite non-separation presents the classical same-fiber relation on the covered domain",
@@ -7578,10 +7578,10 @@
       "scope": "the final C1 proof object",
       "sources": [
         {
-          "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+          "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
           "label": "docs/C1_claim_relationship_graph.json",
-          "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+          "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
         }
       ],
       "statement": "persistent non-separation exits only through finite separation, boundary equality, or an established trivial-fiber tag",
@@ -7598,10 +7598,10 @@
       "scope": "the final C1 proof object",
       "sources": [
         {
-          "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+          "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
           "label": "docs/C1_claim_relationship_graph.json",
-          "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+          "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
         }
       ],
       "statement": "every admitted classical separator is eventually enumerated",
@@ -7618,10 +7618,10 @@
       "scope": "the final C1 proof object",
       "sources": [
         {
-          "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+          "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
           "label": "docs/C1_claim_relationship_graph.json",
-          "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+          "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
         }
       ],
       "statement": "a finite separator certificate implies classical rational-ray separation",
@@ -7638,10 +7638,10 @@
       "scope": "the final C1 proof object",
       "sources": [
         {
-          "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+          "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
           "label": "docs/C1_claim_relationship_graph.json",
-          "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+          "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
         }
       ],
       "statement": "every theorem tag in the import ledger has a declared assumption-payload schema",
@@ -7658,10 +7658,10 @@
       "scope": "the final C1 proof object",
       "sources": [
         {
-          "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+          "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
           "label": "docs/C1_claim_relationship_graph.json",
-          "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+          "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
         }
       ],
       "statement": "the theorem-tag import ledger names every imported theorem family with its strength class",
@@ -7678,10 +7678,10 @@
       "scope": "the final C1 proof object",
       "sources": [
         {
-          "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+          "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
           "label": "docs/C1_claim_relationship_graph.json",
-          "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+          "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
         }
       ],
       "statement": "accepted imported theorem tags carry valid assumptions",
@@ -7698,10 +7698,10 @@
       "scope": "the final C1 proof object",
       "sources": [
         {
-          "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+          "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
           "label": "docs/C1_claim_relationship_graph.json",
-          "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+          "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
         }
       ],
       "statement": "every imported theorem tag the final object uses has an instantiated assumption payload",
@@ -7718,10 +7718,10 @@
       "scope": "Upstream declared assumption set",
       "sources": [
         {
-          "blob_sha": "0fffe57280d60490649b6d7b7bfebd409d605fd4",
+          "blob_sha": "d6f1289f1fe09795ab497776a168c4bbab816d08",
           "label": "docs/C1_claim_relationship_graph.json",
-          "revision": "6b3e213ef66af8980427116e61e2cb704d1b6ce3",
-          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/6b3e213ef66af8980427116e61e2cb704d1b6ce3/docs/C1_claim_relationship_graph.json"
+          "revision": "ab22354a229a93c906ff22c118820392bfcc7359",
+          "url": "https://github.com/larsbx/finite-mandelbrot-research/blob/ab22354a229a93c906ff22c118820392bfcc7359/docs/C1_claim_relationship_graph.json"
         }
       ],
       "statement": "assumption set",
