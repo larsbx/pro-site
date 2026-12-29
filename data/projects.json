@@ -2528,10 +2528,18 @@
             "owned-1223",
             "member-1223"
           ]
+        },
+        {
+          "title": "A roadmap to a minimum viable product on a network",
+          "kind": "open",
+          "text": "Biz-kit's roadmap now proposes one minimum viable product: independent homes, each a packaged release with durable state on its own host, selling and buying software from each other with no central service. Of its gates, only separate processes on one machine is met. A durable networked home, three or more homes on a virtual network that survive a restart and a partition, and delivery of standalone products over HTTP make the virtual-network product; key custody and real hosts make it a real network. The scope and six decisions it waits on are the owner's.",
+          "sources": [
+            "roadmap-1229"
+          ]
         }
       ],
       "boundary": "The certificate is for a closed two-person, two-workspace, two-task model with nonnegative unbounded counters. No general Quint semantics, full runtime refinement, operational approval, real financial settlement or production deployment is claimed. Other inspected platform gates were failing or pending. Authority is not created by a proof or an assistant. The marketplace components run with a test payment adapter and demo keys only; no live provider, hosted storefront or real sale is claimed.",
-      "next": "Extend verified correspondence within declared language/model boundaries; review platform acceptance independently of formal-link progress; settle the marketplace decision's open questions, starting with how membership certificates are issued and revoked.",
+      "next": "Build the network product's first gates: a durable networked home, then several homes on a virtual network that survive restarts and partitions, and standalone delivery over HTTP; the owner confirms its scope and decides key custody, hosts and a payment provider.",
       "stack": [
         "Elixir/OTP",
         "Lean",
@@ -2719,6 +2727,15 @@
           "url": "https://github.com/larsbx/biz-kit/actions/runs/51333825109",
           "state": "success",
           "note": "Jobs c0-offline-release, c1-separate-homes, c2-c3-separate-homes, c4-federation and the host tests passed."
+        },
+        {
+          "id": "roadmap-1229",
+          "kind": "source",
+          "label": "Consolidated roadmap",
+          "revision": "MERGE_SHA",
+          "blob_sha": "0a4dbb23143c960b6a871e9e54b7defb7f88cd09",
+          "url": "https://github.com/larsbx/biz-kit/blob/MERGE_SHA/docs/roadmap.md",
+          "note": "Every area and module, the gates to a network product, and the owner's decisions."
         }
       ],
       "demos": [
