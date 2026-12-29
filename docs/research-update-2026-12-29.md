@@ -9,11 +9,11 @@ gates to it. Only the first gate is met.
 
 | Programme | Site pin before | Reviewed head | Merges read | Treatment |
 | --- | --- | --- | --- | --- |
-| Biz-kit | `1d3cbf6d7fd9` (latest claims) | `MERGE_SHORT` | merges since `1d3cbf6`, ending with #578 | One new open claim and next step, pinned to the roadmap's blob; earlier claims unchanged |
+| Biz-kit | `1d3cbf6d7fd9` (latest claims) | `f5eb39fd6b70` | merges since `1d3cbf6`, ending with #578 | One new open claim and next step, pinned to the roadmap's blob; earlier claims unchanged |
 
 ## What changed upstream
 
-| Change | Evidence at `MERGE_SHORT` | Site |
+| Change | Evidence at `f5eb39fd6b70` | Site |
 | --- | --- | --- |
 | The accumulated roadmap is replaced by one page, its earlier text kept in `docs/roadmap-history.md` | `docs/roadmap.md` | Open obligation |
 | A proposed network product, gates N0–N7: separate processes (met), a durable networked home, a virtual network surviving restarts and partitions, standalone delivery over HTTP, key custody, ledger-backed homes, hosting, live launch | `docs/roadmap.md`, section "The network MVP" | Open obligation |

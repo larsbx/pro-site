@@ -2732,9 +2732,9 @@
           "id": "roadmap-1229",
           "kind": "source",
           "label": "Consolidated roadmap",
-          "revision": "MERGE_SHA",
+          "revision": "f5eb39fd6b70cc69ffe5f38c95de7334488f0fd4",
           "blob_sha": "0a4dbb23143c960b6a871e9e54b7defb7f88cd09",
-          "url": "https://github.com/larsbx/biz-kit/blob/MERGE_SHA/docs/roadmap.md",
+          "url": "https://github.com/larsbx/biz-kit/blob/f5eb39fd6b70cc69ffe5f38c95de7334488f0fd4/docs/roadmap.md",
           "note": "Every area and module, the gates to a network product, and the owner's decisions."
         }
       ],

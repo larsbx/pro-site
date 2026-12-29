@@ -3,7 +3,7 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "d3f59f00774b9e77134accc51be12e77f13682f85e5679919e3028bdab0beace",
+  "corpus_sha256": "b35345a2d7b09f6d3989941110e4ffd25e5aee0da1c786a4056112a4478f1295",
   "glossary_sha256": "e9ea1b3539da88ca3798ba81ade18673cdc52264c72b85e488659c78d72dfe02",
   "scope": "Portfolio records (including evidence/source prose, the tangle taxonomy and its reviewed argument guides), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
@@ -11,7 +11,7 @@
     "projects": 51,
     "demos": 10,
     "help_topics": 143,
-    "source_units": 2921,
+    "source_units": 2925,
     "entries": 301,
     "observed": 282,
     "background": 19,
@@ -2117,8 +2117,8 @@
       ]
     },
     "conformance": {
-      "units": 58,
-      "occurrences": 60,
+      "units": 57,
+      "occurrences": 59,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -3343,8 +3343,8 @@
       ]
     },
     "finite-certificate": {
-      "units": 93,
-      "occurrences": 98,
+      "units": 92,
+      "occurrences": 97,
       "projects": [
         "arborescent-tangles",
         "biz-kit",
@@ -3735,8 +3735,8 @@
       ]
     },
     "gate": {
-      "units": 65,
-      "occurrences": 67,
+      "units": 68,
+      "occurrences": 70,
       "projects": [
         "biz-kit",
         "crypto-composer",
@@ -9061,20 +9061,20 @@
       ]
     },
     "HTTP": {
-      "units": 3,
+      "units": 5,
       "disposition": "Hypertext Transfer Protocol; interface/testing label in software records.",
       "examples": [
+        {
+          "unit": "project/biz-kit/next",
+          "excerpt": "Build the network product's first gates: a durable networked home, then several homes on a virtual network that survive restarts and partitions, and standalone delivery over HTTP; the owner confirms its scope and decides key custody, hosts "
+        },
         {
           "unit": "project/biz-kit/claim/10/text",
           "excerpt": "A home now proves its membership to another with a certificate signed by the vendor's key, but that key is a demo key, and when a certificate can be revoked early is one of seven questions the decision leaves to the owner. Serving and insta"
         },
         {
-          "unit": "project/tui-story/source/mcp/note",
-          "excerpt": "Documented stdio and HTTP integration modes."
-        },
-        {
-          "unit": "project/the-bridge/source/validation/note",
-          "excerpt": "Historical production-build and 12 HTTP integration checks."
+          "unit": "project/biz-kit/claim/11/text",
+          "excerpt": "Biz-kit's roadmap now proposes one minimum viable product: independent homes, each a packaged release with durable state on its own host, selling and buying software from each other with no central service. Of its gates, only separate proce"
         }
       ]
     },
