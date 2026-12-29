@@ -3687,9 +3687,18 @@
           "note": "Starts each home, and an impostor seller, as its own process; the other gate scripts sit beside it.",
           "revision": "1d3cbf6d7fd976a1e3a22b1009c19ad62321a362",
           "url": "https://github.com/larsbx/biz-kit/blob/1d3cbf6d7fd976a1e3a22b1009c19ad62321a362/scripts/federation-two-homes.sh"
+        },
+        {
+          "blob_sha": "0a4dbb23143c960b6a871e9e54b7defb7f88cd09",
+          "id": "roadmap-1229",
+          "kind": "source",
+          "label": "Consolidated roadmap",
+          "note": "Every area and module, the gates to a network product, and the owner's decisions.",
+          "revision": "f5eb39fd6b70cc69ffe5f38c95de7334488f0fd4",
+          "url": "https://github.com/larsbx/biz-kit/blob/f5eb39fd6b70cc69ffe5f38c95de7334488f0fd4/docs/roadmap.md"
         }
       ],
-      "statement": "Extend verified correspondence within declared language/model boundaries; review platform acceptance independently of formal-link progress; settle the marketplace decision's open questions, starting with how membership certificates are issued and revoked.",
+      "statement": "Build the network product's first gates: a durable networked home, then several homes on a virtual network that survive restarts and partitions, and standalone delivery over HTTP; the owner confirms its scope and decides key custody, hosts and a payment provider.",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
     },
