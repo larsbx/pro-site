@@ -64,6 +64,7 @@ which records upstream changes not yet reflected on the site, and
 [the Biz-kit owned-software review](docs/research-update-2026-12-17.md),
 [the Biz-kit separately running homes review](docs/research-update-2026-12-23.md),
 [the Biz-kit consolidated roadmap review](docs/research-update-2026-12-29.md),
+[the Biz-kit network gates review](docs/research-update-2027-01-01.md),
 [the Stepanov experiment review](docs/research-update-2026-12-18.md),
 and [the twist-fold catalogue review](docs/research-update-2026-12-24.md).
 

@@ -2536,10 +2536,20 @@
           "sources": [
             "roadmap-1229"
           ]
+        },
+        {
+          "title": "A network of homes with revocation and key rotation",
+          "kind": "check",
+          "text": "Four of the network product's gates are now met: a durable seller home served from its packaged release, three homes and a plain buyer on a virtual network that survive a seller restart and a partition, standalone products delivered over HTTP, and key custody. The vendor can end a membership early with a signed revocation list, which stops the seller's new sales and never a purchase already made; a home can replace or recover its signing key, and buyers follow the new key only when the vendor vouches for it. The network is simulated on one machine, the gate uses a demo vendor key, and the seller's signing date is its own claim.",
+          "sources": [
+            "roadmap-0101",
+            "custody-0101",
+            "host-ci-0101"
+          ]
         }
       ],
       "boundary": "The certificate is for a closed two-person, two-workspace, two-task model with nonnegative unbounded counters. No general Quint semantics, full runtime refinement, operational approval, real financial settlement or production deployment is claimed. Other inspected platform gates were failing or pending. Authority is not created by a proof or an assistant. The marketplace components run with a test payment adapter and demo keys only; no live provider, hosted storefront or real sale is claimed.",
-      "next": "Build the network product's first gates: a durable networked home, then several homes on a virtual network that survive restarts and partitions, and standalone delivery over HTTP; the owner confirms its scope and decides key custody, hosts and a payment provider.",
+      "next": "Put each home's purchases, entitlements and membership on its own signed ledger as a second business domain, then run the homes on two independently administered hosts with a payment provider's sandbox.",
       "stack": [
         "Elixir/OTP",
         "Lean",
@@ -2736,6 +2746,33 @@
           "blob_sha": "0a4dbb23143c960b6a871e9e54b7defb7f88cd09",
           "url": "https://github.com/larsbx/biz-kit/blob/f5eb39fd6b70cc69ffe5f38c95de7334488f0fd4/docs/roadmap.md",
           "note": "Every area and module, the gates to a network product, and the owner's decisions."
+        },
+        {
+          "id": "roadmap-0101",
+          "kind": "source",
+          "label": "Roadmap after key custody",
+          "revision": "cbe254c36662ee947c8a4614c0a5e905ed38b7bf",
+          "blob_sha": "26930841f60f4d1751626cb4237ac2e7701df49b",
+          "url": "https://github.com/larsbx/biz-kit/blob/cbe254c36662ee947c8a4614c0a5e905ed38b7bf/docs/roadmap.md",
+          "note": "Marks the first four network gates done, with what each does not show, and records the owner's six decisions."
+        },
+        {
+          "id": "custody-0101",
+          "kind": "source",
+          "label": "Key custody and rotation",
+          "revision": "cbe254c36662ee947c8a4614c0a5e905ed38b7bf",
+          "blob_sha": "e385b6e49d590a6fa6e5ddffb0da84b071553996",
+          "url": "https://github.com/larsbx/biz-kit/blob/cbe254c36662ee947c8a4614c0a5e905ed38b7bf/docs/n4-key-custody.md",
+          "note": "How the vendor key is kept, how a home rotates or recovers its key, and how a buyer comes to trust the vendor."
+        },
+        {
+          "id": "host-ci-0101",
+          "kind": "workflow",
+          "label": "Storefront host workflow at 244ace8",
+          "revision": "244ace8682fa18bbaaa2983bebe757b3ccae4d41",
+          "url": "https://github.com/larsbx/biz-kit/actions/runs/53154224785",
+          "state": "success",
+          "note": "At the head merged as cbe254c (#592): the network-home and virtual-network jobs (revocation and key rotation included), the earlier phase gates and the host tests passed."
         }
       ],
       "demos": [

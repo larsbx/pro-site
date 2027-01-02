@@ -3696,9 +3696,27 @@
           "note": "Every area and module, the gates to a network product, and the owner's decisions.",
           "revision": "f5eb39fd6b70cc69ffe5f38c95de7334488f0fd4",
           "url": "https://github.com/larsbx/biz-kit/blob/f5eb39fd6b70cc69ffe5f38c95de7334488f0fd4/docs/roadmap.md"
+        },
+        {
+          "blob_sha": "26930841f60f4d1751626cb4237ac2e7701df49b",
+          "id": "roadmap-0101",
+          "kind": "source",
+          "label": "Roadmap after key custody",
+          "note": "Marks the first four network gates done, with what each does not show, and records the owner's six decisions.",
+          "revision": "cbe254c36662ee947c8a4614c0a5e905ed38b7bf",
+          "url": "https://github.com/larsbx/biz-kit/blob/cbe254c36662ee947c8a4614c0a5e905ed38b7bf/docs/roadmap.md"
+        },
+        {
+          "blob_sha": "e385b6e49d590a6fa6e5ddffb0da84b071553996",
+          "id": "custody-0101",
+          "kind": "source",
+          "label": "Key custody and rotation",
+          "note": "How the vendor key is kept, how a home rotates or recovers its key, and how a buyer comes to trust the vendor.",
+          "revision": "cbe254c36662ee947c8a4614c0a5e905ed38b7bf",
+          "url": "https://github.com/larsbx/biz-kit/blob/cbe254c36662ee947c8a4614c0a5e905ed38b7bf/docs/n4-key-custody.md"
         }
       ],
-      "statement": "Build the network product's first gates: a durable networked home, then several homes on a virtual network that survive restarts and partitions, and standalone delivery over HTTP; the owner confirms its scope and decides key custody, hosts and a payment provider.",
+      "statement": "Put each home's purchases, entitlements and membership on its own signed ledger as a second business domain, then run the homes on two independently administered hosts with a payment provider's sandbox.",
       "status": "reviewed next step — closure not established",
       "title": "Reviewed next step"
     },

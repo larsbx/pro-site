@@ -3,7 +3,7 @@
   "as_of": "2026-12-09",
   "portfolio_base": "cb42e95b92d0db9d7205aed09f4f436098b87639",
   "prior_help_tree": "073035d4577f0feeb57072a8b3942a1a86e3c3dd",
-  "corpus_sha256": "b35345a2d7b09f6d3989941110e4ffd25e5aee0da1c786a4056112a4478f1295",
+  "corpus_sha256": "c64ff915eb361784f4b9c56c6a9ecbc9bdee0fe694459413ed7d835fc0bde265",
   "glossary_sha256": "e9ea1b3539da88ca3798ba81ade18673cdc52264c72b85e488659c78d72dfe02",
   "scope": "Portfolio records (including evidence/source prose, the tangle taxonomy and its reviewed argument guides), index/demo descriptions, maturity policy, compact project captions, the normalization methodology guide, existing What/Why help, static markup and accessibility attributes of 4 imported views, and generated visual captions. Excludes this glossary's own text, scripts, CSS, generated dynamic values, and other repositories' full source trees.",
   "method": "Longest non-overlapping lexical match (case-insensitive for prose, case-preserving for uppercase identifiers) with explicit project-context resolution. Ambiguous matches remain unassigned. Overlapping concept groups, translations, plural variants and unlisted synonyms may be missed; occurrence counts are diagnostic, not a complete census.",
@@ -11,7 +11,7 @@
     "projects": 51,
     "demos": 10,
     "help_topics": 143,
-    "source_units": 2925,
+    "source_units": 2933,
     "entries": 301,
     "observed": 282,
     "background": 19,
@@ -1495,8 +1495,8 @@
       ]
     },
     "attestation": {
-      "units": 11,
-      "occurrences": 12,
+      "units": 12,
+      "occurrences": 14,
       "projects": [
         "biz-kit",
         "estate",
@@ -1512,6 +1512,11 @@
           "excerpt": "The licence, membership, entitlement, listing, packaging, payment, storefront and guidance components are at stage I6 of module induction: a Quint model, a Lean proof that its invariant holds in every reachable state, a replay of the real Elixir code through the model's committed traces, and hand mu"
         },
         {
+          "unit": "project/biz-kit/claim/12/text",
+          "surface": "signing",
+          "excerpt": "Four of the network product's gates are now met: a durable seller home served from its packaged release, three homes and a plain buyer on a virtual network that survive a seller restart and a partition, standalone products delivered over HTTP, and key custody. The vendor can end a membership early w"
+        },
+        {
           "unit": "project/workflo/boundary",
           "surface": "signing",
           "excerpt": "No exact-head hosted run was returned for the inspected revision. This portfolio links the public source only; no board session, device enrollment, signing, commercial offer or operational launch is implied."
@@ -1520,11 +1525,6 @@
           "unit": "project/hawala/deck",
           "surface": "peer identity",
           "excerpt": "An experimental protocol and reference-model investigation of peer identity, bilateral obligation evidence and separate settlement attestations."
-        },
-        {
-          "unit": "project/hawala/overview/2",
-          "surface": "signature",
-          "excerpt": "The public project explores how independent peers can record accepted obligations and replay evidence without treating a signature as proof of physical fulfillment. Its reference accounting component checks exact integer double-entry invariants, independently for each currency."
         }
       ]
     },
@@ -2005,8 +2005,8 @@
       ]
     },
     "ci": {
-      "units": 63,
-      "occurrences": 70,
+      "units": 64,
+      "occurrences": 71,
       "projects": [
         "biz-kit",
         "estate",
@@ -3735,8 +3735,8 @@
       ]
     },
     "gate": {
-      "units": 68,
-      "occurrences": 70,
+      "units": 70,
+      "occurrences": 73,
       "projects": [
         "biz-kit",
         "crypto-composer",
@@ -9065,16 +9065,16 @@
       "disposition": "Hypertext Transfer Protocol; interface/testing label in software records.",
       "examples": [
         {
-          "unit": "project/biz-kit/next",
-          "excerpt": "Build the network product's first gates: a durable networked home, then several homes on a virtual network that survive restarts and partitions, and standalone delivery over HTTP; the owner confirms its scope and decides key custody, hosts "
-        },
-        {
           "unit": "project/biz-kit/claim/10/text",
           "excerpt": "A home now proves its membership to another with a certificate signed by the vendor's key, but that key is a demo key, and when a certificate can be revoked early is one of seven questions the decision leaves to the owner. Serving and insta"
         },
         {
           "unit": "project/biz-kit/claim/11/text",
           "excerpt": "Biz-kit's roadmap now proposes one minimum viable product: independent homes, each a packaged release with durable state on its own host, selling and buying software from each other with no central service. Of its gates, only separate proce"
+        },
+        {
+          "unit": "project/biz-kit/claim/12/text",
+          "excerpt": "Four of the network product's gates are now met: a durable seller home served from its packaged release, three homes and a plain buyer on a virtual network that survive a seller restart and a partition, standalone products delivered over HT"
         }
       ]
     },
