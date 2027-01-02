@@ -81,11 +81,19 @@ test('every diagram and every paper state is finite and safe',()=>{
     assert.ok(!/null/.test(JSON.stringify(sc)),m.id);
     sc.states.forEach((s,i)=>{const w=Math.max(...s.box[1].map((v,k)=>v-s.box[0][k]));assert.ok(w>.4&&w<4.6,`${m.id} ${i+1} size ${w}`);});}
 });
+test('the fang folds only slanting creases its steps made, in opposite senses in its two layers',()=>{
+  const S=models.find(m=>m.id==='fang-of-shark').steps,made=S[5].after.marks,line=([x,y],{a,b})=>Math.abs((b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]))/Math.hypot(b[0]-a[0],b[1]-a[1]);
+  const on=(p,c)=>line(p,c)<1e-6&&[0,1].every(k=>p[k]>Math.min(c.a[k],c.b[k])-1e-6&&p[k]<Math.max(c.a[k],c.b[k])+1e-6);
+  const slants=S[8].after.creased.filter(({a,b})=>Math.abs(a[0]-b[0])>1e-6&&Math.abs(a[1]-b[1])>1e-6);
+  assert.equal(slants.length,14);
+  for(const c of slants){assert.ok(made.some(m=>on(c.a,m)&&on(c.b,m)),`no crease for ${c.a} to ${c.b}`);assert.equal(c.k,c.a[1]+c.b[1]>0?'V':'M');}
+  assert.equal(S[4].todo.lines.filter(l=>l.k==='V'&&Math.hypot(l.a[0]-l.b[0],l.a[1]-l.b[1])>1e-3).length,7,'step 5 shows its seven creases on the layer the reader sees');
+});
 test('each computed motion starts at the state before and ends at the state after',()=>{
-  const same=(A,B,id)=>{const box=F=>{const P=F.flatMap(f=>f.at);return [0,1].flatMap(k=>[Math.min(...P.map(p=>p[k])),Math.max(...P.map(p=>p[k]))]);},a=box(A),b=box(B);a.forEach((v,i)=>close(v,b[i],2e-3,id));};
+  const same=(A,B,id,tol=2e-3)=>{const box=F=>{const P=F.flatMap(f=>f.at);return [0,1].flatMap(k=>[Math.min(...P.map(p=>p[k])),Math.max(...P.map(p=>p[k]))]);},a=box(A),b=box(B);a.forEach((v,i)=>close(v,b[i],tol,id));};
   for(const m of models){const S=scene(m).states;
     S.forEach((s,i)=>{const ms=s.motions.filter(x=>!['bloom','open'].includes(x.kind));if(ms.length!==s.motions.length||!ms.length)return;
       const id=`${m.id} step ${i+1}`,first=ms[0],last=ms.at(-1);
-      if(first.kind!=='mesh')same(pose(first,0),S[i-1].faces,id+' start');
+      if(S[i-1])same(pose(first,0),S[i-1].faces,id+' start',first.kind==='mesh'?.03:2e-3); // a mesh starts without the hair between layers
       same(pose(last,last.reverse?0:1),s.faces,id+' end');});}
 });

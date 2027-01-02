@@ -53,6 +53,8 @@ refuses a drawn state without a class, and a class whose checks fail.
 - **Fang of shark, steps 7 and 9.** The drawing showed the tooth leaning in to a
   spike. Its upright creases are square to two ring edges that meet at an angle, so
   while the panels are flat it must stand straight up. Step 8 stays a drawing.
+  The closed form needs a seventh slanting crease, a short one in the left corner.
+  Step 5 now includes it; whether the booklet shows it has not been checked.
 - **Concave tetrahedron, step 14.** The computed form has four narrow flaps that the
   drawing left out; the step now mentions them. They can swing on their creases, so
   their position in the picture is only one of many.

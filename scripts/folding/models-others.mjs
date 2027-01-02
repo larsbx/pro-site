@@ -104,9 +104,11 @@ export const pinocchio=program({id:'pinocchio',title:'Pinocchio',jp:'Pinocchio',
 /**
  * The doubled triangle bent round a six-sided ring, its lower rim turned by `deg`
  * (0 open, 120 closed flat). The rims come together so that upright creases keep
- * their length; in between, the slanting creases cannot.
+ * their length; in between, the slanting creases cannot. The two layers fold as
+ * one, so a crease that is a valley in one half of the sheet is a mountain in the other.
  */
-const FANG=(h=>{const b=R3,s=[-1,1],xs=[-3,-2,-1,0,1,2,3];return {lines:s.flatMap(q=>[...xs.map(x=>({a:[x,0],b:[x,q*h],k:'M'})),{a:[-h,q*b],b:[h,q*b],k:'V'},...[-4,...xs].map(x=>({a:[x,q*b],b:[x+1,0],k:'V'}))]).concat({a:[-h,0],b:[h,0],k:'V'}),
+const FANG=(h=>{const b=R3,s=[-1,1],xs=[-3,-2,-1,0,1,2,3],slants=s.flatMap(q=>[-4,...xs].map(x=>({a:[x,q*b],b:[x+1,0],k:q>0?'V':'M'})));
+  return {slants,lines:[...s.flatMap(q=>[...xs.map(x=>({a:[x,0],b:[x,q*h]})),{a:[-h,q*b],b:[h,q*b]}].map(l=>({...l,k:q>0?'M':'V'}))),...slants,{a:[-h,0],b:[h,0],k:'V'}],
   to:deg=>{const hex=(i,z,t=0)=>[...polar(1,60*(((i%6)+6)%6)+t),z],low=j=>hex(j,-sqrt(Math.max(0,3-4*sin(rad(deg/2))**2)),deg),mix=(P,w)=>P[0].map((_,k)=>P.reduce((t,p,i)=>t+w[i]*p[k],0));
     return ([x,yy])=>{const y=Math.abs(yy),i=Math.min(3,Math.floor(x+1e-9)),u=x-i,v=y/b;if(y>=b-1e-9)return mix([hex(i,y-b),hex(i+1,y-b)],[1-u,u]);
       return u+v<=1+1e-9?mix([low(i),low(i+1),hex(i,0)],[1-u-v,u,v]):mix([low(i+1),hex(i,0),hex(i+1,0)],[1-v,1-u,u+v-1]);};}};})(4);
@@ -118,10 +120,10 @@ export const fang=program({id:'fang-of-shark',title:'A fang of shark',jp:'A FANG
    .fold([[-h,0],[h,0]],[0,-h],'Fold it in half to a triangle.')
    .crease([-3,-2,-1,0,1,2,3].map(x=>[[[x,0],[x,h]],x<=0?[-h+.1,.05]:[h-.1,.05]]),'Divide the base into eight equal parts with upright creases.',{show:2})
    .crease([[[-h,b],[h,b]],[0,h]],'Crease a line across the triangle. Its height above the base is √3 columns.')
-   .lines([-3,-2,-1,0,1,2].map(x=>({a:[x,b],b:[x+1,0],k:'V'})),'Crease the slanting line in every rectangle of the band, all in the same direction.')
+   .lines(FANG.slants,'Crease the slanting line in every rectangle of the band, all in the same direction. In the left corner only the lower end of the line is on the paper: crease that too.')
    .fold([[-h,b],[h,b]],[0,h],'Fold the top corner down behind the band.',{mountain:true});
   const eye=[-1,-.35,.7],root=[.4,2.2],nest=p=>[p[0],Math.abs(p[1])];
-  s.collapse(FANG.lines.map(l=>l.a[0]!==l.b[0]&&l.a[1]!==l.b[1]?{...l,k:'F'}:l),'Bend the strip into a ring. Slide two columns at one end between the layers of two columns at the other end. The tall corner stands up at the back.',{eye,root,nest,open:true,to:FANG.to(0)});
+  s.collapse(FANG.lines.map(l=>FANG.slants.includes(l)?{...l,k:'F'}:l),'Bend the strip into a ring. Slide two columns at one end between the layers of two columns at the other end. The tall corner stands up at the back.',{eye,root,nest,to:FANG.to(0)});
   s.draw(s.state.faces.map(f=>({...f,at:f.poly.map(FANG.to(60))})),'Hold the ring at both edges and twist. The slanting creases fold in.',{eye,nest,outline:s.state.outline})
    .collapse(FANG.lines,'Twist until the band closes flat. The finished fang stands on its six-sided root.',{eye:[-1,-.35,.16],root,nest,to:FANG.to(120)});
 });
