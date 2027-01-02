@@ -29,6 +29,7 @@ not in the repository. Designs remain their authors'; each page names its source
 | `lib.mjs` | twists, twisted tubes, skeletons and shapes for drawn figures |
 | `models-*.mjs`, `models.mjs` | the models, in booklet order |
 | `draw.mjs` | the SVG diagram of a step |
+| `nest.mjs` | sets layers in one plane of a solid a hair apart, for the diagrams and the paper view |
 | `scene.mjs`, `motion.mjs`, `stage.mjs` | states as numbers, the motion between them, the three.js view |
 | `build.mjs` | writes `src/generated/folding.json`, `assets/folding/*.js` and `assets/folding-3d.js` |
 

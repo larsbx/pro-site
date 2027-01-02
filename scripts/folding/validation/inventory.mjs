@@ -39,12 +39,11 @@ const TABLE=[
   T('solids-on-a-plane',[3,4,6,7],'figure'),T('oil-tank',[7,8,10,11,12],'figure'),T('garden-stones',[5,6],'figure'),
   T('tumbling-triangles',span(8,12),'figure','','The solids are regular tetrahedra, but no map from the strip to the chain is given.'),T('rotation',span(5,7),'figure','free-rotation','The creases just made fold flat only with other hands, and then into a different shape.'),
   T('concave-tetrahedron',[11,12],'figure'),T('concave-tetrahedron',[13],'base','tetrahedron-closed','The closed form with its last edge open.'),
-  T('concave-tetrahedron',[14],'derived','tetrahedron-closed tetrahedron-flaps','The drawing leaves out four small flaps.','What becomes of the four narrow triangles at the middles of the sides?'),
   T('concave-cube',[10],'figure','cube-creases'),T('concave-cube',[11],'conflict','cube-edges cube-creases','','Do all twelve edges appear? Which edge is missing or doubled?'),
   T('skeleton-complex-4',span(9,11),'figure'),T('skeletons',[6,7],'base','','The skeleton of step 5 is computed; what stands on it is drawn.'),
   T('pinocchio',[6],'figure','pinocchio-fits','','Can the corner be drawn out for the cap once the five sides are folded in?'),
   T('pinocchio',span(7,13),'figure','','The five pleats of step 7 have no measured position.','Where does each pleat start, and how wide is it?'),
-  T('fang-of-shark',[7],'derived','fang-rolled'),T('fang-of-shark',[8],'strained','tube-6'),T('fang-of-shark',[9],'derived','fang-closed','','Does the band snap flat, and does the tooth stand up?'),
+  T('fang-of-shark',[8],'strained','tube-6'),
   T('empty-can',[9],'strained','tube-6'),
   T('gepetto',[9],'figure','','','Do the four sides hang from the centre square without extra folds?'),
   T('gepetto',[10],'conflict','gepetto-printed gepetto-control','The control pattern folds flat, but it is our construction and not the booklet’s.','Which of the four pleats lies on top? Did one change hands?'),T('gepetto',[11,12],'figure','','These steps start from the disputed twist of step 10.'),
@@ -55,7 +54,7 @@ const ASK={derived:'Does the paper match the computed state?',strained:'Where do
 const firstSentence=t=>{const s=t.match(/^.*?[.!?:](?=\s|$)/)?.[0]||t;return s.replace(/:$/,'.');};
 
 let cache=null;
-/** Rows in booklet order: 162 when the workbook was merged, 155 since computed states lost a stale label. */
+/** Rows in booklet order: 162 when the workbook was merged, 155 once seven computed states lost a stale label, 152 since three drawings became computed states. */
 export function inventory(){
   if(cache)return cache;
   const byKey=new Map();for(const t of TABLE)for(const s of t.steps){const k=t.m+' '+s;if(byKey.has(k))throw Error('classified twice: '+k);byKey.set(k,t);}

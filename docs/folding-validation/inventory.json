@@ -1,7 +1,7 @@
 {
- "states": 155,
+ "states": 152,
  "tally": {
-  "derived": 4,
+  "derived": 1,
   "strained": 6,
   "conflict": 3,
   "base": 65,
@@ -240,14 +240,14 @@
   {
    "id": "fang-rolled",
    "method": "exact",
-   "claim": "Step 7 of the fang can be computed: the doubled triangle bends into a six-sided ring with the tall corner standing.",
+   "claim": "Step 7 of the fang comes from its creases: the doubled triangle bends into a six-sided ring with the tall corner standing.",
    "ok": true,
    "detail": "42 faces"
   },
   {
    "id": "fang-closed",
    "method": "exact",
-   "claim": "Step 9 of the fang can be computed: the band closes flat after 120° and the tooth stands on it.",
+   "claim": "Step 9 of the fang comes from its creases: the band closes flat after 120° and the tooth stands on it.",
    "ok": true,
    "detail": "42 faces"
   },
@@ -2469,25 +2469,6 @@
    "physical": "not folded"
   },
   {
-   "model": "concave-tetrahedron",
-   "title": "Regular tetrahedron with concave sides",
-   "page": [
-    38,
-    39
-   ],
-   "step": 14,
-   "final": true,
-   "shows": "Join J and K and hold them with adhesive tape.",
-   "class": "derived",
-   "checks": [
-    "tetrahedron-closed",
-    "tetrahedron-flaps"
-   ],
-   "note": "The drawing leaves out four small flaps.",
-   "ask": "What becomes of the four narrow triangles at the middles of the sides?",
-   "physical": "not folded"
-  },
-  {
    "model": "concave-cube",
    "title": "Cube with concave sides",
    "page": [
@@ -2721,23 +2702,6 @@
    "page": [
     49
    ],
-   "step": 7,
-   "final": false,
-   "shows": "Bend the strip into a ring.",
-   "class": "derived",
-   "checks": [
-    "fang-rolled"
-   ],
-   "base": 6,
-   "ask": "Does the paper match the computed state?",
-   "physical": "not folded"
-  },
-  {
-   "model": "fang-of-shark",
-   "title": "A fang of shark",
-   "page": [
-    49
-   ],
    "step": 8,
    "final": false,
    "shows": "Hold the ring at both edges and twist.",
@@ -2745,25 +2709,8 @@
    "checks": [
     "tube-6"
    ],
-   "base": 6,
+   "base": 7,
    "ask": "Where does the paper bend or buckle while you turn it?",
-   "physical": "not folded"
-  },
-  {
-   "model": "fang-of-shark",
-   "title": "A fang of shark",
-   "page": [
-    49
-   ],
-   "step": 9,
-   "final": true,
-   "shows": "Twist until the band closes flat.",
-   "class": "derived",
-   "checks": [
-    "fang-closed"
-   ],
-   "base": 6,
-   "ask": "Does the band snap flat, and does the tooth stand up?",
    "physical": "not folded"
   },
   {

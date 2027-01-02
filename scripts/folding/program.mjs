@@ -22,7 +22,7 @@ function flapArrow(st,[a,b],move,k,pick){
   const seg=across(st,[a,b],pick),from=lerp(lerp(seg[0],seg[1],.5),far,.72);
   return {from,to:mirror(a,b,from),k};
 }
-export const solid=(faces,{eye,white=false,outline}={})=>({outline,flat:faces.every(f=>f.at.every(p=>abs(p[2])<1e-9))&&!eye,solid:!!eye,eye,white,drawn:true,marks:[],over:(i,j)=>i>j,
+export const solid=(faces,{eye,white=false,outline,nest}={})=>({outline,nest,flat:faces.every(f=>f.at.every(p=>abs(p[2])<1e-9))&&!eye,solid:!!eye,eye,white,drawn:true,marks:[],over:(i,j)=>i>j,
   faces:faces.map(f=>({...f,at:f.at.map(p=>[p[0],p[1],p[2]||0]),poly:f.poly||f.at.map(p=>[p[0],p[1]]),up:f.up??true}))});
 
 /** Folded paper with a drawn finish laid on it: `keep` says which computed faces stay. */
@@ -59,8 +59,8 @@ export function program(meta,run){
     unfold(text){const after=unfold(st);return push(text,after,{},[{kind:'open'}]);},
     over(text,axis){const after=turnOver(st,axis);return push(text,after,{note:'turn over'},[after.motion]);},
     rotate(deg,text){const after=rotate(st,deg);return push(text,after,{note:'turn'},[after.motion]);},
-    collapse(cs,text,o={}){const {labels,arrows,eye,white,...opt}=o,after={...collapse(st,cs,opt),marks:o.keepMarks?st.marks:[]};if(eye){after.eye=eye;after.solid=true;}
-      return push(text,after,{lines:onPaper(st,(cs.some(c=>c.k==='U')?after.creased:cs).filter(c=>c.k!=='F'&&!c.quiet).map(c=>({a:c.a,b:c.b,k:c.k,w:1.6}))),labels,arrows},[after.motion]);},
+    collapse(cs,text,o={}){const {labels,arrows,eye,white,nest,bloom,...opt}=o,after={...collapse(st,cs,opt),marks:o.keepMarks?st.marks:[]};if(eye){after.eye=eye;after.solid=true;}after.nest=nest;
+      return push(text,after,{lines:onPaper(st,(cs.some(c=>c.k==='U')?after.creased:cs).filter(c=>c.k!=='F'&&!c.quiet).map(c=>({a:c.a,b:c.b,k:c.k,w:1.6}))),labels,arrows},[bloom?{kind:'bloom'}:after.motion]);},
     /** Replace the paper by a drawing made after the booklet's figure. */
     draw(faces,text,o={}){const after=o.on?dress(o.on,faces,o.keep):solid(faces,{white:st?.white,...o});return push(text,after,{labels:o.labels,arrows:o.arrows,lines:o.lines,note:o.note},[{kind:'bloom'}],{drawn:true});},
     /** Begin again from another piece of paper or an earlier stage. */

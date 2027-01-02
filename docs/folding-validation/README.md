@@ -1,8 +1,8 @@
 # Checking the folding workbook
 
 **Reader:** maintains the [folding workbook](../folding-workbook.md) and wants
-to know how far its pictures can be trusted. **Point:** of the 155 states marked
-“drawn”, computation settles 13; the rest need paper, and nobody has folded one
+to know how far its pictures can be trusted. **Point:** of the 152 states marked
+“drawn”, computation settles 10; the rest need paper, and nobody has folded one
 for this record yet.
 
 ## Three kinds of evidence
@@ -21,7 +21,7 @@ that reaches a shape does not show that the drawing's proportions are right.
 
 | class | states | finals | what is left to do |
 | --- | --- | --- | --- |
-| Now computed | 4 | 2 | fang of shark 7 and 9, concave tetrahedron 14, grapes 19: could replace the drawings |
+| Now computed | 1 | 0 | grapes 19: the computed berry lacks the tab X that the step names, so the drawing stays |
 | Between two states | 6 | 0 | exactly impossible without stretch; the picture can only suggest the movement |
 | Creases disagree | 3 | 1 | Gepetto 10, six-pointed star 8, concave cube 11: the printed creases need correcting |
 | Computed base, drawn finish | 65 | 15 | the last computed state is rechecked; the finishing folds exist only as words |
@@ -30,6 +30,7 @@ that reaches a shape does not show that the drawing's proportions are right.
 The workbook was merged with 162 states marked “drawn”, 37 of them final. Seven
 were computed all along and had kept the label of the step before: box 13–15,
 hexagonal box 14–15, coffee cup 12 and empty can 10. They now count as computed.
+Three more drawings have since been replaced by computed states.
 
 [`inventory.md`](inventory.md) has one row per state with its checks and the
 question a folder should answer. The classes are assigned by hand; the code
@@ -46,6 +47,19 @@ refuses a drawn state without a class, and a class whose checks fail.
   triangles along it. The net was drawn in thirds, with room for only 4½ where the
   berry needs five. It now uses the quarters. That the spare row is the one folded
   behind in step 12 is our reading.
+
+**Replaced on 26 December 2026**
+
+- **Fang of shark, steps 7 and 9.** The drawing showed the tooth leaning in to a
+  spike. Its upright creases are square to two ring edges that meet at an angle, so
+  while the panels are flat it must stand straight up. Step 8 stays a drawing.
+- **Concave tetrahedron, step 14.** The computed form has four narrow flaps that the
+  drawing left out; the step now mentions them. They can swing on their creases, so
+  their position in the picture is only one of many.
+
+For solids the order of layers in one plane is not computed. Diagrams and paper
+view separate them by a hair, which cannot show a cyclic rosette such as the
+closed base of the fang.
 
 **Open: fold it, or compare the booklet, before changing the page**
 

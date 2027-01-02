@@ -2,6 +2,7 @@
 // side, with the folds to make next. Flat states show exactly the parts no
 // layer covers; solid states are ordered by a binary space partition.
 import {add,sub,scale,lerp,dist,dot,mid,area,minus,segMinus,marksOn,pose,boxOf} from './kernel.mjs';
+import {part} from './nest.mjs';
 import {r2} from '../svg-kit.mjs';
 const {hypot,abs,min,max}=Math;
 
@@ -54,8 +55,8 @@ export function paper(st,frame,{keep,eye,extra=[]}={}){
       for(const [s,t] of ss){const [u,v]=[to(lerp(a,b,s)),to(lerp(a,b,t))];if(dist(u,v)<.8)continue;const key=[pts([u,v]),pts([v,u])].sort()[0];if(seen.has(key))continue;seen.add(key);
         out+=`<line x1="${r2(u[0])}" y1="${r2(u[1])}" x2="${r2(v[0])}" y2="${r2(v[1])}" stroke="${INK.edge}" stroke-width="1.5" stroke-linecap="round"/>`;}}));
   }else{
-    const list=st.faces.flatMap((f,i)=>f.at.length<3?[]:tris(f.at).map(at=>({at,i,z:f.z??i,nrm:normal(at)}))).filter(p=>hypot(...p.nrm)>.5&&abs(dot(p.nrm,cam.n))>1e-4);
-    for(const p of bsp(list,cam.n)){const f=st.faces[p.i],facing=dot(p.nrm,cam.n)>0;
+    const faces=st.nest?part(st):st.faces,list=faces.flatMap((f,i)=>f.at.length<3?[]:tris(f.at).map(at=>({at,i,z:f.z??i,nrm:normal(at)}))).filter(p=>hypot(...p.nrm)>.5&&abs(dot(p.nrm,cam.n))>1e-4);
+    for(const p of bsp(list,cam.n)){const f=faces[p.i],facing=dot(p.nrm,cam.n)>0;
       const c=shade(INK[facing!==!!st.white?'front':'back'],.72+.3*abs(dot(p.nrm,[-.35,-.5,.79])));
       out+=`<polygon points="${pts(p.at.map(to))}" fill="${c}" stroke="${c}" stroke-width=".6"/>`;
       f.at.forEach((a,k)=>{const b=f.at[(k+1)%f.at.length];

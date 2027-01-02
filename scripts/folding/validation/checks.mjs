@@ -6,6 +6,7 @@ import {models} from '../models.mjs';
 import {collapse,sheet,outlineOf,audit,foldLines} from '../kernel.mjs';
 import {twist,rect} from '../lib.mjs';
 import {stem} from '../models-basics.mjs';
+import {stand} from '../models-skeletons.mjs';
 import {EXACT,FLOAT,floating,HALF_TURN,Q,r2,r3,r5,add,sub,mul,div,neg,sign,isZero,num,snap} from './exact.mjs';
 import {geometry} from './geometry.mjs';
 
@@ -84,30 +85,6 @@ function checkTube(n){
 
 /* ---------- crease-derived versions of drawn states ---------- */
 const RT3=Math.sqrt(3);
-const hexCorner=(i,z)=>{const k=((i%6)+6)%6,x=[1,.5,-.5,-1,-.5,.5][k],y=[0,1,1,0,-1,-1][k]*RT3/2;return [x,y,z];};
-/** Fang of shark, step 7 or 9: the doubled triangle round a six-sided ring, open or with the band twisted shut. */
-export function fang(shut){
-  const h=4,b=RT3,mixed=(P,w)=>P[0].map((_,k)=>P.reduce((s,p,i)=>s+w[i]*p[k],0)),low=j=>shut?hexCorner(j+2,0):hexCorner(j,-b);
-  const to=([x,yy])=>{const y=Math.abs(yy),i=Math.min(3,Math.floor(x+1e-9)),u=x-i,v=y/b;
-    if(y>=b-1e-9)return mixed([hexCorner(i,y-b),hexCorner(i+1,y-b)],[1-u,u]);
-    return u+v<=1+1e-9?mixed([low(i),low(i+1),hexCorner(i,0)],[1-u-v,u,v]):mixed([low(i+1),hexCorner(i,0),hexCorner(i+1,0)],[1-v,1-u,u+v-1]);};
-  const lines=[-1,1].flatMap(s=>[...[-3,-2,-1,0,1,2,3].map(x=>({a:[x,0],b:[x,s*h],k:'M'})),{a:[-h,s*b],b:[h,s*b],k:'V'},...[...Array(8)].map((_,i)=>({a:[i-4,s*b],b:[i-3,0],k:'V'}))]).concat({a:[-h,0],b:[h,0],k:'V'});
-  return collapse(sheet([[-h,0],[0,-h],[h,0],[0,h]]),lines,{root:[.4,2.2],to,open:true});
-}
-const LONG=Math.SQRT1_2,EDGE=3*Math.SQRT2/16; // half the long side, and where the creases meet the middle line, for a short side of 1
-/** Concave tetrahedron, step 14: the whole 1 : √2 sheet on the six edge-to-centre triangles, using only creases of steps 2–7. */
-export function funnelTetrahedron(){
-  const T=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(p=>p.map(v=>v*EDGE)),is=(p,a,b)=>Math.hypot(Math.abs(p[0])-a,Math.abs(p[1])-b)<1e-6,m=(a,b)=>a.map((v,i)=>(v+b[i])/2);
-  // The middle of a narrow triangle, laid in the plane of a corner's spoke and the edge V W.
-  const flap=(V,W)=>V.map((v,i)=>{const w=W[i]/EDGE+v/EDGE/3;return Math.SQRT2*(25*v/EDGE+7.5*w)/144;});
-  const to=p=>{const [x,y]=p;
-    if(is(p,EDGE,0)||is(p,LONG-EDGE,.5))return [0,0,0];if(is(p,0,.375))return T[y>0?0:1];if(is(p,LONG,.125))return T[x>0?2:3];
-    if(is(p,0,0))return m(T[0],T[1]);if(is(p,LONG,.5))return m(T[2],T[3]);if(is(p,LONG,0))return flap(...x>0?[T[2],T[3]]:[T[3],T[2]]);if(is(p,0,.5))return flap(...y>0?[T[0],T[1]]:[T[1],T[0]]);
-    throw Error('unexpected corner '+p);};
-  const lines=[[1,1],[1,-1],[-1,1],[-1,-1]].flatMap(([sx,sy])=>{const G=[0,sy*.375],F=[sx*LONG,sy*.125],E=[sx*EDGE,0],H=[sx*(LONG-EDGE),sy*.5];return [[G,F],[G,E],[E,F],[G,H],[H,F]].map(([a,b])=>({a,b,k:'M'}));})
-    .concat({a:[0,-.5],b:[0,.5],k:'M'},{a:[-LONG,0],b:[-EDGE,0],k:'V'},{a:[EDGE,0],b:[LONG,0],k:'V'});
-  return collapse(sheet([[-LONG,-.5],[LONG,-.5],[LONG,.5],[-LONG,.5]]),lines,{root:[.05,.05],to,open:true});
-}
 /** One berry, step 19 of Grapes, on a net of 5 × 3 rows of triangles with side 1: which corner or edge middle each net point becomes. */
 const berrySpot=(row,i2)=>{ // i2 = 2x
   const odd=i2%2!==0,ring=(name,k)=>[name,((k%5)+5)%5];
@@ -187,9 +164,12 @@ for(const [n,a,b,s] of TWISTS)check(twistId(n,a,b,s),'exact',`The ${n}-sided twi
 for(const n of [4,6])check('tube-'+n,'exact',`Between the open ${n===4?'square':'hexagonal'} ring and the closed bottom there is no unstretched state: the twist in between bends or buckles the paper.`,()=>checkTube(n));
 for(const [id,step,k,what] of [['box',13,2,'closed bottom'],['box',14,2,'finished box'],['hexagonal-box',14,3,'closed bottom'],['hexagonal-box',15,3,'finished box'],['coffee-cup',12,3,'closed cup'],['empty-can',10,3,'finished can']])
   check(`${id}-${step}`,'exact',`Step ${step} of “${model(id).title}” (${what}) comes from its creases without stretch or tear.`,()=>{const f=exactSolid(after(id,step),snapper(k),p=>p.map(v=>snap(v,k)));return f.length+' faces';});
-check('fang-rolled','exact','Step 7 of the fang can be computed: the doubled triangle bends into a six-sided ring with the tall corner standing.',()=>exactSolid(fang(false),snapper(3),p=>p.map(v=>snap(v,3))).length+' faces');
-check('fang-closed','exact','Step 9 of the fang can be computed: the band closes flat after 120° and the tooth stands on it.',()=>exactSolid(fang(true),snapper(3),p=>p.map(v=>snap(v,3))).length+' faces');
-check('tetrahedron-closed','exact','The creases of steps 2–7 put the whole 1 : √2 sheet on the six edge-to-centre triangles of a regular tetrahedron.',()=>exactSolid(funnelTetrahedron(),snapper(2),p=>p.map(v=>snap(v,2))).length+' faces, every edge covered');
+check('fang-rolled','exact','Step 7 of the fang comes from its creases: the doubled triangle bends into a six-sided ring with the tall corner standing.',()=>exactSolid(after('fang-of-shark',7),snapper(3),p=>p.map(v=>snap(v,3))).length+' faces');
+check('fang-closed','exact','Step 9 of the fang comes from its creases: the band closes flat after 120° and the tooth stands on it.',()=>exactSolid(after('fang-of-shark',9),snapper(3),p=>p.map(v=>snap(v,3))).length+' faces');
+check('tetrahedron-closed','exact','The creases of steps 2–7 put the whole 1 : √2 sheet on the six edge-to-centre triangles of a regular tetrahedron.',()=>{
+  // The model stands on a corner; turn it back so that its corners are those of a cube.
+  const st=after('concave-tetrahedron',14),axes=[[1,0,0],[0,1,0],[0,0,1]].map(stand),back=p=>axes.map(a=>R.dot(a,p));
+  return exactSolid({...st,faces:st.faces.map(f=>({...f,at:f.at.map(back)}))},snapper(2),p=>p.map(v=>snap(v,2))).length+' faces, every edge covered';});
 check('tetrahedron-flaps','exact','The four narrow triangles at the middles of the sheet’s sides cannot stay inside that tetrahedron unless they are folded once more.',()=>{
   // The flap's tip lies y from the spoke and d below the corner; the solid's cross-section there has circumradius d/√2 < y.
   const y2=q(25,1728),R=mul(q(3,16),mul(r2,r3)),x=mul(q(25,144),mul(r2,r3)),d=sub(R,x);need(isZero(sub(add(mul(x,x),y2),q(25,128))),'length to the centre');need(isZero(sub(add(mul(d,d),y2),q(1,64))),'length to the corner');
